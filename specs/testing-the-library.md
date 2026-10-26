@@ -295,6 +295,10 @@ tools/roundtrip-local-pdf.sh \
 tools/roundtrip-local-pdf.sh \
   https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2.html \
   values.json
+# T1 5000-R landing page:
+tools/roundtrip-local-pdf.sh \
+  https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-r.html \
+  values.json
 ```
 
 The helper computes the PDF hash, creates a fresh SQLite intake, captures the

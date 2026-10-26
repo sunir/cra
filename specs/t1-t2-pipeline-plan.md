@@ -8043,3 +8043,18 @@ passes there (7 tests), covering local T1 PDFs, direct CRA PDF URL cache,
 landing-page routing, native AcroForm and static-cell adapters. No generated
 catalog or downloaded-artifact corpus is needed for these checks.
 
+### 2026-10-26: run the one-command helper against a live T1 page
+
+Ran `tools/roundtrip-local-pdf.sh` with only the official 5000-R landing-page
+URL and a synthetic value request; no form ID or language override was needed.
+The page intake inferred English, captured its localized title and purpose,
+selected the official 2025 `5000-r-fill-25e.pdf` URL, and persisted 295
+review-required field candidates. The helper filled `xfa:00001` with a synthetic
+taxpayer name and independently read back the exact value. The SQLite database
+passes `quick_check` and has no foreign-key violations. Artifacts are under
+`build/manual-test/live-t1-page-helper-2026-10-26/`. This complements the live
+T2 landing-page helper run and demonstrates the same operator path on both
+return families; it does not approve the candidates or implement tax
+validation. README and the testing guide now show T1 and T2 landing-page
+examples.
+

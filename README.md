@@ -105,6 +105,10 @@ and selects a linked fillable PDF before creating the hash-pinned intake:
 tools/roundtrip-local-pdf.sh \
   https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2.html \
   values.json
+# T1 5000-R landing page:
+tools/roundtrip-local-pdf.sh \
+  https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-r.html \
+  values.json
 ```
 
 The [PDF roundtrip guide](specs/testing-the-library.md#roundtrip-a-pdf)
