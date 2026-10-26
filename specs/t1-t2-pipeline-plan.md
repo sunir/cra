@@ -8128,3 +8128,19 @@ removes the stale rows, and passes its foreign-key check. The interrupted full
 catalog replay still needs to be re-run before claiming refreshed corpus
 coverage.
 
+
+### 2026-10-26: rerun the expanded local multi-form smoke suite
+
+Ran the checked-in `tools/smoke-test-sample-forms.sh` from the current checkout.
+The offline, no-LLM smoke covered bilingual T1, T2201, T2202, T3, T4, T4A,
+T4E, T4FHSA, T4RIF, T4RSP, T5, T5008, T1 Schedule 3, T2, T2 Schedules
+6, 9, 11, 13, 14, 15, 16, 17, 19, 22, 29, 44, 49, 101, 301, 302, 303,
+306, 340, 341, 346, 347, 348, 349, 350, 351, 352, 353, 360, 366, 367,
+380, 383, 384, 385, 430, 432, 444, 502, 524, and 525, plus generic and
+reviewed T5007 paths. Every case passed fill/readback and the script's checks
+for values, localized descriptions, bounding boxes, and SQLite integrity.
+The generated artifacts and machine-readable reports are in the ignored
+`build/manual-test/sample-forms.BiXVj1Bk/` directory. This broadens the current
+reproducibility evidence across representative return, schedule, and slip
+families; it does not claim complete semantic mappings or executable tax
+validation for those forms.
