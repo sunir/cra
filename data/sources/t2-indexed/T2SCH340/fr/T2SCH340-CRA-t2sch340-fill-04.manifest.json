@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH340-CRA-t2sch340-fill-04",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH340",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch340.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/0c1c7e34fe4ae08713ac8cafc74d81a28024fa20850a9d4a5ace60d6d1ca64f0.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "0c1c7e34fe4ae08713ac8cafc74d81a28024fa20850a9d4a5ace60d6d1ca64f0",
+      "source_text": "T2SCH340 Crédit d'impôt de la Nouvelle-Écosse pour la recherche et le développement",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch340.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/0c1c7e34fe4ae08713ac8cafc74d81a28024fa20850a9d4a5ace60d6d1ca64f0.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "0c1c7e34fe4ae08713ac8cafc74d81a28024fa20850a9d4a5ace60d6d1ca64f0",
+      "source_text": "Utiliser cette annexe si vous êtes une société ayant un établissement stable en Nouvelle-Écosse, qui a engagé des dépenses admissibles pour la recherche scientifique dans la province.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch340.html"
+    }
+  ],
+  "purpose": "Utiliser cette annexe si vous êtes une société ayant un établissement stable en Nouvelle-Écosse, qui a engagé des dépenses admissibles pour la recherche scientifique dans la province.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch340-fill-04f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch340-fill-04f.pdf)",
+  "role": "schedule",
+  "sha256": "8ff415573357da21c210c5cbccfb77d67f9c36c5d1f734bee018642576ba0f41",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch340/t2sch340-fill-04f.pdf",
+  "title": "T2SCH340 Crédit d'impôt de la Nouvelle-Écosse pour la recherche et le développement"
+}

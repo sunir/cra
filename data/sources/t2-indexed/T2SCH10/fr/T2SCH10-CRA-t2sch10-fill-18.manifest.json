@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH10-CRA-t2sch10-fill-18",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH10",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch10.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/40498faf95614e625e656aa58b045b2d281b02e454942dcf5d2a6cd063dc807a.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "40498faf95614e625e656aa58b045b2d281b02e454942dcf5d2a6cd063dc807a",
+      "source_text": "ARCHIVÉE — T2SCH10 Déduction pour montant cumulatif des immobilisations admissibles",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch10.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/40498faf95614e625e656aa58b045b2d281b02e454942dcf5d2a6cd063dc807a.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "40498faf95614e625e656aa58b045b2d281b02e454942dcf5d2a6cd063dc807a",
+      "source_text": "À l'usage des sociétés qui ont des immobilisations admissibles pour calculer leur déduction pour montant cumulatif des immobilisations admissibles (MCIA) ou",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch10.html"
+    }
+  ],
+  "purpose": "À l'usage des sociétés qui ont des immobilisations admissibles pour calculer leur déduction pour montant cumulatif des immobilisations admissibles (MCIA) ou",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. Ce formulaire n'est plus à jour. Des versions d'année antérieures sont disponibles. Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2018 – PDF à remplir (t2sch10-fill-18f.pdf) 2017 – PDF à remplir (t2sch10-fill-17f.pdf) 2004 – PDF à remplir (t2sch10-fill-04f.pdf)",
+  "resource_link_text": "2018 – PDF à remplir (t2sch10-fill-18f.pdf)",
+  "role": "schedule",
+  "sha256": "21dda54c33737d6e365d93242f0af6f859a4d7d662bbc7d6551e8bae6cfd6fe0",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch10/t2sch10-fill-18f.pdf",
+  "title": "ARCHIVÉE — T2SCH10 Déduction pour montant cumulatif des immobilisations admissibles"
+}

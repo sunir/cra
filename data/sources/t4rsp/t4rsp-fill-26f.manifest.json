@@ -1,0 +1,52 @@
+{
+  "acquired_at": "2026-10-08",
+  "edition": "T4RSP-2026",
+  "family": "T1",
+  "form_id": "T4RSP",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t4rsp.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/artifacts/discovery/adf50b959b2ccce3552e102dd45578673458fe1d532981068c47006e319de0aa.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "adf50b959b2ccce3552e102dd45578673458fe1d532981068c47006e319de0aa",
+      "source_text": "T4RSP État du revenu provenant d'un REER",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t4rsp.html"
+    },
+    {
+      "artifact_path": "data/artifacts/discovery/adf50b959b2ccce3552e102dd45578673458fe1d532981068c47006e319de0aa.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "adf50b959b2ccce3552e102dd45578673458fe1d532981068c47006e319de0aa",
+      "source_text": "Ce formulaire est utilisé par l'entreprise, les administrateurs pour déclarer l'état du revenu provenant d'un régime enregistré d'épargne-retraite",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t4rsp.html"
+    }
+  ],
+  "purpose": "Ce formulaire est utilisé par l'entreprise, les administrateurs pour déclarer l'état du revenu provenant d'un régime enregistré d'épargne-retraite",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t4rsp-fill-26f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t4rsp-fill-26f.pdf)",
+  "role": "supporting_input",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4rsp/t4rsp-fill-26f.pdf",
+  "title": "T4RSP État du revenu provenant d'un REER",
+  "sha256": "25b536d221494804cbd5e5b7523094c0580aec0a6cecf754cd00b08a56de49ce",
+  "capability_scope": {
+    "scope_id": "T4RSP-2026-slip1-tax-fields-v1",
+    "semantic_field_count": 24,
+    "writable_field_count": 24,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 25,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 56,
+    "unresolved_xfa_field_count": 6,
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page1.Slip1.Background.Box12.Footnote",
+      "form1.Page1.Slip1.Background.Box12.Note",
+      "form1.Page1.Slip1.Background.Box36.Footnote",
+      "form1.Page1.Slip1.Background.Box36.Note",
+      "form1.Page2.ClearData_FR"
+    ],
+    "excluded_pdf_widget_status": "action_button_not_tax_data"
+  }
+}

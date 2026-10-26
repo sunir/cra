@@ -1,0 +1,82 @@
+{
+  "contract_version": "1",
+  "issues": [],
+  "operation": "discover",
+  "page_metadata": {
+    "metadata_status": "source_text_candidate",
+    "purpose_candidate": "This return is for residents of Northwest Territories to report their income, claim deductions and credits and determine their refund or balance owing",
+    "title_candidate": "5012-R Income Tax and Benefit Return (for NT)"
+  },
+  "resources": [
+    {
+      "link_context": "You may be looking for: All personal income tax packages",
+      "link_text": "All personal income tax packages",
+      "resource_kind": "package_page_candidate",
+      "review_status": "discovery_candidate",
+      "section_heading": "5012-R Income Tax and Benefit Return (for NT)",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years.html"
+    },
+    {
+      "candidate_form_id": "5012-R",
+      "link_context": "Download and fill out using Acrobat Reader You cannot save a form completed online. You must download and open fillable PDFs in Acrobat Reader 10 or higher. 2025 - Accessible Fillable PDF",
+      "link_text": "download and open fillable PDFs",
+      "resource_kind": "form_landing_page_candidate",
+      "review_status": "discovery_candidate",
+      "section_heading": "Download and fill out using Acrobat Reader",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5012-r.html#instructions"
+    },
+    {
+      "link_context": "Download and fill out using Acrobat Reader You cannot save a form completed online. You must download and open fillable PDFs in Acrobat Reader 10 or higher. 2025 - Accessible Fillable PDF",
+      "link_text": "2025 - Accessible Fillable PDF",
+      "resource_kind": "fillable_pdf_candidate",
+      "review_status": "discovery_candidate",
+      "section_heading": "Download and fill out using Acrobat Reader",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5012-r/5012-r-fill-25e.pdf"
+    },
+    {
+      "link_context": "Print and fill out by hand 2025 - Standard print PDF 2025 - Large print PDF",
+      "link_text": "2025 - Standard print PDF",
+      "resource_kind": "standard_print_pdf_candidate",
+      "review_status": "discovery_candidate",
+      "section_heading": "Print and fill out by hand",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5012-r/5012-r-25e.pdf"
+    },
+    {
+      "link_context": "Print and fill out by hand 2025 - Standard print PDF 2025 - Large print PDF",
+      "link_text": "2025 - Large print PDF",
+      "resource_kind": "large_print_pdf_candidate",
+      "review_status": "discovery_candidate",
+      "section_heading": "Print and fill out by hand",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5012-r/5012-r-lp-25e.pdf"
+    },
+    {
+      "link_context": "Download and listen Use your preferred screen reader to listen to the e-text file. 2025 - E-text (.txt)",
+      "link_text": "2025 - E-text (.txt)",
+      "resource_kind": "accessible_text_candidate",
+      "review_status": "discovery_candidate",
+      "section_heading": "Download and listen",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5012-r/5012-r-25e.txt"
+    },
+    {
+      "link_context": "Ask for an alternate format You can order digital audio, electronic text, braille or large print versions of forms and publications to be mailed to you: Order alternate formats for persons with disabilities",
+      "link_text": "Order alternate formats for persons with disabilities",
+      "resource_kind": "related_official_page_candidate",
+      "review_status": "discovery_candidate",
+      "section_heading": "Ask for an alternate format",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/help-forms-publications/about-multiple-formats.html"
+    }
+  ],
+  "scope": "one_official_landing_page",
+  "seed": {
+    "acquired_at": "2026-10-19",
+    "artifact_path": "data/sources/discovery/95e1f7d1789352b991942acf5f52bec80a9480ee82b9b794260c87384460f3e8.html",
+    "byte_size": 24705,
+    "family": "T1",
+    "form_id": "5012-R",
+    "language": "en",
+    "seed_kind": "form_landing_page",
+    "sha256": "95e1f7d1789352b991942acf5f52bec80a9480ee82b9b794260c87384460f3e8",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5012-r.html"
+  },
+  "status": "catalogued_review_required"
+}

@@ -1,0 +1,38 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH525-CRA-t2sch525-fill-17",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH525",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch525.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/84cd9c27f3c7bbcb53ed44d1fca0bf21ce3445cdd38fe295211e9865ede9bbef.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "84cd9c27f3c7bbcb53ed44d1fca0bf21ce3445cdd38fe295211e9865ede9bbef",
+      "source_text": "T2SCH525 Ontario Political Contributions Tax Credit",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch525.html"
+    },
+    {
+      "metadata_key": "purpose",
+      "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch525/t2sch525-fill-17e.pdf",
+      "source_sha256": "36ea85459808002d1f113e44452f26bedea310f6ea942329263985b951b1639e",
+      "source_text": "Use this schedule if you are a corporation and you want to: – calculate an Ontario political contributions tax credit (OPCTC) under section 53.2 of the Taxation Act, 2007 (Ontario). – claim an OPCTC for eligible contributions made in the tax year and before January 1, 2017, or for unused eligible contributions carried forward from any of the previous 20 tax years to reduce Ontario corporate income tax payable.",
+      "extraction_method": "pdf-first-page-purpose-bullet-v1",
+      "artifact_path": "data/sources/t2-indexed/T2SCH525/en/T2SCH525-CRA-t2sch525-fill-17.pdf",
+      "review_status": "source_text_candidate"
+    }
+  ],
+  "purpose": "Use this schedule if you are a corporation and you want to: – calculate an Ontario political contributions tax credit (OPCTC) under section 53.2 of the Taxation Act, 2007 (Ontario). – claim an OPCTC for eligible contributions made in the tax year and before January 1, 2017, or for unused eligible contributions carried forward from any of the previous 20 tax years to reduce Ontario corporate income tax payable.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t2sch525-fill-17e.pdf) Previous years: Accessible Fillable PDFs This form is also available for the years listed below: 2014 – Fillable PDF (t2sch525-fill-14e.pdf) 2011 – Fillable PDF (t2sch525-fill-11e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t2sch525-fill-17e.pdf)",
+  "role": "schedule",
+  "sha256": "36ea85459808002d1f113e44452f26bedea310f6ea942329263985b951b1639e",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch525/t2sch525-fill-17e.pdf",
+  "title": "T2SCH525 Ontario Political Contributions Tax Credit"
+}

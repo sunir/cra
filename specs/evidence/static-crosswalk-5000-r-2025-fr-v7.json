@@ -1,0 +1,4500 @@
+{
+  "ambiguous_count": 7,
+  "contract_version": "1",
+  "extractor_version": "static-vector-cells-v7",
+  "form_id": "5000-R",
+  "language": "fr",
+  "no_semantic_match_count": 3,
+  "operation": "suggest_static_semantic_crosswalk",
+  "semantic_mapping_created": false,
+  "source_edition_id": "5000-R-2025-standard-print",
+  "source_sha256": "9f5432638662ef7e999681db49f94846a8682b9bf3e1206d012452dd11419afc",
+  "source_year": "2025",
+  "suggestion_count": 114,
+  "suggestions": [
+    {
+      "candidate_id": "p2:cell:489.0:108.0:570.0:120.0",
+      "candidate_label_text": "10100 Revenu exonéré d'impôt versé aux volontaires des services d'urgence Revenus d'emploi (case 14 de tous les feuillets T4)",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        489.0,
+        108.0,
+        570.0,
+        120.0
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "10100",
+      "printed_identifier_bbox": [
+        464.1,
+        109.96,
+        486.91,
+        119.96
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 10100. Ligne 1. Revenus d'emploi. Case 14 de tous les feuillets T4.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:10100:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:10100:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:10100:464.1:109.96:486.91:119.96",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:381.0:121.51:462.0:133.5",
+      "candidate_label_text": "10105 Commissions incluses à la ligne 10100 (case 42 de tous les feuillets T4) Revenu exonéré d'impôt versé aux volontaires des services d'urgence Revenus d'emploi (case 14 de tous les feuillets T4)",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        381.0,
+        121.51,
+        462.0,
+        133.5
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "10105",
+      "printed_identifier_bbox": [
+        356.1,
+        123.46,
+        378.91,
+        133.46
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 10105. Revenu exonéré d'impôt versé aux volontaires des services d’urgence.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:10105:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:10105:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:10105:356.1:123.46:378.91:133.46",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:381.0:135.0:462.0:147.0",
+      "candidate_label_text": "10120 10105 Commissions incluses à la ligne 10100 (case 42 de tous les feuillets T4) Revenu exonéré d'impôt versé aux volontaires des services d'urgence Cotisations à un régime d'assurance-salaire",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        381.0,
+        135.0,
+        462.0,
+        147.0
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "10120",
+      "printed_identifier_bbox": [
+        356.1,
+        136.96,
+        378.91,
+        146.96
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 10120. Commissions incluses à la ligne 10100. Case 42 de tous les feuillets T4.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:10120:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:10120:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:10120:356.1:136.96:378.91:146.96",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:381.0:148.5:462.0:160.5",
+      "candidate_label_text": "10130 10120 Commissions incluses à la ligne 10100 (case 42 de tous les feuillets T4) Cotisations à un régime d'assurance-salaire Autres revenus d'emploi",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        381.0,
+        148.5,
+        462.0,
+        160.5
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "10130",
+      "printed_identifier_bbox": [
+        356.1,
+        150.46,
+        378.91,
+        160.46
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 10130. Cotisations à un régime d'assurance-salaire.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:10130:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:10130:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:10130:356.1:150.46:378.91:160.46",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:501.0:162.0:570.0:174.0",
+      "candidate_label_text": "+ + 10400 10130 Pension de la sécurité de la vieillesse (PSV) (case 18 du feuillet T4A(OAS)) Cotisations à un régime d'assurance-salaire",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        501.0,
+        162.0,
+        570.0,
+        174.0
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "10400",
+      "printed_identifier_bbox": [
+        464.1,
+        163.96,
+        486.91,
+        173.96
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 10400. Ligne 2. Autres revenus d'emploi.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:10400:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:10400:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:10400:464.1:163.96:486.91:173.96",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:501.0:175.5:570.0:187.5",
+      "candidate_label_text": "+ + + 11300 10400 Pension de la sécurité de la vieillesse (PSV) (case 18 du feuillet T4A(OAS)) Prestations du RPC ou du RRQ (case 20 du feuillet T4A(P))",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        501.0,
+        175.5,
+        570.0,
+        187.5
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "11300",
+      "printed_identifier_bbox": [
+        464.1,
+        177.46,
+        486.91,
+        187.46
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 11300. Ligne 3. Pension de la sécurité de la vieillesse. Case 18 du feuillet T4A(OAS).",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:11300:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:11300:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:11300:464.1:177.46:486.91:187.46",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:501.0:189.0:570.0:201.0",
+      "candidate_label_text": "+ + 11400 11300 Pension de la sécurité de la vieillesse (PSV) (case 18 du feuillet T4A(OAS)) Prestations d'invalidité incluses à la ligne 11400 (case 16 du feuillet T4A(P)) Prestations du RPC ou du RRQ (case 20 du feuillet T4A(P))",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        501.0,
+        189.0,
+        570.0,
+        201.0
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "11400",
+      "printed_identifier_bbox": [
+        464.1,
+        190.96,
+        486.91,
+        200.96
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 11400. Ligne 4. Prestations du Régime de pension du Canada ou du Régime de rentes du Québec. Case 20 du feuillet T4A(P).",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:11400:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:11400:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:11400:464.1:190.96:486.91:200.96",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:381.0:202.5:462.0:214.5",
+      "candidate_label_text": "11410 Prestations d'invalidité incluses à la ligne 11400 (case 16 du feuillet T4A(P)) Prestations du RPC ou du RRQ (case 20 du feuillet T4A(P)) Autres pensions et pensions de retraite",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        381.0,
+        202.5,
+        462.0,
+        214.5
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "11410",
+      "printed_identifier_bbox": [
+        356.1,
+        204.46,
+        378.91,
+        214.46
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 11410. Prestations d'invalidité incluses à la ligne 11400. Case 16 du feuillet T4A(P).",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:11410:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:11410:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:11410:356.1:204.46:378.91:214.46",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:501.0:216.0:570.0:228.0",
+      "candidate_label_text": "+ + 11500 11410 Prestations d'invalidité incluses à la ligne 11400 (case 16 du feuillet T4A(P)) Choix du montant de pension fractionné (remplissez le formulaire T1032) Autres pensions et pensions de retraite",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        501.0,
+        216.0,
+        570.0,
+        228.0
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "11500",
+      "printed_identifier_bbox": [
+        464.1,
+        217.96,
+        486.91,
+        227.96
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 11500. Ligne 5. Autres pensions et pensions de retraite.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:11500:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:11500:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:11500:464.1:217.96:486.91:227.96",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:501.0:229.5:570.0:241.5",
+      "candidate_label_text": "+ + + 11600 11500 Prestation universelle pour la garde d'enfants (PUGE) (consultez le feuillet RC62) Choix du montant de pension fractionné (remplissez le formulaire T1032) Autres pensions et pensions de retraite",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        501.0,
+        229.5,
+        570.0,
+        241.5
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "11600",
+      "printed_identifier_bbox": [
+        464.1,
+        231.46,
+        486.91,
+        241.46
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 11600. Ligne 6. Choix du montant de pension fractionné. Remplissez le formulaire T1032.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:11600:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:11600:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:11600:464.1:231.46:486.91:241.46",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:501.0:243.0:570.0:255.0",
+      "candidate_label_text": "+ + 11700 11600 Prestation universelle pour la garde d'enfants (PUGE) (consultez le feuillet RC62) Choix du montant de pension fractionné (remplissez le formulaire T1032) Montant de la PUGE désigné à une personne à charge",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        501.0,
+        243.0,
+        570.0,
+        255.0
+      ],
+      "crosswalk_status": "ambiguous",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "11700",
+      "printed_identifier_bbox": [
+        464.1,
+        244.96,
+        486.91,
+        254.96
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Renseignements sur votre époux ou conjoint de fait. Montant de la prestation universelle pour la garde d'enfants de la ligne 11700 de sa déclaration.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:11700:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:11700:0:decimal",
+          "value_type": "decimal"
+        },
+        {
+          "description": "Ligne 11700. Ligne 7. Prestation universelle pour la garde d'enfants. Consultez le feuillet RC62.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 1,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:11700:1:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:11700:1:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:11700:464.1:244.96:486.91:254.96",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:381.0:256.5:462.0:268.5",
+      "candidate_label_text": "11701 Montant de la PUGE désigné à une personne à charge",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        381.0,
+        256.5,
+        462.0,
+        268.5
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "11701",
+      "printed_identifier_bbox": [
+        356.1,
+        258.46,
+        378.91,
+        268.46
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 11701. Montant de la prestation universelle pour la garde d'enfants désigné à une personne à charge.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:11701:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:11701:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:11701:356.1:258.46:378.91:268.46",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:501.0:270.0:570.0:282.0",
+      "candidate_label_text": "+ 11900 Prestations d'assurance-emploi (AE) et autres prestations (case 14 du feuillet T4E) 11701 Montant de la PUGE désigné à une personne à charge",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        501.0,
+        270.0,
+        570.0,
+        282.0
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "11900",
+      "printed_identifier_bbox": [
+        464.1,
+        271.96,
+        486.91,
+        281.96
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 11900. Ligne 8. Prestations d'assurance-emploi et autres prestations. Case 14 du feuillet T4E.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:11900:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:11900:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:11900:464.1:271.96:486.91:281.96",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:501.0:321.01:570.0:333.0",
+      "candidate_label_text": "+ 12000 Montant imposable des dividendes de sociétés canadiennes imposables (utilisez la feuille de travail fédérale) : ) autres que déterminés ) autres que déterminés et déterminés",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        501.0,
+        321.01,
+        570.0,
+        333.0
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "12000",
+      "printed_identifier_bbox": [
+        464.1,
+        322.96,
+        486.91,
+        332.96
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 12000. Ligne 9. Montant imposable des dividendes de sociétés canadiennes imposables. Utilisez la feuille de travail fédérale. Montant des dividendes déterminés et autres que déterminés.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:12000:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:12000:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:12000:464.1:322.96:486.91:332.96",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:381.0:334.5:462.0:346.5",
+      "candidate_label_text": "12010 Intérêts et autres revenus de placements (utilisez la feuille de travail fédérale) ) autres que déterminés ) autres que déterminés et déterminés Montant des dividendes ( Montant des dividendes (",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        381.0,
+        334.5,
+        462.0,
+        346.5
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "12010",
+      "printed_identifier_bbox": [
+        356.1,
+        336.46,
+        378.91,
+        346.46
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 12010. Montant imposable des dividendes de sociétés canadiennes imposables. Utilisez la feuille de travail fédérale. Montant des dividendes autres que déterminés.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:12010:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:12010:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:12010:356.1:336.46:378.91:346.46",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:501.0:348.01:570.0:360.0",
+      "candidate_label_text": "+ + 12100 Revenus nets de société de personnes (commanditaires ou associés passifs seulement) 12010 Intérêts et autres revenus de placements (utilisez la feuille de travail fédérale) ) autres que déterminés",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        501.0,
+        348.01,
+        570.0,
+        360.0
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "12100",
+      "printed_identifier_bbox": [
+        464.1,
+        349.96,
+        486.91,
+        359.96
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 12100. Ligne 10. Intérêts et autres revenus de placements. Utilisez la feuille de travail fédérale.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:12100:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:12100:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:12100:464.1:349.96:486.91:359.96",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:501.0:361.5:570.0:373.5",
+      "candidate_label_text": "+ + + 12200 12100 Revenus nets de société de personnes (commanditaires ou associés passifs seulement) Revenus d'un régime enregistré d'épargne-invalidité (REEI) (case 131 du feuillet T4A) Intérêts et autres revenus de placements (utilisez la feuille de travail fédérale)",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        501.0,
+        361.5,
+        570.0,
+        373.5
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "12200",
+      "printed_identifier_bbox": [
+        464.1,
+        363.46,
+        486.91,
+        373.46
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 12200. Ligne 11. Revenus nets de société de personnes. Commanditaires ou associés passifs seulement.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:12200:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:12200:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:12200:464.1:363.46:486.91:373.46",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:501.0:375.01:570.0:387.0",
+      "candidate_label_text": "+ + + 12500 12200 Nets Revenus nets de société de personnes (commanditaires ou associés passifs seulement) Revenus d'un régime enregistré d'épargne-invalidité (REEI) (case 131 du feuillet T4A) Bruts",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        501.0,
+        375.01,
+        570.0,
+        387.0
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "12500",
+      "printed_identifier_bbox": [
+        464.1,
+        376.96,
+        486.91,
+        386.96
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 12500. Ligne 12. Revenus d'un régime enregistré d'épargne-invalidité. Case 131 du feuillet T4A.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:12500:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:12500:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:12500:464.1:376.96:486.91:386.96",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:273.0:388.5:354.0:400.5",
+      "candidate_label_text": "12599 Bruts Revenus de location (remplissez le formulaire T776)",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        273.0,
+        388.5,
+        354.0,
+        400.5
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "12599",
+      "printed_identifier_bbox": [
+        248.1,
+        390.46,
+        270.91,
+        400.46
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 12599. Revenus de location. Remplissez le formulaire T776. Bruts.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:12599:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:12599:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:12599:248.1:390.46:270.91:400.46",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:501.0:388.5:570.0:400.5",
+      "candidate_label_text": "+ + + 12600 12500 Nets Revenus d'un régime enregistré d'épargne-invalidité (REEI) (case 131 du feuillet T4A) 12599 Bruts Revenus de location (remplissez le formulaire T776)",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        501.0,
+        388.5,
+        570.0,
+        400.5
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "12600",
+      "printed_identifier_bbox": [
+        464.1,
+        390.46,
+        486.91,
+        400.46
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 12600. Ligne 13. Revenus de location. Remplissez le formulaire T776. Nets.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:12600:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:12600:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:12600:464.1:390.46:486.91:400.46",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:501.0:402.74:570.0:414.74",
+      "candidate_label_text": "+ + 12700 12600 12599 Gains en capital imposables (remplissez l'annexe 3)",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        501.0,
+        402.74,
+        570.0,
+        414.74
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "12700",
+      "printed_identifier_bbox": [
+        464.1,
+        404.7,
+        486.91,
+        414.7
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 12700. Ligne 14. Gains en capital imposables. Remplissez l'annexe 3.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:12700:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:12700:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:12700:464.1:404.7:486.91:414.7",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:501.0:441.74:570.0:453.74",
+      "candidate_label_text": "+ + 12900 12800 Montant imposable Revenus d'un régime enregistré d'épargne-retraite (REER) (de tous les feuillets T4RSP) 12799 Total ) canada.ca/impots-pension-alimentaire",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        501.0,
+        441.74,
+        570.0,
+        453.74
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "12900",
+      "printed_identifier_bbox": [
+        464.1,
+        443.7,
+        486.91,
+        453.7
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 12900. Ligne 16. Revenus d'un régime enregistré d'épargne-retraite, de tous les feuillets T4RSP.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:12900:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:12900:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:12900:464.1:443.7:486.91:453.7",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:501.0:480.74:570.0:492.74",
+      "candidate_label_text": "+ + + 12906 12905 Revenus imposables d'un CELIAPP – autres (consultez le feuillet T4FHSA)",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        501.0,
+        480.74,
+        570.0,
+        492.74
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "12906",
+      "printed_identifier_bbox": [
+        464.1,
+        482.7,
+        486.91,
+        492.7
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 12906. Ligne 18. Revenus imposables d'un compte d'épargne libre d'impôt pour l'achat d'une première propriété, autres. Consultez le feuillet T4FHSA.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:12906:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:12906:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:12906:464.1:482.7:486.91:492.7",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:501.0:494.24:570.0:506.24",
+      "candidate_label_text": "+ + 13000 12906 Revenus imposables d'un CELIAPP – autres (consultez le feuillet T4FHSA)",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        501.0,
+        494.24,
+        570.0,
+        506.24
+      ],
+      "crosswalk_status": "ambiguous",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "13000",
+      "printed_identifier_bbox": [
+        464.1,
+        496.2,
+        486.91,
+        506.2
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 13000. Ligne 19. Autres revenus.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:13000:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:13000:0:decimal",
+          "value_type": "decimal"
+        },
+        {
+          "description": "Ligne 13000. Autres revenus. Précisez.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:13000:0:text",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:13000:0:text",
+          "value_type": "text"
+        }
+      ],
+      "suggestion_id": "p2:identifier:13000:464.1:496.2:486.91:506.2",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:216.0:560.25:297.0:572.24",
+      "candidate_label_text": "13499 Bruts Revenus d'un travail indépendant Bruts Revenus de profession libérale Revenus d'entreprise",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        216.0,
+        560.25,
+        297.0,
+        572.24
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "13499",
+      "printed_identifier_bbox": [
+        191.1,
+        562.2,
+        213.91,
+        572.2
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 13499. Revenus d'un travail indépendant. Consultez le guide T4002. Revenus d'entreprise. Bruts.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:13499:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:13499:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:13499:191.1:562.2:213.91:572.2",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:381.0:560.25:462.0:572.24",
+      "candidate_label_text": "13500 Nets Nets (consultez le guide T4002) : 13499 Bruts Revenus d'un travail indépendant Bruts Revenus de profession libérale Revenus d'entreprise",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        381.0,
+        560.25,
+        462.0,
+        572.24
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "13500",
+      "printed_identifier_bbox": [
+        356.1,
+        562.2,
+        378.91,
+        572.2
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 13500. Ligne 22. Revenus d'un travail indépendant. Consultez le guide T4002. Revenus d'entreprise. Nets.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:13500:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:13500:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:13500:356.1:562.2:378.91:572.2",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:216.0:573.74:297.0:585.74",
+      "candidate_label_text": "13699 13499 Bruts Bruts Bruts Revenus de profession libérale Revenus de commissions Revenus d'entreprise",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        216.0,
+        573.74,
+        297.0,
+        585.74
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "13699",
+      "printed_identifier_bbox": [
+        191.1,
+        575.7,
+        213.91,
+        585.7
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 13699. Revenus d'un travail indépendant. Consultez le guide T4002. Revenus de profession libérale. Bruts.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:13699:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:13699:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:13699:191.1:575.7:213.91:585.7",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:393.0:573.74:462.0:585.74",
+      "candidate_label_text": "+ + 13700 13500 Nets Nets Nets 13699 13499 Bruts Bruts Bruts Revenus de profession libérale Revenus de commissions Revenus d'entreprise",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        393.0,
+        573.74,
+        462.0,
+        585.74
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "13700",
+      "printed_identifier_bbox": [
+        356.1,
+        575.7,
+        378.91,
+        585.7
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 13700. Ligne 23. Revenus d'un travail indépendant. Consultez le guide T4002. Revenus de profession libérale. Nets.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:13700:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:13700:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:13700:356.1:575.7:378.91:585.7",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:216.0:587.25:297.0:599.24",
+      "candidate_label_text": "13899 13699 Bruts Bruts Bruts Revenus de commissions Revenus d'agriculture",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        216.0,
+        587.25,
+        297.0,
+        599.24
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "13899",
+      "printed_identifier_bbox": [
+        191.1,
+        589.2,
+        213.91,
+        599.2
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 13899. Revenus d'un travail indépendant. Consultez le guide T4002. Revenus de commissions. Bruts.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:13899:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:13899:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:13899:191.1:589.2:213.91:599.2",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:393.0:587.25:462.0:599.24",
+      "candidate_label_text": "+ + + 13900 13700 Nets Nets Nets 13899 13699 Bruts Bruts Bruts Revenus de commissions Revenus d'agriculture",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        393.0,
+        587.25,
+        462.0,
+        599.24
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "13900",
+      "printed_identifier_bbox": [
+        356.1,
+        589.2,
+        378.91,
+        599.2
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 13900. Ligne 24. Revenus d'un travail indépendant. Consultez le guide T4002. Revenus de commissions. Nets.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:13900:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:13900:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:13900:356.1:589.2:378.91:599.2",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:216.0:600.74:297.0:612.74",
+      "candidate_label_text": "14099 13899 Bruts Bruts Bruts Revenus de commissions Revenus d'agriculture Revenus de pêche",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        216.0,
+        600.74,
+        297.0,
+        612.74
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "14099",
+      "printed_identifier_bbox": [
+        191.1,
+        602.7,
+        213.91,
+        612.7
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 14099. Revenus d'un travail indépendant. Consultez le guide T4002. Revenus d'agriculture. Bruts.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:14099:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:14099:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:14099:191.1:602.7:213.91:612.7",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:393.0:600.74:462.0:612.74",
+      "candidate_label_text": "+ + + 14100 13900 Nets Nets Nets 14099 13899 Bruts Bruts Bruts Revenus de commissions Revenus d'agriculture Revenus de pêche",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        393.0,
+        600.74,
+        462.0,
+        612.74
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "14100",
+      "printed_identifier_bbox": [
+        356.1,
+        602.7,
+        378.91,
+        612.7
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 14100. Ligne 25. Revenus d'un travail indépendant. Consultez le guide T4002. Revenus d'agriculture. Nets.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:14100:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:14100:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:14100:356.1:602.7:378.91:612.7",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:216.0:614.25:297.0:626.24",
+      "candidate_label_text": "14299 14099 Bruts Bruts Additionnez les lignes 22 à 26. Revenus d'agriculture Revenus de pêche",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        216.0,
+        614.25,
+        297.0,
+        626.24
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "14299",
+      "printed_identifier_bbox": [
+        191.1,
+        616.2,
+        213.91,
+        626.2
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 14299. Revenus d'un travail indépendant. Consultez le guide T4002. Revenus de pêche. Bruts.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:14299:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:14299:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:14299:191.1:616.2:213.91:626.2",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:393.0:614.25:462.0:626.24",
+      "candidate_label_text": "+ = + 14300 14100 Nets Revenus nets d'un travail indépendant Nets 14299 14099 Bruts Bruts Additionnez les lignes 22 à 26. Revenus d'agriculture Revenus de pêche",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        393.0,
+        614.25,
+        462.0,
+        626.24
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "14300",
+      "printed_identifier_bbox": [
+        356.1,
+        616.2,
+        378.91,
+        626.2
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 14300. Ligne 26. Revenus d'un travail indépendant. Consultez le guide T4002. Revenus de pêche. Nets.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:14300:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:14300:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:14300:356.1:616.2:378.91:626.2",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:381.0:654.74:462.0:666.74",
+      "candidate_label_text": "14400 Indemnités pour accidents du travail (case 10 du feuillet T5007) Prestations d'assistance sociale Ligne 21 plus ligne 27",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        381.0,
+        654.74,
+        462.0,
+        666.74
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "14400",
+      "printed_identifier_bbox": [
+        356.1,
+        656.7,
+        378.91,
+        666.7
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 14400. Ligne 29. Indemnités pour accidents du travail. Case 10 du feuillet T5007.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:14400:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:14400:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:14400:356.1:656.7:378.91:666.7",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:393.0:668.25:462.0:680.24",
+      "candidate_label_text": "+ + 14500 14400 Versement net des suppléments fédéraux (case 21 du feuillet T4A(OAS)) Indemnités pour accidents du travail (case 10 du feuillet T5007) Prestations d'assistance sociale",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        393.0,
+        668.25,
+        462.0,
+        680.24
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "14500",
+      "printed_identifier_bbox": [
+        356.1,
+        670.2,
+        378.91,
+        680.2
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 14500. Ligne 30. Prestations d'assistance sociale.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:14500:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:14500:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:14500:356.1:670.2:378.91:680.2",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:393.0:681.74:462.0:693.74",
+      "candidate_label_text": "+ = + 14600 14500 Versement net des suppléments fédéraux (case 21 du feuillet T4A(OAS)) Additionnez les lignes 29 à 31 (lisez la ligne 25000 à l'étape 4). Prestations d'assistance sociale",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        393.0,
+        681.74,
+        462.0,
+        693.74
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "14600",
+      "printed_identifier_bbox": [
+        356.1,
+        683.7,
+        378.91,
+        693.7
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 14600. Ligne 31. Versement net des suppléments fédéraux. Case 21 du feuillet T4A(OAS).",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:14600:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:14600:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:14600:356.1:683.7:378.91:693.7",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:393.0:695.25:462.0:707.24",
+      "candidate_label_text": "= + 14700 14600 Versement net des suppléments fédéraux (case 21 du feuillet T4A(OAS)) Additionnez les lignes 29 à 31 (lisez la ligne 25000 à l'étape 4). Ligne 28 plus ligne 32",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        393.0,
+        695.25,
+        462.0,
+        707.24
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "14700",
+      "printed_identifier_bbox": [
+        356.1,
+        697.23,
+        378.91,
+        707.23
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 14700. Additionnez les lignes 29 à 31. Lisez la ligne 25000 à l'étape 4.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:14700:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:14700:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:14700:356.1:697.23:378.91:707.23",
+      "writable": false
+    },
+    {
+      "candidate_id": "p2:cell:501.0:708.74:570.0:720.74",
+      "candidate_label_text": "= + 15000 Ż Revenu total = 14700 Additionnez les lignes 29 à 31 (lisez la ligne 25000 à l'étape 4).",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        501.0,
+        708.74,
+        570.0,
+        720.74
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 2,
+      "pairing_status": "review_required",
+      "printed_identifier": "15000",
+      "printed_identifier_bbox": [
+        464.1,
+        710.7,
+        486.91,
+        720.7
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 15000. Ligne 33. Revenu total. Ligne 28 plus ligne 32.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:15000:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:15000:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p2:identifier:15000:464.1:710.7:486.91:720.7",
+      "writable": false
+    },
+    {
+      "candidate_id": "p3:cell:273.01:78.0:354.01:90.0",
+      "candidate_label_text": "20600 feuillets T4 et case 034 de tous les feuillets T4A) Facteur d'équivalence (case 52 de tous les",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        273.01,
+        78.0,
+        354.01,
+        90.0
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 3,
+      "pairing_status": "review_required",
+      "printed_identifier": "20600",
+      "printed_identifier_bbox": [
+        248.11,
+        79.96,
+        270.91,
+        89.96
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 20600. Facteur d'équivalence. Case 52 de tous les feuillets T4 et case 034 de tous les feuillets T4A.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:20600:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:20600:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p3:identifier:20600:248.11:79.96:270.91:89.96",
+      "writable": false
+    },
+    {
+      "candidate_id": "p3:cell:393.01:117.0:462.01:129.0",
+      "candidate_label_text": "+ + 20800 20700 les reçus) (case 20 de tous les feuillets T4 et case 032 de tous les feuillets T4A) les reçus) joignez joignez Déduction au titre du CELIAPP (remplissez l'annexe 15 et Déduction pour REER (remplissez l'annexe 7 et",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        393.01,
+        117.0,
+        462.01,
+        129.0
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 3,
+      "pairing_status": "review_required",
+      "printed_identifier": "20800",
+      "printed_identifier_bbox": [
+        356.11,
+        118.96,
+        378.91,
+        128.96
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 20800. Ligne 36. Déduction pour régime enregistré d'épargne-retraite. Remplissez l'annexe 7 et joignez les reçus.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:20800:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:20800:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p3:identifier:20800:356.11:118.96:378.91:128.96",
+      "writable": false
+    },
+    {
+      "candidate_id": "p3:cell:393.01:130.5:462.01:142.5",
+      "candidate_label_text": "+ + 20805 20800 les reçus) les reçus) joignez Déduction au titre du CELIAPP (remplissez l'annexe 15 et joignez Déduction pour REER (remplissez l'annexe 7 et",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        393.01,
+        130.5,
+        462.01,
+        142.5
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 3,
+      "pairing_status": "review_required",
+      "printed_identifier": "20805",
+      "printed_identifier_bbox": [
+        356.11,
+        132.46,
+        378.91,
+        142.46
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 20805. Ligne 37. Déduction au titre du compte d'épargne libre d'impôt pour l'achat d'une première propriété. Remplissez l'annexe 15 et joignez les reçus.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:20805:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:20805:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p3:identifier:20805:356.11:132.46:378.91:142.46",
+      "writable": false
+    },
+    {
+      "candidate_id": "p3:cell:273.01:156.0:354.01:168.0",
+      "candidate_label_text": "20810 (montant selon vos reçus de cotisations RPAC) employeur Cotisations de l'",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        273.01,
+        156.0,
+        354.01,
+        168.0
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 3,
+      "pairing_status": "review_required",
+      "printed_identifier": "20810",
+      "printed_identifier_bbox": [
+        248.11,
+        157.96,
+        270.91,
+        167.96
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 20810. Cotisations de l'employeur au régime de pension agréé collectif. Montant selon vos reçus de cotisations au régime de pension agréé collectif.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:20810:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:20810:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p3:identifier:20810:248.11:157.96:270.91:167.96",
+      "writable": false
+    },
+    {
+      "candidate_id": "p3:cell:393.01:246.0:462.01:258.0",
+      "candidate_label_text": "+ + 21400 21300 Frais de garde d'enfants (remplissez le formulaire T778)",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        393.01,
+        246.0,
+        462.01,
+        258.0
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 3,
+      "pairing_status": "review_required",
+      "printed_identifier": "21400",
+      "printed_identifier_bbox": [
+        356.11,
+        247.96,
+        378.91,
+        257.96
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 21400. Ligne 41. Frais de garde d'enfants. Remplissez le formulaire T778.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:21400:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:21400:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p3:identifier:21400:356.11:247.96:378.91:257.96",
+      "writable": false
+    },
+    {
+      "candidate_id": "p3:cell:165.4:298.5:246.4:310.5",
+      "candidate_label_text": "21699 Brute",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        165.4,
+        298.5,
+        246.4,
+        310.5
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 3,
+      "pairing_status": "review_required",
+      "printed_identifier": "21699",
+      "printed_identifier_bbox": [
+        140.5,
+        300.46,
+        163.3,
+        310.46
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 21699. Perte au titre d'un placement d'entreprise. Consultez le guide T4037. Brute.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:21699:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:21699:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p3:identifier:21699:140.5:300.46:163.3:310.46",
+      "writable": false
+    },
+    {
+      "candidate_id": "p3:cell:393.0:298.5:462.0:310.5",
+      "candidate_label_text": "+ + 21700 Déduction admissible Perte au titre d'un placement d'entreprise (consultez le guide T4037) Frais de déménagement (remplissez le formulaire T1-M) 21699",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        393.0,
+        298.5,
+        462.0,
+        310.5
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 3,
+      "pairing_status": "review_required",
+      "printed_identifier": "21700",
+      "printed_identifier_bbox": [
+        355.99,
+        300.46,
+        378.79,
+        310.46
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 21700. Ligne 43. Perte au titre d'un placement d'entreprise. Consultez le guide T4037. Déduction admissible.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:21700:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:21700:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p3:identifier:21700:355.99:300.46:378.79:310.46",
+      "writable": false
+    },
+    {
+      "candidate_id": "p3:cell:393.01:312.26:462.01:324.26",
+      "candidate_label_text": "+ + 21900 21700 ) Déduction admissible canada.ca/impots-pension-alimentaire Frais de déménagement (remplissez le formulaire T1-M) Pension alimentaire payée (allez à 21699",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        393.01,
+        312.26,
+        462.01,
+        324.26
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 3,
+      "pairing_status": "review_required",
+      "printed_identifier": "21900",
+      "printed_identifier_bbox": [
+        356.11,
+        314.22,
+        378.91,
+        324.22
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 21900. Ligne 44. Frais de déménagement. Remplissez le formulaire T1-M.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:21900:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:21900:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p3:identifier:21900:356.11:314.22:378.91:324.22",
+      "writable": false
+    },
+    {
+      "candidate_id": "p3:cell:165.01:337.76:246.01:349.76",
+      "candidate_label_text": "21999 Total",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        165.01,
+        337.76,
+        246.01,
+        349.76
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 3,
+      "pairing_status": "review_required",
+      "printed_identifier": "21999",
+      "printed_identifier_bbox": [
+        140.11,
+        339.72,
+        162.91,
+        349.72
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 21999. Pension alimentaire payée. Allez à canada.ca/impots-pension-alimentaire. Total.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:21999:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:21999:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p3:identifier:21999:140.11:339.72:162.91:349.72",
+      "writable": false
+    },
+    {
+      "candidate_id": "p3:cell:393.01:451.76:462.01:463.76",
+      "candidate_label_text": "+ + + 22400 22215 (maximum 1 074,00 $) Frais d'exploration et d'aménagement (remplissez le formulaire T1229) Autres dépenses d'emploi (consultez le guide T4044) le formulaire RC381, selon le cas)",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        393.01,
+        451.76,
+        462.01,
+        463.76
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 3,
+      "pairing_status": "review_required",
+      "printed_identifier": "22400",
+      "printed_identifier_bbox": [
+        356.11,
+        453.72,
+        378.91,
+        463.72
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 22400. Ligne 49. Frais d'exploration et d'aménagement. Remplissez le formulaire T1229.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:22400:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:22400:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p3:identifier:22400:356.11:453.72:378.91:463.72",
+      "writable": false
+    },
+    {
+      "candidate_id": "p3:cell:393.01:465.26:462.01:477.26",
+      "candidate_label_text": "+ + 22900 22400 Frais d'exploration et d'aménagement (remplissez le formulaire T1229) Autres dépenses d'emploi (consultez le guide T4044)",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        393.01,
+        465.26,
+        462.01,
+        477.26
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 3,
+      "pairing_status": "review_required",
+      "printed_identifier": "22900",
+      "printed_identifier_bbox": [
+        356.11,
+        467.22,
+        378.91,
+        477.22
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 22900. Ligne 50. Autres dépenses d'emploi. Consultez le guide T4044.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:22900:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:22900:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p3:identifier:22900:356.11:467.22:378.91:477.22",
+      "writable": false
+    },
+    {
+      "candidate_id": "p3:cell:393.01:504.26:462.01:516.26",
+      "candidate_label_text": "+ = + 23200 23100 (remplissez le formulaire T1223) (précisez) : Additionnez les lignes 35 à 52. Autres déductions",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        393.01,
+        504.26,
+        462.01,
+        516.26
+      ],
+      "crosswalk_status": "ambiguous",
+      "page_index": 3,
+      "pairing_status": "review_required",
+      "printed_identifier": "23200",
+      "printed_identifier_bbox": [
+        356.11,
+        506.22,
+        378.91,
+        516.22
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 23200. Ligne 52. Autres déductions.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:23200:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:23200:0:decimal",
+          "value_type": "decimal"
+        },
+        {
+          "description": "Ligne 23200. Autres déductions. Précisez.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:23200:0:text",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:23200:0:text",
+          "value_type": "text"
+        }
+      ],
+      "suggestion_id": "p3:identifier:23200:356.11:506.22:378.91:516.22",
+      "writable": false
+    },
+    {
+      "candidate_id": "p3:cell:393.0:517.76:462.0:529.76",
+      "candidate_label_text": "= + 23300 23200 Ligne 34 moins ligne 53 (si négatif, indiquez entre parenthèses) Additionnez les lignes 35 à 52. Autres déductions",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        393.0,
+        517.76,
+        462.0,
+        529.76
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 3,
+      "pairing_status": "review_required",
+      "printed_identifier": "23300",
+      "printed_identifier_bbox": [
+        356.1,
+        519.75,
+        378.91,
+        529.75
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 23300. Additionnez les lignes 35 à 52.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:23300:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:23300:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p3:identifier:23300:356.1:519.75:378.91:529.75",
+      "writable": false
+    },
+    {
+      "candidate_id": "p3:cell:501.0:531.26:570.0:543.26",
+      "candidate_label_text": "= – 23400 Ż Revenu net avant rajustements = 23300 Ligne 34 moins ligne 53 (si négatif, indiquez entre parenthèses)",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        501.0,
+        531.26,
+        570.0,
+        543.26
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 3,
+      "pairing_status": "review_required",
+      "printed_identifier": "23400",
+      "printed_identifier_bbox": [
+        464.1,
+        533.25,
+        486.91,
+        543.25
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 23400. Ligne 54. Revenu net avant rajustements. Ligne 34 moins ligne 53. Si négatif, indiquez entre parenthèses.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:23400:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:23400:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p3:identifier:23400:464.1:533.25:486.91:543.25",
+      "writable": false
+    },
+    {
+      "candidate_id": "p4:cell:393.0:142.01:462.0:154.01",
+      "candidate_label_text": "+ + + 25100 25000 sinon, utilisez la feuille de travail fédérale) Pertes autres que des pertes en capital d'autres années Pertes comme commanditaire d'autres années inscrit de montant à la ligne 14600;",
+      "candidate_value_type_guess": "integer",
+      "cell_bbox": [
+        393.0,
+        142.01,
+        462.0,
+        154.01
+      ],
+      "crosswalk_status": "type_conflict_requires_review",
+      "page_index": 4,
+      "pairing_status": "review_required",
+      "printed_identifier": "25100",
+      "printed_identifier_bbox": [
+        356.1,
+        143.97,
+        378.91,
+        153.97
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 25100. Ligne 61. Pertes comme commanditaire d'autres années.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:25100:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:25100:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p4:identifier:25100:356.1:143.97:378.91:153.97",
+      "writable": false
+    },
+    {
+      "candidate_id": "p4:cell:393.0:155.51:462.0:167.51",
+      "candidate_label_text": "+ + + 25200 25100 Pertes autres que des pertes en capital d'autres années Pertes comme commanditaire d'autres années Pertes en capital nettes d'autres années",
+      "candidate_value_type_guess": "integer",
+      "cell_bbox": [
+        393.0,
+        155.51,
+        462.0,
+        167.51
+      ],
+      "crosswalk_status": "type_conflict_requires_review",
+      "page_index": 4,
+      "pairing_status": "review_required",
+      "printed_identifier": "25200",
+      "printed_identifier_bbox": [
+        356.1,
+        157.47,
+        378.91,
+        167.47
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 25200. Ligne 62. Pertes autres que des pertes en capital d'autres années.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:25200:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:25200:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p4:identifier:25200:356.1:157.47:378.91:167.47",
+      "writable": false
+    },
+    {
+      "candidate_id": "p4:cell:393.0:169.01:462.0:181.01",
+      "candidate_label_text": "+ + 25300 25200 Pertes autres que des pertes en capital d'autres années Pertes en capital nettes d'autres années",
+      "candidate_value_type_guess": "integer",
+      "cell_bbox": [
+        393.0,
+        169.01,
+        462.0,
+        181.01
+      ],
+      "crosswalk_status": "type_conflict_requires_review",
+      "page_index": 4,
+      "pairing_status": "review_required",
+      "printed_identifier": "25300",
+      "printed_identifier_bbox": [
+        356.1,
+        170.97,
+        378.91,
+        180.97
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 25300. Ligne 63. Pertes en capital nettes d'autres années.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:25300:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:25300:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p4:identifier:25300:356.1:170.97:378.91:180.97",
+      "writable": false
+    },
+    {
+      "candidate_id": "p4:cell:393.0:208.75:462.0:220.75",
+      "candidate_label_text": "+ + + 25400 25395 Déductions pour les habitants de régions éloignées (remplissez le formulaire T2222) Déduction pour gains en capital (remplissez le formulaire T657)",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        393.0,
+        208.75,
+        462.0,
+        220.75
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 4,
+      "pairing_status": "review_required",
+      "printed_identifier": "25400",
+      "printed_identifier_bbox": [
+        356.1,
+        210.71,
+        378.91,
+        220.71
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 25400. Ligne 65. Déduction pour gains en capital. Remplissez le formulaire T657.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:25400:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:25400:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p4:identifier:25400:356.1:210.71:378.91:220.71",
+      "writable": false
+    },
+    {
+      "candidate_id": "p4:cell:393.0:221.87:462.0:233.87",
+      "candidate_label_text": "+ + + 25500 25400 Déductions pour les habitants de régions éloignées (remplissez le formulaire T2222) Déduction pour gains en capital (remplissez le formulaire T657) (précisez) : Déductions supplémentaires",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        393.0,
+        221.87,
+        462.0,
+        233.87
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 4,
+      "pairing_status": "review_required",
+      "printed_identifier": "25500",
+      "printed_identifier_bbox": [
+        356.1,
+        223.92,
+        378.91,
+        233.92
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 25500. Ligne 66. Déductions pour les habitants de régions éloignées. Remplissez le formulaire T2222.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:25500:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:25500:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p4:identifier:25500:356.1:223.92:378.91:233.92",
+      "writable": false
+    },
+    {
+      "candidate_id": "p4:cell:393.0:235.47:462.0:247.47",
+      "candidate_label_text": "+ + = 25600 25500 Déductions pour les habitants de régions éloignées (remplissez le formulaire T2222) (précisez) : Additionnez les lignes 58 à 67. Déductions supplémentaires",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        393.0,
+        235.47,
+        462.0,
+        247.47
+      ],
+      "crosswalk_status": "ambiguous",
+      "page_index": 4,
+      "pairing_status": "review_required",
+      "printed_identifier": "25600",
+      "printed_identifier_bbox": [
+        356.1,
+        237.43,
+        378.91,
+        247.43
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 25600. Ligne 67. Déductions supplémentaires.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:25600:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:25600:0:decimal",
+          "value_type": "decimal"
+        },
+        {
+          "description": "Ligne 25600. Déductions supplémentaires. Précisez.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:25600:0:text",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:25600:0:text",
+          "value_type": "text"
+        }
+      ],
+      "suggestion_id": "p4:identifier:25600:356.1:237.43:378.91:247.43",
+      "writable": false
+    },
+    {
+      "candidate_id": "p4:cell:392.98:249.23:461.98:261.22",
+      "candidate_label_text": "= + 25700 25600 Ligne 57 moins ligne 68 (si négatif, inscrivez « 0 ») Additionnez les lignes 58 à 67. Déductions supplémentaires",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        392.98,
+        249.23,
+        461.98,
+        261.22
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 4,
+      "pairing_status": "review_required",
+      "printed_identifier": "25700",
+      "printed_identifier_bbox": [
+        356.08,
+        251.21,
+        378.89,
+        261.21
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 25700. Additionnez les lignes 58 à 67.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:25700:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:25700:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p4:identifier:25700:356.08:251.21:378.89:261.21",
+      "writable": false
+    },
+    {
+      "candidate_id": "p4:cell:141.0:366.05:222.0:378.05",
+      "candidate_label_text": "Montant de la ligne 26000",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        141.0,
+        366.05,
+        222.0,
+        378.05
+      ],
+      "crosswalk_status": "ambiguous",
+      "page_index": 4,
+      "pairing_status": "review_required",
+      "printed_identifier": "26000",
+      "printed_identifier_bbox": [
+        102.54,
+        368.03,
+        127.56,
+        377.03
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 26000. Ligne 69. Revenu imposable. Ligne 57 moins ligne 68. Si négatif, inscrivez 0.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:26000:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:26000:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p4:identifier:26000:102.54:368.03:127.56:377.03",
+      "writable": false
+    },
+    {
+      "candidate_id": "p4:cell:501.0:263.23:570.0:275.23",
+      "candidate_label_text": "= – 26000 Ż Revenu imposable = 25700 Ligne 57 moins ligne 68 (si négatif, inscrivez « 0 »)",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        501.0,
+        263.23,
+        570.0,
+        275.23
+      ],
+      "crosswalk_status": "ambiguous",
+      "page_index": 4,
+      "pairing_status": "review_required",
+      "printed_identifier": "26000",
+      "printed_identifier_bbox": [
+        464.1,
+        265.19,
+        486.91,
+        275.19
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 26000. Ligne 69. Revenu imposable. Ligne 57 moins ligne 68. Si négatif, inscrivez 0.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:26000:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:26000:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p4:identifier:26000:464.1:265.19:486.91:275.19",
+      "writable": false
+    },
+    {
+      "candidate_id": "p4:cell:501.0:578.16:570.0:590.16",
+      "candidate_label_text": "+ + + 30300 30100 (maximum 9 028 $) Montant pour une personne à charge admissible (remplissez l'annexe 5) Montant pour époux ou conjoint de fait (remplissez l'annexe 5) (utilisez la feuille de travail fédérale)",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        501.0,
+        578.16,
+        570.0,
+        590.16
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 4,
+      "pairing_status": "review_required",
+      "printed_identifier": "30300",
+      "printed_identifier_bbox": [
+        464.1,
+        580.12,
+        486.91,
+        590.12
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 30300. Ligne 79. Montant pour époux ou conjoint de fait. Remplissez l'annexe 5.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:30300:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:30300:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p4:identifier:30300:464.1:580.12:486.91:590.12",
+      "writable": false
+    },
+    {
+      "candidate_id": "p4:cell:501.0:591.66:570.0:603.66",
+      "candidate_label_text": "+ + 30400 30300 Montant pour une personne à charge admissible (remplissez l'annexe 5) Montant pour époux ou conjoint de fait (remplissez l'annexe 5)",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        501.0,
+        591.66,
+        570.0,
+        603.66
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 4,
+      "pairing_status": "review_required",
+      "printed_identifier": "30400",
+      "printed_identifier_bbox": [
+        464.1,
+        593.62,
+        486.91,
+        603.62
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 30400. Ligne 80. Montant pour une personne à charge admissible. Remplissez l'annexe 5.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:30400:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:30400:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p4:identifier:30400:464.1:593.62:486.91:603.62",
+      "writable": false
+    },
+    {
+      "candidate_id": "p4:cell:354.0:668.26:381.0:679.54",
+      "candidate_label_text": "30499 Nombre d'enfants pour qui vous demandez ce montant",
+      "candidate_value_type_guess": "integer",
+      "cell_bbox": [
+        354.0,
+        668.26,
+        381.0,
+        679.54
+      ],
+      "crosswalk_status": "type_conflict_requires_review",
+      "page_index": 4,
+      "pairing_status": "review_required",
+      "printed_identifier": "30499",
+      "printed_identifier_bbox": [
+        329.1,
+        670.21,
+        351.91,
+        680.21
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 30499. Nombre d'enfants pour qui vous demandez ce montant.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:30499:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:30499:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p4:identifier:30499:329.1:670.21:351.91:680.21",
+      "writable": false
+    },
+    {
+      "candidate_id": "p5:cell:147.0:466.74:228.0:478.74",
+      "candidate_label_text": "Montant de la ligne 23600 Inscrivez le montant",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        147.0,
+        466.74,
+        228.0,
+        478.74
+      ],
+      "crosswalk_status": "ambiguous",
+      "page_index": 5,
+      "pairing_status": "review_required",
+      "printed_identifier": "23600",
+      "printed_identifier_bbox": [
+        111.27,
+        467.72,
+        139.07,
+        477.72
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Renseignements sur votre époux ou conjoint de fait. Revenu net de la ligne 23600 de sa déclaration pour demander certains crédits ou le montant qu'il aurait inscrit s'il avait rempli une déclaration, même si le montant est de 0.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:23600:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:23600:0:decimal",
+          "value_type": "decimal"
+        },
+        {
+          "description": "Ligne 23600. Ligne 56. Revenu net. Ligne 54 moins ligne 55. Si négatif, inscrivez 0. Si négatif, vous pourriez avoir une perte autre qu'en capital, consultez le formulaire T1A et le montant négatif devra être utilisé pour certains calculs. Allez à canada.ca/ligne-23600.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 1,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:23600:1:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:23600:1:decimal",
+          "value_type": "decimal"
+        },
+        {
+          "description": "Montant de la ligne 23600.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 2,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:23600:2:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:23600:2:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p5:identifier:23600:111.27:467.72:139.07:477.72",
+      "writable": false
+    },
+    {
+      "candidate_id": "p5:cell:381.0:73.5:462.0:85.5",
+      "candidate_label_text": "30800 pour le revenu d'un travail indépendant et pour d'autres gains pour les revenus d'emploi",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        381.0,
+        73.5,
+        462.0,
+        85.5
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 5,
+      "pairing_status": "review_required",
+      "printed_identifier": "30800",
+      "printed_identifier_bbox": [
+        356.1,
+        75.46,
+        378.91,
+        85.46
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 30800. Ligne 86. Cotisations de base au Régime de pensions du Canada ou au Régime de rentes du Québec pour les revenus d'emploi. Remplissez l'annexe 8 ou le formulaire RC381, selon le cas.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:30800:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:30800:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p5:identifier:30800:356.1:75.46:378.91:85.46",
+      "writable": false
+    },
+    {
+      "candidate_id": "p5:cell:393.0:87.0:462.0:99.0",
+      "candidate_label_text": "+ 31000 30800 pour le revenu d'un travail indépendant et pour d'autres gains Cotisations à l'assurance-emploi : pour les revenus d'emploi",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        393.0,
+        87.0,
+        462.0,
+        99.0
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 5,
+      "pairing_status": "review_required",
+      "printed_identifier": "31000",
+      "printed_identifier_bbox": [
+        356.1,
+        88.96,
+        378.91,
+        98.96
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 31000. Ligne 87. Cotisations de base au Régime de pensions du Canada ou au Régime de rentes du Québec pour le revenu d'un travail indépendant et pour d'autres gains. Remplissez l'annexe 8 ou le formulaire RC381, selon le cas.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:31000:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:31000:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p5:identifier:31000:356.1:88.96:378.91:98.96",
+      "writable": false
+    },
+    {
+      "candidate_id": "p5:cell:393.0:163.5:462.0:175.5",
+      "candidate_label_text": "+ + + 31220 31217 Montant pour les volontaires en recherche et sauvetage (MVRS) Montant pour les pompiers volontaires (MPV) gains admissibles (remplissez l'annexe 13)",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        393.0,
+        163.5,
+        462.0,
+        175.5
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 5,
+      "pairing_status": "review_required",
+      "printed_identifier": "31220",
+      "printed_identifier_bbox": [
+        356.1,
+        165.46,
+        378.91,
+        175.46
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 31220. Ligne 90. Montant pour les pompiers volontaires.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:31220:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:31220:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p5:identifier:31220:356.1:165.46:378.91:175.46",
+      "writable": false
+    },
+    {
+      "candidate_id": "p5:cell:393.0:177.0:462.0:189.0",
+      "candidate_label_text": "+ + 31240 31220 Montant pour les volontaires en recherche et sauvetage (MVRS) Montant pour les pompiers volontaires (MPV)",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        393.0,
+        177.0,
+        462.0,
+        189.0
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 5,
+      "pairing_status": "review_required",
+      "printed_identifier": "31240",
+      "printed_identifier_bbox": [
+        356.1,
+        178.96,
+        378.91,
+        188.96
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 31240. Ligne 91. Montant pour les volontaires en recherche et sauvetage.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:31240:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:31240:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p5:identifier:31240:356.1:178.96:378.91:188.96",
+      "writable": false
+    },
+    {
+      "candidate_id": "p5:cell:393.0:216.0:462.0:228.0",
+      "candidate_label_text": "+ + 31270 31260 (maximum 10 000 $) ligne 1 plus ligne 2. ou : 1 471 $ Montant pour l'achat d'une habitation le moins élevé Inscrivez le montant",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        393.0,
+        216.0,
+        462.0,
+        228.0
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 5,
+      "pairing_status": "review_required",
+      "printed_identifier": "31270",
+      "printed_identifier_bbox": [
+        356.1,
+        217.96,
+        378.91,
+        227.96
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 31270. Ligne 93. Montant pour l'achat d'une habitation. Maximum 10 000 $.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:31270:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:31270:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p5:identifier:31270:356.1:217.96:378.91:227.96",
+      "writable": false
+    },
+    {
+      "candidate_id": "p5:cell:393.0:255.0:462.0:267.0",
+      "candidate_label_text": "+ = + 31300 31285 (maximum 20 000 $) (utilisez la feuille de travail fédérale) Additionnez les lignes 86 à 95. Frais d'adoption",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        393.0,
+        255.0,
+        462.0,
+        267.0
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 5,
+      "pairing_status": "review_required",
+      "printed_identifier": "31300",
+      "printed_identifier_bbox": [
+        356.1,
+        256.96,
+        378.91,
+        266.96
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 31300. Ligne 95. Frais d'adoption.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:31300:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:31300:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p5:identifier:31300:356.1:256.96:378.91:266.96",
+      "writable": false
+    },
+    {
+      "candidate_id": "p5:cell:501.0:282.24:570.0:294.23",
+      "candidate_label_text": "+ = + 31400 Ż (maximum 2 000 $) = Montant pour revenu de pension (utilisez la feuille de travail fédérale)",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        501.0,
+        282.24,
+        570.0,
+        294.23
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 5,
+      "pairing_status": "review_required",
+      "printed_identifier": "31400",
+      "printed_identifier_bbox": [
+        464.1,
+        284.19,
+        486.91,
+        294.19
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 31400. Ligne 97. Montant pour revenu de pension. Utilisez la feuille de travail fédérale. Maximum 2 000 $.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:31400:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:31400:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p5:identifier:31400:464.1:284.19:486.91:294.19",
+      "writable": false
+    },
+    {
+      "candidate_id": "p5:cell:501.0:373.74:570.0:385.74",
+      "candidate_label_text": "+ + = 31900 ) canada.ca/impots-etudiants Vos frais de scolarité fédéraux (remplissez l'annexe 11) Intérêts payés sur vos prêts étudiants (allez à",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        501.0,
+        373.74,
+        570.0,
+        385.74
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 5,
+      "pairing_status": "review_required",
+      "printed_identifier": "31900",
+      "printed_identifier_bbox": [
+        464.1,
+        375.69,
+        486.91,
+        385.69
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 31900. Ligne 102. Intérêts payés sur vos prêts étudiants. Allez à canada.ca/impots-etudiants.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:31900:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:31900:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p5:identifier:31900:464.1:375.69:486.91:385.69",
+      "writable": false
+    },
+    {
+      "candidate_id": "p5:cell:501.0:387.24:570.0:399.23",
+      "candidate_label_text": "+ + + 32300 31900 ) canada.ca/impots-etudiants Frais de scolarité transférés d'un enfant ou d'un petit-enfant Vos frais de scolarité fédéraux (remplissez l'annexe 11) Intérêts payés sur vos prêts étudiants (allez à",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        501.0,
+        387.24,
+        570.0,
+        399.23
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 5,
+      "pairing_status": "review_required",
+      "printed_identifier": "32300",
+      "printed_identifier_bbox": [
+        464.1,
+        389.19,
+        486.91,
+        399.19
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 32300. Ligne 103. Vos frais de scolarité fédéraux. Remplissez l'annexe 11.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:32300:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:32300:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p5:identifier:32300:464.1:389.19:486.91:399.19",
+      "writable": false
+    },
+    {
+      "candidate_id": "p5:cell:501.0:400.74:570.0:412.74",
+      "candidate_label_text": "+ + + 32400 32300 Montants transférés de votre époux ou conjoint de fait (remplissez l'annexe 2) Frais de scolarité transférés d'un enfant ou d'un petit-enfant Vos frais de scolarité fédéraux (remplissez l'annexe 11)",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        501.0,
+        400.74,
+        570.0,
+        412.74
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 5,
+      "pairing_status": "review_required",
+      "printed_identifier": "32400",
+      "printed_identifier_bbox": [
+        464.1,
+        402.69,
+        486.91,
+        412.69
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 32400. Ligne 104. Frais de scolarité transférés d'un enfant ou d'un petit-enfant.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:32400:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:32400:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p5:identifier:32400:464.1:402.69:486.91:412.69",
+      "writable": false
+    },
+    {
+      "candidate_id": "p5:cell:501.0:414.24:570.0:426.23",
+      "candidate_label_text": "+ = + 32600 32400 Montants transférés de votre époux ou conjoint de fait (remplissez l'annexe 2) Frais de scolarité transférés d'un enfant ou d'un petit-enfant",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        501.0,
+        414.24,
+        570.0,
+        426.23
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 5,
+      "pairing_status": "review_required",
+      "printed_identifier": "32600",
+      "printed_identifier_bbox": [
+        464.1,
+        416.19,
+        486.91,
+        426.19
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 32600. Ligne 105. Montants transférés de votre époux ou conjoint de fait. Remplissez l'annexe 2.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:32600:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:32600:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p5:identifier:32600:464.1:416.19:486.91:426.19",
+      "writable": false
+    },
+    {
+      "candidate_id": "p5:cell:393.0:532.74:462.0:544.73",
+      "candidate_label_text": "= + 33200 33199 (utilisez la feuille de travail fédérale) Ligne 110 plus ligne 111 Ligne 106 plus ligne 112",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        393.0,
+        532.74,
+        462.0,
+        544.73
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 5,
+      "pairing_status": "review_required",
+      "printed_identifier": "33200",
+      "printed_identifier_bbox": [
+        356.1,
+        534.69,
+        378.91,
+        544.69
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 33200. Ligne 110 plus ligne 111.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:33200:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:33200:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p5:identifier:33200:356.1:534.69:378.91:544.69",
+      "writable": false
+    },
+    {
+      "candidate_id": "p5:cell:501.0:546.24:570.0:558.24",
+      "candidate_label_text": "= × + 33500 Ż = 33200 Taux fédéral des crédits d'impôt non remboursables",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        501.0,
+        546.24,
+        570.0,
+        558.24
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 5,
+      "pairing_status": "review_required",
+      "printed_identifier": "33500",
+      "printed_identifier_bbox": [
+        464.1,
+        548.19,
+        486.91,
+        558.19
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 33500. Ligne 113. Ligne 106 plus ligne 112.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:33500:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:33500:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p5:identifier:33500:464.1:548.19:486.91:558.19",
+      "writable": false
+    },
+    {
+      "candidate_id": "p5:cell:501.0:573.24:570.0:585.24",
+      "candidate_label_text": "= + × 33800 Ligne 113 multipliée par le pourcentage de la ligne 114 Taux fédéral des crédits d'impôt non remboursables",
+      "candidate_value_type_guess": "percentage",
+      "cell_bbox": [
+        501.0,
+        573.24,
+        570.0,
+        585.24
+      ],
+      "crosswalk_status": "type_conflict_requires_review",
+      "page_index": 5,
+      "pairing_status": "review_required",
+      "printed_identifier": "33800",
+      "printed_identifier_bbox": [
+        464.1,
+        575.19,
+        486.91,
+        585.19
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 33800. Ligne 115. Ligne 113 multipliée par le pourcentage de la ligne 114.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:33800:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:33800:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p5:identifier:33800:464.1:575.19:486.91:585.19",
+      "writable": false
+    },
+    {
+      "candidate_id": "p5:cell:501.0:586.74:570.0:598.73",
+      "candidate_label_text": "+ = + 34900 33800 Crédit d'impôt compensatoire (utilisez la feuille de travail fédérale) Ligne 113 multipliée par le pourcentage de la ligne 114",
+      "candidate_value_type_guess": "percentage",
+      "cell_bbox": [
+        501.0,
+        586.74,
+        570.0,
+        598.73
+      ],
+      "crosswalk_status": "type_conflict_requires_review",
+      "page_index": 5,
+      "pairing_status": "review_required",
+      "printed_identifier": "34900",
+      "printed_identifier_bbox": [
+        464.1,
+        588.69,
+        486.91,
+        598.69
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 34900. Ligne 116. Dons. Remplissez l'annexe 9.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:34900:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:34900:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p5:identifier:34900:464.1:588.69:486.91:598.69",
+      "writable": false
+    },
+    {
+      "candidate_id": "p5:cell:501.0:600.63:570.0:612.63",
+      "candidate_label_text": "+ = + 34990 34900 Total des crédits d'impôt non remboursables fédéraux Crédit d'impôt compensatoire (utilisez la feuille de travail fédérale)",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        501.0,
+        600.63,
+        570.0,
+        612.63
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 5,
+      "pairing_status": "review_required",
+      "printed_identifier": "34990",
+      "printed_identifier_bbox": [
+        464.1,
+        602.59,
+        486.91,
+        612.59
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 34990. Ligne 117. Crédit d'impôt compensatoire. Utilisez la feuille de travail fédérale.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:34990:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:34990:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p5:identifier:34990:464.1:602.59:486.91:612.59",
+      "writable": false
+    },
+    {
+      "candidate_id": "p5:cell:501.0:614.24:570.0:626.24",
+      "candidate_label_text": "= + 35000 34990 Total des crédits d'impôt non remboursables fédéraux",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        501.0,
+        614.24,
+        570.0,
+        626.24
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 5,
+      "pairing_status": "review_required",
+      "printed_identifier": "35000",
+      "printed_identifier_bbox": [
+        464.1,
+        616.2,
+        486.91,
+        626.2
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 35000. Ligne 118. Total des crédits d'impôt non remboursables fédéraux. Additionnez les lignes 115 à 117.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:35000:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:35000:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p5:identifier:35000:464.1:616.2:486.91:626.2",
+      "writable": false
+    },
+    {
+      "candidate_id": "p6:cell:501.0:75.0:570.0:87.0",
+      "candidate_label_text": "= + 40400 40424 Impôt fédéral sur le revenu fractionné (IRF) (remplissez le formulaire T1206)",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        501.0,
+        75.0,
+        570.0,
+        87.0
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 6,
+      "pairing_status": "review_required",
+      "printed_identifier": "40400",
+      "printed_identifier_bbox": [
+        464.1,
+        76.99,
+        486.91,
+        86.99
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 40400. Ligne 121. Ligne 119 plus ligne 120.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:40400:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:40400:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p6:identifier:40400:464.1:76.99:486.91:86.99",
+      "writable": false
+    },
+    {
+      "candidate_id": "p6:cell:501.0:61.5:570.0:73.5",
+      "candidate_label_text": "+ = 40424 Impôt fédéral sur le revenu fractionné (IRF) (remplissez le formulaire T1206)",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        501.0,
+        61.5,
+        570.0,
+        73.5
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 6,
+      "pairing_status": "review_required",
+      "printed_identifier": "40424",
+      "printed_identifier_bbox": [
+        464.1,
+        63.46,
+        486.91,
+        73.46
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 40424. Ligne 120. Impôt fédéral sur le revenu fractionné. Remplissez le formulaire T1206.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:40424:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:40424:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p6:identifier:40424:464.1:63.46:486.91:73.46",
+      "writable": false
+    },
+    {
+      "candidate_id": "p6:cell:393.0:102.0:462.0:114.0",
+      "candidate_label_text": "+ + 40425 Crédit d'impôt fédéral pour dividendes (utilisez la feuille de travail fédérale) Report d'impôt minimum (remplissez le formulaire T691) Montant de la ligne 35000",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        393.0,
+        102.0,
+        462.0,
+        114.0
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 6,
+      "pairing_status": "review_required",
+      "printed_identifier": "40425",
+      "printed_identifier_bbox": [
+        356.1,
+        103.96,
+        378.91,
+        113.96
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 40425. Ligne 123. Crédit d'impôt fédéral pour dividendes. Utilisez la feuille de travail fédérale.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:40425:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:40425:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p6:identifier:40425:356.1:103.96:378.91:113.96",
+      "writable": false
+    },
+    {
+      "candidate_id": "p6:cell:393.0:115.5:462.0:127.5",
+      "candidate_label_text": "+ = + 40427 40425 Crédit d'impôt fédéral pour dividendes (utilisez la feuille de travail fédérale) Report d'impôt minimum (remplissez le formulaire T691) Additionnez les lignes 122 à 124.",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        393.0,
+        115.5,
+        462.0,
+        127.5
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 6,
+      "pairing_status": "review_required",
+      "printed_identifier": "40427",
+      "printed_identifier_bbox": [
+        356.1,
+        117.46,
+        378.91,
+        127.46
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 40427. Ligne 124. Report d'impôt minimum. Remplissez le formulaire T691.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:40427:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:40427:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p6:identifier:40427:356.1:117.46:378.91:127.46",
+      "writable": false
+    },
+    {
+      "candidate_id": "p6:cell:501.0:183.0:570.0:195.0",
+      "candidate_label_text": "– = = 40500 Crédit fédéral pour impôt étranger (remplissez le formulaire T2209)",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        501.0,
+        183.0,
+        570.0,
+        195.0
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 6,
+      "pairing_status": "review_required",
+      "printed_identifier": "40500",
+      "printed_identifier_bbox": [
+        464.1,
+        184.99,
+        486.91,
+        194.99
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 40500. Ligne 129. Crédit fédéral pour impôt étranger. Remplissez le formulaire T2209.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:40500:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:40500:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p6:identifier:40500:464.1:184.99:486.91:194.99",
+      "writable": false
+    },
+    {
+      "candidate_id": "p6:cell:501.0:250.5:570.0:262.5",
+      "candidate_label_text": "= – 40600 Impôt fédéral Ligne 132 moins ligne 133 (si négatif, inscrivez « 0 ») Crédit d'impôt fédéral sur les opérations forestières",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        501.0,
+        250.5,
+        570.0,
+        262.5
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 6,
+      "pairing_status": "review_required",
+      "printed_identifier": "40600",
+      "printed_identifier_bbox": [
+        464.1,
+        252.46,
+        486.91,
+        262.46
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 40600. Ligne 134. Impôt fédéral. Ligne 132 moins ligne 133. Si négatif, inscrivez 0.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:40600:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:40600:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p6:identifier:40600:464.1:252.46:486.91:262.46",
+      "writable": false
+    },
+    {
+      "candidate_id": "p6:cell:165.0:300.0:246.0:312.0",
+      "candidate_label_text": "40900 les reçus) joignez (",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        165.0,
+        300.0,
+        246.0,
+        312.0
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 6,
+      "pairing_status": "review_required",
+      "printed_identifier": "40900",
+      "printed_identifier_bbox": [
+        140.1,
+        301.96,
+        162.91,
+        311.96
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 40900. Total de vos contributions politiques fédérales. Joignez les reçus.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:40900:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:40900:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p6:identifier:40900:140.1:301.96:162.91:311.96",
+      "writable": false
+    },
+    {
+      "candidate_id": "p6:cell:501.0:412.5:570.0:424.5",
+      "candidate_label_text": "+ + = 41500 41700 Avance de l'allocation canadienne pour les travailleurs (AACT) (remplissez l'annexe 6) Ligne 134 moins ligne 138 (si négatif, inscrivez « 0 »)",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        501.0,
+        412.5,
+        570.0,
+        424.5
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 6,
+      "pairing_status": "review_required",
+      "printed_identifier": "41500",
+      "printed_identifier_bbox": [
+        464.1,
+        414.46,
+        486.91,
+        424.46
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 41500. Ligne 140. Avance de l'allocation canadienne pour les travailleurs. Remplissez l'annexe 6.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:41500:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:41500:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p6:identifier:41500:464.1:414.46:486.91:424.46",
+      "writable": false
+    },
+    {
+      "candidate_id": "p6:cell:393.0:385.5:462.0:397.5",
+      "candidate_label_text": "= + 41600 41400 Crédit admissible Ligne 134 moins ligne 138 (si négatif, inscrivez « 0 ») Additionnez les lignes 135 à 137. 41300 d'une province",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        393.0,
+        385.5,
+        462.0,
+        397.5
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 6,
+      "pairing_status": "review_required",
+      "printed_identifier": "41600",
+      "printed_identifier_bbox": [
+        356.1,
+        387.49,
+        378.91,
+        397.49
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 41600. Additionnez les lignes 135 à 137.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:41600:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:41600:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p6:identifier:41600:356.1:387.49:378.91:397.49",
+      "writable": false
+    },
+    {
+      "candidate_id": "p6:cell:501.0:399.0:570.0:411.0",
+      "candidate_label_text": "= + – 41700 Ż Avance de l'allocation canadienne pour les travailleurs (AACT) (remplissez l'annexe 6) = 41600 Ligne 134 moins ligne 138 (si négatif, inscrivez « 0 »)",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        501.0,
+        399.0,
+        570.0,
+        411.0
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 6,
+      "pairing_status": "review_required",
+      "printed_identifier": "41700",
+      "printed_identifier_bbox": [
+        464.1,
+        400.99,
+        486.91,
+        410.99
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 41700. Ligne 139. Ligne 134 moins ligne 138. Si négatif, inscrivez 0.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:41700:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:41700:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p6:identifier:41700:464.1:400.99:486.91:410.99",
+      "writable": false
+    },
+    {
+      "candidate_id": "p6:cell:501.0:426.0:570.0:438.0",
+      "candidate_label_text": "+ = + 41800 41500 Impôt fédéral net Avance de l'allocation canadienne pour les travailleurs (AACT) (remplissez l'annexe 6)",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        501.0,
+        426.0,
+        570.0,
+        438.0
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 6,
+      "pairing_status": "review_required",
+      "printed_identifier": "41800",
+      "printed_identifier_bbox": [
+        464.1,
+        427.96,
+        486.91,
+        437.96
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 41800. Ligne 141. Impôts spéciaux.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:41800:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:41800:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p6:identifier:41800:464.1:427.96:486.91:437.96",
+      "writable": false
+    },
+    {
+      "candidate_id": "p6:cell:501.0:439.5:570.0:451.5",
+      "candidate_label_text": "= + 42000 41800 Impôt fédéral net",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        501.0,
+        439.5,
+        570.0,
+        451.5
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 6,
+      "pairing_status": "review_required",
+      "printed_identifier": "42000",
+      "printed_identifier_bbox": [
+        464.1,
+        441.49,
+        486.91,
+        451.49
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 42000. Ligne 142. Impôt fédéral net. Additionnez les lignes 139 à 141.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:42000:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:42000:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p6:identifier:42000:464.1:441.49:486.91:451.49",
+      "writable": false
+    },
+    {
+      "candidate_id": "p6:cell:501.0:547.5:570.0:559.5",
+      "candidate_label_text": "+ + 42200 42120 Remboursement des prestations de programmes sociaux (montant de la ligne 23500) gains admissibles (remplissez l'annexe 13)",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        501.0,
+        547.5,
+        570.0,
+        559.5
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 6,
+      "pairing_status": "review_required",
+      "printed_identifier": "42200",
+      "printed_identifier_bbox": [
+        464.1,
+        549.49,
+        486.91,
+        559.49
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 42200. Ligne 146. Remboursement des prestations de programmes sociaux. Montant de la ligne 23500.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:42200:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:42200:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p6:identifier:42200:464.1:549.49:486.91:559.49",
+      "writable": false
+    },
+    {
+      "candidate_id": "p6:cell:501.0:142.5:570.0:154.5",
+      "candidate_label_text": "= + – 42900 Ż Impôt fédéral de base Surtaxe fédérale sur le revenu gagné à l'extérieur du Canada (remplissez le formulaire T2203) = Ligne 121 moins ligne 125 (si négatif, inscrivez « 0 »)",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        501.0,
+        142.5,
+        570.0,
+        154.5
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 6,
+      "pairing_status": "review_required",
+      "printed_identifier": "42900",
+      "printed_identifier_bbox": [
+        464.1,
+        144.49,
+        486.91,
+        154.49
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 42900. Ligne 126. Impôt fédéral de base. Ligne 121 moins ligne 125. Si négatif, inscrivez 0.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:42900:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:42900:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p6:identifier:42900:464.1:144.49:486.91:154.49",
+      "writable": false
+    },
+    {
+      "candidate_id": "p6:cell:501.0:586.5:570.0:598.5",
+      "candidate_label_text": "= + 43500 42800 Total à payer (remplissez et joignez votre formulaire 428 provincial ou territorial même si le résultat est de « 0 »)",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        501.0,
+        586.5,
+        570.0,
+        598.5
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 6,
+      "pairing_status": "review_required",
+      "printed_identifier": "43500",
+      "printed_identifier_bbox": [
+        464.1,
+        588.46,
+        486.91,
+        598.46
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 43500. Ligne 148. Total à payer. Additionnez les lignes 143 à 147.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:43500:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:43500:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p6:identifier:43500:464.1:588.46:486.91:598.46",
+      "writable": false
+    },
+    {
+      "candidate_id": "p7:cell:381.0:63.0:462.0:75.0",
+      "candidate_label_text": "43700 Impôt total retenu (montant total de tous les feuillets canadiens) Inscrivez le montant de la ligne 148 de la page précédente. Abattement du Québec remboursable",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        381.0,
+        63.0,
+        462.0,
+        75.0
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 7,
+      "pairing_status": "review_required",
+      "printed_identifier": "43700",
+      "printed_identifier_bbox": [
+        356.1,
+        64.96,
+        378.91,
+        74.96
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 43700. Ligne 150. Impôt total retenu. Montant total de tous les feuillets canadiens.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:43700:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:43700:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p7:identifier:43700:356.1:64.96:378.91:74.96",
+      "writable": false
+    },
+    {
+      "candidate_id": "p7:cell:393.0:76.5:462.0:88.5",
+      "candidate_label_text": "+ + 44000 43700 Impôt total retenu (montant total de tous les feuillets canadiens) Abattement du Québec remboursable Paiement en trop au RPC ou au RRQ",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        393.0,
+        76.5,
+        462.0,
+        88.5
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 7,
+      "pairing_status": "review_required",
+      "printed_identifier": "44000",
+      "printed_identifier_bbox": [
+        356.1,
+        78.46,
+        378.91,
+        88.46
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 44000. Ligne 151. Abattement du Québec remboursable.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:44000:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:44000:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p7:identifier:44000:356.1:78.46:378.91:88.46",
+      "writable": false
+    },
+    {
+      "candidate_id": "p7:cell:393.0:90.0:462.0:102.0",
+      "candidate_label_text": "+ + + 44800 44000 Paiement en trop d'assurance-emploi (AE) Paiement en trop au RPC ou au RRQ Abattement du Québec remboursable",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        393.0,
+        90.0,
+        462.0,
+        102.0
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 7,
+      "pairing_status": "review_required",
+      "printed_identifier": "44800",
+      "printed_identifier_bbox": [
+        356.1,
+        91.96,
+        378.91,
+        101.96
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 44800. Ligne 152. Paiement en trop au Régime de pension du Canada ou au Régime de rentes du Québec.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:44800:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:44800:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p7:identifier:44800:356.1:91.96:378.91:101.96",
+      "writable": false
+    },
+    {
+      "candidate_id": "p7:cell:393.0:103.5:462.0:115.5",
+      "candidate_label_text": "+ + 45000 44800 Paiement en trop d'assurance-emploi (AE) Paiement en trop au RPC ou au RRQ",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        393.0,
+        103.5,
+        462.0,
+        115.5
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 7,
+      "pairing_status": "review_required",
+      "printed_identifier": "45000",
+      "printed_identifier_bbox": [
+        356.1,
+        105.46,
+        378.91,
+        115.46
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 45000. Ligne 153. Paiement en trop d'assurance-emploi.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:45000:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:45000:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p7:identifier:45000:356.1:105.46:378.91:115.46",
+      "writable": false
+    },
+    {
+      "candidate_id": "p7:cell:393.0:142.5:462.0:154.5",
+      "candidate_label_text": "+ + + 45300 45200 Allocation canadienne pour les travailleurs (ACT) (remplissez l'annexe 6) Crédit canadien pour la formation (CCF) (remplissez l'annexe 11) (utilisez la feuille de travail fédérale)",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        393.0,
+        142.5,
+        462.0,
+        154.5
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 7,
+      "pairing_status": "review_required",
+      "printed_identifier": "45300",
+      "printed_identifier_bbox": [
+        356.1,
+        144.46,
+        378.91,
+        154.46
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 45300. Ligne 155. Allocation canadienne pour les travailleurs. Remplissez l'annexe 6.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:45300:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:45300:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p7:identifier:45300:356.1:144.46:378.91:154.46",
+      "writable": false
+    },
+    {
+      "candidate_id": "p7:cell:393.0:156.0:462.0:168.0",
+      "candidate_label_text": "+ + 45350 45300 Allocation canadienne pour les travailleurs (ACT) (remplissez l'annexe 6) Crédit canadien pour la formation (CCF) (remplissez l'annexe 11)",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        393.0,
+        156.0,
+        462.0,
+        168.0
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 7,
+      "pairing_status": "review_required",
+      "printed_identifier": "45350",
+      "printed_identifier_bbox": [
+        356.1,
+        157.96,
+        378.91,
+        167.96
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 45350. Ligne 156. Crédit canadien pour la formation. Remplissez l’annexe 11.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:45350:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:45350:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p7:identifier:45350:356.1:157.96:378.91:167.96",
+      "writable": false
+    },
+    {
+      "candidate_id": "p7:cell:219.0:295.5:300.0:307.5",
+      "candidate_label_text": "46800 (maximum 1 000 $) Dépenses en fournitures",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        219.0,
+        295.5,
+        300.0,
+        307.5
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 7,
+      "pairing_status": "review_required",
+      "printed_identifier": "46800",
+      "printed_identifier_bbox": [
+        194.1,
+        297.46,
+        216.91,
+        307.46
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 46800. Dépenses en fournitures. Maximum 1 000 $.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:46800:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:46800:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p7:identifier:46800:194.1:297.46:216.91:307.46",
+      "writable": false
+    },
+    {
+      "candidate_id": "p7:cell:393.0:360.67:462.0:372.66",
+      "candidate_label_text": "+ + 47600 47556 par acomptes provisionnels payé",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        393.0,
+        360.67,
+        462.0,
+        372.66
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 7,
+      "pairing_status": "review_required",
+      "printed_identifier": "47600",
+      "printed_identifier_bbox": [
+        356.1,
+        362.62,
+        378.91,
+        372.62
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 47600. Ligne 164. Impôt payé par acomptes provisionnels.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:47600:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:47600:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p7:identifier:47600:356.1:362.62:378.91:372.62",
+      "writable": false
+    },
+    {
+      "candidate_id": "p7:cell:393.0:375.06:462.0:387.06",
+      "candidate_label_text": "+ = + 47900 47600 (remplissez le formulaire 479, s'il y a lieu) Total des crédits Crédits provinciaux ou territoriaux Additionnez les lignes 150 à 165.",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        393.0,
+        375.06,
+        462.0,
+        387.06
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 7,
+      "pairing_status": "review_required",
+      "printed_identifier": "47900",
+      "printed_identifier_bbox": [
+        356.1,
+        377.02,
+        378.91,
+        387.02
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 47900. Ligne 165. Crédits provinciaux ou territoriaux. Remplissez le formulaire 479, s'il y a lieu.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:47900:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:47900:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p7:identifier:47900:356.1:377.02:378.91:387.02",
+      "writable": false
+    },
+    {
+      "candidate_id": "p7:cell:393.0:388.56:462.0:400.56",
+      "candidate_label_text": "= + 48200 47900 Total des crédits Additionnez les lignes 150 à 165.",
+      "candidate_value_type_guess": "decimal",
+      "cell_bbox": [
+        393.0,
+        388.56,
+        462.0,
+        400.56
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 7,
+      "pairing_status": "review_required",
+      "printed_identifier": "48200",
+      "printed_identifier_bbox": [
+        356.1,
+        390.55,
+        378.91,
+        400.55
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 48200. Total des crédits. Additionnez les lignes 150 à 165.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:48200:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:48200:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p7:identifier:48200:356.1:390.55:378.91:400.55",
+      "writable": false
+    },
+    {
+      "candidate_id": "p7:cell:177.0:450.06:258.0:462.06",
+      "candidate_label_text": "48400 Remboursement",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        177.0,
+        450.06,
+        258.0,
+        462.06
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 7,
+      "pairing_status": "review_required",
+      "printed_identifier": "48400",
+      "printed_identifier_bbox": [
+        152.1,
+        452.02,
+        174.91,
+        462.02
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 48400. Remboursement.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:48400:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:48400:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p7:identifier:48400:152.1:452.02:174.91:462.02",
+      "writable": false
+    },
+    {
+      "candidate_id": "p7:cell:453.0:450.06:534.0:462.06",
+      "candidate_label_text": "48500 Solde dû • 48400 Remboursement",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        453.0,
+        450.06,
+        534.0,
+        462.06
+      ],
+      "crosswalk_status": "unique_identifier_match_requires_review",
+      "page_index": 7,
+      "pairing_status": "review_required",
+      "printed_identifier": "48500",
+      "printed_identifier_bbox": [
+        428.1,
+        452.02,
+        450.91,
+        462.02
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 48500. Solde dû.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:48500:0:decimal",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:48500:0:decimal",
+          "value_type": "decimal"
+        }
+      ],
+      "suggestion_id": "p7:identifier:48500:428.1:452.02:450.91:462.02",
+      "writable": false
+    },
+    {
+      "candidate_id": "p7:cell:501.0:729.0:573.0:741.0",
+      "candidate_label_text": "48600 • 48800",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        501.0,
+        729.0,
+        573.0,
+        741.0
+      ],
+      "crosswalk_status": "no_semantic_match",
+      "page_index": 7,
+      "pairing_status": "review_required",
+      "printed_identifier": "48600",
+      "printed_identifier_bbox": [
+        466.21,
+        729.95,
+        496.79,
+        740.95
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [],
+      "suggestion_id": "p7:identifier:48600:466.21:729.95:496.79:740.95",
+      "writable": false
+    },
+    {
+      "candidate_id": "p7:cell:138.0:735.0:156.0:747.0",
+      "candidate_label_text": "48700 N'inscrivez rien ici.",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        138.0,
+        735.0,
+        156.0,
+        747.0
+      ],
+      "crosswalk_status": "no_semantic_match",
+      "page_index": 7,
+      "pairing_status": "review_required",
+      "printed_identifier": "48700",
+      "printed_identifier_bbox": [
+        106.21,
+        736.83,
+        136.79,
+        747.83
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [],
+      "suggestion_id": "p7:identifier:48700:106.21:736.83:136.79:747.83",
+      "writable": false
+    },
+    {
+      "candidate_id": "p7:cell:192.0:735.0:210.0:747.0",
+      "candidate_label_text": "48800 48700 N'inscrivez rien ici.",
+      "candidate_value_type_guess": "unknown",
+      "cell_bbox": [
+        192.0,
+        735.0,
+        210.0,
+        747.0
+      ],
+      "crosswalk_status": "no_semantic_match",
+      "page_index": 7,
+      "pairing_status": "review_required",
+      "printed_identifier": "48800",
+      "printed_identifier_bbox": [
+        160.21,
+        736.83,
+        190.79,
+        747.83
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [],
+      "suggestion_id": "p7:identifier:48800:160.21:736.83:190.79:747.83",
+      "writable": false
+    },
+    {
+      "candidate_id": "p7:cell:486.0:567.06:561.0:579.06",
+      "candidate_label_text": "48900 Numéro de la TED (s'il y en a) : Faire une fausse déclaration constitue une infraction grave.",
+      "candidate_value_type_guess": "integer",
+      "cell_bbox": [
+        486.0,
+        567.06,
+        561.0,
+        579.06
+      ],
+      "crosswalk_status": "type_conflict_requires_review",
+      "page_index": 7,
+      "pairing_status": "review_required",
+      "printed_identifier": "48900",
+      "printed_identifier_bbox": [
+        461.1,
+        569.02,
+        483.91,
+        579.02
+      ],
+      "review_status": "review_required",
+      "semantic_matches": [
+        {
+          "description": "Ligne 48900. Numéro de la transmission électronique des déclarations, s'il y en a. 5 caractères.",
+          "filling_instructions": null,
+          "identifier_kind": "line",
+          "localization_status": "source_label_candidate",
+          "normalization_status": "candidate",
+          "occurrence": 0,
+          "source_artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+          "source_edition_id": "5000-R-2025-select-provinces",
+          "source_field_id": "5000-R:5000-R-2025-select-provinces:line:48900:0:text",
+          "target_field_id_candidate": "5000-R:5000-R-2025-standard-print:line:48900:0:text",
+          "value_type": "text"
+        }
+      ],
+      "suggestion_id": "p7:identifier:48900:461.1:569.02:483.91:579.02",
+      "writable": false
+    }
+  ],
+  "type_conflict_count": 7,
+  "unique_identifier_match_count": 97
+}

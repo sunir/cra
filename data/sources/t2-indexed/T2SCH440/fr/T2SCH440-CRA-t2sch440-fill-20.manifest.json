@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH440-CRA-t2sch440-fill-20",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH440",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch440.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/3acebf8c8c6b672467fdf08fbced80c48c6c3332aa8a89ee1cf7b2c25456f5c8.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "3acebf8c8c6b672467fdf08fbced80c48c6c3332aa8a89ee1cf7b2c25456f5c8",
+      "source_text": "T2SCH440 Crédit d'impôt du Yukon sur les bénéfices de fabrication et de transformation",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch440.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/3acebf8c8c6b672467fdf08fbced80c48c6c3332aa8a89ee1cf7b2c25456f5c8.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "3acebf8c8c6b672467fdf08fbced80c48c6c3332aa8a89ee1cf7b2c25456f5c8",
+      "source_text": "Une feuille de travail pour les sociétés qui ont gagné un revenu imposable et réalisé des bénéfices de fabrication et de transformation au Yukon, pour calculer le crédit.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch440.html"
+    }
+  ],
+  "purpose": "Une feuille de travail pour les sociétés qui ont gagné un revenu imposable et réalisé des bénéfices de fabrication et de transformation au Yukon, pour calculer le crédit.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch440-fill-20f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2017 – PDF à remplir (t2sch440-fill-12-17f.pdf) 2011 – PDF à remplir (t2sch440-fill-11f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch440-fill-20f.pdf)",
+  "role": "schedule",
+  "sha256": "0d4f13c314b081bec918378b48cc0e3440885cf254c110956be73bd4dc218c02",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch440/t2sch440-fill-20f.pdf",
+  "title": "T2SCH440 Crédit d'impôt du Yukon sur les bénéfices de fabrication et de transformation"
+}

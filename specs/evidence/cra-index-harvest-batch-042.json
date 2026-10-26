@@ -1,0 +1,37 @@
+{
+  "batch": "042",
+  "operation": "harvest_cra_form_index",
+  "offline": false,
+  "requested_language_entries": 100,
+  "distinct_forms_processed": 50,
+  "result_status_counts": {
+    "intake_complete": 100
+  },
+  "text_extraction_issues": 0,
+  "ledger_language_entries": 2534,
+  "ledger_distinct_form_ids": 1267,
+  "ledger_status_counts": {
+    "ambiguous_pdf_candidates": 9,
+    "intake_complete": 2471,
+    "no_pdf_link": 54
+  },
+  "form_status_pairs": {
+    "ambiguous_pdf_candidates / ambiguous_pdf_candidates": 4,
+    "ambiguous_pdf_candidates / intake_complete": 1,
+    "intake_complete / intake_complete": 1235,
+    "no_pdf_link / no_pdf_link": 27
+  },
+  "extractor_version_counts": {
+    "3": 1334,
+    "4": 1200
+  },
+  "static_layout_version_counts": {
+    "none": 63,
+    "static-vector-cells-v8": 2471
+  },
+  "index_inventory_language_entries": 2534,
+  "index_inventory_distinct_form_ids": 1267,
+  "semantic_catalog_forms": 183,
+  "previously_unseen_form_ids": 42,
+  "stale_extractor_refresh_form_ids": 8
+}

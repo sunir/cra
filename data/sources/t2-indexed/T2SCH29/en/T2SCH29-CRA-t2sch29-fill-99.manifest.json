@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH29-CRA-t2sch29-fill-99",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH29",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch29.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/2d8fbe182b2da6100798e29a8471d436ec9a6409d0f9aad103e89479569a7f8d.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "2d8fbe182b2da6100798e29a8471d436ec9a6409d0f9aad103e89479569a7f8d",
+      "source_text": "T2SCH29 Payments to Non-Residents",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch29.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/2d8fbe182b2da6100798e29a8471d436ec9a6409d0f9aad103e89479569a7f8d.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "2d8fbe182b2da6100798e29a8471d436ec9a6409d0f9aad103e89479569a7f8d",
+      "source_text": "For corporations to complete for all amounts paid or credited to non-residents.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch29.html"
+    }
+  ],
+  "purpose": "For corporations to complete for all amounts paid or credited to non-residents.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t2sch29-fill-99e.pdf) Previous years: Accessible Fillable PDFs This form is also available for the years listed below: 1998 – (t2sch29-98e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t2sch29-fill-99e.pdf)",
+  "role": "schedule",
+  "sha256": "be7ecaa56cd4492db93e22e296ea104da631f918d508cd0e05aa44c6a49e6ec8",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch29/t2sch29-fill-99e.pdf",
+  "title": "T2SCH29 Payments to Non-Residents"
+}

@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH511-CRA-t2sch511-fill-08",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH511",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch511.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/0fb027321e2677d6a945c6e3914559fc40af7dc51ae5caed49e9ab32c4e98bdd.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "0fb027321e2677d6a945c6e3914559fc40af7dc51ae5caed49e9ab32c4e98bdd",
+      "source_text": "T2SCH511 Impôt minimum des sociétés de l'Ontario - actif total et recettes totales des sociétés associées",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch511.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/0fb027321e2677d6a945c6e3914559fc40af7dc51ae5caed49e9ab32c4e98bdd.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "0fb027321e2677d6a945c6e3914559fc40af7dc51ae5caed49e9ab32c4e98bdd",
+      "source_text": "Une annexe à l'usage d'une société pour déterminer si elle est assujettie à l'impôt minimum des sociétés en déclarant l'actif total et les recettes totales de toute société associée.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch511.html"
+    }
+  ],
+  "purpose": "Une annexe à l'usage d'une société pour déterminer si elle est assujettie à l'impôt minimum des sociétés en déclarant l'actif total et les recettes totales de toute société associée.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch511-fill-08f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch511-fill-08f.pdf)",
+  "role": "schedule",
+  "sha256": "31e51dee7fbd5142a77aab893cf24d9b5eac2af269db877064dd195bbd7c3c02",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch511/t2sch511-fill-08f.pdf",
+  "title": "T2SCH511 Impôt minimum des sociétés de l'Ontario - actif total et recettes totales des sociétés associées"
+}

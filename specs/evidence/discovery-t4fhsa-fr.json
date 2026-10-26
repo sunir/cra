@@ -1,0 +1,60 @@
+{
+  "contract_version": "1",
+  "issues": [
+    "page_purpose_not_extracted"
+  ],
+  "operation": "discover",
+  "page_metadata": {
+    "metadata_status": "source_text_candidate",
+    "purpose_candidate": null,
+    "title_candidate": "T4FHSA État du compte d'épargne libre d'impôt pour l'achat d'une première propriété"
+  },
+  "resources": [
+    {
+      "candidate_form_id": "T4FHSA",
+      "link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t4fhsa-fill-25f.pdf)",
+      "link_text": "télécharger et ouvrir le formulaire PDF à remplir",
+      "resource_kind": "form_landing_page_candidate",
+      "review_status": "discovery_candidate",
+      "section_heading": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t4fhsa.html#instructions"
+    },
+    {
+      "link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t4fhsa-fill-25f.pdf)",
+      "link_text": "PDF à remplir accessibles (t4fhsa-fill-25f.pdf)",
+      "resource_kind": "fillable_pdf_candidate",
+      "review_status": "discovery_candidate",
+      "section_heading": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4fhsa/t4fhsa-fill-25f.pdf"
+    },
+    {
+      "link_context": "Imprimez le formulaire et remplissez-le à la main PDF en caractères standards (t4fhsa-25b.pdf)",
+      "link_text": "PDF en caractères standards (t4fhsa-25b.pdf)",
+      "resource_kind": "standard_print_pdf_candidate",
+      "review_status": "discovery_candidate",
+      "section_heading": "Imprimez le formulaire et remplissez-le à la main",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4fhsa/t4fhsa-25b.pdf"
+    },
+    {
+      "link_context": "Demandez le formulaire en format substitut Vous pouvez commander le formulaire en d'autres formats, comme en fichier audio numérique, en texte électronique, en braille et en gros caractères. Commander des formats substituts pour les personnes handicapées",
+      "link_text": "Commander des formats substituts pour les personnes handicapées",
+      "resource_kind": "related_official_page_candidate",
+      "review_status": "discovery_candidate",
+      "section_heading": "Demandez le formulaire en format substitut",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/aide-formulaires-publications/a-propos-formats-alternatifs-substituts.html"
+    }
+  ],
+  "scope": "one_official_landing_page",
+  "seed": {
+    "acquired_at": "2026-10-09",
+    "artifact_path": "data/artifacts/discovery/c951526434b9df34d023ac7a5cfa8600923a5cccfda0c957403c348e8c49eead.html",
+    "byte_size": 23312,
+    "family": "T1",
+    "form_id": "T4FHSA",
+    "language": "fr",
+    "seed_kind": "form_landing_page",
+    "sha256": "c951526434b9df34d023ac7a5cfa8600923a5cccfda0c957403c348e8c49eead",
+    "url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t4fhsa.html"
+  },
+  "status": "catalogued_review_required"
+}

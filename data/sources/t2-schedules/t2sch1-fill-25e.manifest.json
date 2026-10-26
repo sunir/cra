@@ -1,0 +1,55 @@
+{
+  "form_id": "T2SCH1",
+  "family": "T2",
+  "role": "schedule",
+  "title": "T2SCH1 Net Income (Loss) for Income Tax Purposes",
+  "purpose": "The purpose of this schedule is to provide a reconciliation between the corporation's net income (loss) as reported on the financial statements and its net income (loss) for tax purposes.",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch1.html",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch1/t2sch1-fill-25e.pdf",
+  "language": "en",
+  "edition": "T2SCH1-2025-fillable",
+  "published_date": "2025",
+  "acquired_at": "2026-10-08",
+  "sha256": "d439f64ad3477ed2f6bead8a67f2401942bd881fb3b224222f5a9d93de010514",
+  "localization_sources": [
+    {
+      "metadata_key": "title",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch1.html",
+      "source_sha256": "15947e33ef8f500ef8ebd9f2f19e86d35317885a55c10ea506cb732eff4c76a7",
+      "source_text": "T2SCH1 Net Income (Loss) for Income Tax Purposes",
+      "extraction_method": "landing-page-h1-v1",
+      "artifact_path": "data/sources/discovery/t2-schedules-html/15947e33ef8f500ef8ebd9f2f19e86d35317885a55c10ea506cb732eff4c76a7.html"
+    },
+    {
+      "metadata_key": "purpose",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch1.html",
+      "source_sha256": "15947e33ef8f500ef8ebd9f2f19e86d35317885a55c10ea506cb732eff4c76a7",
+      "source_text": "The purpose of this schedule is to provide a reconciliation between the corporation's net income (loss) as reported on the financial statements and its net income (loss) for tax purposes.",
+      "extraction_method": "landing-page-purpose-v1",
+      "artifact_path": "data/sources/discovery/t2-schedules-html/15947e33ef8f500ef8ebd9f2f19e86d35317885a55c10ea506cb732eff4c76a7.html"
+    }
+  ],
+  "capability_scope": {
+    "scope_id": "T2SCH1-2025-fillable-tax-fields-v1",
+    "semantic_field_count": 145,
+    "writable_field_count": 145,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 145,
+    "unmapped_widget_count": 4,
+    "unclassified_widget_count": 0,
+    "unresolved_xfa_field_count": 10,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_EN",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount",
+      "form1.Page2.PageNumbers.CurrentPage",
+      "form1.Page2.PageNumbers.PageCount",
+      "form1.Page3.PageNumbers.CurrentPage",
+      "form1.Page3.PageNumbers.PageCount",
+      "form1.Page4.PageNumbers.CurrentPage",
+      "form1.Page4.PageNumbers.PageCount",
+      "form1.designer__defaultHyphenation"
+    ]
+  }
+}

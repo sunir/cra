@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cra-forms.local/schemas/command-error.schema.json",
+  "title": "CRA Forms command error",
+  "type": "object",
+  "required": ["contract_version", "operation", "error"],
+  "properties": {
+    "contract_version": {"const": "1"},
+    "operation": {"enum": ["ingest", "describe", "read", "fill"]},
+    "error": {
+      "type": "object",
+      "required": ["code", "message"],
+      "properties": {
+        "code": {"enum": ["INVALID_JSON", "DATABASE_ERROR", "FILE_IO_ERROR", "INVALID_INPUT", "SIGNED_PDF_UNSUPPORTED", "COMMAND_FAILED"]},
+        "message": {"type": "string"},
+        "capability_status": {"const": "signed_pdf_unsupported"},
+        "signature_evidence": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "field_accounting": {
+          "type": "object",
+          "required": ["written", "omitted", "rejected", "unknown", "read_only", "unsupported", "excluded_controls"],
+          "properties": {
+            "written": {"$ref": "#/$defs/field_id_list"},
+            "omitted": {"$ref": "#/$defs/field_id_list"},
+            "rejected": {"$ref": "#/$defs/field_id_list"},
+            "unknown": {"$ref": "#/$defs/field_id_list"},
+            "read_only": {"$ref": "#/$defs/field_id_list"},
+            "unsupported": {"$ref": "#/$defs/field_id_list"},
+            "excluded_controls": {"$ref": "#/$defs/field_id_list"}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"error": {"properties": {"code": {"const": "SIGNED_PDF_UNSUPPORTED"}}}}},
+      "then": {"properties": {"error": {"required": ["capability_status", "signature_evidence"]}}}
+    }
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "field_id_list": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+  }
+}

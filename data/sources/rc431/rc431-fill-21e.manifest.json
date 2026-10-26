@@ -1,0 +1,62 @@
+{
+  "acquired_at": "2026-10-18",
+  "edition": "RC431-2021",
+  "family": "T2",
+  "form_id": "RC431",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/rc431.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/artifacts/discovery/5e62352a4c64fc6e903850a9bd6d8ba37acd2423b45c9825a538e91eaee29cea.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "5e62352a4c64fc6e903850a9bd6d8ba37acd2423b45c9825a538e91eaee29cea",
+      "source_text": "RC431 Request for Re-appropriation of T2 Statute-barred Credits",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/rc431.html"
+    },
+    {
+      "artifact_path": "data/artifacts/discovery/5e62352a4c64fc6e903850a9bd6d8ba37acd2423b45c9825a538e91eaee29cea.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "5e62352a4c64fc6e903850a9bd6d8ba37acd2423b45c9825a538e91eaee29cea",
+      "source_text": "Use this form to request the re-appropriation of T2 statute-barred credits to an established debt.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/rc431.html"
+    }
+  ],
+  "purpose": "Use this form to request the re-appropriation of T2 statute-barred credits to an established debt.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (rc431-fill-21e.pdf) Previous years: Accessible Fillable PDFs This form is also available for the years listed below: 2020 – Fillable PDF (rc431-fill-20e.pdf) 2017 – Fillable PDF (rc431-fill-17e.pdf) 2015 – Fillable PDF (rc431-fill-15e.pdf) 2014 – Fillable PDF (rc431-fill-14e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (rc431-fill-21e.pdf)",
+  "role": "supporting_input",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/rc431/rc431-fill-21e.pdf",
+  "title": "RC431 Request for Re-appropriation of T2 Statute-barred Credits",
+  "sha256": "94f937bb547d63b3335bf09774e5d59cfdb318bc291c79a525fa2336dcb693dd",
+  "capability_scope": {
+    "scope_id": "RC431-2021-mapped-fields-v1",
+    "semantic_field_count": 43,
+    "writable_field_count": 43,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 45,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 5,
+    "unresolved_xfa_field_count": 11,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_widget_reasons": [
+      "action_button_not_tax_data"
+    ],
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_EN",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount",
+      "form1.Page2.PageNumbers.CurrentPage",
+      "form1.Page2.PageNumbers.PageCount",
+      "form1.Page3.PageNumbers.CurrentPage",
+      "form1.Page3.PageNumbers.PageCount",
+      "form1.Page4.PageNumbers.CurrentPage",
+      "form1.Page4.PageNumbers.PageCount",
+      "form1.Page5.PageNumbers.CurrentPage",
+      "form1.Page5.PageNumbers.PageCount"
+    ]
+  }
+}

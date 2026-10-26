@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH15-CRA-t2sch15-fill-13",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH15",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch15.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/157c5db51ffaf8628d5dcda26737971454fd2110f534ad481ef54c2fab3bd7da.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "157c5db51ffaf8628d5dcda26737971454fd2110f534ad481ef54c2fab3bd7da",
+      "source_text": "T2SCH15 Régimes de revenu différé",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch15.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/157c5db51ffaf8628d5dcda26737971454fd2110f534ad481ef54c2fab3bd7da.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "157c5db51ffaf8628d5dcda26737971454fd2110f534ad481ef54c2fab3bd7da",
+      "source_text": "Utilisez cette annexe si la société a déduit les paiements effectués à certains régimes enregistrés. Veuillez vous reporter au formulaire pour plus de détails.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch15.html"
+    }
+  ],
+  "purpose": "Utilisez cette annexe si la société a déduit les paiements effectués à certains régimes enregistrés. Veuillez vous reporter au formulaire pour plus de détails.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch15-fill-13f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2006 – PDF à remplir (t2sch15-fill-06f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch15-fill-13f.pdf)",
+  "role": "schedule",
+  "sha256": "20727f14bd58e1fcbcf04fb8873ff5f722b19f271a136667e4e7ab07f603bae5",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch15/t2sch15-fill-13f.pdf",
+  "title": "T2SCH15 Régimes de revenu différé"
+}

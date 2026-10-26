@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cra-forms.invalid/schemas/ingest-tree-result.schema.json",
+  "title": "Atomic source-tree ingestion result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version", "operation", "status", "artifact_count", "guide_section_count",
+    "xfa_rendered_geometry_report_count", "unmanifested_pdf_aliases", "artifacts",
+    "document_reports", "document_coverage_included", "foreign_key_violations", "integrity_check"
+  ],
+  "properties": {
+    "contract_version": {"const": "2"},
+    "operation": {"const": "ingest_tree"},
+    "status": {"const": "catalogued_review_required"},
+    "artifact_count": {"type": "integer", "minimum": 0},
+    "guide_section_count": {"type": "integer", "minimum": 0},
+    "xfa_rendered_geometry_report_count": {"type": "integer", "minimum": 0},
+    "unmanifested_pdf_aliases": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["path", "sha256", "pinned_by_manifests"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "pinned_by_manifests": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}}
+        }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["manifest", "form_id", "edition_id", "language", "sha256", "status"],
+        "properties": {
+          "manifest": {"type": "string"}, "form_id": {"type": "string"},
+          "edition_id": {"type": "string"}, "language": {"enum": ["en", "fr"]},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "status": {"type": "string"}
+        }
+      }
+    },
+    "document_reports": {"type": "array", "items": {"type": "object"}},
+    "document_coverage_included": {"type": "boolean"},
+    "foreign_key_violations": {"const": 0},
+    "integrity_check": {"const": "ok"}
+  }
+}

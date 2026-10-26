@@ -1,0 +1,131 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH432-CRA-t2sch432-fill-22",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH432",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch432.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/91a7a3c6b0e0e34f1bfaa8994da6691bfdee33a831a4dd690f930e815c215465.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "91a7a3c6b0e0e34f1bfaa8994da6691bfdee33a831a4dd690f930e815c215465",
+      "source_text": "T2SCH432 Additional Certificate Numbers for the British Columbia Clean Buildings Tax Credit (2022 and later tax years)",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch432.html"
+    },
+    {
+      "artifact_path": "data/sources/t2-indexed/T2SCH432/en/T2SCH432-CRA-t2sch432-fill-22.pdf",
+      "extraction_method": "first-page-purpose-sentence-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "62bc2f18f1f6d6f5611cdc01b9d77cc6233609c272e1fd1f5729301cff309287",
+      "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch432/t2sch432-fill-22e.pdf",
+      "source_text": "Use this schedule if you have more than one certificate number for the British Columbia clean buildings tax credit that you can claim for the tax year."
+    }
+  ],
+  "purpose": "Use this schedule if you have more than one certificate number for the British Columbia clean buildings tax credit that you can claim for the tax year.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t2sch432-fill-22e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t2sch432-fill-22e.pdf)",
+  "role": "schedule",
+  "sha256": "62bc2f18f1f6d6f5611cdc01b9d77cc6233609c272e1fd1f5729301cff309287",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch432/t2sch432-fill-22e.pdf",
+  "title": "T2SCH432 Additional Certificate Numbers for the British Columbia Clean Buildings Tax Credit (2022 and later tax years)",
+  "xfa_field_mappings": [
+    {
+      "template_path": "form1.Page1.Info_sf.Info_Nm_Inpt",
+      "value_type": "text",
+      "input_type": "text",
+      "control_type": "textEdit",
+      "format_picture": null,
+      "accessible_label": "Corporation's name.",
+      "pdf_template_path": "form1.Page1.Info_sf.Info_Nm_Inpt",
+      "pdf_field_type": "/Tx",
+      "identifier_kind": "field_key",
+      "binding_mode": "xfa_dataset",
+      "semantic_key": "corporation_name",
+      "description": "Corporation's name."
+    },
+    {
+      "template_path": "form1.Page1.Info_sf.Info_Bn_Inpt",
+      "value_type": "identifier",
+      "input_type": "text",
+      "control_type": "textEdit",
+      "format_picture": "text{999999999 AA 9999}",
+      "accessible_label": "Business number. 9 digits, 2 letters, and 4 digits.",
+      "pdf_template_path": "form1.Page1.Info_sf.Info_Bn_Inpt",
+      "pdf_field_type": "/Tx",
+      "identifier_kind": "field_key",
+      "binding_mode": "xfa_dataset",
+      "semantic_key": "business_number",
+      "description": "Business number. 9 digits, 2 letters, and 4 digits."
+    },
+    {
+      "template_path": "form1.Page1.Info_sf.DateYYYYMMDD_Comb",
+      "value_type": "date",
+      "input_type": "text",
+      "control_type": "textEdit",
+      "format_picture": "text{99999999}",
+      "accessible_label": "Tax year-end. Date. Year 4 digits. Month 2 digits. Day 2 digits.",
+      "pdf_template_path": "form1.Page1.Info_sf.Info_TaxYear.DateYYYYMMDD_Comb",
+      "pdf_field_type": "/Tx",
+      "identifier_kind": "field_key",
+      "binding_mode": "xfa_dataset",
+      "semantic_key": "tax_year_end",
+      "description": "Tax year-end. Date. Year 4 digits. Month 2 digits. Day 2 digits."
+    }
+  ],
+  "capability_scope": {
+    "verification_mode": "catalog-evidence-v1",
+    "scope_id": "T2SCH432-T2SCH432-CRA-t2sch432-fill-22-reviewed-tax-fields-v1",
+    "reviewer": "codex-capability-review-2026-10-22",
+    "semantic_field_count": 42,
+    "writable_field_count": 42,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 42,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 1,
+    "unresolved_xfa_field_count": 1,
+    "excluded_pdf_widget_status": "catalogued_non_tax_control",
+    "excluded_widget_reasons": [
+      "action_button_not_tax_data"
+    ],
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_EN"
+    ],
+    "verification": {
+      "cli_roundtrip": "tests/test_t2_additional_certificate_schedules.py::test_t2_additional_certificate_schedule_all_fields_roundtrip_bilingually",
+      "pdfjs_render": "tests/test_pdfjs_render.py::test_t2_additional_certificate_schedule_all_mapped_candidates_render_bilingually"
+    }
+  },
+  "written_rule_candidates": [
+    {
+      "rule_key": "when_to_use",
+      "rule_kind": "eligibility_instruction",
+      "rule_text": "Use this schedule if you have more than one certificate number for the British Columbia clean buildings tax credit that you can claim for the tax year.",
+      "source_page_index": 0
+    },
+    {
+      "rule_key": "claim_document_package",
+      "rule_kind": "filing_instruction",
+      "rule_text": "Claim the total British Columbia clean buildings tax credit on Schedule 5, Tax Calculation Supplementary – Corporations, and file it with the T2 Corporation Income Tax Return together with this schedule. You do not have to file the certificates of eligibility with your return, but you must keep them in case the Canada Revenue Agency asks for them later.",
+      "source_page_index": 0
+    },
+    {
+      "rule_key": "line300_transfer",
+      "rule_kind": "transfer_instruction",
+      "rule_text": "Enter this amount on line 685 in Part 2 of Schedule 5.",
+      "source_page_index": 0,
+      "source_template_path": "form1.Page1.Line_300.Input_300",
+      "target_reference": {
+        "target_form_id": "T2SCH5",
+        "target_identifier": "685",
+        "target_identifier_kind": "line",
+        "relationship": "writes_to"
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH512-CRA-t2sch512-fill-08",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH512",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch512.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/f3c5bb43fa551982e9ee0090cd2c142a6c846cc25c200371fd3d0800716b82cf.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "f3c5bb43fa551982e9ee0090cd2c142a6c846cc25c200371fd3d0800716b82cf",
+      "source_text": "T2SCH512 Impôt supplémentaire spécial de l'Ontario des compagnies d'assurance-vie (ISS)",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch512.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/f3c5bb43fa551982e9ee0090cd2c142a6c846cc25c200371fd3d0800716b82cf.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "f3c5bb43fa551982e9ee0090cd2c142a6c846cc25c200371fd3d0800716b82cf",
+      "source_text": "Une annexe à l'usage des compagnies d'assurance-vie qui exploitent une entreprise en Ontario à un moment donné au cours de l'année d'imposition.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch512.html"
+    }
+  ],
+  "purpose": "Une annexe à l'usage des compagnies d'assurance-vie qui exploitent une entreprise en Ontario à un moment donné au cours de l'année d'imposition.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch512-fill-08f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch512-fill-08f.pdf)",
+  "role": "schedule",
+  "sha256": "bf47206c0afc462e33a331b8939d534727c5bc2264ace09935651d9d627a8106",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch512/t2sch512-fill-08f.pdf",
+  "title": "T2SCH512 Impôt supplémentaire spécial de l'Ontario des compagnies d'assurance-vie (ISS)"
+}

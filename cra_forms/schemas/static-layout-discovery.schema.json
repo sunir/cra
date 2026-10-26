@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cra-forms.invalid/schemas/static-layout-discovery.schema.json",
+  "title": "CRA static PDF layout discovery report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "operation",
+    "extractor_version",
+    "source_sha256",
+    "page_count",
+    "candidate_count",
+    "identifier_cell_suggestion_count",
+    "mapping_status",
+    "semantic_mapping_created",
+    "pages"
+  ],
+  "properties": {
+    "contract_version": {"const": "7"},
+    "operation": {"const": "discover_static_layout"},
+    "extractor_version": {"type": "string", "minLength": 1},
+    "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "page_count": {"type": "integer", "minimum": 1},
+    "candidate_count": {"type": "integer", "minimum": 0},
+    "identifier_cell_suggestion_count": {"type": "integer", "minimum": 0},
+    "mapping_status": {"const": "review_required"},
+    "semantic_mapping_created": {"const": false},
+    "pages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["page_index", "page_size_points", "raster_image_count", "raster_image_bboxes", "raster_layout_status", "candidate_count", "candidates", "identifier_cell_suggestion_count", "identifier_cell_suggestions"],
+        "properties": {
+          "page_index": {"type": "integer", "minimum": 0},
+          "page_size_points": {
+            "type": "array",
+            "prefixItems": [
+              {"type": "number", "exclusiveMinimum": 0},
+              {"type": "number", "exclusiveMinimum": 0}
+            ],
+            "items": false
+          },
+          "raster_image_count": {"type": "integer", "minimum": 0},
+          "raster_image_bboxes": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {"type": "number"}, {"type": "number"},
+                {"type": "number"}, {"type": "number"}
+              ],
+              "items": false
+            }
+          },
+          "raster_layout_status": {"enum": ["no_raster_images", "image_content_unprocessed", "full_page_image_requires_ocr", "raster_cells_detected"]},
+          "candidate_count": {"type": "integer", "minimum": 0},
+          "identifier_cell_suggestion_count": {"type": "integer", "minimum": 0},
+          "identifier_cell_suggestions": {
+            "type": "array",
+            "items": {
+              "type": "object", "additionalProperties": false,
+              "required": [
+                "suggestion_id", "candidate_id", "printed_identifier",
+                "printed_identifier_bbox", "cell_bbox", "horizontal_gap",
+                "vertical_delta", "pairing_status", "review_status", "writable"
+              ],
+              "properties": {
+                "suggestion_id": {"type": "string", "minLength": 1},
+                "candidate_id": {"type": "string", "minLength": 1},
+                "printed_identifier": {"type": "string", "minLength": 1},
+                "printed_identifier_bbox": {
+                  "type": "array",
+                  "prefixItems": [
+                    {"type": "number"}, {"type": "number"},
+                    {"type": "number"}, {"type": "number"}
+                  ],
+                  "items": false
+                },
+                "cell_bbox": {
+                  "type": "array",
+                  "prefixItems": [
+                    {"type": "number"}, {"type": "number"},
+                    {"type": "number"}, {"type": "number"}
+                  ],
+                  "items": false
+                },
+                "horizontal_gap": {"type": "number"},
+                "vertical_delta": {"type": "number", "minimum": 0},
+                "pairing_status": {"enum": ["review_required", "ambiguous"]},
+                "review_status": {"const": "review_required"},
+                "writable": {"const": false}
+              }
+            }
+          },
+          "candidates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "candidate_id", "bbox", "boundary_status", "coordinate_space", "label_text_candidate", "label_bbox_candidate", "label_evidence_methods",
+                "nearby_text", "printed_identifier_candidates", "printed_identifier_bboxes", "value_type_guess",
+                "review_status", "writable"
+              ],
+              "properties": {
+                "candidate_id": {"type": "string", "minLength": 1},
+                "bbox": {
+                  "type": "array",
+                  "prefixItems": [
+                    {"type": "number"}, {"type": "number"},
+                    {"type": "number"}, {"type": "number"}
+                  ],
+                  "items": false
+                },
+                "boundary_status": {"enum": ["closed", "open_three_sided", "raster_closed"]},
+                "coordinate_space": {"const": "pymupdf_page_top_left_points"},
+                "label_text_candidate": {"type": "string"},
+                "label_evidence_methods": {
+                  "type": "array",
+                  "items": {"enum": ["embedded_text", "tesseract_ocr"]},
+                  "uniqueItems": true
+                },
+                "label_bbox_candidate": {
+                  "oneOf": [
+                    {"type": "null"},
+                    {
+                      "type": "array",
+                      "prefixItems": [
+                        {"type": "number"}, {"type": "number"},
+                        {"type": "number"}, {"type": "number"}
+                      ],
+                      "items": false
+                    }
+                  ]
+                },
+                "nearby_text": {"type": "string"},
+                "printed_identifier_candidates": {
+                  "type": "array", "items": {"type": "string"}
+                },
+                "printed_identifier_bboxes": {
+                  "type": "array",
+                  "items": {
+                    "type": "object", "additionalProperties": false,
+                    "required": ["identifier", "bbox"],
+                    "properties": {
+                      "identifier": {"type": "string", "minLength": 1},
+                      "bbox": {
+                        "type": "array",
+                        "prefixItems": [
+                          {"type": "number"}, {"type": "number"},
+                          {"type": "number"}, {"type": "number"}
+                        ],
+                        "items": false
+                      }
+                    }
+                  }
+                },
+                "value_type_guess": {"enum": ["decimal", "integer", "percentage", "text", "unknown"]},
+                "review_status": {"const": "review_required"},
+                "writable": {"const": false}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

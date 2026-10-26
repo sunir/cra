@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH28-CRA-t2sch28-fill-18",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH28",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch28.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/4727b71af2611d676da80eb14e9857faa2e65ad7b7f14de2d37143900fe21875.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "4727b71af2611d676da80eb14e9857faa2e65ad7b7f14de2d37143900fe21875",
+      "source_text": "T2SCH28 Choix de ne pas être une société associée par l'association à une tierce société",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch28.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/4727b71af2611d676da80eb14e9857faa2e65ad7b7f14de2d37143900fe21875.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "4727b71af2611d676da80eb14e9857faa2e65ad7b7f14de2d37143900fe21875",
+      "source_text": "À remplir par les sociétés privées sous controle canadien afin de faire le choix de ne pas être une société associée.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch28.html"
+    }
+  ],
+  "purpose": "À remplir par les sociétés privées sous controle canadien afin de faire le choix de ne pas être une société associée.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch28-fill-18f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2008 – PDF à remplir (t2sch28-fill-08f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch28-fill-18f.pdf)",
+  "role": "schedule",
+  "sha256": "2ead2092448ef3411efc51e8d49fb00ee93301d14ff415a467043f2f59dd0771",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch28/t2sch28-fill-18f.pdf",
+  "title": "T2SCH28 Choix de ne pas être une société associée par l'association à une tierce société"
+}

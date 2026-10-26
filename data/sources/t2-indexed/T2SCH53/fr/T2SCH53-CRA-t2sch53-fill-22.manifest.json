@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH53-CRA-t2sch53-fill-22",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH53",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch53.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/cf4e805e4483fac10d17c483c31f918aaa9846eaec1345a8d18b4b394ce9f4dc.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "cf4e805e4483fac10d17c483c31f918aaa9846eaec1345a8d18b4b394ce9f4dc",
+      "source_text": "T2SCH53 Calcul du compte de revenu à taux général (CRTG)",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch53.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/cf4e805e4483fac10d17c483c31f918aaa9846eaec1345a8d18b4b394ce9f4dc.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "cf4e805e4483fac10d17c483c31f918aaa9846eaec1345a8d18b4b394ce9f4dc",
+      "source_text": "Annexe pour une société privée sous contrôle canadien (SPCC) ou une compagnie d'assurance-dépôts (CAD) pour déterminer le compte de revenu à taux général (CRTG).",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch53.html"
+    }
+  ],
+  "purpose": "Annexe pour une société privée sous contrôle canadien (SPCC) ou une compagnie d'assurance-dépôts (CAD) pour déterminer le compte de revenu à taux général (CRTG).",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch53-fill-22f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : S/O – PDF à remplir (t2sch53-fill-f.pdf) 2019 – PDF à remplir (t2sch53-fill-19f.pdf) 2017 – PDF à remplir (t2sch53-fill-12-17f.pdf) 2015 – PDF à remplir (t2sch53-fill-15f.pdf) 2009 – PDF à remplir (t2sch53-fill-09f.pdf) 2008 – PDF à remplir (t2sch53-fill-08f.pdf) 2007 – PDF à remplir (t2sch53-fill-07f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch53-fill-22f.pdf)",
+  "role": "schedule",
+  "sha256": "a9fb17f98b76a339f95dfb3fd2715b4cefa444fdbd1658312527cdd5097e623a",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch53/t2sch53-fill-22f.pdf",
+  "title": "T2SCH53 Calcul du compte de revenu à taux général (CRTG)"
+}

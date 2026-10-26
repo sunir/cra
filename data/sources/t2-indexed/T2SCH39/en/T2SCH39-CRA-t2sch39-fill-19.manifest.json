@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH39-CRA-t2sch39-fill-19",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH39",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch39.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/d3b34d2b13880d9ec2fa8d2083938dbfc86a282e14789811ee7b27608527f0d9.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "d3b34d2b13880d9ec2fa8d2083938dbfc86a282e14789811ee7b27608527f0d9",
+      "source_text": "T2SCH39 Agreement Among Related Financial Institutions - Part VI Tax",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch39.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/d3b34d2b13880d9ec2fa8d2083938dbfc86a282e14789811ee7b27608527f0d9.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "d3b34d2b13880d9ec2fa8d2083938dbfc86a282e14789811ee7b27608527f0d9",
+      "source_text": "Schedule for related financial institutions that are liable to pay Part VI tax, to allocate the capital deduction among the members of the related group.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch39.html"
+    }
+  ],
+  "purpose": "Schedule for related financial institutions that are liable to pay Part VI tax, to allocate the capital deduction among the members of the related group.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t2sch39-fill-19e.pdf) Previous years: Accessible Fillable PDFs This form is also available for the years listed below: 2010 – Fillable PDF (t2sch39-fill-10e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t2sch39-fill-19e.pdf)",
+  "role": "schedule",
+  "sha256": "09a0414bfc0e035c8e4fd579511cb60ddb4f7c82fa4f971299e0f42e2c66dd7c",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch39/t2sch39-fill-19e.pdf",
+  "title": "T2SCH39 Agreement Among Related Financial Institutions - Part VI Tax"
+}

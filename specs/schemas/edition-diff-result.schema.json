@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cra-forms.local/schemas/edition-diff-result.schema.json",
+  "title": "CRA form edition diff result",
+  "type": "object",
+  "required": ["contract_version", "operation", "status", "form_id", "language", "from_edition", "to_edition", "source_changed", "edition_context", "artifact_sources", "fields", "rules", "layout", "mapping_impact", "promotion_status"],
+  "properties": {
+    "contract_version": {"const": "2"},
+    "operation": {"const": "diff_editions"},
+    "status": {"const": "review_required"},
+    "form_id": {"type": "string"},
+    "language": {"enum": ["en", "fr"]},
+    "from_edition": {"$ref": "#/$defs/edition"},
+    "to_edition": {"$ref": "#/$defs/edition"},
+    "source_changed": {"type": "boolean"},
+    "edition_context": {"type": "object", "required": ["before", "after", "changed"], "properties": {"before": {"type": "array", "items": {"$ref": "#/$defs/edition_context_item"}}, "after": {"type": "array", "items": {"$ref": "#/$defs/edition_context_item"}}, "changed": {"type": "boolean"}}, "additionalProperties": false},
+    "artifact_sources": {"type": "object", "required": ["before", "after", "source_locations_changed", "structure_changed", "capability_changed"], "properties": {"before": {"type": "array", "items": {"$ref": "#/$defs/artifact_source"}}, "after": {"type": "array", "items": {"$ref": "#/$defs/artifact_source"}}, "source_locations_changed": {"type": "boolean"}, "structure_changed": {"type": "boolean"}, "capability_changed": {"type": "boolean"}}, "additionalProperties": false},
+    "fields": {"type": "object", "required": ["added", "removed", "changed", "identity_cardinality_changed"], "additionalProperties": true},
+    "rules": {"type": "object", "required": ["added", "removed", "changed"], "additionalProperties": true},
+    "layout": {"type": "object", "required": ["before", "after", "page_layout_changed", "field_geometry_changed", "changed"], "properties": {"before": {"type": "array"}, "after": {"type": "array"}, "page_layout_changed": {"type": "boolean"}, "field_geometry_changed": {"type": "boolean"}, "changed": {"type": "boolean"}}, "additionalProperties": false},
+    "mapping_impact": {"type": "array", "uniqueItems": true, "items": {"enum": ["source_artifact_review", "source_provenance_review", "edition_context_review", "artifact_structure_review", "capability_review", "semantic_field_review", "rule_review", "binding_review", "layout_and_binding_review"]}},
+    "promotion_status": {"const": "not_evaluated"}
+  },
+  "$defs": {
+    "edition_context_item": {
+      "type": "object",
+      "required": ["edition_id", "applicability", "published_date"],
+      "properties": {
+        "edition_id": {"type": "string"},
+        "applicability": {"type": "string"},
+        "published_date": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "artifact_source": {
+      "type": "object",
+      "required": ["language", "sha256", "source_url", "media_type", "resource_kind", "has_xfa", "counts", "read_status", "fill_status"],
+      "properties": {
+        "language": {"enum": ["en", "fr"]},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "source_url": {"type": "string", "format": "uri"},
+        "media_type": {"type": "string"},
+        "resource_kind": {"type": "string"},
+        "has_xfa": {"type": "boolean"},
+        "counts": {
+          "type": "object",
+          "required": ["pages", "pdf_fields", "widgets"],
+          "properties": {
+            "pages": {"type": "integer", "minimum": 0},
+            "pdf_fields": {"type": "integer", "minimum": 0},
+            "widgets": {"type": "integer", "minimum": 0}
+          },
+          "additionalProperties": true
+        },
+        "read_status": {"type": "string"},
+        "fill_status": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "edition": {
+      "type": "object",
+      "required": ["edition_id", "artifact_sha256"],
+      "properties": {"edition_id": {"type": "string"}, "artifact_sha256": {"type": "array", "items": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}},
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": true
+}

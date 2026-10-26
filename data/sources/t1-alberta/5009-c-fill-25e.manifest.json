@@ -1,0 +1,55 @@
+{
+  "acquired_at": "2026-10-13",
+  "edition": "5009-C-2025-Alberta",
+  "family": "T1",
+  "form_id": "5009-C",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5009-c.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t1-ab-crawl-html/b1e8f6fd21a2da039b9f2adcfce157c768316af537e9b93f28a62ea95c21d8c3.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "b1e8f6fd21a2da039b9f2adcfce157c768316af537e9b93f28a62ea95c21d8c3",
+      "source_text": "5009-C AB428 - Alberta Tax and Credits",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5009-c.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t1-ab-crawl-html/b1e8f6fd21a2da039b9f2adcfce157c768316af537e9b93f28a62ea95c21d8c3.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "b1e8f6fd21a2da039b9f2adcfce157c768316af537e9b93f28a62ea95c21d8c3",
+      "source_text": "Use this form to calculate your Alberta tax and credits.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5009-c.html"
+    }
+  ],
+  "purpose": "Use this form to calculate your Alberta tax and credits.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Download and fill out using Acrobat Reader You cannot save a form completed online. You must download and open fillable PDFs in Acrobat Reader 10 or higher. 2025 - Accessible Fillable PDF",
+  "resource_link_text": "2025 - Accessible Fillable PDF",
+  "role": "schedule",
+  "sha256": "52125bed85e7ccdda6c1f7003e72a85f15de1e5a23a2f03fd1b942ab37215070",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5009-c/5009-c-fill-25e.pdf",
+  "title": "5009-C AB428 - Alberta Tax and Credits",
+  "capability_scope": {
+    "scope_id": "5009-C-2025-Alberta-tax-fields-v1",
+    "semantic_field_count": 113,
+    "writable_field_count": 91,
+    "read_only_field_count": 22,
+    "normalized_widget_count": 113,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 3,
+    "unresolved_xfa_field_count": 7,
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_EN",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount",
+      "form1.Page2.PageNumbers.CurrentPage",
+      "form1.Page2.PageNumbers.PageCount",
+      "form1.Page3.PageNumbers.CurrentPage",
+      "form1.Page3.PageNumbers.PageCount"
+    ],
+    "excluded_pdf_widget_status": "action_button_not_tax_data"
+  }
+}

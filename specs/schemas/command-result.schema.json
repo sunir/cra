@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cra-forms.local/schemas/command-result.schema.json",
+  "title": "CRA Forms command result envelope",
+  "type": "object",
+  "required": ["contract_version", "operation"],
+  "properties": {
+    "contract_version": {"enum": ["1", "2"]},
+    "operation": {"enum": ["ingest", "describe", "diff_editions", "package", "fill_package", "read", "fill", "discover", "discover_crawl", "discover_t2_schedules"]}
+  },
+  "allOf": [{
+    "if": {"properties": {"operation": {"const": "read"}}, "required": ["operation"]},
+    "then": {"properties": {"contract_version": {"const": "2"}}},
+    "else": {"properties": {"contract_version": {"const": "1"}}}
+  }],
+  "additionalProperties": true
+}

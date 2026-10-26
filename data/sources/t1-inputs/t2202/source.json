@@ -1,0 +1,32 @@
+{
+  "schema_version": "1",
+  "form_id": "T2202",
+  "edition": "T2202-2025",
+  "role": "supporting_input",
+  "languages": {
+    "en": {
+      "title": "Tuition and Enrolment Certificate",
+      "landing_title_candidate": "T2202 Tuition and Enrolment Certificate",
+      "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2202.html",
+      "landing_sha256": "d4babd5d5e904f7c5c344dc7e432f9bf2d7815d89598d8ca7ce7f551216a0af3",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2202/t2202-fill-25e.pdf",
+      "pdf_sha256": "ae7e1e1dca315ace950b8fb8303e39ac05433e9bc2bec38e20dfd5984bc3efe2",
+      "pdf_path": "data/sources/t1-inputs/t2202/en/t2202-fill-25e.pdf",
+      "landing_snapshot_path": "data/sources/t1-inputs/t2202/en/landing.html",
+      "purpose_candidate": "All designated educational institutions (DEI) in Canada will be required to file the new information return, Form T2202 for 2019 and later years. Instructions to complete the Form T2202 and XML specifications",
+      "purpose_method": "meta_description"
+    },
+    "fr": {
+      "title": "Certificat pour frais de scolarité et d'inscription",
+      "landing_title_candidate": "T2202 Certificat pour frais de scolarité et d'inscription",
+      "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2202.html",
+      "landing_sha256": "118eab385bbd061727fd30af113e1a7d5e4013275f482f6e74b81ed6b10c3974",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2202/t2202-fill-25f.pdf",
+      "pdf_sha256": "5ce4afe5baaf43e3931528c1c84e34a0bbc2d3588439eca5342e0522bc273980",
+      "pdf_path": "data/sources/t1-inputs/t2202/fr/t2202-fill-25f.pdf",
+      "landing_snapshot_path": "data/sources/t1-inputs/t2202/fr/landing.html",
+      "purpose_candidate": "Tous les établissements d'enseignement agréé au Canada devront produire la nouvelle déclaration de renseignements, soit le formulaire T2202 pour 2019 et les années suivantes. Instruction pour compléter le formulaire T2202 and la spécifications XML",
+      "purpose_method": "meta_description"
+    }
+  }
+}

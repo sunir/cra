@@ -1,0 +1,55 @@
+{
+  "acquired_at": "2026-10-14",
+  "edition": "5010-C-2025-British-Columbia",
+  "family": "T1",
+  "form_id": "5010-C",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5010-c.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/artifacts/discovery/a6b40a6256755240704ad99fbd5c6d86c167e38094742c205d81d9d0b1ea7d23.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "a6b40a6256755240704ad99fbd5c6d86c167e38094742c205d81d9d0b1ea7d23",
+      "source_text": "5010-C BC428 - Impôt de la Colombie-Britannique",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5010-c.html"
+    },
+    {
+      "artifact_path": "data/artifacts/discovery/a6b40a6256755240704ad99fbd5c6d86c167e38094742c205d81d9d0b1ea7d23.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "a6b40a6256755240704ad99fbd5c6d86c167e38094742c205d81d9d0b1ea7d23",
+      "source_text": "Utilisez ce formulaire pour calculer l'impôt de la Colombie-Britannique.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5010-c.html"
+    }
+  ],
+  "purpose": "Utilisez ce formulaire pour calculer l'impôt de la Colombie-Britannique.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le à l'aide d'Acrobat Reader Vous ne pouvez pas enregistrer un formulaire rempli en ligne. Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. 2025 - PDF à remplir accessible",
+  "resource_link_text": "2025 - PDF à remplir accessible",
+  "role": "schedule",
+  "sha256": "0e3e45873a7f4003844addee874943872f2104ac321e53d748e387f421589a97",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-c/5010-c-fill-25f.pdf",
+  "title": "5010-C BC428 - Impôt de la Colombie-Britannique",
+  "capability_scope": {
+    "scope_id": "5010-C-2025-British-Columbia-tax-fields-v1",
+    "semantic_field_count": 139,
+    "writable_field_count": 112,
+    "read_only_field_count": 27,
+    "normalized_widget_count": 139,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 3,
+    "unresolved_xfa_field_count": 7,
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount",
+      "form1.Page2.PageNumbers.CurrentPage",
+      "form1.Page2.PageNumbers.PageCount",
+      "form1.Page3.PageNumbers.CurrentPage",
+      "form1.Page3.PageNumbers.PageCount"
+    ],
+    "excluded_pdf_widget_status": "action_button_not_tax_data"
+  }
+}

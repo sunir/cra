@@ -1,0 +1,67 @@
+{
+  "form_id": "5006-R",
+  "family": "T1",
+  "purpose": "This return is for residents of Ontario to report their income, claim deductions and credits and determine their refund or balance owing.",
+  "edition": "5006-R-2025-Ontario",
+  "published_date": "2026-09-04",
+  "acquired_at": "2026-10-08",
+  "capability_scope": {
+    "scope_id": "5006-R-2025-Ontario-tax-fields-v1",
+    "semantic_field_count": 272,
+    "writable_field_count": 256,
+    "read_only_field_count": 16,
+    "normalized_widget_count": 283,
+    "unclassified_widget_count": 0,
+    "unmapped_action_widget_count": 8,
+    "unresolved_xfa_field_count": 17,
+    "excluded_xfa_path_rule": "localized-clear-data-and-eight-page-number-pairs-v1",
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "verification": {
+      "cli_roundtrip": "tests/test_cli_runtime.py::test_t1_complete_writable_slice_through_cli",
+      "pdfjs_render": "tests/test_pdfjs_render.py::test_t1_all_writable_semantic_fields_render_bilingually"
+    }
+  },
+  "title": "5006-R Income Tax and Benefit Return (for ON)",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-r/5006-r-fill-25e.pdf",
+  "language": "en",
+  "sha256": "d307c87b2e53d98653d45065ca1b5d7b0ded5b6220e59fe6fef67c6c06717539",
+  "role": "return",
+  "guide_sources": [
+    {
+      "form_id": "T1-LINE-11900",
+      "edition": "T1-line-11900-current",
+      "language": "en",
+      "section_key": "t4e_box14_to_line11900",
+      "landing_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-11900-employment-insurance-other-benefits.html",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-11900-employment-insurance-other-benefits.html",
+      "artifact_path": "data/artifacts/discovery/c0bac22d58915aa56a8656c775ecc92c952fb3d178ddfbfda080627215442771.html",
+      "sha256": "c0bac22d58915aa56a8656c775ecc92c952fb3d178ddfbfda080627215442771",
+      "acquired_at": "2026-10-13",
+      "media_type": "text/html"
+    },
+    {
+      "form_id": "T1-LINE-43700",
+      "edition": "T1-line-43700-current",
+      "language": "en",
+      "section_key": "t4e_box22_to_line43700",
+      "landing_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-43700-total-income-tax-deducted.html",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-43700-total-income-tax-deducted.html",
+      "artifact_path": "data/artifacts/discovery/22c1e404f0b2320957fc94cad5204e674a6328f3e8202fda918584e3b983a9b2.html",
+      "sha256": "22c1e404f0b2320957fc94cad5204e674a6328f3e8202fda918584e3b983a9b2",
+      "acquired_at": "2026-10-13",
+      "media_type": "text/html"
+    }
+  ],
+  "purpose_status": "source_text_candidate",
+  "localization_sources": [
+    {
+      "metadata_key": "purpose",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+      "source_sha256": "91b5995eab74cb3e7d087e46c1d9c271017ebf2afdf31bb75560e7ed30b7da1d",
+      "source_text": "This return is for residents of Ontario to report their income, claim deductions and credits and determine their refund or balance owing.",
+      "extraction_method": "landing-page-purpose-v1",
+      "artifact_path": "data/sources/discovery/crawl-html/91b5995eab74cb3e7d087e46c1d9c271017ebf2afdf31bb75560e7ed30b7da1d.html"
+    }
+  ]
+}

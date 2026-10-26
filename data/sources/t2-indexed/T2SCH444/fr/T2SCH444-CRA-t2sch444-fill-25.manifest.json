@@ -1,0 +1,49 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH444-CRA-t2sch444-fill-25",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH444",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch444.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/cb05f99aac036810831f31c95ec1ffac953579ec7db8b15b83d40c454f1e7091.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "cb05f99aac036810831f31c95ec1ffac953579ec7db8b15b83d40c454f1e7091",
+      "source_text": "T2SCH444 Remboursement du prix du carbone aux entrepreneurs du Yukon (années d'imposition 2024 et suivantes)",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch444.html"
+    }
+  ],
+  "purpose": "",
+  "purpose_status": "unresolved",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch444-fill-25f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2024 – PDF à remplir (t2sch444-fill-24f.pdf) 2024 – PDF à remplir (t2sch444-fill-12-24f.pdf) 2023 – PDF à remplir (t2sch444-fill-23f.pdf) 2022 – PDF à remplir (t2sch444-fill-22f.pdf) 2021 – PDF à remplir (t2sch444-fill-21f.pdf) 2020 – PDF à remplir (t2sch444-fill-20f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch444-fill-25f.pdf)",
+  "role": "schedule",
+  "sha256": "0fa0297d81319c5a0302d3005a49f0effd7c82fdfec3ca3cf992240d32cb24ac",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch444/t2sch444-fill-25f.pdf",
+  "title": "T2SCH444 Remboursement du prix du carbone aux entrepreneurs du Yukon (années d'imposition 2024 et suivantes)",
+  "xfa_field_mappings": [
+    {
+      "template_path": "form1.Page1.info_inpt-BN",
+      "semantic_key": "business_number",
+      "value_type": "identifier",
+      "input_type": "text",
+      "control_type": "textEdit",
+      "format_picture": "text{999999999 AA 9999}",
+      "accessible_label": "Numéro d'entreprise. 9 chiffres, 2 lettres, et 4 chiffres."
+    },
+    {
+      "template_path": "form1.Page1.info_inpt-Name",
+      "semantic_key": "corporation_name",
+      "value_type": "text",
+      "input_type": "text",
+      "control_type": "textEdit",
+      "format_picture": null,
+      "accessible_label": "Nom de la société."
+    }
+  ]
+}

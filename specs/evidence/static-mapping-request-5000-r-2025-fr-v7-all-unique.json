@@ -1,0 +1,978 @@
+{
+  "extractor_version": "static-vector-cells-v7",
+  "mappings": [
+    {
+      "candidate_id": "p2:cell:489.0:108.0:570.0:120.0",
+      "description": "Ligne 10100. Ligne 1. Revenus d'emploi. Case 14 de tous les feuillets T4.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:10100:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "10100",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:381.0:121.51:462.0:133.5",
+      "description": "Ligne 10105. Revenu exonéré d'impôt versé aux volontaires des services d’urgence.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:10105:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "10105",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:381.0:135.0:462.0:147.0",
+      "description": "Ligne 10120. Commissions incluses à la ligne 10100. Case 42 de tous les feuillets T4.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:10120:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "10120",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:381.0:148.5:462.0:160.5",
+      "description": "Ligne 10130. Cotisations à un régime d'assurance-salaire.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:10130:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "10130",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:501.0:162.0:570.0:174.0",
+      "description": "Ligne 10400. Ligne 2. Autres revenus d'emploi.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:10400:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "10400",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:501.0:175.5:570.0:187.5",
+      "description": "Ligne 11300. Ligne 3. Pension de la sécurité de la vieillesse. Case 18 du feuillet T4A(OAS).",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:11300:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "11300",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:501.0:189.0:570.0:201.0",
+      "description": "Ligne 11400. Ligne 4. Prestations du Régime de pension du Canada ou du Régime de rentes du Québec. Case 20 du feuillet T4A(P).",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:11400:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "11400",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:381.0:202.5:462.0:214.5",
+      "description": "Ligne 11410. Prestations d'invalidité incluses à la ligne 11400. Case 16 du feuillet T4A(P).",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:11410:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "11410",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:501.0:216.0:570.0:228.0",
+      "description": "Ligne 11500. Ligne 5. Autres pensions et pensions de retraite.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:11500:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "11500",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:501.0:229.5:570.0:241.5",
+      "description": "Ligne 11600. Ligne 6. Choix du montant de pension fractionné. Remplissez le formulaire T1032.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:11600:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "11600",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:381.0:256.5:462.0:268.5",
+      "description": "Ligne 11701. Montant de la prestation universelle pour la garde d'enfants désigné à une personne à charge.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:11701:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "11701",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:501.0:270.0:570.0:282.0",
+      "description": "Ligne 11900. Ligne 8. Prestations d'assurance-emploi et autres prestations. Case 14 du feuillet T4E.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:11900:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "11900",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:501.0:321.01:570.0:333.0",
+      "description": "Ligne 12000. Ligne 9. Montant imposable des dividendes de sociétés canadiennes imposables. Utilisez la feuille de travail fédérale. Montant des dividendes déterminés et autres que déterminés.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:12000:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "12000",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:381.0:334.5:462.0:346.5",
+      "description": "Ligne 12010. Montant imposable des dividendes de sociétés canadiennes imposables. Utilisez la feuille de travail fédérale. Montant des dividendes autres que déterminés.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:12010:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "12010",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:501.0:348.01:570.0:360.0",
+      "description": "Ligne 12100. Ligne 10. Intérêts et autres revenus de placements. Utilisez la feuille de travail fédérale.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:12100:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "12100",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:501.0:361.5:570.0:373.5",
+      "description": "Ligne 12200. Ligne 11. Revenus nets de société de personnes. Commanditaires ou associés passifs seulement.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:12200:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "12200",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:501.0:375.01:570.0:387.0",
+      "description": "Ligne 12500. Ligne 12. Revenus d'un régime enregistré d'épargne-invalidité. Case 131 du feuillet T4A.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:12500:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "12500",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:273.0:388.5:354.0:400.5",
+      "description": "Ligne 12599. Revenus de location. Remplissez le formulaire T776. Bruts.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:12599:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "12599",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:501.0:388.5:570.0:400.5",
+      "description": "Ligne 12600. Ligne 13. Revenus de location. Remplissez le formulaire T776. Nets.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:12600:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "12600",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:501.0:402.74:570.0:414.74",
+      "description": "Ligne 12700. Ligne 14. Gains en capital imposables. Remplissez l'annexe 3.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:12700:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "12700",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:501.0:441.74:570.0:453.74",
+      "description": "Ligne 12900. Ligne 16. Revenus d'un régime enregistré d'épargne-retraite, de tous les feuillets T4RSP.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:12900:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "12900",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:501.0:480.74:570.0:492.74",
+      "description": "Ligne 12906. Ligne 18. Revenus imposables d'un compte d'épargne libre d'impôt pour l'achat d'une première propriété, autres. Consultez le feuillet T4FHSA.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:12906:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "12906",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:216.0:560.25:297.0:572.24",
+      "description": "Ligne 13499. Revenus d'un travail indépendant. Consultez le guide T4002. Revenus d'entreprise. Bruts.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:13499:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "13499",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:381.0:560.25:462.0:572.24",
+      "description": "Ligne 13500. Ligne 22. Revenus d'un travail indépendant. Consultez le guide T4002. Revenus d'entreprise. Nets.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:13500:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "13500",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:216.0:573.74:297.0:585.74",
+      "description": "Ligne 13699. Revenus d'un travail indépendant. Consultez le guide T4002. Revenus de profession libérale. Bruts.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:13699:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "13699",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:393.0:573.74:462.0:585.74",
+      "description": "Ligne 13700. Ligne 23. Revenus d'un travail indépendant. Consultez le guide T4002. Revenus de profession libérale. Nets.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:13700:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "13700",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:216.0:587.25:297.0:599.24",
+      "description": "Ligne 13899. Revenus d'un travail indépendant. Consultez le guide T4002. Revenus de commissions. Bruts.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:13899:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "13899",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:393.0:587.25:462.0:599.24",
+      "description": "Ligne 13900. Ligne 24. Revenus d'un travail indépendant. Consultez le guide T4002. Revenus de commissions. Nets.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:13900:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "13900",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:216.0:600.74:297.0:612.74",
+      "description": "Ligne 14099. Revenus d'un travail indépendant. Consultez le guide T4002. Revenus d'agriculture. Bruts.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:14099:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "14099",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:393.0:600.74:462.0:612.74",
+      "description": "Ligne 14100. Ligne 25. Revenus d'un travail indépendant. Consultez le guide T4002. Revenus d'agriculture. Nets.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:14100:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "14100",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:216.0:614.25:297.0:626.24",
+      "description": "Ligne 14299. Revenus d'un travail indépendant. Consultez le guide T4002. Revenus de pêche. Bruts.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:14299:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "14299",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:393.0:614.25:462.0:626.24",
+      "description": "Ligne 14300. Ligne 26. Revenus d'un travail indépendant. Consultez le guide T4002. Revenus de pêche. Nets.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:14300:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "14300",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:381.0:654.74:462.0:666.74",
+      "description": "Ligne 14400. Ligne 29. Indemnités pour accidents du travail. Case 10 du feuillet T5007.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:14400:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "14400",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:393.0:668.25:462.0:680.24",
+      "description": "Ligne 14500. Ligne 30. Prestations d'assistance sociale.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:14500:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "14500",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:393.0:681.74:462.0:693.74",
+      "description": "Ligne 14600. Ligne 31. Versement net des suppléments fédéraux. Case 21 du feuillet T4A(OAS).",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:14600:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "14600",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:393.0:695.25:462.0:707.24",
+      "description": "Ligne 14700. Additionnez les lignes 29 à 31. Lisez la ligne 25000 à l'étape 4.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:14700:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "14700",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:501.0:708.74:570.0:720.74",
+      "description": "Ligne 15000. Ligne 33. Revenu total. Ligne 28 plus ligne 32.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:15000:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "15000",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p3:cell:273.01:78.0:354.01:90.0",
+      "description": "Ligne 20600. Facteur d'équivalence. Case 52 de tous les feuillets T4 et case 034 de tous les feuillets T4A.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:20600:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "20600",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p3:cell:393.01:117.0:462.01:129.0",
+      "description": "Ligne 20800. Ligne 36. Déduction pour régime enregistré d'épargne-retraite. Remplissez l'annexe 7 et joignez les reçus.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:20800:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "20800",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p3:cell:393.01:130.5:462.01:142.5",
+      "description": "Ligne 20805. Ligne 37. Déduction au titre du compte d'épargne libre d'impôt pour l'achat d'une première propriété. Remplissez l'annexe 15 et joignez les reçus.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:20805:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "20805",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p3:cell:273.01:156.0:354.01:168.0",
+      "description": "Ligne 20810. Cotisations de l'employeur au régime de pension agréé collectif. Montant selon vos reçus de cotisations au régime de pension agréé collectif.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:20810:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "20810",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p3:cell:393.01:246.0:462.01:258.0",
+      "description": "Ligne 21400. Ligne 41. Frais de garde d'enfants. Remplissez le formulaire T778.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:21400:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "21400",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p3:cell:165.4:298.5:246.4:310.5",
+      "description": "Ligne 21699. Perte au titre d'un placement d'entreprise. Consultez le guide T4037. Brute.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:21699:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "21699",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p3:cell:393.0:298.5:462.0:310.5",
+      "description": "Ligne 21700. Ligne 43. Perte au titre d'un placement d'entreprise. Consultez le guide T4037. Déduction admissible.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:21700:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "21700",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p3:cell:393.01:312.26:462.01:324.26",
+      "description": "Ligne 21900. Ligne 44. Frais de déménagement. Remplissez le formulaire T1-M.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:21900:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "21900",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p3:cell:165.01:337.76:246.01:349.76",
+      "description": "Ligne 21999. Pension alimentaire payée. Allez à canada.ca/impots-pension-alimentaire. Total.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:21999:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "21999",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p3:cell:393.01:451.76:462.01:463.76",
+      "description": "Ligne 22400. Ligne 49. Frais d'exploration et d'aménagement. Remplissez le formulaire T1229.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:22400:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "22400",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p3:cell:393.01:465.26:462.01:477.26",
+      "description": "Ligne 22900. Ligne 50. Autres dépenses d'emploi. Consultez le guide T4044.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:22900:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "22900",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p3:cell:393.0:517.76:462.0:529.76",
+      "description": "Ligne 23300. Additionnez les lignes 35 à 52.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:23300:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "23300",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p3:cell:501.0:531.26:570.0:543.26",
+      "description": "Ligne 23400. Ligne 54. Revenu net avant rajustements. Ligne 34 moins ligne 53. Si négatif, indiquez entre parenthèses.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:23400:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "23400",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p4:cell:393.0:208.75:462.0:220.75",
+      "description": "Ligne 25400. Ligne 65. Déduction pour gains en capital. Remplissez le formulaire T657.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:25400:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "25400",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p4:cell:393.0:221.87:462.0:233.87",
+      "description": "Ligne 25500. Ligne 66. Déductions pour les habitants de régions éloignées. Remplissez le formulaire T2222.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:25500:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "25500",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p4:cell:392.98:249.23:461.98:261.22",
+      "description": "Ligne 25700. Additionnez les lignes 58 à 67.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:25700:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "25700",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p4:cell:501.0:578.16:570.0:590.16",
+      "description": "Ligne 30300. Ligne 79. Montant pour époux ou conjoint de fait. Remplissez l'annexe 5.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:30300:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "30300",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p4:cell:501.0:591.66:570.0:603.66",
+      "description": "Ligne 30400. Ligne 80. Montant pour une personne à charge admissible. Remplissez l'annexe 5.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:30400:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "30400",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p5:cell:381.0:73.5:462.0:85.5",
+      "description": "Ligne 30800. Ligne 86. Cotisations de base au Régime de pensions du Canada ou au Régime de rentes du Québec pour les revenus d'emploi. Remplissez l'annexe 8 ou le formulaire RC381, selon le cas.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:30800:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "30800",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p5:cell:393.0:87.0:462.0:99.0",
+      "description": "Ligne 31000. Ligne 87. Cotisations de base au Régime de pensions du Canada ou au Régime de rentes du Québec pour le revenu d'un travail indépendant et pour d'autres gains. Remplissez l'annexe 8 ou le formulaire RC381, selon le cas.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:31000:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "31000",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p5:cell:393.0:163.5:462.0:175.5",
+      "description": "Ligne 31220. Ligne 90. Montant pour les pompiers volontaires.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:31220:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "31220",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p5:cell:393.0:177.0:462.0:189.0",
+      "description": "Ligne 31240. Ligne 91. Montant pour les volontaires en recherche et sauvetage.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:31240:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "31240",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p5:cell:393.0:216.0:462.0:228.0",
+      "description": "Ligne 31270. Ligne 93. Montant pour l'achat d'une habitation. Maximum 10 000 $.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:31270:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "31270",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p5:cell:393.0:255.0:462.0:267.0",
+      "description": "Ligne 31300. Ligne 95. Frais d'adoption.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:31300:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "31300",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p5:cell:501.0:282.24:570.0:294.23",
+      "description": "Ligne 31400. Ligne 97. Montant pour revenu de pension. Utilisez la feuille de travail fédérale. Maximum 2 000 $.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:31400:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "31400",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p5:cell:501.0:373.74:570.0:385.74",
+      "description": "Ligne 31900. Ligne 102. Intérêts payés sur vos prêts étudiants. Allez à canada.ca/impots-etudiants.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:31900:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "31900",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p5:cell:501.0:387.24:570.0:399.23",
+      "description": "Ligne 32300. Ligne 103. Vos frais de scolarité fédéraux. Remplissez l'annexe 11.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:32300:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "32300",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p5:cell:501.0:400.74:570.0:412.74",
+      "description": "Ligne 32400. Ligne 104. Frais de scolarité transférés d'un enfant ou d'un petit-enfant.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:32400:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "32400",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p5:cell:501.0:414.24:570.0:426.23",
+      "description": "Ligne 32600. Ligne 105. Montants transférés de votre époux ou conjoint de fait. Remplissez l'annexe 2.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:32600:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "32600",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p5:cell:393.0:532.74:462.0:544.73",
+      "description": "Ligne 33200. Ligne 110 plus ligne 111.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:33200:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "33200",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p5:cell:501.0:546.24:570.0:558.24",
+      "description": "Ligne 33500. Ligne 113. Ligne 106 plus ligne 112.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:33500:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "33500",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p5:cell:501.0:600.63:570.0:612.63",
+      "description": "Ligne 34990. Ligne 117. Crédit d'impôt compensatoire. Utilisez la feuille de travail fédérale.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:34990:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "34990",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p5:cell:501.0:614.24:570.0:626.24",
+      "description": "Ligne 35000. Ligne 118. Total des crédits d'impôt non remboursables fédéraux. Additionnez les lignes 115 à 117.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:35000:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "35000",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p6:cell:501.0:75.0:570.0:87.0",
+      "description": "Ligne 40400. Ligne 121. Ligne 119 plus ligne 120.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:40400:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "40400",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p6:cell:501.0:61.5:570.0:73.5",
+      "description": "Ligne 40424. Ligne 120. Impôt fédéral sur le revenu fractionné. Remplissez le formulaire T1206.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:40424:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "40424",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p6:cell:393.0:102.0:462.0:114.0",
+      "description": "Ligne 40425. Ligne 123. Crédit d'impôt fédéral pour dividendes. Utilisez la feuille de travail fédérale.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:40425:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "40425",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p6:cell:393.0:115.5:462.0:127.5",
+      "description": "Ligne 40427. Ligne 124. Report d'impôt minimum. Remplissez le formulaire T691.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:40427:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "40427",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p6:cell:501.0:183.0:570.0:195.0",
+      "description": "Ligne 40500. Ligne 129. Crédit fédéral pour impôt étranger. Remplissez le formulaire T2209.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:40500:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "40500",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p6:cell:501.0:250.5:570.0:262.5",
+      "description": "Ligne 40600. Ligne 134. Impôt fédéral. Ligne 132 moins ligne 133. Si négatif, inscrivez 0.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:40600:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "40600",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p6:cell:165.0:300.0:246.0:312.0",
+      "description": "Ligne 40900. Total de vos contributions politiques fédérales. Joignez les reçus.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:40900:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "40900",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p6:cell:501.0:412.5:570.0:424.5",
+      "description": "Ligne 41500. Ligne 140. Avance de l'allocation canadienne pour les travailleurs. Remplissez l'annexe 6.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:41500:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "41500",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p6:cell:393.0:385.5:462.0:397.5",
+      "description": "Ligne 41600. Additionnez les lignes 135 à 137.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:41600:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "41600",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p6:cell:501.0:399.0:570.0:411.0",
+      "description": "Ligne 41700. Ligne 139. Ligne 134 moins ligne 138. Si négatif, inscrivez 0.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:41700:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "41700",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p6:cell:501.0:426.0:570.0:438.0",
+      "description": "Ligne 41800. Ligne 141. Impôts spéciaux.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:41800:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "41800",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p6:cell:501.0:439.5:570.0:451.5",
+      "description": "Ligne 42000. Ligne 142. Impôt fédéral net. Additionnez les lignes 139 à 141.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:42000:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "42000",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p6:cell:501.0:547.5:570.0:559.5",
+      "description": "Ligne 42200. Ligne 146. Remboursement des prestations de programmes sociaux. Montant de la ligne 23500.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:42200:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "42200",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p6:cell:501.0:142.5:570.0:154.5",
+      "description": "Ligne 42900. Ligne 126. Impôt fédéral de base. Ligne 121 moins ligne 125. Si négatif, inscrivez 0.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:42900:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "42900",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p6:cell:501.0:586.5:570.0:598.5",
+      "description": "Ligne 43500. Ligne 148. Total à payer. Additionnez les lignes 143 à 147.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:43500:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "43500",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p7:cell:381.0:63.0:462.0:75.0",
+      "description": "Ligne 43700. Ligne 150. Impôt total retenu. Montant total de tous les feuillets canadiens.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:43700:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "43700",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p7:cell:393.0:76.5:462.0:88.5",
+      "description": "Ligne 44000. Ligne 151. Abattement du Québec remboursable.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:44000:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "44000",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p7:cell:393.0:90.0:462.0:102.0",
+      "description": "Ligne 44800. Ligne 152. Paiement en trop au Régime de pension du Canada ou au Régime de rentes du Québec.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:44800:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "44800",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p7:cell:393.0:103.5:462.0:115.5",
+      "description": "Ligne 45000. Ligne 153. Paiement en trop d'assurance-emploi.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:45000:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "45000",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p7:cell:393.0:142.5:462.0:154.5",
+      "description": "Ligne 45300. Ligne 155. Allocation canadienne pour les travailleurs. Remplissez l'annexe 6.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:45300:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "45300",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p7:cell:393.0:156.0:462.0:168.0",
+      "description": "Ligne 45350. Ligne 156. Crédit canadien pour la formation. Remplissez l’annexe 11.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:45350:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "45350",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p7:cell:219.0:295.5:300.0:307.5",
+      "description": "Ligne 46800. Dépenses en fournitures. Maximum 1 000 $.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:46800:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "46800",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p7:cell:393.0:360.67:462.0:372.66",
+      "description": "Ligne 47600. Ligne 164. Impôt payé par acomptes provisionnels.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:47600:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "47600",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p7:cell:393.0:375.06:462.0:387.06",
+      "description": "Ligne 47900. Ligne 165. Crédits provinciaux ou territoriaux. Remplissez le formulaire 479, s'il y a lieu.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:47900:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "47900",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p7:cell:393.0:388.56:462.0:400.56",
+      "description": "Ligne 48200. Total des crédits. Additionnez les lignes 150 à 165.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:48200:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "48200",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p7:cell:177.0:450.06:258.0:462.06",
+      "description": "Ligne 48400. Remboursement.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:48400:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "48400",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p7:cell:453.0:450.06:534.0:462.06",
+      "description": "Ligne 48500. Solde dû.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:48500:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "48500",
+      "rationale": "Exact same-form, same-year, same-language printed-identifier match and unique geometry; local type cue is unknown, so the type comes from the accessible semantic field and requires reviewer confirmation.",
+      "value_type": "decimal"
+    }
+  ],
+  "reviewer": "Codex exact-ID crosswalk review",
+  "schema_version": "1",
+  "source_sha256": "9f5432638662ef7e999681db49f94846a8682b9bf3e1206d012452dd11419afc"
+}

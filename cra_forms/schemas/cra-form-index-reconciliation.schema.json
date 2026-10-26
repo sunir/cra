@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cra-forms.invalid/schemas/cra-form-index-reconciliation.schema.json",
+  "title": "CRA form index and T1/T2 source evidence reconciliation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "operation", "status", "scope", "sources", "summary", "entries"],
+  "properties": {
+    "contract_version": {"const": "2"},
+    "operation": {"const": "reconcile_cra_form_index"},
+    "status": {"const": "catalogued_review_required"},
+    "scope": {"const": "cra_forms_by_number_index_with_supplied_t1_packages_t2_schedule_index_and_catalog"},
+    "sources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cra_form_index", "t1_package_crawls", "t2_schedule_indexes", "catalog_forms"],
+      "properties": {
+        "cra_form_index": {"type": "array", "items": {"type": "object"}},
+        "t1_package_crawls": {"type": "array", "items": {"type": "object"}},
+        "t2_schedule_indexes": {"type": "object"},
+        "catalog_forms": {"type": "string", "minLength": 1}
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "index_form_identifiers", "t1_package_candidate_identifiers", "t1_package_candidates_not_in_index",
+        "t2_return_or_index_candidate_identifiers", "t2_candidates_not_in_index", "catalog_forms",
+        "catalog_forms_not_in_index", "catalog_t1_forms", "catalog_t1_forms_with_package_evidence",
+        "catalog_t1_forms_without_package_evidence", "catalog_t1_forms_with_relationship_evidence",
+        "catalog_t1_forms_without_package_or_relationship_evidence", "catalog_forms_with_exact_index_metadata",
+        "catalog_forms_with_index_metadata_differences", "catalog_forms_with_incomplete_index_metadata_comparison",
+        "catalog_t2_forms", "catalog_t2_forms_with_schedule_evidence",
+        "catalog_t2_forms_without_schedule_evidence", "conflicting_family_evidence"
+      ],
+      "properties": {
+        "index_form_identifiers": {"type": "integer", "minimum": 0},
+        "t1_package_candidate_identifiers": {"type": "integer", "minimum": 0},
+        "t1_package_candidates_not_in_index": {"$ref": "#/$defs/stringList"},
+        "t2_return_or_index_candidate_identifiers": {"type": "integer", "minimum": 0},
+        "t2_candidates_not_in_index": {"$ref": "#/$defs/stringList"},
+        "catalog_forms": {"type": "integer", "minimum": 0},
+        "catalog_forms_not_in_index": {"$ref": "#/$defs/stringList"},
+        "catalog_forms_with_exact_index_metadata": {"$ref": "#/$defs/stringList"},
+        "catalog_forms_with_index_metadata_differences": {"$ref": "#/$defs/stringList"},
+        "catalog_forms_with_incomplete_index_metadata_comparison": {"$ref": "#/$defs/stringList"},
+        "catalog_t1_forms": {"type": "integer", "minimum": 0},
+        "catalog_t1_forms_with_package_evidence": {"type": "integer", "minimum": 0},
+        "catalog_t1_forms_without_package_evidence": {"$ref": "#/$defs/stringList"},
+        "catalog_t1_forms_with_relationship_evidence": {"$ref": "#/$defs/stringList"},
+        "catalog_t1_forms_without_package_or_relationship_evidence": {"$ref": "#/$defs/stringList"},
+        "catalog_t2_forms": {"type": "integer", "minimum": 0},
+        "catalog_t2_forms_with_schedule_evidence": {"type": "integer", "minimum": 0},
+        "catalog_t2_forms_without_schedule_evidence": {"$ref": "#/$defs/stringList"},
+        "conflicting_family_evidence": {"$ref": "#/$defs/stringList"}
+      }
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "form_id", "index_entry", "index_status", "family_candidates", "family_evidence_status",
+          "t1_package_evidence", "catalog_relationship_evidence", "t2_schedule_evidence", "catalog",
+          "catalog_index_metadata_comparison", "catalog_family_matches_source_evidence"
+        ],
+        "properties": {
+          "form_id": {"type": "string", "minLength": 1},
+          "index_entry": {"type": ["object", "null"]},
+          "index_status": {"enum": ["listed", "not_listed_in_forms_by_number_index"]},
+          "family_candidates": {"type": "array", "uniqueItems": true, "items": {"enum": ["T1", "T2"]}},
+          "family_evidence_status": {"enum": ["source_evidence_candidate", "conflicting_source_evidence", "no_supplied_package_evidence"]},
+          "t1_package_evidence": {"type": "array", "items": {"type": "object"}},
+          "catalog_relationship_evidence": {"type": "array", "items": {"type": "object"}},
+          "t2_schedule_evidence": {"type": "array", "items": {"type": "object"}},
+          "catalog": {
+            "oneOf": [
+              {"type": "null"},
+              {"type": "object", "additionalProperties": false, "required": ["family", "role"],
+               "properties": {"family": {"enum": ["T1", "T2"]}, "role": {"type": "string"}}}
+            ]
+          },
+          "catalog_index_metadata_comparison": {
+            "oneOf": [
+              {"type": "null"},
+              {"type": "object", "additionalProperties": false, "required": ["en", "fr"],
+               "properties": {"en": {"$ref": "#/$defs/indexMetadataComparison"},
+                              "fr": {"$ref": "#/$defs/indexMetadataComparison"}}}
+            ]
+          },
+          "catalog_family_matches_source_evidence": {"type": ["boolean", "null"]}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "stringList": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "indexMetadataComparison": {
+      "oneOf": [
+        {"type": "object", "additionalProperties": false, "required": ["status"],
+         "properties": {"status": {"const": "localization_missing"}}},
+        {"type": "object", "additionalProperties": false,
+         "required": ["status", "comparison_method", "title_matches", "landing_url_matches", "index_title", "catalog_title", "index_landing_url", "catalog_landing_url"],
+         "properties": {
+           "status": {"enum": ["exact_match", "difference_review_required"]},
+           "comparison_method": {"const": "casefold_whitespace_and_optional_form_id_prefix"},
+           "title_matches": {"type": "boolean"}, "landing_url_matches": {"type": "boolean"},
+           "index_title": {"type": ["string", "null"]}, "catalog_title": {"type": "string"},
+           "index_landing_url": {"type": ["string", "null"]}, "catalog_landing_url": {"type": "string"}
+         }}
+      ]
+    }
+  }
+}

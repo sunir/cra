@@ -1,0 +1,65 @@
+{
+  "acquired_at": "2026-10-13",
+  "edition": "5009-R-2025-Alberta",
+  "family": "T1",
+  "form_id": "5009-R",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5009-r.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t1-ab-crawl-html/f3b43952f722d88ce670d01bb9144876b30b12d33a7b346d89ed7127811b2d1f.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "f3b43952f722d88ce670d01bb9144876b30b12d33a7b346d89ed7127811b2d1f",
+      "source_text": "5009-R Income Tax and Benefit Return (for AB)",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5009-r.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t1-ab-crawl-html/f3b43952f722d88ce670d01bb9144876b30b12d33a7b346d89ed7127811b2d1f.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "f3b43952f722d88ce670d01bb9144876b30b12d33a7b346d89ed7127811b2d1f",
+      "source_text": "This return is for residents of Alberta to report their income, claim deductions and credits and determine their refund or balance owing.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5009-r.html"
+    }
+  ],
+  "purpose": "This return is for residents of Alberta to report their income, claim deductions and credits and determine their refund or balance owing.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Download and fill out using Acrobat Reader You cannot save a form completed online. You must download and open fillable PDFs in Acrobat Reader 10 or higher. 2025 - Accessible Fillable PDF",
+  "resource_link_text": "2025 - Accessible Fillable PDF",
+  "role": "return",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5009-r/5009-r-fill-25e.pdf",
+  "title": "5009-R Income Tax and Benefit Return (for AB)",
+  "sha256": "ca39186e4c8f5907c2e4af058162bf645917789d6be4f8e229be73add0ac1a03",
+  "capability_scope": {
+    "scope_id": "5009-R-2025-Alberta-tax-fields-v1",
+    "semantic_field_count": 269,
+    "writable_field_count": 253,
+    "read_only_field_count": 16,
+    "normalized_widget_count": 280,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 8,
+    "unresolved_xfa_field_count": 17,
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_EN",
+      "form1.Page1.Page_number.CurrentPage",
+      "form1.Page1.Page_number.PageCount",
+      "form1.Page2.Page_number.CurrentPage",
+      "form1.Page2.Page_number.PageCount",
+      "form1.Page3.Page_number.CurrentPage",
+      "form1.Page3.Page_number.PageCount",
+      "form1.Page4.Page_number.CurrentPage",
+      "form1.Page4.Page_number.PageCount",
+      "form1.Page5.Page_number.CurrentPage",
+      "form1.Page5.Page_number.PageCount",
+      "form1.Page6.Page_number.CurrentPage",
+      "form1.Page6.Page_number.PageCount",
+      "form1.Page7.Page_number.CurrentPage",
+      "form1.Page7.Page_number.PageCount",
+      "form1.Page8.Page_number.CurrentPage",
+      "form1.Page8.Page_number.PageCount"
+    ],
+    "excluded_pdf_widget_status": "action_button_not_tax_data"
+  }
+}

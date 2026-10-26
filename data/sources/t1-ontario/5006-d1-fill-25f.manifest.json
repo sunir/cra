@@ -1,0 +1,56 @@
+{
+  "acquired_at": "2026-10-09",
+  "edition": "5006-D1-2025-Ontario",
+  "family": "T1",
+  "form_id": "5006-D1",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5006-d1.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/db1ba0c7cf10a11ce6b909d561b4eb448419d4e0dbb1dee8f072e1fa1ed05c1d.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "db1ba0c7cf10a11ce6b909d561b4eb448419d4e0dbb1dee8f072e1fa1ed05c1d",
+      "source_text": "5006-D1 5006-D Feuille de travail ON479 (pour ON)",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5006-d1.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/db1ba0c7cf10a11ce6b909d561b4eb448419d4e0dbb1dee8f072e1fa1ed05c1d.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "db1ba0c7cf10a11ce6b909d561b4eb448419d4e0dbb1dee8f072e1fa1ed05c1d",
+      "source_text": "Utilisez ces grilles pour effectuer les calculs dont vous pourriez avoir besoin pour remplir le formulaire ON479, Crédits de l’Ontario.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5006-d1.html"
+    }
+  ],
+  "purpose": "Utilisez ces grilles pour effectuer les calculs dont vous pourriez avoir besoin pour remplir le formulaire ON479, Crédits de l’Ontario.",
+  "purpose_status": "source_text_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le à l'aide d'Acrobat Reader Vous ne pouvez pas enregistrer un formulaire rempli en ligne. Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. 2025 - PDF à remplir accessible",
+  "resource_link_text": "2025 - PDF à remplir accessible",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-d1/5006-d1-fill-25f.pdf",
+  "title": "5006-D1 5006-D Feuille de travail ON479 (pour ON)",
+  "sha256": "8fa53a05b6895592ef38bf003521130175928ef5063ab746f1616661dccf6e66",
+  "capability_scope": {
+    "scope_id": "5006-D1-2025-Ontario-tax-fields-v1",
+    "semantic_field_count": 38,
+    "writable_field_count": 25,
+    "read_only_field_count": 13,
+    "normalized_widget_count": 38,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 2,
+    "unresolved_xfa_field_count": 9,
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page1.Line20.Line1.LineA.Note1",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount",
+      "form1.designer__stylesheet.CommonStyle1",
+      "form1.designer__stylesheet.TextFieldStyle1",
+      "form1.designer__stylesheet.TextFieldStyle2",
+      "form1.designer__stylesheet.TextFieldStyle3",
+      "form1.designer__stylesheet.designer\\.pseudostyle\\.field\\.CommonStyle1"
+    ],
+    "excluded_pdf_widget_status": "action_button_not_tax_data"
+  }
+}

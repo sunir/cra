@@ -1,0 +1,74 @@
+{
+  "acquired_at": "2026-10-09",
+  "edition": "T3-2025",
+  "family": "T1",
+  "form_id": "T3",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t3.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/artifacts/discovery/4580f3fc05f73bd8ba294aace2cd3655f17d4a3bcf238ccd5599873748c0d8b6.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "4580f3fc05f73bd8ba294aace2cd3655f17d4a3bcf238ccd5599873748c0d8b6",
+      "source_text": "T3 Statement of Trust Income Allocations and Designations",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t3.html"
+    },
+    {
+      "artifact_path": "data/artifacts/discovery/4580f3fc05f73bd8ba294aace2cd3655f17d4a3bcf238ccd5599873748c0d8b6.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "4580f3fc05f73bd8ba294aace2cd3655f17d4a3bcf238ccd5599873748c0d8b6",
+      "source_text": "The T3 form is used by administrators for the T3 Statement of Trust Income Allocations and Designations.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t3.html"
+    }
+  ],
+  "purpose": "The T3 form is used by administrators for the T3 Statement of Trust Income Allocations and Designations.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t3-fill-26e.pdf) Previous years: Accessible Fillable PDFs This form is also available for the years listed below: 2025 – Fillable PDF (t3-fill-25e.pdf) 2024 – Fillable PDF (t3-fill-24e.pdf) 2023 – Fillable PDF (t3-fill-23e.pdf) 2022 – Fillable PDF (t3-fill-22e.pdf) 2021 – Fillable PDF (t3-fill-21e.pdf) 2020 – Fillable PDF (t3-fill-20e.pdf) 2019 – Fillable PDF (t3-fill-19e.pdf) 2018 – Fillable PDF (t3-fill-18e.pdf) 2017 – Fillable PDF (t3-fill-17e.pdf) 2016 – Fillable PDF (t3-fill-16e.pdf) 2015 – Fillable PDF (t3-fill-15e.pdf) 2014 – Fillable PDF (t3-fill-14e.pdf) 2013 – Fillable PDF (t3-fill-13b.pdf) 2012 – Fillable PDF (t3-fill-12b.pdf) 2011 – Fillable PDF (t3-fill-11b.pdf) 2010 – Fillable PDF (t3-fill-10b.pdf) 2008 – Fillable PDF (t3-fill-08b.pdf) 2007 – Fillable PDF (t3-fill-07b.pdf) 2006 – Fillable PDF (t3-fill-06b.pdf) 2005 – Fillable PDF (t3-fill-05b.pdf)",
+  "resource_link_text": "2025 – Fillable PDF (t3-fill-25e.pdf)",
+  "role": "supporting_input",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t3/t3-fill-25e.pdf",
+  "title": "T3 Statement of Trust Income Allocations and Designations",
+  "sha256": "7b04cff6ca5d74949e994b8bf243376da24b2f4d67e9e62a736213c3295e97e1",
+  "guide_sources": [
+    {
+      "form_id": "T3",
+      "edition": "T3-2025",
+      "language": "en",
+      "section_keys": [
+        "t3_dividends_to_t1"
+      ],
+      "title": "T3 Statement of Trust Income Allocations and Designations – slip information for individuals",
+      "landing_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/tax-slips/understand-your-tax-slips/t3-statement-trust-income-allocations-designations-slip-information-individuals.html",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/tax-slips/understand-your-tax-slips/t3-statement-trust-income-allocations-designations-slip-information-individuals.html",
+      "sha256": "c752d65a7daa6b104d743087275cb26a1da6bde07bcb9a211dd8683b8eb80042",
+      "byte_size": 33798,
+      "media_type": "text/html",
+      "artifact_path": "data/artifacts/discovery/c752d65a7daa6b104d743087275cb26a1da6bde07bcb9a211dd8683b8eb80042.html",
+      "acquired_at": "2026-10-09"
+    }
+  ],
+  "capability_scope": {
+    "scope_id": "T3-2025-first-slip-input-v1",
+    "semantic_field_count": 33,
+    "writable_field_count": 33,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 33,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 69,
+    "unresolved_xfa_field_count": 8,
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_EN",
+      "form1.Page3.ClearData_EN",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount",
+      "form1.Page2.Instruction_FR.PageNumbers.CurrentPage",
+      "form1.Page2.Instruction_FR.PageNumbers.PageCount",
+      "form1.Page3.PageNumbers.CurrentPage",
+      "form1.Page3.PageNumbers.PageCount"
+    ],
+    "excluded_pdf_widget_status": "action_button_not_tax_data"
+  }
+}

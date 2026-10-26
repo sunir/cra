@@ -1,0 +1,83 @@
+{
+  "acquired_at": "2026-10-09",
+  "edition": "T2SCH63-2025-fillable",
+  "family": "T2",
+  "form_id": "T2SCH63",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch63.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/e910b9c0d0c86162c1f62ede0d11b388443a46fafe4a149323a2f2097630fffc.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "e910b9c0d0c86162c1f62ede0d11b388443a46fafe4a149323a2f2097630fffc",
+      "source_text": "ARCHIVED — T2SCH63 Return of Fuel Charge Proceeds to Farmers Tax Credit",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch63.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/e910b9c0d0c86162c1f62ede0d11b388443a46fafe4a149323a2f2097630fffc.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "e910b9c0d0c86162c1f62ede0d11b388443a46fafe4a149323a2f2097630fffc",
+      "source_text": "This form is no longer current. Previous year versions are available.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch63.html"
+    }
+  ],
+  "purpose": "This form is no longer current. Previous year versions are available.",
+  "purpose_status": "source_text_candidate",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. This form is no longer current. Previous year versions are available. Previous years: Accessible Fillable PDFs This form is also available for the years listed below: 2025 – Fillable PDF (t2sch63-fill-25e.pdf) 2024 – Fillable PDF (t2sch63-fill-24e.pdf) 2022 – Fillable PDF (t2sch63-fill-22e.pdf)",
+  "resource_link_text": "2025 – Fillable PDF (t2sch63-fill-25e.pdf)",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch63/t2sch63-fill-25e.pdf",
+  "title": "ARCHIVED — T2SCH63 Return of Fuel Charge Proceeds to Farmers Tax Credit",
+  "sha256": "3a8a39c133d7249a50b09c3cbc5d7d890a62065691c16ea567dd8b377602af82",
+  "capability_scope": {
+    "scope_id": "T2SCH63-2025-fillable-tax-fields-v1",
+    "semantic_field_count": 186,
+    "writable_field_count": 186,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 186,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 22,
+    "unresolved_xfa_field_count": 32,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_widget_reasons": [
+      "action_button_not_tax_data",
+      "informational_note_button_not_tax_data"
+    ],
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_EN",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount",
+      "form1.Page1.Part1_content.Line_080.Note1",
+      "form1.Page1.Part1_content.Line_100.Note2",
+      "form1.Page2.P2_content.Amount_2H.Note3",
+      "form1.Page2.P3_content.Amount_3H.Note4",
+      "form1.Page2.PageNumbers.CurrentPage",
+      "form1.Page2.PageNumbers.PageCount",
+      "form1.Page3.P4_content.Amount_4H.Note5",
+      "form1.Page3.P5_content.Amount_5H.Note6",
+      "form1.Page3.PageNumbers.CurrentPage",
+      "form1.Page3.PageNumbers.PageCount",
+      "form1.Page4.P6_content.Amount_6H.Note7",
+      "form1.Page4.P7_content.Amount_7H.Note8",
+      "form1.Page4.PageNumbers.CurrentPage",
+      "form1.Page4.PageNumbers.PageCount",
+      "form1.Page5.P8_content.Amount_8H.Note9",
+      "form1.Page5.P9_content.Amount_9H.Note10",
+      "form1.Page5.PageNumbers.CurrentPage",
+      "form1.Page5.PageNumbers.PageCount",
+      "form1.Page6.P10_content.Amount_10A.Notes11and12",
+      "form1.Page6.P10_content.Amount_10B.Note11",
+      "form1.Page6.P10_content.Amount_10C.Notes11and12",
+      "form1.Page6.PageNumbers.CurrentPage",
+      "form1.Page6.PageNumbers.PageCount",
+      "form1.Page7.PageNumbers.CurrentPage",
+      "form1.Page7.PageNumbers.PageCount",
+      "form1.Page8.CurrentPage",
+      "form1.Page8.P11_content.Line_495.Note13",
+      "form1.Page8.PageCount",
+      "form1.designer__defaultHyphenation"
+    ]
+  }
+}

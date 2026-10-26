@@ -1,0 +1,53 @@
+{
+  "batch": "040",
+  "operation": "harvest_cra_form_index",
+  "offline": false,
+  "requested_language_entries": 100,
+  "distinct_forms_processed": 50,
+  "result_status_counts": {
+    "ambiguous_pdf_candidates": 1,
+    "intake_complete": 99
+  },
+  "text_extraction_issues": 0,
+  "noncomplete_results": [
+    {
+      "form_id": "T5013SCH52",
+      "language": "en",
+      "status": "ambiguous_pdf_candidates",
+      "candidate_urls": [
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t5013sch52/t5013sch52-fill-s-23e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t5013sch52/t5013sch52-fill-23e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t5013sch52/t5013sch52-fill-22e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t5013sch52/t5013sch52-fill-15e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t5013sch52/t5013sch52-fill-13e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t5013sch52/t5013sch52-fill-11e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t5013sch52/t5013sch52-fill-24e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t5013sch52/t5013sch52-24e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t5013sch52/t5013sch52-22e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t5013sch52/t5013sch52-15e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t5013sch52/t5013sch52-13e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t5013sch52/t5013sch52-11e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t5013sch52/t5013sch52-09e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t5013sch52/t5013sch52-06e.pdf"
+      ]
+    }
+  ],
+  "ledger_language_entries": 2350,
+  "ledger_distinct_form_ids": 1175,
+  "ledger_status_counts": {
+    "ambiguous_pdf_candidates": 9,
+    "intake_complete": 2287,
+    "no_pdf_link": 54
+  },
+  "extractor_version_counts": {
+    "3": 1350,
+    "4": 1000
+  },
+  "static_layout_version_counts": {
+    "none": 63,
+    "static-vector-cells-v8": 2287
+  },
+  "index_inventory_language_entries": 2534,
+  "index_inventory_distinct_form_ids": 1267,
+  "semantic_catalog_forms": 183
+}

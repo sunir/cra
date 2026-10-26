@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Non-applicable bilingual XFA mapping draft",
+  "type": "object",
+  "required": ["contract_version", "operation", "form_id", "edition_id", "source_hashes", "review_required", "semantic_mapping_created", "applicable_to_ingest", "mapping_candidate_count", "mapping_candidates", "unresolved_pairs"],
+  "properties": {
+    "contract_version": {"const": "1"},
+    "operation": {"const": "draft_bilingual_xfa_mappings"},
+    "form_id": {"type": "string", "minLength": 1},
+    "edition_id": {"type": "string", "minLength": 1},
+    "source_hashes": {"type": "object", "required": ["en", "fr"], "properties": {"en": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "fr": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}, "additionalProperties": false},
+    "review_required": {"const": true},
+    "semantic_mapping_created": {"const": false},
+    "applicable_to_ingest": {"const": false},
+    "mapping_candidate_count": {"type": "integer", "minimum": 0},
+    "mapping_candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["language", "edition_id", "candidate_id", "field_id_candidate", "identifier_kind_candidate", "printed_identifier", "field_key_candidate", "occurrence_candidate", "value_type_candidate", "description_candidate", "filling_instruction_candidate", "control_states_candidate", "source_evidence", "review_status"],
+        "properties": {
+          "language": {"enum": ["en", "fr"]},
+          "edition_id": {"type": "string", "minLength": 1},
+          "candidate_id": {"type": "string", "minLength": 1},
+          "field_id_candidate": {"type": "string", "minLength": 1},
+          "identifier_kind_candidate": {"type": "string", "minLength": 1},
+          "printed_identifier": {"type": ["string", "null"], "minLength": 1},
+          "field_key_candidate": {"type": ["string", "null"], "minLength": 1},
+          "occurrence_candidate": {"type": "integer", "minimum": 0},
+          "value_type_candidate": {"enum": ["decimal", "integer", "percentage", "text", "boolean", "enum", "date", "identifier", "multi_enum"]},
+          "description_candidate": {"type": "string", "minLength": 1},
+          "filling_instruction_candidate": {"type": ["string", "null"]},
+          "control_states_candidate": {"type": "array"},
+          "source_evidence": {
+            "type": "object",
+            "required": ["source_sha256", "field_index", "template_path", "input_type", "control_type", "candidate_role", "candidate_role_method", "binding_status_candidate", "binding_status_method", "value_type_method", "bilingual_pairing_basis", "bilingual_pair_match_key", "options", "widgets"],
+            "properties": {
+              "source_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+              "field_index": {"type": ["integer", "null"], "minimum": 0},
+              "template_path": {"type": ["string", "null"]},
+              "input_type": {"type": ["string", "null"]},
+              "control_type": {"type": ["string", "null"]},
+              "candidate_role": {"type": ["string", "null"]},
+              "candidate_role_method": {"type": ["string", "null"]},
+              "binding_status_candidate": {"type": ["string", "null"]},
+              "binding_status_method": {"type": ["string", "null"]},
+              "value_type_method": {"type": ["string", "null"]},
+              "bilingual_pairing_basis": {"enum": ["casefolded_exact_xfa_path", "localized_xfa_component_alias", "unique_printed_identifier_and_type", "ordered_repeated_checkbox_group"]},
+              "bilingual_pair_match_key": {"type": "string", "minLength": 1},
+              "options": {"type": "array", "items": {"type": "object"}},
+              "widgets": {"type": "array", "items": {"type": "object"}},
+              "group_instances": {"type": "array", "minItems": 2, "items": {"type": "object"}}
+            },
+            "additionalProperties": false
+          },
+          "review_status": {"const": "review_required"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "unresolved_pairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "status": {"type": "string"},
+          "candidate_roles": {
+            "type": "object", "required": ["en", "fr"],
+            "properties": {"en": {"type": ["string", "null"]}, "fr": {"type": ["string", "null"]}},
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

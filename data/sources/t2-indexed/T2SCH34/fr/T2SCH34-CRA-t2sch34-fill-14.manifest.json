@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH34-CRA-t2sch34-fill-14",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH34",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch34.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/e4bc13c5da7bfe7ff69d711b087bd12d31216af1f70e55b86817c436029943e7.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "e4bc13c5da7bfe7ff69d711b087bd12d31216af1f70e55b86817c436029943e7",
+      "source_text": "T2SCH34 Capital imposable utilisé au Canada - Institutions financières",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch34.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/e4bc13c5da7bfe7ff69d711b087bd12d31216af1f70e55b86817c436029943e7.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "e4bc13c5da7bfe7ff69d711b087bd12d31216af1f70e55b86817c436029943e7",
+      "source_text": "Annexe pour les sociétés (institutions financières autres que compagnies d'assurance) quand le capital imposable utilisé au Canada dépasse 10 000 000$ (y compris le capital imposable utilisé au Canada des sociétés liées).",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch34.html"
+    }
+  ],
+  "purpose": "Annexe pour les sociétés (institutions financières autres que compagnies d'assurance) quand le capital imposable utilisé au Canada dépasse 10 000 000$ (y compris le capital imposable utilisé au Canada des sociétés liées).",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch34-fill-14f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2010 – PDF à remplir (t2sch34-fill-10f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch34-fill-14f.pdf)",
+  "role": "schedule",
+  "sha256": "a8be7823511bbc83fc935684402082f4d83e5ca0367594ccdf3ca96af70b9718",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch34/t2sch34-fill-14f.pdf",
+  "title": "T2SCH34 Capital imposable utilisé au Canada - Institutions financières"
+}

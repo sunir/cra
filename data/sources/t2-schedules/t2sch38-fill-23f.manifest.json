@@ -1,0 +1,78 @@
+{
+  "acquired_at": "2026-10-08",
+  "edition": "T2SCH38-2023-fillable",
+  "family": "T2",
+  "form_id": "T2SCH38",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch38.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/2ba94412738d7664cf2acd118dbc960a43d1ea7d1429409cbcfb570f81c5d23b.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "2ba94412738d7664cf2acd118dbc960a43d1ea7d1429409cbcfb570f81c5d23b",
+      "source_text": "T2SCH38 Impôt de la partie VI sur le capital des institutions financières",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch38.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/2ba94412738d7664cf2acd118dbc960a43d1ea7d1429409cbcfb570f81c5d23b.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "2ba94412738d7664cf2acd118dbc960a43d1ea7d1429409cbcfb570f81c5d23b",
+      "source_text": "Annexe pour une société qui est une institution financière et qui est redevable d'un impôt sur le capital ou l'aurait été sans la déduction permissible.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch38.html"
+    }
+  ],
+  "purpose": "Annexe pour une société qui est une institution financière et qui est redevable d'un impôt sur le capital ou l'aurait été sans la déduction permissible.",
+  "purpose_status": "source_text_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch38-fill-23f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2022 – PDF à remplir (t2sch38-fill-22f.pdf) 2010 – PDF à remplir (t2sch38-fill-10f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch38-fill-23f.pdf)",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch38/t2sch38-fill-23f.pdf",
+  "title": "T2SCH38 Impôt de la partie VI sur le capital des institutions financières",
+  "sha256": "50890f0ea7a162676bf94830bab77e604413965791b49e1a3efe514a11433297",
+  "capability_scope": {
+    "scope_id": "T2SCH38-2023-fillable-tax-fields-v1",
+    "semantic_field_count": 236,
+    "writable_field_count": 232,
+    "read_only_field_count": 4,
+    "normalized_widget_count": 236,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 19,
+    "unresolved_xfa_field_count": 27,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_widget_reasons": [
+      "action_button_not_tax_data",
+      "informational_note_button_not_tax_data"
+    ],
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount",
+      "form1.Page2.PageNumbers.CurrentPage",
+      "form1.Page2.PageNumbers.PageCount",
+      "form1.Page2.Part1_1_Sub.Part1_1_Line158_Sub.Note1",
+      "form1.Page3.PageNumbers.CurrentPage",
+      "form1.Page3.PageNumbers.PageCount",
+      "form1.Page3.Part2_Sub.Note2",
+      "form1.Page3.Part2_Sub.Note3",
+      "form1.Page4.PageNumbers.CurrentPage",
+      "form1.Page4.PageNumbers.PageCount",
+      "form1.Page4.Part5_Sub.Part5_Line805_Sub.Note4",
+      "form1.Page5.ClearData_FR",
+      "form1.Page5.PageNumbers.CurrentPage",
+      "form1.Page5.PageNumbers.PageCount",
+      "form1.Page5.Part6_Sub.Part6_Line840_Sub.Note5",
+      "form1.Page5.Part6_Sub.Part6_Line845_Sub.Note6",
+      "form1.Page6.Ins_sf.Note7",
+      "form1.Page6.Note11",
+      "form1.Page6.Page5_Table1.HeaderRow.Header3.Note8",
+      "form1.Page6.Page5_Table1.HeaderRow.Header5.Note9",
+      "form1.Page6.Page5_Table1.HeaderRow.Header6.Note9",
+      "form1.Page6.Page5_Table1.HeaderRow.Header7.Note10",
+      "form1.Page6.Page5_Table2.HeaderRow.Header5.Note12",
+      "form1.Page6.PageNumbers.CurrentPage",
+      "form1.Page6.PageNumbers.PageCount"
+    ]
+  }
+}

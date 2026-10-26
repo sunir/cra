@@ -1,0 +1,71 @@
+{
+  "acquired_at": "2026-10-08",
+  "edition": "T2SCH18-2019-fillable",
+  "family": "T2",
+  "form_id": "T2SCH18",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch18.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/b5993b3bb218d478bcf663d8b9485e648eb1b7f4cb59127d62412b4b4b2d0075.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "b5993b3bb218d478bcf663d8b9485e648eb1b7f4cb59127d62412b4b4b2d0075",
+      "source_text": "T2SCH18 Remboursement fédéral et provincial ou territorial au titre des gains en capital",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch18.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/b5993b3bb218d478bcf663d8b9485e648eb1b7f4cb59127d62412b4b4b2d0075.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "b5993b3bb218d478bcf663d8b9485e648eb1b7f4cb59127d62412b4b4b2d0075",
+      "source_text": "Certains sociétés doivent utiliser cette annexe pour calculer le remboursement fédéral et le remboursement provincial ou territorial au titre des gains en capital (sauf pour le Québec, l Ontario et l Alberta).",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch18.html"
+    }
+  ],
+  "purpose": "Certains sociétés doivent utiliser cette annexe pour calculer le remboursement fédéral et le remboursement provincial ou territorial au titre des gains en capital (sauf pour le Québec, l Ontario et l Alberta).",
+  "purpose_status": "source_text_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch18-fill-19f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2017 – PDF à remplir (t2sch18-fill-17f.pdf) 2010 – PDF à remplir (t2sch18-fill-10f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch18-fill-19f.pdf)",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch18/t2sch18-fill-19f.pdf",
+  "title": "T2SCH18 Remboursement fédéral et provincial ou territorial au titre des gains en capital",
+  "sha256": "ef96ce7b14a995368e1107113087d9415f40560c538361cdc9dd1f684ee25f98",
+  "capability_scope": {
+    "scope_id": "T2SCH18-2019-fillable-tax-fields-v1",
+    "semantic_field_count": 154,
+    "writable_field_count": 154,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 154,
+    "unmapped_widget_count": 19,
+    "unclassified_widget_count": 0,
+    "unresolved_xfa_field_count": 24,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page1.P1_Frm_Subform.P1_Frm_Ln1D_144_1E_151_160_Subform.Remarque1",
+      "form1.Page1.P2_hdr_Subform.Remarque2",
+      "form1.Page1.P3_Hdr_Subform.Remarque3",
+      "form1.Page2.P4_Frm_Subform.P4_Frm_Ln1_Subform.Remarque4",
+      "form1.Page2.P4_Frm_Subform.P4_Frm_Ln1_Subform.Remarque5",
+      "form1.Page2.P5_Frm_Subform.P5_Frm_Ln194_Subform.Remarque7",
+      "form1.Page2.P5_Frm_Subform.P5_Frm_Ln5A_Subform.Remarque6",
+      "form1.Page2.P5_Frm_Subform.P5_Frm_Ln5B_Subform.Remarque6",
+      "form1.Page2.P6_Frm_Subform.P6_Frm_Ln6D_Subform.Remarque6",
+      "form1.Page2.P6_hdr_Subform.Remarque8",
+      "form1.Page3.P10_Hdr_Subform.Remarque11",
+      "form1.Page3.P8_Frm_Subform.P8_Frm_Ln1_Subform.Remarque10",
+      "form1.Page3.P8_Frm_Subform.P8_Frm_Ln1_Subform.Remarque9",
+      "form1.Page4.P11_Frm_Subform.P11_Frm_LnNL_Subform.Remarque12",
+      "form1.Page4.P11_Frm_Subform.P11_Frm_LnXO_Subform.Remarque12",
+      "form1.Page1.CurrentPage",
+      "form1.Page1.PageCount",
+      "form1.Page2.CurrentPage",
+      "form1.Page2.PageCount",
+      "form1.Page3.CurrentPage",
+      "form1.Page3.PageCount",
+      "form1.Page4.CurrentPage",
+      "form1.Page4.PageCount"
+    ]
+  }
+}

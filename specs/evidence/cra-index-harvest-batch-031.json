@@ -1,0 +1,110 @@
+{
+  "acquired_at": "2026-10-20",
+  "batch": 31,
+  "contract_version": "1",
+  "cumulative": {
+    "ambiguous": 6,
+    "complete": 1690,
+    "discovery_entries": 1750,
+    "distinct_form_ids": 875,
+    "extractor_version_counts": {
+      "3": 1650,
+      "4": 100
+    },
+    "identifier_suggestions": 4782,
+    "no_pdf": 54,
+    "static_candidates": 77168,
+    "static_layout_runs": 1689
+  },
+  "foreign_key_violations": 0,
+  "form_ids": [
+    "T2203A",
+    "T2204",
+    "T2205",
+    "T2209",
+    "T2210",
+    "T2214",
+    "T2217",
+    "T2220",
+    "T2222",
+    "T2223",
+    "T2224",
+    "T2225",
+    "T2226",
+    "T2227",
+    "T2228",
+    "T2229",
+    "T224",
+    "T225",
+    "T2311",
+    "T244",
+    "T24EOT",
+    "T25QCC",
+    "T2A",
+    "T2FTC-SUPP",
+    "T2FTCSCH1SUP"
+  ],
+  "identifier_suggestions_added": 124,
+  "initial_ocr_unavailable_pages": 7,
+  "isolated_source_database": "build/cra-index-intake-next.sqlite",
+  "merged_database": "build/cra-index-intake.sqlite",
+  "ocr_replay": [
+    {
+      "form_id": "T2203A",
+      "language": "en",
+      "ocr_pages": 1,
+      "ocr_spans": 1221,
+      "remaining_ocr_issues": 0,
+      "sha256": "af370b4f9cd0459e7fd483248ebefaef4b08f33f7a43ad6daf2fcbbf88ab3d4d"
+    },
+    {
+      "form_id": "T2203A",
+      "language": "fr",
+      "ocr_pages": 2,
+      "ocr_spans": 2097,
+      "remaining_ocr_issues": 0,
+      "sha256": "57908de1f00327fd26b5e8e6e6babaac80fa76e7136caca5cad91d789cfa2094"
+    },
+    {
+      "form_id": "T2A",
+      "language": "en",
+      "ocr_pages": 2,
+      "ocr_spans": 1141,
+      "remaining_ocr_issues": 0,
+      "sha256": "b58bdbcd62811751e161f88da3ae9766b21f66a450a3ec13c253fcef00ef8d36"
+    },
+    {
+      "form_id": "T2A",
+      "language": "fr",
+      "ocr_pages": 2,
+      "ocr_spans": 1495,
+      "remaining_ocr_issues": 0,
+      "sha256": "c2ccea1794c9db815a1f8a8feba76854af587d6032ee50cb88ca6818131cf677"
+    }
+  ],
+  "ocr_replay_pages": 7,
+  "operation": "cra_index_harvest_batch_evidence",
+  "pdf_language_entries_with_static_layout": 50,
+  "raw_output": "build/cra-index-harvest-batch-031.json",
+  "requested_language_entries": 50,
+  "sqlite_quick_check": "ok",
+  "static_candidates_added": 4486,
+  "status_counts": {
+    "intake_complete": 50
+  },
+  "verification": {
+    "harvest_resume_tests": {
+      "file": "tests/test_harvest_index.py",
+      "passed": 3
+    },
+    "integrity_checks": {
+      "foreign_key_violations": 0,
+      "quick_check": "ok"
+    },
+    "ocr_reingestion_tests": {
+      "file": "tests/test_generic_intake.py",
+      "new_test": "test_same_hash_reingestion_upgrades_unavailable_ocr_page",
+      "passed": 3
+    }
+  }
+}

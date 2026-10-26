@@ -1,0 +1,70 @@
+{
+  "form_id": "T2SCH100",
+  "family": "T2",
+  "role": "schedule",
+  "title": "Renseignements du bilan – Annexe 100",
+  "purpose": "Cette annexe est à l usage des sociétés qui n'utilisent pas de logiciel de préparation des déclarations et qui ne répondent pas aux critères d'utilisation de l'IGRF abrégé pour reporter leur bilan.",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch100.html",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch100/t2sch100-fill-20f.pdf",
+  "language": "fr",
+  "edition": "T2SCH100-2020-fillable-1998-and-later",
+  "published_date": "2023-12-04",
+  "acquired_at": "2026-10-08",
+  "sha256": "44537ff3b66599852393f9dcda13fb175718132ae1a60b41eaa6c83c14ede214",
+  "page_detail_date": "2023-12-04",
+  "guide_sources": [
+    {
+      "form_id": "RC4088",
+      "edition": "RC4088-Rev-23",
+      "language": "fr",
+      "section_keys": [
+        "gifi_validity_check",
+        "gifi_reporting_in_dollars",
+        "gifi_appendix_a"
+      ],
+      "title": "Index général des renseignements financiers (IGRF)",
+      "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/publications/rc4088/general-renseignements-financiers-igrf.html",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/publications/rc4088/general-renseignements-financiers-igrf.html",
+      "sha256": "76efd317ba4cad80fe6b4dfeb771f7280d8444c88d837cfb3c00f7f770efea60",
+      "artifact_path": "data/sources/t2-schedules/guides/76efd317ba4cad80fe6b4dfeb771f7280d8444c88d837cfb3c00f7f770efea60.html",
+      "acquired_at": "2026-10-08"
+    }
+  ],
+  "capability_scope": {
+    "scope_id": "T2SCH100-2020-fillable-1998-and-later-tax-fields-v1",
+    "semantic_field_count": 221,
+    "writable_field_count": 220,
+    "read_only_field_count": 1,
+    "normalized_widget_count": 221,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 6,
+    "unresolved_xfa_field_count": 9,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_widget_reasons": [
+      "action_button_not_tax_data",
+      "warning_button_not_tax_data"
+    ],
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData",
+      "form1.Page1.Ftr.PageNumbers.CurrentPage",
+      "form1.Page1.Ftr.PageNumbers.PageCount",
+      "form1.Page1.P1_sf.P1_table1-Assets.P1_table1_row40.cellule1.Note_1",
+      "form1.Page1.P1_sf.P1_table2-Liabilities.P1_table2_row40.cellule1.Note_2",
+      "form1.Page1.P1_sf.P1_table3-ShareholderEquity.P1_table3_row16.cellule1.Note_3",
+      "form1.Page1.P1_sf.P1_table4-RetainedEarnings.P1_table4_row14.cellule1.Note_4",
+      "form1.Page2.PageNumbers.CurrentPage",
+      "form1.Page2.PageNumbers.PageCount"
+    ]
+  },
+  "purpose_status": "source_text_candidate",
+  "localization_sources": [
+    {
+      "metadata_key": "purpose",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch100.html",
+      "source_sha256": "3da5056a672d1a47d073bae3d1de2244f8a6303c774a560154d8354fefde8f99",
+      "source_text": "Cette annexe est à l usage des sociétés qui n'utilisent pas de logiciel de préparation des déclarations et qui ne répondent pas aux critères d'utilisation de l'IGRF abrégé pour reporter leur bilan.",
+      "extraction_method": "landing-page-purpose-v1",
+      "artifact_path": "data/sources/discovery/t2-schedules-html/3da5056a672d1a47d073bae3d1de2244f8a6303c774a560154d8354fefde8f99.html"
+    }
+  ]
+}

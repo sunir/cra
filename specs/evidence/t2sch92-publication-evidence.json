@@ -1,0 +1,56 @@
+{
+  "contract_version": "1",
+  "form_id": "T2SCH92",
+  "publication_status": "not_published_by_cra",
+  "template_type": "taxpayer_prepared_attachment",
+  "fillable_pdf_available": false,
+  "fields": [],
+  "localizations": {
+    "en": {
+      "title": "Schedule 92, Part XIII.1 Tax – Additional Tax on Authorized Foreign Banks",
+      "purpose": "Calculation sheet for Part XIII.1 tax payable by an authorized foreign bank. The T2 guide states that the tax equals 25% of taxable interest expense for the year and that the payable amount is entered on T2 line 727.",
+      "availability_source": {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4012/t2-corporation-income-tax-guide-chapter-2-page-2-t2-return.html",
+        "sha256": "6fe3202a1549ee3a3c3e53303ddda337ef22a30bf4272388d937b027b28d0f97",
+        "artifact_path": "data/sources/discovery/t2-schedule92-guides/6fe3202a1549ee3a3c3e53303ddda337ef22a30bf4272388d937b027b28d0f97.html",
+        "evidence_text": "the CRA does not publish, such as Schedule 92"
+      },
+      "calculation_source": {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4012/t2-corporation-income-tax-guide-chapter-8-page-9-t2-return.html",
+        "sha256": "caa52b2ca22d279895fb30130b5b6855cf8f55e883b26c960a1c29e297311370",
+        "artifact_path": "data/sources/discovery/t2-schedule92-guides/caa52b2ca22d279895fb30130b5b6855cf8f55e883b26c960a1c29e297311370.html",
+        "evidence_text": "Additional Tax on Authorized Foreign Banks"
+      },
+      "return_line_source": {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4012/t2-corporation-income-tax-guide-chapter-8-page-9-t2-return.html",
+        "sha256": "caa52b2ca22d279895fb30130b5b6855cf8f55e883b26c960a1c29e297311370",
+        "artifact_path": "data/sources/discovery/t2-schedule92-guides/caa52b2ca22d279895fb30130b5b6855cf8f55e883b26c960a1c29e297311370.html",
+        "evidence_text": "On line 727 of the return, enter the amount of Part XIII.1 tax payable."
+      },
+      "rule_status": "written_only"
+    },
+    "fr": {
+      "title": "Annexe 92, Impôt de la partie XIII.1 – Impôt supplémentaire des banques étrangères autorisées",
+      "purpose": "Feuille de calcul de l'impôt de la partie XIII.1 payable par une banque étrangère autorisée. Le guide T2 indique que l'impôt est égal à 25 % des frais d'intérêt imposables pour l'année et que le montant à payer est inscrit à la ligne 727 de la déclaration T2.",
+      "availability_source": {
+        "url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/publications/t4012/guide-t2-declaration-revenus-societes-chapitre-2-page-2-declaration-t2.html",
+        "sha256": "0472738c858b74fb4348b19fe09b82845f924b25882817362da1fcd9f1be36b2",
+        "artifact_path": "data/sources/discovery/t2-schedule92-guides/0472738c858b74fb4348b19fe09b82845f924b25882817362da1fcd9f1be36b2.html",
+        "evidence_text": "ne publie pas (comme l'annexe 92)"
+      },
+      "calculation_source": {
+        "url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/publications/t4012/guide-t2-declaration-revenus-societes-chapitre-8-page-9-declaration-t2.html",
+        "sha256": "a1e03a8f0e441c97f6b1d000df35addc9593241e683b285c87a133163fbfcd30",
+        "artifact_path": "data/sources/discovery/t2-schedule92-guides/a1e03a8f0e441c97f6b1d000df35addc9593241e683b285c87a133163fbfcd30.html",
+        "evidence_text": "Impôt supplémentaire des banques étrangères autorisées"
+      },
+      "return_line_source": {
+        "url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/publications/t4012/guide-t2-declaration-revenus-societes-chapitre-8-page-9-declaration-t2.html",
+        "sha256": "a1e03a8f0e441c97f6b1d000df35addc9593241e683b285c87a133163fbfcd30",
+        "artifact_path": "data/sources/discovery/t2-schedule92-guides/a1e03a8f0e441c97f6b1d000df35addc9593241e683b285c87a133163fbfcd30.html",
+        "evidence_text": "Inscrivez à la ligne 727 le montant d'impôt de la partie XIII.1 à payer."
+      },
+      "rule_status": "written_only"
+    }
+  }
+}

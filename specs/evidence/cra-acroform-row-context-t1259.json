@@ -1,0 +1,83 @@
+{
+  "operation": "acroform-row-context-live-evidence",
+  "form_id": "T1259",
+  "edition": "CRA index-selected current linked PDFs",
+  "extractor_version": "4",
+  "review_status": "review_required",
+  "llm_used": false,
+  "isolated_database": "/tmp/cra-t1259-row-context.sqlite",
+  "languages": [
+    {
+      "language": "en",
+      "sha256": "1a94cb985e5f42cb2d1de1b74b58717c664698c65000430118742089dbc1ef2d",
+      "fields": 91,
+      "labels": 85,
+      "printed_identifiers": 66,
+      "typed": 87,
+      "type_methods": {
+        "adjacent_currency_symbol": 82,
+        "pdf_widget_type": 5,
+        "insufficient_evidence": 4
+      },
+      "sample": [
+        {
+          "field": "1",
+          "printed_identifier": "1",
+          "type": "decimal",
+          "description": "Capital gains pool opening balance (line 5 from preceding year)"
+        },
+        {
+          "field": "10",
+          "printed_identifier": "10",
+          "type": "decimal",
+          "description": "Enter the lesser of lines 8 and 9 – Maximum capital gains reduction for the fiscal period"
+        },
+        {
+          "field": "11",
+          "printed_identifier": "11",
+          "type": "decimal",
+          "description": "If the charity answered “Yes” to question 5730, on Schedule 6, Detailed Financial Information, enter the amount it wishes to claim as a capital gains reduction. Transfer this amount to line 5740 on Schedule 6. If the charity answered “No” to question 5730 on Schedule 6, enter the amount from line 10 above. Transfer this amount to line 4 of the Capital Gains Pool Calculation, and to line 22 in Step 2"
+        }
+      ],
+      "schema_valid": true,
+      "extractor_version": "4"
+    },
+    {
+      "language": "fr",
+      "sha256": "08d4a305536a0aeeb346b036c43ff79d517c47ec88608c2eefcf4806be7da916",
+      "fields": 91,
+      "labels": 85,
+      "printed_identifiers": 66,
+      "typed": 87,
+      "type_methods": {
+        "row_label_keyword": 37,
+        "pdf_widget_type": 50,
+        "insufficient_evidence": 4
+      },
+      "sample": [
+        {
+          "field": "1",
+          "printed_identifier": "1",
+          "type": "decimal",
+          "description": "Solde d'ouverture du compte de gains en capital (ligne 5 de l'exercice précédent)"
+        },
+        {
+          "field": "10",
+          "printed_identifier": "10",
+          "type": "decimal",
+          "description": "Inscrire le moindre des montants des lignes 8 et 9 – Réduction maximale des gains en capital pour l'exercice"
+        },
+        {
+          "field": "11",
+          "printed_identifier": "11",
+          "type": "decimal",
+          "description": "Si l'organisme de bienfaisance a répondu « oui » à la question 5730, de l'annexe 6 Information financière détaillée , inscrire le montant qu'il veut demander comme réduction des gains en capital. Reporter ce montant à la ligne 5740 de l'annexe 6. Si l'organisme de bienfaisance a répondu « non » à la question 5730 de l'annexe 6, inscrire le montant de la ligne 10 ci-dessus. Reporter ce montant à la ligne 4 du calcul du compte de gains en capital et à la ligne 22 de l'étape 2"
+        }
+      ],
+      "schema_valid": true,
+      "extractor_version": "4"
+    }
+  ],
+  "sqlite_quick_check": "ok",
+  "foreign_key_violations": 0
+}

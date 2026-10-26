@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cra-forms.invalid/schemas/cra-page-intake-result.schema.json",
+  "title": "Generic CRA landing-page intake result",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "operation",
+    "form_id",
+    "identity_method",
+    "language",
+    "landing_url",
+    "status"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "1"
+    },
+    "operation": {
+      "const": "intake_cra_page"
+    },
+    "form_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "identity_method": {
+      "enum": [
+        "provided_form_id",
+        "url_sha256_prefix"
+      ]
+    },
+    "language": {
+      "enum": [
+        "en",
+        "fr"
+      ]
+    },
+    "landing_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "status": {
+      "enum": [
+        "intake_complete",
+        "no_pdf_link",
+        "ambiguous_pdf_candidates",
+        "low_confidence_pdf_candidate",
+        "discovery_failed"
+      ]
+    },
+    "landing_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "candidate_urls": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      }
+    },
+    "pdf_candidate_rejections": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "pdf_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "intake": {
+      "type": "object"
+    },
+    "error": {
+      "type": "string"
+    },
+    "landing_rule_candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "candidate_id",
+          "paragraph_index",
+          "text",
+          "language",
+          "kind_candidate",
+          "source_url",
+          "source_sha256",
+          "extraction_method",
+          "review_status",
+          "logic_status"
+        ],
+        "properties": {
+          "candidate_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "paragraph_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "language": {
+            "enum": [
+              "en",
+              "fr"
+            ]
+          },
+          "kind_candidate": {
+            "enum": [
+              "eligibility_condition",
+              "calculation_instruction",
+              "form_instruction"
+            ]
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "source_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "extraction_method": {
+            "const": "cra-landing-directive-pattern-v3"
+          },
+          "review_status": {
+            "const": "review_required"
+          },
+          "logic_status": {
+            "const": "text_only"
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "intake_complete"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "landing_sha256",
+          "pdf_url",
+          "intake"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "discovery_failed"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "error"
+        ]
+      }
+    }
+  ]
+}

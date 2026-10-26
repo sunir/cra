@@ -1,0 +1,51 @@
+{
+  "operation": "cra-landing-evidence-index-upgrade",
+  "database": "build/cra-index-intake.sqlite",
+  "language_entries": 700,
+  "discovery_statuses": {
+    "ambiguous_pdf_candidates": 4,
+    "intake_complete": 644,
+    "no_pdf_link": 52
+  },
+  "landing_evidence_versions": {
+    "cra-landing-evidence-v1": 700
+  },
+  "landing_evidence_methods": {
+    "intro_paragraphs": 71,
+    "meta_description": 629
+  },
+  "methods_by_language": [
+    [
+      "en",
+      "intro_paragraphs",
+      35
+    ],
+    [
+      "en",
+      "meta_description",
+      315
+    ],
+    [
+      "fr",
+      "intro_paragraphs",
+      36
+    ],
+    [
+      "fr",
+      "meta_description",
+      314
+    ]
+  ],
+  "purpose_candidate_counts": {
+    "nonempty": 700,
+    "empty": 0
+  },
+  "static_layout_entry_versions": {
+    "static-vector-cells-v8": 644
+  },
+  "static_layout_runs": 643,
+  "static_layout_candidates": 26581,
+  "printed_identifier_suggestions": 3427,
+  "sqlite_quick_check": "ok",
+  "foreign_key_violations": 0
+}

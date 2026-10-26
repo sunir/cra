@@ -1,0 +1,55 @@
+{
+  "acquired_at": "2026-10-08",
+  "edition": "5006-C-2025-Ontario",
+  "family": "T1",
+  "form_id": "5006-C",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5006-c.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/ef1bde985ab023499b31ec648b6631abe1124c6b05d8022ca9464dba3682ff90.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "ef1bde985ab023499b31ec648b6631abe1124c6b05d8022ca9464dba3682ff90",
+      "source_text": "5006-C ON428 - Impôt de l'Ontario",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5006-c.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/ef1bde985ab023499b31ec648b6631abe1124c6b05d8022ca9464dba3682ff90.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "ef1bde985ab023499b31ec648b6631abe1124c6b05d8022ca9464dba3682ff90",
+      "source_text": "Utilisez ce formulaire pour calculer l'impôt de l’Ontario.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5006-c.html"
+    }
+  ],
+  "purpose": "Utilisez ce formulaire pour calculer l'impôt de l’Ontario.",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le à l'aide d'Acrobat Reader Vous ne pouvez pas enregistrer un formulaire rempli en ligne. Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. 2025 - PDF à remplir accessible",
+  "resource_link_text": "2025 - PDF à remplir accessible",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-c/5006-c-fill-25f.pdf",
+  "title": "5006-C ON428 - Impôt de l'Ontario",
+  "sha256": "6062e76699e23cfdf9d0ea15268d5971f86008207093090daef535e2f8663a16",
+  "capability_scope": {
+    "scope_id": "5006-C-2025-Ontario-tax-fields-v1",
+    "semantic_field_count": 154,
+    "writable_field_count": 134,
+    "read_only_field_count": 20,
+    "normalized_widget_count": 154,
+    "unclassified_widget_count": 0,
+    "unmapped_action_widget_count": 4,
+    "unresolved_xfa_field_count": 9,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount",
+      "form1.Page2.PageNumbers.CurrentPage",
+      "form1.Page2.PageNumbers.PageCount",
+      "form1.Page3.PageNumbers.CurrentPage",
+      "form1.Page3.PageNumbers.PageCount",
+      "form1.Page4.PageNumbers.CurrentPage",
+      "form1.Page4.PageNumbers.PageCount"
+    ]
+  }
+}

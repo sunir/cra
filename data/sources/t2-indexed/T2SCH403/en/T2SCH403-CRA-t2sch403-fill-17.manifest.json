@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH403-CRA-t2sch403-fill-17",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH403",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch403.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/8db5457f49536b9fbf195625b570568a4fd995a96be79f19668cacac00389fcf.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "8db5457f49536b9fbf195625b570568a4fd995a96be79f19668cacac00389fcf",
+      "source_text": "T2SCH403 Saskatchewan Research and Development Tax Credit",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch403.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/8db5457f49536b9fbf195625b570568a4fd995a96be79f19668cacac00389fcf.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "8db5457f49536b9fbf195625b570568a4fd995a96be79f19668cacac00389fcf",
+      "source_text": "A schedule for Saskatchewan corporations who have made eligible expenditures for scientific research and experimental development carried out in the province.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch403.html"
+    }
+  ],
+  "purpose": "A schedule for Saskatchewan corporations who have made eligible expenditures for scientific research and experimental development carried out in the province.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t2sch403-fill-17e.pdf) Previous years: Accessible Fillable PDFs This form is also available for the years listed below: 2015 – Fillable PDF (t2sch403-fill-15e.pdf) 2013 – Fillable PDF (t2sch403-fill-13e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t2sch403-fill-17e.pdf)",
+  "role": "schedule",
+  "sha256": "610b50cf21a8a74f127cdb81cfbe5726e76e601bece26ca538dff73bfd65f5b2",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch403/t2sch403-fill-17e.pdf",
+  "title": "T2SCH403 Saskatchewan Research and Development Tax Credit"
+}

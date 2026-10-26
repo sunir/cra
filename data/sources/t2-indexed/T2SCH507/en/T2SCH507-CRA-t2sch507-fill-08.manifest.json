@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH507-CRA-t2sch507-fill-08",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH507",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch507.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/a983a25f3ae599dab34f8630b2af1176a541739311da794a9e8dabd109ace4cc.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "a983a25f3ae599dab34f8630b2af1176a541739311da794a9e8dabd109ace4cc",
+      "source_text": "T2SCH507 Ontario Transitional Tax Debits and Credits Calculation",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch507.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/a983a25f3ae599dab34f8630b2af1176a541739311da794a9e8dabd109ace4cc.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "a983a25f3ae599dab34f8630b2af1176a541739311da794a9e8dabd109ace4cc",
+      "source_text": "A worksheet for use by corporations to calculate their eligible amalgamation, eligible post-2008 windup, eligible pre-2009 windup, and specified pre-2009 transfer amounts on Schedule 506, Ontario Transitional Tax Debits and Credits.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch507.html"
+    }
+  ],
+  "purpose": "A worksheet for use by corporations to calculate their eligible amalgamation, eligible post-2008 windup, eligible pre-2009 windup, and specified pre-2009 transfer amounts on Schedule 506, Ontario Transitional Tax Debits and Credits.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t2sch507-fill-08e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t2sch507-fill-08e.pdf)",
+  "role": "schedule",
+  "sha256": "8d420843b04b85b19eb33f40256223697fefd215a9f32c9550e7c3bf9e5db49d",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch507/t2sch507-fill-08e.pdf",
+  "title": "T2SCH507 Ontario Transitional Tax Debits and Credits Calculation"
+}

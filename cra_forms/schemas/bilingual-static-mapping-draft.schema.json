@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Non-applicable bilingual static mapping draft",
+  "type": "object",
+  "required": ["contract_version", "operation", "form_id", "english_edition_id", "french_edition_id", "source_hashes", "review_required", "semantic_mapping_created", "applicable_to_ingest", "mapping_candidate_count", "mapping_candidates", "unresolved_pairs"],
+  "properties": {
+    "contract_version": {"const": "1"},
+    "operation": {"const": "draft_bilingual_static_mappings"},
+    "form_id": {"type": "string", "minLength": 1},
+    "english_edition_id": {"type": "string", "minLength": 1},
+    "french_edition_id": {"type": "string", "minLength": 1},
+    "source_hashes": {
+      "type": "object", "required": ["en", "fr"],
+      "properties": {
+        "en": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "fr": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      },
+      "additionalProperties": false
+    },
+    "review_required": {"const": true},
+    "semantic_mapping_created": {"const": false},
+    "applicable_to_ingest": {"const": false},
+    "mapping_candidate_count": {"type": "integer", "minimum": 0},
+    "mapping_candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["language", "edition_id", "candidate_id", "field_id_candidate", "identifier_kind_candidate", "printed_identifier", "occurrence_candidate", "value_type_candidate", "description_candidate", "rationale_candidate", "review_status"],
+        "properties": {
+          "language": {"enum": ["en", "fr"]},
+          "edition_id": {"type": "string", "minLength": 1},
+          "candidate_id": {"type": "string", "minLength": 1},
+          "field_id_candidate": {"type": "string", "minLength": 1},
+          "identifier_kind_candidate": {"type": "string", "minLength": 1},
+          "printed_identifier": {"type": "string", "minLength": 1},
+          "occurrence_candidate": {"type": "integer", "minimum": 0},
+          "value_type_candidate": {"enum": ["decimal", "integer", "percentage", "text"]},
+          "description_candidate": {"type": "string"},
+          "rationale_candidate": {"type": "string", "minLength": 1},
+          "review_status": {"const": "review_required"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "unresolved_pairs": {"type": "array", "items": {"type": "object"}}
+  },
+  "additionalProperties": false
+}

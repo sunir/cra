@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH510-CRA-t2sch510-fill-14",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH510",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch510.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/62aa9a862b928ec7250614ebe2e386fb6ab0324988caee36aea4ff6cfd3d8e11.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "62aa9a862b928ec7250614ebe2e386fb6ab0324988caee36aea4ff6cfd3d8e11",
+      "source_text": "T2SCH510 Ontario Corporate Minimum Tax",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch510.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/62aa9a862b928ec7250614ebe2e386fb6ab0324988caee36aea4ff6cfd3d8e11.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "62aa9a862b928ec7250614ebe2e386fb6ab0324988caee36aea4ff6cfd3d8e11",
+      "source_text": "A schedule for use by a corporation to calculate Ontario corporate minimum tax (CMT), CMT credit carryforward or CMT loss carryforward, or to deduct a CMT credit.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch510.html"
+    }
+  ],
+  "purpose": "A schedule for use by a corporation to calculate Ontario corporate minimum tax (CMT), CMT credit carryforward or CMT loss carryforward, or to deduct a CMT credit.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t2sch510-fill-14e.pdf) Previous years: Accessible Fillable PDFs This form is also available for the years listed below: 2010 – Fillable PDF (t2sch510-fill-10e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t2sch510-fill-14e.pdf)",
+  "role": "schedule",
+  "sha256": "3e63a82202baf2ab709ad1fcb46c5deac2b03ffafa0de4a23911c10b06886083",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch510/t2sch510-fill-14e.pdf",
+  "title": "T2SCH510 Ontario Corporate Minimum Tax"
+}

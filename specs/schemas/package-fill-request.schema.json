@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cra-forms.local/schemas/package-fill-request.schema.json",
+  "title": "CRA return package fill request",
+  "type": "object",
+  "required": ["form_id", "edition_id", "language", "template", "output"],
+  "properties": {
+    "form_id": {"type": "string"},
+    "edition_id": {"type": "string"},
+    "language": {"enum": ["en", "fr"]},
+    "template": {"type": "string"},
+    "output": {"type": "string"},
+    "artifact_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "context": {"type": "object"},
+    "discovery_crawl": {
+      "type": "object",
+      "description": "Optional hash-verified bounded package crawl used to resolve sourced document dependencies."
+    },
+    "schedule_outputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["form_id", "edition_id", "language", "template", "output", "values"],
+        "properties": {
+          "form_id": {"type": "string"},
+          "edition_id": {"type": "string"},
+          "language": {"enum": ["en", "fr"]},
+          "template": {"type": "string"},
+          "output": {"type": "string"},
+          "artifact_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "values": {"type": "object", "minProperties": 1, "additionalProperties": {"type": ["string", "boolean"]}}
+        },
+        "additionalProperties": false
+      }
+    },
+    "document_outputs": {
+      "type": "array",
+      "description": "Explicitly selected catalogued schedule or worksheet outputs. Applicability is not inferred.",
+      "items": {
+        "type": "object",
+        "required": ["document_id", "form_id", "edition_id", "language", "template", "output", "values"],
+        "properties": {
+          "document_id": {"type": "string", "minLength": 1},
+          "form_id": {"type": "string"},
+          "edition_id": {"type": "string"},
+          "language": {"enum": ["en", "fr"]},
+          "template": {"type": "string"},
+          "output": {"type": "string"},
+          "artifact_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "values": {"type": "object", "minProperties": 1, "additionalProperties": {"type": ["string", "boolean"]}}
+        },
+        "additionalProperties": false
+      }
+    },
+    "supporting_documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["document_id", "form_id", "edition_id", "language", "template", "field_ids"],
+        "properties": {
+          "document_id": {"type": "string", "minLength": 1},
+          "form_id": {"type": "string"},
+          "edition_id": {"type": "string"},
+          "language": {"enum": ["en", "fr"]},
+          "template": {"type": "string"},
+          "field_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "artifact_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "transfers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source_document_id", "source_field_id", "target_field_id"],
+        "properties": {
+          "source_document_id": {"type": "string"},
+          "source_field_id": {"type": "string"},
+          "target_field_id": {"type": "string"},
+          "target_form_id": {"type": "string", "description": "Optional generated schedule or worksheet target; defaults to the primary return."},
+          "source_identifier_field_id": {"type": "string"},
+          "source_identifier_value": {"type": "string"}
+        },
+        "dependentRequired": {
+          "source_identifier_field_id": ["source_identifier_value"],
+          "source_identifier_value": ["source_identifier_field_id"]
+        },
+        "additionalProperties": false
+      }
+    },
+    "values": {
+      "type": "object",
+      "additionalProperties": {"type": ["string", "boolean"]}
+    }
+  },
+  "anyOf": [
+    {"required": ["values"], "properties": {"values": {"minProperties": 1}}},
+    {"required": ["transfers"], "properties": {"transfers": {"minItems": 1}}}
+  ],
+  "additionalProperties": false
+}

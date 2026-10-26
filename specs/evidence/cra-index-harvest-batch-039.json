@@ -1,0 +1,44 @@
+{
+  "batch": "039",
+  "operation": "harvest_cra_form_index",
+  "offline": false,
+  "requested_language_entries": 100,
+  "distinct_forms_processed": 50,
+  "initial_result_status_counts": {
+    "discovery_failed": 1,
+    "intake_complete": 99
+  },
+  "initial_text_extraction_issues": 0,
+  "retry_form_ids": [
+    "T3NU"
+  ],
+  "retry_requested_language_entries": 1,
+  "retry_status_counts": {
+    "intake_complete": 1
+  },
+  "fallback_resolution": [
+    {
+      "reason": "could not fetch official source: 404 Client Error: Not Found for url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t3nu/t3nu-fill-24e.pdf",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t3nu/t3nu-fill-24e.pdf"
+    }
+  ],
+  "selected_english_pdf": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t3nu/t3nu-fill-23e.pdf",
+  "ledger_language_entries": 2250,
+  "ledger_distinct_form_ids": 1125,
+  "ledger_status_counts": {
+    "ambiguous_pdf_candidates": 8,
+    "intake_complete": 2188,
+    "no_pdf_link": 54
+  },
+  "extractor_version_counts": {
+    "3": 1350,
+    "4": 900
+  },
+  "static_layout_version_counts": {
+    "none": 62,
+    "static-vector-cells-v8": 2188
+  },
+  "index_inventory_language_entries": 2534,
+  "index_inventory_distinct_form_ids": 1267,
+  "semantic_catalog_forms": 183
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cra-forms.local/schemas/generic-intake-ingest-result.schema.json",
+  "title": "CRA generic PDF intake result",
+  "type": "object",
+  "required": [
+    "stage_run_id", "sha256", "detected_form_id", "detected_language", "page_count",
+    "acroform_field_count", "widget_count", "has_xfa", "xfa_field_count",
+    "signature_status", "signature_evidence",
+    "xfa_extraction_issue", "text_span_count", "ocr_page_count",
+    "ocr_required_pages", "text_extraction_issues", "source_form_id",
+    "source_language", "source_title", "source_landing_url", "intake_status",
+    "database"
+  ],
+  "properties": {
+    "stage_run_id": {"type": "integer", "minimum": 1},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "detected_form_id": {"type": ["string", "null"]},
+    "detected_language": {"enum": ["en", "fr", "bilingual", null]},
+    "page_count": {"type": "integer", "minimum": 1},
+    "acroform_field_count": {"type": "integer", "minimum": 0},
+    "widget_count": {"type": "integer", "minimum": 0},
+    "has_xfa": {"type": "boolean"},
+    "xfa_field_count": {"type": "integer", "minimum": 0},
+    "signature_status": {"enum": ["unsigned", "reader_extensions_signature", "document_signature", "document_and_reader_extensions_signatures"]},
+    "signature_evidence": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "xfa_extraction_issue": {"type": ["string", "null"]},
+    "text_span_count": {"type": "integer", "minimum": 0},
+    "ocr_page_count": {"type": "integer", "minimum": 0},
+    "ocr_required_pages": {"type": "integer", "minimum": 0},
+    "text_extraction_issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["page_index", "error"],
+        "properties": {
+          "page_index": {"type": "integer", "minimum": 0},
+          "error": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "source_form_id": {"type": ["string", "null"]},
+    "source_language": {"enum": ["en", "fr", null]},
+    "source_title": {"type": ["string", "null"]},
+    "source_landing_url": {"type": ["string", "null"], "format": "uri"},
+    "intake_status": {"const": "review_required"},
+    "database": {"type": "string", "minLength": 1},
+    "static_layout": {"type": "object"}
+  },
+  "additionalProperties": false
+}

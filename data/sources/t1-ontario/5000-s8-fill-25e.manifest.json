@@ -1,0 +1,50 @@
+{
+  "acquired_at": "2026-10-08",
+  "edition": "5000-S8-2025-Ontario",
+  "family": "T1",
+  "form_id": "5000-S8",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s8.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/bd7f363649da4ac1535e6343772bb59195ad362954b4e0b80f938383d61c6002.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "bd7f363649da4ac1535e6343772bb59195ad362954b4e0b80f938383d61c6002",
+      "source_text": "5000-S8 Schedule 8 - Canada Pension Plan Contributions and Overpayment (for all except QC)",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s8.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/bd7f363649da4ac1535e6343772bb59195ad362954b4e0b80f938383d61c6002.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "bd7f363649da4ac1535e6343772bb59195ad362954b4e0b80f938383d61c6002",
+      "source_text": "If you were a resident of a province or territory other than Quebec, use this version of Schedule 8 to calculate CPP contributions and overpayment on employment and self-employment income.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s8.html"
+    }
+  ],
+  "purpose": "If you were a resident of a province or territory other than Quebec, use this version of Schedule 8 to calculate CPP contributions and overpayment on employment and self-employment income.",
+  "purpose_status": "source_text_candidate",
+  "resource_link_context": "Download and fill out using Acrobat Reader You cannot save a form completed online. You must download and open fillable PDFs in Acrobat Reader 10 or higher. 2025 - Accessible Fillable PDF",
+  "resource_link_text": "2025 - Accessible Fillable PDF",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s8/5000-s8-fill-25e.pdf",
+  "title": "5000-S8 Schedule 8 - Canada Pension Plan Contributions and Overpayment (for all except QC)",
+  "sha256": "32827b2773fce2d4caab493809e2874949c5d5d2c800b7a7b2b2177c91534656",
+  "capability_scope": {
+    "scope_id": "5000-S8-2025-Ontario-tax-fields-v1",
+    "semantic_field_count": 199,
+    "writable_field_count": 199,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 199,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 13,
+    "unresolved_xfa_field_count": 3,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_EN",
+      "form1.Page6.Part4.Line1.Note1",
+      "form1.Page7.Part5.Line1.Note2"
+    ]
+  }
+}

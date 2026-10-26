@@ -1,0 +1,788 @@
+{
+  "extractor_version": "static-vector-cells-v7",
+  "mappings": [
+    {
+      "candidate_id": "p2:cell:489.0:114.0:570.0:126.0",
+      "description": "Line 10100. Line 1. Employment income. Box 14 of all T4 slips.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:10100:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "10100",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:381.0:127.5:462.0:139.5",
+      "description": "Line 10105. Tax-exempt income for emergency services volunteers.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:10105:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "10105",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:381.0:141.0:462.0:153.0",
+      "description": "Line 10120. Commissions included on line 10100. Box 42 of all T4 slips.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:10120:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "10120",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:381.0:154.5:462.0:166.5",
+      "description": "Line 10130. Wage-loss replacement contributions.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:10130:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "10130",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:501.0:222.0:570.0:234.0",
+      "description": "Line 11500. Line 5. Other pensions and superannuation.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:11500:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "11500",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:501.0:235.5:570.0:247.5",
+      "description": "Line 11600. Line 6. Elected split-pension amount. Complete Form T1032.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:11600:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "11600",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:381.0:262.5:462.0:274.5",
+      "description": "Line 11701. Universal child care benefit amount designated to a dependant.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:11701:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "11701",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:501.0:276.0:570.0:288.0",
+      "description": "Line 11900. Line 8. Employment insurance and other benefits. Box 14 of the T4E slip.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:11900:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "11900",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:501.0:327.0:570.0:339.0",
+      "description": "Line 12000. Line 9. Taxable amount of dividends from taxable Canadian corporations. Use Federal Worksheet. Amount of dividends. Eligible and other than eligible.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:12000:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "12000",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:381.0:340.5:462.0:352.5",
+      "description": "Line 12010. Taxable amount of dividends from taxable Canadian corporations. Use Federal Worksheet. Amount of dividends. Other than eligible.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:12010:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "12010",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:501.0:354.0:570.0:366.0",
+      "description": "Line 12100. Line 10. Interest and other investment income. Use Federal Worksheet.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:12100:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "12100",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:501.0:367.5:570.0:379.5",
+      "description": "Line 12200. Line 11. Net partnership income. Limited or non-active partners only.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:12200:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "12200",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:501.0:381.0:570.0:393.0",
+      "description": "Line 12500. Line 12. Registered disability savings plan income. Box 131 of the T4A slip.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:12500:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "12500",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:273.0:394.5:354.0:406.5",
+      "description": "Line 12599. Rental income. Complete Form T776. Gross.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:12599:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "12599",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:501.0:394.5:570.0:406.5",
+      "description": "Line 12600. Line 13. Rental income. Complete Form T776. Net.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:12600:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "12600",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:501.4:408.0:570.4:420.0",
+      "description": "Line 12700. Line 14. Taxable capital gains. Complete Schedule 3.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:12700:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "12700",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:273.0:433.76:354.0:445.76",
+      "description": "Line 12799. Support payments received. Go to canada.ca/taxes-support-payments. Total.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:12799:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "12799",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:501.0:448.0:570.0:460.0",
+      "description": "Line 12900. Line 16. Registered retirement savings plan income. From all T4RSP slips.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:12900:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "12900",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:501.0:461.5:570.0:473.5",
+      "description": "Line 12905. Line 17. Taxable first home savings account income. See the T4FHSA slip.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:12905:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "12905",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:501.0:475.0:570.0:487.0",
+      "description": "Line 12906. Line 18. Taxable first home savings account income, other. See the T4FHSA slip.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:12906:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "12906",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:216.0:542.5:297.0:554.5",
+      "description": "Line 13499. Self-employment income. See Guide T4002. Business income. Gross.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:13499:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "13499",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:381.0:542.5:462.0:554.5",
+      "description": "Line 13500. Line 22. Self-employment income. See Guide T4002. Business income. Net.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:13500:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "13500",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:216.0:556.0:297.0:568.0",
+      "description": "Line 13699. Self-employment income. See Guide T4002. Professional income. Gross.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:13699:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "13699",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:393.0:556.0:462.0:568.0",
+      "description": "Line 13700. Line 23. Self-employment income. See Guide T4002. Professional income. Net.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:13700:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "13700",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:216.0:569.5:297.0:581.5",
+      "description": "Line 13899. Self-employment income. See Guide T4002. Commission income. Gross.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:13899:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "13899",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:393.0:569.5:462.0:581.5",
+      "description": "Line 13900. Line 24. Self-employment income. See Guide T4002. Commission income. Net.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:13900:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "13900",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:216.0:583.0:297.0:595.0",
+      "description": "Line 14099. Self-employment income. See Guide T4002. Farming income. Gross.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:14099:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "14099",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:393.0:583.0:462.0:595.0",
+      "description": "Line 14100. Line 25. Self-employment income. See Guide T4002. Farming income. Net.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:14100:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "14100",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:216.0:596.5:297.0:608.5",
+      "description": "Line 14299. Self-employment income. See Guide T4002. Fishing income. Gross.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:14299:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "14299",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:393.0:596.5:462.0:608.5",
+      "description": "Line 14300. Line 26. Self-employment income. See Guide T4002. Fishing income. Net.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:14300:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "14300",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p2:cell:501.0:691.0:570.0:703.0",
+      "description": "Line 15000. Line 33. Total income. Line 28 plus line 32.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:15000:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "15000",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p3:cell:273.0:154.5:354.0:166.5",
+      "description": "Line 20810. Pooled registered pension plan employer contributions. Amount from your pooled registered pension plan contribution receipts.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:20810:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "20810",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p3:cell:393.0:168.0:462.0:180.0",
+      "description": "Line 21000. Line 38. Deduction for elected split-pension amount. Complete Form T1032.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:21000:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "21000",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p3:cell:393.0:181.5:462.0:193.5",
+      "description": "Line 21200. Line 39. Annual union, professional or like dues. Receipts and box 44 of all T4 slips.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:21200:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "21200",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p3:cell:165.0:287.5:246.0:299.49",
+      "description": "Line 21999. Support payments made. Go to canada.ca/taxes-support-payments. Total.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:21999:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "21999",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p3:cell:501.0:457.0:570.0:469.0",
+      "description": "Line 23400. Line 54. Net income before adjustments. Line 34 minus line 53. If negative, show in brackets.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:23400:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "23400",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p4:cell:381.0:64.5:462.0:76.5",
+      "description": "Line 24400. Line 58. Canadian Armed Forces personnel and police deduction. Box 43 of all T4 slips.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:24400:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "24400",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p4:cell:501.0:570.49:570.0:582.49",
+      "description": "Line 30100. Line 78. Age amount. If you were born in 1960 or earlier. Use Federal Worksheet. Maximum $9,028.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:30100:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "30100",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p4:cell:501.0:583.99:570.0:595.99",
+      "description": "Line 30300. Line 79. Spouse or common-law partner amount. Complete Schedule 5.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:30300:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "30300",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p4:cell:501.0:597.49:570.0:609.49",
+      "description": "Line 30400. Line 80. Amount for an eligible dependant. Complete Schedule 5.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:30400:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "30400",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p5:cell:381.0:73.5:462.0:85.5",
+      "description": "Line 30800. Line 86. Base Canada pension plan or Quebec pension plan contributions through employment income. Complete Schedule 8 or Form RC381, whichever applies.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:30800:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "30800",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p5:cell:393.0:87.0:462.0:99.0",
+      "description": "Line 31000. Line 87. Base Canada pension plan or Quebec pension plan contributions on self-employment income and other earnings. Complete Schedule 8 or Form RC381, whichever applies.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:31000:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "31000",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p5:cell:393.0:126.0:462.0:138.0",
+      "description": "Line 31217. Line 89. Employment insurance premiums on self-employment and other eligible earnings. Complete Schedule 13.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:31217:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "31217",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p5:cell:393.0:139.5:462.0:151.5",
+      "description": "Line 31220. Line 90. Volunteer firefighters' amount.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:31220:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "31220",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p5:cell:393.0:153.0:462.0:165.0",
+      "description": "Line 31240. Line 91. Search and rescue volunteers' amount.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:31240:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "31240",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p5:cell:393.0:192.0:462.0:204.0",
+      "description": "Line 31270. Line 93. Home buyers' amount. Maximum $10,000.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:31270:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "31270",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p5:cell:393.0:205.5:462.0:217.5",
+      "description": "Line 31285. Line 94. Home accessibility expenses. Use Federal Worksheet. Maximum $20,000.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:31285:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "31285",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p5:cell:501.0:325.74:570.0:337.73",
+      "description": "Line 31900. Line 102. Interest paid on your student loans. Go to canada.ca/taxes-students.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:31900:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "31900",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p5:cell:501.0:339.23:570.0:351.23",
+      "description": "Line 32300. Line 103. Your federal tuition amount. Complete Schedule 11.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:32300:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "32300",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p5:cell:501.0:352.74:570.0:364.73",
+      "description": "Line 32400. Line 104. Tuition amount transferred from a child or grandchild.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:32400:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "32400",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p5:cell:501.0:366.23:570.0:378.23",
+      "description": "Line 32600. Line 105. Amounts transferred from your spouse or common-law partner. Complete Schedule 2.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:32600:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "32600",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p5:cell:501.0:498.24:570.0:510.23",
+      "description": "Line 33500. Line 113. Line 106 plus line 112.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:33500:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "33500",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p5:cell:501.0:552.24:570.0:564.24",
+      "description": "Line 34990. Line 117. Top-up tax credit. Use Federal Worksheet.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:34990:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "34990",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p5:cell:501.0:565.74:570.0:577.74",
+      "description": "Line 35000. Line 118. Total federal non-refundable tax credits. Add lines 115 to 117.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:35000:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "35000",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p6:cell:501.0:75.0:570.0:87.0",
+      "description": "Line 40400. Line 121. Line 119 plus line 120.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:40400:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "40400",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p6:cell:501.0:61.5:570.0:73.5",
+      "description": "Line 40424. Line 120. Federal tax on split income. Complete Form T1206.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:40424:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "40424",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p6:cell:393.0:102.0:462.0:114.0",
+      "description": "Line 40425. Line 123. Federal dividend tax credit. Use Federal Worksheet.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:40425:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "40425",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p6:cell:393.0:115.5:462.0:127.5",
+      "description": "Line 40427. Line 124. Minimum tax carryover. Complete Form T691.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:40427:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "40427",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p6:cell:501.0:183.0:570.0:195.0",
+      "description": "Line 40500. Line 129. Federal foreign tax credit. Complete Form T2209.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:40500:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "40500",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p6:cell:501.0:250.5:570.0:262.5",
+      "description": "Line 40600. Line 134. Federal tax. Line 132 minus line 133. If negative, enter 0.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:40600:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "40600",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p6:cell:393.0:301.5:462.0:313.5",
+      "description": "Line 41200. Line 136. Investment tax credit. Complete Form T2038(IND).",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:41200:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "41200",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p6:cell:393.0:352.5:462.0:364.5",
+      "description": "Line 41600. Add lines 135 to 137.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:41600:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "41600",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p6:cell:501.0:393.0:570.0:405.0",
+      "description": "Line 41800. Line 141. Special taxes.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:41800:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "41800",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p6:cell:501.0:406.5:570.0:418.5",
+      "description": "Line 42000. Line 142. Net federal tax. Add lines 139 to 141.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:42000:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "42000",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p6:cell:501.0:514.5:570.0:526.5",
+      "description": "Line 42200. Line 146. Social benefits repayment. Amount from line 23500.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:42200:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "42200",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p6:cell:501.0:142.5:570.0:154.5",
+      "description": "Line 42900. Line 126. Basic federal tax. Line 121 minus line 125. If negative, enter 0.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:42900:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "42900",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p6:cell:501.0:553.5:570.0:565.5",
+      "description": "Line 43500. Line 148. Total payable. Add lines 143 to 147.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:43500:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "43500",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p7:cell:381.0:64.5:462.0:76.5",
+      "description": "Line 43700. Line 150. Total income tax deducted. Amounts from all Canadian slips.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:43700:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "43700",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p7:cell:393.0:78.0:462.0:90.0",
+      "description": "Line 44000. Line 151. Refundable Quebec abatement.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:44000:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "44000",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p7:cell:393.0:132.0:462.0:144.0",
+      "description": "Line 45300. Line 155. Canada workers benefit. Complete Schedule 6.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:45300:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "45300",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p7:cell:393.0:145.5:462.0:157.5",
+      "description": "Line 45350. Line 156. Canada training credit. Complete Schedule 11.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:45350:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "45350",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p7:cell:393.0:184.5:462.0:196.5",
+      "description": "Line 45400. Line 158. Refund of investment tax credit. Complete Form T2038(IND).",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:45400:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "45400",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p7:cell:393.0:198.0:462.0:210.0",
+      "description": "Line 45600. Line 159. Part XII.2 tax credit. Box 38 of all T3 slips and box 209 of all T5013 slips.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:45600:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "45600",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p7:cell:393.0:211.5:462.0:223.5",
+      "description": "Line 45700. Line 160. Employee and partner goods and services tax/harmonized sales tax rebate. Complete Form GST370.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:45700:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "45700",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p7:cell:225.0:237.0:306.0:249.0",
+      "description": "Line 46800. Supplies expenses. Maximum $1,000.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:46800:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "46800",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p7:cell:393.0:264.0:462.0:276.0",
+      "description": "Line 47556. Line 163. Return of fuel charge proceeds to farmers tax credit. Complete Form T2043.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:47556:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "47556",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p7:cell:393.0:291.0:462.0:303.0",
+      "description": "Line 47900. Line 165. Provincial or territorial credits. Complete Form 479, if it applies.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:47900:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "47900",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    },
+    {
+      "candidate_id": "p7:cell:393.0:304.5:462.0:316.5",
+      "description": "Line 48200. Total credits. Add lines 150 to 165.",
+      "field_id": "5000-R:5000-R-2025-standard-print:line:48200:0:decimal",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "48200",
+      "rationale": "Drafted from an exact same-form, same-year, same-language printed-identifier match; geometry and type cue are unique. Reviewer approval is still required.",
+      "value_type": "decimal"
+    }
+  ],
+  "reviewer": "Codex exact-ID crosswalk review",
+  "schema_version": "1",
+  "source_sha256": "15c0e42a494d59580da868c6e2c25e98d50caa45b5a5fd8b9816a9c7a2d0d0e4"
+}

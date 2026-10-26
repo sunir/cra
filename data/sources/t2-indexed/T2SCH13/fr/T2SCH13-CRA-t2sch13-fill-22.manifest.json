@@ -1,0 +1,84 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "capability_scope": {
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_widget_reasons": [
+      "action_button_not_tax_data"
+    ],
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR"
+    ],
+    "normalized_widget_count": 51,
+    "read_only_field_count": 0,
+    "scope_id": "T2SCH13-CRA-t2sch13-fill-22-mapped-fields-v1",
+    "semantic_field_count": 51,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 1,
+    "unresolved_xfa_field_count": 1,
+    "writable_field_count": 51
+  },
+  "edition": "T2SCH13-CRA-t2sch13-fill-22",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH13",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch13.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/54d1e3d7f840393377037c4c9c684b394638e1e6744b426fd566739d31b63977.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "54d1e3d7f840393377037c4c9c684b394638e1e6744b426fd566739d31b63977",
+      "source_text": "T2SCH13 Continuité des réserves",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch13.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/54d1e3d7f840393377037c4c9c684b394638e1e6744b426fd566739d31b63977.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "54d1e3d7f840393377037c4c9c684b394638e1e6744b426fd566739d31b63977",
+      "source_text": "À l'usage des sociétés qui indiquent une continuité de toutes les réserves demandées et qui sont permises aux fins de l'impôt.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch13.html"
+    }
+  ],
+  "purpose": "À l'usage des sociétés qui indiquent une continuité de toutes les réserves demandées et qui sont permises aux fins de l'impôt.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch13-fill-22f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2011 – PDF à remplir (t2sch13-fill-11f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch13-fill-22f.pdf)",
+  "role": "schedule",
+  "sha256": "2f8a37aaafe9c6318868406d77e5652c85f941166c65fc0ed793f39a6eff4c15",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch13/t2sch13-fill-22f.pdf",
+  "title": "T2SCH13 Continuité des réserves",
+  "xfa_field_mappings": [
+    {
+      "template_path": "form1.Page1.BusinessID_sub.BN_Inpt",
+      "semantic_key": "business_number",
+      "value_type": "identifier",
+      "input_type": "text",
+      "control_type": "textEdit",
+      "format_picture": "text{999999999 AA 9999}",
+      "accessible_label": "Numéro d'entreprise. 9 chiffres, 2 lettres, et 4 chiffres."
+    },
+    {
+      "template_path": "form1.Page1.BusinessID_sub.RS_Inpt",
+      "semantic_key": "corporation_name",
+      "value_type": "text",
+      "input_type": "text",
+      "control_type": "textEdit",
+      "format_picture": null,
+      "accessible_label": "Nom de la société."
+    },
+    {
+      "template_path": "form1.Page1.BusinessID_sub.DateYYYYMMDD_Comb",
+      "semantic_key": "tax_year_end",
+      "value_type": "date",
+      "input_type": "text",
+      "control_type": "textEdit",
+      "format_picture": "text{99999999}",
+      "accessible_label": "Fin de l'année d'imposition. Date. Année 4 chiffres. Mois 2 chiffres. Jour 2 chiffres.",
+      "pdf_template_path": "form1.Page1.BusinessID_sub.TaxYearEnd.DateYYYYMMDD_Comb"
+    }
+  ]
+}

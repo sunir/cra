@@ -1,0 +1,68 @@
+{
+  "acquired_at": "2026-10-18",
+  "edition": "5010-R-2025-BC",
+  "family": "T1",
+  "form_id": "5010-R",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5010-r.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t1-bc-crawl-html/aa066b26b12b4530a2138ab4b08db61bc4be0e4801faba1ca539360f24f23db7.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "aa066b26b12b4530a2138ab4b08db61bc4be0e4801faba1ca539360f24f23db7",
+      "source_text": "5010-R Déclaration de revenus et de prestations (pour BC)",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5010-r.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t1-bc-crawl-html/aa066b26b12b4530a2138ab4b08db61bc4be0e4801faba1ca539360f24f23db7.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "aa066b26b12b4530a2138ab4b08db61bc4be0e4801faba1ca539360f24f23db7",
+      "source_text": "Cette déclaration permet aux résidents de la Colombie-Britannique de déclarer leurs revenus, de demander des déductions et des crédits, et de déterminer leur remboursement ou solde dû.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5010-r.html"
+    }
+  ],
+  "purpose": "Cette déclaration permet aux résidents de la Colombie-Britannique de déclarer leurs revenus, de demander des déductions et des crédits, et de déterminer leur remboursement ou solde dû.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le à l'aide d'Acrobat Reader Vous ne pouvez pas enregistrer un formulaire rempli en ligne. Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. 2025 - PDF à remplir accessible",
+  "resource_link_text": "2025 - PDF à remplir accessible",
+  "role": "return",
+  "sha256": "1f69e425887497c20631b4e6edcbf83088c98ae15893b2a899c8dc43568bd7ef",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-r/5010-r-fill-25f.pdf",
+  "title": "5010-R Déclaration de revenus et de prestations (pour BC)",
+  "capability_scope": {
+    "scope_id": "5010-R-2025-BC-tax-fields-v1",
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_widget_reasons": [
+      "action_button_not_tax_data"
+    ],
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount",
+      "form1.Page2.PageNumbers.CurrentPage",
+      "form1.Page2.PageNumbers.PageCount",
+      "form1.Page3.PageNumbers.CurrentPage",
+      "form1.Page3.PageNumbers.PageCount",
+      "form1.Page4.PageNumbers.CurrentPage",
+      "form1.Page4.PageNumbers.PageCount",
+      "form1.Page5.PageNumbers.CurrentPage",
+      "form1.Page5.PageNumbers.PageCount",
+      "form1.Page6.PageNumbers.CurrentPage",
+      "form1.Page6.PageNumbers.PageCount",
+      "form1.Page7.PageNumbers.CurrentPage",
+      "form1.Page7.PageNumbers.PageCount",
+      "form1.Page8.PageNumbers.CurrentPage",
+      "form1.Page8.PageNumbers.PageCount"
+    ],
+    "semantic_field_count": 269,
+    "writable_field_count": 253,
+    "read_only_field_count": 16,
+    "normalized_widget_count": 280,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 8,
+    "unresolved_xfa_field_count": 17
+  }
+}

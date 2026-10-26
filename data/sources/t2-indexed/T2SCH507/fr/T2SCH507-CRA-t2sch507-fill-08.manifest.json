@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH507-CRA-t2sch507-fill-08",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH507",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch507.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/465d50df9787882021d6b40aa1f96fcf08c999811efd91e5e85324679f4b5dba.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "465d50df9787882021d6b40aa1f96fcf08c999811efd91e5e85324679f4b5dba",
+      "source_text": "T2SCH507 Calcul des débits et des crédits d'impôt transitoires de l'Ontario",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch507.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/465d50df9787882021d6b40aa1f96fcf08c999811efd91e5e85324679f4b5dba.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "465d50df9787882021d6b40aa1f96fcf08c999811efd91e5e85324679f4b5dba",
+      "source_text": "Une feuille de travail à l'usage des sociétés pour calculer les montants à inscrire à l'annexe 506 dans les situations suivantes : une fusion admissible, une liquidation postérieure à 2008 admissible, une liquidation antérieure à 2009 admissible ou des transferts antérieurs à 2009 déterminés.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch507.html"
+    }
+  ],
+  "purpose": "Une feuille de travail à l'usage des sociétés pour calculer les montants à inscrire à l'annexe 506 dans les situations suivantes : une fusion admissible, une liquidation postérieure à 2008 admissible, une liquidation antérieure à 2009 admissible ou des transferts antérieurs à 2009 déterminés.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch507-fill-08f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch507-fill-08f.pdf)",
+  "role": "schedule",
+  "sha256": "e06ca8a31009624e035be400512c23f660b67b5957172843da5e887a646e4ea2",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch507/t2sch507-fill-08f.pdf",
+  "title": "T2SCH507 Calcul des débits et des crédits d'impôt transitoires de l'Ontario"
+}

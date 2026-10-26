@@ -1,0 +1,21 @@
+{
+  "form_id": "T2",
+  "edition_id": "T2-2025-and-later-2026-05-04",
+  "language": "en",
+  "template": "data/sources/t2/t2-fill-26e.pdf",
+  "output": "build/t2-filled.en.pdf",
+  "context": {"fiscal_period_end": "2025-12-31"},
+  "values": {
+    "T2:T2-2025-and-later-2026-05-04:line:011:0:text": "123 Example Street"
+  },
+  "schedule_outputs": [{
+    "form_id": "T2SCH100",
+    "edition_id": "T2SCH100-2020-fillable-1998-and-later",
+    "language": "en",
+    "template": "data/sources/t2-schedules/t2sch100-fill-20e.pdf",
+    "output": "build/t2sch100-filled.en.pdf",
+    "values": {
+      "T2SCH100:T2SCH100-2020-fillable-1998-and-later:gifi_amount:2599:0:decimal": "98765.43"
+    }
+  }]
+}

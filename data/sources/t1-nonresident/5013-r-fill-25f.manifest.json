@@ -1,0 +1,68 @@
+{
+  "acquired_at": "2026-10-19",
+  "capability_scope": {
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_widget_reasons": [
+      "action_button_not_tax_data"
+    ],
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount",
+      "form1.Page2.PageNumbers.CurrentPage",
+      "form1.Page2.PageNumbers.PageCount",
+      "form1.Page3.PageNumbers.CurrentPage",
+      "form1.Page3.PageNumbers.PageCount",
+      "form1.Page4.PageNumbers.CurrentPage",
+      "form1.Page4.PageNumbers.PageCount",
+      "form1.Page5.PageNumbers.CurrentPage",
+      "form1.Page5.PageNumbers.PageCount",
+      "form1.Page6.PageNumbers.CurrentPage",
+      "form1.Page6.PageNumbers.PageCount",
+      "form1.Page7.PageNumbers.CurrentPage",
+      "form1.Page7.PageNumbers.PageCount",
+      "form1.Page8.PageNumbers.CurrentPage",
+      "form1.Page8.PageNumbers.PageCount"
+    ],
+    "normalized_widget_count": 293,
+    "read_only_field_count": 17,
+    "scope_id": "5013-R-2025-NONRESIDENT-tax-fields-v1",
+    "semantic_field_count": 280,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 8,
+    "unresolved_xfa_field_count": 17,
+    "writable_field_count": 263
+  },
+  "edition": "5013-R-2025-NONRESIDENT",
+  "family": "T1",
+  "form_id": "5013-R",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5013-r.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/6e1251815ba9864b18bbd3b4a75973b6290d7277915e65e7e91adafd9ee84102.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "6e1251815ba9864b18bbd3b4a75973b6290d7277915e65e7e91adafd9ee84102",
+      "source_text": "5013-R Déclaration de revenus et de prestations (pour les non-résidents et les résidents réputés)",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5013-r.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/6e1251815ba9864b18bbd3b4a75973b6290d7277915e65e7e91adafd9ee84102.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "6e1251815ba9864b18bbd3b4a75973b6290d7277915e65e7e91adafd9ee84102",
+      "source_text": "Cette déclaration permet aux non-résidents et aux résidents réputés du Canada de déclarer leurs revenus, de demander des déductions et des crédits, et de déterminer leur remboursement ou solde dû.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5013-r.html"
+    }
+  ],
+  "purpose": "Cette déclaration permet aux non-résidents et aux résidents réputés du Canada de déclarer leurs revenus, de demander des déductions et des crédits, et de déterminer leur remboursement ou solde dû.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le à l'aide d'Acrobat Reader Vous ne pouvez pas enregistrer un formulaire rempli en ligne. Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. 2025 - PDF à remplir accessible",
+  "resource_link_text": "2025 - PDF à remplir accessible",
+  "role": "return",
+  "sha256": "b56bf8006a6e08dbbbf890a3ef3296e207ddc86f4dc0c3ace84c469957cf4125",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5013-r/5013-r-fill-25f.pdf",
+  "title": "5013-R Déclaration de revenus et de prestations (pour les non-résidents et les résidents réputés)"
+}

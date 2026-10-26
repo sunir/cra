@@ -1,0 +1,82 @@
+{
+  "acquired_at": "2026-10-08",
+  "edition": "T2SCH4-2025-fillable",
+  "family": "T2",
+  "form_id": "T2SCH4",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch4.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/40ed7ae66bf1d3080227c81418027e1d138c0b5ee7157bbf82033436f63f6c09.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "40ed7ae66bf1d3080227c81418027e1d138c0b5ee7157bbf82033436f63f6c09",
+      "source_text": "T2SCH4 Continuité et application des pertes de la société",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch4.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/40ed7ae66bf1d3080227c81418027e1d138c0b5ee7157bbf82033436f63f6c09.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "40ed7ae66bf1d3080227c81418027e1d138c0b5ee7157bbf82033436f63f6c09",
+      "source_text": "Une annexe pour les sociétés pour déterminer les pertes comme des pertes autres qu'en capital, pertes agricoles, pertes agricoles restreintes et pertes comme commanditaire. Vous pouvez aussi utiliser cette annexe pour demander un report rétrospectif.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch4.html"
+    }
+  ],
+  "purpose": "Une annexe pour les sociétés pour déterminer les pertes comme des pertes autres qu'en capital, pertes agricoles, pertes agricoles restreintes et pertes comme commanditaire. Vous pouvez aussi utiliser cette annexe pour demander un report rétrospectif.",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch4-fill-25f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2021 – PDF à remplir (t2sch4-fill-21f.pdf) 2015 – PDF à remplir (t2sch4-fill-15f.pdf) 2014 – PDF à remplir (t2sch4-fill-14f.pdf) 2011 – PDF à remplir (t2sch4-fill-11-11f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch4-fill-25f.pdf)",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch4/t2sch4-fill-25f.pdf",
+  "title": "T2SCH4 Continuité et application des pertes de la société",
+  "sha256": "9b671df28274cc89d7e92322e349dc284be70916fd6ea7be659c24f824e50f8a",
+  "capability_scope": {
+    "scope_id": "T2SCH4-2025-fillable-tax-fields-v1",
+    "semantic_field_count": 370,
+    "writable_field_count": 354,
+    "read_only_field_count": 16,
+    "normalized_widget_count": 370,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 24,
+    "unresolved_xfa_field_count": 32,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_widget_reasons": [
+      "action_button_not_tax_data",
+      "informational_note_button_not_tax_data"
+    ],
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page1.P1.Note1",
+      "form1.Page1.P1.Note2",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount",
+      "form1.Page2.PageNumbers.CurrentPage",
+      "form1.Page2.PageNumbers.PageCount",
+      "form1.Page2.Part1_cont_Subform.Note3",
+      "form1.Page2.Part2_Subform.Note4",
+      "form1.Page2.Part2_Subform.Note5",
+      "form1.Page3.PageNumbers.CurrentPage",
+      "form1.Page3.PageNumbers.PageCount",
+      "form1.Page3.Part2.Note6",
+      "form1.Page3.Part2.Note7",
+      "form1.Page3.Part2.Note8",
+      "form1.Page3.Part3.Note10",
+      "form1.Page3.Part3.Note9",
+      "form1.Page4.PageNumbers.CurrentPage",
+      "form1.Page4.PageNumbers.PageCount",
+      "form1.Page4.Part4.Note11",
+      "form1.Page5.PageNumbers.CurrentPage",
+      "form1.Page5.PageNumbers.PageCount",
+      "form1.Page5.Part5.Note12",
+      "form1.Page5.Part6.Table.en-tête.en-tête1.Note13",
+      "form1.Page5.Part6.Table.en-tête.en-tête2.Note14",
+      "form1.Page6.PageNumbers.CurrentPage",
+      "form1.Page6.PageNumbers.PageCount",
+      "form1.Page6.Part7.Table.en-tête.en-tête5.Note15",
+      "form1.Page6.Part7.Table2.en-tête.en-tête5.Note15",
+      "form1.Page7.P8.Note16",
+      "form1.Page7.PageNumbers.CurrentPage",
+      "form1.Page7.PageNumbers.PageCount"
+    ]
+  }
+}

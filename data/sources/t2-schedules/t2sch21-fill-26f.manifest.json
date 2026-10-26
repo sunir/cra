@@ -1,0 +1,70 @@
+{
+  "acquired_at": "2026-10-08",
+  "edition": "T2SCH21-2026-fillable",
+  "family": "T2",
+  "form_id": "T2SCH21",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch21.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/cf4a0e6d0a51d3c48323b426b3ff8f55ea0ae0f42408a17a6f5d8c0d148c368f.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "cf4a0e6d0a51d3c48323b426b3ff8f55ea0ae0f42408a17a6f5d8c0d148c368f",
+      "source_text": "T2SCH21 Crédits fédéraux et provinciaux ou territoriaux pour impôt étranger et crédit fédéral pour impôt sur les opérations forestières",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch21.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/cf4a0e6d0a51d3c48323b426b3ff8f55ea0ae0f42408a17a6f5d8c0d148c368f.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "cf4a0e6d0a51d3c48323b426b3ff8f55ea0ae0f42408a17a6f5d8c0d148c368f",
+      "source_text": "Certains sociétés utilisent cette annexe pour demander un crédit fédéral pour impôt étranger sur le revenu non tiré d'une entreprise; un crédit fédéral pour impôt étranger sur le revenu d'entreprise ou un crédit pour impôt sur les opérations forestières.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch21.html"
+    }
+  ],
+  "purpose": "Certains sociétés utilisent cette annexe pour demander un crédit fédéral pour impôt étranger sur le revenu non tiré d'une entreprise; un crédit fédéral pour impôt étranger sur le revenu d'entreprise ou un crédit pour impôt sur les opérations forestières.",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch21-fill-26f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2019 – PDF à remplir (t2sch21-fill-19f.pdf) 2014 – PDF à remplir (t2sch21-fill-14f.pdf) 2010 – PDF à remplir (t2sch21-fill-10f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch21-fill-26f.pdf)",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch21/t2sch21-fill-26f.pdf",
+  "title": "T2SCH21 Crédits fédéraux et provinciaux ou territoriaux pour impôt étranger et crédit fédéral pour impôt sur les opérations forestières",
+  "sha256": "1a440fecc2b85d00f12584a425524fa67e4b7ef3bad598e45d417b883679d620",
+  "capability_scope": {
+    "scope_id": "T2SCH21-2026-fillable-tax-fields-v1",
+    "semantic_field_count": 247,
+    "writable_field_count": 247,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 247,
+    "unmapped_widget_count": 18,
+    "unclassified_widget_count": 0,
+    "unresolved_xfa_field_count": 24,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page1.P1_content.P1_table.En-tête.En-tête2.Remarque1",
+      "form1.Page1.P1_content.P1_table.En-tête.En-tête3.Remarque2",
+      "form1.Page2.P2_content.P2_table.En-tête.En-tête2.Remarque3",
+      "form1.Page2.P2_content.P2_table.En-tête.En-tête3.Remarque4",
+      "form1.Page2.P3_content.P3_table.En-tête.En-tête3.Remarque5",
+      "form1.Page3.P4_content.P4_table.En-tête.En-tête3.Remarque6",
+      "form1.Page3.P4_content.P4_table.En-tête.En-tête4.Remarque6",
+      "form1.Page3.P4_content.P4_table.En-tête.En-tête5.Remarque6",
+      "form1.Page5.P9_content.Amount_9F.Remarque7",
+      "form1.Page5.P9_content.Amount_9F.Remarque8",
+      "form1.Page5.P9_content.Amount_9H.Remarque9",
+      "form1.Page5.P9_content.Amount_9I.Remarque10",
+      "form1.Page5.P9_content.Amount_9I.Remarque7",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount",
+      "form1.Page2.PageNumbers.CurrentPage",
+      "form1.Page2.PageNumbers.PageCount",
+      "form1.Page3.PageNumbers.CurrentPage",
+      "form1.Page3.PageNumbers.PageCount",
+      "form1.Page4.PageNumbers.CurrentPage",
+      "form1.Page4.PageNumbers.PageCount",
+      "form1.Page5.PageNumbers.CurrentPage",
+      "form1.Page5.PageNumbers.PageCount"
+    ]
+  }
+}

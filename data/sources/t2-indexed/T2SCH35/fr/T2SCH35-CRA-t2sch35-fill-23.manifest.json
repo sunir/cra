@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH35-CRA-t2sch35-fill-23",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH35",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch35.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/6e60b7ac08f12b0fe77294c2bc7289f7b7e31d95812a29da6c2d62dcfd895117.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "6e60b7ac08f12b0fe77294c2bc7289f7b7e31d95812a29da6c2d62dcfd895117",
+      "source_text": "T2SCH35 Capital imposable utilisé au Canada - Grandes compagnies d'assurance",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch35.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/6e60b7ac08f12b0fe77294c2bc7289f7b7e31d95812a29da6c2d62dcfd895117.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "6e60b7ac08f12b0fe77294c2bc7289f7b7e31d95812a29da6c2d62dcfd895117",
+      "source_text": "Remplissez cette annexe si votre société est une compagnie d'assurance qui doit payer un impôt de la partie I.3, avant de déduire des crédits de surtaxe.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch35.html"
+    }
+  ],
+  "purpose": "Remplissez cette annexe si votre société est une compagnie d'assurance qui doit payer un impôt de la partie I.3, avant de déduire des crédits de surtaxe.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch35-fill-23f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2014 – PDF à remplir (t2sch35-fill-14f.pdf) 2010 – PDF à remplir (t2sch35-fill-10f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch35-fill-23f.pdf)",
+  "role": "schedule",
+  "sha256": "7d516158779bf1f417f745a87d4dd7ff5a62c96d5913056b6291bbc65d0a1cf9",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch35/t2sch35-fill-23f.pdf",
+  "title": "T2SCH35 Capital imposable utilisé au Canada - Grandes compagnies d'assurance"
+}

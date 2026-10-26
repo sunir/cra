@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH346-CRA-t2sch346-fill-25",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH346",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch346.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/9985141457739a75a3a8a4ac820584cbb94d4629741dea3a66c5dd048e60fbd1.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "9985141457739a75a3a8a4ac820584cbb94d4629741dea3a66c5dd048e60fbd1",
+      "source_text": "T2SCH346 Nova Scotia Corporation Tax Calculation",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch346.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/9985141457739a75a3a8a4ac820584cbb94d4629741dea3a66c5dd048e60fbd1.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "9985141457739a75a3a8a4ac820584cbb94d4629741dea3a66c5dd048e60fbd1",
+      "source_text": "A worksheet for use by corporations with a permanent establishment in Nova Scotia to calculate their provincial tax before credits.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch346.html"
+    }
+  ],
+  "purpose": "A worksheet for use by corporations with a permanent establishment in Nova Scotia to calculate their provincial tax before credits.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t2sch346-fill-25e.pdf) Previous years: Accessible Fillable PDFs This form is also available for the years listed below: 2022 – Fillable PDF (t2sch346-fill-22e.pdf) 2020 – Fillable PDF (t2sch346-fill-20e.pdf) 2019 – Fillable PDF (t2sch346-fill-19e.pdf) 2017 – Fillable PDF (t2sch346-fill-12-17e.pdf) 2017 – Fillable PDF (t2sch346-fill-17e.pdf) 2014 – Fillable PDF (t2sch346-fill-14e.pdf) 2012 – Fillable PDF (t2sch346-fill-12e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t2sch346-fill-25e.pdf)",
+  "role": "schedule",
+  "sha256": "1bff06971f4f6540a597dfdc4e4f8c1555bd0cd4d7d88ba3c47d0fc4c904cda4",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch346/t2sch346-fill-25e.pdf",
+  "title": "T2SCH346 Nova Scotia Corporation Tax Calculation"
+}

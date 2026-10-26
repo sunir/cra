@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH560-CRA-t2sch560-fill-19",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH560",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch560.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/fcd7162ca0b2d55bd0c6a049197e8ed263574c39dbefc80eaf0b773a52b3adca.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "fcd7162ca0b2d55bd0c6a049197e8ed263574c39dbefc80eaf0b773a52b3adca",
+      "source_text": "T2SCH560 Crédit d'impôt de l'Ontario pour les produits multimédias interactifs numériques",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch560.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/fcd7162ca0b2d55bd0c6a049197e8ed263574c39dbefc80eaf0b773a52b3adca.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "fcd7162ca0b2d55bd0c6a049197e8ed263574c39dbefc80eaf0b773a52b3adca",
+      "source_text": "Vous pouvez demander un crédit d'impôt de l'Ontario pour les produits multimédias interactifs numériques (CIOPMIN).",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch560.html"
+    }
+  ],
+  "purpose": "Vous pouvez demander un crédit d'impôt de l'Ontario pour les produits multimédias interactifs numériques (CIOPMIN).",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch560-fill-19f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2017 – PDF à remplir (t2sch560-fill-17f.pdf) 2011 – PDF à remplir (t2sch560-fill-11f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch560-fill-19f.pdf)",
+  "role": "schedule",
+  "sha256": "4b296bcfc8286894199e5edf593a7e2a4c1e2beb3d7b5563a09385d0441058a2",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch560/t2sch560-fill-19f.pdf",
+  "title": "T2SCH560 Crédit d'impôt de l'Ontario pour les produits multimédias interactifs numériques"
+}

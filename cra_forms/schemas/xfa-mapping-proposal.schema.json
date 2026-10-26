@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cra-forms.invalid/schemas/xfa-mapping-proposal.schema.json",
+  "title": "Review-required XFA semantic mapping proposal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "operation", "status", "artifact", "counts", "mappings", "excluded_controls", "semantic_mappings_created", "writable", "source_sha256"],
+  "properties": {
+    "contract_version": {"const": "1"},
+    "operation": {"const": "draft_xfa_mapping_proposal"},
+    "status": {"const": "review_required"},
+    "artifact": {
+      "type": "object",
+      "required": ["sha256", "language", "source_url", "resource_kind", "has_xfa", "page_count", "form_id", "edition_id"],
+      "properties": {
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "language": {"enum": ["en", "fr"]},
+        "source_url": {"type": "string"},
+        "resource_kind": {"type": "string"},
+        "has_xfa": {"type": "integer"},
+        "page_count": {"type": "integer", "minimum": 0},
+        "form_id": {"type": "string"},
+        "edition_id": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "counts": {
+      "type": "object",
+      "required": ["xfa_fields", "mapping_candidates", "excluded_controls", "unique_pdf_binding_candidates", "exact_path_pdf_bindings", "nested_path_pdf_bindings", "unresolved_pdf_binding_candidates"],
+      "properties": {
+        "xfa_fields": {"type": "integer", "minimum": 0},
+        "mapping_candidates": {"type": "integer", "minimum": 0},
+        "excluded_controls": {"type": "integer", "minimum": 0},
+        "unique_pdf_binding_candidates": {"type": "integer", "minimum": 0},
+        "exact_path_pdf_bindings": {"type": "integer", "minimum": 0},
+        "nested_path_pdf_bindings": {"type": "integer", "minimum": 0},
+        "unresolved_pdf_binding_candidates": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "mappings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["template_path", "semantic_key_candidate", "identifier_kind_candidate", "printed_identifier_candidate", "value_type_candidate", "value_type_method", "input_type", "control_type", "format_picture", "accessible_label", "dataset_path_candidate", "dataset_match_status", "access", "pdf_binding_status", "pdf_binding_candidates", "nearby_page_text_candidates", "page_text_identity_candidates", "review_status", "writable"],
+        "properties": {
+          "template_path": {"type": "string"},
+          "semantic_key_candidate": {"type": "string"},
+          "identifier_kind_candidate": {"type": "string"},
+          "printed_identifier_candidate": {"type": ["string", "null"]},
+          "value_type_candidate": {"type": ["string", "null"]},
+          "value_type_method": {"type": "string"},
+          "input_type": {"type": "string"},
+          "control_type": {"type": "string"},
+          "format_picture": {"type": ["string", "null"]},
+          "accessible_label": {"type": ["string", "null"]},
+          "dataset_path_candidate": {"type": ["string", "null"]},
+          "dataset_match_status": {"type": ["string", "null"]},
+          "access": {"type": ["string", "null"]},
+          "pdf_binding_status": {"type": "string"},
+          "pdf_binding_candidates": {"type": "array", "items": {"$ref": "#/$defs/pdfBinding"}},
+          "nearby_page_text_candidates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["page_index", "text", "bbox", "coordinate_space", "distance_points"],
+              "properties": {
+                "page_index": {"type": "integer", "minimum": 0},
+                "text": {"type": "string"},
+                "bbox": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+                "coordinate_space": {"type": "string"},
+                "distance_points": {"type": "number", "minimum": 0}
+              },
+              "additionalProperties": false
+            }
+          },
+          "page_text_identity_candidates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["printed_identifier_text_candidate", "localized_label_text_candidate", "identifier_widget_distance_points", "label_widget_distance_points", "evidence_spans", "review_status"],
+              "properties": {
+                "printed_identifier_text_candidate": {"type": "string"},
+                "localized_label_text_candidate": {"type": "string"},
+                "identifier_widget_distance_points": {"type": "number", "minimum": 0},
+                "label_widget_distance_points": {"type": "number", "minimum": 0},
+                "evidence_spans": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "object"}},
+                "review_status": {"const": "review_required"}
+              },
+              "additionalProperties": false
+            }
+          },
+          "review_status": {"const": "review_required"},
+          "writable": {"const": false}
+        },
+        "additionalProperties": false
+      }
+    },
+    "excluded_controls": {"type": "array", "items": {"type": "object"}},
+    "semantic_mappings_created": {"const": false},
+    "writable": {"const": false},
+    "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  },
+  "$defs": {
+    "pdfBinding": {
+      "type": "object",
+      "required": ["pdf_field_name", "match_method", "pdf_field_type", "options_json", "widgets"],
+      "properties": {
+        "pdf_field_name": {"type": "string"},
+        "match_method": {"type": "string"},
+        "pdf_field_type": {"type": ["string", "null"]},
+        "options_json": {"type": ["string", "null"]},
+        "widgets": {"type": "array", "items": {"$ref": "#/$defs/widget"}}
+      },
+      "additionalProperties": false
+    },
+    "widget": {
+      "type": "object",
+      "required": ["widget_index", "page_index", "bbox", "coordinate_space", "field_type"],
+      "properties": {
+        "widget_index": {"type": "integer"},
+        "page_index": {"type": "integer", "minimum": 0},
+        "bbox": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": ["number", "null"]}},
+        "coordinate_space": {"type": "string"},
+        "field_type": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    }
+  }
+}

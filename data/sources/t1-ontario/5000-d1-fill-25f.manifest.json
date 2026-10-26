@@ -1,0 +1,68 @@
+{
+  "acquired_at": "2026-10-09",
+  "edition": "5000-D1-2025-Federal",
+  "family": "T1",
+  "form_id": "5000-D1",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5000-d1.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/a5a16180188e0b1a2e6e0d26a1c24eced0bd9de2d8f275ab1ddd37f6759c3f63.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "a5a16180188e0b1a2e6e0d26a1c24eced0bd9de2d8f275ab1ddd37f6759c3f63",
+      "source_text": "5000-D1 Feuille de travail fédérale (pour tous sauf non-résidents)",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5000-d1.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/a5a16180188e0b1a2e6e0d26a1c24eced0bd9de2d8f275ab1ddd37f6759c3f63.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "a5a16180188e0b1a2e6e0d26a1c24eced0bd9de2d8f275ab1ddd37f6759c3f63",
+      "source_text": "Utilisez cette feuille de calcul fédérale pour effectuer les calculs nécessaires pour remplir votre déclaration de revenus des particuliers.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5000-d1.html"
+    }
+  ],
+  "purpose": "Utilisez cette feuille de calcul fédérale pour effectuer les calculs nécessaires pour remplir votre déclaration de revenus des particuliers.",
+  "purpose_status": "source_text_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le à l'aide d'Acrobat Reader Vous ne pouvez pas enregistrer un formulaire rempli en ligne. Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. 2025 - PDF à remplir accessible",
+  "resource_link_text": "2025 - PDF à remplir accessible",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-d1/5000-d1-fill-25f.pdf",
+  "title": "5000-D1 Feuille de travail fédérale (pour tous sauf non-résidents)",
+  "sha256": "5cb7e44abfefe29f883e78e2a1e17d47eef880fd5c298ec7fc2aa2fc3de9299b",
+  "capability_scope": {
+    "scope_id": "5000-D1-2025-Federal-tax-fields-v1",
+    "semantic_field_count": 226,
+    "writable_field_count": 195,
+    "read_only_field_count": 31,
+    "normalized_widget_count": 226,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 11,
+    "unresolved_xfa_field_count": 21,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page8.Line40425.Groupe2.Line6.LineB.Remarque1",
+      "form1.Page8.Line40425.Groupe2.LineA.Remarque1",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount",
+      "form1.Page2.PageNumbers.CurrentPage",
+      "form1.Page2.PageNumbers.PageCount",
+      "form1.Page3.PageNumbers.CurrentPage",
+      "form1.Page3.PageNumbers.PageCount",
+      "form1.Page4.PageNumbers.CurrentPage",
+      "form1.Page4.PageNumbers.PageCount",
+      "form1.Page5.PageNumbers.CurrentPage",
+      "form1.Page5.PageNumbers.PageCount",
+      "form1.Page6.PageNumbers.CurrentPage",
+      "form1.Page6.PageNumbers.PageCount",
+      "form1.Page7.PageNumbers.CurrentPage",
+      "form1.Page7.PageNumbers.PageCount",
+      "form1.Page8.PageNumbers.CurrentPage",
+      "form1.Page8.PageNumbers.PageCount",
+      "form1.Page9.PageNumbers.CurrentPage",
+      "form1.Page9.PageNumbers.PageCount"
+    ]
+  }
+}

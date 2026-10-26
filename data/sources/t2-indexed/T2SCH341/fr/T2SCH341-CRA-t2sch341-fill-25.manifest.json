@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH341-CRA-t2sch341-fill-25",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH341",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch341.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/ee878d37f6df483272af5d101159c9b4a404025379a999029e92e91a82639746.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "ee878d37f6df483272af5d101159c9b4a404025379a999029e92e91a82639746",
+      "source_text": "T2SCH341 Réduction de l'impôt des sociétés de la Nouvelle-Écosse pour les nouvelles petites entreprises",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch341.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/ee878d37f6df483272af5d101159c9b4a404025379a999029e92e91a82639746.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "ee878d37f6df483272af5d101159c9b4a404025379a999029e92e91a82639746",
+      "source_text": "La réduction de l'impôt sur les sociétés de la Nouvelle-Écosse pour les nouvelles petites entreprises s'applique aux trois premières années d'imposition des sociétés privées sous contrôle canadien (SPCC) admissibles qui ont été constituées en Nouvelle-Écosse.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch341.html"
+    }
+  ],
+  "purpose": "La réduction de l'impôt sur les sociétés de la Nouvelle-Écosse pour les nouvelles petites entreprises s'applique aux trois premières années d'imposition des sociétés privées sous contrôle canadien (SPCC) admissibles qui ont été constituées en Nouvelle-Écosse.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch341-fill-25f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2022 – PDF à remplir (t2sch341-fill-22f.pdf) 2020 – PDF à remplir (t2sch341-fill-20f.pdf) 2019 – PDF à remplir (t2sch341-fill-19f.pdf) 2017 – PDF à remplir (t2sch341-fill-17f.pdf) 2013 – PDF à remplir (t2sch341-fill-13f.pdf) 2012 – PDF à remplir (t2sch341-fill-12f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch341-fill-25f.pdf)",
+  "role": "schedule",
+  "sha256": "aea3ffe1537a3b20b145306781f149de67df5d1f57e61135416cc3683f722861",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch341/t2sch341-fill-25f.pdf",
+  "title": "T2SCH341 Réduction de l'impôt des sociétés de la Nouvelle-Écosse pour les nouvelles petites entreprises"
+}

@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH390-CRA-t2sch390-fill-17",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH390",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch390.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/ed64b3e9a4e15a97b8864a3e2adc9f60ceabe648621d728bbd38f6a7001b56d7.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "ed64b3e9a4e15a97b8864a3e2adc9f60ceabe648621d728bbd38f6a7001b56d7",
+      "source_text": "ARCHIVÉE — T2SCH390 Crédit d'impôt du Manitoba pour le développement des coopératives",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch390.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/ed64b3e9a4e15a97b8864a3e2adc9f60ceabe648621d728bbd38f6a7001b56d7.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "ed64b3e9a4e15a97b8864a3e2adc9f60ceabe648621d728bbd38f6a7001b56d7",
+      "source_text": "Ce formulaire n'est plus à jour. Des versions d'année antérieures sont disponibles.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch390.html"
+    }
+  ],
+  "purpose": "Ce formulaire n'est plus à jour. Des versions d'année antérieures sont disponibles.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. Ce formulaire n'est plus à jour. Des versions d'année antérieures sont disponibles. Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2017 – PDF à remplir (t2sch390-fill-17f.pdf) 2011 – PDF à remplir (t2sch390-fill-11f.pdf)",
+  "resource_link_text": "2017 – PDF à remplir (t2sch390-fill-17f.pdf)",
+  "role": "schedule",
+  "sha256": "731b1c9de84c42dc40a0dbda140096d88a2893f725ec957a1a7f1569bf9fc31a",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch390/t2sch390-fill-17f.pdf",
+  "title": "ARCHIVÉE — T2SCH390 Crédit d'impôt du Manitoba pour le développement des coopératives"
+}

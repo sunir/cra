@@ -1,0 +1,54 @@
+{
+  "acquired_at": "2026-10-09",
+  "edition": "5000-S11-2025-Ontario",
+  "family": "T1",
+  "form_id": "5000-S11",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5000-s11.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/3a4bb2e8e9596bb0447dbec9ef175fd4f383b81be4a818fcac343f328b4b2646.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "3a4bb2e8e9596bb0447dbec9ef175fd4f383b81be4a818fcac343f328b4b2646",
+      "source_text": "5000-S11 Annexe 11 - Montant fédéral des frais de scolarité et crédit canadien pour la formation (pour tous sauf QC et non-résidents)",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5000-s11.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/3a4bb2e8e9596bb0447dbec9ef175fd4f383b81be4a818fcac343f328b4b2646.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "3a4bb2e8e9596bb0447dbec9ef175fd4f383b81be4a818fcac343f328b4b2646",
+      "source_text": "Si vous étiez étudiant, utilisez l’annexe 11 pour calculer le montant fédéral des frais de scolarité et le crédit canadien pour la formation, y compris les montants pouvant être transférés ou reportés.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5000-s11.html"
+    }
+  ],
+  "purpose": "Si vous étiez étudiant, utilisez l’annexe 11 pour calculer le montant fédéral des frais de scolarité et le crédit canadien pour la formation, y compris les montants pouvant être transférés ou reportés.",
+  "purpose_status": "source_text_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le à l'aide d'Acrobat Reader Vous ne pouvez pas enregistrer un formulaire rempli en ligne. Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. 2025 - PDF à remplir accessible",
+  "resource_link_text": "2025 - PDF à remplir accessible",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s11/5000-s11-fill-25f.pdf",
+  "title": "5000-S11 Annexe 11 - Montant fédéral des frais de scolarité et crédit canadien pour la formation (pour tous sauf QC et non-résidents)",
+  "sha256": "126e0340f3227209add303c41b90dfad68cb0a4cf633f163787e635d20c5ec59",
+  "capability_scope": {
+    "scope_id": "5000-S11-2025-Ontario-tax-fields-v1",
+    "semantic_field_count": 31,
+    "writable_field_count": 31,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 31,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 3,
+    "unresolved_xfa_field_count": 2,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_widget_reasons": [
+      "action_button_not_tax_data",
+      "informational_note_button_not_tax_data",
+      "warning_button_not_tax_data"
+    ],
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page1.Border.Line9.Remarque1"
+    ]
+  }
+}

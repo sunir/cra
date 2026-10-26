@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH558-CRA-t2sch558-fill-20",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH558",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch558.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/07eb16a4e661f6b8a8ddf6cff85d9581f6880912da4cd4b49c5c5a0fa6a75b7b.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "07eb16a4e661f6b8a8ddf6cff85d9581f6880912da4cd4b49c5c5a0fa6a75b7b",
+      "source_text": "T2SCH558 Ontario Production Services Tax Credit",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch558.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/07eb16a4e661f6b8a8ddf6cff85d9581f6880912da4cd4b49c5c5a0fa6a75b7b.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "07eb16a4e661f6b8a8ddf6cff85d9581f6880912da4cd4b49c5c5a0fa6a75b7b",
+      "source_text": "Use this form to claim an Ontario production services tax credit (OPSTC).",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch558.html"
+    }
+  ],
+  "purpose": "Use this form to claim an Ontario production services tax credit (OPSTC).",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t2sch558-fill-20e.pdf) Previous years: Accessible Fillable PDFs This form is also available for the years listed below: 2017 – Fillable PDF (t2sch558-fill-17e.pdf) 2015 – Fillable PDF (t2sch558-fill-15e.pdf) 2014 – Fillable PDF (t2sch558-fill-14e.pdf) 2012 – Fillable PDF (t2sch558-fill-12e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t2sch558-fill-20e.pdf)",
+  "role": "schedule",
+  "sha256": "8a4474f60a24ec9c32bff6b4fde065c7a78f836bb2eb7358a6e8e621c9a42251",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch558/t2sch558-fill-20e.pdf",
+  "title": "T2SCH558 Ontario Production Services Tax Credit"
+}

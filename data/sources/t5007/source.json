@@ -1,0 +1,28 @@
+{
+  "schema_version": "1",
+  "form_id": "T5007",
+  "edition": "T5007-2026",
+  "role": "supporting_input",
+  "languages": {
+    "en": {
+      "title": "T5007 Statement of Benefits",
+      "purpose_candidate": "Information slip for agencies or bodies to report payments for workers' compensation benefits or social assistance.",
+      "purpose_method": "meta_description",
+      "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t5007.html",
+      "landing_sha256": "08ad36ceff0102787d421f2dcbd84fdb8b812f3cc3d91c62ca40484e3f81fe67",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t5007/t5007-fill-26e.pdf",
+      "pdf_sha256": "4770a912d7c6e4f759e0d387c78d16a68978fc3745f6d619329d103762f12cde",
+      "landing_snapshot_path": "data/sources/t5007/html/t5007-2026-en.html"
+    },
+    "fr": {
+      "title": "T5007 État des prestations",
+      "purpose_candidate": "Feuillet de renseignements pour les organismes qui déclarent des paiements d'indemnités pour accidents du travail ou des prestations d'assistance sociale.",
+      "purpose_method": "meta_description",
+      "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t5007.html",
+      "landing_sha256": "79ad52b7ac8e12b62d36df6525b3744cf1afce6311821e0f86d9b4cd68486cc6",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t5007/t5007-fill-26f.pdf",
+      "pdf_sha256": "8754807b477adc7e81e85743292084fe3280cc95308ee25d869ccdb0531ea5c1",
+      "landing_snapshot_path": "data/sources/t5007/html/t5007-2026-fr.html"
+    }
+  }
+}

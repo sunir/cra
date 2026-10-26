@@ -1,0 +1,65 @@
+{
+  "acquired_at": "2026-10-08",
+  "edition": "T2SCH2-2023-fillable",
+  "family": "T2",
+  "form_id": "T2SCH2",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch2.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/d9070dc2f1a5b2339011642844c9a348bf02621f971388adea27867021568869.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "d9070dc2f1a5b2339011642844c9a348bf02621f971388adea27867021568869",
+      "source_text": "T2SCH2 Charitable Donations and Gifts",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch2.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/d9070dc2f1a5b2339011642844c9a348bf02621f971388adea27867021568869.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "d9070dc2f1a5b2339011642844c9a348bf02621f971388adea27867021568869",
+      "source_text": "Form for use by corporations to claim charitable donations and gifts as deductions.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch2.html"
+    }
+  ],
+  "purpose": "Form for use by corporations to claim charitable donations and gifts as deductions.",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t2sch2-fill-23e.pdf) Previous years: Accessible Fillable PDFs This form is also available for the years listed below: 2020 – Fillable PDF (t2sch2-fill-20e.pdf) 2019 – Fillable PDF (t2sch2-fill-19e.pdf) 2018 – Fillable PDF (t2sch2-fill-18e.pdf) 2017 – Fillable PDF (t2sch2-fill-11-17e.pdf) 2016 – Fillable PDF (t2sch2-fill-16e.pdf) 2014 – Fillable PDF (t2sch2-fill-12-14e.pdf) 2007 – Fillable PDF (t2sch2-fill-07e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t2sch2-fill-23e.pdf)",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch2/t2sch2-fill-23e.pdf",
+  "title": "T2SCH2 Charitable Donations and Gifts",
+  "sha256": "d61ae45c74501bef4c066d168c55199206f0e3b37563f4ecae3bd0cd14d63e1d",
+  "capability_scope": {
+    "scope_id": "T2SCH2-2023-fillable-tax-fields-v1",
+    "semantic_field_count": 114,
+    "writable_field_count": 114,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 114,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 9,
+    "unresolved_xfa_field_count": 15,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_widget_reasons": [
+      "action_button_not_tax_data",
+      "informational_note_button_not_tax_data"
+    ],
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_EN",
+      "form1.Page1.CurrentPage",
+      "form1.Page1.PageCount",
+      "form1.Page2.PageNumbers.CurrentPage",
+      "form1.Page2.PageNumbers.PageCount",
+      "form1.Page2.Prt2_sf.ID_1B_Subform.Note2",
+      "form1.Page2.Prt2_sf.ID_2C_Subform.Note2",
+      "form1.Page2.Prt2_sf.Net_Inc_sf.Note1",
+      "form1.Page2.Prt2_sf.Tax_Cap_Gains_sf.Note2",
+      "form1.Page3.PageNumbers.CurrentPage",
+      "form1.Page3.PageNumbers.PageCount",
+      "form1.Page4.PageNumbers.CurrentPage",
+      "form1.Page4.PageNumbers.PageCount",
+      "form1.Page4.Prt5_sf.Line680_sf.Note3",
+      "form1.designer__defaultHyphenation"
+    ]
+  }
+}

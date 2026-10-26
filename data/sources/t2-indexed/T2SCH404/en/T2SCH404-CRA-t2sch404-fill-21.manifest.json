@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH404-CRA-t2sch404-fill-21",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH404",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch404.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/a73d8cd365faf9a29d85f7178a651a9173a953a2c048db48a870946ccc9628f1.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "a73d8cd365faf9a29d85f7178a651a9173a953a2c048db48a870946ccc9628f1",
+      "source_text": "T2SCH404 Saskatchewan Manufacturing and Processing Profits Tax Reduction",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch404.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/a73d8cd365faf9a29d85f7178a651a9173a953a2c048db48a870946ccc9628f1.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "a73d8cd365faf9a29d85f7178a651a9173a953a2c048db48a870946ccc9628f1",
+      "source_text": "A worksheet for corporations who have Canadian manufacturing and processing profits and want to reduce their Saskatchewan tax payable.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch404.html"
+    }
+  ],
+  "purpose": "A worksheet for corporations who have Canadian manufacturing and processing profits and want to reduce their Saskatchewan tax payable.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t2sch404-fill-21e.pdf) Previous years: Accessible Fillable PDFs This form is also available for the years listed below: 2019 – Fillable PDF (t2sch404-fill-19e.pdf) 2016 – Fillable PDF (t2sch404-fill-16e.pdf) 2011 – Fillable PDF (t2sch404-fill-11e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t2sch404-fill-21e.pdf)",
+  "role": "schedule",
+  "sha256": "5cd7593b76ce3058dc3d81a8640343f1cae4c3c906dd8ae215b9f3f99990fc44",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch404/t2sch404-fill-21e.pdf",
+  "title": "T2SCH404 Saskatchewan Manufacturing and Processing Profits Tax Reduction"
+}

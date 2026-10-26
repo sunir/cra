@@ -1,0 +1,54 @@
+{
+  "acquired_at": "2026-10-09",
+  "edition": "5000-S12-2025-Ontario",
+  "family": "T1",
+  "form_id": "5000-S12",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5000-s12.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/5d1b3ee50f0d2d7cc6339b51da3918b497ea7d67ffab60c4ba64b0930a677a1c.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "5d1b3ee50f0d2d7cc6339b51da3918b497ea7d67ffab60c4ba64b0930a677a1c",
+      "source_text": "5000-S12 Annexe 12 - Crédit d'impôt pour la rénovation d'habitations multigénérationnelles",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5000-s12.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/5d1b3ee50f0d2d7cc6339b51da3918b497ea7d67ffab60c4ba64b0930a677a1c.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "5d1b3ee50f0d2d7cc6339b51da3918b497ea7d67ffab60c4ba64b0930a677a1c",
+      "source_text": "Utilisez l’annexe 12 pour calculer le montant du crédit d’impôt pour la rénovation d'habitations multigénérationnelles.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5000-s12.html"
+    }
+  ],
+  "purpose": "Utilisez l’annexe 12 pour calculer le montant du crédit d’impôt pour la rénovation d'habitations multigénérationnelles.",
+  "purpose_status": "source_text_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le à l'aide d'Acrobat Reader Vous ne pouvez pas enregistrer un formulaire rempli en ligne. Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. 2025 - PDF à remplir accessible",
+  "resource_link_text": "2025 - PDF à remplir accessible",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s12/5000-s12-fill-25f.pdf",
+  "title": "5000-S12 Annexe 12 - Crédit d'impôt pour la rénovation d'habitations multigénérationnelles",
+  "sha256": "78f069d30d5c0a222027d8999791554daaa075eb6452b49391069ddfd3686649",
+  "capability_scope": {
+    "scope_id": "5000-S12-2025-Ontario-tax-fields-v1",
+    "semantic_field_count": 85,
+    "writable_field_count": 83,
+    "read_only_field_count": 2,
+    "normalized_widget_count": 85,
+    "unclassified_widget_count": 0,
+    "unmapped_action_widget_count": 3,
+    "unresolved_xfa_field_count": 7,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount",
+      "form1.Page2.PageNumbers.CurrentPage",
+      "form1.Page2.PageNumbers.PageCount",
+      "form1.Page3.PageNumbers.CurrentPage",
+      "form1.Page3.PageNumbers.PageCount"
+    ]
+  }
+}

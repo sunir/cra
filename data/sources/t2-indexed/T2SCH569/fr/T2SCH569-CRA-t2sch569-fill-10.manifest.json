@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH569-CRA-t2sch569-fill-10",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH569",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch569.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/757cc14c4857136a1d9c0f7f96950f0f0972c9253ebf8db0371c651e76a62c61.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "757cc14c4857136a1d9c0f7f96950f0f0972c9253ebf8db0371c651e76a62c61",
+      "source_text": "T2SCH569 Crédit d'impôt de l'Ontario pour les entreprises parrainant les instituts de recherche - renseignements sur le contrat",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch569.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/757cc14c4857136a1d9c0f7f96950f0f0972c9253ebf8db0371c651e76a62c61.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "757cc14c4857136a1d9c0f7f96950f0f0972c9253ebf8db0371c651e76a62c61",
+      "source_text": "Utilisez ce formulaire pour appuyer votre demande de crédit d'impôt de l'Ontario pour les entreprises parrainant les instituts de recherche (CIOEPIR).",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch569.html"
+    }
+  ],
+  "purpose": "Utilisez ce formulaire pour appuyer votre demande de crédit d'impôt de l'Ontario pour les entreprises parrainant les instituts de recherche (CIOEPIR).",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch569-fill-10f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2009 – (t2sch569-09f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch569-fill-10f.pdf)",
+  "role": "schedule",
+  "sha256": "34837c5474afb39a28275954b87ff8ef1635302bb1e367bb4d510e46fea5afc5",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch569/t2sch569-fill-10f.pdf",
+  "title": "T2SCH569 Crédit d'impôt de l'Ontario pour les entreprises parrainant les instituts de recherche - renseignements sur le contrat"
+}

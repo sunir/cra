@@ -1,0 +1,52 @@
+{
+  "acquired_at": "2026-10-08",
+  "edition": "T4RSP-2026",
+  "family": "T1",
+  "form_id": "T4RSP",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t4rsp.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/artifacts/discovery/aafe489b32624d7131954db84450f872584ca1c5fa8884146c172464497f8306.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "aafe489b32624d7131954db84450f872584ca1c5fa8884146c172464497f8306",
+      "source_text": "T4RSP Statement of RRSP Income",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t4rsp.html"
+    },
+    {
+      "artifact_path": "data/artifacts/discovery/aafe489b32624d7131954db84450f872584ca1c5fa8884146c172464497f8306.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "aafe489b32624d7131954db84450f872584ca1c5fa8884146c172464497f8306",
+      "source_text": "This form is used by the administrator of an RRSP to report income withdrawn from the plan that has to be included in the recipient's income.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t4rsp.html"
+    }
+  ],
+  "purpose": "This form is used by the administrator of an RRSP to report income withdrawn from the plan that has to be included in the recipient's income.",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t4rsp-fill-26e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t4rsp-fill-26e.pdf)",
+  "role": "supporting_input",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4rsp/t4rsp-fill-26e.pdf",
+  "title": "T4RSP Statement of RRSP Income",
+  "sha256": "023d28107019b5eb51ed3701402603859ae662bb167c18bb316e09f0e45d4195",
+  "capability_scope": {
+    "scope_id": "T4RSP-2026-slip1-tax-fields-v1",
+    "semantic_field_count": 24,
+    "writable_field_count": 24,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 25,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 56,
+    "unresolved_xfa_field_count": 6,
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_EN",
+      "form1.Page1.Slip1.Background.Box12.Footnote",
+      "form1.Page1.Slip1.Background.Box12.Note",
+      "form1.Page1.Slip1.Background.Box36.Footnote",
+      "form1.Page1.Slip1.Background.Box36.Note",
+      "form1.Page2.ClearData_EN"
+    ],
+    "excluded_pdf_widget_status": "action_button_not_tax_data"
+  }
+}

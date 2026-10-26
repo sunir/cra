@@ -1,0 +1,55 @@
+{
+  "acquired_at": "2026-10-09",
+  "edition": "5000-S13-2025-Ontario",
+  "family": "T1",
+  "form_id": "5000-S13",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s13.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/901d5f72f06220af01c13356f221cee60f287fd013c793ecc44e2ba1d6af17df.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "901d5f72f06220af01c13356f221cee60f287fd013c793ecc44e2ba1d6af17df",
+      "source_text": "5000-S13 Schedule 13 - Employment Insurance Premiums on Self-Employment and Other Eligible Earnings",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s13.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/901d5f72f06220af01c13356f221cee60f287fd013c793ecc44e2ba1d6af17df.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "901d5f72f06220af01c13356f221cee60f287fd013c793ecc44e2ba1d6af17df",
+      "source_text": "Use Schedule 13 to calculate the amount of Employment Insurance premiums on self-employment and other eligible earnings.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s13.html"
+    }
+  ],
+  "purpose": "Use Schedule 13 to calculate the amount of Employment Insurance premiums on self-employment and other eligible earnings.",
+  "purpose_status": "source_text_candidate",
+  "resource_link_context": "Download and fill out using Acrobat Reader You cannot save a form completed online. You must download and open fillable PDFs in Acrobat Reader 10 or higher. 2025 - Accessible Fillable PDF",
+  "resource_link_text": "2025 - Accessible Fillable PDF",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s13/5000-s13-fill-25e.pdf",
+  "title": "5000-S13 Schedule 13 - Employment Insurance Premiums on Self-Employment and Other Eligible Earnings",
+  "sha256": "f4a9478a64621269d233abbf43e400772fdf7d34217ca9dc1d34b1dc8bbc47e8",
+  "capability_scope": {
+    "scope_id": "5000-S13-2025-Ontario-tax-fields-v1",
+    "semantic_field_count": 12,
+    "writable_field_count": 11,
+    "read_only_field_count": 1,
+    "normalized_widget_count": 12,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 5,
+    "unresolved_xfa_field_count": 8,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_EN",
+      "form1.Page1.NetSelfEmployment.Line1.Note1",
+      "form1.Page1.NetSelfEmployment.Line2.Note2",
+      "form1.Page2.Line6.Note3",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount",
+      "form1.Page2.PageNumbers.CurrentPage",
+      "form1.Page2.PageNumbers.PageCount"
+    ]
+  }
+}

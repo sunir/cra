@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH33-CRA-t2sch33-fill-15",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH33",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch33.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/0d3763a9ebdaa851a9e05951e774d73ad4bf49999407f7c1d235bf8877fb0a70.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "0d3763a9ebdaa851a9e05951e774d73ad4bf49999407f7c1d235bf8877fb0a70",
+      "source_text": "T2SCH33 Capital imposable utilisé au Canada - Grandes sociétés",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch33.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/0d3763a9ebdaa851a9e05951e774d73ad4bf49999407f7c1d235bf8877fb0a70.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "0d3763a9ebdaa851a9e05951e774d73ad4bf49999407f7c1d235bf8877fb0a70",
+      "source_text": "Annexe à utiliser si le capital imposable total d'une société et des ses sociétés liées est supérieur à 10 millions de dollars (excluant les institutions financières et les compagnies d'assurance).",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch33.html"
+    }
+  ],
+  "purpose": "Annexe à utiliser si le capital imposable total d'une société et des ses sociétés liées est supérieur à 10 millions de dollars (excluant les institutions financières et les compagnies d'assurance).",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch33-fill-15f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2014 – PDF à remplir (t2sch33-fill-14f.pdf) 2010 – PDF à remplir (t2sch33-fill-10f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch33-fill-15f.pdf)",
+  "role": "schedule",
+  "sha256": "27987f1bae4cc4a2426234702a2ba008f0475b9899b701ba0ae5758a5c7f005c",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch33/t2sch33-fill-15f.pdf",
+  "title": "T2SCH33 Capital imposable utilisé au Canada - Grandes sociétés"
+}

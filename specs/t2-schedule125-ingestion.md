@@ -1,0 +1,22 @@
+# T2 Schedule 125 ingestion slice
+
+## Scope and provenance
+
+Schedule 125 is named in the T2 return's GIFI references and is covered by the bilingual dependency inventory. This slice uses the pinned 2023 fillable PDFs:
+
+- [English T2 Schedule 125](https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch125.html), PDF SHA-256 `5006a20a01af51d5eae212ec33a045bc5aab16d724e062e7274ae915ba2efa64`.
+- [French T2 Schedule 125](https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch125.html), PDF SHA-256 `390514fed175e2f50ed27f8081c941f3a54b960a634ec12fefba43f396d4883b`.
+
+Both manifests preserve the title and purpose in the source language. The purpose text comes from the corresponding pinned RC4088 GIFI guide rather than a translated summary.
+
+## Extracted structure and selected output
+
+Each PDF has 4 pages, 542 PDF fields, 337 widgets, and 340 XFA fields. The catalog normalizes 154 main income-statement GIFI rows across eight table groups plus nine rows in the embedded Schedule 140 summary area. Together these comprise 152 dynamic code/amount pairs and 11 fixed-code amount instances (the codes 9970 and 9999 each occur in both areas). Every normalized cell has a unique exact AcroForm field path, widget, page, and PDF-user-space bounding box. Dynamic GIFI codes stay string identifiers; amounts are decimal strings. The shared catalog marks XFA binding as unbound and AcroForm as the selected candidate adapter.
+
+Normalization also yields three line candidates per language: operating name (line 0001), operation description (line 0002), and sequence number (line 0003), plus corporation name, business number, and fiscal period end. The line 0003 template contains the prepopulated value `01`; read results preserve it as present. The corporation identity fields have unique XFA dataset and AcroForm paths in both languages. Bilingual integration tests verify all row counts, types, localizations, widget geometry, blank inputs, and exact readback for dynamic rows from separate table groups plus fixed-code totals, including the repeated 9970 and 9999 instances. The package test generates Schedule 125 with the T2 return and verifies caller-supplied corporation context, line values, GIFI code, dynamic amount, and fixed-code amount values.
+
+A pinned bilingual capability scope exposes all 321 normalized semantic fields through the public read/fill contract: 314 writable inputs and seven protected read-only identifiers. The coverage audit reconciles 321 of 337 widgets (315 GIFI cells); the 16 remaining widgets are 12 `Footnote_*` warning buttons and four clear-data action controls. Nineteen XFA paths remain unresolved, including three without widgets. XFA dataset paths for table cells are not bound, so the row slots carry `layout_candidate_unbound_xfa`; those values are read and written through exact AcroForm widgets. Public CLI tests read all 321 fields with evidence, validate the shared schema, fill all 314 writable fields, verify exact readback, and confirm all seven read-only identifiers remain unchanged in both languages. The package test also generates Schedule 125 with the T2 return and verifies the catalogued dependency. The pinned bilingual RC4088 Rev. 23 Appendix A supplies 769 localized code definitions for this edition; reads preserve code strings and can return the localized official name/detail. RC4088's reporting-in-dollars section is attached as a written-only rule to all 163 amount fields. The balance-sheet validity rule stays scoped to Schedule 100 and is not attached to this income statement. No GIFI validity or tax arithmetic is executed.
+
+The opt-in PDF.js batch gate now checks all 314 writable candidates in both languages. It validates the source template's prepopulated sequence number (`01`) as an explicit baseline, then verifies a changed value (`12`) in the output alongside 313 other changed synthetic values. The native AcroForm writer now sets `/NeedAppearances`, which directs hybrid XFA viewers such as PDF.js to rebuild the visible field from the updated value.
+
+Run `uv run --active pytest -q tests/test_t2_schedule125.py tests/test_gifi_schedule125.py tests/test_package_fill.py::test_t2_package_generates_return_and_all_schedule125_writable_fields`. Scope drift tests reject changed field counts or excluded XFA paths. The opt-in PDF.js checks require `CRA_PDFJS_RENDER=1` plus renderer dependencies and Chromium.

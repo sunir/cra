@@ -1,0 +1,65 @@
+{
+  "form_id": "T2SCH141",
+  "family": "T2",
+  "role": "schedule",
+  "title": "T2SCH141 Index général des renseignements financiers (IGRF) – Renseignements supplémentaires",
+  "purpose": "L'annexe T2SCH141, Index général des renseignements financiers (IGRF) – Renseignements supplémentaires, vous permet de fournir les renseignements supplémentaires.",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch141.html",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch141/t2sch141-fill-23f.pdf",
+  "language": "fr",
+  "edition": "T2SCH141-2023-fillable",
+  "published_date": "2023-08-23",
+  "acquired_at": "2026-10-08",
+  "sha256": "b8ccd43ce843f895c132fd8839fba59ea83c543998d92403866402e05d324ea1",
+  "localization_sources": [
+    {
+      "metadata_key": "title",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch141.html",
+      "source_sha256": "e41e521c402927038a0459807aad61148cc5a41da4405ad1f83b763fc3b15a1e",
+      "source_text": "T2SCH141 Index général des renseignements financiers (IGRF) – Renseignements supplémentaires",
+      "extraction_method": "landing-page-h1-v1",
+      "artifact_path": "data/sources/discovery/t2-schedules-html/e41e521c402927038a0459807aad61148cc5a41da4405ad1f83b763fc3b15a1e.html"
+    },
+    {
+      "metadata_key": "purpose",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/publications/rc4088/general-renseignements-financiers-igrf.html",
+      "source_sha256": "76efd317ba4cad80fe6b4dfeb771f7280d8444c88d837cfb3c00f7f770efea60",
+      "source_text": "L'annexe T2SCH141, Index général des renseignements financiers (IGRF) – Renseignements supplémentaires, vous permet de fournir les renseignements supplémentaires.",
+      "extraction_method": "rc4088-gifi-schedule-purpose-v1",
+      "artifact_path": "data/sources/t2-schedules/guides/76efd317ba4cad80fe6b4dfeb771f7280d8444c88d837cfb3c00f7f770efea60.html"
+    }
+  ],
+  "guide_sources": [
+    {
+      "form_id": "RC4088",
+      "edition": "RC4088-Rev-23",
+      "language": "fr",
+      "title": "Index général des renseignements financiers (IGRF)",
+      "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/publications/rc4088/general-renseignements-financiers-igrf.html",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/publications/rc4088/general-renseignements-financiers-igrf.html",
+      "sha256": "76efd317ba4cad80fe6b4dfeb771f7280d8444c88d837cfb3c00f7f770efea60",
+      "artifact_path": "data/sources/t2-schedules/guides/76efd317ba4cad80fe6b4dfeb771f7280d8444c88d837cfb3c00f7f770efea60.html",
+      "acquired_at": "2026-10-08"
+    }
+  ],
+  "capability_scope": {
+    "scope_id": "T2SCH141-2023-fillable-tax-fields-v1",
+    "semantic_field_count": 39,
+    "writable_field_count": 39,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 54,
+    "unmapped_widget_count": 4,
+    "unclassified_widget_count": 0,
+    "unresolved_xfa_field_count": 7,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page1.P1_sf.Ligne_097_sf.Note_de_bas2",
+      "form1.Page1.P1_sf.Ligne_111_sf.Note_de_bas1",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount",
+      "form1.Page2.PageNumbers.CurrentPage",
+      "form1.Page2.PageNumbers.PageCount"
+    ]
+  }
+}

@@ -1,0 +1,765 @@
+{
+  "acquired_at": "2026-10-09",
+  "edition": "T2203-2025-printed",
+  "family": "T1",
+  "form_id": "T2203",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2203.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/discovery/cd7d30c84e91e5108cb1b0d4d70b0e6da7a343ee3379621308f4b7e06e63570c.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "cd7d30c84e91e5108cb1b0d4d70b0e6da7a343ee3379621308f4b7e06e63570c",
+      "source_text": "T2203 Provincial and Territorial Taxes for Multiple Jurisdictions",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2203.html"
+    },
+    {
+      "artifact_path": "data/discovery/cd7d30c84e91e5108cb1b0d4d70b0e6da7a343ee3379621308f4b7e06e63570c.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "cd7d30c84e91e5108cb1b0d4d70b0e6da7a343ee3379621308f4b7e06e63570c",
+      "source_text": "This form is used by individuals to determine provincial or territorial income tax relating to business income when the income tax is payable to multiple jurisdictions.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2203.html"
+    }
+  ],
+  "purpose": "This form is used by individuals to determine provincial or territorial income tax relating to business income when the income tax is payable to multiple jurisdictions.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "standard_print_pdf_candidate",
+  "resource_link_context": "Print and fill out by hand Standard print PDF (t2203-25e.pdf) Previous years: Standard print PDFs This form is also available for the years listed below: N/A - HTML (menu-e.html) 2024 - Standard print PDF (t2203-24e.pdf) 2023 - Standard print PDF (t2203-23e.pdf) 2022 – Standard print PDF (t2203-22e.pdf) 2021 – Standard print PDF (t2203-21e.pdf) 2020 – Standard print PDF (t2203-20e.pdf) 2019 – Standard print PDF (t2203-19e.pdf) 2018 – Standard print PDF (t2203-18e.pdf) 2017 – Standard print PDF (t2203-17e.pdf) 2016 – Standard print PDF (t2203-16e.pdf) 2015 – Standard print PDF (t2203-15e.pdf) 2014 – Standard print PDF (t2203-14e.pdf) 2013 – Standard print PDF (t2203-13e.pdf) 2012 – Standard print PDF (t2203-12e.pdf) 2011 – Standard print PDF (t2203-11e.pdf) 2010 – Standard print PDF (t2203-10e.pdf) 2009 – Standard print PDF (t2203-09e.pdf) 2008 – Standard print PDF (t2203-08e.pdf) 2007 – Standard print PDF (t2203-07e.pdf) 2006 – Standard print PDF (t2203-06e.pdf) 2005 – Standard print PDF (t2203-05e.pdf) 2004 – Standard print PDF (t2203-04e.pdf) 2003 – Standard print PDF (t2203-03e.pdf) 2002 – Standard print PDF (t2203-02e.pdf) 2001 – Standard print PDF (t2203-01e.pdf) 2000 – Standard print PDF (t2203-00e.pdf) 1999 – Standard print PDF (t2203-99e.pdf) 1998 – Standard print PDF (t2203-98e.pdf) 1997 – Standard print PDF (t2203-97e.pdf) 1996 – Standard print PDF (t2203-96e.pdf) 1995 – Standard print PDF (t2203-95e.pdf) 1994 – Standard print PDF (t2203-94e.pdf) 1993 – Standard print PDF (t2203-93e.pdf) 1992 – Standard print PDF (t2203-92e.pdf) 1991 – Standard print PDF (t2203-91e.pdf) 1990 – Standard print PDF (t2203-90e.pdf) 1989 – Standard print PDF (t2203-89e.pdf) 1988 – Standard print PDF (t2203-88e.pdf) 1987 – Standard print PDF (t2203-87e.pdf)",
+  "resource_link_text": "Standard print PDF (t2203-25e.pdf)",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2203/t2203-25e.pdf",
+  "title": "T2203 Provincial and Territorial Taxes for Multiple Jurisdictions",
+  "sha256": "a78d849d0dfe286e7b9750acf8bfccc494c9e59ae3e1d9415c64e379c8d7c48d",
+  "static_field_candidates": [
+    {
+      "field_id": "T2203:T2203-2025-printed:line:59200:0:decimal",
+      "identifier_kind": "line",
+      "printed_identifier": "59200",
+      "occurrence": 0,
+      "value_type": "decimal",
+      "description": "Provincial or territorial amount transferred from line 59200 of Schedule (S11) for your province or territory of residence.",
+      "page_index": 4,
+      "bbox": [
+        518.7509765625,
+        63.0,
+        588.5059814453125,
+        87.0009765625
+      ],
+      "label_bbox": [
+        494.1029968261719,
+        76.95585632324219,
+        516.906982421875,
+        86.95585632324219
+      ],
+      "coordinate_space": "pymupdf_page_top_left_points",
+      "extraction_method": "label-adjacent-underlined-cell-v1",
+      "status": "geometry_candidate_review_required",
+      "evidence": {
+        "label_bbox": [
+          494.1029968261719,
+          76.95585632324219,
+          516.906982421875,
+          86.95585632324219
+        ],
+        "lower_rule": [
+          518.7509765625,
+          87.0009765625,
+          588.5059814453125,
+          87.0009765625
+        ],
+        "vertical_divider": [
+          570.0020141601562,
+          63.0,
+          570.0020141601562,
+          87.0009994506836
+        ]
+      },
+      "decimal_divider_x": 570.0
+    },
+    {
+      "field_id": "T2203:T2203-2025-printed:line:1:0:decimal",
+      "identifier_kind": "line",
+      "printed_identifier": "1",
+      "occurrence": 0,
+      "value_type": "decimal",
+      "description": "Newfoundland and Labrador tax. Enter the amount from line 69 of Form NL428MJ in Part 4.",
+      "page_index": 12,
+      "bbox": [
+        500.751007,
+        57,
+        570.502014,
+        81
+      ],
+      "label_bbox": [
+        576.0,
+        71.959061,
+        581.004028,
+        80.959061
+      ],
+      "coordinate_space": "pymupdf_page_top_left_points",
+      "extraction_method": "manual-row-layout-review-v1",
+      "status": "geometry_candidate_review_required",
+      "decimal_divider_x": 552.002014,
+      "evidence": {
+        "printed_identifier_bbox": [
+          576.0,
+          71.959061,
+          581.004028,
+          80.959061
+        ],
+        "row_bottom_rule": [
+          500.751007,
+          81,
+          570.502014,
+          81
+        ],
+        "decimal_divider": [
+          552.002014,
+          57,
+          552.002014,
+          81
+        ],
+        "source_instruction": "Enter the amount from line 69 of Form NL428MJ in Part 4.",
+        "source_amount_line": 69,
+        "part": "Part 5"
+      }
+    },
+    {
+      "field_id": "T2203:T2203-2025-printed:line:2:0:decimal",
+      "identifier_kind": "line",
+      "printed_identifier": "2",
+      "occurrence": 0,
+      "value_type": "decimal",
+      "description": "Prince Edward Island tax. Enter the amount from line 62 of Form PE428MJ in Part 4.",
+      "page_index": 12,
+      "bbox": [
+        500.751007,
+        93,
+        570.502014,
+        117
+      ],
+      "label_bbox": [
+        576.0,
+        107.959061,
+        581.004028,
+        116.959061
+      ],
+      "coordinate_space": "pymupdf_page_top_left_points",
+      "extraction_method": "manual-row-layout-review-v1",
+      "status": "geometry_candidate_review_required",
+      "decimal_divider_x": 552.002014,
+      "evidence": {
+        "printed_identifier_bbox": [
+          576.0,
+          107.959061,
+          581.004028,
+          116.959061
+        ],
+        "row_bottom_rule": [
+          500.751007,
+          117,
+          570.502014,
+          117
+        ],
+        "decimal_divider": [
+          552.002014,
+          93,
+          552.002014,
+          117
+        ],
+        "source_instruction": "Enter the amount from line 62 of Form PE428MJ in Part 4.",
+        "source_amount_line": 62,
+        "part": "Part 5"
+      }
+    },
+    {
+      "field_id": "T2203:T2203-2025-printed:line:3:0:decimal",
+      "identifier_kind": "line",
+      "printed_identifier": "3",
+      "occurrence": 0,
+      "value_type": "decimal",
+      "description": "Nova Scotia tax. Enter the amount from line 68 of Form NS428MJ in Part 4.",
+      "page_index": 12,
+      "bbox": [
+        500.751007,
+        129,
+        570.502014,
+        153
+      ],
+      "label_bbox": [
+        576.0,
+        143.959061,
+        581.004028,
+        152.959061
+      ],
+      "coordinate_space": "pymupdf_page_top_left_points",
+      "extraction_method": "manual-row-layout-review-v1",
+      "status": "geometry_candidate_review_required",
+      "decimal_divider_x": 552.002014,
+      "evidence": {
+        "printed_identifier_bbox": [
+          576.0,
+          143.959061,
+          581.004028,
+          152.959061
+        ],
+        "row_bottom_rule": [
+          500.751007,
+          153,
+          570.502014,
+          153
+        ],
+        "decimal_divider": [
+          552.002014,
+          129,
+          552.002014,
+          153
+        ],
+        "source_instruction": "Enter the amount from line 68 of Form NS428MJ in Part 4.",
+        "source_amount_line": 68,
+        "part": "Part 5"
+      }
+    },
+    {
+      "field_id": "T2203:T2203-2025-printed:line:4:1:decimal",
+      "identifier_kind": "line",
+      "printed_identifier": "4",
+      "occurrence": 1,
+      "value_type": "decimal",
+      "description": "New Brunswick tax. Enter the amount from line 62 of Form NB428MJ in Part 4.",
+      "page_index": 12,
+      "bbox": [
+        500.751007,
+        165,
+        570.502014,
+        189
+      ],
+      "label_bbox": [
+        576.0,
+        179.959061,
+        581.004028,
+        188.959061
+      ],
+      "coordinate_space": "pymupdf_page_top_left_points",
+      "extraction_method": "manual-row-layout-review-v1",
+      "status": "geometry_candidate_review_required",
+      "decimal_divider_x": 552.002014,
+      "evidence": {
+        "printed_identifier_bbox": [
+          576.0,
+          179.959061,
+          581.004028,
+          188.959061
+        ],
+        "row_bottom_rule": [
+          500.751007,
+          189,
+          570.502014,
+          189
+        ],
+        "decimal_divider": [
+          552.002014,
+          165,
+          552.002014,
+          189
+        ],
+        "source_instruction": "Enter the amount from line 62 of Form NB428MJ in Part 4.",
+        "source_amount_line": 62,
+        "part": "Part 5"
+      }
+    },
+    {
+      "field_id": "T2203:T2203-2025-printed:line:5:1:decimal",
+      "identifier_kind": "line",
+      "printed_identifier": "5",
+      "occurrence": 1,
+      "value_type": "decimal",
+      "description": "Ontario tax. Enter the amount from line 69 of Form ON428MJ in Part 4.",
+      "page_index": 12,
+      "bbox": [
+        500.751007,
+        201,
+        570.502014,
+        225
+      ],
+      "label_bbox": [
+        576.0,
+        215.959061,
+        581.004028,
+        224.959061
+      ],
+      "coordinate_space": "pymupdf_page_top_left_points",
+      "extraction_method": "manual-row-layout-review-v1",
+      "status": "geometry_candidate_review_required",
+      "decimal_divider_x": 552.002014,
+      "evidence": {
+        "printed_identifier_bbox": [
+          576.0,
+          215.959061,
+          581.004028,
+          224.959061
+        ],
+        "row_bottom_rule": [
+          500.751007,
+          225,
+          570.502014,
+          225
+        ],
+        "decimal_divider": [
+          552.002014,
+          201,
+          552.002014,
+          225
+        ],
+        "source_instruction": "Enter the amount from line 69 of Form ON428MJ in Part 4.",
+        "source_amount_line": 69,
+        "part": "Part 5"
+      }
+    },
+    {
+      "field_id": "T2203:T2203-2025-printed:line:6:1:decimal",
+      "identifier_kind": "line",
+      "printed_identifier": "6",
+      "occurrence": 1,
+      "value_type": "decimal",
+      "description": "Manitoba tax. Enter the amount from line 44 of Form MB428MJ in Part 4.",
+      "page_index": 12,
+      "bbox": [
+        500.751007,
+        237,
+        570.502014,
+        261
+      ],
+      "label_bbox": [
+        576.0,
+        251.959061,
+        581.004028,
+        260.959076
+      ],
+      "coordinate_space": "pymupdf_page_top_left_points",
+      "extraction_method": "manual-row-layout-review-v1",
+      "status": "geometry_candidate_review_required",
+      "decimal_divider_x": 552.002014,
+      "evidence": {
+        "printed_identifier_bbox": [
+          576.0,
+          251.959061,
+          581.004028,
+          260.959076
+        ],
+        "row_bottom_rule": [
+          500.751007,
+          261,
+          570.502014,
+          261
+        ],
+        "decimal_divider": [
+          552.002014,
+          237,
+          552.002014,
+          261
+        ],
+        "source_instruction": "Enter the amount from line 44 of Form MB428MJ in Part 4.",
+        "source_amount_line": 44,
+        "part": "Part 5"
+      }
+    },
+    {
+      "field_id": "T2203:T2203-2025-printed:line:7:1:decimal",
+      "identifier_kind": "line",
+      "printed_identifier": "7",
+      "occurrence": 1,
+      "value_type": "decimal",
+      "description": "Saskatchewan tax. Enter the amount from line 46 of Form SK428MJ in Part 4.",
+      "page_index": 12,
+      "bbox": [
+        500.751007,
+        273,
+        570.502014,
+        297
+      ],
+      "label_bbox": [
+        576.0,
+        287.959076,
+        581.004028,
+        296.959076
+      ],
+      "coordinate_space": "pymupdf_page_top_left_points",
+      "extraction_method": "manual-row-layout-review-v1",
+      "status": "geometry_candidate_review_required",
+      "decimal_divider_x": 552.002014,
+      "evidence": {
+        "printed_identifier_bbox": [
+          576.0,
+          287.959076,
+          581.004028,
+          296.959076
+        ],
+        "row_bottom_rule": [
+          500.751007,
+          297,
+          570.502014,
+          297
+        ],
+        "decimal_divider": [
+          552.002014,
+          273,
+          552.002014,
+          297
+        ],
+        "source_instruction": "Enter the amount from line 46 of Form SK428MJ in Part 4.",
+        "source_amount_line": 46,
+        "part": "Part 5"
+      }
+    },
+    {
+      "field_id": "T2203:T2203-2025-printed:line:8:1:decimal",
+      "identifier_kind": "line",
+      "printed_identifier": "8",
+      "occurrence": 1,
+      "value_type": "decimal",
+      "description": "Alberta tax. Enter the amount from line 43 of Form AB428MJ in Part 4.",
+      "page_index": 12,
+      "bbox": [
+        500.751007,
+        309,
+        570.502014,
+        333
+      ],
+      "label_bbox": [
+        576.0,
+        323.959076,
+        581.004028,
+        332.959076
+      ],
+      "coordinate_space": "pymupdf_page_top_left_points",
+      "extraction_method": "manual-row-layout-review-v1",
+      "status": "geometry_candidate_review_required",
+      "decimal_divider_x": 552.002014,
+      "evidence": {
+        "printed_identifier_bbox": [
+          576.0,
+          323.959076,
+          581.004028,
+          332.959076
+        ],
+        "row_bottom_rule": [
+          500.751007,
+          333,
+          570.502014,
+          333
+        ],
+        "decimal_divider": [
+          552.002014,
+          309,
+          552.002014,
+          333
+        ],
+        "source_instruction": "Enter the amount from line 43 of Form AB428MJ in Part 4.",
+        "source_amount_line": 43,
+        "part": "Part 5"
+      }
+    },
+    {
+      "field_id": "T2203:T2203-2025-printed:line:9:1:decimal",
+      "identifier_kind": "line",
+      "printed_identifier": "9",
+      "occurrence": 1,
+      "value_type": "decimal",
+      "description": "British Columbia tax. Enter the amount from line 59 of Form BC428MJ in Part 4.",
+      "page_index": 12,
+      "bbox": [
+        500.751007,
+        345,
+        570.502014,
+        369
+      ],
+      "label_bbox": [
+        576.0,
+        359.959076,
+        581.004028,
+        368.959076
+      ],
+      "coordinate_space": "pymupdf_page_top_left_points",
+      "extraction_method": "manual-row-layout-review-v1",
+      "status": "geometry_candidate_review_required",
+      "decimal_divider_x": 552.002014,
+      "evidence": {
+        "printed_identifier_bbox": [
+          576.0,
+          359.959076,
+          581.004028,
+          368.959076
+        ],
+        "row_bottom_rule": [
+          500.751007,
+          369,
+          570.502014,
+          369
+        ],
+        "decimal_divider": [
+          552.002014,
+          345,
+          552.002014,
+          369
+        ],
+        "source_instruction": "Enter the amount from line 59 of Form BC428MJ in Part 4.",
+        "source_amount_line": 59,
+        "part": "Part 5"
+      }
+    },
+    {
+      "field_id": "T2203:T2203-2025-printed:line:10:1:decimal",
+      "identifier_kind": "line",
+      "printed_identifier": "10",
+      "occurrence": 1,
+      "value_type": "decimal",
+      "description": "Yukon tax. Enter the amount from line 48 of Form YT428MJ in Part 4.",
+      "page_index": 12,
+      "bbox": [
+        500.751007,
+        381,
+        570.502014,
+        405
+      ],
+      "label_bbox": [
+        576.0,
+        395.959076,
+        586.008057,
+        404.959076
+      ],
+      "coordinate_space": "pymupdf_page_top_left_points",
+      "extraction_method": "manual-row-layout-review-v1",
+      "status": "geometry_candidate_review_required",
+      "decimal_divider_x": 552.002014,
+      "evidence": {
+        "printed_identifier_bbox": [
+          576.0,
+          395.959076,
+          586.008057,
+          404.959076
+        ],
+        "row_bottom_rule": [
+          500.751007,
+          405,
+          570.502014,
+          405
+        ],
+        "decimal_divider": [
+          552.002014,
+          381,
+          552.002014,
+          405
+        ],
+        "source_instruction": "Enter the amount from line 48 of Form YT428MJ in Part 4.",
+        "source_amount_line": 48,
+        "part": "Part 5"
+      }
+    },
+    {
+      "field_id": "T2203:T2203-2025-printed:line:11:1:decimal",
+      "identifier_kind": "line",
+      "printed_identifier": "11",
+      "occurrence": 1,
+      "value_type": "decimal",
+      "description": "Northwest Territories tax. Enter the amount from line 33 of Form NT428MJ in Part 4.",
+      "page_index": 12,
+      "bbox": [
+        500.751007,
+        417,
+        570.502014,
+        441
+      ],
+      "label_bbox": [
+        576.0,
+        431.959076,
+        586.008057,
+        440.959076
+      ],
+      "coordinate_space": "pymupdf_page_top_left_points",
+      "extraction_method": "manual-row-layout-review-v1",
+      "status": "geometry_candidate_review_required",
+      "decimal_divider_x": 552.002014,
+      "evidence": {
+        "printed_identifier_bbox": [
+          576.0,
+          431.959076,
+          586.008057,
+          440.959076
+        ],
+        "row_bottom_rule": [
+          500.751007,
+          441,
+          570.502014,
+          441
+        ],
+        "decimal_divider": [
+          552.002014,
+          417,
+          552.002014,
+          441
+        ],
+        "source_instruction": "Enter the amount from line 33 of Form NT428MJ in Part 4.",
+        "source_amount_line": 33,
+        "part": "Part 5"
+      }
+    },
+    {
+      "field_id": "T2203:T2203-2025-printed:line:12:1:decimal",
+      "identifier_kind": "line",
+      "printed_identifier": "12",
+      "occurrence": 1,
+      "value_type": "decimal",
+      "description": "Nunavut tax. Enter the amount from line 32 of Form NU428MJ in Part 4.",
+      "page_index": 12,
+      "bbox": [
+        500.751007,
+        453,
+        570.502014,
+        477
+      ],
+      "label_bbox": [
+        576.995972,
+        467.959076,
+        587.004028,
+        476.959076
+      ],
+      "coordinate_space": "pymupdf_page_top_left_points",
+      "extraction_method": "manual-row-layout-review-v1",
+      "status": "geometry_candidate_review_required",
+      "decimal_divider_x": 552.002014,
+      "evidence": {
+        "printed_identifier_bbox": [
+          576.995972,
+          467.959076,
+          587.004028,
+          476.959076
+        ],
+        "row_bottom_rule": [
+          500.751007,
+          477,
+          570.502014,
+          477
+        ],
+        "decimal_divider": [
+          552.002014,
+          453,
+          552.002014,
+          477
+        ],
+        "source_instruction": "Enter the amount from line 32 of Form NU428MJ in Part 4.",
+        "source_amount_line": 32,
+        "part": "Part 5"
+      }
+    },
+    {
+      "field_id": "T2203:T2203-2025-printed:line:13:1:decimal",
+      "identifier_kind": "line",
+      "printed_identifier": "13",
+      "occurrence": 1,
+      "value_type": "decimal",
+      "description": "Total provincial and territorial taxes. Add lines 1 to 12. Enter this amount on line 42800 of your return.",
+      "page_index": 12,
+      "bbox": [
+        500.7510070800781,
+        488.9989929199219,
+        570.5020141601562,
+        513.0
+      ],
+      "decimal_divider_x": 552.0020141601562,
+      "label_bbox": [
+        576.9959716796875,
+        503.9590759277344,
+        587.0040283203125,
+        512.9590454101562
+      ],
+      "coordinate_space": "pymupdf_page_top_left_points",
+      "extraction_method": "manual-row-layout-review-v1",
+      "status": "geometry_candidate_review_required",
+      "evidence": {
+        "printed_identifier_bbox": [
+          576.9959716796875,
+          503.9590759277344,
+          587.0040283203125,
+          512.9590454101562
+        ],
+        "total_label_bbox": [
+          309.4530029296875,
+          502.9590759277344,
+          464.5051574707031,
+          511.9590759277344
+        ],
+        "transfer_instruction_bbox": [
+          109.54598999023438,
+          502.5650634765625,
+          152.57498168945312,
+          511.5650634765625
+        ],
+        "equals_sign_bbox": [
+          491.7900085449219,
+          500.9866027832031,
+          498.2140197753906,
+          511.9866027832031
+        ],
+        "row_top_rule": [
+          500.7510070800781,
+          488.9989929199219,
+          570.5020141601562,
+          488.9989929199219
+        ],
+        "row_bottom_rule": [
+          500.7510070800781,
+          513.0,
+          570.5020141601562,
+          513.0
+        ],
+        "decimal_divider": [
+          552.0020141601562,
+          488.9989929199219,
+          552.0020141601562,
+          513.0
+        ]
+      }
+    }
+  ],
+  "static_field_references": [
+    {
+      "source_field_id": "T2203:T2203-2025-printed:line:13:1:decimal",
+      "target_form_id": "T1",
+      "target_identifier": "42800",
+      "target_identifier_kind": "line",
+      "relationship": "writes_to",
+      "evidence_text": "Enter this amount on line 42800 of your return."
+    }
+  ],
+  "static_rules": [
+    {
+      "rule_id": "T2203:T2203-2025-printed:part5:sum-lines-1-12",
+      "rule_kind": "calculation_instruction",
+      "rule_text": "Add lines 1 to 12.",
+      "logic_status": "written_only",
+      "extraction_method": "manual-reviewed-static-rule-v1",
+      "source_page_index": 12,
+      "input_field_ids": [
+        "T2203:T2203-2025-printed:line:1:0:decimal",
+        "T2203:T2203-2025-printed:line:2:0:decimal",
+        "T2203:T2203-2025-printed:line:3:0:decimal",
+        "T2203:T2203-2025-printed:line:4:1:decimal",
+        "T2203:T2203-2025-printed:line:5:1:decimal",
+        "T2203:T2203-2025-printed:line:6:1:decimal",
+        "T2203:T2203-2025-printed:line:7:1:decimal",
+        "T2203:T2203-2025-printed:line:8:1:decimal",
+        "T2203:T2203-2025-printed:line:9:1:decimal",
+        "T2203:T2203-2025-printed:line:10:1:decimal",
+        "T2203:T2203-2025-printed:line:11:1:decimal",
+        "T2203:T2203-2025-printed:line:12:1:decimal"
+      ],
+      "output_field_ids": [
+        "T2203:T2203-2025-printed:line:13:1:decimal"
+      ],
+      "evidence_text": "Add lines 1 to 12."
+    }
+  ]
+}

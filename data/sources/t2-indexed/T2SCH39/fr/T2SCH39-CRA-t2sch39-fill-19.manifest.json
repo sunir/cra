@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH39-CRA-t2sch39-fill-19",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH39",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch39.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/27391bcd68d7cb3073f4c2763dd2daf3b9e492233a32e7bbddf0b8d686fe6a02.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "27391bcd68d7cb3073f4c2763dd2daf3b9e492233a32e7bbddf0b8d686fe6a02",
+      "source_text": "T2SCH39 Convention entre les institutions financières liées - Impôt de la Partie VI",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch39.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/27391bcd68d7cb3073f4c2763dd2daf3b9e492233a32e7bbddf0b8d686fe6a02.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "27391bcd68d7cb3073f4c2763dd2daf3b9e492233a32e7bbddf0b8d686fe6a02",
+      "source_text": "Annexe à l'usage des institutions financières liées qui doivent payer l'impôt de la partie VI, pour répartir l'abattement de capital entre les membres du groupe lié.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch39.html"
+    }
+  ],
+  "purpose": "Annexe à l'usage des institutions financières liées qui doivent payer l'impôt de la partie VI, pour répartir l'abattement de capital entre les membres du groupe lié.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch39-fill-19f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2010 – PDF à remplir (t2sch39-fill-10f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch39-fill-19f.pdf)",
+  "role": "schedule",
+  "sha256": "46b5c1792480c5a5dc6a72af353169e393a0adf93db57911a6441aea128ce001",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch39/t2sch39-fill-19f.pdf",
+  "title": "T2SCH39 Convention entre les institutions financières liées - Impôt de la Partie VI"
+}

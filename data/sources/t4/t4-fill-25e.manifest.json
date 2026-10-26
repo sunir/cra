@@ -1,0 +1,39 @@
+{
+  "form_id": "T4",
+  "family": "T1",
+  "title": "T4 Statement of Remuneration Paid (slip)",
+  "purpose": "A T4 slip identifies all of the remuneration paid by an employer to an employee during a calendar year.",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t4.html",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4/t4-fill-25e.pdf",
+  "language": "en",
+  "edition": "T4-2025",
+  "published_date": "2026-02-26",
+  "acquired_at": "2026-10-08",
+  "sha256": "5c069ef61615fd20154781be1658b78e94fa3f2ee3e9a6bfce1472b644230a7e",
+  "role": "supporting_input",
+  "capability_scope": {
+    "scope_id": "T4-2025-slip1-tax-fields-v1",
+    "semantic_field_count": 42,
+    "writable_field_count": 42,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 42,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 44,
+    "unresolved_xfa_field_count": 1,
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_EN"
+    ],
+    "excluded_pdf_widget_status": "action_button_not_tax_data"
+  },
+  "purpose_status": "source_text_candidate",
+  "localization_sources": [
+    {
+      "metadata_key": "purpose",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t4.html",
+      "source_sha256": "4051b5dd94bedc0d7c369b02df42bd4543a50d1f4368372430bf004a88c562a6",
+      "source_text": "A T4 slip identifies all of the remuneration paid by an employer to an employee during a calendar year.",
+      "extraction_method": "landing-page-purpose-v1",
+      "artifact_path": "data/sources/discovery/html/4051b5dd94bedc0d7c369b02df42bd4543a50d1f4368372430bf004a88c562a6.html"
+    }
+  ]
+}

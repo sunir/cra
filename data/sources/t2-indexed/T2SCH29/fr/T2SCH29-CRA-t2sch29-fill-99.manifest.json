@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH29-CRA-t2sch29-fill-99",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH29",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch29.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/586156c0a9451e86b9a40c0ea1b24a6e405c87913d39570320c794ac5ff1b973.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "586156c0a9451e86b9a40c0ea1b24a6e405c87913d39570320c794ac5ff1b973",
+      "source_text": "T2SCH29 Paiements à des non-résidents",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch29.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/586156c0a9451e86b9a40c0ea1b24a6e405c87913d39570320c794ac5ff1b973.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "586156c0a9451e86b9a40c0ea1b24a6e405c87913d39570320c794ac5ff1b973",
+      "source_text": "À remplir par les sociétés pour tous les montants versés ou crédités à des non-résidents.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch29.html"
+    }
+  ],
+  "purpose": "À remplir par les sociétés pour tous les montants versés ou crédités à des non-résidents.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch29-fill-99f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 1998 – (t2sch29-98f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch29-fill-99f.pdf)",
+  "role": "schedule",
+  "sha256": "729c025f3d2cdbbe2d76c641717708a4efef71a18f582b0c7d3d03bcc94460d8",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch29/t2sch29-fill-99f.pdf",
+  "title": "T2SCH29 Paiements à des non-résidents"
+}

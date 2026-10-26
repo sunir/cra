@@ -1,0 +1,61 @@
+{
+  "form_id": "T2SCH3",
+  "family": "T2",
+  "role": "schedule",
+  "title": "T2SCH3 Dividendes reçus, dividendes imposables versés et calcul de l'impôt de la partie IV",
+  "purpose": "Les sociétés doivent utiliser cette annexe pour déclarer certaines dividendes non imposables, dividendes déductibles, et dividendes imposables.",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch3.html",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch3/t2sch3-fill-25f.pdf",
+  "language": "fr",
+  "edition": "T2SCH3-2025-fillable",
+  "published_date": "2025",
+  "acquired_at": "2026-10-08",
+  "sha256": "d73807ab12d8f3c67c19a3c8e568c5d410c1b8868ce13c2167e6ced8fd67402e",
+  "localization_sources": [
+    {
+      "metadata_key": "title",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch3.html",
+      "source_sha256": "8dadaf7753f92f986dc92671e32d5e8d51ded1be6c126b3311b472d970a933a9",
+      "source_text": "T2SCH3 Dividendes reçus, dividendes imposables versés et calcul de l'impôt de la partie IV",
+      "extraction_method": "landing-page-h1-v1",
+      "artifact_path": "data/sources/discovery/t2-schedules-html/8dadaf7753f92f986dc92671e32d5e8d51ded1be6c126b3311b472d970a933a9.html"
+    },
+    {
+      "metadata_key": "purpose",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch3.html",
+      "source_sha256": "8dadaf7753f92f986dc92671e32d5e8d51ded1be6c126b3311b472d970a933a9",
+      "source_text": "Les sociétés doivent utiliser cette annexe pour déclarer certaines dividendes non imposables, dividendes déductibles, et dividendes imposables.",
+      "extraction_method": "landing-page-purpose-v1",
+      "artifact_path": "data/sources/discovery/t2-schedules-html/8dadaf7753f92f986dc92671e32d5e8d51ded1be6c126b3311b472d970a933a9.html"
+    }
+  ],
+  "capability_scope": {
+    "scope_id": "T2SCH3-2025-fillable-tax-fields-v1",
+    "semantic_field_count": 154,
+    "writable_field_count": 154,
+    "read_only_field_count": 0,
+    "shared_xfa_alias_unwritable_field_count": 0,
+    "normalized_widget_count": 155,
+    "unmapped_widget_count": 9,
+    "unclassified_widget_count": 0,
+    "unresolved_xfa_field_count": 15,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount",
+      "form1.Page1.Part1_content.Part1_table2.HeaderRow.Cellule_G.Note_de_bas1",
+      "form1.Page2.PageNumbers.CurrentPage",
+      "form1.Page2.PageNumbers.PageCount",
+      "form1.Page2.Part1_content_cont.Part1_table3.HeaderRow.Cellule_I.Note_de_bas2",
+      "form1.Page2.Part1_content_cont.Part1_table3.HeaderRow.Cellule_J.Note_de_bas3",
+      "form1.Page2.Part1_content_cont.Part1_table3.HeaderRow.Cellule_K.Note_de_bas4",
+      "form1.Page2.Part1_content_cont.Part1_table3.HeaderRow.Cellule_L.Note_de_bas5",
+      "form1.Page3.PageNumbers.CurrentPage",
+      "form1.Page3.PageNumbers.PageCount",
+      "form1.Page4.PageNumbers.CurrentPage",
+      "form1.Page4.PageNumbers.PageCount",
+      "form1.designer__defaultHyphenation"
+    ]
+  }
+}

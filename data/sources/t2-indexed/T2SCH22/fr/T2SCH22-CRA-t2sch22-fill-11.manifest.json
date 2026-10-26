@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH22-CRA-t2sch22-fill-11",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH22",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch22.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/295b2afe16bc849d5dc67618b060068283be612230eee5bfb72fc2239f411988.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "295b2afe16bc849d5dc67618b060068283be612230eee5bfb72fc2239f411988",
+      "source_text": "T2SCH22 Fiducie non résidente à pouvoir discrétionnaire",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch22.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/295b2afe16bc849d5dc67618b060068283be612230eee5bfb72fc2239f411988.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "295b2afe16bc849d5dc67618b060068283be612230eee5bfb72fc2239f411988",
+      "source_text": "Utilisez cette annexe si un société, un société étrangère affiliée contrôlée par la société, ou toute autre société ou fiducie qui avait un lien de dépendance avec la société a eu un droit de bénéficiaire sur une fiducie non résidente à pouvoir discrétionnaire.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch22.html"
+    }
+  ],
+  "purpose": "Utilisez cette annexe si un société, un société étrangère affiliée contrôlée par la société, ou toute autre société ou fiducie qui avait un lien de dépendance avec la société a eu un droit de bénéficiaire sur une fiducie non résidente à pouvoir discrétionnaire.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch22-fill-11f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch22-fill-11f.pdf)",
+  "role": "schedule",
+  "sha256": "dd175ed3277eb152bbfe108998ebd80acaabd44605d76ea8642b4024cfac779f",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch22/t2sch22-fill-11f.pdf",
+  "title": "T2SCH22 Fiducie non résidente à pouvoir discrétionnaire"
+}

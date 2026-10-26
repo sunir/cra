@@ -1,0 +1,53 @@
+{
+  "acquired_at": "2026-10-09",
+  "edition": "T2SCH91-2021-fillable",
+  "family": "T2",
+  "form_id": "T2SCH91",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch91.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/a3432b447ffbdaa23d92dac5c17769115995747c9b14b362e8cc4632b557fef2.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "a3432b447ffbdaa23d92dac5c17769115995747c9b14b362e8cc4632b557fef2",
+      "source_text": "T2SCH91 Renseignements concernant les demandes d'exonération selon une convention fiscale",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch91.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/a3432b447ffbdaa23d92dac5c17769115995747c9b14b362e8cc4632b557fef2.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "a3432b447ffbdaa23d92dac5c17769115995747c9b14b362e8cc4632b557fef2",
+      "source_text": "À l'usage d'une société non résidente qui a exploité une entreprise protégée par traité au Canada, qui a réalisé un gain en capital imposable ou qui a disposé d'un bien canadien imposable qui était un bien protégé par traité, au cours de l'année.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch91.html"
+    }
+  ],
+  "purpose": "À l'usage d'une société non résidente qui a exploité une entreprise protégée par traité au Canada, qui a réalisé un gain en capital imposable ou qui a disposé d'un bien canadien imposable qui était un bien protégé par traité, au cours de l'année.",
+  "purpose_status": "source_text_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch91-fill-21f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2014 – PDF à remplir (t2sch91-fill-14f.pdf) 2011 – PDF à remplir (t2sch91-fill-11f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch91-fill-21f.pdf)",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch91/t2sch91-fill-21f.pdf",
+  "title": "T2SCH91 Renseignements concernant les demandes d'exonération selon une convention fiscale",
+  "sha256": "5697d1a452a1436124122c73038807e7196646a446075a4c380161f69a2b4102",
+  "capability_scope": {
+    "scope_id": "T2SCH91-2021-fillable-tax-fields-v1",
+    "semantic_field_count": 77,
+    "writable_field_count": 77,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 93,
+    "unmapped_widget_count": 3,
+    "unclassified_widget_count": 0,
+    "unresolved_xfa_field_count": 6,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page1.P1_Part1_sf.Remarque",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount",
+      "form1.Page2.PageNumbers.CurrentPage",
+      "form1.Page2.PageNumbers.PageCount"
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "acquired_at": "2026-10-11",
+  "edition": "T2SCH8-2026-fillable",
+  "family": "T2",
+  "form_id": "T2SCH8",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch8.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/25b2d0826669e548a8d3703bec7d2f1a3e7d2e3e4e8c01af8e2623653d3d2be4.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "25b2d0826669e548a8d3703bec7d2f1a3e7d2e3e4e8c01af8e2623653d3d2be4",
+      "source_text": "T2SCH8 Déduction pour amortissement (DPA)",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch8.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/25b2d0826669e548a8d3703bec7d2f1a3e7d2e3e4e8c01af8e2623653d3d2be4.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "25b2d0826669e548a8d3703bec7d2f1a3e7d2e3e4e8c01af8e2623653d3d2be4",
+      "source_text": "Cette annexe est utilisée par les sociétés pour calculer la déduction pour amortissement (DPA), la récupération de DPA, et les pertes finales.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch8.html"
+    }
+  ],
+  "purpose": "Cette annexe est utilisée par les sociétés pour calculer la déduction pour amortissement (DPA), la récupération de DPA, et les pertes finales.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch8-fill-26f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2024 – PDF à remplir (t2sch8-fill-24f.pdf) 2022 – PDF à remplir (t2sch8-fill-22f.pdf) 2020 – PDF à remplir (t2sch8-fill-20f.pdf) 2019 – PDF à remplir (t2sch8-fill-19f.pdf) 2017 – PDF à remplir (t2sch8-fill-17f.pdf) 2014 – PDF à remplir (t2sch8-fill-14f.pdf) 2011 – PDF à remplir (t2sch8-fill-11f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch8-fill-26f.pdf)",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch8/t2sch8-fill-26f.pdf",
+  "title": "T2SCH8 Déduction pour amortissement (DPA)",
+  "sha256": "1461b558d19f261c2b0e30a144da5ae1d5f90d88207f984e42e31b19a24933fc",
+  "capability_scope": {
+    "scope_id": "T2SCH8-2026-fillable-tax-fields-v1",
+    "semantic_field_count": 183,
+    "writable_field_count": 183,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 184,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 20,
+    "unresolved_xfa_field_count": 25,
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page1.P2_Table_2.P2_table_hdrrow.cellule1.Note1",
+      "form1.Page1.P2_Table_2.P2_table_hdrrow.cellule3.Note2",
+      "form1.Page1.P2_Table_2.P2_table_hdrrow.cellule4.Note3",
+      "form1.Page1.P2_Table_2.P2_table_hdrrow.cellule5.Note4",
+      "form1.Page1.P2_Table_2.P2_table_hdrrow.cellule6.Note5",
+      "form1.Page1.P2_Table_2.P2_table_hdrrow.cellule7.Note6",
+      "form1.Page1.P2_Table_2.P2_table_hdrrow.cellule8.Note7",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount",
+      "form1.Page2.P2_Table_2.P2_Table_3.P2_table_hdrrow.cellule10.Note9",
+      "form1.Page2.P2_Table_2.P2_Table_3.P2_table_hdrrow.cellule15.Note10",
+      "form1.Page2.P2_Table_2.P2_Table_3.P2_table_hdrrow.cellule16.Note11",
+      "form1.Page2.P2_Table_2.P2_Table_3.P2_table_hdrrow.cellule9.Note8",
+      "form1.Page2.P2_Table_2.P2_Table_4.P2_table_hdrrow.cellule17.Note12",
+      "form1.Page2.P2_Table_2.P2_Table_4.P2_table_hdrrow.cellule18.Note13",
+      "form1.Page2.P2_Table_2.P2_Table_4.P2_table_hdrrow.cellule19.Note14",
+      "form1.Page2.P2_Table_2.P2_Table_4.P2_table_hdrrow.cellule20.Note15",
+      "form1.Page2.P2_Table_2.P2_Table_4.P2_table_hdrrow.cellule21.Note16",
+      "form1.Page2.PageNumbers.CurrentPage",
+      "form1.Page2.PageNumbers.PageCount",
+      "form1.Page3.PageNumbers.CurrentPage",
+      "form1.Page3.PageNumbers.PageCount",
+      "form1.Page4.PageNumbers.CurrentPage",
+      "form1.Page4.PageNumbers.PageCount"
+    ],
+    "excluded_pdf_widget_status": "action_button_not_tax_data"
+  }
+}

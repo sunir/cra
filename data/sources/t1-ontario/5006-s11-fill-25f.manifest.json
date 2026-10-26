@@ -1,0 +1,53 @@
+{
+  "acquired_at": "2026-10-08",
+  "edition": "5006-S11-2025-Ontario",
+  "family": "T1",
+  "form_id": "5006-S11",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5006-s11.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/0513c743a951445ce04ef9e6d7426cd80789f287eaea058c3f29d66141c31290.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "0513c743a951445ce04ef9e6d7426cd80789f287eaea058c3f29d66141c31290",
+      "source_text": "5006-S11 Annexe ON(S11) - Frais de scolarité et montant relatif aux études de l'Ontario",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5006-s11.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/0513c743a951445ce04ef9e6d7426cd80789f287eaea058c3f29d66141c31290.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "0513c743a951445ce04ef9e6d7426cd80789f287eaea058c3f29d66141c31290",
+      "source_text": "Utilisez cette annexe pour calculer vos frais de scolarité et votre montant relatif aux études, ainsi que le montant que vous pouvez transférer ou reporter.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5006-s11.html"
+    }
+  ],
+  "purpose": "Utilisez cette annexe pour calculer vos frais de scolarité et votre montant relatif aux études, ainsi que le montant que vous pouvez transférer ou reporter.",
+  "purpose_status": "source_text_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le à l'aide d'Acrobat Reader Vous ne pouvez pas enregistrer un formulaire rempli en ligne. Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. 2025 - PDF à remplir accessible",
+  "resource_link_text": "2025 - PDF à remplir accessible",
+  "role": "schedule",
+  "sha256": "e4d6e0820d6eea94fda76e7533cb43bf255eef15b5cc6051a70451cf5a9459c4",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-s11/5006-s11-fill-25f.pdf",
+  "title": "5006-S11 Annexe ON(S11) - Frais de scolarité et montant relatif aux études de l'Ontario",
+  "capability_scope": {
+    "scope_id": "5006-S11-2025-Ontario-tax-fields-v1",
+    "semantic_field_count": 9,
+    "writable_field_count": 9,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 9,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 1,
+    "unresolved_xfa_field_count": 3,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_widget_reasons": [
+      "action_button_not_tax_data"
+    ],
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount"
+    ]
+  }
+}

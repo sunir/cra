@@ -1,0 +1,50 @@
+{
+  "acquired_at": "2026-10-08",
+  "edition": "5000-S8-2025-Ontario",
+  "family": "T1",
+  "form_id": "5000-S8",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5000-s8.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/21a36f8e15b18b5796af57489ce0781b5ad72b26d558a671f8ab85518c2182d3.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "21a36f8e15b18b5796af57489ce0781b5ad72b26d558a671f8ab85518c2182d3",
+      "source_text": "5000-S8 Annexe 8 - Cotisations et paiement en trop au Régime de pensions du Canada (pour tous sauf QC)",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5000-s8.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/21a36f8e15b18b5796af57489ce0781b5ad72b26d558a671f8ab85518c2182d3.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "21a36f8e15b18b5796af57489ce0781b5ad72b26d558a671f8ab85518c2182d3",
+      "source_text": "Si vous étiez résident d’une province ou d’un territoire autre que le Québec, utilisez cette version de l’annexe 8 pour calculer les cotisations au RPC et les paiements en trop sur les revenus d’emploi et de travail indépendant.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5000-s8.html"
+    }
+  ],
+  "purpose": "Si vous étiez résident d’une province ou d’un territoire autre que le Québec, utilisez cette version de l’annexe 8 pour calculer les cotisations au RPC et les paiements en trop sur les revenus d’emploi et de travail indépendant.",
+  "purpose_status": "source_text_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le à l'aide d'Acrobat Reader Vous ne pouvez pas enregistrer un formulaire rempli en ligne. Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. 2025 - PDF à remplir accessible",
+  "resource_link_text": "2025 - PDF à remplir accessible",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s8/5000-s8-fill-25f.pdf",
+  "title": "5000-S8 Annexe 8 - Cotisations et paiement en trop au Régime de pensions du Canada (pour tous sauf QC)",
+  "sha256": "90d55f6e2e992b60ebd58bc5f8dd42375472cd17d3cba871cfe1342a1dbc1786",
+  "capability_scope": {
+    "scope_id": "5000-S8-2025-Ontario-tax-fields-v1",
+    "semantic_field_count": 199,
+    "writable_field_count": 199,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 199,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 13,
+    "unresolved_xfa_field_count": 3,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page6.Part4.Line1.Remarque1",
+      "form1.Page7.Part5.Line1.Remarque2"
+    ]
+  }
+}

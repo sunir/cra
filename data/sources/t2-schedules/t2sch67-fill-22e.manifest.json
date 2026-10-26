@@ -1,0 +1,48 @@
+{
+  "acquired_at": "2026-10-09",
+  "edition": "T2SCH67-2022-fillable",
+  "family": "T2",
+  "form_id": "T2SCH67",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch67.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/c0337d1ca7dbb9f7395d88df058ce4abae1e7047d1d87e3c09dfa08d113807c1.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "c0337d1ca7dbb9f7395d88df058ce4abae1e7047d1d87e3c09dfa08d113807c1",
+      "source_text": "T2SCH67 Canada Recovery Dividend",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch67.html"
+    }
+  ],
+  "purpose": "",
+  "purpose_status": "unresolved",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t2sch67-fill-22e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t2sch67-fill-22e.pdf)",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch67/t2sch67-fill-22e.pdf",
+  "title": "T2SCH67 Canada Recovery Dividend",
+  "sha256": "f385089823ab2ec689e169c0c8c583d288cf8d2d036a8dded879c0b785a59cb5",
+  "capability_scope": {
+    "scope_id": "T2SCH67-2022-fillable-tax-fields-v1",
+    "semantic_field_count": 55,
+    "writable_field_count": 55,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 56,
+    "unmapped_widget_count": 6,
+    "unclassified_widget_count": 0,
+    "unresolved_xfa_field_count": 9,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_EN",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount",
+      "form1.Page2.PageNumbers.CurrentPage",
+      "form1.Page2.PageNumbers.PageCount",
+      "form1.Page2.Part2_content_sf.AmountC_sf.Note3",
+      "form1.Page2.Part2_content_sf.Line200_sf.Note1",
+      "form1.Page2.Part2_content_sf.Line220_sf.Note2",
+      "form1.Page2.Part2_content_sf.Line_210_sf.Note1"
+    ]
+  }
+}

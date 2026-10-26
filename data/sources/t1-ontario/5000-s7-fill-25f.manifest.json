@@ -1,0 +1,54 @@
+{
+  "acquired_at": "2026-10-09",
+  "edition": "5000-S7-2025-Ontario",
+  "family": "T1",
+  "form_id": "5000-S7",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5000-s7.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/0152bcab9809609cbe42ac4848e1c0242d8df4e39b8f7f15c692b51da6e1fd1a.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "0152bcab9809609cbe42ac4848e1c0242d8df4e39b8f7f15c692b51da6e1fd1a",
+      "source_text": "5000-S7 Annexe 7 - Cotisations et transferts au titre de REER, de RPAC et de RPD, et opérations dans le cadre du RAP et du REEP",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5000-s7.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/0152bcab9809609cbe42ac4848e1c0242d8df4e39b8f7f15c692b51da6e1fd1a.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "0152bcab9809609cbe42ac4848e1c0242d8df4e39b8f7f15c692b51da6e1fd1a",
+      "source_text": "Utilisez l’annexe 7 pour calculer votre déduction au titre des REER et les calculs liés au Régime d’accession à la propriété et au Régime d’encouragement à l’éducation permanente.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5000-s7.html"
+    }
+  ],
+  "purpose": "Utilisez l’annexe 7 pour calculer votre déduction au titre des REER et les calculs liés au Régime d’accession à la propriété et au Régime d’encouragement à l’éducation permanente.",
+  "purpose_status": "source_text_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le à l'aide d'Acrobat Reader Vous ne pouvez pas enregistrer un formulaire rempli en ligne. Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. 2025 - PDF à remplir accessible",
+  "resource_link_text": "2025 - PDF à remplir accessible",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s7/5000-s7-fill-25f.pdf",
+  "title": "5000-S7 Annexe 7 - Cotisations et transferts au titre de REER, de RPAC et de RPD, et opérations dans le cadre du RAP et du REEP",
+  "sha256": "07aacc0e37a75c7279cd7b2718a049c7fb107ffe573c58923ea1b462eb814f2d",
+  "capability_scope": {
+    "scope_id": "5000-S7-2025-Ontario-tax-fields-v1",
+    "semantic_field_count": 31,
+    "writable_field_count": 31,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 31,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 5,
+    "unresolved_xfa_field_count": 2,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_widget_reasons": [
+      "action_button_not_tax_data",
+      "informational_note_button_not_tax_data",
+      "warning_button_not_tax_data"
+    ],
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page3.PartC.Line15.Remarque"
+    ]
+  }
+}

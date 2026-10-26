@@ -1,0 +1,39 @@
+{
+  "form_id": "T4A",
+  "family": "T1",
+  "title": "T4A Statement of Pension, Retirement, Annuity, and Other Income (slip)",
+  "purpose": "A T4A slip identifies amounts paid during the calendar year for certain types of income from many different sources including self-employed commissions and RESP educational assistance payments.",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t4a.html",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4a/t4a-fill-25e.pdf",
+  "language": "en",
+  "edition": "T4A-2025",
+  "published_date": "2025-11-26",
+  "acquired_at": "2026-10-08",
+  "sha256": "7b534d9989ac9acd5f361d500876c3e5ddb70b26fd1d74cf9ba26465cd1e6628",
+  "role": "supporting_input",
+  "capability_scope": {
+    "scope_id": "T4A-2025-slip1-tax-fields-v1",
+    "semantic_field_count": 40,
+    "writable_field_count": 40,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 40,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 42,
+    "unresolved_xfa_field_count": 1,
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_EN"
+    ],
+    "excluded_pdf_widget_status": "action_button_not_tax_data"
+  },
+  "purpose_status": "source_text_candidate",
+  "localization_sources": [
+    {
+      "metadata_key": "purpose",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t4a.html",
+      "source_sha256": "4f60f969560ff95d4390096e694368864a9338cce2a142e8ca62f65eb00de890",
+      "source_text": "A T4A slip identifies amounts paid during the calendar year for certain types of income from many different sources including self-employed commissions and RESP educational assistance payments.",
+      "extraction_method": "landing-page-purpose-v1",
+      "artifact_path": "data/sources/discovery/html/4f60f969560ff95d4390096e694368864a9338cce2a142e8ca62f65eb00de890.html"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "acquired_at": "2026-10-13",
+  "edition": "T1248-2025",
+  "family": "T1",
+  "form_id": "T1248",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t1248.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/discovery/t1-national-2025-fr/7053e5254a671c405a1468a8beca5b8b236de9759257f1c363bd08cd565ed1f2.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "7053e5254a671c405a1468a8beca5b8b236de9759257f1c363bd08cd565ed1f2",
+      "source_text": "T1248 Annexe D, Renseignements sur votre statut de résidence",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t1248.html"
+    },
+    {
+      "artifact_path": "data/discovery/t1-national-2025-fr/7053e5254a671c405a1468a8beca5b8b236de9759257f1c363bd08cd565ed1f2.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "7053e5254a671c405a1468a8beca5b8b236de9759257f1c363bd08cd565ed1f2",
+      "source_text": "Cette annexe est utilisée par les non-résidents, les résidents réputés et les résidents de fait pour déclarer leur statut de résidence quand ils produisent leur déclarations de revenus pour une province ou territoire.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t1248.html"
+    }
+  ],
+  "purpose": "Cette annexe est utilisée par les non-résidents, les résidents réputés et les résidents de fait pour déclarer leur statut de résidence quand ils produisent leur déclarations de revenus pour une province ou territoire.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t1248-fill-25f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2024 – PDF à remplir (t1248-fill-24f.pdf) 2023 – PDF à remplir (t1248-fill-23f.pdf) 2022 – PDF à remplir (t1248-fill-22f.pdf) 2021 – PDF à remplir (t1248-fill-21f.pdf) 2020 – PDF à remplir (t1248-fill-20f.pdf) 2019 – PDF à remplir (t1248-fill-19f.pdf) 2019 – PDF à remplir (t1248-t1234-fill-19f.pdf) 2018 – PDF à remplir (t1234-t1248-fill-18f.pdf) 2017 – PDF à remplir (t1234-t1248-fill-17f.pdf) 2016 – PDF à remplir (t1234-t1248-fill-16f.pdf) 2015 – PDF à remplir (t1234-t1248-fill-15f.pdf) 2014 – PDF à remplir (t1234-t1248-fill-14f.pdf) 2012 – PDF à remplir (t1248-fill-12f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t1248-fill-25f.pdf)",
+  "role": "schedule",
+  "sha256": "a02b547ddc87fd1d976cc6303f9f6a4d38c5d36219322fdb9ed54b0755d2a5b6",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1248/t1248-fill-25f.pdf",
+  "title": "T1248 Annexe D, Renseignements sur votre statut de résidence",
+  "capability_scope": {
+    "scope_id": "T1248-2025-residency-status-v1",
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount"
+    ],
+    "semantic_field_count": 1,
+    "writable_field_count": 1,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 3,
+    "unclassified_widget_count": 0,
+    "unresolved_xfa_field_count": 3,
+    "unmapped_action_widget_count": 1
+  }
+}

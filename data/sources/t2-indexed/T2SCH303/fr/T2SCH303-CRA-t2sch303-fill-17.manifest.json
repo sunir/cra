@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH303-CRA-t2sch303-fill-17",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH303",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch303.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/d5a3f4ac960c91b7f309a88343964897928657f8cf5d804368fa0f8e7b0e500d.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "d5a3f4ac960c91b7f309a88343964897928657f8cf5d804368fa0f8e7b0e500d",
+      "source_text": "T2SCH303 Crédit d'impôt de Terre-Neuve-et-Labrador pour placements directs en capital de risque",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch303.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/d5a3f4ac960c91b7f309a88343964897928657f8cf5d804368fa0f8e7b0e500d.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "d5a3f4ac960c91b7f309a88343964897928657f8cf5d804368fa0f8e7b0e500d",
+      "source_text": "À l'usage des sociétés, vous pouvez demander un crédit pour placements directs en capital de risque si vous êtes un investisseur admissible qui a acquis des actions admissibles d'une société qui exploite à Terre-Neuve-et-Labrador.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch303.html"
+    }
+  ],
+  "purpose": "À l'usage des sociétés, vous pouvez demander un crédit pour placements directs en capital de risque si vous êtes un investisseur admissible qui a acquis des actions admissibles d'une société qui exploite à Terre-Neuve-et-Labrador.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch303-fill-17f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2004 – PDF à remplir (t2sch303-fill-04f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch303-fill-17f.pdf)",
+  "role": "schedule",
+  "sha256": "dd51e6708e4e00288e603d30d5854e216e32ce39b08de7009e9a96cf303392f0",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch303/t2sch303-fill-17f.pdf",
+  "title": "T2SCH303 Crédit d'impôt de Terre-Neuve-et-Labrador pour placements directs en capital de risque"
+}

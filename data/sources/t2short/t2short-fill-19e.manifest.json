@@ -1,0 +1,55 @@
+{
+  "acquired_at": "2026-10-18",
+  "edition": "T2SHORT-2019",
+  "family": "T2",
+  "form_id": "T2SHORT",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2short.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/artifacts/discovery/cfb7ec18f70697fd62a28f61582541a08afd67c13d1790142f23c579bccb91c2.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "cfb7ec18f70697fd62a28f61582541a08afd67c13d1790142f23c579bccb91c2",
+      "source_text": "T2SHORT T2 Short Return",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2short.html"
+    },
+    {
+      "artifact_path": "data/artifacts/discovery/cfb7ec18f70697fd62a28f61582541a08afd67c13d1790142f23c579bccb91c2.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "cfb7ec18f70697fd62a28f61582541a08afd67c13d1790142f23c579bccb91c2",
+      "source_text": "The T2 Short is a simpler version of the T2 Corporation Income Tax Return, which two categories of corporations are eligible to use.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2short.html"
+    }
+  ],
+  "purpose": "The T2 Short is a simpler version of the T2 Corporation Income Tax Return, which two categories of corporations are eligible to use.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t2short-fill-19e.pdf) Previous years: Accessible Fillable PDFs This form is also available for the years listed below: 2017 – Fillable PDF (t2short-fill-17e.pdf) 2016 – Fillable PDF (t2short-fill-16e.pdf) 2015 – Fillable PDF (t2short-fill-15e.pdf) 2013 – Fillable PDF (t2short-fill-13e.pdf) 2012 – Fillable PDF (t2short-fill-12e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t2short-fill-19e.pdf)",
+  "role": "return",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2short/t2short-fill-19e.pdf",
+  "title": "T2SHORT T2 Short Return",
+  "sha256": "df20f5673400c686d8e9d0620325fb9bd4d40e30c397291e9aee9265b54ff39e",
+  "capability_scope": {
+    "scope_id": "T2SHORT-2019-mapped-tax-fields-v5",
+    "semantic_field_count": 129,
+    "writable_field_count": 127,
+    "read_only_field_count": 2,
+    "normalized_widget_count": 149,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 5,
+    "unresolved_xfa_field_count": 2,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_widget_reasons": [
+      "action_button_not_tax_data",
+      "warning_button_not_tax_data",
+      "semantic_mapping_unreviewed"
+    ],
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_EN",
+      "form1.Page1.What_should_attach_section.Footnote"
+    ]
+  }
+}

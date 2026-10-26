@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Review-only bilingual static-cell pairing suggestions",
+  "type": "object",
+  "required": ["contract_version", "operation", "form_id", "extractor_version", "english_sha256", "french_sha256", "semantic_mapping_created", "pair_count", "pairs"],
+  "properties": {
+    "contract_version": {"const": "1"},
+    "operation": {"const": "suggest_bilingual_static_pairs"},
+    "form_id": {"type": "string", "minLength": 1},
+    "extractor_version": {"type": "string", "minLength": 1},
+    "english_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "french_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "semantic_mapping_created": {"const": false},
+    "pair_count": {"type": "integer", "minimum": 0},
+    "pairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["printed_identifier", "pairing_status", "normalized_center_distance", "value_type_status", "english_candidate", "french_candidate", "review_status", "semantic_equivalence_asserted"],
+        "properties": {
+          "printed_identifier": {"type": "string"},
+          "pairing_status": {"enum": ["missing_language_counterpart", "ambiguous_identifier_occurrence", "ambiguous_cell_geometry", "unique_identifier_pair_requires_review"]},
+          "normalized_center_distance": {"type": ["number", "null"], "minimum": 0},
+          "value_type_status": {"enum": ["compatible_or_unknown", "type_conflict", null]},
+          "english_candidate": {"$ref": "#/$defs/candidate"},
+          "french_candidate": {"$ref": "#/$defs/candidate"},
+          "review_status": {"const": "review_required"},
+          "semantic_equivalence_asserted": {"const": false}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "$defs": {
+    "candidate": {
+      "type": ["object", "null"],
+      "required": ["language", "candidate_id", "page_index", "bbox", "label_text_candidate", "value_type_guess"],
+      "properties": {
+        "language": {"enum": ["en", "fr"]},
+        "candidate_id": {"type": "string"},
+        "page_index": {"type": "integer", "minimum": 0},
+        "bbox": {"type": "array", "prefixItems": [{"type": "number"}, {"type": "number"}, {"type": "number"}, {"type": "number"}], "minItems": 4, "maxItems": 4},
+        "label_text_candidate": {"type": "string"},
+        "value_type_guess": {"enum": ["text", "decimal", "integer", "percentage", "boolean", "enum", "unknown"]}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

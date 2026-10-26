@@ -1,0 +1,68 @@
+{
+  "form_id": "5000-R",
+  "family": "T1",
+  "role": "return",
+  "title": "5000-R Déclaration de revenus et de prestations (pour les provinces et territoires visés, selon l'année d'imposition)",
+  "purpose": "Pour l’année d’imposition en cours, si vous étiez résident de la Saskatchewan, du Manitoba, du Nouveau-Brunswick, de la Nouvelle-Écosse ou de l’Île-du-Prince-Édouard, utilisez cette déclaration pour déclarer vos revenus, demander des déductions et des crédits et déterminer tout remboursement ou solde dû. Pour les années précédentes, vérifiez si vous devez utiliser cette déclaration selon votre province ou territoire dans le tableau ci-dessous.",
+  "purpose_status": "source_text_candidate",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5000-r.html",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-r/5000-r-fill-25f.pdf",
+  "language": "fr",
+  "edition": "5000-R-2025-select-provinces",
+  "published_date": "2026-09-04",
+  "acquired_at": "2026-10-14",
+  "sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+  "resource_kind": "fillable_pdf_candidate",
+  "localization_sources": [
+    {
+      "metadata_key": "title",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5000-r.html",
+      "source_sha256": "a6b854520b6609b791452a52e2305fb6db9530717897cc10cce9ada2a38c1f14",
+      "source_text": "5000-R Déclaration de revenus et de prestations (pour les provinces et territoires visés, selon l'année d'imposition)",
+      "extraction_method": "landing-page-title-v1",
+      "artifact_path": "data/sources/discovery/html/a6b854520b6609b791452a52e2305fb6db9530717897cc10cce9ada2a38c1f14.html"
+    },
+    {
+      "metadata_key": "purpose",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5000-r.html",
+      "source_sha256": "a6b854520b6609b791452a52e2305fb6db9530717897cc10cce9ada2a38c1f14",
+      "source_text": "Pour l’année d’imposition en cours, si vous étiez résident de la Saskatchewan, du Manitoba, du Nouveau-Brunswick, de la Nouvelle-Écosse ou de l’Île-du-Prince-Édouard, utilisez cette déclaration pour déclarer vos revenus, demander des déductions et des crédits et déterminer tout remboursement ou solde dû. Pour les années précédentes, vérifiez si vous devez utiliser cette déclaration selon votre province ou territoire dans le tableau ci-dessous.",
+      "extraction_method": "landing-page-purpose-v1",
+      "artifact_path": "data/sources/discovery/html/a6b854520b6609b791452a52e2305fb6db9530717897cc10cce9ada2a38c1f14.html"
+    }
+  ],
+  "capability_scope": {
+    "scope_id": "5000-R-2025-select-provinces-mapped-tax-fields-v1",
+    "semantic_field_count": 268,
+    "writable_field_count": 252,
+    "read_only_field_count": 16,
+    "normalized_widget_count": 278,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 8,
+    "unresolved_xfa_field_count": 17,
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount",
+      "form1.Page2.PageNumbers.CurrentPage",
+      "form1.Page2.PageNumbers.PageCount",
+      "form1.Page3.PageNumbers.CurrentPage",
+      "form1.Page3.PageNumbers.PageCount",
+      "form1.Page4.PageNumbers.CurrentPage",
+      "form1.Page4.PageNumbers.PageCount",
+      "form1.Page5.PageNumbers.CurrentPage",
+      "form1.Page5.PageNumbers.PageCount",
+      "form1.Page6.PageNumbers.CurrentPage",
+      "form1.Page6.PageNumbers.PageCount",
+      "form1.Page7.PageNumbers.CurrentPage",
+      "form1.Page7.PageNumbers.PageCount",
+      "form1.Page8.PageNumbers.CurrentPage",
+      "form1.Page8.PageNumbers.PageCount"
+    ],
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "verification": {
+      "cli_roundtrip": "tests/test_t1_5000r_ingestion.py::test_5000r_bilingual_mapped_fields_fill_and_read_back",
+      "rendered_appearance": "PyMuPDF per-widget crop pixel comparison in same test"
+    }
+  }
+}

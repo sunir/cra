@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH381-CRA-t2sch381-fill-20",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH381",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch381.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/fba6781435f75793c6d84243d17af27ee5b8f997f2c143ffd2bc76508a73362d.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "fba6781435f75793c6d84243d17af27ee5b8f997f2c143ffd2bc76508a73362d",
+      "source_text": "T2SCH381 Crédit d'impôt du Manitoba à l'investissement dans la fabrication",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch381.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/fba6781435f75793c6d84243d17af27ee5b8f997f2c143ffd2bc76508a73362d.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "fba6781435f75793c6d84243d17af27ee5b8f997f2c143ffd2bc76508a73362d",
+      "source_text": "Une société utilise cette annexe, au cours de l'année d'imposition, si la société a acquis des biens admissibles de fabrication pour réclamer un crédit d'impôt provincial du Manitoba.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch381.html"
+    }
+  ],
+  "purpose": "Une société utilise cette annexe, au cours de l'année d'imposition, si la société a acquis des biens admissibles de fabrication pour réclamer un crédit d'impôt provincial du Manitoba.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch381-fill-20f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2019 – PDF à remplir (t2sch381-fill-19f.pdf) 2017 – PDF à remplir (t2sch381-fill-17f.pdf) 2014 – PDF à remplir (t2sch381-fill-14f.pdf) 2011 – PDF à remplir (t2sch381-fill-11f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch381-fill-20f.pdf)",
+  "role": "schedule",
+  "sha256": "9cd9da8934a5ba7dde78cf8c96218f19fea7482d8c863b5222c2399a5e04a3a3",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch381/t2sch381-fill-20f.pdf",
+  "title": "T2SCH381 Crédit d'impôt du Manitoba à l'investissement dans la fabrication"
+}

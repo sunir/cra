@@ -1,0 +1,54 @@
+{
+  "acquired_at": "2026-10-08",
+  "edition": "T2SCH43-2019-fillable",
+  "family": "T2",
+  "form_id": "T2SCH43",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch43.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/c1154e14dce468d755d950a67f4239a941af96900b0d5852cb94254f3429eaac.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "c1154e14dce468d755d950a67f4239a941af96900b0d5852cb94254f3429eaac",
+      "source_text": "T2SCH43 Calcul de l'impôt des parties IV.1 et VI.1",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch43.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/c1154e14dce468d755d950a67f4239a941af96900b0d5852cb94254f3429eaac.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "c1154e14dce468d755d950a67f4239a941af96900b0d5852cb94254f3429eaac",
+      "source_text": "Pour calculer pour une société, l'impôt de la partie IV.1 sur les dividendes à l'égard d'actions privilégiées imposables et d'actions particulières à une institution financière, ainsi que l'impôt de la partie VI.1 sur les dividendes payés.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch43.html"
+    }
+  ],
+  "purpose": "Pour calculer pour une société, l'impôt de la partie IV.1 sur les dividendes à l'égard d'actions privilégiées imposables et d'actions particulières à une institution financière, ainsi que l'impôt de la partie VI.1 sur les dividendes payés.",
+  "purpose_status": "source_text_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch43-fill-19f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2014 – PDF à remplir (t2sch43-fill-14f.pdf) 2011 – PDF à remplir (t2sch43-fill-11f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch43-fill-19f.pdf)",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch43/t2sch43-fill-19f.pdf",
+  "title": "T2SCH43 Calcul de l'impôt des parties IV.1 et VI.1",
+  "sha256": "6e582d788e39ea9d428b3e53a0a0022c47009dd24acac5156cf676822059f1b3",
+  "capability_scope": {
+    "scope_id": "T2SCH43-2019-fillable-tax-fields-v1",
+    "semantic_field_count": 68,
+    "writable_field_count": 65,
+    "read_only_field_count": 3,
+    "normalized_widget_count": 69,
+    "unmapped_widget_count": 3,
+    "unclassified_widget_count": 0,
+    "unresolved_xfa_field_count": 7,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page1.Ftr_sf.PageNumbers.CurrentPage",
+      "form1.Page1.Ftr_sf.PageNumbers.PageCount",
+      "form1.Page2.PageNumbers.CurrentPage",
+      "form1.Page2.PageNumbers.PageCount",
+      "form1.Page3.PageNumbers.CurrentPage",
+      "form1.Page3.PageNumbers.PageCount"
+    ]
+  }
+}

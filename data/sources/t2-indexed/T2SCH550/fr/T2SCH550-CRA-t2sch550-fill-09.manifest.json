@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH550-CRA-t2sch550-fill-09",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH550",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch550.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/c7abf84d0a492fac0285b9d5e32980c832a3ea8dcdf7f142e381319ff917c3ab.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "c7abf84d0a492fac0285b9d5e32980c832a3ea8dcdf7f142e381319ff917c3ab",
+      "source_text": "T2SCH550 Crédit d'impôt de l'Ontario pour l'éducation coopérative",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch550.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/c7abf84d0a492fac0285b9d5e32980c832a3ea8dcdf7f142e381319ff917c3ab.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "c7abf84d0a492fac0285b9d5e32980c832a3ea8dcdf7f142e381319ff917c3ab",
+      "source_text": "Vous pouvez demander un crédit d'impôt de l'Ontario pour l'éducation coopérative.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch550.html"
+    }
+  ],
+  "purpose": "Vous pouvez demander un crédit d'impôt de l'Ontario pour l'éducation coopérative.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch550-fill-09f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch550-fill-09f.pdf)",
+  "role": "schedule",
+  "sha256": "b3b8e0778669bf0adc385509055eaa8978d60fe6709038b099ec4b17cc8898a6",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch550/t2sch550-fill-09f.pdf",
+  "title": "T2SCH550 Crédit d'impôt de l'Ontario pour l'éducation coopérative"
+}

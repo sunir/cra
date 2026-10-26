@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cra-forms.invalid/schemas/cra-form-index-discovery.schema.json",
+  "title": "CRA bilingual forms-by-number discovery result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "operation", "status", "scope", "sources", "summary", "entries"],
+  "properties": {
+    "contract_version": {"const": "1"},
+    "operation": {"const": "discover_cra_form_index"},
+    "status": {"const": "catalogued_review_required"},
+    "scope": {"const": "all_entries_in_the_bilingual_cra_forms_by_number_indexes"},
+    "sources": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["language", "url", "sha256", "artifact_path", "byte_size", "entry_count", "acquired_at"],
+        "properties": {
+          "language": {"enum": ["en", "fr"]},
+          "url": {"type": "string", "format": "uri"},
+          "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "artifact_path": {"type": "string", "minLength": 1},
+          "byte_size": {"type": "integer", "minimum": 1},
+          "entry_count": {"type": "integer", "minimum": 1},
+          "acquired_at": {"type": "string", "format": "date"}
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["entries_by_language", "unique_form_identifiers", "bilingual_identifier_matches", "english_only_identifiers", "french_only_identifiers", "listed_status_by_language"],
+      "properties": {
+        "entries_by_language": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["en", "fr"],
+          "properties": {"en": {"type": "integer", "minimum": 0}, "fr": {"type": "integer", "minimum": 0}}
+        },
+        "unique_form_identifiers": {"type": "integer", "minimum": 0},
+        "bilingual_identifier_matches": {"type": "integer", "minimum": 0},
+        "english_only_identifiers": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "french_only_identifiers": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "listed_status_by_language": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["en", "fr"],
+          "properties": {
+            "en": {"$ref": "#/$defs/statusCounts"},
+            "fr": {"$ref": "#/$defs/statusCounts"}
+          }
+        }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["form_id", "languages", "alignment_status"],
+        "properties": {
+          "form_id": {"type": "string", "minLength": 1},
+          "alignment_status": {"enum": ["bilingual_identifier_match", "language_entry_missing"]},
+          "languages": {
+            "type": "object",
+            "minProperties": 1,
+            "maxProperties": 2,
+            "propertyNames": {"enum": ["en", "fr"]},
+            "additionalProperties": {"$ref": "#/$defs/localizedEntry"}
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "statusCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["listed_candidate", "archived_candidate", "cancelled_candidate"],
+      "properties": {
+        "listed_candidate": {"type": "integer", "minimum": 0},
+        "archived_candidate": {"type": "integer", "minimum": 0},
+        "cancelled_candidate": {"type": "integer", "minimum": 0}
+      }
+    },
+    "localizedEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "landing_url", "last_updated", "listed_status"],
+      "properties": {
+        "title": {"type": "string", "minLength": 1},
+        "landing_url": {"type": "string", "format": "uri"},
+        "last_updated": {"type": "string", "format": "date"},
+        "listed_status": {"enum": ["listed_candidate", "archived_candidate", "cancelled_candidate"]}
+      }
+    }
+  }
+}

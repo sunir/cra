@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH360-CRA-t2sch360-fill-11",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH360",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch360.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/1a4852cbd0ad7fc0b0c4541ac4d7c08d0eacd94dbc562e828c108c0736c58b35.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "1a4852cbd0ad7fc0b0c4541ac4d7c08d0eacd94dbc562e828c108c0736c58b35",
+      "source_text": "T2SCH360 Crédit d'impôt du Nouveau-Brunswick pour la recherche et le développement",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch360.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/1a4852cbd0ad7fc0b0c4541ac4d7c08d0eacd94dbc562e828c108c0736c58b35.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "1a4852cbd0ad7fc0b0c4541ac4d7c08d0eacd94dbc562e828c108c0736c58b35",
+      "source_text": "Remplissez cette annexe si vous êtes une société ayant un établissement stable au Nouveau-Brunswick, que vous avez engagé des dépenses admissibles pour la recherche scientifique et le développement expérimental dans la province.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch360.html"
+    }
+  ],
+  "purpose": "Remplissez cette annexe si vous êtes une société ayant un établissement stable au Nouveau-Brunswick, que vous avez engagé des dépenses admissibles pour la recherche scientifique et le développement expérimental dans la province.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch360-fill-11f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch360-fill-11f.pdf)",
+  "role": "schedule",
+  "sha256": "040574bd7dc33494b8d5e4f339676cd85e34a486d0404fdd72a418708c35d1c0",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch360/t2sch360-fill-11f.pdf",
+  "title": "T2SCH360 Crédit d'impôt du Nouveau-Brunswick pour la recherche et le développement"
+}

@@ -1,0 +1,30 @@
+# T2 Schedule 21 ingestion slice
+
+Status: bilingual scoped read/fill is supported for the complete 247-field tax-data slice; tax calculations remain written-only.
+
+## Scope and provenance
+
+The pinned bilingual T2 dependency inventory lists Schedule 21. This slice acquires the current 2026 fillable PDFs from the official localized CRA pages:
+
+- [English T2 Schedule 21](https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch21.html), PDF SHA-256 `e317ce5c629dc0d3f7b2e70d857b1beaf1448bcdf073122aa002897f25470861`.
+- [French T2 Schedule 21](https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch21.html), PDF SHA-256 `1a440fecc2b85d00f12584a425524fa67e4b7ef3bad598e45d417b883679d620`.
+
+The manifests under `data/sources/t2-schedules/` retain each language's title, purpose, landing page, PDF URL, and discovery snapshot evidence. The T2 return's schedule reference resolves to Schedule 21 with `written_only` applicability.
+
+## Identifier normalization and extracted structure
+
+Each PDF has 5 pages, 385 PDF fields, 265 widgets, and 271 XFA fields. The normalizer initially preserved 45 semantic candidates per language: 38 amount codes, two column totals, and five printed line fields. Subsequent sourced passes expanded that set to 247 tax-data fields.
+
+An initial inspection found that labels such as “Amount 6B … on line 332 of the T2 return” were parsed as Schedule 21 line 332. Those are different identifiers. Schedule 21 now has a form-specific normalization pass: `Amount`/`Montant` labels become `amount_code` identifiers, column aggregates become `column_total` identifiers, and actual schedule lines retain `line` identifiers. The pass also repairs those derived rows on replay, removes the prior false line candidates, and rebuilds the available bilingual bindings. Generic normalization now adds 75 repeated decimal candidates on lines 110, 120, 130, 180, 210, 220, 230, 280, 348, 350, 360, 380, 901, 902, and 903. Each has an explicit row number in its localized label and unique XFA dataset and PDF paths; this raises the per-language candidate total from 45 to 120 without promoting whole-form readiness.
+
+When a label mentions a T2 return line, the source artifact retains it as a `label_mentions_t2_line` field reference. That relation records evidence without inferring direction or authorizing a copy. Package transfers now require the explicit `supported_by` relation used by the verified T4/T4A-to-T1 paths. This preserves Schedule 21's “total or a lesser amount” choice for the column 1I value directed to T2 line 632.
+
+The bilingual package test fills the business number, corporation name, fiscal-period end, and column total 1I, then reads every value back from the generated Schedule 21 alongside the T2 return. The fiscal-period-end contract value is ISO-formatted while the compact PDF value remains `YYYYMMDD`. English and French use different header XFA/PDF paths; the normalizer binds each language only when its dataset name and exact PDF path are unique. The return value remains independently supplied. Other calculations and cross-document choices are not executed.
+
+The four repeated country columns now contribute 20 additional text candidates per language (five rows each for printed lines 100, 200, 345, and 900). Their XFA dataset bind is explicitly absent; the normalizer records exact AcroForm-only paths and source row labels, including language-specific French aliases. The package E2E fills and reads back all 24 values: the 20 country cells, three headers, and column total 1I.
+
+Two page-five text inputs identify the source country and the province/territory for the provincial credit claim. They now have bilingual descriptions, unique dataset candidates, exact PDF paths, and package fill/readback. The remaining unbound decimal cells in Parts 1–4 are now normalized as 70 repeated line/column candidates per language across 14 printed column codes and five row occurrences. Six province-specific Part 5 cells (columns 5C, 5E, and 5F for B.C. and Quebec) also have bilingual contracts and exact PDF bindings. The previously unbound Part 6–9 subtotal, line, duplicate amount, and ratio-input fields add 25 candidates; the provincial/territorial tax rate is also typed as a percentage. All source labels remain localized; arithmetic phrases such as “Total of amounts 6B to 6E” / “Total des montants 6B à 6E” are stored as written-only calculation rules. The bilingual package test fills and reads back all 247 semantic candidates, checking each field's bounding box and typed value. Coverage accounts for all 271 XFA fields: 247 mapped value fields and 24 page-metadata, explanatory-note, or clear-data controls, with zero unclassified XFA fields, widgets, or PDF fields. The opt-in PDF.js test independently verifies all 247 values are visible in both languages; ISO semantic dates are checked against the compact `YYYYMMDD` strings rendered in the PDF. The pinned capability scope now supports scoped read/fill for all 247 fields while excluding those 24 explicitly classified controls.
+
+The public CLI now reads all 247 fields from blank and populated Schedule 21 PDFs, fills all 247 values, and validates each read envelope against the shared JSON Schema in English and French. The pinned capability scope accounts for 18 excluded widgets (five Clear Data actions and thirteen note controls) and 24 excluded XFA paths (those controls plus page metadata), with zero unclassified widgets or fields. The manifest gate rejects field-count and exclusion-path drift. Thus scoped read/fill is supported for all tax data on this edition; written formulas, applicability, and cross-document choices remain unevaluated.
+
+Run `uv run --active pytest -q tests/test_t2_schedule21.py tests/test_package_fill.py::test_package_fill_reads_supporting_t4_and_copies_selected_value_into_t1`. Optional visible-value checks are in `tests/test_pdfjs_render.py` and run with `CRA_PDFJS_RENDER=1` when Playwright's Chromium dependencies are available.

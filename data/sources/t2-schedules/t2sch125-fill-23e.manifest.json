@@ -1,0 +1,85 @@
+{
+  "form_id": "T2SCH125",
+  "family": "T2",
+  "role": "schedule",
+  "title": "T2SCH125 Income Statement Information",
+  "purpose": "Schedules T2SCH100, Balance Sheet Information, T2SCH101, Opening Balance Sheet Information, and T2SCH125, Income Statement Information, provide spaces in column format for you to write your GIFI field codes and corresponding amounts.",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch125.html",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch125/t2sch125-fill-23e.pdf",
+  "language": "en",
+  "edition": "T2SCH125-2023-fillable",
+  "published_date": "2023-08-23",
+  "acquired_at": "2026-10-08",
+  "sha256": "5006a20a01af51d5eae212ec33a045bc5aab16d724e062e7274ae915ba2efa64",
+  "localization_sources": [
+    {
+      "metadata_key": "title",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch125.html",
+      "source_sha256": "bdabad3d1b3144d2eb7df2911d56fae243b6af9b74b7182e2a69d6b56d1c3086",
+      "source_text": "T2SCH125 Income Statement Information",
+      "extraction_method": "landing-page-h1-v1",
+      "artifact_path": "data/sources/discovery/t2-schedules-html/bdabad3d1b3144d2eb7df2911d56fae243b6af9b74b7182e2a69d6b56d1c3086.html"
+    },
+    {
+      "metadata_key": "purpose",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4088/general-index-financial-information-gifi.html",
+      "source_sha256": "76b8787fd09cd6efa62b55cc5a9ed82d07d153db89af0b52d7b15d5cacfa5d30",
+      "source_text": "Schedules T2SCH100, Balance Sheet Information, T2SCH101, Opening Balance Sheet Information, and T2SCH125, Income Statement Information, provide spaces in column format for you to write your GIFI field codes and corresponding amounts.",
+      "extraction_method": "rc4088-gifi-schedule-purpose-v1",
+      "artifact_path": "data/sources/t2-schedules/guides/76b8787fd09cd6efa62b55cc5a9ed82d07d153db89af0b52d7b15d5cacfa5d30.html"
+    }
+  ],
+  "guide_sources": [
+    {
+      "form_id": "RC4088",
+      "edition": "RC4088-Rev-23",
+      "language": "en",
+      "title": "General Index of Financial Information (GIFI)",
+      "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4088/general-index-financial-information-gifi.html",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4088/general-index-financial-information-gifi.html",
+      "sha256": "76b8787fd09cd6efa62b55cc5a9ed82d07d153db89af0b52d7b15d5cacfa5d30",
+      "artifact_path": "data/sources/t2-schedules/guides/76b8787fd09cd6efa62b55cc5a9ed82d07d153db89af0b52d7b15d5cacfa5d30.html",
+      "acquired_at": "2026-10-08",
+      "section_keys": [
+        "gifi_appendix_a",
+        "gifi_reporting_in_dollars"
+      ]
+    }
+  ],
+  "capability_scope": {
+    "scope_id": "T2SCH125-2023-fillable-tax-fields-v1",
+    "semantic_field_count": 321,
+    "writable_field_count": 314,
+    "read_only_field_count": 7,
+    "normalized_widget_count": 321,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 16,
+    "unresolved_xfa_field_count": 19,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_widget_reasons": [
+      "action_button_not_tax_data",
+      "warning_button_not_tax_data"
+    ],
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_EN",
+      "form1.Page1.Pg1_Footer.PageNumbers.CurrentPage",
+      "form1.Page1.Pg1_Footer.PageNumbers.PageCount",
+      "form1.Page1.Pg1_Ident_bar2.Line_0003.Footnote_1",
+      "form1.Page1.Pg1_tables.Pg1_table1.Row33.cell1.Footnote_2",
+      "form1.Page1.Pg1_tables.Pg1_table3.Row33.cell1.Footnote_2",
+      "form1.Page1.Pg1_tables.Pg1_table3.Row34.cell1.Footnote_2",
+      "form1.Page2.Pg2_Sch140.Pg2_Sch140_tables.Pg2_Sch140_Table1.Row1.cell1.Footnote_4",
+      "form1.Page2.Pg2_Sch140.Pg2_Sch140_tables.Pg2_Sch140_Table2.Row9.cell1.Footnote_4",
+      "form1.Page2.Pg2_Tables.Pg2_Table1.Row10.cell1.Footnote_1",
+      "form1.Page2.Pg2_Tables.Pg2_Table3.Row20.cell1.Footnote_1",
+      "form1.Page2.Pg2_Tables.Pg2_Table3.Row21.cell1.Footnote_1",
+      "form1.Page2.Pg2_Tables.Pg2_Table3.Row22.cell1.Footnote_2",
+      "form1.Page2.Pg2_Tables.Pg2_Table4.Row9.cell1.Footnote_2",
+      "form1.Page2.Pg2_Tables.Pg2_Table5.Row8.cell1.Footnote_3",
+      "form1.Page3.PageNumbers.CurrentPage",
+      "form1.Page3.PageNumbers.PageCount",
+      "form1.Page4.PageNumbers.CurrentPage",
+      "form1.Page4.PageNumbers.PageCount"
+    ]
+  }
+}

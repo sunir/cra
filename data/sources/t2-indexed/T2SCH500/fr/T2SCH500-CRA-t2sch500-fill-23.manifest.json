@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH500-CRA-t2sch500-fill-23",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH500",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch500.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/5fd4e4be551c123443c1886cde3c9173977c01889e45601d9642856e8d92000f.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "5fd4e4be551c123443c1886cde3c9173977c01889e45601d9642856e8d92000f",
+      "source_text": "T2SCH500 Calcul de l'impôt de l'Ontario pour les sociétés",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch500.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/5fd4e4be551c123443c1886cde3c9173977c01889e45601d9642856e8d92000f.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "5fd4e4be551c123443c1886cde3c9173977c01889e45601d9642856e8d92000f",
+      "source_text": "Une feuille de travail pour les sociétés qui ont un établissement stable en Ontario pour calculer l'impôt provincial avant les crédits.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch500.html"
+    }
+  ],
+  "purpose": "Une feuille de travail pour les sociétés qui ont un établissement stable en Ontario pour calculer l'impôt provincial avant les crédits.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch500-fill-23f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2022 – PDF à remplir (t2sch500-fill-22f.pdf) 2020 – PDF à remplir (t2sch500-fill-20f.pdf) 2019 – PDF à remplir (t2sch500-fill-19f.pdf) 2018 – PDF à remplir (t2sch500-fill-18f.pdf) 2017 – PDF à remplir (t2sch500-fill-17f.pdf) 2014 – PDF à remplir (t2sch500-fill-14f.pdf) 2012 – PDF à remplir (t2sch500-fill-12f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch500-fill-23f.pdf)",
+  "role": "schedule",
+  "sha256": "21a261536e82a40bc15cde9c4981d5cb56a027b3216785a9e4171ca6dc06cb97",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch500/t2sch500-fill-23f.pdf",
+  "title": "T2SCH500 Calcul de l'impôt de l'Ontario pour les sociétés"
+}

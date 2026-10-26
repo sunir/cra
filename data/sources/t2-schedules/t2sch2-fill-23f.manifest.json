@@ -1,0 +1,64 @@
+{
+  "acquired_at": "2026-10-08",
+  "edition": "T2SCH2-2023-fillable",
+  "family": "T2",
+  "form_id": "T2SCH2",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch2.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/a20da5391ebeb1635f42c98cc111a2c8bc6a8e3041c4dff4f1f153129ab33a8f.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "a20da5391ebeb1635f42c98cc111a2c8bc6a8e3041c4dff4f1f153129ab33a8f",
+      "source_text": "T2SCH2 Dons de bienfaisance et autres dons",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch2.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/a20da5391ebeb1635f42c98cc111a2c8bc6a8e3041c4dff4f1f153129ab33a8f.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "a20da5391ebeb1635f42c98cc111a2c8bc6a8e3041c4dff4f1f153129ab33a8f",
+      "source_text": "Les sociétés doivent utiliser cette annexe pour réclamer une déduction pour dons de bienfaisance et autres dons.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch2.html"
+    }
+  ],
+  "purpose": "Les sociétés doivent utiliser cette annexe pour réclamer une déduction pour dons de bienfaisance et autres dons.",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch2-fill-23f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2020 – PDF à remplir (t2sch2-fill-20f.pdf) 2019 – PDF à remplir (t2sch2-fill-19f.pdf) 2018 – PDF à remplir (t2sch2-fill-18f.pdf) 2017 – PDF à remplir (t2sch2-fill-11-17f.pdf) 2016 – PDF à remplir (t2sch2-fill-16f.pdf) 2014 – PDF à remplir (t2sch2-fill-12-14f.pdf) 2007 – PDF à remplir (t2sch2-fill-07f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch2-fill-23f.pdf)",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch2/t2sch2-fill-23f.pdf",
+  "title": "T2SCH2 Dons de bienfaisance et autres dons",
+  "sha256": "31219251f30afc211b08f83a8f41ab28ef3c9ee1ab58ebf21e4d8dfe01f27b80",
+  "capability_scope": {
+    "scope_id": "T2SCH2-2023-fillable-tax-fields-v1",
+    "semantic_field_count": 114,
+    "writable_field_count": 114,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 114,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 9,
+    "unresolved_xfa_field_count": 14,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_widget_reasons": [
+      "action_button_not_tax_data",
+      "informational_note_button_not_tax_data"
+    ],
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Pge1.CurrentPage",
+      "form1.Pge1.PageCount",
+      "form1.Pge2.PageNumbers.CurrentPage",
+      "form1.Pge2.PageNumbers.PageCount",
+      "form1.Pge2.Sect2_sf.ID_2A.Note1",
+      "form1.Pge2.Sect2_sf.ID_2B_sf.Note2",
+      "form1.Pge2.Sect2_sf.ID_2C_sf.Note2",
+      "form1.Pge2.Sect2_sf.LIgnes_225_227_sf.Note2",
+      "form1.Pge3.PageNumbers.CurrentPage",
+      "form1.Pge3.PageNumbers.PageCount",
+      "form1.Pge4.PageNumbers.CurrentPage",
+      "form1.Pge4.PageNumbers.PageCount",
+      "form1.Pge4.Sect5_sf.Calc_Rajustement_sf.Note3"
+    ]
+  }
+}

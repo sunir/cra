@@ -1,0 +1,69 @@
+{
+  "operation": "generic_static_cell_fill_e2e",
+  "form_id": "5000-R",
+  "language": "en",
+  "edition": "2025",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-r/5000-r-25e.pdf",
+  "template_sha256": "15c0e42a494d59580da868c6e2c25e98d50caa45b5a5fd8b9816a9c7a2d0d0e4",
+  "extractor_version": "static-vector-cells-v8",
+  "current_static_extractor_version": "static-vector-cells-v10",
+  "candidate_id": "p2:cell:132.0:488.5:459.0:500.3",
+  "candidate_label": "(specify): Other income",
+  "candidate_value_type": "decimal",
+  "candidate_review_status": "review_required",
+  "candidate_writable": false,
+  "test_value": "100.00",
+  "output_sha256": "068410b4a1f96ea571862dc2a8c2febf96098a90ead7988137f2a1b1ebabf33e",
+  "readback_value": "100.00",
+  "bbox": [
+    132.0,
+    488.5,
+    459.0,
+    500.3
+  ],
+  "coordinate_space": "pymupdf_page_top_left_points",
+  "result_schema_valid": true,
+  "semantic_mapping_status": "review_required",
+  "tax_validation_status": "not_implemented",
+  "appearance_status": "text_readback_only",
+  "pdfjs_rendered_pixel_check": {
+    "status": "passed",
+    "renderer": "Mozilla PDF.js 5.4.624 with @napi-rs/canvas",
+    "baseline_sha256": "15c0e42a494d59580da868c6e2c25e98d50caa45b5a5fd8b9816a9c7a2d0d0e4",
+    "output_sha256": "dfc60bb2f164c96a1e28e80b4b68ace0620c30713d801a0a645853cd6afa3c84",
+    "page_index": 2,
+    "changed_pixels": 133,
+    "changed_pixels_inside_bbox": 133,
+    "changed_pixels_outside_bbox": 0
+  },
+  "bilingual_pdfjs_rendered_pixel_checks": [
+    {
+      "language": "en",
+      "renderer": "Mozilla PDF.js 5.4.624 with @napi-rs/canvas",
+      "baseline_sha256": "15c0e42a494d59580da868c6e2c25e98d50caa45b5a5fd8b9816a9c7a2d0d0e4",
+      "output_sha256": "aa49255912c193bd3cfef7f7e0282e789de7da1629696dbbf598aa0547c9981c",
+      "page_index": 2,
+      "bbox": [132.0, 488.5, 459.0, 500.3],
+      "changed_pixels": 133,
+      "changed_pixels_inside_bbox": 133,
+      "changed_pixels_outside_bbox": 0,
+      "status": "passed"
+    },
+    {
+      "language": "fr",
+      "renderer": "Mozilla PDF.js 5.4.624 with @napi-rs/canvas",
+      "baseline_sha256": "9f5432638662ef7e999681db49f94846a8682b9bf3e1206d012452dd11419afc",
+      "output_sha256": "559a899af03b6813b072e7fb634128793f4d02350b7c7e19789850b73ebc5244",
+      "page_index": 2,
+      "bbox": [150.0, 494.24, 459.0, 506.04],
+      "changed_pixels": 133,
+      "changed_pixels_inside_bbox": 133,
+      "changed_pixels_outside_bbox": 0,
+      "status": "passed"
+    }
+  ],
+  "llm_used": false,
+  "read_operation": "read-intake-cells",
+  "readback_sha256": "068410b4a1f96ea571862dc2a8c2febf96098a90ead7988137f2a1b1ebabf33e",
+  "read_result_schema_valid": true
+}

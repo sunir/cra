@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cra-forms.invalid/schemas/bilingual-xfa-index-pairs.schema.json",
+  "title": "Bilingual indexed XFA pair batch result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version", "operation", "pairing_method", "review_required",
+    "semantic_mapping_created", "form_count", "persisted_form_count",
+    "persisted_pair_count", "pairing_status_counts", "status_counts", "forms"
+  ],
+  "properties": {
+    "contract_version": {"const": "1"},
+    "operation": {"const": "suggest_bilingual_xfa_index_pairs"},
+    "pairing_method": {"type": "string", "minLength": 1},
+    "review_required": {"const": true},
+    "semantic_mapping_created": {"const": false},
+    "form_count": {"type": "integer", "minimum": 0},
+    "persisted_form_count": {"type": "integer", "minimum": 0},
+    "persisted_pair_count": {"type": "integer", "minimum": 0},
+    "pairing_status_counts": {
+      "type": "object",
+      "additionalProperties": {"type": "integer", "minimum": 0}
+    },
+    "status_counts": {
+      "type": "object",
+      "additionalProperties": {"type": "integer", "minimum": 0}
+    },
+    "forms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "form_id", "english_sha256", "french_sha256", "status",
+          "pair_run_id", "pair_count", "pairing_status_counts"
+        ],
+        "properties": {
+          "form_id": {"type": "string", "minLength": 1},
+          "english_sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+          "french_sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+          "status": {
+            "enum": [
+              "not_found", "missing_language_pdf", "ambiguous_pdf_selection",
+              "not_xfa", "shared_pdf_across_languages", "already_current",
+              "pair_report_persisted", "pairing_failed"
+            ]
+          },
+          "pair_run_id": {"type": ["string", "null"]},
+          "pair_count": {"type": "integer", "minimum": 0},
+          "pairing_status_counts": {
+            "type": "object",
+            "additionalProperties": {"type": "integer", "minimum": 0}
+          },
+          "error": {"type": "string"}
+        }
+      }
+    }
+  }
+}

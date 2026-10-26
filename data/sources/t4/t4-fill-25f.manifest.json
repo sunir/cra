@@ -1,0 +1,39 @@
+{
+  "form_id": "T4",
+  "family": "T1",
+  "title": "T4 État de la rémunération payée (feuillet)",
+  "purpose": "Un feuillet T4 indique toute la rémunération versée par un employeur à un employé au cours d'une année civile.",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t4.html",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4/t4-fill-25f.pdf",
+  "language": "fr",
+  "edition": "T4-2025",
+  "published_date": "2026-02-26",
+  "acquired_at": "2026-10-08",
+  "sha256": "772a89b1b0456ce88108d6929b5ca008b2b50e89095cbafbaeeb1993f9c7e1f0",
+  "role": "supporting_input",
+  "capability_scope": {
+    "scope_id": "T4-2025-slip1-tax-fields-v1",
+    "semantic_field_count": 42,
+    "writable_field_count": 42,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 42,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 44,
+    "unresolved_xfa_field_count": 1,
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_EN"
+    ],
+    "excluded_pdf_widget_status": "action_button_not_tax_data"
+  },
+  "purpose_status": "source_text_candidate",
+  "localization_sources": [
+    {
+      "metadata_key": "purpose",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t4.html",
+      "source_sha256": "e7ddd0f7c71bdb9404cf608af45651b9367daabb98dd1f3c2b6a1c8707f00e58",
+      "source_text": "Un feuillet T4 indique toute la rémunération versée par un employeur à un employé au cours d'une année civile.",
+      "extraction_method": "landing-page-purpose-v1",
+      "artifact_path": "data/sources/discovery/html/e7ddd0f7c71bdb9404cf608af45651b9367daabb98dd1f3c2b6a1c8707f00e58.html"
+    }
+  ]
+}

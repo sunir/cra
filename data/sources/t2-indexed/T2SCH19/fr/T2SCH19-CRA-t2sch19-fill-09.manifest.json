@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH19-CRA-t2sch19-fill-09",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH19",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch19.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/2666f7bbef4aec24ae1f30c051228927b4888f338e58a9f91ef99f57e0ecb3dd.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "2666f7bbef4aec24ae1f30c051228927b4888f338e58a9f91ef99f57e0ecb3dd",
+      "source_text": "T2SCH19 Renseignements sur les actionnaires non-résidents",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch19.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/2666f7bbef4aec24ae1f30c051228927b4888f338e58a9f91ef99f57e0ecb3dd.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "2666f7bbef4aec24ae1f30c051228927b4888f338e58a9f91ef99f57e0ecb3dd",
+      "source_text": "Utilisez cette annexe si un actionnaire non résident détenait une action d'une catégorie quelconque du capital-actions de la société à n'importe quel moment durant l'année d'imposition.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch19.html"
+    }
+  ],
+  "purpose": "Utilisez cette annexe si un actionnaire non résident détenait une action d'une catégorie quelconque du capital-actions de la société à n'importe quel moment durant l'année d'imposition.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch19-fill-09f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch19-fill-09f.pdf)",
+  "role": "schedule",
+  "sha256": "d4007c90980f3557da41be652aa3958e86184e97bfb15f4221cf330372d1501d",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch19/t2sch19-fill-09f.pdf",
+  "title": "T2SCH19 Renseignements sur les actionnaires non-résidents"
+}

@@ -1,0 +1,5 @@
+# Online refresh and reviewed resolution of unpinned CRA PDF choices
+
+A targeted online harvest retried the eight English/French rows for B600, L400, RC728, and T2SCH444 against current official CRA pages. B600, RC728, and T2SCH444 completed automatically. The archived L400 page lists two distinct 2023 fillable editions in each language. The newer `04-23` files have July 2023 PDF metadata and 59 widgets, compared with January 2023 and 55 widgets for the `23` files. A reviewer-selected exact official URL for each language was supplied with `--select-pdf`; both choices are pinned in SQLite with `pdf_selection_method=explicit_source_selection` and exact PDF hashes.
+
+The targeted online report is `build/cra-index-ambiguous-refresh-2026-10.json`; the explicit L400 selection report is `build/cra-index-l400-explicit-selection.json`. The final full inventory census is `cra-index-static-upgrade-v9-final-census.md`: 2,480 current v9 PDF intakes, 54 no-PDF outcomes, and zero ambiguous or pending entries. See the [official archived CRA L400 page](https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/l400.html).

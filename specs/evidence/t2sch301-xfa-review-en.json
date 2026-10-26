@@ -1,0 +1,85 @@
+{
+  "reviewer": "codex-review-2026-10-19",
+  "decisions": [
+    {
+      "template_path": "form1.Page1.Calculation_Sub.AmountC_Sub.AmountC_Box",
+      "decision": "approve",
+      "identifier_kind": "amount_code",
+      "printed_identifier": "C",
+      "value_type": "decimal",
+      "binding_mode": "acroform_only"
+    },
+    {
+      "template_path": "form1.Page1.Calculation_Sub.AmountC_Sub.Subtotal_Box",
+      "decision": "approve",
+      "identifier_kind": "field_key",
+      "semantic_key": "subtotal_amount",
+      "value_type": "decimal",
+      "binding_mode": "acroform_only"
+    },
+    {
+      "template_path": "form1.Page1.Calculation_Sub.Line103_Sub.AmountA_Box",
+      "decision": "approve",
+      "identifier_kind": "line",
+      "printed_identifier": "103",
+      "value_type": "decimal",
+      "binding_mode": "acroform_only"
+    },
+    {
+      "template_path": "form1.Page1.Calculation_Sub.Line120_Sub.AmountB_Box",
+      "decision": "approve",
+      "identifier_kind": "line",
+      "printed_identifier": "120",
+      "value_type": "decimal",
+      "binding_mode": "acroform_only"
+    },
+    {
+      "template_path": "form1.Page1.Calculation_Sub.Line130_Sub.Amount_a_Box",
+      "decision": "approve",
+      "identifier_kind": "line",
+      "printed_identifier": "130",
+      "value_type": "decimal",
+      "binding_mode": "acroform_only"
+    },
+    {
+      "template_path": "form1.Page1.Calculation_Sub.Line140_Sub.Amount_b_Box",
+      "decision": "approve",
+      "identifier_kind": "line",
+      "printed_identifier": "140",
+      "value_type": "decimal",
+      "binding_mode": "acroform_only"
+    },
+    {
+      "template_path": "form1.Page1.Calculation_Sub.Line160_Sub.AmountD_Box",
+      "decision": "approve",
+      "identifier_kind": "line",
+      "printed_identifier": "160",
+      "value_type": "decimal",
+      "binding_mode": "acroform_only"
+    },
+    {
+      "template_path": "form1.Page1.CorpInfo_Sub.BusinessNumber",
+      "decision": "approve",
+      "identifier_kind": "field_key",
+      "semantic_key": "business_number",
+      "value_type": "identifier",
+      "binding_mode": "xfa_dataset"
+    },
+    {
+      "template_path": "form1.Page1.CorpInfo_Sub.NameOfCorp_TextField",
+      "decision": "approve",
+      "identifier_kind": "field_key",
+      "semantic_key": "corporation_name",
+      "value_type": "text",
+      "binding_mode": "xfa_dataset"
+    },
+    {
+      "template_path": "form1.Page1.CorpInfo_Sub.TaxYearEnd_DateYYYYMMDD_Comb",
+      "decision": "approve",
+      "identifier_kind": "field_key",
+      "semantic_key": "tax_year_end",
+      "value_type": "date",
+      "binding_mode": "xfa_dataset"
+    }
+  ]
+}

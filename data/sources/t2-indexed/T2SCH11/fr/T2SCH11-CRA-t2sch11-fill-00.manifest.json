@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH11-CRA-t2sch11-fill-00",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH11",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch11.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/9d89ecdcf99e157922e47bce3d50307fd733f216bd6f2ae2d32a7c9850d279c4.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "9d89ecdcf99e157922e47bce3d50307fd733f216bd6f2ae2d32a7c9850d279c4",
+      "source_text": "T2SCH11 Transactions avec des actionnaires, des cadres ou des employés",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch11.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/9d89ecdcf99e157922e47bce3d50307fd733f216bd6f2ae2d32a7c9850d279c4.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "9d89ecdcf99e157922e47bce3d50307fd733f216bd6f2ae2d32a7c9850d279c4",
+      "source_text": "Fournissez les détails des certaines transactions conclues par la société avec des actionnaires (ou des personnes liées), des cadres ou des employés",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch11.html"
+    }
+  ],
+  "purpose": "Fournissez les détails des certaines transactions conclues par la société avec des actionnaires (ou des personnes liées), des cadres ou des employés",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch11-fill-00f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch11-fill-00f.pdf)",
+  "role": "schedule",
+  "sha256": "1ef08eef00672ccbdbc3db9a866033fadd75ff0af4343fbd73031c5dec2543ec",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch11/t2sch11-fill-00f.pdf",
+  "title": "T2SCH11 Transactions avec des actionnaires, des cadres ou des employés"
+}

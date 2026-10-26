@@ -1,0 +1,34 @@
+{
+  "form_id": "5000-R",
+  "family": "T1",
+  "role": "return",
+  "title": "5000-R Déclaration de revenus et de prestations (pour les provinces et territoires visés, selon l’année d’imposition)",
+  "purpose": "Pour l’année d’imposition en cours, si vous étiez résident de la Saskatchewan, du Manitoba, du Nouveau-Brunswick, de la Nouvelle-Écosse ou de l’Île-du-Prince-Édouard, utilisez cette déclaration pour déclarer vos revenus, demander des déductions et des crédits et déterminer tout remboursement ou solde dû. Pour les années précédentes, vérifiez si vous devez utiliser cette déclaration selon votre province ou territoire dans le tableau ci-dessous.",
+  "purpose_status": "source_text_candidate",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5000-r.html",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-r/5000-r-25f.pdf",
+  "language": "fr",
+  "edition": "5000-R-2025-standard-print",
+  "published_date": "2026-09-04",
+  "acquired_at": "2026-10-16",
+  "sha256": "9f5432638662ef7e999681db49f94846a8682b9bf3e1206d012452dd11419afc",
+  "resource_kind": "standard_print_pdf_candidate",
+  "localization_sources": [
+    {
+      "metadata_key": "title",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5000-r.html",
+      "source_sha256": "a6b854520b6609b791452a52e2305fb6db9530717897cc10cce9ada2a38c1f14",
+      "source_text": "5000-R Déclaration de revenus et de prestations (pour les provinces et territoires visés, selon l'année d'imposition)",
+      "extraction_method": "landing-page-title-v1",
+      "artifact_path": "data/sources/discovery/html/a6b854520b6609b791452a52e2305fb6db9530717897cc10cce9ada2a38c1f14.html"
+    },
+    {
+      "metadata_key": "purpose",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5000-r.html",
+      "source_sha256": "a6b854520b6609b791452a52e2305fb6db9530717897cc10cce9ada2a38c1f14",
+      "source_text": "Pour l’année d’imposition en cours, si vous étiez résident de la Saskatchewan, du Manitoba, du Nouveau-Brunswick, de la Nouvelle-Écosse ou de l’Île-du-Prince-Édouard, utilisez cette déclaration pour déclarer vos revenus, demander des déductions et des crédits et déterminer tout remboursement ou solde dû. Pour les années précédentes, vérifiez si vous devez utiliser cette déclaration selon votre province ou territoire dans le tableau ci-dessous.",
+      "extraction_method": "landing-page-purpose-v1",
+      "artifact_path": "data/sources/discovery/html/a6b854520b6609b791452a52e2305fb6db9530717897cc10cce9ada2a38c1f14.html"
+    }
+  ]
+}

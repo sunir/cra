@@ -1,0 +1,59 @@
+{
+  "acquired_at": "2026-10-13",
+  "edition": "T4E-2026",
+  "family": "T1",
+  "form_id": "T4E",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t4e.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/artifacts/discovery/9ba9c906f53a573d303aad6aa2223adfdbfae5a5f351b570a84df9966cf76d33.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "9ba9c906f53a573d303aad6aa2223adfdbfae5a5f351b570a84df9966cf76d33",
+      "source_text": "T4E État des prestations d'assurance-emploi et autres prestations",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t4e.html"
+    },
+    {
+      "artifact_path": "data/artifacts/discovery/9ba9c906f53a573d303aad6aa2223adfdbfae5a5f351b570a84df9966cf76d33.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "9ba9c906f53a573d303aad6aa2223adfdbfae5a5f351b570a84df9966cf76d33",
+      "source_text": "Feuillet de renseignements pour des employeurs qui doivent déclarer des renseignements sur des prestations d'assurance emploi versées aux employés.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t4e.html"
+    }
+  ],
+  "purpose": "Feuillet de renseignements pour des employeurs qui doivent déclarer des renseignements sur des prestations d'assurance emploi versées aux employés.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t4e-fill-26f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t4e-fill-26f.pdf)",
+  "role": "supporting_input",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4e/t4e-fill-26f.pdf",
+  "title": "T4E État des prestations d'assurance-emploi et autres prestations",
+  "sha256": "62de84a10bdddc94ae1f223831b9592b7c0143ea217f59cc0d23efde24b8a661",
+  "capability_scope": {
+    "scope_id": "T4E-2026-slip1-tax-fields-v1",
+    "semantic_field_count": 24,
+    "writable_field_count": 24,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 24,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 36,
+    "unresolved_xfa_field_count": 11,
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page1.RepaymentChart_EN.Chart.Line0.Slip1Line0",
+      "form1.Page1.RepaymentChart_EN.Chart.Line1.Slip1Line1",
+      "form1.Page1.RepaymentChart_EN.Chart.Line2.Slip2Line2",
+      "form1.Page1.RepaymentChart_EN.Chart.Line3.Slip3Line3",
+      "form1.Page1.RepaymentChart_EN.Chart.Line4.Slip1Line4",
+      "form1.Page1.RepaymentChart_FR.Chart.Line0.Slip1Line0",
+      "form1.Page1.RepaymentChart_FR.Chart.Line1.Slip1Line1",
+      "form1.Page1.RepaymentChart_FR.Chart.Line2.Slip2Line2",
+      "form1.Page1.RepaymentChart_FR.Chart.Line3.Slip3Line3",
+      "form1.Page1.RepaymentChart_FR.Chart.Line4.Slip1Line4"
+    ],
+    "excluded_pdf_widget_status": "action_button_not_tax_data"
+  }
+}

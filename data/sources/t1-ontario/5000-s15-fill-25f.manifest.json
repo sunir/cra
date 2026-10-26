@@ -1,0 +1,48 @@
+{
+  "acquired_at": "2026-10-09",
+  "edition": "5000-S15-2025-Ontario",
+  "family": "T1",
+  "form_id": "5000-S15",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5000-s15.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/08b0aaf142fa1185051b215fb5598e759cb95d6a65d26458e74432d898c01fe6.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "08b0aaf142fa1185051b215fb5598e759cb95d6a65d26458e74432d898c01fe6",
+      "source_text": "5000-S15 Annexe 15 - Cotisations, transferts et activités au titre du CELIAPP",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5000-s15.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/08b0aaf142fa1185051b215fb5598e759cb95d6a65d26458e74432d898c01fe6.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "08b0aaf142fa1185051b215fb5598e759cb95d6a65d26458e74432d898c01fe6",
+      "source_text": "Utilisez l’annexe 15 pour calculer votre déduction au titre du compte d'épargne libre d'impôt pour l'achat d'une première propriété (CELIAPP) et toutes les cotisations inutilisées pouvant être déduites dans les années à venir.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5000-s15.html"
+    }
+  ],
+  "purpose": "Utilisez l’annexe 15 pour calculer votre déduction au titre du compte d'épargne libre d'impôt pour l'achat d'une première propriété (CELIAPP) et toutes les cotisations inutilisées pouvant être déduites dans les années à venir.",
+  "purpose_status": "source_text_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le à l'aide d'Acrobat Reader Vous ne pouvez pas enregistrer un formulaire rempli en ligne. Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. 2025 - PDF à remplir accessible",
+  "resource_link_text": "2025 - PDF à remplir accessible",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s15/5000-s15-fill-25f.pdf",
+  "title": "5000-S15 Annexe 15 - Cotisations, transferts et activités au titre du CELIAPP",
+  "sha256": "37c5e451ae4b87722441ecbb7c6cb1b129caab3fcff64f1c0131352a09e8fc5b",
+  "capability_scope": {
+    "scope_id": "5000-S15-2025-Ontario-tax-fields-v1",
+    "semantic_field_count": 66,
+    "writable_field_count": 63,
+    "read_only_field_count": 3,
+    "normalized_widget_count": 66,
+    "unclassified_widget_count": 0,
+    "unmapped_action_widget_count": 4,
+    "unresolved_xfa_field_count": 1,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR"
+    ]
+  }
+}

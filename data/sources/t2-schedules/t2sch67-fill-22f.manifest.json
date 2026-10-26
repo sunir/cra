@@ -1,0 +1,48 @@
+{
+  "acquired_at": "2026-10-09",
+  "edition": "T2SCH67-2022-fillable",
+  "family": "T2",
+  "form_id": "T2SCH67",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch67.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/38fcb47a57047ea49d0299d424a26be3f6cbb37d1937e0be9d6f94fbf075169e.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "38fcb47a57047ea49d0299d424a26be3f6cbb37d1937e0be9d6f94fbf075169e",
+      "source_text": "T2SCH67 Dividende pour la relance au Canada",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch67.html"
+    }
+  ],
+  "purpose": "",
+  "purpose_status": "unresolved",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch67-fill-22f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch67-fill-22f.pdf)",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch67/t2sch67-fill-22f.pdf",
+  "title": "T2SCH67 Dividende pour la relance au Canada",
+  "sha256": "00179c233d08ae6da1e14f5311084604d97ccd32442d9487b3d6022cafa511bd",
+  "capability_scope": {
+    "scope_id": "T2SCH67-2022-fillable-tax-fields-v1",
+    "semantic_field_count": 55,
+    "writable_field_count": 55,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 56,
+    "unmapped_widget_count": 6,
+    "unclassified_widget_count": 0,
+    "unresolved_xfa_field_count": 9,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount",
+      "form1.Page2.PageNumbers.CurrentPage",
+      "form1.Page2.PageNumbers.PageCount",
+      "form1.Page2.Part2_content_sf.AmountC_sf.Note3",
+      "form1.Page2.Part2_content_sf.Line200_sf.Note1",
+      "form1.Page2.Part2_content_sf.Line220_sf.Note2",
+      "form1.Page2.Part2_content_sf.Line_210_sf.Note1"
+    ]
+  }
+}

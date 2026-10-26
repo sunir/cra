@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH28-CRA-t2sch28-fill-18",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH28",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch28.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/683eeb40dd6ada5a539cdc44dafcd1172a0ea9a986e8097aacd5c2a380d5f1cd.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "683eeb40dd6ada5a539cdc44dafcd1172a0ea9a986e8097aacd5c2a380d5f1cd",
+      "source_text": "T2SCH28 Election not to be Associated Through a Third Corporation",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch28.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/683eeb40dd6ada5a539cdc44dafcd1172a0ea9a986e8097aacd5c2a380d5f1cd.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "683eeb40dd6ada5a539cdc44dafcd1172a0ea9a986e8097aacd5c2a380d5f1cd",
+      "source_text": "For Canadian-controlled private corporations to elect not to be an associated corporation.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch28.html"
+    }
+  ],
+  "purpose": "For Canadian-controlled private corporations to elect not to be an associated corporation.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t2sch28-fill-18e.pdf) Previous years: Accessible Fillable PDFs This form is also available for the years listed below: 2008 – Fillable PDF (t2sch28-fill-08e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t2sch28-fill-18e.pdf)",
+  "role": "schedule",
+  "sha256": "22fcd2b886453181e4ca034de8789e0665d18473df5ea82a6de67c6647d68a85",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch28/t2sch28-fill-18e.pdf",
+  "title": "T2SCH28 Election not to be Associated Through a Third Corporation"
+}

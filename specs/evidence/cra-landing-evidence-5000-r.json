@@ -1,0 +1,52 @@
+{
+  "operation": "cra-landing-page-evidence-e2e",
+  "form_id": "5000-R",
+  "entries": [
+    {
+      "form_id": "5000-R",
+      "language": "en",
+      "title_candidate": "Income Tax and Benefit Return (for select provinces and territories, depending on the tax year)",
+      "page_heading_candidate": "5000-R Income Tax and Benefit Return (for select provinces and territories, depending on the tax year)",
+      "purpose_candidate": "For the current tax year, if you were a resident of Saskatchewan, Manitoba, New Brunswick, Nova Scotia, or Prince Edward Island, use this return to report income, claim deductions and credits and determine any refund or balance owing. For previous years, find out, in the table below, if you must use this return for your province or territory.",
+      "purpose_method": "meta_description",
+      "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-r.html",
+      "landing_sha256": "908a55e682d858317e3b94fc23d5e987ed405e9dad82fc3e36dfa57a86191372",
+      "index_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms.html",
+      "index_sha256": "c9c768751190fa493bafcb035123e18dc27abd0251c25c912afa270ad5cdc2f1",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-r/5000-r-fill-25e.pdf",
+      "artifact_sha256": "7ae0da92bce93773648c3ff52da87e2d37b4aab467503cf9d99ef0034239c591",
+      "review_status": "review_required",
+      "field_candidate_count": 295,
+      "static_candidate_count": 263
+    },
+    {
+      "form_id": "5000-R",
+      "language": "fr",
+      "title_candidate": "Déclaration de revenus et de prestations (pour les provinces et territoires visés, selon l'année d'imposition)",
+      "page_heading_candidate": "5000-R Déclaration de revenus et de prestations (pour les provinces et territoires visés, selon l'année d'imposition)",
+      "purpose_candidate": "Pour l’année d’imposition en cours, si vous étiez résident de la Saskatchewan, du Manitoba, du Nouveau-Brunswick, de la Nouvelle-Écosse ou de l’Île-du-Prince-Édouard, utilisez cette déclaration pour déclarer vos revenus, demander des déductions et des crédits et déterminer tout remboursement ou solde dû. Pour les années précédentes, vérifiez si vous devez utiliser cette déclaration selon votre province ou territoire dans le tableau ci-dessous.",
+      "purpose_method": "meta_description",
+      "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5000-r.html",
+      "landing_sha256": "a134f7f035690f2309f8890dbc17c91283779696cf70e9d63fdbf985bf87d6e1",
+      "index_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires.html",
+      "index_sha256": "0ccbb3566efd8b25f2bee9841799f17ec0bd56637969adaf0cf57f346122477b",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-r/5000-r-fill-25f.pdf",
+      "artifact_sha256": "092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992",
+      "review_status": "review_required",
+      "field_candidate_count": 295,
+      "static_candidate_count": 260
+    }
+  ],
+  "preserved_static_versions": [
+    [
+      "en",
+      "static-vector-cells-v8"
+    ],
+    [
+      "fr",
+      "static-vector-cells-v8"
+    ]
+  ],
+  "sqlite_quick_check": "ok",
+  "foreign_key_violations": 0
+}

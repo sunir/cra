@@ -1,0 +1,70 @@
+{
+  "form_id": "T2SCH100",
+  "family": "T2",
+  "role": "schedule",
+  "title": "Balance Sheet Information – Schedule 100",
+  "purpose": "This schedule is for corporations who do not use tax preparation software and do not meet the criteria for the GIFI short form to report their balance sheet information.",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch100.html",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch100/t2sch100-fill-20e.pdf",
+  "language": "en",
+  "edition": "T2SCH100-2020-fillable-1998-and-later",
+  "published_date": "2023-12-04",
+  "acquired_at": "2026-10-08",
+  "sha256": "95a6d2a2ae7d6db431ecd578444f8277b55a50eec08ebe013b685b21e76488aa",
+  "page_detail_date": "2023-12-04",
+  "guide_sources": [
+    {
+      "form_id": "RC4088",
+      "edition": "RC4088-Rev-23",
+      "language": "en",
+      "section_keys": [
+        "gifi_validity_check",
+        "gifi_reporting_in_dollars",
+        "gifi_appendix_a"
+      ],
+      "title": "General Index of Financial Information (GIFI)",
+      "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4088/general-index-financial-information-gifi.html",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4088/general-index-financial-information-gifi.html",
+      "sha256": "76b8787fd09cd6efa62b55cc5a9ed82d07d153db89af0b52d7b15d5cacfa5d30",
+      "artifact_path": "data/sources/t2-schedules/guides/76b8787fd09cd6efa62b55cc5a9ed82d07d153db89af0b52d7b15d5cacfa5d30.html",
+      "acquired_at": "2026-10-08"
+    }
+  ],
+  "capability_scope": {
+    "scope_id": "T2SCH100-2020-fillable-1998-and-later-tax-fields-v1",
+    "semantic_field_count": 221,
+    "writable_field_count": 220,
+    "read_only_field_count": 1,
+    "normalized_widget_count": 221,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 6,
+    "unresolved_xfa_field_count": 9,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_widget_reasons": [
+      "action_button_not_tax_data",
+      "warning_button_not_tax_data"
+    ],
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_EN",
+      "form1.Page1.Ftr.PageNumbers.CurrentPage",
+      "form1.Page1.Ftr.PageNumbers.PageCount",
+      "form1.Page1.P1_sf.P1_table1-Assets.P1_table1_row40.cell1.Footnote",
+      "form1.Page1.P1_sf.P1_table2-Liabilities.P1_table2_row40.cell1.Footnote",
+      "form1.Page1.P1_sf.P1_table3-ShareholderEquity.P1_table3_row16.cell1.Footnote",
+      "form1.Page1.P1_sf.P1_table4-RetainedEarnings.P1_table4_row14.cell1.Footnote",
+      "form1.Page2.P2_sf.PageNumbers.CurrentPage",
+      "form1.Page2.P2_sf.PageNumbers.PageCount"
+    ]
+  },
+  "purpose_status": "source_text_candidate",
+  "localization_sources": [
+    {
+      "metadata_key": "purpose",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch100.html",
+      "source_sha256": "865835286e9b99ac8d108e1cca7122b68b263d1405fc497173f4a48443bab149",
+      "source_text": "This schedule is for corporations who do not use tax preparation software and do not meet the criteria for the GIFI short form to report their balance sheet information.",
+      "extraction_method": "landing-page-purpose-v1",
+      "artifact_path": "data/sources/discovery/t2-schedules-html/865835286e9b99ac8d108e1cca7122b68b263d1405fc497173f4a48443bab149.html"
+    }
+  ]
+}

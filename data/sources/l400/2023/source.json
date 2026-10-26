@@ -1,0 +1,35 @@
+{
+  "schema_version": "1",
+  "form_id": "L400",
+  "edition": "L400-2023-04",
+  "role": "archived_input_example",
+  "selection_method": "explicit_source_selection",
+  "languages": {
+    "en": {
+      "title": "ARCHIVED — L400 Fuel Charge Registration",
+      "purpose_candidate": "Fill out this form if you are a person and you want to register under the Greenhouse Gas Pollution Pricing Act.",
+      "purpose_method": "meta_description",
+      "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/l400.html",
+      "landing_sha256": "6a3dd92ff2de344644168a8a945873e28329c8660e2845e1ef7ebcf4acf10809",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/l400/l400-fill-04-23e.pdf",
+      "pdf_sha256": "85939e07e2b5d62024edc1f4a5c72704a5a85d23f71f8c6e74df20547cecd8cd",
+      "pdf_path": "data/sources/l400/2023/en/l400-fill-04-23e.pdf",
+      "candidate_id": "xfa:00004",
+      "candidate_description": "Legal name.",
+      "landing_snapshot_path": "data/sources/l400/2023/en/landing.html"
+    },
+    "fr": {
+      "title": "ARCHIVÉE — L400 Inscription relative à la redevance sur les combustibles",
+      "purpose_candidate": "Remplissez ce formulaire si vous êtes une personne et désirez vous inscrire au régime de la Loi sur la tarification de la pollution causée par les gaz à effet de serre.",
+      "purpose_method": "meta_description",
+      "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/l400.html",
+      "landing_sha256": "3f2828b8a3557513512ecc989233678858979c9b62ed8473a0d058219f9c53f6",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/l400/l400-fill-04-23f.pdf",
+      "pdf_sha256": "da89559d7c38b00cad2b3f3b88ac26af6a7fa62941f60207a14056343d5d8d2c",
+      "pdf_path": "data/sources/l400/2023/fr/l400-fill-04-23f.pdf",
+      "candidate_id": "xfa:00004",
+      "candidate_description": "Nom légal.",
+      "landing_snapshot_path": "data/sources/l400/2023/fr/landing.html"
+    }
+  }
+}

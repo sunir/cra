@@ -1,0 +1,52 @@
+{
+  "acquired_at": "2026-10-09",
+  "edition": "T2SCH97-2021-fillable",
+  "family": "T2",
+  "form_id": "T2SCH97",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch97.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/25e73c21fbb5c2f0d7a367f5ff9ee159a6c56f590c77288569e2b56609039eec.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "25e73c21fbb5c2f0d7a367f5ff9ee159a6c56f590c77288569e2b56609039eec",
+      "source_text": "T2SCH97 Renseignements supplémentaires sur les sociétés non-résidentes au Canada",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch97.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/25e73c21fbb5c2f0d7a367f5ff9ee159a6c56f590c77288569e2b56609039eec.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "25e73c21fbb5c2f0d7a367f5ff9ee159a6c56f590c77288569e2b56609039eec",
+      "source_text": "Remplissez cette annexe et joignez-la à votre T2 - Déclaration de revenus des sociétés si vous êtes une société non-résidente qui produit une déclaration au Canada.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch97.html"
+    }
+  ],
+  "purpose": "Remplissez cette annexe et joignez-la à votre T2 - Déclaration de revenus des sociétés si vous êtes une société non-résidente qui produit une déclaration au Canada.",
+  "purpose_status": "source_text_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch97-fill-21f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2012 – PDF à remplir (t2sch97-fill-12f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch97-fill-21f.pdf)",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch97/t2sch97-fill-21f.pdf",
+  "title": "T2SCH97 Renseignements supplémentaires sur les sociétés non-résidentes au Canada",
+  "sha256": "e48bfdd9c3072bd73d632aaacb8e25c87168f3d19d047030c4ed531028629858",
+  "capability_scope": {
+    "scope_id": "T2SCH97-2021-fillable-tax-fields-v1",
+    "semantic_field_count": 6,
+    "writable_field_count": 6,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 17,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 2,
+    "unresolved_xfa_field_count": 5,
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount",
+      "form1.Page2.PageNumbers.CurrentPage",
+      "form1.Page2.PageNumbers.PageCount"
+    ],
+    "excluded_pdf_widget_status": "action_button_not_tax_data"
+  }
+}

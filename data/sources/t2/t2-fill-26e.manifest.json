@@ -1,0 +1,60 @@
+{
+  "form_id": "T2",
+  "family": "T2",
+  "title": "T2 Corporation Income Tax Return",
+  "purpose": "This form serves as a federal, provincial, and territorial corporation income tax return, unless the corporation is located in Quebec or Alberta. If such is the case, you have to file a separate provincial corporate return.",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2.html",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2/t2-fill-26e.pdf",
+  "language": "en",
+  "edition": "T2-2025-and-later-2026-05-04",
+  "published_date": "2026-05-04",
+  "acquired_at": "2026-10-08",
+  "capability_scope": {
+    "scope_id": "T2-2025-and-later-2026-05-04-tax-fields-v1",
+    "semantic_field_count": 318,
+    "writable_field_count": 317,
+    "read_only_field_count": 1,
+    "normalized_widget_count": 346,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 22,
+    "unresolved_xfa_field_count": 14,
+    "excluded_xfa_path_rule": "catalogued-non-tax-controls-v1",
+    "excluded_widget_reasons": [
+      "action_button_not_tax_data",
+      "warning_button_not_tax_data",
+      "informational_note_button_not_tax_data"
+    ],
+    "verification": {
+      "cli_roundtrip": "tests/test_cli_runtime.py::test_t2_complete_writable_slice_through_cli",
+      "pdfjs_render": "tests/test_pdfjs_render.py::test_current_t2_all_writable_fields_render_bilingually"
+    }
+  },
+  "sha256": "0b242d7ea6f05b532dcb6718d8a7946981b212aa598b679064171a02ba94aaa1",
+  "role": "return",
+  "guide_sources": [
+    {
+      "form_id": "T4012",
+      "edition": "2025",
+      "language": "en",
+      "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4012.html",
+      "online_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4012/t2-corporation-income-tax-guide.html",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4012/t2-corporation-income-tax-guide-chapter-1-page-1-t2-return.html",
+      "artifact_path": "data/sources/t2/guides/488babc631f77c7dd0b796bd20085e4e678c9bc804315938da1ebd723da5b50e.html",
+      "sha256": "488babc631f77c7dd0b796bd20085e4e678c9bc804315938da1ebd723da5b50e",
+      "acquired_at": "2026-10-08",
+      "media_type": "text/html",
+      "section_scope": "T2 lines 060 and 061"
+    }
+  ],
+  "purpose_status": "source_text_candidate",
+  "localization_sources": [
+    {
+      "metadata_key": "purpose",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2.html",
+      "source_sha256": "a2cd572ce72f5d164efe69c06d60d5d1f54ccac5803325fb23c6245a48a51416",
+      "source_text": "This form serves as a federal, provincial, and territorial corporation income tax return, unless the corporation is located in Quebec or Alberta. If such is the case, you have to file a separate provincial corporate return.",
+      "extraction_method": "landing-page-purpose-v1",
+      "artifact_path": "data/sources/discovery/html/a2cd572ce72f5d164efe69c06d60d5d1f54ccac5803325fb23c6245a48a51416.html"
+    }
+  ]
+}

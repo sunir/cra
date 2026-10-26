@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cra-forms.local/schemas/discovery-crawl-result.schema.json",
+  "title": "CRA bounded same-language discovery crawl result",
+  "type": "object",
+  "required": [
+    "contract_version", "operation", "status", "scope", "max_pages",
+    "max_depth", "pages", "edges", "issues"
+  ],
+  "properties": {
+    "contract_version": {"const": "1"},
+    "operation": {"const": "discover_crawl"},
+    "status": {"enum": ["catalogued_review_required", "partial_review_required"]},
+    "scope": {
+      "enum": [
+        "bounded_same_language_form_page_crawl",
+        "bounded_same_language_package_and_form_page_crawl"
+      ]
+    },
+    "max_pages": {"type": "integer", "minimum": 1, "maximum": 100},
+    "max_depth": {"type": "integer", "minimum": 0, "maximum": 5},
+    "follow_package_pages": {"const": true},
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["parent_url", "depth", "discovery"],
+        "properties": {
+          "parent_url": {"type": ["string", "null"], "format": "uri"},
+          "depth": {"type": "integer", "minimum": 0, "maximum": 5},
+          "discovery": {"$ref": "#/$defs/discoveryPage"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source_url", "target_url", "candidate_form_id", "link_text",
+          "section_heading", "link_context", "status"
+        ],
+        "properties": {
+          "source_url": {"type": "string", "format": "uri"},
+          "target_url": {"type": "string", "format": "uri"},
+          "candidate_form_id": {"type": "string"},
+          "link_text": {"type": "string"},
+          "section_heading": {"type": "string"},
+          "link_context": {"type": "string"},
+          "status": {
+            "enum": [
+              "queued", "same_page_fragment_skipped", "cross_language_link_skipped",
+              "already_queued_or_seen", "depth_limit_reached",
+              "candidate_identity_unresolved", "page_limit_reached"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["url", "code", "message"],
+        "properties": {
+          "url": {"type": "string", "format": "uri"},
+          "code": {"enum": ["page_discovery_failed", "page_limit_reached", "offline_snapshot_missing"]},
+          "message": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "$defs": {
+    "discoveryPage": {
+      "type": "object",
+      "required": [
+        "contract_version", "operation", "status", "scope", "seed",
+        "page_metadata", "resources", "issues"
+      ],
+      "properties": {
+        "contract_version": {"const": "1"},
+        "operation": {"const": "discover"},
+        "status": {"const": "catalogued_review_required"},
+        "scope": {"const": "one_official_landing_page"},
+        "seed": {
+          "type": "object",
+          "required": [
+            "form_id", "family", "language", "seed_kind", "url", "sha256",
+            "artifact_path", "acquired_at", "byte_size"
+          ],
+          "properties": {
+            "form_id": {"type": "string", "minLength": 1},
+            "family": {"enum": ["T1", "T2"]},
+            "language": {"enum": ["en", "fr"]},
+            "seed_kind": {"enum": ["form_landing_page", "package_landing_page", "guide_landing_page"]},
+            "url": {"type": "string", "format": "uri"},
+            "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "artifact_path": {"type": "string", "minLength": 1},
+            "acquired_at": {"type": "string", "format": "date"},
+            "byte_size": {"type": "integer", "minimum": 0}
+          },
+          "additionalProperties": false
+        },
+        "page_metadata": {
+          "type": "object",
+          "required": ["title_candidate", "purpose_candidate", "metadata_status"],
+          "properties": {
+            "title_candidate": {"type": ["string", "null"]},
+            "purpose_candidate": {"type": ["string", "null"]},
+            "metadata_status": {"const": "source_text_candidate"}
+          },
+          "additionalProperties": false
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "url", "link_text", "section_heading", "link_context",
+              "resource_kind", "review_status"
+            ],
+            "properties": {
+              "url": {"type": "string", "format": "uri"},
+              "link_text": {"type": "string"},
+              "section_heading": {"type": "string"},
+              "link_context": {"type": "string"},
+              "resource_kind": {
+                "enum": [
+                  "fillable_pdf_candidate", "standard_print_pdf_candidate",
+                  "large_print_pdf_candidate", "accessible_text_candidate",
+                  "form_landing_page_candidate", "package_page_candidate",
+                  "guide_or_worksheet_candidate", "related_official_page_candidate"
+                ]
+              },
+              "review_status": {"const": "discovery_candidate"},
+              "candidate_form_id": {"type": "string", "minLength": 1}
+            },
+            "additionalProperties": false
+          }
+        },
+        "issues": {
+          "type": "array",
+          "items": {"enum": ["page_title_not_extracted", "page_purpose_not_extracted"]}
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
