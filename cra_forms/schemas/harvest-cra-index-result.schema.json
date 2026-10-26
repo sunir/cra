@@ -24,7 +24,10 @@
         "outcome_counts": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
         "current_intake_complete": {"type": "integer", "minimum": 0},
         "current_terminal_nonpdf": {"type": "integer", "minimum": 0},
-        "pending_refresh": {"type": "integer", "minimum": 0}
+        "pending_refresh": {"type": "integer", "minimum": 0},
+        "pdf_stage_pending_refresh": {"type": "integer", "minimum": 0},
+        "landing_evidence_current": {"type": "integer", "minimum": 0},
+        "landing_evidence_pending": {"type": "integer", "minimum": 0}
       },
       "additionalProperties": false
     },

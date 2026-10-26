@@ -872,7 +872,7 @@ def _refresh_landing_evidence_batch(
         )
     all_todo = todo
     outcome_counts: dict[str, int] = {}
-    current_complete = current_terminal = 0
+    current_complete = current_terminal = landing_evidence_current = 0
     for entry, language, localized in all_todo:
         saved = current_rows.get((entry["form_id"], language))
         if not saved:
@@ -882,6 +882,10 @@ def _refresh_landing_evidence_batch(
             complete, terminal = _current_discovery_state(saved, localized, False)
             current_complete += int(complete)
             current_terminal += int(terminal)
+            landing_evidence_current += int(
+                saved[3] == LANDING_EVIDENCE_VERSION
+                and saved[10] == _index_entry_fingerprint(localized)
+            )
         outcome_counts[outcome] = outcome_counts.get(outcome, 0) + 1
     coverage = {
         "indexed_form_languages": len(all_todo),
@@ -890,6 +894,9 @@ def _refresh_landing_evidence_batch(
         "current_intake_complete": current_complete,
         "current_terminal_nonpdf": current_terminal,
         "pending_refresh": len(all_todo) - current_complete - current_terminal,
+        "pdf_stage_pending_refresh": len(all_todo) - current_complete - current_terminal,
+        "landing_evidence_current": landing_evidence_current,
+        "landing_evidence_pending": len(all_todo) - landing_evidence_current,
     }
     status_counts: dict[str, int] = {}
     for row in updates:

@@ -8197,3 +8197,18 @@ intakes and 223 pending extractor refreshes. This work does not refresh those
 PDF stages, review candidates, or establish complete semantic mappings. The
 batch path is covered by the offline hash-pinned replay regression; see
 `specs/evidence/cra-index-landing-v7-refresh-2026-10-26.md` for the run details.
+
+### 2026-10-26: report landing and PDF-stage freshness separately
+
+The landing-only run result previously exposed PDF-stage staleness only through
+`coverage.pending_refresh`, which could be mistaken for unfinished landing
+work. Its coverage now includes `landing_evidence_current` and
+`landing_evidence_pending` alongside `pdf_stage_pending_refresh` (with the
+existing `pending_refresh` retained for compatibility). The packaged and
+specification schemas are synchronized. A schema-validated no-op replay reports
+2,534 current landing-evidence rows, zero pending landing refreshes, 2,257
+current PDF intakes, and 223 pending PDF-stage refreshes. All 914 indexed T1/T2
+form-language entries are current under the full intake freshness check; the
+223 stale PDF-stage entries are outside the T1/T2 prefix slice. The focused
+offline replay regression passes and asserts these two freshness scopes
+independently.

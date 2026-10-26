@@ -29,3 +29,14 @@ hash-pinned landing artifact, does not invoke PDF re-extraction, refreshes the
 purpose candidate, and preserves the existing PDF stage records. Focused
 purpose regressions and this integration regression pass. PDF-stage freshness
 and semantic review remain separate work.
+
+## Freshness report clarification
+
+The landing-only result contract now distinguishes landing evidence from PDF
+extraction freshness. A schema-validated no-op replay after the v7 refresh
+reported 2,534 current landing-evidence rows and zero landing-evidence rows
+pending. It separately reported 2,257 current PDF intakes and 223 pending
+PDF-stage refreshes (`pending_refresh` remains as a compatibility alias for the
+PDF-stage count). A freshness audit against the same runtime found all 914
+indexed T1/T2 form-language entries current; the 223 pending PDF-stage entries
+are outside that T1/T2 slice.

@@ -1823,9 +1823,16 @@ def test_offline_harvest_replays_stale_extractor_from_hash_pinned_artifacts(tmp_
     evidence_refresh = module.harvest_index_pdfs(
         inventory, database, artifacts, offline=True, landing_evidence_only=True,
     )
+    result_schema = json.loads(
+        (ROOT / "cra_forms/schemas/harvest-cra-index-result.schema.json").read_text()
+    )
+    validate_contract(result_schema, evidence_refresh)
     assert evidence_refresh["refresh_scope"] == "landing_evidence_only"
     assert evidence_refresh["status_counts"] == {"intake_complete": 1}
     assert evidence_refresh["coverage"]["pending_refresh"] == 1
+    assert evidence_refresh["coverage"]["pdf_stage_pending_refresh"] == 1
+    assert evidence_refresh["coverage"]["landing_evidence_current"] == 1
+    assert evidence_refresh["coverage"]["landing_evidence_pending"] == 0
     with sqlite3.connect(database) as db:
         assert db.execute(
             "SELECT count(*) FROM intake_stage_results WHERE sha256=?", (pdf_hash,),
