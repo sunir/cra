@@ -8028,3 +8028,18 @@ semantic mapping as review-required and tax validation as not implemented;
 this makes the pipeline usable for real-form experiments without implying
 that heuristic candidates are already approved mappings.
 
+### 2026-10-26: verify the published pipeline from a cache-free checkout
+
+Created a detached worktree from the published `main` commit with no generated
+`build/` directory or `data/artifacts/` cache. This exposed two regression
+tests that had referred to locally generated inputs: the bilingual T1259
+roundtrip expected downloaded PDFs under the artifact cache, and one
+tree-ingest test expected a PDF.js geometry report under `build/`. Moved those
+small inputs into `tests/fixtures/` and changed both tests to use the fixtures.
+From the cache-free checkout, the bilingual T2 catalog-backed CLI fill/read
+test, bilingual T1259 generic fill/read test, and PDF.js geometry replay test
+pass (5 parametrized cases). The complete local-PDF roundtrip helper suite also
+passes there (7 tests), covering local T1 PDFs, direct CRA PDF URL cache,
+landing-page routing, native AcroForm and static-cell adapters. No generated
+catalog or downloaded-artifact corpus is needed for these checks.
+
