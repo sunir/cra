@@ -30,6 +30,20 @@ TERMINAL_DISCOVERY_STATUSES = {
 LANDING_EVIDENCE_VERSION = "cra-landing-evidence-v6"
 LANDING_RULE_EXTRACTOR_VERSION = "cra-landing-directive-pattern-v3"
 PDF_SELECTION_VERSION = "year-first-hash-verified-tie-v2"
+PAGE_FORM_ID_CANDIDATE_METHOD = "cra_landing_url_slug_v1"
+_PAGE_FORM_ID_SLUG = re.compile(r"^(?:\d{4,6}(?:-[A-Z0-9]+)*|[A-Z]{1,5}\d+[A-Z0-9-]*)$", re.IGNORECASE)
+
+
+def page_form_id_candidate(landing_url: str) -> str | None:
+    """Return a conservative CRA identifier candidate from an official page slug."""
+    if not _official_url(landing_url):
+        return None
+    slug = urlparse(landing_url).path.rstrip("/").rsplit("/", 1)[-1]
+    if slug.casefold().endswith(".html"):
+        slug = slug[:-5]
+    if not _PAGE_FORM_ID_SLUG.fullmatch(slug):
+        return None
+    return slug.upper()
 
 
 def _ensure_harvest_schema(db: sqlite3.Connection) -> None:
@@ -48,7 +62,8 @@ def _ensure_harvest_schema(db: sqlite3.Connection) -> None:
       landing_page_paragraphs_json TEXT, landing_evidence_method TEXT,
       landing_evidence_version TEXT, landing_evidence_review_status TEXT,
       pdf_candidate_rejections_json TEXT, pdf_selection_version TEXT,
-      pdf_selection_method TEXT,
+      pdf_selection_method TEXT, page_form_id_candidate TEXT,
+      page_form_id_method TEXT,
       status TEXT NOT NULL, error TEXT,
       PRIMARY KEY(form_id, language))""")
     db.execute("""CREATE TABLE IF NOT EXISTS intake_landing_rule_candidates (
@@ -66,12 +81,25 @@ def _ensure_harvest_schema(db: sqlite3.Connection) -> None:
                  "landing_page_paragraphs_json", "landing_evidence_method",
                  "landing_evidence_version", "landing_evidence_review_status",
                  "pdf_candidate_rejections_json", "pdf_selection_version",
-                 "pdf_selection_method"):
+                 "pdf_selection_method", "page_form_id_candidate", "page_form_id_method"):
         if name not in columns:
             default = " TEXT NOT NULL DEFAULT '1'" if name == "extractor_version" else " TEXT"
             db.execute(f"ALTER TABLE intake_discoveries ADD COLUMN {name}{default}")
     if "index_entry_sha256" not in columns:
         db.execute("ALTER TABLE intake_discoveries ADD COLUMN index_entry_sha256 TEXT")
+    old_candidates = db.execute(
+        "SELECT form_id,language,landing_url,page_form_id_candidate,page_form_id_method "
+        "FROM intake_discoveries"
+    ).fetchall()
+    for form_id, language, landing_url, previous_candidate, previous_method in old_candidates:
+        candidate = page_form_id_candidate(landing_url)
+        method = PAGE_FORM_ID_CANDIDATE_METHOD if candidate else None
+        if candidate != previous_candidate or method != previous_method:
+            db.execute(
+                "UPDATE intake_discoveries SET page_form_id_candidate=?,page_form_id_method=? "
+                "WHERE form_id=? AND language=?",
+                (candidate, method, form_id, language),
+            )
 
 
 def _index_entry_fingerprint(localized: dict[str, Any]) -> str:
@@ -345,6 +373,7 @@ def _harvest_one(
 ) -> dict[str, Any]:
     form_id = entry["form_id"]
     landing_url = localized["landing_url"]
+    page_id_candidate = page_form_id_candidate(landing_url)
     explicit_pdf_selection = selected_pdf_url is not None
     pdf_path: Path | None = None
     row: dict[str, Any] = {"form_id": form_id, "language": language, "landing_url": landing_url}
@@ -598,8 +627,9 @@ def _harvest_one(
                          landing_page_purpose_candidate,landing_page_purpose_method,
                          landing_page_paragraphs_json,landing_evidence_method,landing_evidence_version,
                          landing_evidence_review_status,pdf_candidate_rejections_json,
-                         pdf_selection_version,pdf_selection_method,error)
-                         VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,NULL)
+                         pdf_selection_version,pdf_selection_method,page_form_id_candidate,
+                         page_form_id_method,error)
+                         VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,NULL)
                          ON CONFLICT(form_id,language) DO UPDATE SET title=excluded.title,
                          landing_url=excluded.landing_url,landing_sha256=excluded.landing_sha256,
                          index_url=excluded.index_url,index_sha256=excluded.index_sha256,pdf_url=excluded.pdf_url,
@@ -618,7 +648,9 @@ def _harvest_one(
                          landing_evidence_review_status=excluded.landing_evidence_review_status,
                          pdf_candidate_rejections_json=excluded.pdf_candidate_rejections_json,
                          pdf_selection_version=excluded.pdf_selection_version,
-                         pdf_selection_method=excluded.pdf_selection_method,error=NULL""",
+                         pdf_selection_method=excluded.pdf_selection_method,
+                         page_form_id_candidate=excluded.page_form_id_candidate,
+                         page_form_id_method=excluded.page_form_id_method,error=NULL""",
                        (form_id, language, localized.get("title", ""), landing_url,
                         row.get("landing_sha256"), index_source.get("url"), index_source.get("sha256"),
                         row.get("pdf_url"), (row.get("intake") or {}).get("sha256"),
@@ -629,7 +661,9 @@ def _harvest_one(
                         json.dumps(row.get("landing_page_paragraphs", []), ensure_ascii=False),
                         row.get("landing_evidence_method"), LANDING_EVIDENCE_VERSION, "review_required",
                         json.dumps(row.get("pdf_candidate_rejections", []), ensure_ascii=False),
-                        PDF_SELECTION_VERSION, row["pdf_selection_method"]))
+                        PDF_SELECTION_VERSION, row["pdf_selection_method"],
+                        page_id_candidate,
+                        PAGE_FORM_ID_CANDIDATE_METHOD if page_id_candidate else None))
             if row.get("index_entry_sha256"):
                 db.execute("UPDATE intake_discoveries SET index_entry_sha256=? WHERE form_id=? AND language=?",
                            (row["index_entry_sha256"], form_id, language))
@@ -648,8 +682,9 @@ def _harvest_one(
                          landing_page_purpose_method,landing_page_paragraphs_json,
                          landing_evidence_method,landing_evidence_version,
                          landing_evidence_review_status,pdf_candidate_rejections_json,
-                         pdf_selection_version,status,extractor_version,error)
-                         VALUES(?,?,?,?,?,?,?,NULL,NULL,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+                         pdf_selection_version,page_form_id_candidate,page_form_id_method,
+                         status,extractor_version,error)
+                         VALUES(?,?,?,?,?,?,?,NULL,NULL,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
                          ON CONFLICT(form_id,language) DO UPDATE SET
                          title=excluded.title,landing_url=excluded.landing_url,
                          landing_sha256=excluded.landing_sha256,
@@ -664,6 +699,8 @@ def _harvest_one(
                          landing_evidence_version=excluded.landing_evidence_version,
                          landing_evidence_review_status=excluded.landing_evidence_review_status,
                          pdf_candidate_rejections_json=excluded.pdf_candidate_rejections_json,
+                         page_form_id_candidate=excluded.page_form_id_candidate,
+                         page_form_id_method=excluded.page_form_id_method,
                          extractor_version=excluded.extractor_version,status=excluded.status,error=excluded.error""",
                        (form_id, language, localized.get("title", ""), landing_url,
                         row.get("landing_sha256"), index_source.get("url"), index_source.get("sha256"),
@@ -676,7 +713,9 @@ def _harvest_one(
                         row.get("landing_evidence_method"), LANDING_EVIDENCE_VERSION,
                         "review_required",
                         json.dumps(row.get("pdf_candidate_rejections", []), ensure_ascii=False),
-                        PDF_SELECTION_VERSION, "discovery_failed", INTAKE_EXTRACTOR_VERSION,
+                        PDF_SELECTION_VERSION, page_id_candidate,
+                        PAGE_FORM_ID_CANDIDATE_METHOD if page_id_candidate else None,
+                        "discovery_failed", INTAKE_EXTRACTOR_VERSION,
                         row["error"]))
             if row.get("index_entry_sha256"):
                 db.execute("UPDATE intake_discoveries SET index_entry_sha256=? WHERE form_id=? AND language=?",
@@ -747,6 +786,17 @@ def intake_cra_landing_page(
         selected_pdf_url=source_url, discovery_method="direct_landing_page",
     )
     result["identity_method"] = identity_method
+    candidate_value = page_form_id_candidate(landing_url)
+    result["page_form_id_candidate"] = (
+        {
+            "value": candidate_value,
+            "method": PAGE_FORM_ID_CANDIDATE_METHOD,
+            "review_status": "review_required",
+            "source_url": landing_url,
+            "source_sha256": result.get("landing_sha256"),
+        }
+        if candidate_value else None
+    )
     return result
 
 

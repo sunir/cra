@@ -501,7 +501,10 @@ The French T2 case deliberately omits both `--form-id` and `--language` to
 exercise generic-page intake: the CLI infers French from the localized CRA URL
 and assigns a stable `CRA-PAGE-<url-hash>` identity. The test verifies that
 identity persists through SQLite description, fill/readback, and offline
-replay.
+replay. A separate review-required form-ID candidate is derived from form-like
+official URL slugs (for example `5000-r` → `5000-R`) and stored with its method,
+landing-page URL, and source hash. It does not replace the URL-derived intake
+key or claim that the slug has been semantically reviewed.
 
 The same online path was exercised against both official T1 Schedule 3 pages:
 

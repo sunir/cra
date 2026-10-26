@@ -511,6 +511,10 @@ several), pins both landing-page and PDF hashes, and stores structural evidence
 in SQLite without a T1/T2 manifest. `--form-id` and `--title` are optional: an
 omitted ID becomes a stable URL-derived key, and an omitted title uses the
 official page's first heading as a localized, review-required candidate.
+When the official page URL ends in a form-like slug such as `5000-r` or
+`t2sch1`, intake also stores that normalized form-number candidate with its
+URL and page-hash evidence. It remains review-required and does not replace
+the stable URL-derived key.
 `--language` is also optional when the official URL path starts with `/en/` or
 `/fr/`; without one of those prefixes, pass `--language en` or `--language fr`
 explicitly. The resolved source language is stored with the intake evidence.

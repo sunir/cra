@@ -39,6 +39,26 @@
       "type": "string",
       "format": "uri"
     },
+    "page_form_id_candidate": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "required": ["value", "method", "review_status", "source_url", "source_sha256"],
+          "properties": {
+            "value": {"type": "string", "minLength": 1},
+            "method": {"const": "cra_landing_url_slug_v1"},
+            "review_status": {"const": "review_required"},
+            "source_url": {"type": "string", "format": "uri"},
+            "source_sha256": {
+              "type": ["string", "null"],
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
     "status": {
       "enum": [
         "intake_complete",

@@ -2631,13 +2631,22 @@ def describe_intake(
                     "landing_evidence_version", "landing_evidence_review_status",
                 }
                 if required_discovery_columns.issubset(discovery_columns):
+                    form_id_candidate_sql = (
+                        "d.page_form_id_candidate" if "page_form_id_candidate" in discovery_columns
+                        else "NULL"
+                    )
+                    form_id_method_sql = (
+                        "d.page_form_id_method" if "page_form_id_method" in discovery_columns
+                        else "NULL"
+                    )
                     discovery_rows = db.execute(
                         "SELECT DISTINCT d.form_id,d.language,d.title,d.landing_url,d.landing_sha256,"
                         "d.index_url,d.index_sha256,d.pdf_url,d.artifact_sha256,d.status,"
                         "d.landing_page_heading_candidate,d.landing_page_meta_description_candidate,"
                         "d.landing_page_purpose_candidate,d.landing_page_purpose_method,"
                         "d.landing_page_paragraphs_json,d.landing_evidence_method,"
-                        "d.landing_evidence_version,d.landing_evidence_review_status "
+                        "d.landing_evidence_version,d.landing_evidence_review_status,"
+                        f"{form_id_candidate_sql},{form_id_method_sql} "
                         "FROM intake_discoveries d JOIN intake_document_sources s "
                         "ON s.source_form_id=d.form_id AND s.language=d.language "
                         "WHERE s.sha256=? ORDER BY d.form_id,d.language",
@@ -2669,6 +2678,14 @@ def describe_intake(
                             "evidence_method": discovered[15],
                             "evidence_version": discovered[16],
                             "review_status": discovered[17],
+                            "page_form_id_candidate": (
+                                {
+                                    "value": discovered[18], "method": discovered[19],
+                                    "review_status": "review_required", "source_url": discovered[3],
+                                    "source_sha256": discovered[4],
+                                }
+                                if discovered[18] else None
+                            ),
                         })
             matching_sources = [source for source in sources
                                 if (not form_id or source["source_form_id"] == form_id)

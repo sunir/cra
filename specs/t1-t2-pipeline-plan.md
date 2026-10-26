@@ -8068,3 +8068,25 @@ purpose/rule evidence, JSON contracts, fill, independent readback, and offline
 replay. The four cases pass. README and the testing guide show English and
 French T1 plus T2 landing-page examples.
 
+### 2026-10-26: persist a reviewable CRA form-number candidate from page URLs
+
+Generic page intake previously used a URL-hash key when `--form-id` was
+omitted, while the likely printed form number was only implicit in the URL
+slug. Added a conservative official-URL parser for form-like slugs such as
+`5000-r`, `t2sch1`, and `rc151`. It emits a normalized candidate with method,
+landing-page URL, landing-page SHA-256, and `review_required` status. SQLite
+stores the candidate separately from the stable intake key, and both the
+`intake-cra-page` result and `describe-intake` landing evidence expose it.
+Non-form-like paths and non-CRA hosts produce no candidate; the slug never
+becomes an approved identifier.
+
+The `intake_discoveries` migration adds candidate and method columns and
+backfills them from already stored landing URLs. This does not invalidate the
+page-text extractor or require a corpus refetch. An offline replay against the
+previously captured live T1 English catalog populated `5000-R`, reused the
+PDF intake, and retained clean SQLite integrity and foreign keys. The four
+bilingual T1/T2 page-to-fill regressions assert candidates and provenance;
+legacy-table migration, URL allowlist/pattern cases, and indexed offline
+backfill are covered too. The complete `tests/test_harvest_index.py` module
+passes (37 tests).
+

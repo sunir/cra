@@ -24,6 +24,38 @@ from cra_forms.schema_validation import validate_contract
 ROOT = Path(__file__).parents[1]
 
 
+@pytest.mark.parametrize(("url", "expected"), [
+    ("https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-r.html", "5000-R"),
+    ("https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2.html", "T2"),
+    ("https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch1.html", "T2SCH1"),
+    ("https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/rc151.html", "RC151"),
+    ("https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package.html", None),
+    ("https://example.com/forms/5000-r.html", None),
+])
+def test_page_form_id_candidate_uses_only_official_form_like_slugs(url, expected):
+    assert module.page_form_id_candidate(url) == expected
+
+
+def test_harvest_schema_migrates_page_form_id_candidate_columns(tmp_path):
+    database = tmp_path / "legacy.sqlite"
+    with sqlite3.connect(database) as db:
+        db.execute("""CREATE TABLE intake_discoveries (
+            form_id TEXT NOT NULL, language TEXT NOT NULL, title TEXT NOT NULL,
+            landing_url TEXT NOT NULL, candidate_urls TEXT NOT NULL,
+            status TEXT NOT NULL, error TEXT, PRIMARY KEY(form_id, language))""")
+        db.execute(
+            "INSERT INTO intake_discoveries VALUES(?,?,?,?,?,?,?)",
+            ("CRA-PAGE-old", "en", "Old form", "https://www.canada.ca/en/forms/rc151.html",
+             "[]", "intake_complete", None),
+        )
+        module._ensure_harvest_schema(db)
+        columns = {row[1] for row in db.execute("PRAGMA table_info(intake_discoveries)")}
+        assert {"page_form_id_candidate", "page_form_id_method"}.issubset(columns)
+        assert db.execute(
+            "SELECT title,page_form_id_candidate,page_form_id_method FROM intake_discoveries"
+        ).fetchone() == ("Old form", "RC151", "cra_landing_url_slug_v1")
+
+
 def test_purpose_source_map_hash_pins_official_bilingual_source(tmp_path):
     artifact = tmp_path / "guide.html"
     content = b'''<html><head><meta name="description" content="Use this form to report FHSA activities." /></head>
@@ -90,6 +122,11 @@ def test_offline_replay_persists_purpose_source_when_reusing_current_pdf(tmp_pat
         inventory, database, artifact_dir, form_ids={"T4FHSA"}, offline=False,
     )
     assert initial["status_counts"] == {"intake_complete": 2}
+    with sqlite3.connect(database) as db:
+        db.execute(
+            "UPDATE intake_discoveries SET landing_evidence_version='cra-landing-evidence-v6', "
+            "page_form_id_candidate=NULL,page_form_id_method=NULL WHERE form_id='T4FHSA'"
+        )
 
     purpose_sources = module.load_purpose_source_map(
         ROOT / "specs/evidence/cra-purpose-source-map.json"
@@ -106,7 +143,15 @@ def test_offline_replay_persists_purpose_source_when_reusing_current_pdf(tmp_pat
             "SELECT language,source_url,source_sha256,purpose_candidate,review_status "
             "FROM intake_document_purpose_sources WHERE form_id='T4FHSA' ORDER BY language"
         ).fetchall()
+        identifier_candidates = db.execute(
+            "SELECT language,page_form_id_candidate,page_form_id_method "
+            "FROM intake_discoveries WHERE form_id='T4FHSA' ORDER BY language"
+        ).fetchall()
         assert len(saved) == 2
+        assert identifier_candidates == [
+            ("en", "T4FHSA", "cra_landing_url_slug_v1"),
+            ("fr", "T4FHSA", "cra_landing_url_slug_v1"),
+        ]
         assert db.execute("PRAGMA foreign_key_check").fetchall() == []
     for language, item in source["languages"].items():
         pdf_digest = item["pdf_sha256"]
@@ -466,6 +511,14 @@ def test_pinned_bilingual_t1_t2_landing_page_intake_fills_and_reads_real_pdf(
     intake = invoke_cli(*arguments)
     validate_schema("cra-page-intake-result.schema.json", intake)
     assert intake["status"] == "intake_complete"
+    page_id_candidate = intake["page_form_id_candidate"]
+    assert page_id_candidate == {
+        "value": manifest["form_id"],
+        "method": "cra_landing_url_slug_v1",
+        "review_status": "review_required",
+        "source_url": page_url,
+        "source_sha256": landing_hash,
+    }
     assert intake["language"] == language
     assert intake["identity_method"] == (
         "provided_form_id" if form_id is not None else "url_sha256_prefix"
@@ -489,6 +542,12 @@ def test_pinned_bilingual_t1_t2_landing_page_intake_fills_and_reads_real_pdf(
     assert document["identity"]["source_language"] == language
     assert document["landing_evidence"][0]["purpose_candidate"] == manifest["purpose"]
     assert document["landing_evidence"][0]["landing_sha256"] == landing_hash
+    assert document["landing_evidence"][0]["page_form_id_candidate"] == page_id_candidate
+    with sqlite3.connect(database) as db:
+        assert db.execute(
+            "SELECT page_form_id_candidate,page_form_id_method FROM intake_discoveries "
+            "WHERE form_id=? AND language=?", (intake["form_id"], language),
+        ).fetchone() == (manifest["form_id"], "cra_landing_url_slug_v1")
     rule = next(
         item for item in document["pdf_rule_candidates"]
         if item["language"] == language and rule_text_fragment in item["text"]
