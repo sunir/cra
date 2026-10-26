@@ -8112,8 +8112,11 @@ and it does not establish PDF availability or semantic field mappings.
 
 A full offline refresh of the generated index catalog exposed a re-ingestion
 failure: as stale PDF snapshots were regenerated, `discovery_failed` rows grew
-from 21 to 67, with SQLite reporting foreign-key failures. The replay was
-interrupted. Raw candidate replacement had not first removed derived bilingual
+from 21 to 71, with SQLite reporting foreign-key failures. The command was
+interrupted, then its already-submitted worker tasks drained before exit. A
+read-only query found 2,409 `intake_complete`, 54 `no_pdf_link`, and 71
+`discovery_failed` rows; all 71 failures have pinned PDFs. Raw candidate
+replacement had not first removed derived bilingual
 rule pairs/reviews, semantic proposal drafts, and bilingual XFA pairs that
 reference those candidates. Re-ingestion now invalidates those dependent rows
 in child-to-parent order before replacing the raw snapshot. A regression builds
