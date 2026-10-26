@@ -349,6 +349,10 @@ def main() -> None:
                                help="also extract and persist review-only vector/raster-cell candidates")
     harvest_index.add_argument("--offline", action="store_true",
                                help="replay pending records only from hash-verified local HTML/PDF artifacts")
+    harvest_index.add_argument(
+        "--landing-evidence-only", action="store_true",
+        help="refresh pinned landing-page evidence without rerunning PDF or static extraction (requires --offline)",
+    )
     harvest_index.add_argument("--form-id", action="append", dest="form_ids",
                                help="limit to this CRA form ID; repeat to select several forms")
     harvest_index.add_argument("--select-pdf", action="append", dest="pdf_selections",
@@ -1104,7 +1108,7 @@ def main() -> None:
                 pdf_selections=pdf_selections,
                 purpose_sources=purpose_sources,
                 workers=args.workers, include_static_layout=args.include_static_layout,
-                offline=args.offline,
+                offline=args.offline, landing_evidence_only=args.landing_evidence_only,
             )
             schema_path = Path(__file__).parent / "schemas/harvest-cra-index-result.schema.json"
             schema = json.loads(schema_path.read_text(encoding="utf-8"))

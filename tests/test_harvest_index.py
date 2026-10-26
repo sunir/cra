@@ -1798,7 +1798,46 @@ def test_offline_harvest_replays_stale_extractor_from_hash_pinned_artifacts(tmp_
     (tmp_path / "landing.html").write_bytes(page_bytes)
     monkeypatch.setattr(module, "fetch_pdf", lambda *_args, **_kwargs: (pdf, pdf_hash))
     database = tmp_path / "catalog.sqlite"
-    module.harvest_index_pdfs(inventory, database, artifacts, include_static_layout=True)
+    initial = module.harvest_index_pdfs(inventory, database, artifacts, include_static_layout=True)
+    assert initial["status_counts"] == {"intake_complete": 1}
+    original_stage_hashes = module.current_intake_stage_hashes
+    original_ingest = module.ingest_unclassified_pdf
+    original_reused_pdf = module._reused_pdf_path
+    with sqlite3.connect(database) as db:
+        stage_run_count = db.execute(
+            "SELECT count(*) FROM intake_stage_results WHERE sha256=?", (pdf_hash,),
+        ).fetchone()[0]
+        db.execute(
+            "UPDATE intake_discoveries SET landing_evidence_version='cra-landing-evidence-v6',"
+            "landing_page_purpose_candidate='Use your preferred screen reader'"
+        )
+    monkeypatch.setattr(module, "current_intake_stage_hashes", lambda _db: set())
+    monkeypatch.setattr(
+        module, "ingest_unclassified_pdf",
+        lambda *_args, **_kwargs: pytest.fail("landing-only replay must not re-extract the PDF"),
+    )
+    monkeypatch.setattr(
+        module, "_reused_pdf_path",
+        lambda *_args, **_kwargs: pytest.fail("landing-only replay must not open an unchanged PDF"),
+    )
+    evidence_refresh = module.harvest_index_pdfs(
+        inventory, database, artifacts, offline=True, landing_evidence_only=True,
+    )
+    assert evidence_refresh["refresh_scope"] == "landing_evidence_only"
+    assert evidence_refresh["status_counts"] == {"intake_complete": 1}
+    assert evidence_refresh["coverage"]["pending_refresh"] == 1
+    with sqlite3.connect(database) as db:
+        assert db.execute(
+            "SELECT count(*) FROM intake_stage_results WHERE sha256=?", (pdf_hash,),
+        ).fetchone()[0] == stage_run_count
+        assert db.execute(
+            "SELECT landing_page_purpose_candidate,landing_evidence_version "
+            "FROM intake_discoveries WHERE form_id='T4' AND language='en'"
+        ).fetchone() == ("Replay a pinned return.", module.LANDING_EVIDENCE_VERSION)
+    monkeypatch.setattr(module, "current_intake_stage_hashes", original_stage_hashes)
+    monkeypatch.setattr(module, "ingest_unclassified_pdf", original_ingest)
+    monkeypatch.setattr(module, "_reused_pdf_path", original_reused_pdf)
+
     with sqlite3.connect(database) as db:
         digest = pdf_hash
         span = db.execute(

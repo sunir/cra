@@ -734,6 +734,182 @@ def _harvest_one(
     return row
 
 
+def _refresh_landing_evidence_batch(
+    todo: list[tuple[dict[str, Any], str, dict[str, Any]]],
+    prior_by_key: dict[tuple[str, str], tuple[Any, ...]],
+    database_path: Path,
+    artifact_dir: Path | str,
+    current_stage_hashes: set[str],
+    *, limit: int | None, workers: int,
+) -> dict[str, Any]:
+    """Reparse hash-pinned landing pages and commit all evidence in one transaction."""
+    pending = []
+    skipped_current = 0
+    for entry, language, localized in todo:
+        key = (entry["form_id"], language)
+        previous = prior_by_key.get(key)
+        if not previous or not previous[6]:
+            raise ValueError(
+                f"landing-evidence-only offline refresh requires a pinned page for {key[0]}:{language}"
+            )
+        if previous[10] != _index_entry_fingerprint(localized):
+            raise ValueError(
+                f"landing-evidence-only refresh cannot reconcile changed index entry {key[0]}:{language}"
+            )
+        recover_locked_status = bool(
+            previous[0] == "discovery_failed" and previous[5] and previous[8]
+        )
+        if previous[3] == LANDING_EVIDENCE_VERSION and not recover_locked_status:
+            skipped_current += 1
+            continue
+        if previous[7] and previous[7] != PDF_SELECTION_VERSION:
+            raise ValueError(
+                f"landing-evidence-only refresh cannot update stale PDF selection for {key[0]}:{language}"
+            )
+        html_path = _cached_artifact_path(
+            Path(artifact_dir) / "html", previous[6], ".html", "landing-page snapshot",
+        )
+        pending.append((entry, language, localized, previous, html_path))
+    if limit is not None:
+        pending = pending[:limit]
+
+    hashes = sorted({item[3][5] for item in pending if item[3][5]})
+    page_text_by_hash: dict[str, str] = {}
+    with sqlite3.connect(database_path, timeout=90) as db:
+        for start in range(0, len(hashes), 800):
+            chunk = hashes[start:start + 800]
+            placeholders = ",".join("?" for _ in chunk)
+            page_text_by_hash.update(db.execute(
+                f"SELECT sha256,text_content FROM intake_pages "
+                f"WHERE page_index=0 AND sha256 IN ({placeholders})", chunk,
+            ).fetchall())
+
+    def parse_one(item):
+        entry, language, localized, previous, html_path = item
+        landing_url = localized["landing_url"]
+        if previous[4] and not _official_url(previous[4]):
+            raise ValueError(f"saved PDF URL is not official for {entry['form_id']}:{language}")
+        html = html_path.read_text(encoding="utf-8", errors="replace")
+        parser = _LandingPageParser(landing_url)
+        parser.feed(html)
+        parser.close()
+        paragraphs = parser.paragraphs[:12]
+        purpose = landing_page_purpose_candidate(parser.meta_description, parser.paragraphs)
+        purpose_method = None
+        if purpose:
+            purpose_method = (
+                "meta_description"
+                if landing_page_purpose_candidate(parser.meta_description, []) == purpose
+                else "first_intro_paragraph"
+            )
+        if not purpose and previous[5] in page_text_by_hash:
+            purpose, purpose_method = _pdf_document_purpose_candidate(
+                None, page_text_by_hash[previous[5]], language,
+            )
+        evidence_method = purpose_method or (
+            "meta_description" if parser.meta_description else
+            "intro_paragraphs" if paragraphs else "heading_only"
+        )
+        page_id_candidate = page_form_id_candidate(landing_url)
+        return {
+            "form_id": entry["form_id"], "language": language,
+            "status": "intake_complete" if previous[0] == "discovery_failed" and previous[5]
+            else previous[0],
+            "landing_sha256": previous[6],
+            "heading": " ".join(parser.h1_parts).strip() or None,
+            "meta_description": parser.meta_description,
+            "purpose": purpose,
+            "purpose_method": purpose_method,
+            "paragraphs_json": json.dumps(paragraphs, ensure_ascii=False),
+            "evidence_method": evidence_method,
+            "page_form_id_candidate": page_id_candidate,
+            "page_form_id_method": PAGE_FORM_ID_CANDIDATE_METHOD if page_id_candidate else None,
+            "rules": extract_landing_rule_candidates(
+                parser.paragraphs, language, landing_url, previous[6],
+            ),
+        }
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        updates = list(pool.map(parse_one, pending))
+
+    with SQLITE_WRITE_LOCK, sqlite3.connect(database_path, timeout=180) as db:
+        for row in updates:
+            changed = db.execute(
+                "UPDATE intake_discoveries SET landing_page_heading_candidate=?,"
+                "landing_page_meta_description_candidate=?,landing_page_purpose_candidate=?,"
+                "landing_page_purpose_method=?,landing_page_paragraphs_json=?,"
+                "landing_evidence_method=?,landing_evidence_version=?,"
+                "landing_evidence_review_status='review_required',page_form_id_candidate=?,"
+                "page_form_id_method=?,status=?,error=CASE WHEN status='discovery_failed' "
+                "AND ?='intake_complete' THEN NULL ELSE error END "
+                "WHERE form_id=? AND language=? "
+                "AND landing_sha256=?",
+                (row["heading"], row["meta_description"], row["purpose"],
+                 row["purpose_method"], row["paragraphs_json"], row["evidence_method"],
+                 LANDING_EVIDENCE_VERSION, row["page_form_id_candidate"],
+                 row["page_form_id_method"], row["status"], row["status"], row["form_id"],
+                 row["language"], row["landing_sha256"]),
+            )
+            if changed.rowcount != 1:
+                raise ValueError(
+                    f"landing source changed during refresh for {row['form_id']}:{row['language']}"
+                )
+            _replace_landing_rule_candidates(
+                db, row["form_id"], row["language"], row["landing_sha256"], row["rules"],
+            )
+
+    current_rows: dict[tuple[str, str], tuple[Any, ...]] = {}
+    with sqlite3.connect(database_path, timeout=90) as db:
+        rows = db.execute(
+            "SELECT d.form_id,d.language,d.status,d.extractor_version,d.static_layout_version,"
+            "d.landing_evidence_version,d.pdf_url,d.artifact_sha256,d.landing_sha256,"
+            "d.pdf_selection_version,i.extractor_version,d.index_sha256,d.index_entry_sha256 "
+            "FROM intake_discoveries d LEFT JOIN intake_documents i ON i.sha256=d.artifact_sha256"
+        ).fetchall()
+    for row in rows:
+        current_rows[(row[0], row[1])] = tuple(row[2:]) + (
+            bool(row[7] and row[7] in current_stage_hashes),
+        )
+    all_todo = todo
+    outcome_counts: dict[str, int] = {}
+    current_complete = current_terminal = 0
+    for entry, language, localized in all_todo:
+        saved = current_rows.get((entry["form_id"], language))
+        if not saved:
+            outcome = "not_started"
+        else:
+            outcome = saved[0]
+            complete, terminal = _current_discovery_state(saved, localized, False)
+            current_complete += int(complete)
+            current_terminal += int(terminal)
+        outcome_counts[outcome] = outcome_counts.get(outcome, 0) + 1
+    coverage = {
+        "indexed_form_languages": len(all_todo),
+        "discovery_rows_present": len(all_todo) - outcome_counts.get("not_started", 0),
+        "outcome_counts": outcome_counts,
+        "current_intake_complete": current_complete,
+        "current_terminal_nonpdf": current_terminal,
+        "pending_refresh": len(all_todo) - current_complete - current_terminal,
+    }
+    status_counts: dict[str, int] = {}
+    for row in updates:
+        status_counts[row["status"]] = status_counts.get(row["status"], 0) + 1
+    results = [{
+        "form_id": row["form_id"], "language": row["language"],
+        "status": row["status"], "landing_sha256": row["landing_sha256"],
+        "landing_evidence_version": LANDING_EVIDENCE_VERSION,
+        "purpose_method": row["purpose_method"],
+        "page_form_id_candidate": row["page_form_id_candidate"],
+        "landing_rule_candidate_count": len(row["rules"]),
+    } for row in updates]
+    return {
+        "contract_version": "1", "operation": "harvest-cra-index",
+        "requested": len(updates), "skipped_already_complete": skipped_current,
+        "skipped_terminal_outcomes": 0, "deferred_offline_unpinned": 0,
+        "source_changed_refreshes": 0, "workers": workers, "offline": True,
+        "refresh_scope": "landing_evidence_only", "status_counts": status_counts,
+        "coverage": coverage, "results": results, "database": str(database_path),
+    }
 def intake_cra_landing_page(
     landing_url: str, form_id: str | None, language: str | None, database_path: Path | str,
     artifact_dir: Path | str, *, title: str | None = None,
@@ -813,6 +989,7 @@ def harvest_index_pdfs(
     pdf_selections: dict[tuple[str, str], str] | None = None,
     purpose_sources: dict[tuple[str, str], dict[str, Any]] | None = None,
     workers: int = 4, include_static_layout: bool = False, offline: bool = False,
+    landing_evidence_only: bool = False,
 ) -> dict[str, Any]:
     """Discover and structurally intake the top direct PDF candidate per index row.
 
@@ -836,6 +1013,12 @@ def harvest_index_pdfs(
     todo_keys = {(entry["form_id"], language) for entry, language, _ in todo}
     pdf_selections = pdf_selections or {}
     purpose_sources = purpose_sources or {}
+    if landing_evidence_only and not offline:
+        raise ValueError("landing-evidence-only refresh requires --offline")
+    if landing_evidence_only and include_static_layout:
+        raise ValueError("landing-evidence-only refresh cannot recompute static layout")
+    if landing_evidence_only and (pdf_selections or purpose_sources):
+        raise ValueError("landing-evidence-only refresh cannot change PDF or purpose-source selections")
     unknown_selections = set(pdf_selections) - todo_keys
     if unknown_selections:
         raise ValueError(
@@ -920,6 +1103,11 @@ def harvest_index_pdfs(
         (row[0], row[1]): tuple(row[2:]) + (str(row[7]) in current_stage_hashes if row[7] else False,)
         for row in prior_rows
     }
+    if landing_evidence_only:
+        return _refresh_landing_evidence_batch(
+            todo, prior_by_key, db_path, artifact_dir, current_stage_hashes,
+            limit=limit, workers=workers,
+        )
     for entry, language, localized in todo:
         previous = prior_by_key.get((entry["form_id"], language))
         complete_current, nonpdf_terminal_current = _current_discovery_state(
@@ -975,7 +1163,7 @@ def harvest_index_pdfs(
                 continue
             try:
                 _cached_artifact_path(Path(artifact_dir) / "html", previous[6], ".html", "landing-page snapshot")
-                if previous[0] == "intake_complete":
+                if previous[0] == "intake_complete" and not landing_evidence_only:
                     if not previous[5]:
                         raise ValueError("no pinned PDF SHA-256")
                     _cached_artifact_path(Path(artifact_dir) / "pdf", previous[5], ".pdf", "PDF artifact")
@@ -1051,5 +1239,6 @@ def harvest_index_pdfs(
             "deferred_offline_unpinned": deferred_offline_unpinned,
             "source_changed_refreshes": sum(row.get("refresh_reason") == "index_entry_changed" for row in result_rows),
             "workers": workers, "offline": offline,
+            "refresh_scope": "landing_evidence_only" if landing_evidence_only else "full_intake",
             "status_counts": counts, "coverage": coverage,
             "results": result_rows, "database": str(db_path)}

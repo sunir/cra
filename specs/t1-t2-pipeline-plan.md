@@ -8179,3 +8179,21 @@ full index-harvest module passes (52 tests). The all-index catalog still needs
 a v7 offline evidence refresh; this focused replay does not claim that broad
 refresh is complete or promote T1-ADJ structural candidates to reviewed
 semantic mappings.
+
+### 2026-10-26: refresh all bilingual landing evidence to v7
+
+The offline landing-evidence-only replay completed over the pinned 2,534-row
+English/French index without reopening or re-extracting any PDF. It reparsed 499
+hash-pinned landing snapshots and skipped 2,035 rows already on v7. The resulting
+database has all 2,534 rows on `cra-landing-evidence-v7`: 2,480 PDF-intake rows
+and 54 `no_pdf_link` terminal rows, with zero `discovery_failed` rows. This also
+recovered 19 transient lock-failed rows from their persisted PDF intake records.
+The replay wrote landing descriptions and candidate rules in one transaction to
+avoid the per-row SQLite lock failures seen during the earlier attempt.
+
+Landing evidence freshness is now complete for the pinned index. PDF extraction
+stage freshness remains separate: the replay report counts 2,257 current PDF
+intakes and 223 pending extractor refreshes. This work does not refresh those
+PDF stages, review candidates, or establish complete semantic mappings. The
+batch path is covered by the offline hash-pinned replay regression; see
+`specs/evidence/cra-index-landing-v7-refresh-2026-10-26.md` for the run details.
