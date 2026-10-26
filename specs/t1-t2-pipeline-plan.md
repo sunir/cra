@@ -8144,3 +8144,15 @@ The generated artifacts and machine-readable reports are in the ignored
 reproducibility evidence across representative return, schedule, and slip
 families; it does not claim complete semantic mappings or executable tax
 validation for those forms.
+
+### 2026-10-26: make CRA index identifier coverage a regression gate
+
+Added a regression over the pinned bilingual CRA forms-by-number inventory.
+It derives a form-ID candidate from each of the 1,267 English and 1,267 French
+official landing-page URLs and requires all 2,534 candidates to exactly match
+their inventory IDs. The focused parser gate passes (18 tests), and the full
+`tests/test_harvest_index.py` module passes (49 tests). This makes the previous
+one-off 2,534-URL coverage check repeatable whenever the URL parser changes.
+Candidates remain `review_required`; complete identifier extraction does not
+approve form identity or establish PDF availability, semantic field mappings,
+or tax validation.

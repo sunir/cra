@@ -46,6 +46,28 @@ def test_page_form_id_candidate_uses_only_official_form_like_slugs(url, expected
     assert module.page_form_id_candidate(url) == expected
 
 
+def test_page_form_id_candidates_cover_the_pinned_bilingual_cra_index_exactly():
+    inventory = json.loads(
+        (ROOT / "specs/evidence/discovery-cra-form-index.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    entries = inventory["entries"]
+    assert len(entries) == 1267
+
+    checked = 0
+    for entry in entries:
+        expected = entry["form_id"]
+        for language in ("en", "fr"):
+            landing_url = entry["languages"][language]["landing_url"]
+            assert module.page_form_id_candidate(landing_url) == expected, (
+                expected, language, landing_url
+            )
+            checked += 1
+
+    assert checked == 2534
+
+
 def test_harvest_schema_migrates_page_form_id_candidate_columns(tmp_path):
     database = tmp_path / "legacy.sqlite"
     with sqlite3.connect(database) as db:
