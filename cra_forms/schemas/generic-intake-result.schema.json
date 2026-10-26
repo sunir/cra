@@ -169,7 +169,7 @@
                       "required": ["value", "method", "review_status", "source_url", "source_sha256"],
                       "properties": {
                         "value": {"type": "string", "minLength": 1},
-                        "method": {"const": "cra_landing_url_slug_v1"},
+                        "method": {"const": "cra_landing_url_slug_v2"},
                         "review_status": {"const": "review_required"},
                         "source_url": {"type": "string", "format": "uri"},
                         "source_sha256": {

@@ -29,6 +29,16 @@ ROOT = Path(__file__).parents[1]
     ("https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2.html", "T2"),
     ("https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch1.html", "T2SCH1"),
     ("https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/rc151.html", "RC151"),
+    ("https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/93-098.html", "93-098"),
+    ("https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/agr-1.html", "AGR-1"),
+    ("https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/agr-1-legal.html", "AGR-1-LEGAL"),
+    ("https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/agr-1sum.html", "AGR-1SUM"),
+    ("https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/aut-01.html", "AUT-01"),
+    ("https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/aut-01x.html", "AUT-01X"),
+    ("https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/dst-t183.html", "DST-T183"),
+    ("https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/uht-183.html", "UHT-183"),
+    ("https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/uht-2900.html", "UHT-2900"),
+    ("https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/tax-information.html", None),
     ("https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package.html", None),
     ("https://example.com/forms/5000-r.html", None),
 ])
@@ -53,7 +63,7 @@ def test_harvest_schema_migrates_page_form_id_candidate_columns(tmp_path):
         assert {"page_form_id_candidate", "page_form_id_method"}.issubset(columns)
         assert db.execute(
             "SELECT title,page_form_id_candidate,page_form_id_method FROM intake_discoveries"
-        ).fetchone() == ("Old form", "RC151", "cra_landing_url_slug_v1")
+        ).fetchone() == ("Old form", "RC151", "cra_landing_url_slug_v2")
 
 
 def test_purpose_source_map_hash_pins_official_bilingual_source(tmp_path):
@@ -149,8 +159,8 @@ def test_offline_replay_persists_purpose_source_when_reusing_current_pdf(tmp_pat
         ).fetchall()
         assert len(saved) == 2
         assert identifier_candidates == [
-            ("en", "T4FHSA", "cra_landing_url_slug_v1"),
-            ("fr", "T4FHSA", "cra_landing_url_slug_v1"),
+            ("en", "T4FHSA", "cra_landing_url_slug_v2"),
+            ("fr", "T4FHSA", "cra_landing_url_slug_v2"),
         ]
         assert db.execute("PRAGMA foreign_key_check").fetchall() == []
     for language, item in source["languages"].items():
@@ -514,7 +524,7 @@ def test_pinned_bilingual_t1_t2_landing_page_intake_fills_and_reads_real_pdf(
     page_id_candidate = intake["page_form_id_candidate"]
     assert page_id_candidate == {
         "value": manifest["form_id"],
-        "method": "cra_landing_url_slug_v1",
+        "method": "cra_landing_url_slug_v2",
         "review_status": "review_required",
         "source_url": page_url,
         "source_sha256": landing_hash,
@@ -547,7 +557,7 @@ def test_pinned_bilingual_t1_t2_landing_page_intake_fills_and_reads_real_pdf(
         assert db.execute(
             "SELECT page_form_id_candidate,page_form_id_method FROM intake_discoveries "
             "WHERE form_id=? AND language=?", (intake["form_id"], language),
-        ).fetchone() == (manifest["form_id"], "cra_landing_url_slug_v1")
+        ).fetchone() == (manifest["form_id"], "cra_landing_url_slug_v2")
     rule = next(
         item for item in document["pdf_rule_candidates"]
         if item["language"] == language and rule_text_fragment in item["text"]

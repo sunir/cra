@@ -8090,3 +8090,21 @@ legacy-table migration, URL allowlist/pattern cases, and indexed offline
 backfill are covered too. The complete `tests/test_harvest_index.py` module
 passes (37 tests).
 
+### 2026-10-26: cover segmented CRA identifiers in landing-page slugs
+
+The first URL-slug pattern missed nine official form IDs whose slugs use
+letter/digit segments such as `AGR-1`, `DST-T183`, and `UHT-2900`. Expanded the
+conservative pattern for those code-like forms and bumped the evidence method
+to `cra_landing_url_slug_v2`; generic prose slugs and non-CRA hosts still do not
+produce candidates. The existing SQLite migration recomputes candidates from
+stored landing URLs, so this change requires no PDF or page refetch.
+
+Evaluating the v2 parser over the 2,534 English/French landing URLs stored for
+the pinned CRA index snapshot yields a candidate for all 2,534 rows, with 2,534
+exact normalized matches to the inventory form IDs and zero mismatches. The
+focused parser and migration cases pass (17 tests), and the public
+manifest-free CLI intake pipeline passes (1 test), checking output-schema
+validation and SQLite persistence. This measures only URL-based identifier
+candidate coverage against that snapshot; the values remain `review_required`
+and it does not establish PDF availability or semantic field mappings.
+

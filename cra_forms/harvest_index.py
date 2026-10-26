@@ -30,8 +30,15 @@ TERMINAL_DISCOVERY_STATUSES = {
 LANDING_EVIDENCE_VERSION = "cra-landing-evidence-v6"
 LANDING_RULE_EXTRACTOR_VERSION = "cra-landing-directive-pattern-v3"
 PDF_SELECTION_VERSION = "year-first-hash-verified-tie-v2"
-PAGE_FORM_ID_CANDIDATE_METHOD = "cra_landing_url_slug_v1"
-_PAGE_FORM_ID_SLUG = re.compile(r"^(?:\d{4,6}(?:-[A-Z0-9]+)*|[A-Z]{1,5}\d+[A-Z0-9-]*)$", re.IGNORECASE)
+PAGE_FORM_ID_CANDIDATE_METHOD = "cra_landing_url_slug_v2"
+_PAGE_FORM_ID_SLUG = re.compile(
+    r"^(?:"
+    r"\d{2,6}(?:-[A-Z0-9]{1,12})+|"
+    r"[A-Z]{1,5}\d+[A-Z0-9-]*|"
+    r"[A-Z]{1,8}-(?=[A-Z0-9-]*\d)[A-Z0-9]{1,12}(?:-[A-Z0-9]{1,12}){0,2}"
+    r")$",
+    re.IGNORECASE,
+)
 
 
 def page_form_id_candidate(landing_url: str) -> str | None:
