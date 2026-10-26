@@ -8043,18 +8043,28 @@ passes there (7 tests), covering local T1 PDFs, direct CRA PDF URL cache,
 landing-page routing, native AcroForm and static-cell adapters. No generated
 catalog or downloaded-artifact corpus is needed for these checks.
 
-### 2026-10-26: run the one-command helper against a live T1 page
+### 2026-10-26: run the one-command helper against live bilingual T1 pages
 
-Ran `tools/roundtrip-local-pdf.sh` with only the official 5000-R landing-page
-URL and a synthetic value request; no form ID or language override was needed.
-The page intake inferred English, captured its localized title and purpose,
-selected the official 2025 `5000-r-fill-25e.pdf` URL, and persisted 295
-review-required field candidates. The helper filled `xfa:00001` with a synthetic
-taxpayer name and independently read back the exact value. The SQLite database
-passes `quick_check` and has no foreign-key violations. Artifacts are under
-`build/manual-test/live-t1-page-helper-2026-10-26/`. This complements the live
-T2 landing-page helper run and demonstrates the same operator path on both
-return families; it does not approve the candidates or implement tax
-validation. README and the testing guide now show T1 and T2 landing-page
-examples.
+Ran `tools/roundtrip-local-pdf.sh` with only the official English and French
+5000-R landing-page URLs and synthetic value requests; neither form IDs nor
+language overrides were needed. Intake inferred each language, captured its
+localized title and purpose, and selected the official 2025
+`5000-r-fill-25e.pdf` / `5000-r-fill-25f.pdf` URLs. Each edition produced 295
+review-required candidates. The helper filled `xfa:00001` and independently
+read back the exact English and French synthetic taxpayer names. The English
+PDF SHA-256 is `7ae0da92bce93773648c3ff52da87e2d37b4aab467503cf9d99ef0034239c591`;
+the French hash is `092d796526721bf29c30c8c0c9dd7f6a9c01d37f46878d6d59f5a2babf240992`.
+Both SQLite databases pass `quick_check` and have no foreign-key violations.
+Artifacts are under `build/manual-test/live-t1-page-helper-2026-10-26/` and
+`build/manual-test/live-t1-fr-page-helper-2026-10-26/`. This complements the
+live T2 landing-page helper run and demonstrates the same operator path across
+both return families and both languages; it does not approve candidates or
+implement tax validation.
+
+The pinned T1/T2 landing-page integration now omits `form_id` on both T1
+editions as well as the French T2 case. It asserts language inference and the
+stable URL-derived `CRA-PAGE-<sha256-prefix>` identity, then covers localized
+purpose/rule evidence, JSON contracts, fill, independent readback, and offline
+replay. The four cases pass. README and the testing guide show English and
+French T1 plus T2 landing-page examples.
 

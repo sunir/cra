@@ -389,11 +389,11 @@ def test_intake_cra_page_runs_public_manifest_free_landing_to_sqlite_pipeline(
     "landing_title", "field_description", "rule_text_fragment",
 ), [
     ("en", "data/sources/t1-national/5000-r-fill-25e.manifest.json",
-     "data/sources/t1-national/5000-r-fill-25e.pdf", "5000-R", "xfa:00001", "Casey",
+     "data/sources/t1-national/5000-r-fill-25e.pdf", None, "xfa:00001", "Casey",
      "5000-R Income Tax and Benefit Return (for select provinces and territories, depending on the tax year)",
      "Identification. First name.", "If this return is for a deceased person"),
     ("fr", "data/sources/t1-national/5000-r-fill-25f.manifest.json",
-     "data/sources/t1-national/5000-r-fill-25f.pdf", "5000-R", "xfa:00001", "Casey",
+     "data/sources/t1-national/5000-r-fill-25f.pdf", None, "xfa:00001", "Casey",
      "5000-R Déclaration de revenus et de prestations (pour les provinces et territoires visés, selon l'année d'imposition)",
      "Identification. Prénom.", "Si cette déclaration concerne une personne décédée"),
     ("en", "data/sources/t2/t2-fill-26e.manifest.json",
@@ -466,9 +466,14 @@ def test_pinned_bilingual_t1_t2_landing_page_intake_fills_and_reads_real_pdf(
     intake = invoke_cli(*arguments)
     validate_schema("cra-page-intake-result.schema.json", intake)
     assert intake["status"] == "intake_complete"
+    assert intake["language"] == language
     assert intake["identity_method"] == (
         "provided_form_id" if form_id is not None else "url_sha256_prefix"
     )
+    if form_id is None:
+        assert intake["form_id"] == (
+            "CRA-PAGE-" + hashlib.sha256(page_url.encode("utf-8")).hexdigest()[:16]
+        )
     assert intake["landing_sha256"] == landing_hash
     assert intake["pdf_url"] == manifest["source_url"]
     assert intake["intake"]["sha256"] == pdf_hash

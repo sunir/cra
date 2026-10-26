@@ -109,6 +109,10 @@ tools/roundtrip-local-pdf.sh \
 tools/roundtrip-local-pdf.sh \
   https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-r.html \
   values.json
+# French T1 5000-R landing page:
+tools/roundtrip-local-pdf.sh \
+  https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5000-r.html \
+  values.json
 ```
 
 The [PDF roundtrip guide](specs/testing-the-library.md#roundtrip-a-pdf)
