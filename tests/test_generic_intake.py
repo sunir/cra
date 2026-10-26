@@ -1343,6 +1343,99 @@ def test_generic_intake_migrates_proposal_table_for_unprinted_field_keys(tmp_pat
         assert db.execute("PRAGMA foreign_key_check").fetchall() == []
 
 
+def test_reingest_invalidates_rows_that_reference_raw_candidates(tmp_path):
+    pdf = tmp_path / "derived-intake.pdf"
+    doc = pymupdf.open()
+    page = doc.new_page()
+    page.insert_text((48, 60), "Enter the amount on line 101 of your return.")
+    page.insert_text((48, 100), "Inscrivez le montant à la ligne 15000 de votre déclaration.")
+    doc.save(pdf)
+    doc.close()
+
+    database = tmp_path / "derived-intake.sqlite"
+    intake = ingest_unclassified_pdf(pdf, database, source_language="en")
+    digest = intake["sha256"]
+    with sqlite3.connect(database) as db:
+        rule_ids = {
+            language: db.execute(
+                "SELECT candidate_id FROM intake_pdf_rule_candidates "
+                "WHERE sha256=? AND language=? LIMIT 1", (digest, language),
+            ).fetchone()[0]
+            for language in ("en", "fr")
+        }
+        db.execute(
+            "INSERT INTO intake_bilingual_pdf_rule_pairs_v2 VALUES(?,?,?,?,?,?,?,?)",
+            (digest, digest, rule_ids["en"], rule_ids["fr"], "[]",
+             "exact_reference_signature_v2", "review_required", "text_only"),
+        )
+        db.execute(
+            "INSERT INTO intake_bilingual_pdf_rule_pairs VALUES(?,?,?,?,?,?,?,?)",
+            (digest, digest, rule_ids["en"], rule_ids["fr"], "[]",
+             "exact_reference_signature_v1", "review_required", "text_only"),
+        )
+        db.execute(
+            "INSERT INTO intake_bilingual_pdf_rule_reviews("
+            "review_id,english_sha256,french_sha256,english_candidate_id,french_candidate_id,"
+            "decision,reviewer_id,rationale,decision_sha256,logic_status,applicable_to_ingest) "
+            "VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+            ("review-1", digest, digest, rule_ids["en"], rule_ids["fr"],
+             "confirmed_equivalent", "tester", "synthetic regression", "a" * 64,
+             "text_only", 0),
+        )
+
+        db.execute(
+            "INSERT INTO intake_field_candidates(sha256,candidate_id,source_kind,source_index,"
+            "source_ref,semantic_key_candidate,occurrence_candidate,value_type_candidate,"
+            "value_type_method,pdf_binding_status) VALUES(?,?,?,?,?,?,?,?,?,?)",
+            (digest, "xfa:test", "xfa", 0, "form1.Page1.Name", "name", 0,
+             "text", "test_fixture", "xfa_template_path"),
+        )
+        db.execute(
+            "INSERT INTO intake_semantic_proposal_sets(proposal_set_id,form_id,edition_id,"
+            "english_sha256,french_sha256,review_required,semantic_mapping_created,"
+            "applicable_to_ingest,proposal_json_sha256) VALUES(?,?,?,?,?,?,?,?,?)",
+            ("proposal-1", "TEST", "TEST-1", digest, digest, 1, 0, 0, "b" * 64),
+        )
+        db.execute(
+            "INSERT INTO intake_semantic_proposals VALUES(?,?,?,?,?,?,?,?)",
+            ("proposal-1", "TEST:field:name:0:text", "field_key", None,
+             "name", 0, "text", "review_required"),
+        )
+        db.execute(
+            "INSERT INTO intake_semantic_proposal_localizations VALUES(?,?,?,?,?,?,?,?,?,?)",
+            ("proposal-1", "TEST:field:name:0:text", "en", digest, "xfa:test",
+             "Name", "Enter a name", "[]", "{}", "review_required"),
+        )
+        db.execute(
+            "INSERT INTO intake_bilingual_xfa_pair_runs VALUES(?,?,?,?,?,?,?,?)",
+            ("pair-run-1", "TEST", digest, digest, "test_pairing_v1", 1, "c" * 64,
+             "2026-01-01T00:00:00Z"),
+        )
+        db.execute(
+            "INSERT INTO intake_bilingual_xfa_pairs VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+            ("pair-run-1", 0, "name", "unique_xfa_path_match_requires_review",
+             "same_path", digest, "xfa:test", digest, "xfa:test",
+             "review_required", 0, "{}"),
+        )
+        assert db.execute("PRAGMA foreign_key_check").fetchall() == []
+
+    repeated = ingest_unclassified_pdf(pdf, database, source_language="en")
+    assert repeated["sha256"] == digest
+    with sqlite3.connect(database) as db:
+        for table in (
+            "intake_bilingual_pdf_rule_reviews",
+            "intake_bilingual_pdf_rule_pairs_v2",
+            "intake_bilingual_pdf_rule_pairs",
+            "intake_semantic_proposal_localizations",
+            "intake_semantic_proposals",
+            "intake_semantic_proposal_sets",
+            "intake_bilingual_xfa_pair_runs",
+            "intake_bilingual_xfa_pairs",
+        ):
+            assert db.execute(f"SELECT count(*) FROM {table}").fetchone()[0] == 0
+        assert db.execute("PRAGMA foreign_key_check").fetchall() == []
+
+
 def test_generic_intake_migrates_signature_metadata_columns(tmp_path):
     database = tmp_path / "old-intake-schema.sqlite"
     with sqlite3.connect(database) as db:

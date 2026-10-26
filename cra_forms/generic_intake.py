@@ -2328,6 +2328,40 @@ def _ingest_unclassified_pdf(
                  source_landing_sha256 or "",
                  source_language or "", discovery_method or
                  ("cra_index" if source_form_id else "direct_pdf_url")))
+        # Rebuilding a raw snapshot invalidates bilingual and semantic
+        # proposals that point at its candidates. Remove those derived rows
+        # before clearing the candidate parents below; otherwise a routine
+        # extractor refresh can fail its foreign-key constraints.
+        db.execute(
+            "DELETE FROM intake_bilingual_pdf_rule_reviews "
+            "WHERE english_sha256=? OR french_sha256=?", (digest, digest),
+        )
+        db.execute(
+            "DELETE FROM intake_bilingual_pdf_rule_pairs_v2 "
+            "WHERE english_sha256=? OR french_sha256=?", (digest, digest),
+        )
+        db.execute(
+            "DELETE FROM intake_bilingual_pdf_rule_pairs "
+            "WHERE english_sha256=? OR french_sha256=?", (digest, digest),
+        )
+        db.execute(
+            "DELETE FROM intake_semantic_proposal_localizations WHERE proposal_set_id IN "
+            "(SELECT proposal_set_id FROM intake_semantic_proposal_sets "
+            "WHERE english_sha256=? OR french_sha256=?)", (digest, digest),
+        )
+        db.execute(
+            "DELETE FROM intake_semantic_proposals WHERE proposal_set_id IN "
+            "(SELECT proposal_set_id FROM intake_semantic_proposal_sets "
+            "WHERE english_sha256=? OR french_sha256=?)", (digest, digest),
+        )
+        db.execute(
+            "DELETE FROM intake_semantic_proposal_sets "
+            "WHERE english_sha256=? OR french_sha256=?", (digest, digest),
+        )
+        db.execute(
+            "DELETE FROM intake_bilingual_xfa_pair_runs "
+            "WHERE english_sha256=? OR french_sha256=?", (digest, digest),
+        )
         # Raw extraction is regenerated as a complete hash-pinned snapshot. Clear
         # dependent rows first so a newer extractor cannot leave stale spans,
         # controls, or candidate-to-widget links behind.

@@ -8108,3 +8108,17 @@ validation and SQLite persistence. This measures only URL-based identifier
 candidate coverage against that snapshot; the values remain `review_required`
 and it does not establish PDF availability or semantic field mappings.
 
+### 2026-10-26: preserve dependency order when replaying extracted PDFs
+
+A full offline refresh of the generated index catalog exposed a re-ingestion
+failure: as stale PDF snapshots were regenerated, `discovery_failed` rows grew
+from 21 to 67, with SQLite reporting foreign-key failures. The replay was
+interrupted. Raw candidate replacement had not first removed derived bilingual
+rule pairs/reviews, semantic proposal drafts, and bilingual XFA pairs that
+reference those candidates. Re-ingestion now invalidates those dependent rows
+in child-to-parent order before replacing the raw snapshot. A regression builds
+all four derived layers and re-ingests the same PDF; it passes with no foreign
+key violations. The focused refresh, failed-refresh rollback, and OCR-upgrade
+tests pass (3 tests). The interrupted full catalog replay still needs to be
+re-run before claiming refreshed corpus coverage.
+
