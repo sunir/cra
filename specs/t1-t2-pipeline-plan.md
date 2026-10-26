@@ -8102,7 +8102,7 @@ stored landing URLs, so this change requires no PDF or page refetch.
 Evaluating the v2 parser over the 2,534 English/French landing URLs stored for
 the pinned CRA index snapshot yields a candidate for all 2,534 rows, with 2,534
 exact normalized matches to the inventory form IDs and zero mismatches. The
-focused parser and migration cases pass (17 tests), and the public
+focused parser and migration cases pass (18 tests), and the public
 manifest-free CLI intake pipeline passes (1 test), checking output-schema
 validation and SQLite persistence. This measures only URL-based identifier
 candidate coverage against that snapshot; the values remain `review_required`

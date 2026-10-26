@@ -66,6 +66,26 @@ def test_harvest_schema_migrates_page_form_id_candidate_columns(tmp_path):
         ).fetchone() == ("Old form", "RC151", "cra_landing_url_slug_v2")
 
 
+def test_harvest_schema_upgrades_existing_url_candidate_method(tmp_path):
+    database = tmp_path / "v1-url-candidate.sqlite"
+    with sqlite3.connect(database) as db:
+        db.execute("""CREATE TABLE intake_discoveries (
+            form_id TEXT NOT NULL, language TEXT NOT NULL, title TEXT NOT NULL,
+            landing_url TEXT NOT NULL, candidate_urls TEXT NOT NULL,
+            page_form_id_candidate TEXT, page_form_id_method TEXT,
+            status TEXT NOT NULL, error TEXT,
+            PRIMARY KEY(form_id, language))""")
+        db.execute(
+            "INSERT INTO intake_discoveries VALUES(?,?,?,?,?,?,?,?,?)",
+            ("AGR-1", "en", "Old form", "https://www.canada.ca/en/forms/agr-1.html",
+             "[]", None, "cra_landing_url_slug_v1", "intake_complete", None),
+        )
+        module._ensure_harvest_schema(db)
+        assert db.execute(
+            "SELECT page_form_id_candidate,page_form_id_method FROM intake_discoveries"
+        ).fetchone() == ("AGR-1", "cra_landing_url_slug_v2")
+
+
 def test_purpose_source_map_hash_pins_official_bilingual_source(tmp_path):
     artifact = tmp_path / "guide.html"
     content = b'''<html><head><meta name="description" content="Use this form to report FHSA activities." /></head>
