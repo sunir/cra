@@ -1,0 +1,238 @@
+{
+  "operation": "cra-index-static-layout-upgrade-evidence",
+  "database": "build/cra-index-intake.sqlite",
+  "batch": "002",
+  "upgraded_language_entries": 20,
+  "upgraded_form_ids": [
+    "5000-S15",
+    "5000-S2",
+    "5000-S3",
+    "5000-S5",
+    "5000-S6",
+    "5000-S7",
+    "5000-S8",
+    "5000-S9",
+    "5001-C",
+    "5001-D"
+  ],
+  "status_counts": {
+    "ambiguous_pdf_candidates": 4,
+    "intake_complete": 644,
+    "no_pdf_link": 52
+  },
+  "successful_entry_static_versions": {
+    "null": 614,
+    "static-vector-cells-v8": 30
+  },
+  "static_totals": {
+    "runs": 30,
+    "candidates": 2103,
+    "identifier_suggestions": 416
+  },
+  "sqlite_quick_check": [
+    "ok"
+  ],
+  "foreign_key_violations": 0,
+  "entries": [
+    {
+      "form_id": "5000-S15",
+      "language": "en",
+      "sha256": "e6e094d36ba7624558577c13ec62c6820e2d228788b538604e8947bd467cc24f",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s15/5000-s15-fill-25e.pdf",
+      "extractor_version": "static-vector-cells-v8",
+      "page_count": 4,
+      "candidate_count": 61,
+      "identifier_cell_suggestion_count": 6
+    },
+    {
+      "form_id": "5000-S15",
+      "language": "fr",
+      "sha256": "37c5e451ae4b87722441ecbb7c6cb1b129caab3fcff64f1c0131352a09e8fc5b",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s15/5000-s15-fill-25f.pdf",
+      "extractor_version": "static-vector-cells-v8",
+      "page_count": 4,
+      "candidate_count": 60,
+      "identifier_cell_suggestion_count": 9
+    },
+    {
+      "form_id": "5000-S2",
+      "language": "en",
+      "sha256": "e7018dc1f9894c8f15d1b1edf8b6e15470314f9691366163f484155265aeccea",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s2/5000-s2-fill-25e.pdf",
+      "extractor_version": "static-vector-cells-v8",
+      "page_count": 1,
+      "candidate_count": 16,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5000-S2",
+      "language": "fr",
+      "sha256": "02522b992bdcfcdf07b9ee150929b2f40caa8f25f349b17857fcc228d804b0e2",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s2/5000-s2-fill-25f.pdf",
+      "extractor_version": "static-vector-cells-v8",
+      "page_count": 1,
+      "candidate_count": 16,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5000-S3",
+      "language": "en",
+      "sha256": "23f3a645303fdc8b070dfbbd9559f0992e37d73d02a7df6fbdc589b832082565",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s3/5000-s3-fill-25e.pdf",
+      "extractor_version": "static-vector-cells-v8",
+      "page_count": 4,
+      "candidate_count": 103,
+      "identifier_cell_suggestion_count": 22
+    },
+    {
+      "form_id": "5000-S3",
+      "language": "fr",
+      "sha256": "147a6961f21676d60342dbad9172dc514cc07c4dd44535e66df69af836d73bf3",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s3/5000-s3-fill-25f.pdf",
+      "extractor_version": "static-vector-cells-v8",
+      "page_count": 4,
+      "candidate_count": 39,
+      "identifier_cell_suggestion_count": 22
+    },
+    {
+      "form_id": "5000-S5",
+      "language": "en",
+      "sha256": "b44bd192f2b7938a918dac3ee16722476b63fa288b6a0bf02cbce86cfd9f354c",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s5/5000-s5-fill-25e.pdf",
+      "extractor_version": "static-vector-cells-v8",
+      "page_count": 6,
+      "candidate_count": 20,
+      "identifier_cell_suggestion_count": 4
+    },
+    {
+      "form_id": "5000-S5",
+      "language": "fr",
+      "sha256": "8ed0b91c95b689524adc9c648d69be7ce73d569f15c38a9eccde0c19bb25e17e",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s5/5000-s5-fill-25f.pdf",
+      "extractor_version": "static-vector-cells-v8",
+      "page_count": 6,
+      "candidate_count": 24,
+      "identifier_cell_suggestion_count": 4
+    },
+    {
+      "form_id": "5000-S6",
+      "language": "en",
+      "sha256": "a31ecaf0c664485b616c6726ba14b0194891ae81e6297abfd28adcee3da78574",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s6/5000-s6-fill-25e.pdf",
+      "extractor_version": "static-vector-cells-v8",
+      "page_count": 5,
+      "candidate_count": 54,
+      "identifier_cell_suggestion_count": 3
+    },
+    {
+      "form_id": "5000-S6",
+      "language": "fr",
+      "sha256": "70678ce1463da9e9432d20be2892f3c4db50b40be2f5b69f4961c364bed16454",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s6/5000-s6-fill-25f.pdf",
+      "extractor_version": "static-vector-cells-v8",
+      "page_count": 5,
+      "candidate_count": 52,
+      "identifier_cell_suggestion_count": 1
+    },
+    {
+      "form_id": "5000-S7",
+      "language": "en",
+      "sha256": "168425cc58e86e4875bfe522ba7064833fa1f242c2c725179724b73a4a00f43f",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s7/5000-s7-fill-25e.pdf",
+      "extractor_version": "static-vector-cells-v8",
+      "page_count": 4,
+      "candidate_count": 29,
+      "identifier_cell_suggestion_count": 8
+    },
+    {
+      "form_id": "5000-S7",
+      "language": "fr",
+      "sha256": "07aacc0e37a75c7279cd7b2718a049c7fb107ffe573c58923ea1b462eb814f2d",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s7/5000-s7-fill-25f.pdf",
+      "extractor_version": "static-vector-cells-v8",
+      "page_count": 4,
+      "candidate_count": 29,
+      "identifier_cell_suggestion_count": 9
+    },
+    {
+      "form_id": "5000-S8",
+      "language": "en",
+      "sha256": "32827b2773fce2d4caab493809e2874949c5d5d2c800b7a7b2b2177c91534656",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s8/5000-s8-fill-25e.pdf",
+      "extractor_version": "static-vector-cells-v8",
+      "page_count": 11,
+      "candidate_count": 197,
+      "identifier_cell_suggestion_count": 6
+    },
+    {
+      "form_id": "5000-S8",
+      "language": "fr",
+      "sha256": "90d55f6e2e992b60ebd58bc5f8dd42375472cd17d3cba871cfe1342a1dbc1786",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s8/5000-s8-fill-25f.pdf",
+      "extractor_version": "static-vector-cells-v8",
+      "page_count": 11,
+      "candidate_count": 197,
+      "identifier_cell_suggestion_count": 5
+    },
+    {
+      "form_id": "5000-S9",
+      "language": "en",
+      "sha256": "aac16785c69833801b8b4c4d0203b6cfc49f48cd7638dc6e61b69a294ddc5542",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s9/5000-s9-fill-25e.pdf",
+      "extractor_version": "static-vector-cells-v8",
+      "page_count": 2,
+      "candidate_count": 39,
+      "identifier_cell_suggestion_count": 6
+    },
+    {
+      "form_id": "5000-S9",
+      "language": "fr",
+      "sha256": "67038af12f7321847ef0c8a8be59b8d4f0fa67f96f0308205e81a487c08fb46a",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s9/5000-s9-fill-25f.pdf",
+      "extractor_version": "static-vector-cells-v8",
+      "page_count": 2,
+      "candidate_count": 39,
+      "identifier_cell_suggestion_count": 6
+    },
+    {
+      "form_id": "5001-C",
+      "language": "en",
+      "sha256": "d518f77f9130da820e7c49b54175828ae02e655e59e577b007d856208359af29",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5001-c/5001-c-fill-25e.pdf",
+      "extractor_version": "static-vector-cells-v8",
+      "page_count": 4,
+      "candidate_count": 139,
+      "identifier_cell_suggestion_count": 31
+    },
+    {
+      "form_id": "5001-C",
+      "language": "fr",
+      "sha256": "58d2efaf884d124ec0cf701fd840a2ba278c6f20d1e53808e583f6179434d0f4",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5001-c/5001-c-fill-25f.pdf",
+      "extractor_version": "static-vector-cells-v8",
+      "page_count": 4,
+      "candidate_count": 139,
+      "identifier_cell_suggestion_count": 25
+    },
+    {
+      "form_id": "5001-D",
+      "language": "en",
+      "sha256": "10273e8481125dab46e2ddd3ced93bbb926bed0626f7003c162752f8fdf37113",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5001-d/5001-d-fill-25e.pdf",
+      "extractor_version": "static-vector-cells-v8",
+      "page_count": 3,
+      "candidate_count": 4,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5001-D",
+      "language": "fr",
+      "sha256": "e897ae1495c81650de81070d079ca447416dd67133e27adb3faf7c9fe464c7d4",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5001-d/5001-d-fill-25f.pdf",
+      "extractor_version": "static-vector-cells-v8",
+      "page_count": 3,
+      "candidate_count": 10,
+      "identifier_cell_suggestion_count": 0
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "acquired_at": "2026-10-09",
+  "capability_scope": {
+    "scope_id": "5006-D-2025-Ontario-tax-fields-v1",
+    "semantic_field_count": 77,
+    "writable_field_count": 65,
+    "read_only_field_count": 12,
+    "normalized_widget_count": 77,
+    "unclassified_widget_count": 0,
+    "unresolved_xfa_field_count": 7,
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_EN",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount",
+      "form1.Page2.PageNumbers.CurrentPage",
+      "form1.Page2.PageNumbers.PageCount",
+      "form1.Page3.PageNumbers.CurrentPage",
+      "form1.Page3.PageNumbers.PageCount"
+    ],
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "verification": {
+      "cli_roundtrip": "tests/test_cli_runtime.py::test_t1_ontario_worksheet_d_full_tax_field_cli_roundtrip",
+      "pdfjs_render": "tests/test_pdfjs_render.py::test_t1_5006d_all_catalogued_tax_fields_render_bilingually"
+    }
+  },
+  "edition": "5006-D-2025-Ontario",
+  "family": "T1",
+  "form_id": "5006-D",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-d.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/e083cd18f3535ef1cebd80f11357c2225817abbb7101ec6c396b36f177927554.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "e083cd18f3535ef1cebd80f11357c2225817abbb7101ec6c396b36f177927554",
+      "source_text": "5006-D Worksheet ON428 (for ON)",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-d.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/e083cd18f3535ef1cebd80f11357c2225817abbb7101ec6c396b36f177927554.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "e083cd18f3535ef1cebd80f11357c2225817abbb7101ec6c396b36f177927554",
+      "source_text": "Use these charts to do calculations you may need to complete Form ON428, Ontario Tax.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-d.html"
+    }
+  ],
+  "purpose": "Use these charts to do calculations you may need to complete Form ON428, Ontario Tax.",
+  "purpose_status": "source_text_candidate",
+  "resource_link_context": "Download and fill out using Acrobat Reader You cannot save a form completed online. You must download and open fillable PDFs in Acrobat Reader 10 or higher. 2025 - Accessible Fillable PDF",
+  "resource_link_text": "2025 - Accessible Fillable PDF",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-d/5006-d-fill-25e.pdf",
+  "title": "5006-D Worksheet ON428 (for ON)",
+  "sha256": "607c791195d4351f5278be6b3128f4aa1d845cca094e93773a0701de7a70a213"
+}

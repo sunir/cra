@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH10-CRA-t2sch10-fill-18",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH10",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch10.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/ac8bf6d836f7b790a5bc8302a5185e4a452a6bb9231b12db7905509f3d8c3e24.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "ac8bf6d836f7b790a5bc8302a5185e4a452a6bb9231b12db7905509f3d8c3e24",
+      "source_text": "ARCHIVED — T2SCH10 Cumulative Eligible Capital Deduction",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch10.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/ac8bf6d836f7b790a5bc8302a5185e4a452a6bb9231b12db7905509f3d8c3e24.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "ac8bf6d836f7b790a5bc8302a5185e4a452a6bb9231b12db7905509f3d8c3e24",
+      "source_text": "For use by corporations that have eligible capital property to calculate the allowable cumulative eligible capital (CEC) deduction or the recapture of CEC deduction following a disposition.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch10.html"
+    }
+  ],
+  "purpose": "For use by corporations that have eligible capital property to calculate the allowable cumulative eligible capital (CEC) deduction or the recapture of CEC deduction following a disposition.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. This form is no longer current. Previous year versions are available. Previous years: Accessible Fillable PDFs This form is also available for the years listed below: 2018 – Fillable PDF (t2sch10-fill-18e.pdf) 2017 – Fillable PDF (t2sch10-fill-17e.pdf) 2004 – Fillable PDF (t2sch10-fill-04e.pdf)",
+  "resource_link_text": "2018 – Fillable PDF (t2sch10-fill-18e.pdf)",
+  "role": "schedule",
+  "sha256": "af2ff830a350c5a6236c53b59d1efb7bfddc57c36a2e56c421866e7ae80209c8",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch10/t2sch10-fill-18e.pdf",
+  "title": "ARCHIVED — T2SCH10 Cumulative Eligible Capital Deduction"
+}

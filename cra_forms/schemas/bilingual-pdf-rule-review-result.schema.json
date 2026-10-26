@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cra-forms.local/schemas/bilingual-pdf-rule-review-result.schema.json",
+  "title": "Persisted bilingual PDF rule-pair review decisions",
+  "type": "object",
+  "required": ["schema_version", "operation", "source_hashes", "reviewer_id",
+    "decision_count", "persisted_now_count", "already_recorded_count", "decisions_by_status",
+    "logic_status", "applicable_to_ingest", "decisions"],
+  "properties": {
+    "schema_version": {"const": "1"},
+    "operation": {"const": "review_bilingual_pdf_rule_pairs"},
+    "source_hashes": {"type": "object", "required": ["en", "fr"], "properties": {
+      "en": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+      "fr": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+    }, "additionalProperties": false},
+    "reviewer_id": {"type": "string", "minLength": 1},
+    "decision_count": {"type": "integer", "minimum": 0},
+    "persisted_now_count": {"type": "integer", "minimum": 0},
+    "already_recorded_count": {"type": "integer", "minimum": 0},
+    "decisions_by_status": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+    "logic_status": {"const": "text_only"},
+    "applicable_to_ingest": {"const": false},
+    "decisions": {"type": "array", "items": {"type": "object",
+      "required": ["review_id", "english_candidate_id", "french_candidate_id", "decision",
+        "persisted_now", "logic_status", "applicable_to_ingest"],
+      "properties": {
+        "review_id": {"type": "string"},
+        "english_candidate_id": {"type": "string"},
+        "french_candidate_id": {"type": "string"},
+        "decision": {"enum": ["confirmed_equivalent", "not_equivalent", "defer"]},
+        "persisted_now": {"type": "boolean"},
+        "logic_status": {"const": "text_only"},
+        "applicable_to_ingest": {"const": false}
+      }, "additionalProperties": false
+    }}
+  },
+  "additionalProperties": false
+}

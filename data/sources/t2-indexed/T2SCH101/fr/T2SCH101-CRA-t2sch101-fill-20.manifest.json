@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH101-CRA-t2sch101-fill-20",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH101",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch101.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/e063fc89cbcbbf99c0e4740722dbe825705fe69ac0ed9aa2b9367fe99e29610d.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "e063fc89cbcbbf99c0e4740722dbe825705fe69ac0ed9aa2b9367fe99e29610d",
+      "source_text": "T2SCH101 Renseignements du bilan d'ouverture",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch101.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/e063fc89cbcbbf99c0e4740722dbe825705fe69ac0ed9aa2b9367fe99e29610d.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "e063fc89cbcbbf99c0e4740722dbe825705fe69ac0ed9aa2b9367fe99e29610d",
+      "source_text": "Cette annexe est à l'usage des sociétés qui n'utilisent pas de logiciel de préparation des déclarations et qui ne répondent pas aux critères d'utilisation de l'IGRF abrégé pour reporter leur bilan d overture.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch101.html"
+    }
+  ],
+  "purpose": "Cette annexe est à l'usage des sociétés qui n'utilisent pas de logiciel de préparation des déclarations et qui ne répondent pas aux critères d'utilisation de l'IGRF abrégé pour reporter leur bilan d overture.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch101-fill-20f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2018 – PDF à remplir (t2sch101-fill-18f.pdf) 2014 – PDF à remplir (t2sch101-fill-14f.pdf) 2008 – PDF à remplir (t2sch101-fill-08f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch101-fill-20f.pdf)",
+  "role": "schedule",
+  "sha256": "dad78847b3ccc13bed9388c0e9e80e9ba59e6ec14161039fd955abd1452edaed",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch101/t2sch101-fill-20f.pdf",
+  "title": "T2SCH101 Renseignements du bilan d'ouverture"
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": "1",
+  "form_id": "T2201",
+  "edition": "T2201-2023",
+  "role": "supporting_input",
+  "languages": {
+    "en": {
+      "title": "Disability Tax Credit Certificate",
+      "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2201.html",
+      "landing_sha256": "5e47c0fa15b457a41e4e06cc2769ce5d035811b4e743222f9722f5686cfe60a5",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2201/t2201-fill-23e.pdf",
+      "pdf_sha256": "f3d998589724f57bc1f1d5d8127d004f04a24c332227a88ef5e027fa58e7a2c7",
+      "pdf_path": "data/sources/t1-supporting/t2201/en/t2201-fill-23e.pdf",
+      "landing_snapshot_path": "data/sources/t1-supporting/t2201/en/landing.html",
+      "purpose_candidate": "Individuals with a severe and prolonged impairment in physical or mental functions can use this form to apply for the disability tax credit.",
+      "purpose_method": "meta_description"
+    },
+    "fr": {
+      "title": "Certificat pour le crédit d'impôt pour personnes handicapées",
+      "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2201.html",
+      "landing_sha256": "daa8ecaf3ba7a189074956addcffc284bf191a29987428d823a8001500b4f48a",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2201/t2201-fill-23f.pdf",
+      "pdf_sha256": "f98791c2d313fd4fbc36e9ae7d9ed2fe9633c2799bad752d29b451e72b0c96c8",
+      "pdf_path": "data/sources/t1-supporting/t2201/fr/t2201-fill-23f.pdf",
+      "landing_snapshot_path": "data/sources/t1-supporting/t2201/fr/landing.html",
+      "purpose_candidate": "Les personnes ayant une déficience grave et prolongée des fonctions physiques ou mentales peuvent utiliser ce formulaire pour faire une demande de crédit d’impôt pour personnes handicapées.",
+      "purpose_method": "meta_description"
+    }
+  }
+}

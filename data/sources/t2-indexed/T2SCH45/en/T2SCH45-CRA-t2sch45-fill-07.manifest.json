@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH45-CRA-t2sch45-fill-07",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH45",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch45.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/4f34edbe66affad473c0645f7e05853693e9d8d34fd3c38d99eaa6d6f0b2b32a.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "4f34edbe66affad473c0645f7e05853693e9d8d34fd3c38d99eaa6d6f0b2b32a",
+      "source_text": "T2SCH45 Agreement Respecting Liability for Part VI.1 Tax",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch45.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/4f34edbe66affad473c0645f7e05853693e9d8d34fd3c38d99eaa6d6f0b2b32a.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "4f34edbe66affad473c0645f7e05853693e9d8d34fd3c38d99eaa6d6f0b2b32a",
+      "source_text": "Schedule to transfer all or part of Part VI.1 tax liability of a corporation (transferor) to a related taxable Canadian corporation (transferee). Beneficial when the transferor does not have enough Part I tax to utilize the deduction for Part VI.1 tax.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch45.html"
+    }
+  ],
+  "purpose": "Schedule to transfer all or part of Part VI.1 tax liability of a corporation (transferor) to a related taxable Canadian corporation (transferee). Beneficial when the transferor does not have enough Part I tax to utilize the deduction for Part VI.1 tax.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t2sch45-fill-07e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t2sch45-fill-07e.pdf)",
+  "role": "schedule",
+  "sha256": "565112e2bc2c9da66d420294c9201a613fe755aac230950c3454ae6ee2cbac39",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch45/t2sch45-fill-07e.pdf",
+  "title": "T2SCH45 Agreement Respecting Liability for Part VI.1 Tax"
+}

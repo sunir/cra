@@ -1,0 +1,243 @@
+{
+  "artifact_dir": "data/artifacts/index-harvest",
+  "batch": "v9-025",
+  "coverage_after_batch": {
+    "current_intake_complete": 2472,
+    "current_terminal_nonpdf": 54,
+    "discovery_rows_present": 2534,
+    "indexed_form_languages": 2534,
+    "outcome_counts": {
+      "ambiguous_pdf_candidates": 8,
+      "intake_complete": 2472,
+      "no_pdf_link": 54
+    },
+    "pending_refresh": 8
+  },
+  "database": "build/cra-index-intake.sqlite",
+  "database_integrity": "not_completed",
+  "deferred_offline_unpinned": 8,
+  "entries": [
+    {
+      "candidate_count": 51,
+      "extractor_version": "static-vector-cells-v9",
+      "form_id": "TL11B",
+      "identifier_cell_suggestion_count": 0,
+      "language": "en",
+      "page_count": 2,
+      "source_pdf_sha256": "16f0a203fa4d022bc0d337737ed09279a8891b724340bc72cc60a09ca286a80d",
+      "status": "intake_complete"
+    },
+    {
+      "candidate_count": 50,
+      "extractor_version": "static-vector-cells-v9",
+      "form_id": "TL11B",
+      "identifier_cell_suggestion_count": 0,
+      "language": "fr",
+      "page_count": 2,
+      "source_pdf_sha256": "692e8ac16e4f7a90ab04b6fdf0e2953dc1d255dfec6c9ebe93de67990125bea3",
+      "status": "intake_complete"
+    },
+    {
+      "candidate_count": 20,
+      "extractor_version": "static-vector-cells-v9",
+      "form_id": "TL11C",
+      "identifier_cell_suggestion_count": 0,
+      "language": "en",
+      "page_count": 1,
+      "source_pdf_sha256": "cf3199919e99f67aabdadad0d6fe86e62c1ecc6df76f629d68e608199809142d",
+      "status": "intake_complete"
+    },
+    {
+      "candidate_count": 20,
+      "extractor_version": "static-vector-cells-v9",
+      "form_id": "TL11C",
+      "identifier_cell_suggestion_count": 0,
+      "language": "fr",
+      "page_count": 1,
+      "source_pdf_sha256": "fbae54a85084e3a722062a1b664b29ccb5730a869b29a30af3f043dae89a5741",
+      "status": "intake_complete"
+    },
+    {
+      "candidate_count": 2,
+      "extractor_version": "static-vector-cells-v9",
+      "form_id": "TL11D",
+      "identifier_cell_suggestion_count": 0,
+      "language": "en",
+      "page_count": 1,
+      "source_pdf_sha256": "26bd239ca8a38fc2a3be6f962588afffe1d1691fcd0c84352812fbba2febe8d0",
+      "status": "intake_complete"
+    },
+    {
+      "candidate_count": 2,
+      "extractor_version": "static-vector-cells-v9",
+      "form_id": "TL11D",
+      "identifier_cell_suggestion_count": 0,
+      "language": "fr",
+      "page_count": 1,
+      "source_pdf_sha256": "7d25ad516a9383942f62a547282dd93e4ef50927f956c817242df39e133fa6be",
+      "status": "intake_complete"
+    },
+    {
+      "candidate_count": 169,
+      "extractor_version": "static-vector-cells-v9",
+      "form_id": "TL2",
+      "identifier_cell_suggestion_count": 0,
+      "language": "en",
+      "page_count": 3,
+      "source_pdf_sha256": "13eb3872d9291121a61e51db1445b9e90210b6c594c914e864909885737bd168",
+      "status": "intake_complete"
+    },
+    {
+      "candidate_count": 164,
+      "extractor_version": "static-vector-cells-v9",
+      "form_id": "TL2",
+      "identifier_cell_suggestion_count": 0,
+      "language": "fr",
+      "page_count": 3,
+      "source_pdf_sha256": "561547250911ec8ad2c8b28646dfa51f7d6a04eafa1de6168c63dd4149759f59",
+      "status": "intake_complete"
+    },
+    {
+      "candidate_count": 20,
+      "extractor_version": "static-vector-cells-v9",
+      "form_id": "TX19",
+      "identifier_cell_suggestion_count": 0,
+      "language": "en",
+      "page_count": 2,
+      "source_pdf_sha256": "796d30f4d698c880db3bf8dbcd00a34f50c663e706478bead832297317c87210",
+      "status": "intake_complete"
+    },
+    {
+      "candidate_count": 20,
+      "extractor_version": "static-vector-cells-v9",
+      "form_id": "TX19",
+      "identifier_cell_suggestion_count": 0,
+      "language": "fr",
+      "page_count": 2,
+      "source_pdf_sha256": "b993ccb46b5963d78d48f758d2575f167639756eb027f2e0995d88f12926b5ad",
+      "status": "intake_complete"
+    },
+    {
+      "candidate_count": 8,
+      "extractor_version": "static-vector-cells-v9",
+      "form_id": "UHT-183",
+      "identifier_cell_suggestion_count": 0,
+      "language": "en",
+      "page_count": 2,
+      "source_pdf_sha256": "5aa70f07f92b096a78977b877c6e9306d146766abc39c3970e9fb0ffc9671ebf",
+      "status": "intake_complete"
+    },
+    {
+      "candidate_count": 8,
+      "extractor_version": "static-vector-cells-v9",
+      "form_id": "UHT-183",
+      "identifier_cell_suggestion_count": 0,
+      "language": "fr",
+      "page_count": 2,
+      "source_pdf_sha256": "d3a37f49a333bf2a1ac0203723a9a51aeb9f98a27f7c7af864f5c25500641202",
+      "status": "intake_complete"
+    },
+    {
+      "candidate_count": 27,
+      "extractor_version": "static-vector-cells-v9",
+      "form_id": "UHT-2900",
+      "identifier_cell_suggestion_count": 0,
+      "language": "en",
+      "page_count": 10,
+      "source_pdf_sha256": "2155add98635d11d24003522cfc4b412c171272612277238f4702866e8bea41c",
+      "status": "intake_complete"
+    },
+    {
+      "candidate_count": 23,
+      "extractor_version": "static-vector-cells-v9",
+      "form_id": "UHT-2900",
+      "identifier_cell_suggestion_count": 0,
+      "language": "fr",
+      "page_count": 10,
+      "source_pdf_sha256": "268a83f20014da19dfad553ef356038fd0c4e0e3f29b3f812d928f847aaa065e",
+      "status": "intake_complete"
+    },
+    {
+      "candidate_count": 9,
+      "extractor_version": "static-vector-cells-v9",
+      "form_id": "UHT0001",
+      "identifier_cell_suggestion_count": 0,
+      "language": "en",
+      "page_count": 2,
+      "source_pdf_sha256": "a65db1fb35bae812646faf835398b293feaa98a3f12e02ccdb3936bf6316a1fb",
+      "status": "intake_complete"
+    },
+    {
+      "candidate_count": 9,
+      "extractor_version": "static-vector-cells-v9",
+      "form_id": "UHT0001",
+      "identifier_cell_suggestion_count": 0,
+      "language": "fr",
+      "page_count": 2,
+      "source_pdf_sha256": "2148a57ea351946fccb26c1d7f60a4836520787939ce03d1dffaed962b4b7be3",
+      "status": "intake_complete"
+    },
+    {
+      "candidate_count": 27,
+      "extractor_version": "static-vector-cells-v9",
+      "form_id": "XE8",
+      "identifier_cell_suggestion_count": 1,
+      "language": "en",
+      "page_count": 4,
+      "source_pdf_sha256": "1b7f3ba814131e767339fba8f79e9207452fba00ab12fc62362ff8d42d999cdf",
+      "status": "intake_complete"
+    },
+    {
+      "candidate_count": 25,
+      "extractor_version": "static-vector-cells-v9",
+      "form_id": "XE8",
+      "identifier_cell_suggestion_count": 1,
+      "language": "fr",
+      "page_count": 4,
+      "source_pdf_sha256": "238304d2f026bec43ab4cea027b9af1cfd4aa61aad8ab93abf608e1ab4a7a25f",
+      "status": "intake_complete"
+    },
+    {
+      "candidate_count": 14,
+      "extractor_version": "static-vector-cells-v9",
+      "form_id": "Y76",
+      "identifier_cell_suggestion_count": 0,
+      "language": "en",
+      "page_count": 1,
+      "source_pdf_sha256": "c47d44ee00f00b9fbee17318f36e390ecc10ce21227e5ec8dfde86a7f786db65",
+      "status": "intake_complete"
+    },
+    {
+      "candidate_count": 14,
+      "extractor_version": "static-vector-cells-v9",
+      "form_id": "Y76",
+      "identifier_cell_suggestion_count": 0,
+      "language": "fr",
+      "page_count": 1,
+      "source_pdf_sha256": "77aba7e67f8883a4cc2984edc9eccf091f00152823ebcce63ce152e63081aecf",
+      "status": "intake_complete"
+    }
+  ],
+  "offline": true,
+  "operation": "cra-index-static-layout-upgrade-evidence",
+  "requested": 20,
+  "status_counts": {
+    "intake_complete": 20
+  },
+  "upgraded_candidates": 682,
+  "upgraded_form_ids": [
+    "TL11B",
+    "TL11C",
+    "TL11D",
+    "TL2",
+    "TX19",
+    "UHT-183",
+    "UHT-2900",
+    "UHT0001",
+    "XE8",
+    "Y76"
+  ],
+  "upgraded_identifier_suggestions": 2,
+  "upgraded_language_entries": 20,
+  "workers": 8
+}

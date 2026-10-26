@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH54-CRA-t2sch54-fill-24",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH54",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch54.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/530acd32c47f519f4f8ebd6070ad2f477918508e89cb80e3e401f29bc0b3c043.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "530acd32c47f519f4f8ebd6070ad2f477918508e89cb80e3e401f29bc0b3c043",
+      "source_text": "T2SCH54 Low Rate Income Pool (LRIP) Calculation",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch54.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/530acd32c47f519f4f8ebd6070ad2f477918508e89cb80e3e401f29bc0b3c043.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "530acd32c47f519f4f8ebd6070ad2f477918508e89cb80e3e401f29bc0b3c043",
+      "source_text": "Use this schedule to calculate the balance of the low rate income pool (LRIP) at any time in the tax year if you are a corporation resident in Canada that meets the requirements.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch54.html"
+    }
+  ],
+  "purpose": "Use this schedule to calculate the balance of the low rate income pool (LRIP) at any time in the tax year if you are a corporation resident in Canada that meets the requirements.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t2sch54-fill-24e.pdf) Previous years: Accessible Fillable PDFs This form is also available for the years listed below: 2021 – Fillable PDF (t2sch54-fill-21e.pdf) 2019 – Fillable PDF (t2sch54-fill-19e.pdf) 2017 – Fillable PDF (t2sch54-fill-17e.pdf) 2015 – Fillable PDF (t2sch54-fill-15e.pdf) 2007 – Fillable PDF (t2sch54-fill-07e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t2sch54-fill-24e.pdf)",
+  "role": "schedule",
+  "sha256": "3d6bdca9d41fb9ba8c16c6d3a9d9765d2b625608ffa8d0b3f6e6fd8a8b95885f",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch54/t2sch54-fill-24e.pdf",
+  "title": "T2SCH54 Low Rate Income Pool (LRIP) Calculation"
+}

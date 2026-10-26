@@ -1,0 +1,60 @@
+{
+  "contract_version": "1",
+  "issues": [
+    "page_purpose_not_extracted"
+  ],
+  "operation": "discover",
+  "page_metadata": {
+    "metadata_status": "source_text_candidate",
+    "purpose_candidate": null,
+    "title_candidate": "T4FHSA First Home Savings Account Statement"
+  },
+  "resources": [
+    {
+      "candidate_form_id": "T4FHSA",
+      "link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t4fhsa-fill-25e.pdf)",
+      "link_text": "download and open fillable PDFs",
+      "resource_kind": "form_landing_page_candidate",
+      "review_status": "discovery_candidate",
+      "section_heading": "Download and fill out with Acrobat Reader",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t4fhsa.html#instructions"
+    },
+    {
+      "link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t4fhsa-fill-25e.pdf)",
+      "link_text": "Accessible Fillable PDF (t4fhsa-fill-25e.pdf)",
+      "resource_kind": "fillable_pdf_candidate",
+      "review_status": "discovery_candidate",
+      "section_heading": "Download and fill out with Acrobat Reader",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4fhsa/t4fhsa-fill-25e.pdf"
+    },
+    {
+      "link_context": "Print and fill out by hand Standard print PDF (t4fhsa-25b.pdf)",
+      "link_text": "Standard print PDF (t4fhsa-25b.pdf)",
+      "resource_kind": "standard_print_pdf_candidate",
+      "review_status": "discovery_candidate",
+      "section_heading": "Print and fill out by hand",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4fhsa/t4fhsa-25b.pdf"
+    },
+    {
+      "link_context": "Ask for an alternate format You can order alternate formats such as digital audio, electronic text, braille, and large print. Order alternate formats for persons with disabilities",
+      "link_text": "Order alternate formats for persons with disabilities",
+      "resource_kind": "related_official_page_candidate",
+      "review_status": "discovery_candidate",
+      "section_heading": "Ask for an alternate format",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/help-forms-publications/about-multiple-formats.html"
+    }
+  ],
+  "scope": "one_official_landing_page",
+  "seed": {
+    "acquired_at": "2026-10-09",
+    "artifact_path": "data/artifacts/discovery/cd9fe3619d543a41e4b51abfcb5990730d795ec79073a4f825c6a315706dac50.html",
+    "byte_size": 22346,
+    "family": "T1",
+    "form_id": "T4FHSA",
+    "language": "en",
+    "seed_kind": "form_landing_page",
+    "sha256": "cd9fe3619d543a41e4b51abfcb5990730d795ec79073a4f825c6a315706dac50",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t4fhsa.html"
+  },
+  "status": "catalogued_review_required"
+}

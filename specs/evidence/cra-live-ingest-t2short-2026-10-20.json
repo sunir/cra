@@ -1,0 +1,51 @@
+{
+  "acquired_at": "2026-10-20",
+  "completed_pdf_sha256": "5bcb41f3b69a22b78efe52d6e59bae2cd5b55e5764e9099633bbdfd88b48b241",
+  "contract_version": "1",
+  "counts": {
+    "page_text_spans": 504,
+    "pdf_fields": 265,
+    "raw_xfa_field_records_in_sqlite": 167,
+    "semantic_fields": 129,
+    "widgets": 154,
+    "xfa_exclusive_groups": 16,
+    "xfa_fields": 151
+  },
+  "edition": "T2SHORT-2019-live-e2e",
+  "family": "T2",
+  "form_id": "T2SHORT",
+  "ingest_status": "catalogued_review_required",
+  "landing_snapshot_sha256": "570b215eeb2556b96c42e524b385320510c89b34fd7a32f72f8c6b81f7fb5f06",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2short.html",
+  "language": "en",
+  "offline_replay": {
+    "discovery_json": "specs/evidence/cra-t2short-live-discovery-2026-10-20.json",
+    "landing_snapshot": "data/artifacts/discovery/570b215eeb2556b96c42e524b385320510c89b34fd7a32f72f8c6b81f7fb5f06.html",
+    "pdf_fixture": "data/sources/t2short/t2short-fill-19e.pdf",
+    "verified_same_pdf_sha256": true
+  },
+  "operation": "live_ingest_page_e2e_evidence",
+  "pdf_sha256": "df20f5673400c686d8e9d0620325fb9bd4d40e30c397291e9aee9265b54ff39e",
+  "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2short/t2short-fill-19e.pdf",
+  "purpose_candidate": "The T2 Short is a simpler version of the T2 Corporation Income Tax Return, which two categories of corporations are eligible to use.",
+  "read_coverage": {
+    "accounting_status": "complete",
+    "fill_capability_status": "unsupported_xfa",
+    "read_capability_status": "unsupported_xfa",
+    "returned_field_count": 1,
+    "semantic_coverage_status": "complete",
+    "semantic_field_count": 129,
+    "unclassified_pdf_fields": 0,
+    "unclassified_widgets": 0,
+    "unclassified_xfa_fields": 0,
+    "unresolved_xfa_fields": 2
+  },
+  "roundtrip": {
+    "blank_status": "blank",
+    "field_id": "T2SHORT:T2SHORT-2019-live-e2e:line:002:0:text",
+    "fill_result": "written_with_readback",
+    "independent_readback": "Live ingestion roundtrip",
+    "value": "Live ingestion roundtrip"
+  },
+  "title_candidate": "T2SHORT T2 Short Return"
+}

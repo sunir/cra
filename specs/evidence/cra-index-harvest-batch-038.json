@@ -1,0 +1,44 @@
+{
+  "batch": "038",
+  "operation": "harvest_cra_form_index",
+  "offline": false,
+  "requested_language_entries": 100,
+  "distinct_forms_processed": 50,
+  "initial_result_status_counts": {
+    "discovery_failed": 1,
+    "intake_complete": 99
+  },
+  "initial_text_extraction_issues": 0,
+  "retry_form_ids": [
+    "T3BC"
+  ],
+  "retry_requested_language_entries": 1,
+  "retry_status_counts": {
+    "intake_complete": 1
+  },
+  "fallback_resolution": [
+    {
+      "reason": "source response is not a valid PDF",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t3bc/t3bc-fill-24f.pdf"
+    }
+  ],
+  "selected_french_pdf": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t3bc/t3bc-fill-23f.pdf",
+  "ledger_language_entries": 2150,
+  "ledger_distinct_form_ids": 1075,
+  "ledger_status_counts": {
+    "ambiguous_pdf_candidates": 8,
+    "intake_complete": 2088,
+    "no_pdf_link": 54
+  },
+  "extractor_version_counts": {
+    "3": 1350,
+    "4": 800
+  },
+  "static_layout_version_counts": {
+    "none": 62,
+    "static-vector-cells-v8": 2088
+  },
+  "index_inventory_language_entries": 2534,
+  "index_inventory_distinct_form_ids": 1267,
+  "semantic_catalog_forms": 183
+}

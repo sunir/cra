@@ -1,0 +1,39 @@
+{
+  "form_id": "T4A",
+  "family": "T1",
+  "title": "T4A État du revenu de pension, de retraite, de rente ou d'autres sources (feuillet)",
+  "purpose": "Un feuillet T4A indique les montants payés au cours de l'année civile pour certains types de revenus provenant de nombreuses sources différentes, y compris les commissions versées aux travailleurs autonomes et les paiements d'aide aux études d'un REEE.",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t4a.html",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4a/t4a-fill-25f.pdf",
+  "language": "fr",
+  "edition": "T4A-2025",
+  "published_date": "2025-11-26",
+  "acquired_at": "2026-10-08",
+  "sha256": "c94c55cee5e14b0572258ca2e8242f829c682b0730075118d523c6d12da806a7",
+  "role": "supporting_input",
+  "capability_scope": {
+    "scope_id": "T4A-2025-slip1-tax-fields-v1",
+    "semantic_field_count": 40,
+    "writable_field_count": 40,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 40,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 42,
+    "unresolved_xfa_field_count": 1,
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR"
+    ],
+    "excluded_pdf_widget_status": "action_button_not_tax_data"
+  },
+  "purpose_status": "source_text_candidate",
+  "localization_sources": [
+    {
+      "metadata_key": "purpose",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t4a.html",
+      "source_sha256": "cac81a75ec2be2b101b666cf383087c6ad9f2a4782f4d25cebfc05eb8a4a6a11",
+      "source_text": "Un feuillet T4A indique les montants payés au cours de l'année civile pour certains types de revenus provenant de nombreuses sources différentes, y compris les commissions versées aux travailleurs autonomes et les paiements d'aide aux études d'un REEE.",
+      "extraction_method": "landing-page-purpose-v1",
+      "artifact_path": "data/sources/discovery/html/cac81a75ec2be2b101b666cf383087c6ad9f2a4782f4d25cebfc05eb8a4a6a11.html"
+    }
+  ]
+}

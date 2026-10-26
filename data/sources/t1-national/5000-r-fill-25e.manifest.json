@@ -1,0 +1,68 @@
+{
+  "form_id": "5000-R",
+  "family": "T1",
+  "role": "return",
+  "title": "5000-R Income Tax and Benefit Return (for select provinces and territories, depending on the tax year)",
+  "purpose": "For the current tax year, if you were a resident of Saskatchewan, Manitoba, New Brunswick, Nova Scotia, or Prince Edward Island, use this return to report income, claim deductions and credits and determine any refund or balance owing. For previous years, find out, in the table below, if you must use this return for your province or territory.",
+  "purpose_status": "source_text_candidate",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-r.html",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-r/5000-r-fill-25e.pdf",
+  "language": "en",
+  "edition": "5000-R-2025-select-provinces",
+  "published_date": "2026-09-04",
+  "acquired_at": "2026-10-14",
+  "sha256": "7ae0da92bce93773648c3ff52da87e2d37b4aab467503cf9d99ef0034239c591",
+  "resource_kind": "fillable_pdf_candidate",
+  "localization_sources": [
+    {
+      "metadata_key": "title",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-r.html",
+      "source_sha256": "8c7af400f623d70b5afd89c85359060d2be8f90dc05290d6a5cbdf2672237f5f",
+      "source_text": "5000-R Income Tax and Benefit Return (for select provinces and territories, depending on the tax year)",
+      "extraction_method": "landing-page-title-v1",
+      "artifact_path": "data/sources/discovery/html/8c7af400f623d70b5afd89c85359060d2be8f90dc05290d6a5cbdf2672237f5f.html"
+    },
+    {
+      "metadata_key": "purpose",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-r.html",
+      "source_sha256": "8c7af400f623d70b5afd89c85359060d2be8f90dc05290d6a5cbdf2672237f5f",
+      "source_text": "For the current tax year, if you were a resident of Saskatchewan, Manitoba, New Brunswick, Nova Scotia, or Prince Edward Island, use this return to report income, claim deductions and credits and determine any refund or balance owing. For previous years, find out, in the table below, if you must use this return for your province or territory.",
+      "extraction_method": "landing-page-purpose-v1",
+      "artifact_path": "data/sources/discovery/html/8c7af400f623d70b5afd89c85359060d2be8f90dc05290d6a5cbdf2672237f5f.html"
+    }
+  ],
+  "capability_scope": {
+    "scope_id": "5000-R-2025-select-provinces-mapped-tax-fields-v1",
+    "semantic_field_count": 268,
+    "writable_field_count": 252,
+    "read_only_field_count": 16,
+    "normalized_widget_count": 278,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 8,
+    "unresolved_xfa_field_count": 17,
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_EN",
+      "form1.Page1.Page_number.CurrentPage",
+      "form1.Page1.Page_number.PageCount",
+      "form1.Page2.Page_number.CurrentPage",
+      "form1.Page2.Page_number.PageCount",
+      "form1.Page3.Page_number.CurrentPage",
+      "form1.Page3.Page_number.PageCount",
+      "form1.Page4.Page_number.CurrentPage",
+      "form1.Page4.Page_number.PageCount",
+      "form1.Page5.Page_number.CurrentPage",
+      "form1.Page5.Page_number.PageCount",
+      "form1.Page6.Page_number.CurrentPage",
+      "form1.Page6.Page_number.PageCount",
+      "form1.Page7.Page_number.CurrentPage",
+      "form1.Page7.Page_number.PageCount",
+      "form1.Page8.Page_number.CurrentPage",
+      "form1.Page8.Page_number.PageCount"
+    ],
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "verification": {
+      "cli_roundtrip": "tests/test_t1_5000r_ingestion.py::test_5000r_bilingual_mapped_fields_fill_and_read_back",
+      "rendered_appearance": "PyMuPDF per-widget crop pixel comparison in same test"
+    }
+  }
+}

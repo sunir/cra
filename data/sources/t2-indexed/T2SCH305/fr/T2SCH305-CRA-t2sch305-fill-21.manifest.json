@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH305-CRA-t2sch305-fill-21",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH305",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch305.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/8af84dc1c3b378742eeeaee5a33aacca432210bc6a64dbd7510ab5f1b49a7e28.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "8af84dc1c3b378742eeeaee5a33aacca432210bc6a64dbd7510ab5f1b49a7e28",
+      "source_text": "T2SCH305 Impôt sur le capital des institutions financières de Terre-Neuve-et-Labrador",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch305.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/8af84dc1c3b378742eeeaee5a33aacca432210bc6a64dbd7510ab5f1b49a7e28.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "8af84dc1c3b378742eeeaee5a33aacca432210bc6a64dbd7510ab5f1b49a7e28",
+      "source_text": "Annexe pour les institutions financières qui ont un établissement stable à Terre-Neuve-et-Labrador pour calculer le capital imposable et l'impôt sur le capital.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch305.html"
+    }
+  ],
+  "purpose": "Annexe pour les institutions financières qui ont un établissement stable à Terre-Neuve-et-Labrador pour calculer le capital imposable et l'impôt sur le capital.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch305-fill-21f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch305-fill-21f.pdf)",
+  "role": "schedule",
+  "sha256": "9cf76d27b2186cfad8bb184805dd6407f43948f58f607103adf276e723de7ef8",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch305/t2sch305-fill-21f.pdf",
+  "title": "T2SCH305 Impôt sur le capital des institutions financières de Terre-Neuve-et-Labrador"
+}

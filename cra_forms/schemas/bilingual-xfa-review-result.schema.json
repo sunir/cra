@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/cra-forms/bilingual-xfa-review-result.schema.json",
+  "title": "Reviewed bilingual XFA mapping result",
+  "type": "object",
+  "required": [
+    "contract_version", "operation", "status", "reviewer", "form_id", "edition",
+    "approved_field_count", "approved_option_mapping_count", "approved_repeated_checkbox_group_count", "excluded_field_count", "unreviewed_field_count",
+    "applied_to_catalog", "capability_promoted", "reviewed_manifests"
+  ],
+  "properties": {
+    "contract_version": {"const": "1"},
+    "operation": {"const": "review_bilingual_xfa_mapping_draft"},
+    "status": {"const": "reviewed_manifest_pair"},
+    "reviewer": {"type": "string", "minLength": 1},
+    "form_id": {"type": "string", "minLength": 1},
+    "edition": {"type": "string", "minLength": 1},
+    "approved_field_count": {"type": "integer", "minimum": 0},
+    "approved_option_mapping_count": {"type": "integer", "minimum": 0},
+    "approved_repeated_checkbox_group_count": {"type": "integer", "minimum": 0},
+    "excluded_field_count": {"type": "integer", "minimum": 0},
+    "unreviewed_field_count": {"type": "integer", "minimum": 0},
+    "applied_to_catalog": {"const": false},
+    "capability_promoted": {"const": false},
+    "reviewed_manifests": {
+      "type": "object",
+      "required": ["en", "fr"],
+      "properties": {
+        "en": {"type": "object"},
+        "fr": {"type": "object"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

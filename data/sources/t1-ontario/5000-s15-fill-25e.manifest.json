@@ -1,0 +1,48 @@
+{
+  "acquired_at": "2026-10-09",
+  "edition": "5000-S15-2025-Ontario",
+  "family": "T1",
+  "form_id": "5000-S15",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s15.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/936ccff221a0536f15e14093f86061f080103a88527dc45ad4d28659e1143435.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "936ccff221a0536f15e14093f86061f080103a88527dc45ad4d28659e1143435",
+      "source_text": "5000-S15 Schedule 15 - FHSA Contributions, Transfers and Activities",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s15.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/936ccff221a0536f15e14093f86061f080103a88527dc45ad4d28659e1143435.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "936ccff221a0536f15e14093f86061f080103a88527dc45ad4d28659e1143435",
+      "source_text": "Use Schedule 15 to calculate your first home savings account (FHSA) deduction and any unused contributions available to deduct in future years.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s15.html"
+    }
+  ],
+  "purpose": "Use Schedule 15 to calculate your first home savings account (FHSA) deduction and any unused contributions available to deduct in future years.",
+  "purpose_status": "source_text_candidate",
+  "resource_link_context": "Download and fill out using Acrobat Reader You cannot save a form completed online. You must download and open fillable PDFs in Acrobat Reader 10 or higher. 2025 - Accessible Fillable PDF",
+  "resource_link_text": "2025 - Accessible Fillable PDF",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s15/5000-s15-fill-25e.pdf",
+  "title": "5000-S15 Schedule 15 - FHSA Contributions, Transfers and Activities",
+  "sha256": "e6e094d36ba7624558577c13ec62c6820e2d228788b538604e8947bd467cc24f",
+  "capability_scope": {
+    "scope_id": "5000-S15-2025-Ontario-tax-fields-v1",
+    "semantic_field_count": 66,
+    "writable_field_count": 63,
+    "read_only_field_count": 3,
+    "normalized_widget_count": 66,
+    "unclassified_widget_count": 0,
+    "unmapped_action_widget_count": 4,
+    "unresolved_xfa_field_count": 1,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_EN"
+    ]
+  }
+}

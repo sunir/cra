@@ -1,0 +1,97 @@
+{
+  "contract_version": "1",
+  "issues": [],
+  "operation": "discover",
+  "page_metadata": {
+    "metadata_status": "source_text_candidate",
+    "purpose_candidate": "This page explains how to report employment insurance and other benefits you may have received from Human Resources and Social Development Canada.",
+    "title_candidate": "Line 11900 – Employment insurance and other benefits"
+  },
+  "resources": [
+    {
+      "link_context": "See the back of your T4E slip to find out how and where to report these amounts.",
+      "link_text": "T4E slip",
+      "resource_kind": "related_official_page_candidate",
+      "review_status": "discovery_candidate",
+      "section_heading": "Line 11900 – Employment insurance and other benefits",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/tax-slips/understand-your-tax-slips/t4-slips/t4e-statement-employment-insurance-other-benefits.html"
+    },
+    {
+      "link_context": "If you have received employment insurance (EI) maternity and parental benefits or provincial parental insurance plan (PPIP) benefits, see line 11905 for additional instructions on reporting these amounts.",
+      "link_text": "line 11905",
+      "resource_kind": "related_official_page_candidate",
+      "review_status": "discovery_candidate",
+      "section_heading": "Line 11900 – Employment insurance and other benefits",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-11900-employment-insurance-other-benefits/line-11905-employment-insurance-maternity-and-parental-benefits-and-provincial-parental-insurance-plan-maternity-and-paternity-benefits.html"
+    },
+    {
+      "link_context": "If you already repaid the excess benefits that you received directly to the payer, you may be able to claim a deduction on line 23200 .",
+      "link_text": "line 23200",
+      "resource_kind": "related_official_page_candidate",
+      "review_status": "discovery_candidate",
+      "section_heading": "Line 11900 – Employment insurance and other benefits",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-23200-other-deductions.html#toc1"
+    },
+    {
+      "link_context": "You may have to repay some of the benefits that you received. To find out if this applies to you, see Employment insurance (EI) benefits repayment .",
+      "link_text": "Employment insurance (EI) benefits repayment",
+      "resource_kind": "related_official_page_candidate",
+      "review_status": "discovery_candidate",
+      "section_heading": "Line 11900 – Employment insurance and other benefits",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-23500-social-benefits-repayment.html#toc1"
+    },
+    {
+      "link_context": "If you have an amount in box 21 of your T4E slip , see line 25600 .",
+      "link_text": "line 25600",
+      "resource_kind": "related_official_page_candidate",
+      "review_status": "discovery_candidate",
+      "section_heading": "Line 11900 – Employment insurance and other benefits",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-25600-additional-deductions.html"
+    },
+    {
+      "link_context": "If you have an amount in box 30 of your T4E slip , see line 23200 .",
+      "link_text": "line 23200",
+      "resource_kind": "related_official_page_candidate",
+      "review_status": "discovery_candidate",
+      "section_heading": "Line 11900 – Employment insurance and other benefits",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-23200-other-deductions.html"
+    },
+    {
+      "link_context": "If you received an amount that covers more than just the amount you were entitled to receive in 2025 , see Qualifying retroactive lump-sum payments .",
+      "link_text": "Qualifying retroactive lump-sum payments",
+      "resource_kind": "related_official_page_candidate",
+      "review_status": "discovery_candidate",
+      "section_heading": "Line 11900 – Employment insurance and other benefits",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/special-payments/qualifying-retroactive-lump-payments.html"
+    },
+    {
+      "link_context": "Income Tax Package",
+      "link_text": "Income Tax Package",
+      "resource_kind": "package_page_candidate",
+      "review_status": "discovery_candidate",
+      "section_heading": "Forms and publications",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package.html"
+    },
+    {
+      "link_context": "Line 23500 – Social benefits repayment",
+      "link_text": "Line 23500 – Social benefits repayment",
+      "resource_kind": "related_official_page_candidate",
+      "review_status": "discovery_candidate",
+      "section_heading": "Related topics",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-23500-social-benefits-repayment.html"
+    }
+  ],
+  "scope": "one_official_landing_page",
+  "seed": {
+    "acquired_at": "2026-10-13",
+    "artifact_path": "data/artifacts/discovery/c0bac22d58915aa56a8656c775ecc92c952fb3d178ddfbfda080627215442771.html",
+    "byte_size": 26375,
+    "family": "T1",
+    "form_id": "T1-LINE-11900",
+    "language": "en",
+    "seed_kind": "guide_landing_page",
+    "sha256": "c0bac22d58915aa56a8656c775ecc92c952fb3d178ddfbfda080627215442771",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-11900-employment-insurance-other-benefits.html"
+  },
+  "status": "catalogued_review_required"
+}

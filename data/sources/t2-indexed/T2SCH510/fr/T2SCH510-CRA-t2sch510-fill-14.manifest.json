@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH510-CRA-t2sch510-fill-14",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH510",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch510.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/0c2f9498dec245ee6d77fefe663f4360e2acb82769b975cfa68f63b8130afb6c.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "0c2f9498dec245ee6d77fefe663f4360e2acb82769b975cfa68f63b8130afb6c",
+      "source_text": "T2SCH510 Impôt minimum des sociétés de l'Ontario",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch510.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/0c2f9498dec245ee6d77fefe663f4360e2acb82769b975cfa68f63b8130afb6c.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "0c2f9498dec245ee6d77fefe663f4360e2acb82769b975cfa68f63b8130afb6c",
+      "source_text": "Annexe pour une société pour calculer l'impôt minimum sur les sociétés de l'Ontario, un crédit d'IMS ou une perte d'IMS à reporter à une année suivante, ou pour demander un crédit d'IMS.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch510.html"
+    }
+  ],
+  "purpose": "Annexe pour une société pour calculer l'impôt minimum sur les sociétés de l'Ontario, un crédit d'IMS ou une perte d'IMS à reporter à une année suivante, ou pour demander un crédit d'IMS.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch510-fill-14f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2010 – PDF à remplir (t2sch510-fill-10f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch510-fill-14f.pdf)",
+  "role": "schedule",
+  "sha256": "2621ac21492322e4ce5575da12524d19ef64f13437f5f1c695f908753829655f",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch510/t2sch510-fill-14f.pdf",
+  "title": "T2SCH510 Impôt minimum des sociétés de l'Ontario"
+}

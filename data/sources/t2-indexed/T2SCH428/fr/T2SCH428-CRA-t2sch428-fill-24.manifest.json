@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH428-CRA-t2sch428-fill-24",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH428",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch428.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/554ec5b3d6fbebdf1235d34ef24ff5763e808f2493f634909b60d9532c941fad.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "554ec5b3d6fbebdf1235d34ef24ff5763e808f2493f634909b60d9532c941fad",
+      "source_text": "T2SCH428 Crédit d'impôt de la Colombie-Britannique pour la formation",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch428.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/554ec5b3d6fbebdf1235d34ef24ff5763e808f2493f634909b60d9532c941fad.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "554ec5b3d6fbebdf1235d34ef24ff5763e808f2493f634909b60d9532c941fad",
+      "source_text": "Une annexe pour les sociétés en Colombie-Britannique qui ont des employés inscrits dans un programme d'apprentissage prescrit.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch428.html"
+    }
+  ],
+  "purpose": "Une annexe pour les sociétés en Colombie-Britannique qui ont des employés inscrits dans un programme d'apprentissage prescrit.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch428-fill-24f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2023 – PDF à remplir (t2sch428-fill-23f.pdf) 2020 – PDF à remplir (t2sch428-fill-20f.pdf) 2019 – PDF à remplir (t2sch428-fill-19f.pdf) 2017 – PDF à remplir (t2sch428-fill-17f.pdf) 2015 – PDF à remplir (t2sch428-fill-15f.pdf) 2010 – PDF à remplir (t2sch428-fill-10f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch428-fill-24f.pdf)",
+  "role": "schedule",
+  "sha256": "8e0a60bed468f2b1726f1f4ce8ac755670b97c959aa392ef94f638577bf803f3",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch428/t2sch428-fill-24f.pdf",
+  "title": "T2SCH428 Crédit d'impôt de la Colombie-Britannique pour la formation"
+}

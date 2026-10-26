@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH308-CRA-t2sch308-fill-17",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH308",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch308.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/931923c16d40ea8cb248b3d14be1c09abe490c5be4a44f3b1d2e172c8f94394b.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "931923c16d40ea8cb248b3d14be1c09abe490c5be4a44f3b1d2e172c8f94394b",
+      "source_text": "T2SCH308 Crédit d'impôt de Terre-Neuve-et-Labrador pour capital de risque",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch308.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/931923c16d40ea8cb248b3d14be1c09abe490c5be4a44f3b1d2e172c8f94394b.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "931923c16d40ea8cb248b3d14be1c09abe490c5be4a44f3b1d2e172c8f94394b",
+      "source_text": "Annexe pour demander un crédit d'impôt de Terre-Neuve-et-Labrador non remboursable pour capital de risque.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch308.html"
+    }
+  ],
+  "purpose": "Annexe pour demander un crédit d'impôt de Terre-Neuve-et-Labrador non remboursable pour capital de risque.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch308-fill-17f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2015 – PDF à remplir (t2sch308-fill-15f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch308-fill-17f.pdf)",
+  "role": "schedule",
+  "sha256": "86dc1b0bf2b31f117ef9e5d0e5d5c86fd34c9d10e2a8f0f692d22c94e3cedf8d",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch308/t2sch308-fill-17f.pdf",
+  "title": "T2SCH308 Crédit d'impôt de Terre-Neuve-et-Labrador pour capital de risque"
+}

@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH53-CRA-t2sch53-fill-22",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH53",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch53.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/ee0075ff58dac386f5a36fc9626ade7ae24f334cb1692428142a0a98c00b80ba.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "ee0075ff58dac386f5a36fc9626ade7ae24f334cb1692428142a0a98c00b80ba",
+      "source_text": "T2SCH53 General Rate Income Pool (GRIP) Calculation",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch53.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/ee0075ff58dac386f5a36fc9626ade7ae24f334cb1692428142a0a98c00b80ba.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "ee0075ff58dac386f5a36fc9626ade7ae24f334cb1692428142a0a98c00b80ba",
+      "source_text": "Schedule for use by Canadian-controlled private corporation (CCPC) or a deposit insurance corporation (DIC) to determine the general rate income pool (GRIP).",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch53.html"
+    }
+  ],
+  "purpose": "Schedule for use by Canadian-controlled private corporation (CCPC) or a deposit insurance corporation (DIC) to determine the general rate income pool (GRIP).",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t2sch53-fill-22e.pdf) Previous years: Accessible Fillable PDFs This form is also available for the years listed below: N/A – Fillable PDF (t2sch53-fill-e.pdf) 2019 – Fillable PDF (t2sch53-fill-19e.pdf) 2017 – Fillable PDF (t2sch53-fill-12-17e.pdf) 2015 – Fillable PDF (t2sch53-fill-15e.pdf) 2009 – Fillable PDF (t2sch53-fill-09e.pdf) 2008 – Fillable PDF (t2sch53-fill-08e.pdf) 2007 – Fillable PDF (t2sch53-fill-07e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t2sch53-fill-22e.pdf)",
+  "role": "schedule",
+  "sha256": "b77c8e2d68253d946eeae1b4f0c45d475335e2e017b1f4e37501697b71dcb673",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch53/t2sch53-fill-22e.pdf",
+  "title": "T2SCH53 General Rate Income Pool (GRIP) Calculation"
+}

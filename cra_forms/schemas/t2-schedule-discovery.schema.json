@@ -1,0 +1,382 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cra-forms.local/schemas/t2-schedule-discovery.schema.json",
+  "title": "Sourced T2 schedule discovery inventory",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "operation",
+    "status",
+    "scope",
+    "index_sources",
+    "schedules",
+    "issues"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "1"
+    },
+    "operation": {
+      "const": "discover_t2_schedule_inventory"
+    },
+    "status": {
+      "enum": [
+        "catalogued_review_required",
+        "partial_review_required"
+      ]
+    },
+    "scope": {
+      "enum": [
+        "T2_return_schedule_references_joined_to_bilingual_official_indexes",
+        "T2_return_references_and_bilingual_official_index_entries"
+      ]
+    },
+    "index_sources": {
+      "type": "object",
+      "required": [
+        "en",
+        "fr"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "en": {
+          "$ref": "#/$defs/source"
+        },
+        "fr": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "schedules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "form_id",
+          "status",
+          "source_references",
+          "languages"
+        ],
+        "properties": {
+          "form_id": {
+            "type": "string",
+            "pattern": "^T2SCH[0-9]+$"
+          },
+          "status": {
+            "enum": [
+              "discovered",
+              "unresolved",
+              "not_published_by_cra"
+            ]
+          },
+          "discovery_basis": {
+            "enum": [
+              "t2_return_reference",
+              "official_index_entry"
+            ]
+          },
+          "source_references": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "language",
+                  "relationship",
+                  "logic_status",
+                  "source_sha256",
+                  "source_page_index",
+                  "evidence_text",
+                  "extraction_method"
+                ],
+                "properties": {
+                  "language": {
+                    "enum": [
+                      "en",
+                      "fr"
+                    ]
+                  },
+                  "relationship": {
+                    "type": "string"
+                  },
+                  "logic_status": {
+                    "const": "written_only"
+                  },
+                  "source_sha256": {
+                    "type": "string"
+                  },
+                  "source_page_index": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "evidence_text": {
+                    "type": "string"
+                  },
+                  "extraction_method": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "languages": {
+            "type": "object",
+            "required": [
+              "en",
+              "fr"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "en": {
+                "$ref": "#/$defs/languageResult"
+              },
+              "fr": {
+                "$ref": "#/$defs/languageResult"
+              }
+            }
+          },
+          "publication_evidence": {
+            "$ref": "#/$defs/publicationEvidence"
+          }
+        }
+      },
+      "additionalItems": false
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "form_id",
+          "language",
+          "url",
+          "code",
+          "message"
+        ],
+        "properties": {
+          "form_id": {
+            "type": "string"
+          },
+          "language": {
+            "enum": [
+              "en",
+              "fr"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": [
+        "url",
+        "sha256"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "artifact_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "languageResult": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "landing_page_discovered",
+            "not_listed_in_official_index",
+            "landing_page_fetch_failed",
+            "not_published_by_cra"
+          ]
+        },
+        "index_link_text": {
+          "type": "string"
+        },
+        "index_link_context": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "landing_page": {
+          "type": "object",
+          "required": [
+            "operation",
+            "seed",
+            "page_metadata",
+            "resources",
+            "issues"
+          ],
+          "properties": {
+            "operation": {
+              "const": "discover"
+            },
+            "seed": {
+              "type": "object"
+            },
+            "page_metadata": {
+              "type": "object"
+            },
+            "resources": {
+              "type": "array"
+            },
+            "issues": {
+              "type": "array"
+            }
+          }
+        },
+        "fillable_pdf_available": {
+          "const": false
+        },
+        "title_candidate": {
+          "type": "string"
+        },
+        "purpose_candidate": {
+          "type": "string"
+        },
+        "publication_sources": {
+          "type": "object"
+        }
+      }
+    },
+    "publicationEvidence": {
+      "type": "object",
+      "required": [
+        "publication_status",
+        "template_type",
+        "fillable_pdf_available",
+        "fields",
+        "localizations"
+      ],
+      "properties": {
+        "publication_status": {
+          "const": "not_published_by_cra"
+        },
+        "template_type": {
+          "const": "taxpayer_prepared_attachment"
+        },
+        "fillable_pdf_available": {
+          "const": false
+        },
+        "fields": {
+          "type": "array",
+          "maxItems": 0
+        },
+        "localizations": {
+          "type": "object",
+          "required": [
+            "en",
+            "fr"
+          ],
+          "properties": {
+            "en": {
+              "$ref": "#/$defs/publicationLocalization"
+            },
+            "fr": {
+              "$ref": "#/$defs/publicationLocalization"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "publicationLocalization": {
+      "type": "object",
+      "required": [
+        "title",
+        "purpose",
+        "sources",
+        "rule_status"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "purpose": {
+          "type": "string"
+        },
+        "rule_status": {
+          "const": "written_only"
+        },
+        "sources": {
+          "type": "object",
+          "required": [
+            "availability_source",
+            "calculation_source",
+            "return_line_source"
+          ],
+          "properties": {
+            "availability_source": {
+              "$ref": "#/$defs/publicationSource"
+            },
+            "calculation_source": {
+              "$ref": "#/$defs/publicationSource"
+            },
+            "return_line_source": {
+              "$ref": "#/$defs/publicationSource"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "publicationSource": {
+      "type": "object",
+      "required": [
+        "url",
+        "sha256",
+        "artifact_path",
+        "evidence_text"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "artifact_path": {
+          "type": "string"
+        },
+        "evidence_text": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

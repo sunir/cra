@@ -1,0 +1,54 @@
+{
+  "acquired_at": "2026-10-09",
+  "edition": "T2SCH58-2024-fillable",
+  "family": "T2",
+  "form_id": "T2SCH58",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch58.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/e3085e2bb673be517678b6b33081d210d4cad6a9c121d22fc17cd244a94eaebc.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "e3085e2bb673be517678b6b33081d210d4cad6a9c121d22fc17cd244a94eaebc",
+      "source_text": "T2SCH58 Crédit d'impôt pour la main-d'oeuvre journalistique canadienne (années d'imposition 2023 et suivantes)",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch58.html"
+    }
+  ],
+  "purpose": "",
+  "purpose_status": "unresolved",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch58-fill-24f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2022 – PDF à remplir (t2sch58-fill-22f.pdf) 2020 – PDF à remplir (t2sch58-fill-20f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch58-fill-24f.pdf)",
+  "role": "schedule",
+  "sha256": "080512506c0de589e41d1976aac5b0975c90c8de48ce650f12ead1d09a77178f",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch58/t2sch58-fill-24f.pdf",
+  "title": "T2SCH58 Crédit d'impôt pour la main-d'oeuvre journalistique canadienne (années d'imposition 2023 et suivantes)",
+  "capability_scope": {
+    "scope_id": "T2SCH58-2024-fillable-tax-fields-v1",
+    "semantic_field_count": 128,
+    "writable_field_count": 58,
+    "read_only_field_count": 70,
+    "normalized_widget_count": 129,
+    "unmapped_widget_count": 10,
+    "unclassified_widget_count": 0,
+    "unresolved_xfa_field_count": 15,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page2.ClearData_FR",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount",
+      "form1.Page2.PageNumbers.CurrentPage",
+      "form1.Page2.PageNumbers.PageCount",
+      "form1.Page3.PageNumbers.CurrentPage",
+      "form1.Page3.PageNumbers.PageCount",
+      "form1.Page2.P3_sf.P3_Ln130_sf.Note_de_fin6",
+      "form1.Page2.P3_sf.P3_table.en-tête.cell11.Note_de_fin5",
+      "form1.Page2.P3_sf.P3_table.en-tête.en-tête3.Note_de_fin1",
+      "form1.Page2.P3_sf.P3_table.en-tête.en-tête4.Note_de_fin2",
+      "form1.Page2.P3_sf.P3_table.en-tête.en-tête6.Note_de_fin3",
+      "form1.Page2.P3_sf.P3_table.en-tête.en-tête7.Note_de_fin4",
+      "form1.Page2.P3_sf.P3_table.en-tête.en-tête9.Note_de_fin3"
+    ]
+  }
+}

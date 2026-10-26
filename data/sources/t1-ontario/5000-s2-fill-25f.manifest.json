@@ -1,0 +1,56 @@
+{
+  "acquired_at": "2026-10-08",
+  "edition": "5000-S2-2025-Ontario",
+  "family": "T1",
+  "form_id": "5000-S2",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5000-s2.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/9c2b2ace38e9ee3c728d57402850b729cb67bea79c083164fdd884dec7c746a8.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "9c2b2ace38e9ee3c728d57402850b729cb67bea79c083164fdd884dec7c746a8",
+      "source_text": "5000-S2 Annexe 2 - Montants fédéraux transférés de votre époux ou conjoint de fait (pour tous sauf QC et non-résidents)",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5000-s2.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/9c2b2ace38e9ee3c728d57402850b729cb67bea79c083164fdd884dec7c746a8.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "9c2b2ace38e9ee3c728d57402850b729cb67bea79c083164fdd884dec7c746a8",
+      "source_text": "Utilisez cette version de l’annexe 2 pour calculer les montants fédéraux transférés de l'époux ou conjoint de fait, sauf si vous êtes un résident du Québec ou un non-résident du Canada.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5000-s2.html"
+    }
+  ],
+  "purpose": "Utilisez cette version de l’annexe 2 pour calculer les montants fédéraux transférés de l'époux ou conjoint de fait, sauf si vous êtes un résident du Québec ou un non-résident du Canada.",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le à l'aide d'Acrobat Reader Vous ne pouvez pas enregistrer un formulaire rempli en ligne. Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. 2025 - PDF à remplir accessible",
+  "resource_link_text": "2025 - PDF à remplir accessible",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s2/5000-s2-fill-25f.pdf",
+  "title": "5000-S2 Annexe 2 - Montants fédéraux transférés de votre époux ou conjoint de fait (pour tous sauf QC et non-résidents)",
+  "sha256": "02522b992bdcfcdf07b9ee150929b2f40caa8f25f349b17857fcc228d804b0e2",
+  "capability_scope": {
+    "scope_id": "5000-S2-2025-Ontario-tax-fields-v1",
+    "semantic_field_count": 16,
+    "writable_field_count": 13,
+    "read_only_field_count": 3,
+    "normalized_widget_count": 16,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 3,
+    "unresolved_xfa_field_count": 5,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_widget_reasons": [
+      "action_button_not_tax_data",
+      "informational_note_button_not_tax_data",
+      "warning_button_not_tax_data"
+    ],
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page1.Line4.Remarque1",
+      "form1.Page1.Line5.Remarque2",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount"
+    ]
+  }
+}

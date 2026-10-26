@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cra-forms.invalid/schemas/static-layout-mapping-request.schema.json",
+  "title": "Reviewed mappings for discovered CRA static PDF cells",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "source_sha256", "extractor_version", "reviewer", "mappings"],
+  "properties": {
+    "schema_version": {"const": "1"},
+    "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "extractor_version": {"type": "string", "minLength": 1},
+    "reviewer": {"type": "string", "minLength": 1},
+    "mappings": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["candidate_id", "field_id", "identifier_kind", "printed_identifier", "occurrence", "value_type", "description", "rationale"],
+        "properties": {
+          "candidate_id": {"type": "string", "minLength": 1},
+          "field_id": {"type": "string", "minLength": 1},
+          "identifier_kind": {"type": "string", "minLength": 1},
+          "printed_identifier": {"type": ["string", "null"]},
+          "occurrence": {"type": "integer", "minimum": 0},
+          "value_type": {"enum": ["decimal", "integer", "percentage", "text"]},
+          "description": {"type": "string", "minLength": 1},
+          "rationale": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "operation": "cra-form-generic-acroform-read-fill-e2e",
+  "form_id": "T1259",
+  "languages": [
+    {
+      "language": "en",
+      "source_sha256": "1a94cb985e5f42cb2d1de1b74b58717c664698c65000430118742089dbc1ef2d",
+      "field_candidates": 91,
+      "read_fields": 91,
+      "unsupported_controls": 4,
+      "written_count": 2,
+      "readback_values": {
+        "1": "1234.56",
+        "2": "789.01"
+      },
+      "all_output_schemas_valid": true,
+      "semantic_mapping_status": "review_required",
+      "appearance_status": "not_independently_verified",
+      "output_sha256": "281434474420633ee38277a924e306237a053de603d5b0680897d209beb40a1d",
+      "bboxes": {
+        "1": [
+          477.85400390625,
+          102.53302001953125,
+          569.6270141601562,
+          113.29302978515625
+        ],
+        "2": [
+          477.85400390625,
+          116.45697021484375,
+          569.6270141601562,
+          127.21697998046875
+        ]
+      }
+    },
+    {
+      "language": "fr",
+      "source_sha256": "08d4a305536a0aeeb346b036c43ff79d517c47ec88608c2eefcf4806be7da916",
+      "field_candidates": 91,
+      "read_fields": 91,
+      "unsupported_controls": 4,
+      "written_count": 2,
+      "readback_values": {
+        "1": "1234.56",
+        "2": "789.01"
+      },
+      "all_output_schemas_valid": true,
+      "semantic_mapping_status": "review_required",
+      "appearance_status": "not_independently_verified",
+      "output_sha256": "c42fbe0a628bac51f11c617a0a2d9a04495472201905af59f9b02ca88672eaff",
+      "bboxes": {
+        "1": [
+          472.85400390625,
+          104.26702880859375,
+          564.6270141601562,
+          115.0269775390625
+        ],
+        "2": [
+          472.85400390625,
+          116.18597412109375,
+          564.6270141601562,
+          126.94598388671875
+        ]
+      }
+    }
+  ],
+  "extractor_version": "4",
+  "runtime": "direct native AcroForm text fields",
+  "llm_used": false,
+  "semantic_mappings_reviewed": false,
+  "sqlite_quick_check": "ok",
+  "foreign_key_violations": 0
+}

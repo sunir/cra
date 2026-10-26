@@ -1,0 +1,248 @@
+{
+  "artifact_dir": "data/artifacts/index-harvest",
+  "coverage_after_refresh": {
+    "current_intake_complete": 6,
+    "current_terminal_nonpdf": 2,
+    "discovery_rows_present": 8,
+    "indexed_form_languages": 8,
+    "outcome_counts": {
+      "ambiguous_pdf_candidates": 2,
+      "intake_complete": 6
+    },
+    "pending_refresh": 0
+  },
+  "database": "build/cra-index-intake.sqlite",
+  "entries": [
+    {
+      "candidate_urls": [
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/b600/b600-fill-26e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/b600/b600-26e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/b600/b600-fill-24e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/b600/b600-fill-09-24e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/b600/b600-fill-04-24e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/b600/b600-24e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/b600/b600-09-24e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/b600/b600-04-24e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/b600/b600-fill-22e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/b600/b600-22e.pdf"
+      ],
+      "form_id": "B600",
+      "landing_sha256": "8c1a485db60c66ac1a277deb80a8eb5353dff72d571e8d0df251376e5b4a4c67",
+      "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/b600.html",
+      "language": "en",
+      "selected_pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/b600/b600-fill-26e.pdf",
+      "sha256": "8763445ed3f260cfeace33e7de3569376254f5e92ca384fc372b238f57e1a75e",
+      "static_layout": {
+        "candidate_count": 235,
+        "extractor_version": "static-vector-cells-v9",
+        "identifier_cell_suggestion_count": 0,
+        "page_count": 9,
+        "source_sha256": "8763445ed3f260cfeace33e7de3569376254f5e92ca384fc372b238f57e1a75e"
+      },
+      "status": "intake_complete"
+    },
+    {
+      "candidate_urls": [
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/b600/b600-fill-26f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/b600/b600-26f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/b600/b600-fill-24f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/b600/b600-fill-09-24f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/b600/b600-fill-04-24f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/b600/b600-24f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/b600/b600-09-24f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/b600/b600-04-24f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/b600/b600-fill-22f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/b600/b600-22f.pdf"
+      ],
+      "form_id": "B600",
+      "landing_sha256": "75f5b8759227c4691fa3be0fdc07e04477ed7ea0ec07b2c213daaf4da8e77bb9",
+      "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/b600.html",
+      "language": "fr",
+      "selected_pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/b600/b600-fill-26f.pdf",
+      "sha256": "0430094af6a799f5b233b029a6819ff97ef15cd2d8a28e98b7a1a0b28086e544",
+      "static_layout": {
+        "candidate_count": 251,
+        "extractor_version": "static-vector-cells-v9",
+        "identifier_cell_suggestion_count": 0,
+        "page_count": 9,
+        "source_sha256": "0430094af6a799f5b233b029a6819ff97ef15cd2d8a28e98b7a1a0b28086e544"
+      },
+      "status": "intake_complete"
+    },
+    {
+      "candidate_urls": [
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/l400/l400-fill-23e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/l400/l400-fill-04-23e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/l400/l400-23e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/l400/l400-04-23e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/l400/l400-fill-19e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/l400/l400-fill-08-19e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/l400/l400-fill-05-19e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/l400/l400-19e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/l400/l400-08-19e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/l400/l400-05-19e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/l400/l400-fill-18e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/l400/l400-18e.pdf"
+      ],
+      "form_id": "L400",
+      "landing_sha256": "9332cfa95005afbfd452cd8a45f744e0a8a337102856f012dc056e7fdaf8ec55",
+      "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/l400.html",
+      "language": "en",
+      "selected_pdf_url": null,
+      "sha256": null,
+      "static_layout": null,
+      "status": "ambiguous_pdf_candidates"
+    },
+    {
+      "candidate_urls": [
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/l400/l400-fill-23f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/l400/l400-fill-04-23f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/l400/l400-23f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/l400/l400-04-23f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/l400/l400-fill-19f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/l400/l400-fill-08-19f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/l400/l400-fill-05-19f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/l400/l400-19f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/l400/l400-08-19f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/l400/l400-05-19f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/l400/l400-fill-18f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/l400/l400-18f.pdf"
+      ],
+      "form_id": "L400",
+      "landing_sha256": "daac6fe661394cad28616d7328e262ff575e011d0737837ee13537ea49f6f7f8",
+      "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/l400.html",
+      "language": "fr",
+      "selected_pdf_url": null,
+      "sha256": null,
+      "static_layout": null,
+      "status": "ambiguous_pdf_candidates"
+    },
+    {
+      "candidate_urls": [
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/rc728/rc728-fill-25e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/rc728/rc728-25e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/rc728/rc728-fill-24e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/rc728/rc728-fill-12-24e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/rc728/rc728-24e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/rc728/rc728-12-24e.pdf"
+      ],
+      "form_id": "RC728",
+      "landing_sha256": "3cc9c99ca62edd1ca03758459ccff6ce29b29a646145ff163218d4ab3e62c948",
+      "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/rc728.html",
+      "language": "en",
+      "selected_pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/rc728/rc728-fill-25e.pdf",
+      "sha256": "ed0072823a92bd1852d814c5663775c8e4889b17daad1ab9d896d4d5a5cdbea8",
+      "static_layout": {
+        "candidate_count": 0,
+        "extractor_version": "static-vector-cells-v9",
+        "identifier_cell_suggestion_count": 0,
+        "page_count": 1,
+        "source_sha256": "ed0072823a92bd1852d814c5663775c8e4889b17daad1ab9d896d4d5a5cdbea8"
+      },
+      "status": "intake_complete"
+    },
+    {
+      "candidate_urls": [
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/rc728/rc728-fill-25f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/rc728/rc728-25f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/rc728/rc728-fill-24f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/rc728/rc728-fill-12-24f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/rc728/rc728-24f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/rc728/rc728-12-24f.pdf"
+      ],
+      "form_id": "RC728",
+      "landing_sha256": "b38070f1d049543a7e2f45ae3f6eb9bf8b8d23f792570146ff2ca63e11d8e923",
+      "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/rc728.html",
+      "language": "fr",
+      "selected_pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/rc728/rc728-fill-25f.pdf",
+      "sha256": "bda575cc87027b1a3ce942accc3fceed314e15a34a1dfb5ce36c2d30878a92c8",
+      "static_layout": {
+        "candidate_count": 0,
+        "extractor_version": "static-vector-cells-v9",
+        "identifier_cell_suggestion_count": 0,
+        "page_count": 1,
+        "source_sha256": "bda575cc87027b1a3ce942accc3fceed314e15a34a1dfb5ce36c2d30878a92c8"
+      },
+      "status": "intake_complete"
+    },
+    {
+      "candidate_urls": [
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch444/t2sch444-fill-25e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch444/t2sch444-25e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch444/t2sch444-fill-24e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch444/t2sch444-fill-12-24e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch444/t2sch444-24e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch444/t2sch444-12-24e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch444/t2sch444-fill-23e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch444/t2sch444-23e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch444/t2sch444-fill-22e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch444/t2sch444-22e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch444/t2sch444-fill-21e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch444/t2sch444-21e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch444/t2sch444-fill-20e.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch444/t2sch444-20e.pdf"
+      ],
+      "form_id": "T2SCH444",
+      "landing_sha256": "61e0414c2549b8a1df4bc2c8a476e14044a139fbece23330259291240578cf88",
+      "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch444.html",
+      "language": "en",
+      "selected_pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch444/t2sch444-fill-25e.pdf",
+      "sha256": "e9404ab7ace3e0a27e752f2e090c52a5df7c6a61c3c4c2b7f1a3d50ca12c6476",
+      "static_layout": {
+        "candidate_count": 114,
+        "extractor_version": "static-vector-cells-v9",
+        "identifier_cell_suggestion_count": 0,
+        "page_count": 3,
+        "source_sha256": "e9404ab7ace3e0a27e752f2e090c52a5df7c6a61c3c4c2b7f1a3d50ca12c6476"
+      },
+      "status": "intake_complete"
+    },
+    {
+      "candidate_urls": [
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch444/t2sch444-fill-25f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch444/t2sch444-25f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch444/t2sch444-fill-24f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch444/t2sch444-fill-12-24f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch444/t2sch444-24f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch444/t2sch444-12-24f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch444/t2sch444-fill-23f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch444/t2sch444-23f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch444/t2sch444-fill-22f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch444/t2sch444-22f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch444/t2sch444-fill-21f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch444/t2sch444-21f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch444/t2sch444-fill-20f.pdf",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch444/t2sch444-20f.pdf"
+      ],
+      "form_id": "T2SCH444",
+      "landing_sha256": "a65762a9f51b257f576c7ff26a0512222f57f7388fa4df4e7acc13c6a0a70d23",
+      "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch444.html",
+      "language": "fr",
+      "selected_pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch444/t2sch444-fill-25f.pdf",
+      "sha256": "0fa0297d81319c5a0302d3005a49f0effd7c82fdfec3ca3cf992240d32cb24ac",
+      "static_layout": {
+        "candidate_count": 115,
+        "extractor_version": "static-vector-cells-v9",
+        "identifier_cell_suggestion_count": 0,
+        "page_count": 3,
+        "source_sha256": "0fa0297d81319c5a0302d3005a49f0effd7c82fdfec3ca3cf992240d32cb24ac"
+      },
+      "status": "intake_complete"
+    }
+  ],
+  "forms": [
+    "B600",
+    "L400",
+    "RC728",
+    "T2SCH444"
+  ],
+  "operation": "cra-index-ambiguous-offline-deferred-online-refresh",
+  "remaining_ambiguous_language_entries": 2,
+  "requested": 8,
+  "resolved_language_entries": 6,
+  "status_counts": {
+    "ambiguous_pdf_candidates": 2,
+    "intake_complete": 6
+  },
+  "workers": 4
+}

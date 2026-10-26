@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH340-CRA-t2sch340-fill-04",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH340",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch340.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/2dc504755e313f27513373adeab5b7ea244c43c0e134da19cb8319a41998ce96.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "2dc504755e313f27513373adeab5b7ea244c43c0e134da19cb8319a41998ce96",
+      "source_text": "T2SCH340 Nova Scotia Research and Development Tax Credit",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch340.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/2dc504755e313f27513373adeab5b7ea244c43c0e134da19cb8319a41998ce96.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "2dc504755e313f27513373adeab5b7ea244c43c0e134da19cb8319a41998ce96",
+      "source_text": "Use this Schedule if you are a corporation with a permanent establishment in Nova Scotia that has made eligible expenditures for scientific research to be carried out in the province.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch340.html"
+    }
+  ],
+  "purpose": "Use this Schedule if you are a corporation with a permanent establishment in Nova Scotia that has made eligible expenditures for scientific research to be carried out in the province.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t2sch340-fill-04e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t2sch340-fill-04e.pdf)",
+  "role": "schedule",
+  "sha256": "932b68fb80da63d97d21c3956aabcdad1435dbe20d44d266cabd80d1b1a92131",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch340/t2sch340-fill-04e.pdf",
+  "title": "T2SCH340 Nova Scotia Research and Development Tax Credit"
+}

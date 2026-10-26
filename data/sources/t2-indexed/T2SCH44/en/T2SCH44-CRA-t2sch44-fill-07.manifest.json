@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH44-CRA-t2sch44-fill-07",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH44",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch44.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/230b5bb262c5b9ab5d55dc28e351089439fdb38247a621c31064fd6f55290b3b.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "230b5bb262c5b9ab5d55dc28e351089439fdb38247a621c31064fd6f55290b3b",
+      "source_text": "T2SCH44 Non-Arm's Length Transactions",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch44.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/230b5bb262c5b9ab5d55dc28e351089439fdb38247a621c31064fd6f55290b3b.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "230b5bb262c5b9ab5d55dc28e351089439fdb38247a621c31064fd6f55290b3b",
+      "source_text": "Use this form where assets of a non-arm's length corporation have been transferred or received in the tax year, and subsection 85(1) or (2) or 142.7(3) of the federal Income Tax Act applies in respect of the disposition of any of the property.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch44.html"
+    }
+  ],
+  "purpose": "Use this form where assets of a non-arm's length corporation have been transferred or received in the tax year, and subsection 85(1) or (2) or 142.7(3) of the federal Income Tax Act applies in respect of the disposition of any of the property.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t2sch44-fill-07e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t2sch44-fill-07e.pdf)",
+  "role": "schedule",
+  "sha256": "a82597895308db9e0b71444a777338d76616fcf4820022c9dfb38accc9dd963c",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch44/t2sch44-fill-07e.pdf",
+  "title": "T2SCH44 Non-Arm's Length Transactions"
+}

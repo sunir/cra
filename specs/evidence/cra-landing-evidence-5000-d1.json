@@ -1,0 +1,47 @@
+{
+  "operation": "cra-landing-page-evidence-e2e",
+  "form_id": "5000-D1",
+  "entry_status_counts": {
+    "intake_complete": 2
+  },
+  "entries": [
+    {
+      "language": "en",
+      "upgrade_mode": "landing_evidence_only",
+      "title": "Federal Worksheet (for all except non-residents)",
+      "heading": "5000-D1 Federal Worksheet (for all except non-residents)",
+      "purpose": "Use this federal worksheet to make calculations needed to complete your individual tax return.",
+      "purpose_method": "meta_description",
+      "landing_sha256": "e5e40f76dd94f44e2114b171ab6c6f1ee1d3ad51285d441d016ce0fa3fdfc766",
+      "index_sha256": "c9c768751190fa493bafcb035123e18dc27abd0251c25c912afa270ad5cdc2f1",
+      "artifact_sha256": "70bc4b41f3e6eea1cf559d6b2e4c0f09b46405c0bb43f2e93c14dc33f5b343f7",
+      "static_candidate_count": 33
+    },
+    {
+      "language": "fr",
+      "upgrade_mode": "landing_evidence_only",
+      "title": "Feuille de travail fédérale (pour tous sauf non-résidents)",
+      "heading": "5000-D1 Feuille de travail fédérale (pour tous sauf non-résidents)",
+      "purpose": "Utilisez cette feuille de calcul fédérale pour effectuer les calculs nécessaires pour remplir votre déclaration de revenus des particuliers.",
+      "purpose_method": "meta_description",
+      "landing_sha256": "559b47cc76a09d9b719b3fb03b6844d2592e4fbdfd76fa469809a2997c028c0c",
+      "index_sha256": "0ccbb3566efd8b25f2bee9841799f17ec0bd56637969adaf0cf57f346122477b",
+      "artifact_sha256": "5cb7e44abfefe29f883e78e2a1e17d47eef880fd5c298ec7fc2aa2fc3de9299b",
+      "static_candidate_count": 30
+    }
+  ],
+  "database_static_versions": [
+    [
+      "en",
+      "static-vector-cells-v8",
+      "cra-landing-evidence-v1"
+    ],
+    [
+      "fr",
+      "static-vector-cells-v8",
+      "cra-landing-evidence-v1"
+    ]
+  ],
+  "sqlite_quick_check": "ok",
+  "foreign_key_violations": 0
+}

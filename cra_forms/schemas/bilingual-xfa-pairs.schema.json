@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Review-only bilingual XFA field pair suggestions",
+  "type": "object",
+  "required": ["contract_version", "operation", "form_id", "english_sha256", "french_sha256", "pairing_method", "review_required", "english_field_count", "french_field_count", "pair_count", "pairs", "counts", "semantic_mapping_created"],
+  "properties": {
+    "contract_version": {"const": "1"},
+    "operation": {"const": "suggest_bilingual_xfa_pairs"},
+    "form_id": {"type": "string", "minLength": 1},
+    "english_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "french_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "pairing_method": {"const": "localized_xfa_component_alias_with_reviewed_checkbox_groups-v6"},
+    "review_required": {"const": true},
+    "english_field_count": {"type": "integer", "minimum": 1},
+    "french_field_count": {"type": "integer", "minimum": 1},
+    "pair_count": {"type": "integer", "minimum": 0},
+    "pairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path_match_key", "pairing_status", "pairing_basis", "english_candidate", "french_candidate", "review_status", "semantic_equivalence_asserted"],
+        "properties": {
+          "path_match_key": {"type": "string", "minLength": 1},
+          "pairing_status": {"enum": ["missing_path_counterpart", "ambiguous_normalized_path", "no_recognized_ui_control", "path_printed_identifier_conflict", "path_value_type_conflict", "runtime_binding_unavailable", "unique_xfa_path_match_requires_review", "unique_xfa_component_alias_match_requires_review", "unique_printed_identifier_match_requires_review", "unique_printed_option_identifier_match_requires_review", "repeated_checkbox_group_requires_review"]},
+          "pairing_basis": {"enum": ["casefolded_exact_xfa_path", "localized_xfa_component_alias", "unique_printed_identifier_and_type", "unique_printed_option_identifier_and_type", "ordered_repeated_checkbox_group"]},
+          "english_candidate": {"$ref": "#/$defs/candidate_or_null"},
+          "french_candidate": {"$ref": "#/$defs/candidate_or_null"},
+          "review_status": {"const": "review_required"},
+          "semantic_equivalence_asserted": {"const": false}
+        },
+        "additionalProperties": false
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": ["unique_xfa_path_match_requires_review", "unique_xfa_component_alias_match_requires_review", "path_printed_identifier_conflict", "path_value_type_conflict", "ambiguous_normalized_path", "missing_path_counterpart", "no_recognized_ui_control", "runtime_binding_unavailable", "unique_printed_identifier_match_requires_review", "unique_printed_option_identifier_match_requires_review", "repeated_checkbox_group_requires_review"],
+      "properties": {
+        "unique_xfa_path_match_requires_review": {"type": "integer", "minimum": 0},
+        "unique_xfa_component_alias_match_requires_review": {"type": "integer", "minimum": 0},
+        "path_printed_identifier_conflict": {"type": "integer", "minimum": 0},
+        "path_value_type_conflict": {"type": "integer", "minimum": 0},
+        "ambiguous_normalized_path": {"type": "integer", "minimum": 0},
+        "missing_path_counterpart": {"type": "integer", "minimum": 0},
+        "no_recognized_ui_control": {"type": "integer", "minimum": 0},
+        "runtime_binding_unavailable": {"type": "integer", "minimum": 0},
+        "unique_printed_identifier_match_requires_review": {"type": "integer", "minimum": 0},
+        "unique_printed_option_identifier_match_requires_review": {"type": "integer", "minimum": 0},
+        "repeated_checkbox_group_requires_review": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "semantic_mapping_created": {"const": false}
+  },
+  "$defs": {
+    "candidate_or_null": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "required": ["candidate_role", "candidate_role_method", "binding_status_candidate", "binding_status_method"],
+          "properties": {
+            "candidate_role": {"enum": ["xfa_ui_control_candidate", "xfa_no_recognized_ui_control"]},
+            "candidate_role_method": {"type": "string", "minLength": 1},
+            "binding_status_candidate": {"enum": ["candidate", "native_candidate", "native_checkbox_candidate", "native_radio_option_candidate", "shared_candidate", "shared_readonly_candidate", "shared_protected_mirror", "choice_candidate", "choice_list_candidate", "repeated_checkbox_group_candidate", "unsupported", "duplicate_candidate"]},
+            "binding_status_method": {"type": "string", "minLength": 1}
+          }
+        }
+      ]
+    }
+  },
+  "additionalProperties": false
+}

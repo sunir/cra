@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cra-forms.local/schemas/package-result.schema.json",
+  "title": "CRA T1/T2 return package inventory",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "operation",
+    "status",
+    "primary_return",
+    "context",
+    "dependencies",
+    "discovered_package_forms",
+    "applicability_status",
+    "tax_validation_status"
+  ],
+  "properties": {
+    "contract_version": {"const": "1"},
+    "operation": {"const": "package"},
+    "status": {"enum": ["partial_inventory", "return_only"]},
+    "primary_return": {
+      "type": "object",
+      "required": [
+        "form", "edition_id", "language", "title", "purpose", "landing_url", "artifacts"
+      ],
+      "properties": {
+        "form": {"type": "object"},
+        "edition_id": {"type": "string", "minLength": 1},
+        "language": {"enum": ["en", "fr"]},
+        "title": {"type": ["string", "null"]},
+        "purpose": {"type": ["string", "null"]},
+        "landing_url": {"type": ["string", "null"], "format": "uri"},
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["sha256", "source_url", "language", "read_status", "fill_status"],
+            "properties": {
+              "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+              "source_url": {"type": ["string", "null"], "format": "uri"},
+              "language": {"enum": ["en", "fr"]},
+              "read_status": {"type": ["string", "null"]},
+              "fill_status": {"type": ["string", "null"]}
+            },
+            "additionalProperties": false
+          }
+        },
+        "package_membership_evidence": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": ["method", "target_url", "source_links"],
+              "properties": {
+                "method": {"const": "exact_return_landing_url_linked_from_package_crawl"},
+                "target_url": {"type": "string", "format": "uri"},
+                "source_links": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {"$ref": "#/$defs/packageSourceLink"}
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": ["method", "target_url", "source_page_sha256"],
+              "properties": {
+                "method": {"const": "selected_return_page_present_in_package_crawl"},
+                "target_url": {"type": ["string", "null"], "format": "uri"},
+                "source_page_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"}
+              },
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "context": {"type": "object"},
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "target_form_id_candidate",
+          "target_identifier",
+          "target_identifier_kind",
+          "relationship",
+          "evidence",
+          "catalog_status",
+          "matching_target_artifacts",
+          "applicability_status",
+          "logic_status"
+        ],
+        "properties": {
+          "target_form_id_candidate": {"type": "string"},
+          "target_identifier": {"type": ["string", "null"]},
+          "target_identifier_kind": {"type": "string"},
+          "relationship": {"type": "string"},
+          "evidence": {"type": "object"},
+          "catalog_status": {"type": "string"},
+          "matching_target_artifacts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["edition_id", "sha256"],
+              "properties": {
+                "edition_id": {"type": "string"},
+                "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                "read_status": {"type": ["string", "null"]},
+                "fill_status": {"type": ["string", "null"]},
+                "target_field_resolution_status": {"type": "string"},
+                "target_field_candidates": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "template_path": {"type": "string"},
+                      "field_name": {"type": "string"},
+                      "access": {"type": ["string", "null"]},
+                      "bind_match": {"type": ["string", "null"]},
+                      "dataset_path_candidate": {"type": ["string", "null"]},
+                      "dataset_match_status": {"type": "string"},
+                      "field_id": {"type": ["string", "null"]}
+                    }
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "applicability_status": {"const": "not_evaluated"},
+          "logic_status": {"type": "string"}
+        }
+      }
+    },
+    "discovered_package_forms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "target_form_id_candidate",
+          "title_candidate",
+          "purpose_candidate",
+          "landing_url",
+          "relationship",
+          "source_evidence",
+          "resource_candidates",
+          "fillable_pdf_candidates",
+          "catalogued_family",
+          "catalogued_role",
+          "catalog_status",
+          "matching_target_artifacts",
+          "applicability_status"
+        ],
+        "properties": {
+          "target_form_id_candidate": {"type": "string"},
+          "title_candidate": {"type": ["string", "null"]},
+          "purpose_candidate": {"type": ["string", "null"]},
+          "landing_url": {"type": "string", "format": "uri"},
+          "relationship": {"const": "linked_from_package"},
+          "source_evidence": {"type": "object"},
+          "resource_candidates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["url", "link_text", "section_heading", "resource_kind", "review_status"],
+              "properties": {
+                "url": {"type": ["string", "null"], "format": "uri"},
+                "link_text": {"type": "string"},
+                "section_heading": {"type": "string"},
+                "resource_kind": {"type": "string"},
+                "review_status": {"type": "string"}
+              },
+              "additionalProperties": false
+            }
+          },
+          "fillable_pdf_candidates": {"type": "array"},
+          "catalogued_family": {"enum": ["T1", "T2", null]},
+          "catalogued_role": {"enum": ["return", "supporting_input", "schedule", "instruction", null]},
+          "catalog_status": {"type": "string"},
+          "matching_target_artifacts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["edition_id", "sha256"],
+              "properties": {
+                "edition_id": {"type": "string"},
+                "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                "read_status": {"type": ["string", "null"]},
+                "fill_status": {"type": ["string", "null"]}
+              }
+            }
+          },
+          "applicability_status": {"const": "not_evaluated"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "applicability_status": {"const": "not_evaluated"},
+    "tax_validation_status": {"const": "not_implemented"}
+  },
+  "$defs": {
+    "packageSourceLink": {
+      "type": "object",
+      "required": [
+        "source_url", "source_sha256", "source_page_depth", "target_url",
+        "link_text", "section_heading", "link_context", "crawl_status"
+      ],
+      "properties": {
+        "source_url": {"type": "string", "format": "uri"},
+        "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "source_page_depth": {"type": "integer", "minimum": 0},
+        "target_url": {"type": "string", "format": "uri"},
+        "link_text": {"type": ["string", "null"]},
+        "section_heading": {"type": ["string", "null"]},
+        "link_context": {"type": ["string", "null"]},
+        "crawl_status": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH9-CRA-t2sch9-fill-11",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH9",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch9.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/b0ef98821b2b7b73603d8808900deaaf4101b471c0395a8ef4c3ab50098b4e82.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "b0ef98821b2b7b73603d8808900deaaf4101b471c0395a8ef4c3ab50098b4e82",
+      "source_text": "T2SCH9 Related and Associated Corporations",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch9.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/b0ef98821b2b7b73603d8808900deaaf4101b471c0395a8ef4c3ab50098b4e82.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "b0ef98821b2b7b73603d8808900deaaf4101b471c0395a8ef4c3ab50098b4e82",
+      "source_text": "This schedule is to be completed by a corporation having one or more related corporation(s) or associated corporation(s) to indicate corporate relationships",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch9.html"
+    }
+  ],
+  "purpose": "This schedule is to be completed by a corporation having one or more related corporation(s) or associated corporation(s) to indicate corporate relationships",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t2sch9-fill-11e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t2sch9-fill-11e.pdf)",
+  "role": "schedule",
+  "sha256": "040aea27936c0a7608d45a067c1ca46a41225d3831b88d4c180979dd89bb944d",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch9/t2sch9-fill-11e.pdf",
+  "title": "T2SCH9 Related and Associated Corporations"
+}

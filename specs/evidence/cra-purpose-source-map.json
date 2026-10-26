@@ -1,0 +1,19 @@
+{
+  "schema_version": "1",
+  "sources": [
+    {
+      "form_id": "T4FHSA",
+      "language": "en",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/reporting-fhsa-activities-income-benefit-return.html",
+      "source_sha256": "075b747608aa15bba21d959975b4b387f93a8de9c03fa37846b8336287f27368",
+      "artifact_path": "../../data/sources/discovery/html/075b747608aa15bba21d959975b4b387f93a8de9c03fa37846b8336287f27368.html"
+    },
+    {
+      "form_id": "T4FHSA",
+      "language": "fr",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/compte-epargne-libre-impot-achat-premiere-propriete/declarer-activites-celiapp-declaration-revenus-prestations.html",
+      "source_sha256": "8a79180e2e7ba775dda42c3681a5b7384b71ae7ed5805980f21ed2a6fb0814dc",
+      "artifact_path": "../../data/sources/discovery/html/8a79180e2e7ba775dda42c3681a5b7384b71ae7ed5805980f21ed2a6fb0814dc.html"
+    }
+  ]
+}

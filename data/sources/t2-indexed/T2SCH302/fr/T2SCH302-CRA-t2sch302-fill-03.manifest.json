@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH302-CRA-t2sch302-fill-03",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH302",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch302.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/cb5c2a5820453d66e7e1d3922d7932ba5e2c14055e7ea14eb1cb074db2cdc549.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "cb5c2a5820453d66e7e1d3922d7932ba5e2c14055e7ea14eb1cb074db2cdc549",
+      "source_text": "T2SCH302 Numéros de certificats supplémentaires pour le crédit d'impôt de Terre-Neuve-et-Labrador pour production cinématographique",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch302.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/cb5c2a5820453d66e7e1d3922d7932ba5e2c14055e7ea14eb1cb074db2cdc549.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "cb5c2a5820453d66e7e1d3922d7932ba5e2c14055e7ea14eb1cb074db2cdc549",
+      "source_text": "À l'usage des sociétés qui ont plus d'un numéro de certificat pour le crédit d'impôt de Terre-Neuve-et-Labrador pour production cinématographique.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch302.html"
+    }
+  ],
+  "purpose": "À l'usage des sociétés qui ont plus d'un numéro de certificat pour le crédit d'impôt de Terre-Neuve-et-Labrador pour production cinématographique.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch302-fill-03f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2000 – (t2sch302-00f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch302-fill-03f.pdf)",
+  "role": "schedule",
+  "sha256": "a398db10e02b7f8c457a1afda045c55a8f0c4ec657785f8eb6ccfd62541335d5",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch302/t2sch302-fill-03f.pdf",
+  "title": "T2SCH302 Numéros de certificats supplémentaires pour le crédit d'impôt de Terre-Neuve-et-Labrador pour production cinématographique"
+}

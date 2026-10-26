@@ -1,0 +1,48 @@
+{
+  "acquired_at": "2026-10-09",
+  "edition": "T4FHSA-2025",
+  "family": "T1",
+  "form_id": "T4FHSA",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t4fhsa.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "metadata_key": "purpose",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/reporting-fhsa-activities-income-benefit-return.html",
+      "source_sha256": "075b747608aa15bba21d959975b4b387f93a8de9c03fa37846b8336287f27368",
+      "source_text": "Your first home savings account (FHSA) issuer will give you a T4FHSA slip, First Home Savings Account Statement showing the totals of the transactions you made in each of your FHSAs for the year. These amounts must be reported when you file your income tax and benefit return for the year.",
+      "extraction_method": "t4fhsa-reporting-guide-purpose-v1",
+      "artifact_path": "data/sources/discovery/html/075b747608aa15bba21d959975b4b387f93a8de9c03fa37846b8336287f27368.html"
+    },
+    {
+      "artifact_path": "data/artifacts/discovery/cd9fe3619d543a41e4b51abfcb5990730d795ec79073a4f825c6a315706dac50.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "cd9fe3619d543a41e4b51abfcb5990730d795ec79073a4f825c6a315706dac50",
+      "source_text": "T4FHSA First Home Savings Account Statement",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t4fhsa.html"
+    }
+  ],
+  "purpose": "Your first home savings account (FHSA) issuer will give you a T4FHSA slip, First Home Savings Account Statement showing the totals of the transactions you made in each of your FHSAs for the year. These amounts must be reported when you file your income tax and benefit return for the year.",
+  "purpose_status": "source_text_candidate",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t4fhsa-fill-25e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t4fhsa-fill-25e.pdf)",
+  "role": "supporting_input",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4fhsa/t4fhsa-fill-25e.pdf",
+  "title": "T4FHSA First Home Savings Account Statement",
+  "sha256": "39e25e0200b280af71b424f21d0737052776efbe9b35f59c16a3a4b89a5ff8cb",
+  "capability_scope": {
+    "scope_id": "T4FHSA-2025-tax-fields-v1",
+    "semantic_field_count": 21,
+    "writable_field_count": 21,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 21,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 23,
+    "unresolved_xfa_field_count": 1,
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_EN"
+    ],
+    "excluded_pdf_widget_status": "action_button_not_tax_data"
+  }
+}

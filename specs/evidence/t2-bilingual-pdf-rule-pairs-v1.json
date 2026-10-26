@@ -1,0 +1,3713 @@
+{
+  "counts": {
+    "ambiguous_signatures": 1,
+    "english_field_match_candidates": 38,
+    "english_rule_candidates": 39,
+    "french_field_match_candidates": 38,
+    "french_rule_candidates": 38,
+    "paired_candidates": 16,
+    "paired_rules_with_field_candidates_both_languages": 16,
+    "unpaired_english_candidates": 23,
+    "unpaired_french_candidates": 22
+  },
+  "logic_status": "text_only",
+  "operation": "suggest_bilingual_pdf_rule_pairs",
+  "pairing_method": "exact_reference_signature_v1",
+  "pairs": [
+    {
+      "english": {
+        "bbox": [
+          39.0,
+          405.6000061035156,
+          579.4558715820312,
+          425.5920104980469
+        ],
+        "bbox_coordinate_space": "crop_relative_top_left_rotated_pdf_points",
+        "field_phrase_candidates": [],
+        "page_index": 3,
+        "printed_reference_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-printed-reference-v1",
+            "field_match_candidates": [
+              {
+                "access_candidate": null,
+                "description_candidate": "Amount B. Foreign non-business income tax credit from line 632 on page 8.",
+                "field_candidate_id": "xfa:00252",
+                "identifier": "632",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "632",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:632:decimal",
+                "source_index": 252,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page6.Refundable_Portion_sub.Amount_B",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Foreign non-business income tax credit from line 632 on page 8.",
+                "field_candidate_id": "xfa:00261",
+                "identifier": "632",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 1,
+                "printed_identifier": "632",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:632:decimal",
+                "source_index": 261,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page6.Refundable_Portion_sub.Amount_632",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Amount H. Foreign non-business income tax credit from line 632 on page 8, multiplied by 75, divided by 29.",
+                "field_candidate_id": "xfa:00262",
+                "identifier": "632",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 2,
+                "printed_identifier": "632",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:632:decimal",
+                "source_index": 262,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page6.Refundable_Portion_sub.Amount_H",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Line 632. Federal foreign non-business income tax credit from Schedule 21.",
+                "field_candidate_id": "xfa:00321",
+                "identifier": "632",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 3,
+                "printed_identifier": "632",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:632:decimal",
+                "source_index": 321,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page8.Part1_tax_sub.Amount_632",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              }
+            ],
+            "identifiers": [
+              "632"
+            ],
+            "kind_candidate": "line",
+            "mention_text": "line 632",
+            "reference_index": 0,
+            "relation_candidate": "single",
+            "resolution_status": "unresolved",
+            "review_status": "review_required",
+            "role_candidate": "destination",
+            "role_method": "bilingual_action_destination_v1"
+          },
+          {
+            "extraction_method": "generic-pdf-rule-printed-reference-v1",
+            "field_match_candidates": [
+              {
+                "access_candidate": null,
+                "description_candidate": "Line 604. Amount J. Refundable tax on Canadian-controlled private corporation's or substantive Canadian-controlled private corporation's investment income. 10 and two-thirds % of whichever is less: amount F or amount I.",
+                "field_candidate_id": "xfa:00314",
+                "identifier": "604",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "604",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:604:decimal",
+                "source_index": 314,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page8.Part1_tax_sub.Amount_604",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              }
+            ],
+            "identifiers": [
+              "604"
+            ],
+            "kind_candidate": "line",
+            "mention_text": "line 604",
+            "reference_index": 1,
+            "relation_candidate": "single",
+            "resolution_status": "unresolved",
+            "review_status": "review_required",
+            "role_candidate": "unspecified",
+            "role_method": "no_direction_cue_v1"
+          }
+        ],
+        "source_destination_links": {
+          "reference_to_phrase": [],
+          "reference_to_reference": []
+        },
+        "source_spans": [
+          {
+            "bbox": [
+              39.0,
+              405.6000061035156,
+              579.4558715820312,
+              416.5920104980469
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 3,
+            "source_order": 0,
+            "span_index": 90,
+            "text": "Calculate the amount of foreign non-business income tax credit deductible on line 632 without reference to the refundable tax on the CCPC's investment "
+          },
+          {
+            "bbox": [
+              39.0,
+              414.6000061035156,
+              364.4959411621094,
+              425.5920104980469
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 3,
+            "source_order": 1,
+            "span_index": 91,
+            "text": "income (line 604) and without reference to the corporate tax reductions under section 123.4."
+          }
+        ],
+        "text": "Calculate the amount of foreign non-business income tax credit deductible on line 632 without reference to the refundable tax on the CCPC's investment income (line 604) and without reference to the corporate tax reductions under section 123.4."
+      },
+      "english_candidate_id": "pdf-rule:0003:00090:678619a35c222c33",
+      "french": {
+        "bbox": [
+          39.0,
+          459.5989990234375,
+          580.0798950195312,
+          479.59100341796875
+        ],
+        "bbox_coordinate_space": "crop_relative_top_left_rotated_pdf_points",
+        "field_phrase_candidates": [],
+        "page_index": 3,
+        "printed_reference_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-printed-reference-v1",
+            "field_match_candidates": [
+              {
+                "access_candidate": null,
+                "description_candidate": "Montant B. Crédit pour impôt étranger sur le revenu non tiré d'une entreprise. Ligne 632, page 8.",
+                "field_candidate_id": "xfa:00252",
+                "identifier": "632",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "632",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:632:decimal",
+                "source_index": 252,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page6.RefundablePortion.Text_B",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Crédit pour impôt étranger sur le revenu non tiré d'une entreprise. Ligne 632, page 8.",
+                "field_candidate_id": "xfa:00261",
+                "identifier": "632",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 1,
+                "printed_identifier": "632",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:632:decimal",
+                "source_index": 261,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page6.RefundablePortion.Amount_632",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Montant H. Crédit pour impôt étranger sur le revenu non tiré d'une entreprise de la ligne 632, page 8, multiplié par 75, divisé par 29.",
+                "field_candidate_id": "xfa:00262",
+                "identifier": "632",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 2,
+                "printed_identifier": "632",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:632:decimal",
+                "source_index": 262,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page6.RefundablePortion.Amount_H",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Ligne 632. Crédit fédéral pour impôt étranger sur le revenu non tiré d'une entreprise. Annexe 21.",
+                "field_candidate_id": "xfa:00321",
+                "identifier": "632",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 3,
+                "printed_identifier": "632",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:632:decimal",
+                "source_index": 321,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page8.Part1_tax_sub.Amount_632",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              }
+            ],
+            "identifiers": [
+              "632"
+            ],
+            "kind_candidate": "line",
+            "mention_text": "ligne 632",
+            "reference_index": 0,
+            "relation_candidate": "single",
+            "resolution_status": "unresolved",
+            "review_status": "review_required",
+            "role_candidate": "destination",
+            "role_method": "bilingual_action_destination_v1"
+          },
+          {
+            "extraction_method": "generic-pdf-rule-printed-reference-v1",
+            "field_match_candidates": [
+              {
+                "access_candidate": null,
+                "description_candidate": "Ligne 604. Montant J. Impôt remboursable sur le revenu de placement des sociétés privées sous contrôle canadien ou des sociétés privées sous contrôle canadien en substance : 10 et deux tiers % du montant le moins élevé, montant F ou montant I.",
+                "field_candidate_id": "xfa:00314",
+                "identifier": "604",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "604",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:604:decimal",
+                "source_index": 314,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page8.Part1_tax_sub.Amount_604",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              }
+            ],
+            "identifiers": [
+              "604"
+            ],
+            "kind_candidate": "line",
+            "mention_text": "ligne 604",
+            "reference_index": 1,
+            "relation_candidate": "single",
+            "resolution_status": "unresolved",
+            "review_status": "review_required",
+            "role_candidate": "unspecified",
+            "role_method": "no_direction_cue_v1"
+          }
+        ],
+        "source_destination_links": {
+          "reference_to_phrase": [],
+          "reference_to_reference": []
+        },
+        "source_spans": [
+          {
+            "bbox": [
+              39.0,
+              459.5989990234375,
+              580.0798950195312,
+              470.59100341796875
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 3,
+            "source_order": 0,
+            "span_index": 90,
+            "text": "Calculez le montant du crédit pour impôt étranger sur le revenu non tiré d'une entreprise qui serait déductible à la ligne 632, sans tenir compte de l'impôt "
+          },
+          {
+            "bbox": [
+              39.0,
+              468.5989990234375,
+              465.1439514160156,
+              479.59100341796875
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 3,
+            "source_order": 1,
+            "span_index": 91,
+            "text": "remboursable sur le revenu de placement des SPCC (ligne 604) ni des réductions de l'impôt des sociétés (article 123.4)."
+          }
+        ],
+        "text": "Calculez le montant du crédit pour impôt étranger sur le revenu non tiré d'une entreprise qui serait déductible à la ligne 632, sans tenir compte de l'impôt remboursable sur le revenu de placement des SPCC (ligne 604) ni des réductions de l'impôt des sociétés (article 123.4)."
+      },
+      "french_candidate_id": "pdf-rule:0003:00090:ea1e56c3fd9970ba",
+      "kind_candidate": "calculation_instruction",
+      "logic_status": "text_only",
+      "match_method": "exact_reference_signature_v1",
+      "reference_signature": [
+        [
+          "line",
+          "604"
+        ],
+        [
+          "line",
+          "632"
+        ]
+      ],
+      "review_status": "review_required",
+      "semantic_equivalence": false
+    },
+    {
+      "english": {
+        "bbox": [
+          27.0,
+          429.6000061035156,
+          581.4959106445312,
+          440.5920104980469
+        ],
+        "bbox_coordinate_space": "crop_relative_top_left_rotated_pdf_points",
+        "field_phrase_candidates": [],
+        "page_index": 3,
+        "printed_reference_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-printed-reference-v1",
+            "field_match_candidates": [
+              {
+                "access_candidate": null,
+                "description_candidate": "Foreign business income tax credit from line 636 on page 8.",
+                "field_candidate_id": "xfa:00263",
+                "identifier": "636",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "636",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:636:decimal",
+                "source_index": 263,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page6.Refundable_Portion_sub.Amount_636",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Amount I. Foreign business income tax credit from line 636 on page 8 multiplied by 4.",
+                "field_candidate_id": "xfa:00264",
+                "identifier": "636",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 1,
+                "printed_identifier": "636",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:636:decimal",
+                "source_index": 264,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page6.Refundable_Portion_sub.Amount_I",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Line 636. Federal foreign business income tax credit from Schedule 21.",
+                "field_candidate_id": "xfa:00322",
+                "identifier": "636",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 2,
+                "printed_identifier": "636",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:636:decimal",
+                "source_index": 322,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page8.Part1_tax_sub.Amount_636",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              }
+            ],
+            "identifiers": [
+              "636"
+            ],
+            "kind_candidate": "line",
+            "mention_text": "line 636",
+            "reference_index": 0,
+            "relation_candidate": "single",
+            "resolution_status": "unresolved",
+            "review_status": "review_required",
+            "role_candidate": "destination",
+            "role_method": "bilingual_action_destination_v1"
+          }
+        ],
+        "source_destination_links": {
+          "reference_to_phrase": [],
+          "reference_to_reference": []
+        },
+        "source_spans": [
+          {
+            "bbox": [
+              27.0,
+              429.6000061035156,
+              33.2239990234375,
+              440.5920104980469
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 3,
+            "source_order": 0,
+            "span_index": 92,
+            "text": "**"
+          },
+          {
+            "bbox": [
+              39.0,
+              429.6000061035156,
+              581.4959106445312,
+              440.5920104980469
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 3,
+            "source_order": 1,
+            "span_index": 93,
+            "text": "Calculate the amount of foreign business income tax credit deductible on line 636 without reference to the corporation tax reductions under section 123.4."
+          }
+        ],
+        "text": "** Calculate the amount of foreign business income tax credit deductible on line 636 without reference to the corporation tax reductions under section 123.4."
+      },
+      "english_candidate_id": "pdf-rule:0003:00092:733fa499ced33bb1",
+      "french": {
+        "bbox": [
+          27.0,
+          480.5989990234375,
+          563.639892578125,
+          491.59100341796875
+        ],
+        "bbox_coordinate_space": "crop_relative_top_left_rotated_pdf_points",
+        "field_phrase_candidates": [],
+        "page_index": 3,
+        "printed_reference_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-printed-reference-v1",
+            "field_match_candidates": [
+              {
+                "access_candidate": null,
+                "description_candidate": "Crédit pour impôt étranger sur le revenu d'entreprise. Ligne 636, page 8.",
+                "field_candidate_id": "xfa:00263",
+                "identifier": "636",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "636",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:636:decimal",
+                "source_index": 263,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page6.RefundablePortion.Amount_636",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Montant I. Crédit pour impôt étranger sur le revenu d'entreprise de la ligne 636, page 8, multiplié par 4.",
+                "field_candidate_id": "xfa:00264",
+                "identifier": "636",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 1,
+                "printed_identifier": "636",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:636:decimal",
+                "source_index": 264,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page6.RefundablePortion.Amount_I",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Ligne 636. Crédit fédéral pour impôt étranger sur le revenu d'entreprise. Annexe 21.",
+                "field_candidate_id": "xfa:00322",
+                "identifier": "636",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 2,
+                "printed_identifier": "636",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:636:decimal",
+                "source_index": 322,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page8.Part1_tax_sub.Amount_636",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              }
+            ],
+            "identifiers": [
+              "636"
+            ],
+            "kind_candidate": "line",
+            "mention_text": "ligne 636",
+            "reference_index": 0,
+            "relation_candidate": "single",
+            "resolution_status": "unresolved",
+            "review_status": "review_required",
+            "role_candidate": "destination",
+            "role_method": "bilingual_action_destination_v1"
+          }
+        ],
+        "source_destination_links": {
+          "reference_to_phrase": [],
+          "reference_to_reference": []
+        },
+        "source_spans": [
+          {
+            "bbox": [
+              27.0,
+              480.5989990234375,
+              33.2239990234375,
+              491.59100341796875
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 3,
+            "source_order": 0,
+            "span_index": 92,
+            "text": "**"
+          },
+          {
+            "bbox": [
+              39.0,
+              480.5989990234375,
+              563.639892578125,
+              491.59100341796875
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 3,
+            "source_order": 1,
+            "span_index": 93,
+            "text": "Calculez le montant du crédit pour impôt étranger qui s'applique au revenu d'entreprise et qui serait déductible à la ligne 636, sans tenir compte des "
+          }
+        ],
+        "text": "** Calculez le montant du crédit pour impôt étranger qui s'applique au revenu d'entreprise et qui serait déductible à la ligne 636, sans tenir compte des"
+      },
+      "french_candidate_id": "pdf-rule:0003:00092:a7a4991b8f04c52e",
+      "kind_candidate": "calculation_instruction",
+      "logic_status": "text_only",
+      "match_method": "exact_reference_signature_v1",
+      "reference_signature": [
+        [
+          "line",
+          "636"
+        ]
+      ],
+      "review_status": "review_required",
+      "semantic_equivalence": false
+    },
+    {
+      "english": {
+        "bbox": [
+          23.996994018554688,
+          255.59402465820312,
+          141.84498596191406,
+          266.6500244140625
+        ],
+        "bbox_coordinate_space": "crop_relative_top_left_rotated_pdf_points",
+        "field_phrase_candidates": [],
+        "page_index": 0,
+        "printed_reference_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-printed-reference-v1",
+            "field_match_candidates": [
+              {
+                "access_candidate": null,
+                "description_candidate": "Line 011. Address of head office.",
+                "field_candidate_id": "xfa:00009",
+                "identifier": "011",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "011",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:011:text",
+                "source_index": 9,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page1.ID_Sub.Left_sub.Field_011",
+                "target_status": "unresolved",
+                "value_type_candidate": "text"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Line 018. Postal code, 6 characters or ZIP code, 5 digits.",
+                "field_candidate_id": "xfa:00014",
+                "identifier": "018",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "018",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:018:text",
+                "source_index": 14,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page1.ID_Sub.Left_sub.PostalCode_ZIP",
+                "target_status": "unresolved",
+                "value_type_candidate": "text"
+              }
+            ],
+            "identifiers": [
+              "011",
+              "018"
+            ],
+            "kind_candidate": "line",
+            "mention_text": "lines 011 to 018",
+            "reference_index": 0,
+            "relation_candidate": "range",
+            "resolution_status": "unresolved",
+            "review_status": "review_required",
+            "role_candidate": "unspecified",
+            "role_method": "no_direction_cue_v1"
+          }
+        ],
+        "source_destination_links": {
+          "reference_to_phrase": [],
+          "reference_to_reference": []
+        },
+        "source_spans": [
+          {
+            "bbox": [
+              23.996994018554688,
+              255.59402465820312,
+              30.668996810913086,
+              266.5860290527344
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 0,
+            "source_order": 0,
+            "span_index": 30,
+            "text": "If "
+          },
+          {
+            "bbox": [
+              30.668996810913086,
+              255.634033203125,
+              44.01300048828125,
+              266.6500244140625
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 0,
+            "source_order": 1,
+            "span_index": 31,
+            "text": "yes"
+          },
+          {
+            "bbox": [
+              44.01300048828125,
+              255.59402465820312,
+              141.84498596191406,
+              266.5860290527344
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 0,
+            "source_order": 2,
+            "span_index": 32,
+            "text": ", complete lines 011 to 018."
+          }
+        ],
+        "text": "If yes, complete lines 011 to 018."
+      },
+      "english_candidate_id": "pdf-rule:0000:00030:5a764619f62d1182",
+      "french": {
+        "bbox": [
+          24.005996704101562,
+          256.4980163574219,
+          138.49400329589844,
+          266.0180358886719
+        ],
+        "bbox_coordinate_space": "crop_relative_top_left_rotated_pdf_points",
+        "field_phrase_candidates": [],
+        "page_index": 0,
+        "printed_reference_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-printed-reference-v1",
+            "field_match_candidates": [
+              {
+                "access_candidate": null,
+                "description_candidate": "Ligne 011. Adresse du siège social.",
+                "field_candidate_id": "xfa:00009",
+                "identifier": "011",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "011",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:011:text",
+                "source_index": 9,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page1.ID_sub.Left_sub.Field_011",
+                "target_status": "unresolved",
+                "value_type_candidate": "text"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Ligne 018. Code postal, 6 caractères ou code ZIP, 5 chiffres.",
+                "field_candidate_id": "xfa:00014",
+                "identifier": "018",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "018",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:018:text",
+                "source_index": 14,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page1.ID_sub.Left_sub.Field_018",
+                "target_status": "unresolved",
+                "value_type_candidate": "text"
+              }
+            ],
+            "identifiers": [
+              "011",
+              "018"
+            ],
+            "kind_candidate": "line",
+            "mention_text": "lignes 011 à 018",
+            "reference_index": 0,
+            "relation_candidate": "range",
+            "resolution_status": "unresolved",
+            "review_status": "review_required",
+            "role_candidate": "unspecified",
+            "role_method": "no_direction_cue_v1"
+          }
+        ],
+        "source_destination_links": {
+          "reference_to_phrase": [],
+          "reference_to_reference": []
+        },
+        "source_spans": [
+          {
+            "bbox": [
+              24.005996704101562,
+              256.74603271484375,
+              31.66199493408203,
+              265.9940185546875
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 0,
+            "source_order": 0,
+            "span_index": 33,
+            "text": "Si "
+          },
+          {
+            "bbox": [
+              31.66199493408203,
+              256.4980163574219,
+              41.50199508666992,
+              266.0180358886719
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 0,
+            "source_order": 1,
+            "span_index": 34,
+            "text": "oui"
+          },
+          {
+            "bbox": [
+              41.50199508666992,
+              256.74603271484375,
+              138.49400329589844,
+              265.9940185546875
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 0,
+            "source_order": 2,
+            "span_index": 35,
+            "text": ", remplissez les lignes 011 à 018."
+          }
+        ],
+        "text": "Si oui, remplissez les lignes 011 à 018."
+      },
+      "french_candidate_id": "pdf-rule:0000:00033:36d0f5b8c4bbaffa",
+      "kind_candidate": "eligibility_condition",
+      "logic_status": "text_only",
+      "match_method": "exact_reference_signature_v1",
+      "reference_signature": [
+        [
+          "line",
+          "011"
+        ],
+        [
+          "line",
+          "018"
+        ]
+      ],
+      "review_status": "review_required",
+      "semantic_equivalence": false
+    },
+    {
+      "english": {
+        "bbox": [
+          23.996994018554688,
+          375.5959777832031,
+          141.84498596191406,
+          386.6519775390625
+        ],
+        "bbox_coordinate_space": "crop_relative_top_left_rotated_pdf_points",
+        "field_phrase_candidates": [],
+        "page_index": 0,
+        "printed_reference_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-printed-reference-v1",
+            "field_match_candidates": [
+              {
+                "access_candidate": null,
+                "description_candidate": "Line 021. Mailing address if different from head office address. Care of.",
+                "field_candidate_id": "xfa:00018",
+                "identifier": "021",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "021",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:021:text",
+                "source_index": 18,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page1.ID_Sub.Left_sub.Field_021",
+                "target_status": "unresolved",
+                "value_type_candidate": "text"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Line 028. Postal code, 6 characters or ZIP code, 5 digits.",
+                "field_candidate_id": "xfa:00024",
+                "identifier": "028",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "028",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:028:text",
+                "source_index": 24,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page1.ID_Sub.Left_sub.Text_028",
+                "target_status": "unresolved",
+                "value_type_candidate": "text"
+              }
+            ],
+            "identifiers": [
+              "021",
+              "028"
+            ],
+            "kind_candidate": "line",
+            "mention_text": "lines 021 to 028",
+            "reference_index": 0,
+            "relation_candidate": "range",
+            "resolution_status": "unresolved",
+            "review_status": "review_required",
+            "role_candidate": "unspecified",
+            "role_method": "no_direction_cue_v1"
+          }
+        ],
+        "source_destination_links": {
+          "reference_to_phrase": [],
+          "reference_to_reference": []
+        },
+        "source_spans": [
+          {
+            "bbox": [
+              23.996994018554688,
+              375.5959777832031,
+              30.668996810913086,
+              386.5879821777344
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 0,
+            "source_order": 0,
+            "span_index": 50,
+            "text": "If "
+          },
+          {
+            "bbox": [
+              30.668996810913086,
+              375.635986328125,
+              44.01300048828125,
+              386.6519775390625
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 0,
+            "source_order": 1,
+            "span_index": 51,
+            "text": "yes"
+          },
+          {
+            "bbox": [
+              44.01300048828125,
+              375.5959777832031,
+              141.84498596191406,
+              386.5879821777344
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 0,
+            "source_order": 2,
+            "span_index": 52,
+            "text": ", complete lines 021 to 028."
+          }
+        ],
+        "text": "If yes, complete lines 021 to 028."
+      },
+      "english_candidate_id": "pdf-rule:0000:00050:cecb6cad8cf99ad5",
+      "french": {
+        "bbox": [
+          24.005996704101562,
+          372.22601318359375,
+          163.61398315429688,
+          383.2820129394531
+        ],
+        "bbox_coordinate_space": "crop_relative_top_left_rotated_pdf_points",
+        "field_phrase_candidates": [],
+        "page_index": 0,
+        "printed_reference_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-printed-reference-v1",
+            "field_match_candidates": [
+              {
+                "access_candidate": null,
+                "description_candidate": "Ligne 021. Adresse postale si elle diffère de l'adresse du siège social. Aux soins de.",
+                "field_candidate_id": "xfa:00018",
+                "identifier": "021",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "021",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:021:text",
+                "source_index": 18,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page1.ID_sub.Left_sub.Field_021",
+                "target_status": "unresolved",
+                "value_type_candidate": "text"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Ligne 028. Code postal, 6 caractères ou code ZIP, 5 chiffres.",
+                "field_candidate_id": "xfa:00024",
+                "identifier": "028",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "028",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:028:text",
+                "source_index": 24,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page1.ID_sub.Left_sub.Field_028",
+                "target_status": "unresolved",
+                "value_type_candidate": "text"
+              }
+            ],
+            "identifiers": [
+              "021",
+              "028"
+            ],
+            "kind_candidate": "line",
+            "mention_text": "lignes 021 à 028",
+            "reference_index": 0,
+            "relation_candidate": "range",
+            "resolution_status": "unresolved",
+            "review_status": "review_required",
+            "role_candidate": "unspecified",
+            "role_method": "no_direction_cue_v1"
+          }
+        ],
+        "source_destination_links": {
+          "reference_to_phrase": [],
+          "reference_to_reference": []
+        },
+        "source_spans": [
+          {
+            "bbox": [
+              24.005996704101562,
+              372.22601318359375,
+              33.34199905395508,
+              383.218017578125
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 0,
+            "source_order": 0,
+            "span_index": 54,
+            "text": "Si "
+          },
+          {
+            "bbox": [
+              33.34199905395508,
+              372.2660217285156,
+              45.34199905395508,
+              383.2820129394531
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 0,
+            "source_order": 1,
+            "span_index": 55,
+            "text": "oui"
+          },
+          {
+            "bbox": [
+              45.34199905395508,
+              372.22601318359375,
+              163.61398315429688,
+              383.218017578125
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 0,
+            "source_order": 2,
+            "span_index": 56,
+            "text": ", remplissez les lignes 021 à 028."
+          }
+        ],
+        "text": "Si oui, remplissez les lignes 021 à 028."
+      },
+      "french_candidate_id": "pdf-rule:0000:00054:445e31804915d3c3",
+      "kind_candidate": "eligibility_condition",
+      "logic_status": "text_only",
+      "match_method": "exact_reference_signature_v1",
+      "reference_signature": [
+        [
+          "line",
+          "021"
+        ],
+        [
+          "line",
+          "028"
+        ]
+      ],
+      "review_status": "review_required",
+      "semantic_equivalence": false
+    },
+    {
+      "english": {
+        "bbox": [
+          299.99700927734375,
+          411.593994140625,
+          504.12493896484375,
+          422.6499938964844
+        ],
+        "bbox_coordinate_space": "crop_relative_top_left_rotated_pdf_points",
+        "field_phrase_candidates": [],
+        "page_index": 0,
+        "printed_reference_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-printed-reference-v1",
+            "field_match_candidates": [
+              {
+                "access_candidate": null,
+                "description_candidate": "Line 030. Location of books and records. If different from head office address. Has this address changed since the last time the CRA was notified? Yes. Complete lines 031 to 038.",
+                "field_candidate_id": "xfa:00025",
+                "identifier": "030",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "030",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:030:boolean",
+                "source_index": 25,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page1.ID_Sub.Left_sub.RadioButtonGroup_030",
+                "target_status": "unresolved",
+                "value_type_candidate": "boolean"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Line 030. Location of books and records. If different from head office address. Has this address changed since the last time the CRA was notified? Yes. Complete lines 031 to 038.",
+                "field_candidate_id": "xfa:00026",
+                "identifier": "030",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 1,
+                "printed_identifier": "030",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:030:boolean",
+                "source_index": 26,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page1.ID_Sub.Left_sub.RadioButtonGroup_030.Option1",
+                "target_status": "unresolved",
+                "value_type_candidate": "boolean"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Line 030. Location of books and records. If different from head office address. Has this address changed since the last time the CRA was notified? No.",
+                "field_candidate_id": "xfa:00027",
+                "identifier": "030",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 2,
+                "printed_identifier": "030",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:030:boolean",
+                "source_index": 27,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page1.ID_Sub.Left_sub.RadioButtonGroup_030.Option2",
+                "target_status": "unresolved",
+                "value_type_candidate": "boolean"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Line 038. Postal code, 6 characters or ZIP code, 5 digits.",
+                "field_candidate_id": "xfa:00033",
+                "identifier": "038",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "038",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:038:text",
+                "source_index": 33,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page1.ID_Sub.Left_sub.Text_038",
+                "target_status": "unresolved",
+                "value_type_candidate": "text"
+              }
+            ],
+            "identifiers": [
+              "030",
+              "038"
+            ],
+            "kind_candidate": "line",
+            "mention_text": "lines 030 to 038",
+            "reference_index": 0,
+            "relation_candidate": "range",
+            "resolution_status": "unresolved",
+            "review_status": "review_required",
+            "role_candidate": "unspecified",
+            "role_method": "no_direction_cue_v1"
+          }
+        ],
+        "source_destination_links": {
+          "reference_to_phrase": [],
+          "reference_to_reference": []
+        },
+        "source_spans": [
+          {
+            "bbox": [
+              299.99700927734375,
+              411.593994140625,
+              306.66900634765625,
+              422.58599853515625
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 0,
+            "source_order": 0,
+            "span_index": 143,
+            "text": "If "
+          },
+          {
+            "bbox": [
+              306.66900634765625,
+              411.6340026855469,
+              320.01300048828125,
+              422.6499938964844
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 0,
+            "source_order": 1,
+            "span_index": 144,
+            "text": "yes"
+          },
+          {
+            "bbox": [
+              320.01300048828125,
+              411.593994140625,
+              504.12493896484375,
+              422.58599853515625
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 0,
+            "source_order": 2,
+            "span_index": 145,
+            "text": ", complete lines 030 to 038 and attach Schedule 24."
+          }
+        ],
+        "text": "If yes, complete lines 030 to 038 and attach Schedule 24."
+      },
+      "english_candidate_id": "pdf-rule:0000:00143:dcb730c16cf91290",
+      "french": {
+        "bbox": [
+          300.0059814453125,
+          414.219970703125,
+          518.9659423828125,
+          425.2759704589844
+        ],
+        "bbox_coordinate_space": "crop_relative_top_left_rotated_pdf_points",
+        "field_phrase_candidates": [],
+        "page_index": 0,
+        "printed_reference_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-printed-reference-v1",
+            "field_match_candidates": [
+              {
+                "access_candidate": null,
+                "description_candidate": "Ligne 030. Emplacement des livres comptables s'il diffère de celui du siège social. L'emplacement des livres comptables a-t-il changé depuis la dernière fois que l'ARC a été avisée? Oui. Remplissez les lignes 031 à 038.",
+                "field_candidate_id": "xfa:00025",
+                "identifier": "030",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "030",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:030:boolean",
+                "source_index": 25,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page1.ID_sub.Left_sub.RadioButtonGroup_030",
+                "target_status": "unresolved",
+                "value_type_candidate": "boolean"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Ligne 030. Emplacement des livres comptables s'il diffère de celui du siège social. L'emplacement des livres comptables a-t-il changé depuis la dernière fois que l'ARC a été avisée? Oui. Remplissez les lignes 031 à 038.",
+                "field_candidate_id": "xfa:00026",
+                "identifier": "030",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 1,
+                "printed_identifier": "030",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:030:boolean",
+                "source_index": 26,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page1.ID_sub.Left_sub.RadioButtonGroup_030.Option1",
+                "target_status": "unresolved",
+                "value_type_candidate": "boolean"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Ligne 030. Emplacement des livres comptables s'il diffère de celui du siège social. L'emplacement des livres comptables a-t-il changé depuis la dernière fois que l'ARC a été avisée? Non.",
+                "field_candidate_id": "xfa:00027",
+                "identifier": "030",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 2,
+                "printed_identifier": "030",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:030:boolean",
+                "source_index": 27,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page1.ID_sub.Left_sub.RadioButtonGroup_030.Option2",
+                "target_status": "unresolved",
+                "value_type_candidate": "boolean"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Ligne 038. Code postal, 6 caractères ou code ZIP, 5 chiffres.",
+                "field_candidate_id": "xfa:00033",
+                "identifier": "038",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "038",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:038:text",
+                "source_index": 33,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page1.ID_sub.Left_sub.Field_038",
+                "target_status": "unresolved",
+                "value_type_candidate": "text"
+              }
+            ],
+            "identifiers": [
+              "030",
+              "038"
+            ],
+            "kind_candidate": "line",
+            "mention_text": "lignes 030 à 038",
+            "reference_index": 0,
+            "relation_candidate": "range",
+            "resolution_status": "unresolved",
+            "review_status": "review_required",
+            "role_candidate": "unspecified",
+            "role_method": "no_direction_cue_v1"
+          }
+        ],
+        "source_destination_links": {
+          "reference_to_phrase": [],
+          "reference_to_reference": []
+        },
+        "source_spans": [
+          {
+            "bbox": [
+              300.0059814453125,
+              414.219970703125,
+              309.34197998046875,
+              425.21197509765625
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 0,
+            "source_order": 0,
+            "span_index": 195,
+            "text": "Si "
+          },
+          {
+            "bbox": [
+              309.34197998046875,
+              414.2599792480469,
+              321.34197998046875,
+              425.2759704589844
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 0,
+            "source_order": 1,
+            "span_index": 196,
+            "text": "oui"
+          },
+          {
+            "bbox": [
+              321.34197998046875,
+              414.219970703125,
+              518.9659423828125,
+              425.21197509765625
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 0,
+            "source_order": 2,
+            "span_index": 197,
+            "text": ", remplissez les lignes 030 à 038 et joignez l'annexe 24."
+          }
+        ],
+        "text": "Si oui, remplissez les lignes 030 à 038 et joignez l'annexe 24."
+      },
+      "french_candidate_id": "pdf-rule:0000:00195:2d640fa799e50364",
+      "kind_candidate": "eligibility_condition",
+      "logic_status": "text_only",
+      "match_method": "exact_reference_signature_v1",
+      "reference_signature": [
+        [
+          "line",
+          "030"
+        ],
+        [
+          "line",
+          "038"
+        ]
+      ],
+      "review_status": "review_required",
+      "semantic_equivalence": false
+    },
+    {
+      "english": {
+        "bbox": [
+          23.998001098632812,
+          513.60205078125,
+          141.8459930419922,
+          524.6580200195312
+        ],
+        "bbox_coordinate_space": "crop_relative_top_left_rotated_pdf_points",
+        "field_phrase_candidates": [],
+        "page_index": 0,
+        "printed_reference_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-printed-reference-v1",
+            "field_match_candidates": [
+              {
+                "access_candidate": null,
+                "description_candidate": "Line 031. Location of books and records. If different from head office address.",
+                "field_candidate_id": "xfa:00028",
+                "identifier": "031",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "031",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:031:text",
+                "source_index": 28,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page1.ID_Sub.Left_sub.Field_031",
+                "target_status": "unresolved",
+                "value_type_candidate": "text"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Line 038. Postal code, 6 characters or ZIP code, 5 digits.",
+                "field_candidate_id": "xfa:00033",
+                "identifier": "038",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "038",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:038:text",
+                "source_index": 33,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page1.ID_Sub.Left_sub.Text_038",
+                "target_status": "unresolved",
+                "value_type_candidate": "text"
+              }
+            ],
+            "identifiers": [
+              "031",
+              "038"
+            ],
+            "kind_candidate": "line",
+            "mention_text": "lines 031 to 038",
+            "reference_index": 0,
+            "relation_candidate": "range",
+            "resolution_status": "unresolved",
+            "review_status": "review_required",
+            "role_candidate": "unspecified",
+            "role_method": "no_direction_cue_v1"
+          }
+        ],
+        "source_destination_links": {
+          "reference_to_phrase": [],
+          "reference_to_reference": []
+        },
+        "source_spans": [
+          {
+            "bbox": [
+              23.998001098632812,
+              513.60205078125,
+              30.67000389099121,
+              524.5940551757812
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 0,
+            "source_order": 0,
+            "span_index": 72,
+            "text": "If "
+          },
+          {
+            "bbox": [
+              30.67000389099121,
+              513.6420288085938,
+              44.014007568359375,
+              524.6580200195312
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 0,
+            "source_order": 1,
+            "span_index": 73,
+            "text": "yes"
+          },
+          {
+            "bbox": [
+              44.014007568359375,
+              513.60205078125,
+              141.8459930419922,
+              524.5940551757812
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 0,
+            "source_order": 2,
+            "span_index": 74,
+            "text": ", complete lines 031 to 038."
+          }
+        ],
+        "text": "If yes, complete lines 031 to 038."
+      },
+      "english_candidate_id": "pdf-rule:0000:00072:759dc53e0cb615cb",
+      "french": {
+        "bbox": [
+          24.007003784179688,
+          510.2199401855469,
+          163.614990234375,
+          521.2759399414062
+        ],
+        "bbox_coordinate_space": "crop_relative_top_left_rotated_pdf_points",
+        "field_phrase_candidates": [],
+        "page_index": 0,
+        "printed_reference_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-printed-reference-v1",
+            "field_match_candidates": [
+              {
+                "access_candidate": null,
+                "description_candidate": "Ligne 031. Emplacement des livres comptables s'il diffère de celui du siège social.",
+                "field_candidate_id": "xfa:00028",
+                "identifier": "031",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "031",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:031:text",
+                "source_index": 28,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page1.ID_sub.Left_sub.Field_031",
+                "target_status": "unresolved",
+                "value_type_candidate": "text"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Ligne 038. Code postal, 6 caractères ou code ZIP, 5 chiffres.",
+                "field_candidate_id": "xfa:00033",
+                "identifier": "038",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "038",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:038:text",
+                "source_index": 33,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page1.ID_sub.Left_sub.Field_038",
+                "target_status": "unresolved",
+                "value_type_candidate": "text"
+              }
+            ],
+            "identifiers": [
+              "031",
+              "038"
+            ],
+            "kind_candidate": "line",
+            "mention_text": "lignes 031 à 038",
+            "reference_index": 0,
+            "relation_candidate": "range",
+            "resolution_status": "unresolved",
+            "review_status": "review_required",
+            "role_candidate": "unspecified",
+            "role_method": "no_direction_cue_v1"
+          }
+        ],
+        "source_destination_links": {
+          "reference_to_phrase": [],
+          "reference_to_reference": []
+        },
+        "source_spans": [
+          {
+            "bbox": [
+              24.007003784179688,
+              510.2199401855469,
+              33.3430061340332,
+              521.2119750976562
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 0,
+            "source_order": 0,
+            "span_index": 98,
+            "text": "Si "
+          },
+          {
+            "bbox": [
+              33.3430061340332,
+              510.25994873046875,
+              45.3430061340332,
+              521.2759399414062
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 0,
+            "source_order": 1,
+            "span_index": 99,
+            "text": "oui"
+          },
+          {
+            "bbox": [
+              45.3430061340332,
+              510.2199401855469,
+              163.614990234375,
+              521.2119750976562
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 0,
+            "source_order": 2,
+            "span_index": 100,
+            "text": ", remplissez les lignes 031 à 038."
+          }
+        ],
+        "text": "Si oui, remplissez les lignes 031 à 038."
+      },
+      "french_candidate_id": "pdf-rule:0000:00098:d5373c4ee6d89893",
+      "kind_candidate": "eligibility_condition",
+      "logic_status": "text_only",
+      "match_method": "exact_reference_signature_v1",
+      "reference_signature": [
+        [
+          "line",
+          "031"
+        ],
+        [
+          "line",
+          "038"
+        ]
+      ],
+      "review_status": "review_required",
+      "semantic_equivalence": false
+    },
+    {
+      "english": {
+        "bbox": [
+          299.9989929199219,
+          573.5960083007812,
+          556.5829467773438,
+          593.5880126953125
+        ],
+        "bbox_coordinate_space": "crop_relative_top_left_rotated_pdf_points",
+        "field_phrase_candidates": [],
+        "page_index": 0,
+        "printed_reference_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-printed-reference-v1",
+            "field_match_candidates": [
+              {
+                "access_candidate": null,
+                "description_candidate": "Line 081. If corporation is not a resident of Canada, give the country of residence and complete and attach Schedule 97.",
+                "field_candidate_id": "xfa:00072",
+                "identifier": "081",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "081",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:081:text",
+                "source_index": 72,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page1.ID_Sub.Right_sun.Field_081",
+                "target_status": "unresolved",
+                "value_type_candidate": "text"
+              }
+            ],
+            "identifiers": [
+              "081"
+            ],
+            "kind_candidate": "line",
+            "mention_text": "line 081",
+            "reference_index": 0,
+            "relation_candidate": "single",
+            "resolution_status": "unresolved",
+            "review_status": "review_required",
+            "role_candidate": "destination",
+            "role_method": "bilingual_action_destination_v1"
+          }
+        ],
+        "source_destination_links": {
+          "reference_to_phrase": [],
+          "reference_to_reference": []
+        },
+        "source_spans": [
+          {
+            "bbox": [
+              299.9989929199219,
+              573.5960083007812,
+              306.6709899902344,
+              584.5880126953125
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 0,
+            "source_order": 0,
+            "span_index": 178,
+            "text": "If "
+          },
+          {
+            "bbox": [
+              306.6709899902344,
+              573.635986328125,
+              316.4469909667969,
+              584.6519775390625
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 0,
+            "source_order": 1,
+            "span_index": 179,
+            "text": "no"
+          },
+          {
+            "bbox": [
+              316.4469909667969,
+              573.5960083007812,
+              556.5829467773438,
+              584.5880126953125
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 0,
+            "source_order": 2,
+            "span_index": 180,
+            "text": ", give the country of residence on line 081 and complete and attach "
+          },
+          {
+            "bbox": [
+              299.9989929199219,
+              582.5960083007812,
+              346.6949768066406,
+              593.5880126953125
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 0,
+            "source_order": 3,
+            "span_index": 181,
+            "text": "Schedule 97."
+          }
+        ],
+        "text": "If no, give the country of residence on line 081 and complete and attach Schedule 97."
+      },
+      "english_candidate_id": "pdf-rule:0000:00178:bc4201bf9b81b91b",
+      "french": {
+        "bbox": [
+          300.00799560546875,
+          573.218017578125,
+          571.679931640625,
+          593.2100219726562
+        ],
+        "bbox_coordinate_space": "crop_relative_top_left_rotated_pdf_points",
+        "field_phrase_candidates": [],
+        "page_index": 0,
+        "printed_reference_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-printed-reference-v1",
+            "field_match_candidates": [
+              {
+                "access_candidate": null,
+                "description_candidate": "Ligne 081. Si la société n'est pas résidente du Canada, indiquez le pays de résidence à la ligne 081 et remplissez et joignez l'annexe 97.",
+                "field_candidate_id": "xfa:00072",
+                "identifier": "081",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "081",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:081:text",
+                "source_index": 72,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page1.ID_sub.Right_sun.Field_081",
+                "target_status": "unresolved",
+                "value_type_candidate": "text"
+              }
+            ],
+            "identifiers": [
+              "081"
+            ],
+            "kind_candidate": "line",
+            "mention_text": "ligne 081",
+            "reference_index": 0,
+            "relation_candidate": "single",
+            "resolution_status": "unresolved",
+            "review_status": "review_required",
+            "role_candidate": "destination",
+            "role_method": "bilingual_action_destination_v1"
+          }
+        ],
+        "source_destination_links": {
+          "reference_to_phrase": [],
+          "reference_to_reference": []
+        },
+        "source_spans": [
+          {
+            "bbox": [
+              300.00799560546875,
+              573.218017578125,
+              309.343994140625,
+              584.2100219726562
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 0,
+            "source_order": 0,
+            "span_index": 230,
+            "text": "Si "
+          },
+          {
+            "bbox": [
+              309.343994140625,
+              573.2579956054688,
+              324.00799560546875,
+              584.2739868164062
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 0,
+            "source_order": 1,
+            "span_index": 231,
+            "text": "non"
+          },
+          {
+            "bbox": [
+              324.00799560546875,
+              573.218017578125,
+              571.679931640625,
+              584.2100219726562
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 0,
+            "source_order": 2,
+            "span_index": 232,
+            "text": ", indiquez le pays de résidence à la ligne 081 et remplissez et joignez "
+          },
+          {
+            "bbox": [
+              300.00799560546875,
+              582.218017578125,
+              342.89599609375,
+              593.2100219726562
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 0,
+            "source_order": 3,
+            "span_index": 233,
+            "text": "l'annexe 97."
+          }
+        ],
+        "text": "Si non, indiquez le pays de résidence à la ligne 081 et remplissez et joignez l'annexe 97."
+      },
+      "french_candidate_id": "pdf-rule:0000:00230:f8b4eb3c004ea2e3",
+      "kind_candidate": "eligibility_condition",
+      "logic_status": "text_only",
+      "match_method": "exact_reference_signature_v1",
+      "reference_signature": [
+        [
+          "line",
+          "081"
+        ]
+      ],
+      "review_status": "review_required",
+      "semantic_equivalence": false
+    },
+    {
+      "english": {
+        "bbox": [
+          27.0,
+          123.22403717041016,
+          481.6239013671875,
+          134.59201049804688
+        ],
+        "bbox_coordinate_space": "crop_relative_top_left_rotated_pdf_points",
+        "field_phrase_candidates": [],
+        "page_index": 3,
+        "printed_reference_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-printed-reference-v1",
+            "field_match_candidates": [
+              {
+                "access_candidate": null,
+                "description_candidate": "Line 410. Amount C. Business limit see notes 1 and 2 below. Instance 1.",
+                "field_candidate_id": "xfa:00197",
+                "identifier": "410",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "410",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:410:decimal",
+                "source_index": 197,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page4.Small_bus_deduct_sub.Amount_410",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Amount C. Amount from line 410. Instance 2.",
+                "field_candidate_id": "xfa:00198",
+                "identifier": "410",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 1,
+                "printed_identifier": "410",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:410:decimal",
+                "source_index": 198,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page4.Small_bus_deduct_sub.Amount_C2",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Amount C. Amount from line 410. Instance 3.",
+                "field_candidate_id": "xfa:00205",
+                "identifier": "410",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 2,
+                "printed_identifier": "410",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:410:decimal",
+                "source_index": 205,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page4.Small_bus_deduct_sub.Amount_C3",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              }
+            ],
+            "identifiers": [
+              "410"
+            ],
+            "kind_candidate": "line",
+            "mention_text": "line 410",
+            "reference_index": 0,
+            "relation_candidate": "single",
+            "resolution_status": "unresolved",
+            "review_status": "review_required",
+            "role_candidate": "destination",
+            "role_method": "bilingual_action_destination_v1"
+          }
+        ],
+        "source_destination_links": {
+          "reference_to_phrase": [],
+          "reference_to_reference": []
+        },
+        "source_spans": [
+          {
+            "bbox": [
+              27.0,
+              123.60001373291016,
+              33.672000885009766,
+              134.59201049804688
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 3,
+            "source_order": 0,
+            "span_index": 29,
+            "text": "1."
+          },
+          {
+            "bbox": [
+              39.0,
+              123.22403717041016,
+              481.6239013671875,
+              134.21603393554688
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 3,
+            "source_order": 1,
+            "span_index": 30,
+            "text": "For CCPCs that are not associated, enter $500,000 on line 410. However, if the corporation's tax year is less than 51 weeks, "
+          }
+        ],
+        "text": "1. For CCPCs that are not associated, enter $500,000 on line 410. However, if the corporation's tax year is less than 51 weeks,"
+      },
+      "english_candidate_id": "pdf-rule:0003:00029:a365265e2d4716be",
+      "french": {
+        "bbox": [
+          27.0,
+          159.59896850585938,
+          444.89593505859375,
+          170.59097290039062
+        ],
+        "bbox_coordinate_space": "crop_relative_top_left_rotated_pdf_points",
+        "field_phrase_candidates": [],
+        "page_index": 3,
+        "printed_reference_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-printed-reference-v1",
+            "field_match_candidates": [
+              {
+                "access_candidate": null,
+                "description_candidate": "Ligne 410. Montant C. Plafond des affaires. Lisez les remarques 1 et 2 ci-dessous. Cas 1.",
+                "field_candidate_id": "xfa:00197",
+                "identifier": "410",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "410",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:410:decimal",
+                "source_index": 197,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page4.Small_bus_deduct_sub.Amount_410",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Montant C. Montant de la ligne 410. Cas 2.",
+                "field_candidate_id": "xfa:00198",
+                "identifier": "410",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 1,
+                "printed_identifier": "410",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:410:decimal",
+                "source_index": 198,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page4.Small_bus_deduct_sub.Amount_C2",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Montant C. Montant de la ligne 410. Cas 3.",
+                "field_candidate_id": "xfa:00205",
+                "identifier": "410",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 2,
+                "printed_identifier": "410",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:410:decimal",
+                "source_index": 205,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page4.Small_bus_deduct_sub.Amount_C3",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              }
+            ],
+            "identifiers": [
+              "410"
+            ],
+            "kind_candidate": "line",
+            "mention_text": "ligne 410",
+            "reference_index": 0,
+            "relation_candidate": "single",
+            "resolution_status": "unresolved",
+            "review_status": "review_required",
+            "role_candidate": "destination",
+            "role_method": "bilingual_action_destination_v1"
+          }
+        ],
+        "source_destination_links": {
+          "reference_to_phrase": [],
+          "reference_to_reference": []
+        },
+        "source_spans": [
+          {
+            "bbox": [
+              27.0,
+              159.59896850585938,
+              33.672000885009766,
+              170.59097290039062
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 3,
+            "source_order": 0,
+            "span_index": 35,
+            "text": "2."
+          },
+          {
+            "bbox": [
+              39.0,
+              159.59896850585938,
+              444.89593505859375,
+              170.59097290039062
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 3,
+            "source_order": 1,
+            "span_index": 36,
+            "text": "Si la SPCC était associée à d'autres sociétés, utilisez l'annexe 23 pour calculer le montant à inscrire à la ligne 410."
+          }
+        ],
+        "text": "2. Si la SPCC était associée à d'autres sociétés, utilisez l'annexe 23 pour calculer le montant à inscrire à la ligne 410."
+      },
+      "french_candidate_id": "pdf-rule:0003:00035:2fdcb716f0917c10",
+      "kind_candidate": "eligibility_condition",
+      "logic_status": "text_only",
+      "match_method": "exact_reference_signature_v1",
+      "reference_signature": [
+        [
+          "line",
+          "410"
+        ]
+      ],
+      "review_status": "review_required",
+      "semantic_equivalence": false
+    },
+    {
+      "english": {
+        "bbox": [
+          299.9989929199219,
+          309.6180114746094,
+          424.4949645996094,
+          320.6340026855469
+        ],
+        "bbox_coordinate_space": "crop_relative_top_left_rotated_pdf_points",
+        "field_phrase_candidates": [],
+        "page_index": 0,
+        "printed_reference_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-printed-reference-v1",
+            "field_match_candidates": [
+              {
+                "access_candidate": null,
+                "description_candidate": "Line 061. To which tax year does this return apply? Tax year-end. Year 4 digits. Month 2 digits. Day 2 digits.",
+                "field_candidate_id": "xfa:00042",
+                "identifier": "061",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "061",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:061:date",
+                "source_index": 42,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page1.ID_Sub.Right_sun.ToDate",
+                "target_status": "unresolved",
+                "value_type_candidate": "date"
+              }
+            ],
+            "identifiers": [
+              "061"
+            ],
+            "kind_candidate": "line",
+            "mention_text": "line 061",
+            "reference_index": 0,
+            "relation_candidate": "single",
+            "resolution_status": "unresolved",
+            "review_status": "review_required",
+            "role_candidate": "destination",
+            "role_method": "bilingual_action_destination_v1"
+          }
+        ],
+        "source_destination_links": {
+          "reference_to_phrase": [],
+          "reference_to_reference": []
+        },
+        "source_spans": [
+          {
+            "bbox": [
+              299.9989929199219,
+              309.6180114746094,
+              424.4949645996094,
+              320.6340026855469
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 0,
+            "source_order": 0,
+            "span_index": 120,
+            "text": "Is the date on line 061 a deemed "
+          }
+        ],
+        "text": "Is the date on line 061 a deemed"
+      },
+      "english_candidate_id": "pdf-rule:0000:00120:80749d654ff620dd",
+      "french": {
+        "bbox": [
+          300.00799560546875,
+          309.2659912109375,
+          440.511962890625,
+          320.281982421875
+        ],
+        "bbox_coordinate_space": "crop_relative_top_left_rotated_pdf_points",
+        "field_phrase_candidates": [],
+        "page_index": 0,
+        "printed_reference_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-printed-reference-v1",
+            "field_match_candidates": [
+              {
+                "access_candidate": null,
+                "description_candidate": "Ligne 061. Quelle est l'année d'imposition visée par cette déclaration? Fin de l'année d'imposition. Année 4 chiffres. Mois 2 chiffres. Jour 2 chiffres.",
+                "field_candidate_id": "xfa:00042",
+                "identifier": "061",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "061",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:061:date",
+                "source_index": 42,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page1.ID_sub.Right_sun.ToDate",
+                "target_status": "unresolved",
+                "value_type_candidate": "date"
+              }
+            ],
+            "identifiers": [
+              "061"
+            ],
+            "kind_candidate": "line",
+            "mention_text": "ligne 061",
+            "reference_index": 0,
+            "relation_candidate": "single",
+            "resolution_status": "unresolved",
+            "review_status": "review_required",
+            "role_candidate": "destination",
+            "role_method": "bilingual_action_destination_v1"
+          }
+        ],
+        "source_destination_links": {
+          "reference_to_phrase": [],
+          "reference_to_reference": []
+        },
+        "source_spans": [
+          {
+            "bbox": [
+              300.00799560546875,
+              309.2659912109375,
+              440.511962890625,
+              320.281982421875
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 0,
+            "source_order": 0,
+            "span_index": 174,
+            "text": "La date à la ligne 061 est-elle une fin "
+          }
+        ],
+        "text": "La date à la ligne 061 est-elle une fin"
+      },
+      "french_candidate_id": "pdf-rule:0000:00174:ef9c0b34cffae1cc",
+      "kind_candidate": "form_instruction",
+      "logic_status": "text_only",
+      "match_method": "exact_reference_signature_v1",
+      "reference_signature": [
+        [
+          "line",
+          "061"
+        ]
+      ],
+      "review_status": "review_required",
+      "semantic_equivalence": false
+    },
+    {
+      "english": {
+        "bbox": [
+          27.0,
+          429.2229919433594,
+          470.75189208984375,
+          440.2149963378906
+        ],
+        "bbox_coordinate_space": "crop_relative_top_left_rotated_pdf_points",
+        "field_phrase_candidates": [],
+        "page_index": 1,
+        "printed_reference_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-printed-reference-v1",
+            "field_match_candidates": [
+              {
+                "access_candidate": null,
+                "description_candidate": "Line 320. Taxable dividends deductible under section 112 or 113, or subsection 138(6) from Schedule 3.",
+                "field_candidate_id": "xfa:00174",
+                "identifier": "320",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "320",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:320:decimal",
+                "source_index": 174,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page3.Tax_income_sub.Amount_320",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              }
+            ],
+            "identifiers": [
+              "320"
+            ],
+            "kind_candidate": "line",
+            "mention_text": "line 320",
+            "reference_index": 0,
+            "relation_candidate": "single",
+            "resolution_status": "unresolved",
+            "review_status": "review_required",
+            "role_candidate": "destination",
+            "role_method": "bilingual_action_destination_v1"
+          }
+        ],
+        "source_destination_links": {
+          "reference_to_phrase": [],
+          "reference_to_reference": []
+        },
+        "source_spans": [
+          {
+            "bbox": [
+              27.0,
+              429.2229919433594,
+              470.75189208984375,
+              440.2149963378906
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 1,
+            "source_order": 0,
+            "span_index": 90,
+            "text": "i) Is the corporation a CCPC and reporting a) income or loss from property (other than dividends deductible on line 320 of the "
+          }
+        ],
+        "text": "i) Is the corporation a CCPC and reporting a) income or loss from property (other than dividends deductible on line 320 of the"
+      },
+      "english_candidate_id": "pdf-rule:0001:00090:8d109447485ec5d7",
+      "french": {
+        "bbox": [
+          27.0,
+          411.2229919433594,
+          466.7119445800781,
+          422.2149963378906
+        ],
+        "bbox_coordinate_space": "crop_relative_top_left_rotated_pdf_points",
+        "field_phrase_candidates": [],
+        "page_index": 1,
+        "printed_reference_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-printed-reference-v1",
+            "field_match_candidates": [
+              {
+                "access_candidate": null,
+                "description_candidate": "Ligne 320. Dividendes imposables déductibles selon les articles 112 ou 113 ou le paragraphe 138(6). Annexe 3.",
+                "field_candidate_id": "xfa:00174",
+                "identifier": "320",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "320",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:320:decimal",
+                "source_index": 174,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page3.Tax_income_sub.Amount_320",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              }
+            ],
+            "identifiers": [
+              "320"
+            ],
+            "kind_candidate": "line",
+            "mention_text": "ligne 320",
+            "reference_index": 0,
+            "relation_candidate": "single",
+            "resolution_status": "unresolved",
+            "review_status": "review_required",
+            "role_candidate": "destination",
+            "role_method": "bilingual_action_destination_v1"
+          }
+        ],
+        "source_destination_links": {
+          "reference_to_phrase": [],
+          "reference_to_reference": []
+        },
+        "source_spans": [
+          {
+            "bbox": [
+              27.0,
+              411.2229919433594,
+              466.7119445800781,
+              422.2149963378906
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 1,
+            "source_order": 0,
+            "span_index": 93,
+            "text": "à la ligne 320 de la déclaration T2), b) des revenus tirés d'une société de personnes, c) des revenus tirés d'une entreprise à "
+          }
+        ],
+        "text": "à la ligne 320 de la déclaration T2), b) des revenus tirés d'une société de personnes, c) des revenus tirés d'une entreprise à"
+      },
+      "french_candidate_id": "pdf-rule:0001:00093:f61c3ca8c52e680f",
+      "kind_candidate": "form_instruction",
+      "logic_status": "text_only",
+      "match_method": "exact_reference_signature_v1",
+      "reference_signature": [
+        [
+          "line",
+          "320"
+        ]
+      ],
+      "review_status": "review_required",
+      "semantic_equivalence": false
+    },
+    {
+      "english": {
+        "bbox": [
+          39.0,
+          132.22402954101562,
+          415.1999206542969,
+          143.280029296875
+        ],
+        "bbox_coordinate_space": "crop_relative_top_left_rotated_pdf_points",
+        "field_phrase_candidates": [],
+        "page_index": 3,
+        "printed_reference_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-printed-reference-v1",
+            "field_match_candidates": [
+              {
+                "access_candidate": null,
+                "description_candidate": "Line 410. Amount C. Business limit see notes 1 and 2 below. Instance 1.",
+                "field_candidate_id": "xfa:00197",
+                "identifier": "410",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "410",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:410:decimal",
+                "source_index": 197,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page4.Small_bus_deduct_sub.Amount_410",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Amount C. Amount from line 410. Instance 2.",
+                "field_candidate_id": "xfa:00198",
+                "identifier": "410",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 1,
+                "printed_identifier": "410",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:410:decimal",
+                "source_index": 198,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page4.Small_bus_deduct_sub.Amount_C2",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Amount C. Amount from line 410. Instance 3.",
+                "field_candidate_id": "xfa:00205",
+                "identifier": "410",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 2,
+                "printed_identifier": "410",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:410:decimal",
+                "source_index": 205,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page4.Small_bus_deduct_sub.Amount_C3",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              }
+            ],
+            "identifiers": [
+              "410"
+            ],
+            "kind_candidate": "line",
+            "mention_text": "line 410",
+            "reference_index": 0,
+            "relation_candidate": "single",
+            "resolution_status": "unresolved",
+            "review_status": "review_required",
+            "role_candidate": "destination",
+            "role_method": "bilingual_action_destination_v1"
+          }
+        ],
+        "source_destination_links": {
+          "reference_to_phrase": [],
+          "reference_to_reference": []
+        },
+        "source_spans": [
+          {
+            "bbox": [
+              39.0,
+              132.22402954101562,
+              241.76795959472656,
+              143.21603393554688
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 3,
+            "source_order": 0,
+            "span_index": 31,
+            "text": "prorate this amount by the number of days in the tax year"
+          },
+          {
+            "bbox": [
+              241.76795959472656,
+              132.2640380859375,
+              274.2239685058594,
+              143.280029296875
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 3,
+            "source_order": 1,
+            "span_index": 32,
+            "text": " divided "
+          },
+          {
+            "bbox": [
+              274.2239685058594,
+              132.22402954101562,
+              415.1999206542969,
+              143.21603393554688
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 3,
+            "source_order": 2,
+            "span_index": 33,
+            "text": "by 365, and enter the result on line 410."
+          }
+        ],
+        "text": "prorate this amount by the number of days in the tax year divided by 365, and enter the result on line 410."
+      },
+      "english_candidate_id": "pdf-rule:0003:00031:c044a09636cef9d1",
+      "french": {
+        "bbox": [
+          39.0,
+          147.22299194335938,
+          467.1358947753906,
+          158.27899169921875
+        ],
+        "bbox_coordinate_space": "crop_relative_top_left_rotated_pdf_points",
+        "field_phrase_candidates": [],
+        "page_index": 3,
+        "printed_reference_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-printed-reference-v1",
+            "field_match_candidates": [
+              {
+                "access_candidate": null,
+                "description_candidate": "Ligne 410. Montant C. Plafond des affaires. Lisez les remarques 1 et 2 ci-dessous. Cas 1.",
+                "field_candidate_id": "xfa:00197",
+                "identifier": "410",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "410",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:410:decimal",
+                "source_index": 197,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page4.Small_bus_deduct_sub.Amount_410",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Montant C. Montant de la ligne 410. Cas 2.",
+                "field_candidate_id": "xfa:00198",
+                "identifier": "410",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 1,
+                "printed_identifier": "410",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:410:decimal",
+                "source_index": 198,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page4.Small_bus_deduct_sub.Amount_C2",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Montant C. Montant de la ligne 410. Cas 3.",
+                "field_candidate_id": "xfa:00205",
+                "identifier": "410",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 2,
+                "printed_identifier": "410",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:410:decimal",
+                "source_index": 205,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page4.Small_bus_deduct_sub.Amount_C3",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              }
+            ],
+            "identifiers": [
+              "410"
+            ],
+            "kind_candidate": "line",
+            "mention_text": "ligne 410",
+            "reference_index": 0,
+            "relation_candidate": "single",
+            "resolution_status": "unresolved",
+            "review_status": "review_required",
+            "role_candidate": "destination",
+            "role_method": "bilingual_action_destination_v1"
+          }
+        ],
+        "source_destination_links": {
+          "reference_to_phrase": [],
+          "reference_to_reference": []
+        },
+        "source_spans": [
+          {
+            "bbox": [
+              39.0,
+              147.22299194335938,
+              290.1599426269531,
+              158.21499633789062
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 3,
+            "source_order": 0,
+            "span_index": 32,
+            "text": "multipliez ce montant par le nombre de jours dans l'année d'imposition "
+          },
+          {
+            "bbox": [
+              290.1599426269531,
+              147.26300048828125,
+              312.8399353027344,
+              158.27899169921875
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 3,
+            "source_order": 1,
+            "span_index": 33,
+            "text": "divisé"
+          },
+          {
+            "bbox": [
+              312.8399353027344,
+              147.22299194335938,
+              467.1358947753906,
+              158.21499633789062
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 3,
+            "source_order": 2,
+            "span_index": 34,
+            "text": " par 365. Inscrivez le résultat à la ligne 410."
+          }
+        ],
+        "text": "multipliez ce montant par le nombre de jours dans l'année d'imposition divisé par 365. Inscrivez le résultat à la ligne 410."
+      },
+      "french_candidate_id": "pdf-rule:0003:00032:7dc24535b6ce647c",
+      "kind_candidate": "form_instruction",
+      "logic_status": "text_only",
+      "match_method": "exact_reference_signature_v1",
+      "reference_signature": [
+        [
+          "line",
+          "410"
+        ]
+      ],
+      "review_status": "review_required",
+      "semantic_equivalence": false
+    },
+    {
+      "english": {
+        "bbox": [
+          27.0,
+          375.2239990234375,
+          207.99195861816406,
+          386.21600341796875
+        ],
+        "bbox_coordinate_space": "crop_relative_top_left_rotated_pdf_points",
+        "field_phrase_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-amount-letter-phrase-v1",
+            "field_match_candidates": [
+              {
+                "access_candidate": null,
+                "description_candidate": "Amount L. Small business deduction from line 430 on page 4.",
+                "field_candidate_id": "xfa:00316",
+                "match_method": "same_document_exact_amount_letter_path_leaf_and_page_hint_v1",
+                "occurrence_candidate": 1,
+                "printed_identifier": "430",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:430:decimal",
+                "source_index": 316,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page8.Part1_tax_sub.Amount_L",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              }
+            ],
+            "normalized_phrase": "amountl",
+            "page_index_hint": 7,
+            "phrase_index": 0,
+            "phrase_text": "amount L",
+            "review_status": "review_required",
+            "role_candidate": "destination",
+            "role_method": "bilingual_action_destination_v1"
+          }
+        ],
+        "page_index": 3,
+        "printed_reference_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-printed-reference-v1",
+            "field_match_candidates": [
+              {
+                "access_candidate": null,
+                "description_candidate": "Line 430. Small business deduction. Amount A, B, C, or K, whichever is the least. Multiplied by 19%. Enter amount from line 430 at amount L on page 8.",
+                "field_candidate_id": "xfa:00213",
+                "identifier": "430",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "430",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:430:decimal",
+                "source_index": 213,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page4.Small_bus_deduct_sub.Amount_430",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Amount L. Small business deduction from line 430 on page 4.",
+                "field_candidate_id": "xfa:00316",
+                "identifier": "430",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 1,
+                "printed_identifier": "430",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:430:decimal",
+                "source_index": 316,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page8.Part1_tax_sub.Amount_L",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              }
+            ],
+            "identifiers": [
+              "430"
+            ],
+            "kind_candidate": "line",
+            "mention_text": "line 430",
+            "reference_index": 0,
+            "relation_candidate": "single",
+            "resolution_status": "unresolved",
+            "review_status": "review_required",
+            "role_candidate": "source",
+            "role_method": "bilingual_source_preposition_v1"
+          }
+        ],
+        "source_destination_links": {
+          "reference_to_phrase": [
+            {
+              "destination_phrase_index": 0,
+              "relation_candidate": "source_to_destination",
+              "relation_index": 0,
+              "relation_method": "same_rule_directional_mention_cues_v1",
+              "resolution_status": "unresolved",
+              "review_status": "review_required",
+              "source_reference_index": 0
+            }
+          ],
+          "reference_to_reference": []
+        },
+        "source_spans": [
+          {
+            "bbox": [
+              27.0,
+              375.2239990234375,
+              207.99195861816406,
+              386.21600341796875
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 3,
+            "source_order": 0,
+            "span_index": 88,
+            "text": "Enter amount from line 430 at amount L on page 8."
+          }
+        ],
+        "text": "Enter amount from line 430 at amount L on page 8."
+      },
+      "english_candidate_id": "pdf-rule:0003:00088:73a879679d6604c6",
+      "french": {
+        "bbox": [
+          27.0,
+          429.2239990234375,
+          232.4479522705078,
+          440.21600341796875
+        ],
+        "bbox_coordinate_space": "crop_relative_top_left_rotated_pdf_points",
+        "field_phrase_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-amount-letter-phrase-v1",
+            "field_match_candidates": [
+              {
+                "access_candidate": null,
+                "description_candidate": "Montant L. Déduction accordée aux petites entreprises. Ligne 430, page 4.",
+                "field_candidate_id": "xfa:00316",
+                "match_method": "same_document_exact_amount_letter_path_leaf_and_page_hint_v1",
+                "occurrence_candidate": 1,
+                "printed_identifier": "430",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:430:decimal",
+                "source_index": 316,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page8.Part1_tax_sub.Amount_L",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              }
+            ],
+            "normalized_phrase": "amountl",
+            "page_index_hint": 7,
+            "phrase_index": 0,
+            "phrase_text": "montant L",
+            "review_status": "review_required",
+            "role_candidate": "destination",
+            "role_method": "bilingual_action_destination_v1"
+          }
+        ],
+        "page_index": 3,
+        "printed_reference_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-printed-reference-v1",
+            "field_match_candidates": [
+              {
+                "access_candidate": null,
+                "description_candidate": "Ligne 430. Déduction accordée aux petites entreprises. Le moins élevé des montants A, B, C ou K. Multiplié par 19 %. Inscrivez le montant de la ligne 430 au montant L de la page 8.",
+                "field_candidate_id": "xfa:00213",
+                "identifier": "430",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "430",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:430:decimal",
+                "source_index": 213,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page4.Small_bus_deduct_sub.Amount_430",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Montant L. Déduction accordée aux petites entreprises. Ligne 430, page 4.",
+                "field_candidate_id": "xfa:00316",
+                "identifier": "430",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 1,
+                "printed_identifier": "430",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:430:decimal",
+                "source_index": 316,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page8.Part1_tax_sub.Amount_L",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              }
+            ],
+            "identifiers": [
+              "430"
+            ],
+            "kind_candidate": "line",
+            "mention_text": "ligne 430",
+            "reference_index": 0,
+            "relation_candidate": "single",
+            "resolution_status": "unresolved",
+            "review_status": "review_required",
+            "role_candidate": "source",
+            "role_method": "bilingual_source_preposition_v1"
+          }
+        ],
+        "source_destination_links": {
+          "reference_to_phrase": [
+            {
+              "destination_phrase_index": 0,
+              "relation_candidate": "source_to_destination",
+              "relation_index": 0,
+              "relation_method": "same_rule_directional_mention_cues_v1",
+              "resolution_status": "unresolved",
+              "review_status": "review_required",
+              "source_reference_index": 0
+            }
+          ],
+          "reference_to_reference": []
+        },
+        "source_spans": [
+          {
+            "bbox": [
+              27.0,
+              429.2239990234375,
+              232.4479522705078,
+              440.21600341796875
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 3,
+            "source_order": 0,
+            "span_index": 88,
+            "text": "Inscrivez le montant de la ligne 430 au montant L, page 8."
+          }
+        ],
+        "text": "Inscrivez le montant de la ligne 430 au montant L, page 8."
+      },
+      "french_candidate_id": "pdf-rule:0003:00088:995083ea1362324d",
+      "kind_candidate": "form_instruction",
+      "logic_status": "text_only",
+      "match_method": "exact_reference_signature_v1",
+      "reference_signature": [
+        [
+          "line",
+          "430"
+        ]
+      ],
+      "review_status": "review_required",
+      "semantic_equivalence": false
+    },
+    {
+      "english": {
+        "bbox": [
+          27.0,
+          531.5989990234375,
+          160.8639678955078,
+          542.5910034179688
+        ],
+        "bbox_coordinate_space": "crop_relative_top_left_rotated_pdf_points",
+        "field_phrase_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-amount-letter-phrase-v1",
+            "field_match_candidates": [
+              {
+                "access_candidate": null,
+                "description_candidate": "Amount I. Net amount. Amount G minus amount H. Instance 1.",
+                "field_candidate_id": "xfa:00312",
+                "match_method": "same_document_exact_amount_letter_path_leaf_and_page_hint_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": null,
+                "review_status": "review_required",
+                "semantic_key_candidate": "template:form1.Page8.Part1_tax_sub.Amount_I:decimal",
+                "source_index": 312,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page8.Part1_tax_sub.Amount_I",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              }
+            ],
+            "normalized_phrase": "amounti",
+            "page_index_hint": 7,
+            "phrase_index": 0,
+            "phrase_text": "amount I",
+            "review_status": "review_required",
+            "role_candidate": "destination",
+            "role_method": "bilingual_action_destination_v1"
+          }
+        ],
+        "page_index": 4,
+        "printed_reference_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-printed-reference-v1",
+            "field_match_candidates": [
+              {
+                "access_candidate": null,
+                "description_candidate": "Amount I. General tax reduction for Canadian-controlled private corporations. Amount H multiplied by 13%. Enter amount I on line 638 on page 8.",
+                "field_candidate_id": "xfa:00241",
+                "identifier": "638",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "638",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:638:decimal",
+                "source_index": 241,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page5.Gen_tax_red_sub.Amount_I",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Line 638. General tax reduction for Canadian-controlled private corporations from amount I on page 5.",
+                "field_candidate_id": "xfa:00323",
+                "identifier": "638",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 1,
+                "printed_identifier": "638",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:638:decimal",
+                "source_index": 323,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page8.Part1_tax_sub.Amount_638",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              }
+            ],
+            "identifiers": [
+              "638"
+            ],
+            "kind_candidate": "line",
+            "mention_text": "line 638",
+            "reference_index": 0,
+            "relation_candidate": "single",
+            "resolution_status": "unresolved",
+            "review_status": "review_required",
+            "role_candidate": "destination",
+            "role_method": "bilingual_action_destination_v1"
+          }
+        ],
+        "source_destination_links": {
+          "reference_to_phrase": [],
+          "reference_to_reference": []
+        },
+        "source_spans": [
+          {
+            "bbox": [
+              27.0,
+              531.5989990234375,
+              160.8639678955078,
+              542.5910034179688
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 4,
+            "source_order": 0,
+            "span_index": 82,
+            "text": "Enter amount I on line 638 on page 8."
+          }
+        ],
+        "text": "Enter amount I on line 638 on page 8."
+      },
+      "english_candidate_id": "pdf-rule:0004:00082:326882cf64093098",
+      "french": {
+        "bbox": [
+          27.0,
+          531.5989990234375,
+          183.52796936035156,
+          542.5910034179688
+        ],
+        "bbox_coordinate_space": "crop_relative_top_left_rotated_pdf_points",
+        "field_phrase_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-amount-letter-phrase-v1",
+            "field_match_candidates": [],
+            "normalized_phrase": "amounti",
+            "page_index_hint": 7,
+            "phrase_index": 0,
+            "phrase_text": "montant I",
+            "review_status": "review_required",
+            "role_candidate": "destination",
+            "role_method": "bilingual_action_destination_v1"
+          }
+        ],
+        "page_index": 4,
+        "printed_reference_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-printed-reference-v1",
+            "field_match_candidates": [
+              {
+                "access_candidate": null,
+                "description_candidate": "Montant I. Réduction d'impôt générale pour les sociétés privées sous contrôle canadien. Montant H multiplié par 13 %. Inscrivez le montant I à la ligne 638, page 8.",
+                "field_candidate_id": "xfa:00241",
+                "identifier": "638",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "638",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:638:decimal",
+                "source_index": 241,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page5.Gen_tax_red_sub.Amount_I",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Ligne 638. Réduction d'impôt générale pour les sociétés privées sous contrôle canadien. Montant I, page 5.",
+                "field_candidate_id": "xfa:00323",
+                "identifier": "638",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 1,
+                "printed_identifier": "638",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:638:decimal",
+                "source_index": 323,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page8.Part1_tax_sub.Amount_638",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              }
+            ],
+            "identifiers": [
+              "638"
+            ],
+            "kind_candidate": "line",
+            "mention_text": "ligne 638",
+            "reference_index": 0,
+            "relation_candidate": "single",
+            "resolution_status": "unresolved",
+            "review_status": "review_required",
+            "role_candidate": "destination",
+            "role_method": "bilingual_action_destination_v1"
+          }
+        ],
+        "source_destination_links": {
+          "reference_to_phrase": [],
+          "reference_to_reference": []
+        },
+        "source_spans": [
+          {
+            "bbox": [
+              27.0,
+              531.5989990234375,
+              183.52796936035156,
+              542.5910034179688
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 4,
+            "source_order": 0,
+            "span_index": 85,
+            "text": "Inscrivez le montant I à la ligne 638, page 8."
+          }
+        ],
+        "text": "Inscrivez le montant I à la ligne 638, page 8."
+      },
+      "french_candidate_id": "pdf-rule:0004:00085:b710aae3017b554b",
+      "kind_candidate": "form_instruction",
+      "logic_status": "text_only",
+      "match_method": "exact_reference_signature_v1",
+      "reference_signature": [
+        [
+          "line",
+          "638"
+        ]
+      ],
+      "review_status": "review_required",
+      "semantic_equivalence": false
+    },
+    {
+      "english": {
+        "bbox": [
+          27.0,
+          738.60205078125,
+          163.97596740722656,
+          749.5940551757812
+        ],
+        "bbox_coordinate_space": "crop_relative_top_left_rotated_pdf_points",
+        "field_phrase_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-amount-letter-phrase-v1",
+            "field_match_candidates": [],
+            "normalized_phrase": "amountp",
+            "page_index_hint": 7,
+            "phrase_index": 0,
+            "phrase_text": "amount P",
+            "review_status": "review_required",
+            "role_candidate": "destination",
+            "role_method": "bilingual_action_destination_v1"
+          }
+        ],
+        "page_index": 4,
+        "printed_reference_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-printed-reference-v1",
+            "field_match_candidates": [
+              {
+                "access_candidate": null,
+                "description_candidate": "Amount P. General tax reduction. Amount O multiplied by 13%. Enter amount P on line 639 on page 8.",
+                "field_candidate_id": "xfa:00249",
+                "identifier": "639",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "639",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:639:decimal",
+                "source_index": 249,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page5.Tax_Reduction_sub.Amount_P",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Line 639. General tax reduction from amount P on page 5.",
+                "field_candidate_id": "xfa:00324",
+                "identifier": "639",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 1,
+                "printed_identifier": "639",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:639:decimal",
+                "source_index": 324,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page8.Part1_tax_sub.Amount_639",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              }
+            ],
+            "identifiers": [
+              "639"
+            ],
+            "kind_candidate": "line",
+            "mention_text": "line 639",
+            "reference_index": 0,
+            "relation_candidate": "single",
+            "resolution_status": "unresolved",
+            "review_status": "review_required",
+            "role_candidate": "destination",
+            "role_method": "bilingual_action_destination_v1"
+          }
+        ],
+        "source_destination_links": {
+          "reference_to_phrase": [],
+          "reference_to_reference": []
+        },
+        "source_spans": [
+          {
+            "bbox": [
+              27.0,
+              738.60205078125,
+              163.97596740722656,
+              749.5940551757812
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 4,
+            "source_order": 0,
+            "span_index": 113,
+            "text": "Enter amount P on line 639 on page 8."
+          }
+        ],
+        "text": "Enter amount P on line 639 on page 8."
+      },
+      "english_candidate_id": "pdf-rule:0004:00113:fe36b655acad2c6b",
+      "french": {
+        "bbox": [
+          27.0,
+          741.6010131835938,
+          186.6399688720703,
+          752.593017578125
+        ],
+        "bbox_coordinate_space": "crop_relative_top_left_rotated_pdf_points",
+        "field_phrase_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-amount-letter-phrase-v1",
+            "field_match_candidates": [],
+            "normalized_phrase": "amountp",
+            "page_index_hint": 7,
+            "phrase_index": 0,
+            "phrase_text": "montant P",
+            "review_status": "review_required",
+            "role_candidate": "destination",
+            "role_method": "bilingual_action_destination_v1"
+          }
+        ],
+        "page_index": 4,
+        "printed_reference_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-printed-reference-v1",
+            "field_match_candidates": [
+              {
+                "access_candidate": null,
+                "description_candidate": "Montant P. Réduction d'impôt générale. Montant O multiplié par 13 %. Inscrivez le montant P à la ligne 639, page 8.",
+                "field_candidate_id": "xfa:00249",
+                "identifier": "639",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "639",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:639:decimal",
+                "source_index": 249,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page5.Tax_Reduction_sub.Amount_P",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Ligne 639. Réduction d'impôt générale. Montant P, page 5.",
+                "field_candidate_id": "xfa:00324",
+                "identifier": "639",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 1,
+                "printed_identifier": "639",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:639:decimal",
+                "source_index": 324,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page8.Part1_tax_sub.Amount_639",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              }
+            ],
+            "identifiers": [
+              "639"
+            ],
+            "kind_candidate": "line",
+            "mention_text": "ligne 639",
+            "reference_index": 0,
+            "relation_candidate": "single",
+            "resolution_status": "unresolved",
+            "review_status": "review_required",
+            "role_candidate": "destination",
+            "role_method": "bilingual_action_destination_v1"
+          }
+        ],
+        "source_destination_links": {
+          "reference_to_phrase": [],
+          "reference_to_reference": []
+        },
+        "source_spans": [
+          {
+            "bbox": [
+              27.0,
+              741.6010131835938,
+              186.6399688720703,
+              752.593017578125
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 4,
+            "source_order": 0,
+            "span_index": 115,
+            "text": "Inscrivez le montant P à la ligne 639, page 8."
+          }
+        ],
+        "text": "Inscrivez le montant P à la ligne 639, page 8."
+      },
+      "french_candidate_id": "pdf-rule:0004:00115:2795f610ad7c6d00",
+      "kind_candidate": "form_instruction",
+      "logic_status": "text_only",
+      "match_method": "exact_reference_signature_v1",
+      "reference_signature": [
+        [
+          "line",
+          "639"
+        ]
+      ],
+      "review_status": "review_required",
+      "semantic_equivalence": false
+    },
+    {
+      "english": {
+        "bbox": [
+          27.0,
+          537.2210083007812,
+          164.4159698486328,
+          548.2130126953125
+        ],
+        "bbox_coordinate_space": "crop_relative_top_left_rotated_pdf_points",
+        "field_phrase_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-amount-letter-phrase-v1",
+            "field_match_candidates": [],
+            "normalized_phrase": "amountn",
+            "page_index_hint": 8,
+            "phrase_index": 0,
+            "phrase_text": "amount N",
+            "review_status": "review_required",
+            "role_candidate": "destination",
+            "role_method": "bilingual_action_destination_v1"
+          }
+        ],
+        "page_index": 7,
+        "printed_reference_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-printed-reference-v1",
+            "field_match_candidates": [
+              {
+                "access_candidate": null,
+                "description_candidate": "Amount M. Part 1 tax payable minus investment tax credit refund. Line 700 minus line 780 from page 9.",
+                "field_candidate_id": "xfa:00269",
+                "identifier": "700",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "700",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:700:decimal",
+                "source_index": 269,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page6.Refundable_Portion_sub.Amount_M",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Amount N. Part 1 tax payable. Amount K minus amount M. Enter amount N on line 700 on page 9.",
+                "field_candidate_id": "xfa:00331",
+                "identifier": "700",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 1,
+                "printed_identifier": "700",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:700:decimal",
+                "source_index": 331,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page8.Part1_tax_sub.Amount_N",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Line 700. Part 1 tax payable from amount N on page 8.",
+                "field_candidate_id": "xfa:00332",
+                "identifier": "700",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 2,
+                "printed_identifier": "700",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:700:decimal",
+                "source_index": 332,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page9.Summary_sub.Amount_700",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              }
+            ],
+            "identifiers": [
+              "700"
+            ],
+            "kind_candidate": "line",
+            "mention_text": "line 700",
+            "reference_index": 0,
+            "relation_candidate": "single",
+            "resolution_status": "unresolved",
+            "review_status": "review_required",
+            "role_candidate": "destination",
+            "role_method": "bilingual_action_destination_v1"
+          }
+        ],
+        "source_destination_links": {
+          "reference_to_phrase": [],
+          "reference_to_reference": []
+        },
+        "source_spans": [
+          {
+            "bbox": [
+              27.0,
+              537.2210083007812,
+              164.4159698486328,
+              548.2130126953125
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 7,
+            "source_order": 0,
+            "span_index": 87,
+            "text": "Enter amount N on line 700 on page 9."
+          }
+        ],
+        "text": "Enter amount N on line 700 on page 9."
+      },
+      "english_candidate_id": "pdf-rule:0007:00087:f4ec5e91b02ae696",
+      "french": {
+        "bbox": [
+          27.0,
+          603.2230224609375,
+          187.07997131347656,
+          614.2150268554688
+        ],
+        "bbox_coordinate_space": "crop_relative_top_left_rotated_pdf_points",
+        "field_phrase_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-amount-letter-phrase-v1",
+            "field_match_candidates": [],
+            "normalized_phrase": "amountn",
+            "page_index_hint": 8,
+            "phrase_index": 0,
+            "phrase_text": "montant N",
+            "review_status": "review_required",
+            "role_candidate": "destination",
+            "role_method": "bilingual_action_destination_v1"
+          }
+        ],
+        "page_index": 7,
+        "printed_reference_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-printed-reference-v1",
+            "field_match_candidates": [
+              {
+                "access_candidate": null,
+                "description_candidate": "Montant M. Impôt de la partie 1 à payer moins le remboursement du crédit d'impôt à l'investissement. Ligne 700 moins ligne 780, page 9.",
+                "field_candidate_id": "xfa:00269",
+                "identifier": "700",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "700",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:700:decimal",
+                "source_index": 269,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page6.RefundablePortion.Amount_M",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Montant N. Impôt de la partie 1 à payer. Montant K moins montant M. Inscrivez le montant N à la ligne 700, page 9.",
+                "field_candidate_id": "xfa:00331",
+                "identifier": "700",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 1,
+                "printed_identifier": "700",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:700:decimal",
+                "source_index": 331,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page8.Part1_tax_sub.Amount_N",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Ligne 700. Impôt de la partie 1 à payer. Montant N, page 8.",
+                "field_candidate_id": "xfa:00332",
+                "identifier": "700",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 2,
+                "printed_identifier": "700",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:700:decimal",
+                "source_index": 332,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page9.Summary_sub.Amount_700",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              }
+            ],
+            "identifiers": [
+              "700"
+            ],
+            "kind_candidate": "line",
+            "mention_text": "ligne 700",
+            "reference_index": 0,
+            "relation_candidate": "single",
+            "resolution_status": "unresolved",
+            "review_status": "review_required",
+            "role_candidate": "destination",
+            "role_method": "bilingual_action_destination_v1"
+          }
+        ],
+        "source_destination_links": {
+          "reference_to_phrase": [],
+          "reference_to_reference": []
+        },
+        "source_spans": [
+          {
+            "bbox": [
+              27.0,
+              603.2230224609375,
+              187.07997131347656,
+              614.2150268554688
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 7,
+            "source_order": 0,
+            "span_index": 90,
+            "text": "Inscrivez le montant N à la ligne 700, page 9."
+          }
+        ],
+        "text": "Inscrivez le montant N à la ligne 700, page 9."
+      },
+      "french_candidate_id": "pdf-rule:0007:00090:86ba8fb08ebbaa05",
+      "kind_candidate": "form_instruction",
+      "logic_status": "text_only",
+      "match_method": "exact_reference_signature_v1",
+      "reference_signature": [
+        [
+          "line",
+          "700"
+        ]
+      ],
+      "review_status": "review_required",
+      "semantic_equivalence": false
+    },
+    {
+      "english": {
+        "bbox": [
+          29.999000549316406,
+          560.0980224609375,
+          169.63897705078125,
+          571.0900268554688
+        ],
+        "bbox_coordinate_space": "crop_relative_top_left_rotated_pdf_points",
+        "field_phrase_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-amount-letter-phrase-v1",
+            "field_match_candidates": [],
+            "normalized_phrase": "amountjj",
+            "page_index_hint": 8,
+            "phrase_index": 0,
+            "phrase_text": "amount JJ",
+            "review_status": "review_required",
+            "role_candidate": "destination",
+            "role_method": "bilingual_action_destination_v1"
+          }
+        ],
+        "page_index": 6,
+        "printed_reference_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-printed-reference-v1",
+            "field_match_candidates": [
+              {
+                "access_candidate": null,
+                "description_candidate": "Amount JJ. Dividend refund. Amount CC plus amount FF plus amount II. Enter amount JJ on line 784 on page 9.",
+                "field_candidate_id": "xfa:00301",
+                "identifier": "784",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "784",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:784:decimal",
+                "source_index": 301,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page7.DividendRefund.Amount_JJ",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Line 784. Dividend refund from amount JJ on page 7.",
+                "field_candidate_id": "xfa:00348",
+                "identifier": "784",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 1,
+                "printed_identifier": "784",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:784:decimal",
+                "source_index": 348,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page9.Summary_sub.Amount_784",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              }
+            ],
+            "identifiers": [
+              "784"
+            ],
+            "kind_candidate": "line",
+            "mention_text": "line 784",
+            "reference_index": 0,
+            "relation_candidate": "single",
+            "resolution_status": "unresolved",
+            "review_status": "review_required",
+            "role_candidate": "destination",
+            "role_method": "bilingual_action_destination_v1"
+          }
+        ],
+        "source_destination_links": {
+          "reference_to_phrase": [],
+          "reference_to_reference": []
+        },
+        "source_spans": [
+          {
+            "bbox": [
+              29.999000549316406,
+              560.0980224609375,
+              169.63897705078125,
+              571.0900268554688
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 6,
+            "source_order": 0,
+            "span_index": 105,
+            "text": "Enter amount JJ on line 784 on page 9."
+          }
+        ],
+        "text": "Enter amount JJ on line 784 on page 9."
+      },
+      "english_candidate_id": "pdf-rule:0006:00105:ae3484b216555a36",
+      "french": {
+        "bbox": [
+          29.999000549316406,
+          554.0970458984375,
+          192.30296325683594,
+          565.0890502929688
+        ],
+        "bbox_coordinate_space": "crop_relative_top_left_rotated_pdf_points",
+        "field_phrase_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-amount-letter-phrase-v1",
+            "field_match_candidates": [],
+            "normalized_phrase": "amountjj",
+            "page_index_hint": 8,
+            "phrase_index": 0,
+            "phrase_text": "montant JJ",
+            "review_status": "review_required",
+            "role_candidate": "destination",
+            "role_method": "bilingual_action_destination_v1"
+          }
+        ],
+        "page_index": 6,
+        "printed_reference_candidates": [
+          {
+            "extraction_method": "generic-pdf-rule-printed-reference-v1",
+            "field_match_candidates": [
+              {
+                "access_candidate": null,
+                "description_candidate": "Montant JJ. Remboursement au titre de dividendes. Montant CC plus montant FF plus montant II. Inscrivez le montant JJ à la ligne 784, page 9.",
+                "field_candidate_id": "xfa:00301",
+                "identifier": "784",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 0,
+                "printed_identifier": "784",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:784:decimal",
+                "source_index": 301,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page7.DividendRefund.Amount_JJ",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              },
+              {
+                "access_candidate": null,
+                "description_candidate": "Ligne 784. Remboursement au titre de dividendes. Montant JJ, page 7.",
+                "field_candidate_id": "xfa:00348",
+                "identifier": "784",
+                "match_method": "same_document_exact_printed_identifier_v1",
+                "occurrence_candidate": 1,
+                "printed_identifier": "784",
+                "review_status": "review_required",
+                "semantic_key_candidate": "line:784:decimal",
+                "source_index": 348,
+                "source_kind": "xfa",
+                "source_ref": "form1.Page9.Summary_sub.Amount_784",
+                "target_status": "unresolved",
+                "value_type_candidate": "decimal"
+              }
+            ],
+            "identifiers": [
+              "784"
+            ],
+            "kind_candidate": "line",
+            "mention_text": "ligne 784",
+            "reference_index": 0,
+            "relation_candidate": "single",
+            "resolution_status": "unresolved",
+            "review_status": "review_required",
+            "role_candidate": "destination",
+            "role_method": "bilingual_action_destination_v1"
+          }
+        ],
+        "source_destination_links": {
+          "reference_to_phrase": [],
+          "reference_to_reference": []
+        },
+        "source_spans": [
+          {
+            "bbox": [
+              29.999000549316406,
+              554.0970458984375,
+              192.30296325683594,
+              565.0890502929688
+            ],
+            "extraction_method": "embedded_text",
+            "page_index": 6,
+            "source_order": 0,
+            "span_index": 118,
+            "text": "Inscrivez le montant JJ à la ligne 784, page 9."
+          }
+        ],
+        "text": "Inscrivez le montant JJ à la ligne 784, page 9."
+      },
+      "french_candidate_id": "pdf-rule:0006:00118:caee01e5f7ce3f05",
+      "kind_candidate": "form_instruction",
+      "logic_status": "text_only",
+      "match_method": "exact_reference_signature_v1",
+      "reference_signature": [
+        [
+          "line",
+          "784"
+        ]
+      ],
+      "review_status": "review_required",
+      "semantic_equivalence": false
+    }
+  ],
+  "review_status": "review_required",
+  "schema_version": "1",
+  "semantic_equivalence_asserted": false,
+  "source_hashes": {
+    "en": "0b242d7ea6f05b532dcb6718d8a7946981b212aa598b679064171a02ba94aaa1",
+    "fr": "ce4fd600ec4205a4eaa27ba6862aeaf4279e5796af7e5d6558f34b2d4fc5e591"
+  }
+}

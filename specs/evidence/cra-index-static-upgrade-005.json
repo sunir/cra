@@ -1,0 +1,880 @@
+{
+  "operation": "cra-index-static-layout-upgrade-evidence",
+  "database": "build/cra-index-intake.sqlite",
+  "batch": "005",
+  "requested": 100,
+  "workers": 8,
+  "status_counts": {
+    "intake_complete": 100
+  },
+  "upgraded_language_entries": 100,
+  "upgraded_form_ids": [
+    "5013-SA",
+    "5013-SB",
+    "5013-SC",
+    "5014-C",
+    "5014-D",
+    "5014-R",
+    "5014-S11",
+    "5014-S2",
+    "5014-S6",
+    "5014-TC",
+    "93-098",
+    "AGR-1",
+    "AGR-1-LEGAL",
+    "AGR-1SUM",
+    "AUT-01",
+    "AUT-01X",
+    "B200",
+    "B241",
+    "B243",
+    "B248",
+    "B249",
+    "B254",
+    "B256",
+    "B261",
+    "B262",
+    "B263",
+    "B264",
+    "B265",
+    "B266",
+    "B267",
+    "B268",
+    "B269",
+    "B270",
+    "B271",
+    "B273",
+    "B274",
+    "B284",
+    "B285",
+    "B300",
+    "B301",
+    "B400",
+    "B400-1",
+    "B400-10",
+    "B400-11",
+    "B400-12",
+    "B400-2",
+    "B400-3",
+    "B400-4",
+    "B400-5",
+    "B400-6"
+  ],
+  "upgraded_candidates": 5513,
+  "upgraded_identifier_suggestions": 381,
+  "successful_entry_static_versions": {
+    "null": 364,
+    "static-vector-cells-v8": 280
+  },
+  "static_totals": {
+    "runs": 280,
+    "candidates": 17440,
+    "identifier_suggestions": 3421
+  },
+  "sqlite_quick_check": [
+    "ok"
+  ],
+  "foreign_key_violations": 0,
+  "entries": [
+    {
+      "form_id": "5013-SA",
+      "language": "en",
+      "sha256": "447d4a07b841bf94b1b88bd4666bd59921b01aa1cf5cec34ac3e66933b866fa9",
+      "page_count": 1,
+      "candidate_count": 22,
+      "identifier_cell_suggestion_count": 1
+    },
+    {
+      "form_id": "5013-SA",
+      "language": "fr",
+      "sha256": "05ce9604f1df64c29c466608ac73a93680eb7a07172d41370501cca041c5e682",
+      "page_count": 1,
+      "candidate_count": 22,
+      "identifier_cell_suggestion_count": 1
+    },
+    {
+      "form_id": "5013-SB",
+      "language": "en",
+      "sha256": "8d51371d3b7e795f86942ff2af483a47ba5ce29bfead52e8e6d4a34c1775e7bd",
+      "page_count": 1,
+      "candidate_count": 16,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5013-SB",
+      "language": "fr",
+      "sha256": "57e1ed1b85b12ddd9f118e277218def8875b6ac61cae81e184e02765f32f7e51",
+      "page_count": 1,
+      "candidate_count": 16,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5013-SC",
+      "language": "en",
+      "sha256": "df61357968fbcfa85145d64756a1dd84a08d2b41b14f4b74ddc99c65d92707f1",
+      "page_count": 2,
+      "candidate_count": 59,
+      "identifier_cell_suggestion_count": 2
+    },
+    {
+      "form_id": "5013-SC",
+      "language": "fr",
+      "sha256": "d1764d6e9f36f2958dd706f6c58cc56f246d4048988f9821188a725c54a0deb4",
+      "page_count": 2,
+      "candidate_count": 59,
+      "identifier_cell_suggestion_count": 2
+    },
+    {
+      "form_id": "5014-C",
+      "language": "en",
+      "sha256": "c0cece4b014cab11989d21bc7b8d25618e59245647c482f14b1e5d672a9397d0",
+      "page_count": 3,
+      "candidate_count": 102,
+      "identifier_cell_suggestion_count": 25
+    },
+    {
+      "form_id": "5014-C",
+      "language": "fr",
+      "sha256": "6849d80907a52c11c02593b8b22950784d38cfc851e0e04ae55cbf36929c7c99",
+      "page_count": 3,
+      "candidate_count": 102,
+      "identifier_cell_suggestion_count": 16
+    },
+    {
+      "form_id": "5014-D",
+      "language": "en",
+      "sha256": "5721855d97c2c8611505ee9c7870790aff9783ff7e389efa51352b28537ac789",
+      "page_count": 2,
+      "candidate_count": 3,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5014-D",
+      "language": "fr",
+      "sha256": "b39b98f604ee425f78f6f284a2a2c59a103a148d3cf2c9d35c9ca4c0413f72c4",
+      "page_count": 2,
+      "candidate_count": 3,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5014-R",
+      "language": "en",
+      "sha256": "2b6b27f52cf4b6356520938341d4549f1a7579fe2388fa3638498b079566dabf",
+      "page_count": 8,
+      "candidate_count": 263,
+      "identifier_cell_suggestion_count": 131
+    },
+    {
+      "form_id": "5014-R",
+      "language": "fr",
+      "sha256": "68a8d697bbd121f4ac1ad0ffa180a4ba6c5bb1407839def5ebae059419616b05",
+      "page_count": 8,
+      "candidate_count": 260,
+      "identifier_cell_suggestion_count": 110
+    },
+    {
+      "form_id": "5014-S11",
+      "language": "en",
+      "sha256": "4794492522082b43ea01913a7a830b645b232c529268a5cf5cf7862707e4ac91",
+      "page_count": 2,
+      "candidate_count": 33,
+      "identifier_cell_suggestion_count": 5
+    },
+    {
+      "form_id": "5014-S11",
+      "language": "fr",
+      "sha256": "2e15662d8e7d63168f3a33af939cca22b1fc46e55d8327b92a4dfb66c205b659",
+      "page_count": 2,
+      "candidate_count": 33,
+      "identifier_cell_suggestion_count": 8
+    },
+    {
+      "form_id": "5014-S2",
+      "language": "en",
+      "sha256": "b7b7bf4ccf6bb85f9f78224b72c6cf08fe6a917e6bbeee273920327070771c57",
+      "page_count": 1,
+      "candidate_count": 16,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5014-S2",
+      "language": "fr",
+      "sha256": "9a0f88ee0f854a3480c93eea0929db40c7d668f0d71c0fcc7a8844806bb913ed",
+      "page_count": 1,
+      "candidate_count": 16,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5014-S6",
+      "language": "en",
+      "sha256": "d2be2cf1e5d8a67245c28cf42960541877312a02e793cc68b541adec8ec2bac2",
+      "page_count": 5,
+      "candidate_count": 55,
+      "identifier_cell_suggestion_count": 3
+    },
+    {
+      "form_id": "5014-S6",
+      "language": "fr",
+      "sha256": "97e4245da67071d6c9b950481b54b2eee617d622729856c1c1f8d1dc8e5ce420",
+      "page_count": 5,
+      "candidate_count": 53,
+      "identifier_cell_suggestion_count": 1
+    },
+    {
+      "form_id": "5014-TC",
+      "language": "en",
+      "sha256": "e41d0f5cf91adf0f809854eebd864066d2dfff7ebe7ed06be79f47f941804b4b",
+      "page_count": 2,
+      "candidate_count": 24,
+      "identifier_cell_suggestion_count": 2
+    },
+    {
+      "form_id": "5014-TC",
+      "language": "fr",
+      "sha256": "10250014fc7697a5e3905734107b6007c5658b5900d9f3891f7ee523f807a705",
+      "page_count": 2,
+      "candidate_count": 24,
+      "identifier_cell_suggestion_count": 2
+    },
+    {
+      "form_id": "93-098",
+      "language": "en",
+      "sha256": "38b75100acb6d248b4d91c6036c798689f060d6478b8fcafc84aa3f415325226",
+      "page_count": 2,
+      "candidate_count": 0,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "93-098",
+      "language": "fr",
+      "sha256": "8f3586930091f82f55404463acf99f61dbad37a9a11b7d21379d94a826005154",
+      "page_count": 2,
+      "candidate_count": 0,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "AGR-1",
+      "language": "en",
+      "sha256": "29c778a3a921169f0065c687de98e729caae770d019116c9c04dad7ff1a4e51e",
+      "page_count": 2,
+      "candidate_count": 9,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "AGR-1",
+      "language": "fr",
+      "sha256": "f774dcba4eed83abbcc521b975bf7a7f29dcf5f2e5c10d6cabcd006c746c9f72",
+      "page_count": 2,
+      "candidate_count": 9,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "AGR-1-LEGAL",
+      "language": "en",
+      "sha256": "58f8d8e1328827d1fe01ac58aec4c2c8cefb960f6c157dd0675b210635ef65c2",
+      "page_count": 2,
+      "candidate_count": 9,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "AGR-1-LEGAL",
+      "language": "fr",
+      "sha256": "9282521b7f70a563ee2e2e9b5178359667dec3b32340ffaf458ac967b8574190",
+      "page_count": 2,
+      "candidate_count": 9,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "AGR-1SUM",
+      "language": "en",
+      "sha256": "b83723e9118adc7d99dbc57adec598eba52d461e8f4ac317545de68d1fb9cd9b",
+      "page_count": 2,
+      "candidate_count": 1,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "AGR-1SUM",
+      "language": "fr",
+      "sha256": "ce335968a12a702906078b1e819d68ffe7665b1169609da15976af26b8910a91",
+      "page_count": 2,
+      "candidate_count": 1,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "AUT-01",
+      "language": "en",
+      "sha256": "81ffbe625d92dec6ffd81f0b72404e1762e5b1f9a54cd33c8c8b3b1b5b902bff",
+      "page_count": 4,
+      "candidate_count": 7,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "AUT-01",
+      "language": "fr",
+      "sha256": "66bcd2c30b33c2c85fd2ca152c28a019a0b8803a96b137d8eb227e2b75578d1e",
+      "page_count": 4,
+      "candidate_count": 4,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "AUT-01X",
+      "language": "en",
+      "sha256": "1db04bb4cac0f74353288946004dafdbe84b28ec83d62df7890f5cd7b512beda",
+      "page_count": 3,
+      "candidate_count": 4,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "AUT-01X",
+      "language": "fr",
+      "sha256": "dc326f1f0348bcc4e4fc521114f474ad6cfa0ea3677e44d3fc1554005633916c",
+      "page_count": 3,
+      "candidate_count": 4,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B200",
+      "language": "en",
+      "sha256": "401db35354ceedd6d76d5a9f6ebb7abf6f32ba44c9437954d810e23ea891f45b",
+      "page_count": 5,
+      "candidate_count": 35,
+      "identifier_cell_suggestion_count": 6
+    },
+    {
+      "form_id": "B200",
+      "language": "fr",
+      "sha256": "e27a8f0af004a71fcee2c2b950c83dd9cb95f037b3343ff90132fa76d23e7a5c",
+      "page_count": 5,
+      "candidate_count": 35,
+      "identifier_cell_suggestion_count": 6
+    },
+    {
+      "form_id": "B241",
+      "language": "en",
+      "sha256": "451e7601e49cd0d573c3e3c93eda711b7129a113eb33cab50cb5b3794d16a33c",
+      "page_count": 2,
+      "candidate_count": 16,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B241",
+      "language": "fr",
+      "sha256": "35472390e3d5d822481668d34e0dbb5138d8a1af328aa443fa8c4796f19181f0",
+      "page_count": 2,
+      "candidate_count": 16,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B243",
+      "language": "en",
+      "sha256": "8d38e6fb208bc1ce7800a1a11b01452d6a6cc4d70dabaf3fb9d96fa44b99a5a6",
+      "page_count": 3,
+      "candidate_count": 53,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B243",
+      "language": "fr",
+      "sha256": "29f15db12f0d34aa487ebadf66aada7a16f82523d5729a5c4cf0fb7dd4d0f4a9",
+      "page_count": 3,
+      "candidate_count": 51,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B248",
+      "language": "en",
+      "sha256": "f8dca3c648a3ad1a343950a2f75eb4405b191036ca0863f972fc8285f3fd164d",
+      "page_count": 2,
+      "candidate_count": 62,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B248",
+      "language": "fr",
+      "sha256": "b7e33b0f05fa591676b6df3ced38d4377259d748dfaf3a4b0ce7821c337a7552",
+      "page_count": 2,
+      "candidate_count": 59,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B249",
+      "language": "en",
+      "sha256": "74e2113762b2a1f13df49c57a595954fe87e51a05295a79b208dbf0886a96653",
+      "page_count": 2,
+      "candidate_count": 18,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B249",
+      "language": "fr",
+      "sha256": "edec206f343d42160736b7cf673b52b88c7985587c6fb09221fd5d08edcbc982",
+      "page_count": 2,
+      "candidate_count": 17,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B254",
+      "language": "en",
+      "sha256": "4386ac5519809498a28218af64723887ca146f0c5d3c5bc2e0d612dd0fb80f81",
+      "page_count": 3,
+      "candidate_count": 41,
+      "identifier_cell_suggestion_count": 1
+    },
+    {
+      "form_id": "B254",
+      "language": "fr",
+      "sha256": "e5e72e71d589968fe4269ac9920bae70214448296e8bba2a2c42b46181e7a73a",
+      "page_count": 3,
+      "candidate_count": 41,
+      "identifier_cell_suggestion_count": 1
+    },
+    {
+      "form_id": "B256",
+      "language": "en",
+      "sha256": "68eb7a22b340a2d929033d6c39397dc1bd27673a4edced40003d8eba3c952514",
+      "page_count": 3,
+      "candidate_count": 118,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B256",
+      "language": "fr",
+      "sha256": "2d17d11b2b5c075c0ffef56cccc25327ab1d4c771a23eb386afab2c522d1dbc4",
+      "page_count": 3,
+      "candidate_count": 119,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B261",
+      "language": "en",
+      "sha256": "02b6b82bfbe7da4e0fb4465c418c9eefe67a0777bb3ece1c45d1e525491e27d1",
+      "page_count": 2,
+      "candidate_count": 29,
+      "identifier_cell_suggestion_count": 3
+    },
+    {
+      "form_id": "B261",
+      "language": "fr",
+      "sha256": "4157c5234da368b566613bcfb74f345c2835460fc930eabeb2c7f1967fcfd4cf",
+      "page_count": 2,
+      "candidate_count": 26,
+      "identifier_cell_suggestion_count": 3
+    },
+    {
+      "form_id": "B262",
+      "language": "en",
+      "sha256": "8c8d1a8a601fe65fa230a8f994480e12db82b3919e09b83ae9dd8b7686a27656",
+      "page_count": 6,
+      "candidate_count": 256,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B262",
+      "language": "fr",
+      "sha256": "faba76e920d8c091a6f1c87a5aec46fba261ad5ccfd916f66de4c61980e4a8d9",
+      "page_count": 6,
+      "candidate_count": 256,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B263",
+      "language": "en",
+      "sha256": "06777065e482d5e2f5b39939de8fa74e7895c48867e4e6233adde8a5dcf199d8",
+      "page_count": 5,
+      "candidate_count": 206,
+      "identifier_cell_suggestion_count": 5
+    },
+    {
+      "form_id": "B263",
+      "language": "fr",
+      "sha256": "c1a9cca3de47f161e03c9de1adfa95378d7f8c3f38d736e79bffd858a651eaa6",
+      "page_count": 5,
+      "candidate_count": 206,
+      "identifier_cell_suggestion_count": 5
+    },
+    {
+      "form_id": "B264",
+      "language": "en",
+      "sha256": "da9f4e82f1eaa3061c86094e353a93332c70699435aba9a871b7fe001ae289ca",
+      "page_count": 1,
+      "candidate_count": 49,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B264",
+      "language": "fr",
+      "sha256": "cd7df336feb3479cb92347416cc5ff9f07c56490aa14ff027892956de821fd45",
+      "page_count": 1,
+      "candidate_count": 69,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B265",
+      "language": "en",
+      "sha256": "819f0c3c73a3e2aa784f67cd1c9290022925309b4bf6b20741e304f5e742dfed",
+      "page_count": 3,
+      "candidate_count": 86,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B265",
+      "language": "fr",
+      "sha256": "ab43ea607df0d020a5bf6c111df051a94a337f62054d79f88f0d5bdf1819ca76",
+      "page_count": 3,
+      "candidate_count": 89,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B266",
+      "language": "en",
+      "sha256": "ffc61499c9a85846de7644cc76b40f9b69399dc1b45f1ccf7d8905cca7992fd2",
+      "page_count": 3,
+      "candidate_count": 62,
+      "identifier_cell_suggestion_count": 3
+    },
+    {
+      "form_id": "B266",
+      "language": "fr",
+      "sha256": "9ed6d7bc84fe7d395e5a33591655b67be56c6118dd499b3d216947a5970b07e4",
+      "page_count": 3,
+      "candidate_count": 63,
+      "identifier_cell_suggestion_count": 3
+    },
+    {
+      "form_id": "B267",
+      "language": "en",
+      "sha256": "3b03ed166ccf34520ffb4843771634e7c8cf7d3f8d4c2abaecc1c4936e85df91",
+      "page_count": 3,
+      "candidate_count": 141,
+      "identifier_cell_suggestion_count": 16
+    },
+    {
+      "form_id": "B267",
+      "language": "fr",
+      "sha256": "b8b5b5cabf98f741fcc2b61e0b5863a5e9e3dc8ad2b8d09ece7d27001a09c797",
+      "page_count": 3,
+      "candidate_count": 141,
+      "identifier_cell_suggestion_count": 16
+    },
+    {
+      "form_id": "B268",
+      "language": "en",
+      "sha256": "f089722f9400b4543f1219dfdbe09ab5c6e670c03aa5dc17a5e208213de9f407",
+      "page_count": 4,
+      "candidate_count": 45,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B268",
+      "language": "fr",
+      "sha256": "794275c64e2ceffc3dc160e7cbd38f4d38c8b5274de9b688f78177cf94750e8c",
+      "page_count": 4,
+      "candidate_count": 43,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B269",
+      "language": "en",
+      "sha256": "839c6c756eaecebf5358c91bbb9380e5635fe0f34f6f48c6c20e26772671dd6b",
+      "page_count": 3,
+      "candidate_count": 8,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B269",
+      "language": "fr",
+      "sha256": "53beb3cbe53b2e21aa5c3149e1452d7e0212a83da7fcfe3e39d88af3b977236c",
+      "page_count": 3,
+      "candidate_count": 8,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B270",
+      "language": "en",
+      "sha256": "bcc2bf592b92b4797e642779ffed7e6200379c3f95ac6788ca034525e73bcf9a",
+      "page_count": 3,
+      "candidate_count": 42,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B270",
+      "language": "fr",
+      "sha256": "2c5eb9f66e617a8377c4ad5d6794601b66d7d186d06da5270d630d0500419f3c",
+      "page_count": 3,
+      "candidate_count": 45,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B271",
+      "language": "en",
+      "sha256": "177eaa7a8fae351b91f00ff69b55c96c1e4b00e466ad8bac15227aa0c4d99d65",
+      "page_count": 1,
+      "candidate_count": 12,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B271",
+      "language": "fr",
+      "sha256": "8fe51c8084df3365b5c0aa1b64efe784c373987dad9137aabb85991520740af1",
+      "page_count": 1,
+      "candidate_count": 17,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B273",
+      "language": "en",
+      "sha256": "0089798b29dfd4065c492cd88c5e47ba6ec62798f226acbbe54ace3e9c41691f",
+      "page_count": 2,
+      "candidate_count": 18,
+      "identifier_cell_suggestion_count": 2
+    },
+    {
+      "form_id": "B273",
+      "language": "fr",
+      "sha256": "63d9dd1dc1b96b8ffccfd1f00c2be3b72b4dbdf629c82274fad761e548a9bb99",
+      "page_count": 2,
+      "candidate_count": 19,
+      "identifier_cell_suggestion_count": 2
+    },
+    {
+      "form_id": "B274",
+      "language": "en",
+      "sha256": "0db6d22f3e0943826aa7e4fa023f5b346b1fc2642e175722ed6f8aa808ced875",
+      "page_count": 1,
+      "candidate_count": 5,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B274",
+      "language": "fr",
+      "sha256": "60bcc619f7e3ebc63c238d26f3badc4ede96d2433ecee53abe6d7ab4d2125962",
+      "page_count": 1,
+      "candidate_count": 5,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B284",
+      "language": "en",
+      "sha256": "aa233dc52d298565f473ea043c28f99150a6f7481e71a6261513d918ec6c97c3",
+      "page_count": 2,
+      "candidate_count": 36,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B284",
+      "language": "fr",
+      "sha256": "62ae4bab791efa580990448d903639c07acb11eec80200a4ec86306208aea57b",
+      "page_count": 2,
+      "candidate_count": 36,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B285",
+      "language": "en",
+      "sha256": "b2e9871fc23aaec351217d71722c403ead0e8652db521506a3f055edb84f9c2c",
+      "page_count": 3,
+      "candidate_count": 48,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B285",
+      "language": "fr",
+      "sha256": "8b875c1d7199c4854c9e0038423da6a1f95ce8a89a53b301a5b0319111309388",
+      "page_count": 3,
+      "candidate_count": 47,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B300",
+      "language": "en",
+      "sha256": "5ec823540c140f04206ec95c9049c993b1a91334e7067a3ebd46bd2bda0871c1",
+      "page_count": 13,
+      "candidate_count": 474,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B300",
+      "language": "fr",
+      "sha256": "c15c2006e884eeadaa1e66e1fd3e15c7d7518fae0c870683934ef03bdec02a4b",
+      "page_count": 13,
+      "candidate_count": 478,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B301",
+      "language": "en",
+      "sha256": "5bbf90a7d43345f073827e31500d461d1b7808485983e93ed3544b07990cb60d",
+      "page_count": 4,
+      "candidate_count": 127,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B301",
+      "language": "fr",
+      "sha256": "69f028f68bf47b9302bd28d6b9d634f411079ab1702d77edb00f0338276596d5",
+      "page_count": 4,
+      "candidate_count": 125,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B400",
+      "language": "en",
+      "sha256": "5d59d1a38f4ceda15ed87068733835fe601af36b1051d251591095fbd880a121",
+      "page_count": 4,
+      "candidate_count": 19,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B400",
+      "language": "fr",
+      "sha256": "3ee2ddc8e8a4e7ebfe17174e27c0d9230ba615a01bcfbaad6b5808e108ab250b",
+      "page_count": 4,
+      "candidate_count": 18,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B400-1",
+      "language": "en",
+      "sha256": "e62f2133887a53f68109469bd71ce0c9c4dabab58595635edd77c4f22467ac24",
+      "page_count": 3,
+      "candidate_count": 14,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B400-1",
+      "language": "fr",
+      "sha256": "14c5f2aa484de6ee7023eddb7faa0c366a73d1620960ea216b1e15123ad8f6cd",
+      "page_count": 3,
+      "candidate_count": 13,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B400-10",
+      "language": "en",
+      "sha256": "0a181ec950b2c7d5585d9ab8ef249e2550d2aff554635f2137d888648476e699",
+      "page_count": 3,
+      "candidate_count": 19,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B400-10",
+      "language": "fr",
+      "sha256": "efddb6e1e695b2aa3cf69b4657d9235d9281679b33a187357863d673362c74b1",
+      "page_count": 3,
+      "candidate_count": 19,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B400-11",
+      "language": "en",
+      "sha256": "95437270e059c52e69428b0d671d5b90c73d79b8cfe7cece6762d7daf7ff1d1e",
+      "page_count": 3,
+      "candidate_count": 13,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B400-11",
+      "language": "fr",
+      "sha256": "f88bf7a758701e6849c4c69cbe156f8196ee860d7013c6521a3f074dafd715b3",
+      "page_count": 3,
+      "candidate_count": 13,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B400-12",
+      "language": "en",
+      "sha256": "83d92e389427b235212a92467d9c9662e2d43625bd23b13958ebf485c8f7a7ea",
+      "page_count": 2,
+      "candidate_count": 11,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B400-12",
+      "language": "fr",
+      "sha256": "dfeb5fc7b0d6f83fe5239eee83da9c0266b7fc00aabb5bc4131dfef0ddc03f3b",
+      "page_count": 2,
+      "candidate_count": 11,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B400-2",
+      "language": "en",
+      "sha256": "1186a17262987450d7dcb0868963923f823a81decf2ec72e709afb561427c453",
+      "page_count": 2,
+      "candidate_count": 11,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B400-2",
+      "language": "fr",
+      "sha256": "6fae2d4f910e29b27ceacd497dd2eccd53cd18aa78b844476465465870ff1d90",
+      "page_count": 2,
+      "candidate_count": 11,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B400-3",
+      "language": "en",
+      "sha256": "6f0f054e65027f7ffe211d9346f4451cdd4c480b3fde72a61e8b677635e89353",
+      "page_count": 2,
+      "candidate_count": 16,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B400-3",
+      "language": "fr",
+      "sha256": "8ca95f1ee3387a3cf9f0ba87597d82d99217916008fcc9fe95edc6dd5ec90fb2",
+      "page_count": 2,
+      "candidate_count": 16,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B400-4",
+      "language": "en",
+      "sha256": "3040eb651af2faf46bd65040ff4ac5e3912aba3f9e3ed9d388aefa5cf907307e",
+      "page_count": 2,
+      "candidate_count": 16,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B400-4",
+      "language": "fr",
+      "sha256": "a15b135ab9ec31bf4d300f475c33c7d025ba3008ed9828e734b2f202fa5a4123",
+      "page_count": 2,
+      "candidate_count": 15,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B400-5",
+      "language": "en",
+      "sha256": "deb933e298d5c56638ce3c8d76e7f9665c0c7ca6f7f0125a62839e19062411de",
+      "page_count": 1,
+      "candidate_count": 5,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B400-5",
+      "language": "fr",
+      "sha256": "3c6ec2d40fb77f6cc5cce7a65d7ece90b8ed52fd911028790f8bf63191460c3b",
+      "page_count": 2,
+      "candidate_count": 5,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B400-6",
+      "language": "en",
+      "sha256": "11fc6b9ab16c7508ee183c0a529c2affc757c5d82298aeb4d243b00f1d8c1ecd",
+      "page_count": 2,
+      "candidate_count": 16,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "B400-6",
+      "language": "fr",
+      "sha256": "5526c9682ca311f95c77dce3d0ad8a099984ae395faffa3ffa0324ecfa035036",
+      "page_count": 2,
+      "candidate_count": 16,
+      "identifier_cell_suggestion_count": 0
+    }
+  ]
+}

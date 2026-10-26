@@ -1,0 +1,32 @@
+{
+  "schema_version": "1",
+  "form_id": "T4E",
+  "edition": "T4E-2026",
+  "role": "supporting_input",
+  "languages": {
+    "en": {
+      "title": "Statement of Employment Insurance and Other Benefits",
+      "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t4e.html",
+      "landing_sha256": "29efbca075b97cb80bbb8cbbd62d950526bf43e1a8c087850dc6d60d7fbc16c5",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4e/t4e-fill-26e.pdf",
+      "pdf_sha256": "aaa102d8d3acc446047adf93372685b7c7104ab63084135033a57906a768b1f4",
+      "pdf_path": "data/sources/t1-inputs/t4e/en/t4e-fill-26e.pdf",
+      "landing_snapshot_path": "data/sources/t1-inputs/t4e/en/landing.html",
+      "purpose_candidate": "Information slip for employers to report payments made to employees of employment insurance and other benefits.",
+      "purpose_method": "meta_description",
+      "landing_title_candidate": "T4E Statement of Employment Insurance and Other Benefits"
+    },
+    "fr": {
+      "title": "État des prestations d'assurance-emploi et autres prestations",
+      "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t4e.html",
+      "landing_sha256": "9ba9c906f53a573d303aad6aa2223adfdbfae5a5f351b570a84df9966cf76d33",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4e/t4e-fill-26f.pdf",
+      "pdf_sha256": "62de84a10bdddc94ae1f223831b9592b7c0143ea217f59cc0d23efde24b8a661",
+      "pdf_path": "data/sources/t1-inputs/t4e/fr/t4e-fill-26f.pdf",
+      "landing_snapshot_path": "data/sources/t1-inputs/t4e/fr/landing.html",
+      "purpose_candidate": "Feuillet de renseignements pour des employeurs qui doivent déclarer des renseignements sur des prestations d'assurance emploi versées aux employés.",
+      "purpose_method": "meta_description",
+      "landing_title_candidate": "T4E État des prestations d'assurance-emploi et autres prestations"
+    }
+  }
+}

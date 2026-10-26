@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH17-CRA-t2sch17-fill-22",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH17",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch17.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/8c6dcb40fd46d35fb98a1b9cfcad700af4273aba35115cd7051654cd3385b5f2.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "8c6dcb40fd46d35fb98a1b9cfcad700af4273aba35115cd7051654cd3385b5f2",
+      "source_text": "T2SCH17 Déductions pour caisses de crédit",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch17.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/8c6dcb40fd46d35fb98a1b9cfcad700af4273aba35115cd7051654cd3385b5f2.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "8c6dcb40fd46d35fb98a1b9cfcad700af4273aba35115cd7051654cd3385b5f2",
+      "source_text": "Une caisse de crédit utilise cette annexe pour calculer des déductions pour les paiements d'intérêts supplémentaires et les paiements faits conformément à des répartitions proportionnelles à l'importance des emprunts.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch17.html"
+    }
+  ],
+  "purpose": "Une caisse de crédit utilise cette annexe pour calculer des déductions pour les paiements d'intérêts supplémentaires et les paiements faits conformément à des répartitions proportionnelles à l'importance des emprunts.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch17-fill-22f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2021 – PDF à remplir (t2sch17-fill-21f.pdf) 2020 – PDF à remplir (t2sch17-fill-20f.pdf) 2019 – PDF à remplir (t2sch17-fill-19f.pdf) 2018 – PDF à remplir (t2sch17-fill-18f.pdf) 2016 – PDF à remplir (t2sch17-fill-16f.pdf) 2015 – PDF à remplir (t2sch17-fill-15f.pdf) 2013 – PDF à remplir (t2sch17-fill-13f.pdf) 2012 – PDF à remplir (t2sch17-fill-12f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch17-fill-22f.pdf)",
+  "role": "schedule",
+  "sha256": "a1bc6e4d712c8751e18fe2882a2099e66d76d86d7b684c04c99b82ed9dc3f766",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch17/t2sch17-fill-22f.pdf",
+  "title": "T2SCH17 Déductions pour caisses de crédit"
+}

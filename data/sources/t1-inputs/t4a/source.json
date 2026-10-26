@@ -1,0 +1,30 @@
+{
+  "schema_version": "1",
+  "form_id": "T4A",
+  "edition": "T4A-2025",
+  "role": "supporting_input",
+  "languages": {
+    "en": {
+      "title": "Statement of Pension, Retirement, Annuity, and Other Income",
+      "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t4a.html",
+      "landing_sha256": "ba3fd9ebc3cf911e63ce8780bfe285ff87064d4b7929604f3aadbc0a5142b569",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4a/t4a-fill-25e.pdf",
+      "pdf_sha256": "7b534d9989ac9acd5f361d500876c3e5ddb70b26fd1d74cf9ba26465cd1e6628",
+      "pdf_path": "data/sources/t1-inputs/t4a/en/t4a-fill-25e.pdf",
+      "landing_snapshot_path": "data/sources/t1-inputs/t4a/en/landing.html",
+      "purpose_candidate": "A T4A slip identifies amounts paid during the calendar year for certain types of income from many different sources including self-employed commissions and RESP educational assistance payments.",
+      "purpose_method": "meta_description"
+    },
+    "fr": {
+      "title": "État du revenu de pension, de retraite, de rente ou d'autres sources",
+      "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t4a.html",
+      "landing_sha256": "e639d59a71c497db3617103702687c0775e4fd0b5160e5467ac2af2e16da73c2",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4a/t4a-fill-25f.pdf",
+      "pdf_sha256": "c94c55cee5e14b0572258ca2e8242f829c682b0730075118d523c6d12da806a7",
+      "pdf_path": "data/sources/t1-inputs/t4a/fr/t4a-fill-25f.pdf",
+      "landing_snapshot_path": "data/sources/t1-inputs/t4a/fr/landing.html",
+      "purpose_candidate": "Un feuillet T4A indique les montants payés au cours de l'année civile pour certains types de revenus provenant de nombreuses sources différentes, y compris les commissions versées aux travailleurs autonomes et les paiements d'aide aux études d'un REEE.",
+      "purpose_method": "meta_description"
+    }
+  }
+}

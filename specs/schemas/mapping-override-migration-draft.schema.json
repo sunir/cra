@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cra-forms.local/schemas/mapping-override-migration-draft.schema.json",
+  "title": "Review-only CRA mapping override migration draft",
+  "type": "object",
+  "required": ["contract_version", "operation", "status", "source", "target", "suggestions", "summary", "promotion_status"],
+  "properties": {
+    "contract_version": {"const": "1"},
+    "operation": {"const": "draft_mapping_override_migration"},
+    "status": {"enum": ["review_required", "no_prior_overrides"]},
+    "source": {"$ref": "#/$defs/artifact"},
+    "target": {"$ref": "#/$defs/artifact"},
+    "suggestions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source_template_path", "source_revision", "match_status", "target_raw_field_fingerprint", "review_status"],
+        "properties": {
+          "source_template_path": {"type": "string", "minLength": 1},
+          "source_revision": {"type": "integer", "minimum": 1},
+          "match_status": {"enum": ["exact_raw_field_match", "raw_field_changed", "path_missing"]},
+          "target_raw_field_fingerprint": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+          "review_status": {"const": "review_required"},
+          "proposed_override": {"$ref": "#/$defs/override"}
+        },
+        "allOf": [
+          {
+            "if": {"properties": {"match_status": {"const": "exact_raw_field_match"}}, "required": ["match_status"]},
+            "then": {"required": ["proposed_override"]},
+            "else": {"not": {"required": ["proposed_override"]}}
+          }
+        ],
+        "additionalProperties": false
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["prior_override_count", "exact_raw_field_match_count", "manual_review_count"],
+      "properties": {
+        "prior_override_count": {"type": "integer", "minimum": 0},
+        "exact_raw_field_match_count": {"type": "integer", "minimum": 0},
+        "manual_review_count": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "promotion_status": {"const": "not_approved"}
+  },
+  "$defs": {
+    "artifact": {
+      "type": "object",
+      "required": ["sha256", "language", "form_id", "edition_id"],
+      "properties": {
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "language": {"enum": ["en", "fr"]},
+        "form_id": {"type": "string", "minLength": 1},
+        "edition_id": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "override": {
+      "type": "object",
+      "required": ["template_path", "identifier_kind", "printed_identifier", "reviewer", "rationale"],
+      "properties": {
+        "template_path": {"type": "string", "minLength": 1},
+        "identifier_kind": {"enum": ["line", "box", "amount_code", "column_total", "other"]},
+        "printed_identifier": {"type": "string", "minLength": 1},
+        "reviewer": {"type": "string", "minLength": 1},
+        "rationale": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

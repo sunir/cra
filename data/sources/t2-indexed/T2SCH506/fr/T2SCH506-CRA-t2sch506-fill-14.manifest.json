@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH506-CRA-t2sch506-fill-14",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH506",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch506.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/1e52c2f16cd57027e90d02ff45e4086b8f06449f9058f4750279c14296e92c30.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "1e52c2f16cd57027e90d02ff45e4086b8f06449f9058f4750279c14296e92c30",
+      "source_text": "T2SCH506 Débits et crédits d'impôt transitoires de l'Ontario",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch506.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/1e52c2f16cd57027e90d02ff45e4086b8f06449f9058f4750279c14296e92c30.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "1e52c2f16cd57027e90d02ff45e4086b8f06449f9058f4750279c14296e92c30",
+      "source_text": "Une annexe à l'usage d'une société déterminée assujettie au débit d'impôt transitoire de l'Ontario ou qui demande le crédit d'impôt transitoire de l'Ontario.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch506.html"
+    }
+  ],
+  "purpose": "Une annexe à l'usage d'une société déterminée assujettie au débit d'impôt transitoire de l'Ontario ou qui demande le crédit d'impôt transitoire de l'Ontario.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch506-fill-14f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2011 – PDF à remplir (t2sch506-fill-11f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch506-fill-14f.pdf)",
+  "role": "schedule",
+  "sha256": "7b9d93aadba50fee3d174d1fe5081bcf765a80f521ada0528bfe674cac428426",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch506/t2sch506-fill-14f.pdf",
+  "title": "T2SCH506 Débits et crédits d'impôt transitoires de l'Ontario"
+}

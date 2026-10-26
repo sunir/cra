@@ -1,0 +1,130 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH49-CRA-t2sch49-fill-26",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH49",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch49.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/cc24fd2afb6c5db2f0661040b77aaf134f6b9395792a43e17800ffbde28482dc.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "cc24fd2afb6c5db2f0661040b77aaf134f6b9395792a43e17800ffbde28482dc",
+      "source_text": "T2SCH49 Agreement Among Associated Canadian-Controlled Private Corporations to Allocate the Expenditure Limit",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch49.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/cc24fd2afb6c5db2f0661040b77aaf134f6b9395792a43e17800ffbde28482dc.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "cc24fd2afb6c5db2f0661040b77aaf134f6b9395792a43e17800ffbde28482dc",
+      "source_text": "Schedule to allocate the annual expenditure limit among associated Canadian-controlled private corporations in order to calculate the investment tax credit eligible for the 35% rate on qualifying scientific research and experim. development expenditures.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch49.html"
+    }
+  ],
+  "purpose": "Schedule to allocate the annual expenditure limit among associated Canadian-controlled private corporations in order to calculate the investment tax credit eligible for the 35% rate on qualifying scientific research and experim. development expenditures.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t2sch49-fill-26e.pdf) Previous years: Accessible Fillable PDFs This form is also available for the years listed below: 2019 – Fillable PDF (t2sch49-fill-19e.pdf) 2013 – Fillable PDF (t2sch49-fill-13e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t2sch49-fill-26e.pdf)",
+  "role": "schedule",
+  "sha256": "4530c89ed8024964e5d9d7b12926399a0dd56e58ad597d9046998ec54182639a",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch49/t2sch49-fill-26e.pdf",
+  "title": "T2SCH49 Agreement Among Associated Canadian-Controlled Private Corporations to Allocate the Expenditure Limit",
+  "xfa_field_mappings": [
+    {
+      "template_path": "form1.Page1.Allocating_Sub.Amnt_495_sf.Amount_495",
+      "value_type": "decimal",
+      "input_type": "decimal",
+      "control_type": "numericEdit",
+      "format_picture": "num{s z,zzz,zzz,zz9}",
+      "accessible_label": "Line 495. Amount A.",
+      "pdf_template_path": "form1.Page1.Allocating_Sub.Amnt_495_sf.Amount_495",
+      "pdf_field_type": "/Tx",
+      "identifier_kind": "line",
+      "printed_identifier": "495",
+      "occurrence": 0,
+      "binding_mode": "acroform_only",
+      "description": "Line 495. Amount A."
+    }
+  ],
+  "mapping_review_evidence": {
+    "reviewer": "codex-source-evidence-review-2026-10-22",
+    "source_sha256": "4530c89ed8024964e5d9d7b12926399a0dd56e58ad597d9046998ec54182639a",
+    "approved_mapping_count": 1,
+    "excluded_candidate_count": 0,
+    "status": "reviewed",
+    "approved_repeated_checkbox_group_count": 1
+  },
+  "xfa_repeated_checkbox_group_mappings": [
+    {
+      "template_path": "form1.Page1.Allocating_Sub.RadioButtonGroup_075.Option1",
+      "identifier_kind": "line",
+      "printed_identifier": "075",
+      "occurrence": 0,
+      "value_type": "enum",
+      "binding_mode": "acroform_only",
+      "native_choice_mode": "acroform_radio_group",
+      "accessible_label": "Line 075. Is this an amended agreement for the above-noted calendar year that is intended to replace an agreement previously filed by any of the associated corporations listed below?",
+      "description": "Line 075. Is this an amended agreement for the above-noted calendar year that is intended to replace an agreement previously filed by any of the associated corporations listed below?",
+      "options": [
+        {
+          "option_index": 0,
+          "option_value": "1",
+          "option_label": "Yes",
+          "xfa_on_value": "1",
+          "xfa_off_value": null,
+          "xfa_template_path": "form1.Page1.Allocating_Sub.RadioButtonGroup_075.Option1",
+          "xfa_accessible_label": "Line 075. Is this an amended agreement for the above-noted calendar year that is intended to replace an agreement previously filed by any of the associated corporations listed below? Yes.",
+          "pdf_field_path": "form1[0].Page1[0].Allocating_Sub[0].RadioButtonGroup_075[0]",
+          "pdf_widget_index": 3,
+          "pdf_export_value": "0"
+        },
+        {
+          "option_index": 1,
+          "option_value": "2",
+          "option_label": "No",
+          "xfa_on_value": "2",
+          "xfa_off_value": null,
+          "xfa_template_path": "form1.Page1.Allocating_Sub.RadioButtonGroup_075.Option2",
+          "xfa_accessible_label": "Line 075. Is this an amended agreement for the above-noted calendar year that is intended to replace an agreement previously filed by any of the associated corporations listed below? No.",
+          "pdf_field_path": "form1[0].Page1[0].Allocating_Sub[0].RadioButtonGroup_075[0]",
+          "pdf_widget_index": 4,
+          "pdf_export_value": "1"
+        }
+      ]
+    }
+  ],
+  "capability_scope": {
+    "scope_id": "T2SCH49-T2SCH49-CRA-t2sch49-fill-26-reviewed-tax-fields-v1",
+    "verification_mode": "catalog-evidence-v1",
+    "reviewer": "codex-source-evidence-review-2026-10-23",
+    "semantic_field_count": 25,
+    "writable_field_count": 24,
+    "read_only_field_count": 1,
+    "normalized_widget_count": 26,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 5,
+    "unresolved_xfa_field_count": 5,
+    "excluded_pdf_widget_status": "catalogued_non_tax_control",
+    "excluded_widget_reasons": [
+      "action_button_not_tax_data",
+      "informational_note_button_not_tax_data"
+    ],
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_EN",
+      "form1.Page1.Allocating_Sub.Tbl1.Tbl1_Footer.Note3",
+      "form1.Page1.Allocating_Sub.Tbl1.Tbl1_Footer.Note4",
+      "form1.Page1.Allocating_Sub.Tbl1.Tbl1_Header.Note1",
+      "form1.Page1.Allocating_Sub.Tbl1.Tbl1_Header.Note2"
+    ],
+    "verification": {
+      "runtime_roundtrip": "tests/test_t2_schedule49_reviewed_field.py::test_t2_schedule49_all_mapped_fields_roundtrip",
+      "cli_smoke": "tools/smoke-test-sample-forms.sh",
+      "pdfjs_render": "tests/test_pdfjs_render.py::test_reviewed_t2_schedule49_all_writable_fields_render_bilingually"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH306-CRA-t2sch306-fill-09",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH306",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch306.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/fa5078bd7f0c23545fd56dbc66b6a2f3cc3d7888859277b0ba9af9675b61992c.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "fa5078bd7f0c23545fd56dbc66b6a2f3cc3d7888859277b0ba9af9675b61992c",
+      "source_text": "T2SCH306 Newfoundland and Labrador Capital Tax on Financial Institutions - Agreement among related corporations",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch306.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/fa5078bd7f0c23545fd56dbc66b6a2f3cc3d7888859277b0ba9af9675b61992c.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "fa5078bd7f0c23545fd56dbc66b6a2f3cc3d7888859277b0ba9af9675b61992c",
+      "source_text": "For use by members of a related group of corporations to allocate the capital deduction of $5,000,000 among the members of the related group.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch306.html"
+    }
+  ],
+  "purpose": "For use by members of a related group of corporations to allocate the capital deduction of $5,000,000 among the members of the related group.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t2sch306-fill-09e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t2sch306-fill-09e.pdf)",
+  "role": "schedule",
+  "sha256": "22af93a8351e293398ac2927f8cd116a0947629ab581a13f87942c22675fb686",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch306/t2sch306-fill-09e.pdf",
+  "title": "T2SCH306 Newfoundland and Labrador Capital Tax on Financial Institutions - Agreement among related corporations"
+}

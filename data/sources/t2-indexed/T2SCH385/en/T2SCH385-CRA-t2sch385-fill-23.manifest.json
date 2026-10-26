@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH385-CRA-t2sch385-fill-23",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH385",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch385.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/7ba20f68a42095ed64e1696fc5283c7f9350c79034c14a9017948609055a2333.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "7ba20f68a42095ed64e1696fc5283c7f9350c79034c14a9017948609055a2333",
+      "source_text": "T2SCH385 Manitoba Odour-Control Tax Credit",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch385.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/7ba20f68a42095ed64e1696fc5283c7f9350c79034c14a9017948609055a2333.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "7ba20f68a42095ed64e1696fc5283c7f9350c79034c14a9017948609055a2333",
+      "source_text": "You can claim a Manitoba odour-control tax credit if the corporation has a permanent establishment in Manitoba and has made eligible expenditures in the current tax year.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch385.html"
+    }
+  ],
+  "purpose": "You can claim a Manitoba odour-control tax credit if the corporation has a permanent establishment in Manitoba and has made eligible expenditures in the current tax year.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t2sch385-fill-23e.pdf) Previous years: Accessible Fillable PDFs This form is also available for the years listed below: 2017 – Fillable PDF (t2sch385-fill-17e.pdf) 2014 – Fillable PDF (t2sch385-fill-14e.pdf) 2013 – Fillable PDF (t2sch385-fill-13e.pdf) 2012 – Fillable PDF (t2sch385-fill-12e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t2sch385-fill-23e.pdf)",
+  "role": "schedule",
+  "sha256": "6faf8cf8eb2e371494c40efc6126b5fc17adccfb9dfb2ccf6a7c525959330829",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch385/t2sch385-fill-23e.pdf",
+  "title": "T2SCH385 Manitoba Odour-Control Tax Credit"
+}

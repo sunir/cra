@@ -1,0 +1,30 @@
+{
+  "schema_version": "1",
+  "form_id": "T5",
+  "edition": "T5-2025",
+  "role": "supporting_input",
+  "languages": {
+    "en": {
+      "title": "T5 Statement of Investment Income",
+      "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t5.html",
+      "landing_sha256": "bc7b3520f4b00ef5b5c529ccb59b19fcb51eb5d2e724c243514a655e9ff4ecdc",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t5/t5-fill-25e.pdf",
+      "pdf_sha256": "ebf9daa8278e8954a2f4d499583a927f236dca28457798e9aaa76145ef8e75c0",
+      "pdf_path": "data/sources/t5/t5-fill-25e.pdf",
+      "landing_snapshot_path": "data/sources/t1-inputs/t5/en/landing.html",
+      "purpose_candidate": "T5 information slip for filers to report certain investment income paid to a resident of Canada or to a nominee or agent for a person resident in Canada.",
+      "purpose_method": "meta_description"
+    },
+    "fr": {
+      "title": "T5 État des revenus de placements",
+      "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t5.html",
+      "landing_sha256": "27e2ff353e735461fada60b5b9b88b0bb03e1b7387fb334cfc655446657ff76d",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t5/t5-fill-25f.pdf",
+      "pdf_sha256": "1124cae11d3057a9b97d17f5115bf857a9695deb55f237fc722d9030d8dc9174",
+      "pdf_path": "data/sources/t5/t5-fill-25f.pdf",
+      "landing_snapshot_path": "data/sources/t1-inputs/t5/fr/landing.html",
+      "purpose_candidate": "Feuillet de renseignements t5, pour les déclarants de certains revenus de placements payés à un résident du Canada ou à un mandataire ou un agent d'une personne résidant au Canada.",
+      "purpose_method": "meta_description"
+    }
+  }
+}

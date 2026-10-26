@@ -1,0 +1,38 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH525-CRA-t2sch525-fill-17",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH525",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch525.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/e7d5b16ac5a0e65ab74d27397b623cff0cb539d4193f27df34577b382d16ae95.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "e7d5b16ac5a0e65ab74d27397b623cff0cb539d4193f27df34577b382d16ae95",
+      "source_text": "T2SCH525 Crédit d'impôt de l'Ontario pour contributions politiques",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch525.html"
+    },
+    {
+      "metadata_key": "purpose",
+      "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch525/t2sch525-fill-17f.pdf",
+      "source_sha256": "8b2d714e11e35a86b778267249fe5b40fa56d58a7a907e709e58ca77284ab8f1",
+      "source_text": "Utilisez cette annexe si vous êtes une société et que vous voulez : – calculer un crédit d'impôt de l'Ontario pour contributions politiques (CIOCP) selon l'article 53.2 de la Loi de 2007 sur les impôts (Ontario). – demander un CIOCP pour des contributions admissibles versées dans l'année d'imposition et avant le 1er janvier 2017, ou pour des contributions admissibles inutilisées reportées d'une des 20 années d'imposition précédentes afin de réduire l'impôt à payer sur le revenu des sociétés de l'Ontario.",
+      "extraction_method": "pdf-first-page-purpose-bullet-v1",
+      "artifact_path": "data/sources/t2-indexed/T2SCH525/fr/T2SCH525-CRA-t2sch525-fill-17.pdf",
+      "review_status": "source_text_candidate"
+    }
+  ],
+  "purpose": "Utilisez cette annexe si vous êtes une société et que vous voulez : – calculer un crédit d'impôt de l'Ontario pour contributions politiques (CIOCP) selon l'article 53.2 de la Loi de 2007 sur les impôts (Ontario). – demander un CIOCP pour des contributions admissibles versées dans l'année d'imposition et avant le 1er janvier 2017, ou pour des contributions admissibles inutilisées reportées d'une des 20 années d'imposition précédentes afin de réduire l'impôt à payer sur le revenu des sociétés de l'Ontario.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch525-fill-17f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2014 – PDF à remplir (t2sch525-fill-14f.pdf) 2011 – PDF à remplir (t2sch525-fill-11f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch525-fill-17f.pdf)",
+  "role": "schedule",
+  "sha256": "8b2d714e11e35a86b778267249fe5b40fa56d58a7a907e709e58ca77284ab8f1",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch525/t2sch525-fill-17f.pdf",
+  "title": "T2SCH525 Crédit d'impôt de l'Ontario pour contributions politiques"
+}

@@ -1,0 +1,777 @@
+{
+  "approved_mapping_count": 62,
+  "decision_count": 115,
+  "decisions": [
+    {
+      "binding_mode": "xfa_dataset",
+      "decision": "approve",
+      "semantic_key": "partnership_account_number_first_nine_digits",
+      "template_path": "form1.Page1.Identification.Account_Number_RT1",
+      "value_type": "identifier"
+    },
+    {
+      "binding_mode": "xfa_dataset",
+      "decision": "approve",
+      "semantic_key": "partnership_account_number_last_four_digits",
+      "template_path": "form1.Page1.Identification.Account_Number_RT2",
+      "value_type": "identifier"
+    },
+    {
+      "binding_mode": "xfa_dataset",
+      "decision": "approve",
+      "semantic_key": "fiscal_period_end",
+      "template_path": "form1.Page1.Identification.Info_grp_inpt-FYED",
+      "value_type": "date"
+    },
+    {
+      "binding_mode": "xfa_dataset",
+      "decision": "approve",
+      "semantic_key": "partnership_name",
+      "template_path": "form1.Page1.Identification.Info_inpt-Name",
+      "value_type": "text"
+    },
+    {
+      "binding_mode": "xfa_dataset",
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "124",
+      "template_path": "form1.Page1.P1.Allocated_sf.Total1_sf.total",
+      "value_type": "decimal"
+    },
+    {
+      "binding_mode": "xfa_dataset",
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "125",
+      "template_path": "form1.Page1.P1.Allocated_sf.Total2_sf.total",
+      "value_type": "decimal"
+    },
+    {
+      "binding_mode": "xfa_dataset",
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "120",
+      "template_path": "form1.Page1.P1.Renouncedresource_sf.Total1_sf.total",
+      "value_type": "decimal"
+    },
+    {
+      "binding_mode": "xfa_dataset",
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "121",
+      "template_path": "form1.Page1.P1.Renouncedresource_sf.Total2_sf.total",
+      "value_type": "decimal"
+    },
+    {
+      "binding_mode": "xfa_dataset",
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "111",
+      "template_path": "form1.Page2.Prt2_sf.ln_111_inpt1",
+      "value_type": "decimal"
+    },
+    {
+      "binding_mode": "xfa_dataset",
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 1,
+      "printed_identifier": "111",
+      "template_path": "form1.Page2.Prt2_sf.ln_111_inpt2",
+      "value_type": "decimal"
+    },
+    {
+      "binding_mode": "xfa_dataset",
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "222",
+      "template_path": "form1.Page2.Prt2_sf.ln_222_inpt1",
+      "value_type": "decimal"
+    },
+    {
+      "binding_mode": "xfa_dataset",
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 1,
+      "printed_identifier": "222",
+      "template_path": "form1.Page2.Prt2_sf.ln_222_inpt2",
+      "value_type": "decimal"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "300",
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée1.cellule1",
+      "value_type": "text"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 1,
+      "printed_identifier": "300",
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée2.cellule1",
+      "value_type": "text"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 2,
+      "printed_identifier": "300",
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée3.cellule1",
+      "value_type": "text"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 1,
+      "printed_identifier": "120",
+      "template_path": "form1.Page2.Prt2_sf.amnt_B_ln_120_inpt",
+      "value_type": "decimal"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 1,
+      "printed_identifier": "121",
+      "template_path": "form1.Page2.Prt2_sf.amnt_B_ln_121_inpt",
+      "value_type": "decimal"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 1,
+      "printed_identifier": "124",
+      "template_path": "form1.Page2.Prt2_sf.amnt_E_ln_124_inpt",
+      "value_type": "decimal"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 1,
+      "printed_identifier": "125",
+      "template_path": "form1.Page2.Prt2_sf.amnt_E_ln_125_inpt",
+      "value_type": "decimal"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 2,
+      "printed_identifier": "400",
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée3.cellule1",
+      "value_type": "text"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page1.Identification.Account_Number_RT"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page1.Identification.OriginalAmended.RadioButtonGroup.Option1"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page1.Identification.OriginalAmended.RadioButtonGroup.Option2"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "200",
+      "template_path": "form1.Page1.P1.Allocated_sf.Table.Rangée1.Cellule1",
+      "value_type": "text"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "202",
+      "template_path": "form1.Page1.P1.Allocated_sf.Table.Rangée1.Cellule2",
+      "value_type": "date"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "204",
+      "template_path": "form1.Page1.P1.Allocated_sf.Table.Rangée1.Cellule3",
+      "value_type": "decimal"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "206",
+      "template_path": "form1.Page1.P1.Allocated_sf.Table.Rangée1.Cellule4",
+      "value_type": "decimal"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 1,
+      "printed_identifier": "200",
+      "template_path": "form1.Page1.P1.Allocated_sf.Table.Rangée2.Cellule1",
+      "value_type": "text"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 1,
+      "printed_identifier": "202",
+      "template_path": "form1.Page1.P1.Allocated_sf.Table.Rangée2.Cellule2",
+      "value_type": "date"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 1,
+      "printed_identifier": "204",
+      "template_path": "form1.Page1.P1.Allocated_sf.Table.Rangée2.Cellule3",
+      "value_type": "decimal"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 1,
+      "printed_identifier": "206",
+      "template_path": "form1.Page1.P1.Allocated_sf.Table.Rangée2.Cellule4",
+      "value_type": "decimal"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 2,
+      "printed_identifier": "200",
+      "template_path": "form1.Page1.P1.Allocated_sf.Table.Rangée3.Cellule1",
+      "value_type": "text"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 2,
+      "printed_identifier": "202",
+      "template_path": "form1.Page1.P1.Allocated_sf.Table.Rangée3.Cellule2",
+      "value_type": "date"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 2,
+      "printed_identifier": "204",
+      "template_path": "form1.Page1.P1.Allocated_sf.Table.Rangée3.Cellule3",
+      "value_type": "decimal"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 2,
+      "printed_identifier": "206",
+      "template_path": "form1.Page1.P1.Allocated_sf.Table.Rangée3.Cellule4",
+      "value_type": "decimal"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "302",
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée1.cellule2",
+      "value_type": "date"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "304",
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée1.cellule3",
+      "value_type": "decimal"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "306",
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée1.cellule4",
+      "value_type": "decimal"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "310",
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée1.cellule5",
+      "value_type": "decimal"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "312",
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée1.cellule6",
+      "value_type": "decimal"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 1,
+      "printed_identifier": "302",
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée2.cellule2",
+      "value_type": "date"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 1,
+      "printed_identifier": "304",
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée2.cellule3",
+      "value_type": "decimal"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 1,
+      "printed_identifier": "306",
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée2.cellule4",
+      "value_type": "decimal"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 1,
+      "printed_identifier": "310",
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée2.cellule5",
+      "value_type": "decimal"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 1,
+      "printed_identifier": "312",
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée2.cellule6",
+      "value_type": "decimal"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 2,
+      "printed_identifier": "302",
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée3.cellule2",
+      "value_type": "date"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 2,
+      "printed_identifier": "304",
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée3.cellule3",
+      "value_type": "decimal"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 2,
+      "printed_identifier": "306",
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée3.cellule4",
+      "value_type": "decimal"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 2,
+      "printed_identifier": "310",
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée3.cellule5",
+      "value_type": "decimal"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 2,
+      "printed_identifier": "312",
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée3.cellule6",
+      "value_type": "decimal"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Total1_sf.total"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Total2_sf.total"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Total3_sf.total"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Total4_sf.total"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "100",
+      "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée1.Cellule1",
+      "value_type": "text"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "102",
+      "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée1.Cellule2",
+      "value_type": "date"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "104",
+      "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée1.Cellule3",
+      "value_type": "decimal"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "106",
+      "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée1.Cellule4",
+      "value_type": "decimal"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 0,
+      "printed_identifier": "108",
+      "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée1.Cellule5",
+      "value_type": "decimal"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 1,
+      "printed_identifier": "100",
+      "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée2.Cellule1",
+      "value_type": "text"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 1,
+      "printed_identifier": "102",
+      "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée2.Cellule2",
+      "value_type": "date"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 1,
+      "printed_identifier": "104",
+      "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée2.Cellule3",
+      "value_type": "decimal"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 1,
+      "printed_identifier": "106",
+      "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée2.Cellule4",
+      "value_type": "decimal"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 1,
+      "printed_identifier": "108",
+      "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée2.Cellule5",
+      "value_type": "decimal"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 2,
+      "printed_identifier": "100",
+      "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée3.Cellule1",
+      "value_type": "text"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 2,
+      "printed_identifier": "102",
+      "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée3.Cellule2",
+      "value_type": "date"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 2,
+      "printed_identifier": "104",
+      "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée3.Cellule3",
+      "value_type": "decimal"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 2,
+      "printed_identifier": "106",
+      "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée3.Cellule4",
+      "value_type": "decimal"
+    },
+    {
+      "decision": "approve",
+      "identifier_kind": "line",
+      "occurrence": 2,
+      "printed_identifier": "108",
+      "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée3.Cellule5",
+      "value_type": "decimal"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page1.P1.Renouncedresource_sf.Total3_sf.total"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page1.PageNumbers.CurrentPage"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page1.PageNumbers.PageCount"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.PageNumbers.CurrentPage"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.PageNumbers.PageCount"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Prt2_sf.amnt_A_amnt_txt"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Prt2_sf.amnt_B_total_inpt"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Prt2_sf.amnt_C_amnt_txt"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Prt2_sf.amnt_D_amnt_txt"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Prt2_sf.amnt_E_total_inpt"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Prt2_sf.amnt_F_amnt_txt"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Prt2_sf.ln_307_inpt"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée1.cellule1"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée1.cellule2"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée1.cellule3"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée1.cellule4"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée1.cellule5"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée1.cellule6"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée1.cellule7"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée1.cellule8"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée1.cellule9"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée2.cellule1"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée2.cellule2"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée2.cellule3"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée2.cellule4"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée2.cellule5"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée2.cellule6"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée2.cellule7"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée2.cellule8"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée2.cellule9"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée3.cellule2"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée3.cellule3"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée3.cellule4"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée3.cellule5"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée3.cellule6"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée3.cellule7"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée3.cellule8"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée3.cellule9"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Summary_expenses_sf.Total1_sf.total"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Summary_expenses_sf.Total2_sf.total"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Summary_expenses_sf.Total3_sf.total"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Summary_expenses_sf.Total4_sf.total"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Summary_expenses_sf.ln145.total"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Summary_expenses_sf.ln_144.total"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Summary_expenses_sf.ln_154.total"
+    },
+    {
+      "decision": "exclude",
+      "rationale": "Outside the expanded French field slice; retained unmapped for later review.",
+      "template_path": "form1.Page2.Summary_expenses_sf.ln_155.total"
+    }
+  ],
+  "edition": "T5013SCH52-2023",
+  "form_id": "T5013SCH52",
+  "language": "fr",
+  "review_basis": "Accessible labels, unique source-pinned XFA/PDF widget bindings, and bilingual page evidence; one French XFA label was corrected to printed line 400 occurrence 2 after rendered-page inspection. The three-row Schedule 52 table for printed lines 100, 102, 104, 106 and 108 was reviewed against the rendered FR page 1, localized accessible labels, date/number formats, and unique exact PDF widget paths; repeated line occurrences follow printed row order. The three-row Schedule 52 assistance-allocation table for lines 200, 202, 204 and 206 was reviewed against the rendered FR page 1, localized labels, the YYYY-MM-DD format, and exact single-widget PDF bindings; occurrences follow row order. The three-row qualifying-expenses table for lines 300, 302, 304, 306, 310 and 312 was reviewed against the rendered FR page 1, localized labels, date and numeric masks, and unique single-widget PDF bindings; identification values remain text because the source mask allows multiple account-number formats. Occurrences follow row order.",
+  "reviewer": "codex-source-evidence-review-2026-10-20",
+  "source_sha256": "946db232857473f7e3ec6b5e69d14d5d7b9ddb87a96a6cd8f6b9a2c356e2aeac"
+}

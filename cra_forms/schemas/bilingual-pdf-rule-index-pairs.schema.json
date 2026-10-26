@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cra-forms.local/schemas/bilingual-pdf-rule-index-pairs.schema.json",
+  "title": "Indexed bilingual PDF rule pairing batch",
+  "type": "object",
+  "required": ["schema_version", "operation", "selection", "counts", "forms"],
+  "properties": {
+    "schema_version": {"const": "1"},
+    "operation": {"const": "suggest_bilingual_pdf_rule_index_pairs"},
+    "selection": {"type": "object", "required": ["form_ids"], "properties": {
+      "form_ids": {"type": "array", "items": {"type": "string"}}
+    }, "additionalProperties": false},
+    "counts": {"type": "object", "required": ["forms_selected", "forms_paired",
+      "forms_missing_language_pdf", "forms_ambiguous_language_pdfs", "rule_pairs",
+      "english_field_match_candidates", "french_field_match_candidates",
+      "paired_rules_with_field_candidates_both_languages"],
+      "properties": {
+        "forms_selected": {"type": "integer", "minimum": 0},
+        "forms_paired": {"type": "integer", "minimum": 0},
+        "forms_missing_language_pdf": {"type": "integer", "minimum": 0},
+        "forms_ambiguous_language_pdfs": {"type": "integer", "minimum": 0},
+        "rule_pairs": {"type": "integer", "minimum": 0},
+        "english_field_match_candidates": {"type": "integer", "minimum": 0},
+        "french_field_match_candidates": {"type": "integer", "minimum": 0},
+        "paired_rules_with_field_candidates_both_languages": {"type": "integer", "minimum": 0}
+      }, "additionalProperties": false},
+    "forms": {"type": "array", "items": {"type": "object",
+      "required": ["form_id", "status"],
+      "properties": {
+        "form_id": {"type": "string"},
+        "status": {"enum": ["paired", "missing_language_pdf", "ambiguous_language_pdfs"]},
+        "document_counts": {"type": "object"},
+        "schema_version": {"const": "2"},
+        "operation": {"const": "suggest_bilingual_pdf_rule_pairs"},
+        "source_hashes": {"type": "object"},
+        "pairing_method": {"const": "exact_reference_signature_v2"},
+        "review_status": {"const": "review_required"},
+        "logic_status": {"const": "text_only"},
+        "semantic_equivalence_asserted": {"const": false},
+        "counts": {"type": "object"},
+        "pairs": {"type": "array"}
+      }, "if": {"properties": {"status": {"const": "paired"}}, "required": ["status"]},
+      "then": {"required": ["schema_version", "operation", "source_hashes", "counts", "pairs"]},
+      "else": {"required": ["document_counts"]}
+    }}
+  },
+  "additionalProperties": false
+}

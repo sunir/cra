@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cra-forms.invalid/schemas/harvest-cra-index-result.schema.json",
+  "title": "CRA index harvest result",
+  "type": "object",
+  "required": ["contract_version", "operation", "requested", "skipped_already_complete", "skipped_terminal_outcomes", "source_changed_refreshes", "workers", "offline", "status_counts", "coverage", "results", "database"],
+  "properties": {
+    "contract_version": {"const": "1"},
+    "operation": {"const": "harvest-cra-index"},
+    "requested": {"type": "integer", "minimum": 0},
+    "skipped_already_complete": {"type": "integer", "minimum": 0},
+    "skipped_terminal_outcomes": {"type": "integer", "minimum": 0},
+    "deferred_offline_unpinned": {"type": "integer", "minimum": 0},
+    "source_changed_refreshes": {"type": "integer", "minimum": 0},
+    "workers": {"type": "integer", "minimum": 1, "maximum": 12},
+    "offline": {"type": "boolean"},
+    "status_counts": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+    "coverage": {
+      "type": "object",
+      "required": ["indexed_form_languages", "discovery_rows_present", "outcome_counts", "current_intake_complete", "current_terminal_nonpdf", "pending_refresh"],
+      "properties": {
+        "indexed_form_languages": {"type": "integer", "minimum": 0},
+        "discovery_rows_present": {"type": "integer", "minimum": 0},
+        "outcome_counts": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+        "current_intake_complete": {"type": "integer", "minimum": 0},
+        "current_terminal_nonpdf": {"type": "integer", "minimum": 0},
+        "pending_refresh": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "results": {"type": "array", "items": {"type": "object"}},
+    "database": {"type": "string", "minLength": 1}
+  },
+  "additionalProperties": true
+}

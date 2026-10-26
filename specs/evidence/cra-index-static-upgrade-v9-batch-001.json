@@ -1,0 +1,1073 @@
+{
+  "operation": "cra-index-static-layout-upgrade-evidence",
+  "batch": "v9-001",
+  "database": "build/cra-index-intake.sqlite",
+  "artifact_dir": "data/artifacts/index-harvest",
+  "offline": true,
+  "requested": 100,
+  "workers": 8,
+  "status_counts": {
+    "intake_complete": 80,
+    "no_pdf_link": 20
+  },
+  "upgraded_language_entries": 80,
+  "upgraded_form_ids": [
+    "5000-S11",
+    "5000-S12",
+    "5000-S13",
+    "5000-S15",
+    "5000-S2",
+    "5000-S3",
+    "5000-S5",
+    "5000-S6",
+    "5000-S7",
+    "5000-S8",
+    "5000-S9",
+    "5001-C",
+    "5001-D",
+    "5001-R",
+    "5001-S11",
+    "5001-S2",
+    "5001-TC",
+    "5002-C",
+    "5002-D",
+    "5002-S11",
+    "5002-S2",
+    "5003-C",
+    "5003-D",
+    "5003-S11",
+    "5003-S2",
+    "5003-TC",
+    "5004-C",
+    "5004-D",
+    "5004-S11",
+    "5004-S12",
+    "5004-S2",
+    "5005-R",
+    "5005-S10",
+    "5005-S11",
+    "5005-S2",
+    "5005-S6",
+    "5005-S8",
+    "5006-A",
+    "5006-C",
+    "5006-D"
+  ],
+  "upgraded_candidates": 5047,
+  "upgraded_identifier_suggestions": 1082,
+  "coverage_after_batch": {
+    "current_intake_complete": 86,
+    "current_terminal_nonpdf": 22,
+    "discovery_rows_present": 2534,
+    "indexed_form_languages": 2534,
+    "outcome_counts": {
+      "ambiguous_pdf_candidates": 8,
+      "intake_complete": 2472,
+      "no_pdf_link": 54
+    },
+    "pending_refresh": 2426
+  },
+  "entries": [
+    {
+      "form_id": "5000-S1",
+      "language": "en",
+      "status": "no_pdf_link",
+      "source_pdf_sha256": null,
+      "extractor_version": null,
+      "page_count": null,
+      "candidate_count": 0,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5000-S1",
+      "language": "fr",
+      "status": "no_pdf_link",
+      "source_pdf_sha256": null,
+      "extractor_version": null,
+      "page_count": null,
+      "candidate_count": 0,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5000-S11",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 2,
+      "candidate_count": 32,
+      "identifier_cell_suggestion_count": 5
+    },
+    {
+      "form_id": "5000-S11",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 2,
+      "candidate_count": 32,
+      "identifier_cell_suggestion_count": 7
+    },
+    {
+      "form_id": "5000-S12",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 3,
+      "candidate_count": 82,
+      "identifier_cell_suggestion_count": 1
+    },
+    {
+      "form_id": "5000-S12",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 3,
+      "candidate_count": 82,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5000-S13",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 2,
+      "candidate_count": 11,
+      "identifier_cell_suggestion_count": 3
+    },
+    {
+      "form_id": "5000-S13",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 2,
+      "candidate_count": 11,
+      "identifier_cell_suggestion_count": 2
+    },
+    {
+      "form_id": "5000-S14",
+      "language": "en",
+      "status": "no_pdf_link",
+      "source_pdf_sha256": null,
+      "extractor_version": null,
+      "page_count": null,
+      "candidate_count": 0,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5000-S14",
+      "language": "fr",
+      "status": "no_pdf_link",
+      "source_pdf_sha256": null,
+      "extractor_version": null,
+      "page_count": null,
+      "candidate_count": 0,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5000-S15",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 4,
+      "candidate_count": 61,
+      "identifier_cell_suggestion_count": 6
+    },
+    {
+      "form_id": "5000-S15",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 4,
+      "candidate_count": 60,
+      "identifier_cell_suggestion_count": 11
+    },
+    {
+      "form_id": "5000-S2",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 1,
+      "candidate_count": 16,
+      "identifier_cell_suggestion_count": 1
+    },
+    {
+      "form_id": "5000-S2",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 1,
+      "candidate_count": 16,
+      "identifier_cell_suggestion_count": 1
+    },
+    {
+      "form_id": "5000-S3",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 4,
+      "candidate_count": 103,
+      "identifier_cell_suggestion_count": 22
+    },
+    {
+      "form_id": "5000-S3",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 4,
+      "candidate_count": 39,
+      "identifier_cell_suggestion_count": 22
+    },
+    {
+      "form_id": "5000-S4",
+      "language": "en",
+      "status": "no_pdf_link",
+      "source_pdf_sha256": null,
+      "extractor_version": null,
+      "page_count": null,
+      "candidate_count": 0,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5000-S4",
+      "language": "fr",
+      "status": "no_pdf_link",
+      "source_pdf_sha256": null,
+      "extractor_version": null,
+      "page_count": null,
+      "candidate_count": 0,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5000-S5",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 6,
+      "candidate_count": 20,
+      "identifier_cell_suggestion_count": 4
+    },
+    {
+      "form_id": "5000-S5",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 6,
+      "candidate_count": 24,
+      "identifier_cell_suggestion_count": 4
+    },
+    {
+      "form_id": "5000-S6",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 5,
+      "candidate_count": 54,
+      "identifier_cell_suggestion_count": 3
+    },
+    {
+      "form_id": "5000-S6",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 5,
+      "candidate_count": 52,
+      "identifier_cell_suggestion_count": 2
+    },
+    {
+      "form_id": "5000-S7",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 4,
+      "candidate_count": 29,
+      "identifier_cell_suggestion_count": 8
+    },
+    {
+      "form_id": "5000-S7",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 4,
+      "candidate_count": 29,
+      "identifier_cell_suggestion_count": 10
+    },
+    {
+      "form_id": "5000-S8",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 11,
+      "candidate_count": 197,
+      "identifier_cell_suggestion_count": 21
+    },
+    {
+      "form_id": "5000-S8",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 11,
+      "candidate_count": 197,
+      "identifier_cell_suggestion_count": 23
+    },
+    {
+      "form_id": "5000-S9",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 2,
+      "candidate_count": 39,
+      "identifier_cell_suggestion_count": 8
+    },
+    {
+      "form_id": "5000-S9",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 2,
+      "candidate_count": 39,
+      "identifier_cell_suggestion_count": 8
+    },
+    {
+      "form_id": "5001-C",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 4,
+      "candidate_count": 139,
+      "identifier_cell_suggestion_count": 38
+    },
+    {
+      "form_id": "5001-C",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 4,
+      "candidate_count": 139,
+      "identifier_cell_suggestion_count": 32
+    },
+    {
+      "form_id": "5001-D",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 3,
+      "candidate_count": 4,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5001-D",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 3,
+      "candidate_count": 10,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5001-R",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 8,
+      "candidate_count": 263,
+      "identifier_cell_suggestion_count": 134
+    },
+    {
+      "form_id": "5001-R",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 8,
+      "candidate_count": 260,
+      "identifier_cell_suggestion_count": 112
+    },
+    {
+      "form_id": "5001-S11",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 2,
+      "candidate_count": 26,
+      "identifier_cell_suggestion_count": 3
+    },
+    {
+      "form_id": "5001-S11",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 2,
+      "candidate_count": 25,
+      "identifier_cell_suggestion_count": 4
+    },
+    {
+      "form_id": "5001-S2",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 1,
+      "candidate_count": 15,
+      "identifier_cell_suggestion_count": 1
+    },
+    {
+      "form_id": "5001-S2",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 1,
+      "candidate_count": 15,
+      "identifier_cell_suggestion_count": 1
+    },
+    {
+      "form_id": "5001-TC",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 1,
+      "candidate_count": 77,
+      "identifier_cell_suggestion_count": 1
+    },
+    {
+      "form_id": "5001-TC",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 1,
+      "candidate_count": 64,
+      "identifier_cell_suggestion_count": 1
+    },
+    {
+      "form_id": "5002-C",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 4,
+      "candidate_count": 140,
+      "identifier_cell_suggestion_count": 36
+    },
+    {
+      "form_id": "5002-C",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 4,
+      "candidate_count": 137,
+      "identifier_cell_suggestion_count": 32
+    },
+    {
+      "form_id": "5002-D",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 3,
+      "candidate_count": 4,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5002-D",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 3,
+      "candidate_count": 4,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5002-R",
+      "language": "en",
+      "status": "no_pdf_link",
+      "source_pdf_sha256": null,
+      "extractor_version": null,
+      "page_count": null,
+      "candidate_count": 0,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5002-R",
+      "language": "fr",
+      "status": "no_pdf_link",
+      "source_pdf_sha256": null,
+      "extractor_version": null,
+      "page_count": null,
+      "candidate_count": 0,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5002-S11",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 2,
+      "candidate_count": 26,
+      "identifier_cell_suggestion_count": 4
+    },
+    {
+      "form_id": "5002-S11",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 2,
+      "candidate_count": 26,
+      "identifier_cell_suggestion_count": 3
+    },
+    {
+      "form_id": "5002-S2",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 1,
+      "candidate_count": 15,
+      "identifier_cell_suggestion_count": 2
+    },
+    {
+      "form_id": "5002-S2",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 1,
+      "candidate_count": 15,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5003-C",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 4,
+      "candidate_count": 137,
+      "identifier_cell_suggestion_count": 36
+    },
+    {
+      "form_id": "5003-C",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 4,
+      "candidate_count": 137,
+      "identifier_cell_suggestion_count": 28
+    },
+    {
+      "form_id": "5003-D",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 3,
+      "candidate_count": 4,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5003-D",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 3,
+      "candidate_count": 5,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5003-S11",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 2,
+      "candidate_count": 26,
+      "identifier_cell_suggestion_count": 4
+    },
+    {
+      "form_id": "5003-S11",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 2,
+      "candidate_count": 26,
+      "identifier_cell_suggestion_count": 3
+    },
+    {
+      "form_id": "5003-S2",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 1,
+      "candidate_count": 15,
+      "identifier_cell_suggestion_count": 2
+    },
+    {
+      "form_id": "5003-S2",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 1,
+      "candidate_count": 15,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5003-TC",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 1,
+      "candidate_count": 35,
+      "identifier_cell_suggestion_count": 1
+    },
+    {
+      "form_id": "5003-TC",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 1,
+      "candidate_count": 35,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5004-C",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 4,
+      "candidate_count": 119,
+      "identifier_cell_suggestion_count": 30
+    },
+    {
+      "form_id": "5004-C",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 4,
+      "candidate_count": 117,
+      "identifier_cell_suggestion_count": 27
+    },
+    {
+      "form_id": "5004-D",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 3,
+      "candidate_count": 4,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5004-D",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 3,
+      "candidate_count": 4,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5004-R",
+      "language": "en",
+      "status": "no_pdf_link",
+      "source_pdf_sha256": null,
+      "extractor_version": null,
+      "page_count": null,
+      "candidate_count": 0,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5004-R",
+      "language": "fr",
+      "status": "no_pdf_link",
+      "source_pdf_sha256": null,
+      "extractor_version": null,
+      "page_count": null,
+      "candidate_count": 0,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5004-S11",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 2,
+      "candidate_count": 20,
+      "identifier_cell_suggestion_count": 4
+    },
+    {
+      "form_id": "5004-S11",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 2,
+      "candidate_count": 20,
+      "identifier_cell_suggestion_count": 2
+    },
+    {
+      "form_id": "5004-S12",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 1,
+      "candidate_count": 92,
+      "identifier_cell_suggestion_count": 3
+    },
+    {
+      "form_id": "5004-S12",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 1,
+      "candidate_count": 87,
+      "identifier_cell_suggestion_count": 3
+    },
+    {
+      "form_id": "5004-S14",
+      "language": "en",
+      "status": "no_pdf_link",
+      "source_pdf_sha256": null,
+      "extractor_version": null,
+      "page_count": null,
+      "candidate_count": 0,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5004-S14",
+      "language": "fr",
+      "status": "no_pdf_link",
+      "source_pdf_sha256": null,
+      "extractor_version": null,
+      "page_count": null,
+      "candidate_count": 0,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5004-S2",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 1,
+      "candidate_count": 15,
+      "identifier_cell_suggestion_count": 2
+    },
+    {
+      "form_id": "5004-S2",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 1,
+      "candidate_count": 15,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5005-D1",
+      "language": "en",
+      "status": "no_pdf_link",
+      "source_pdf_sha256": null,
+      "extractor_version": null,
+      "page_count": null,
+      "candidate_count": 0,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5005-D1",
+      "language": "fr",
+      "status": "no_pdf_link",
+      "source_pdf_sha256": null,
+      "extractor_version": null,
+      "page_count": null,
+      "candidate_count": 0,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5005-D2",
+      "language": "en",
+      "status": "no_pdf_link",
+      "source_pdf_sha256": null,
+      "extractor_version": null,
+      "page_count": null,
+      "candidate_count": 0,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5005-D2",
+      "language": "fr",
+      "status": "no_pdf_link",
+      "source_pdf_sha256": null,
+      "extractor_version": null,
+      "page_count": null,
+      "candidate_count": 0,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5005-R",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 8,
+      "candidate_count": 262,
+      "identifier_cell_suggestion_count": 134
+    },
+    {
+      "form_id": "5005-R",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 8,
+      "candidate_count": 258,
+      "identifier_cell_suggestion_count": 112
+    },
+    {
+      "form_id": "5005-S1",
+      "language": "en",
+      "status": "no_pdf_link",
+      "source_pdf_sha256": null,
+      "extractor_version": null,
+      "page_count": null,
+      "candidate_count": 0,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5005-S1",
+      "language": "fr",
+      "status": "no_pdf_link",
+      "source_pdf_sha256": null,
+      "extractor_version": null,
+      "page_count": null,
+      "candidate_count": 0,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5005-S10",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 2,
+      "candidate_count": 18,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5005-S10",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 2,
+      "candidate_count": 17,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5005-S11",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 2,
+      "candidate_count": 32,
+      "identifier_cell_suggestion_count": 5
+    },
+    {
+      "form_id": "5005-S11",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 2,
+      "candidate_count": 32,
+      "identifier_cell_suggestion_count": 7
+    },
+    {
+      "form_id": "5005-S13",
+      "language": "en",
+      "status": "no_pdf_link",
+      "source_pdf_sha256": null,
+      "extractor_version": null,
+      "page_count": null,
+      "candidate_count": 0,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5005-S13",
+      "language": "fr",
+      "status": "no_pdf_link",
+      "source_pdf_sha256": null,
+      "extractor_version": null,
+      "page_count": null,
+      "candidate_count": 0,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5005-S2",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 1,
+      "candidate_count": 16,
+      "identifier_cell_suggestion_count": 1
+    },
+    {
+      "form_id": "5005-S2",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 1,
+      "candidate_count": 16,
+      "identifier_cell_suggestion_count": 1
+    },
+    {
+      "form_id": "5005-S6",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 6,
+      "candidate_count": 53,
+      "identifier_cell_suggestion_count": 3
+    },
+    {
+      "form_id": "5005-S6",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 6,
+      "candidate_count": 50,
+      "identifier_cell_suggestion_count": 2
+    },
+    {
+      "form_id": "5005-S8",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 10,
+      "candidate_count": 190,
+      "identifier_cell_suggestion_count": 17
+    },
+    {
+      "form_id": "5005-S8",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 10,
+      "candidate_count": 190,
+      "identifier_cell_suggestion_count": 19
+    },
+    {
+      "form_id": "5006-A",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 2,
+      "candidate_count": 39,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5006-A",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 2,
+      "candidate_count": 39,
+      "identifier_cell_suggestion_count": 1
+    },
+    {
+      "form_id": "5006-C",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 4,
+      "candidate_count": 136,
+      "identifier_cell_suggestion_count": 30
+    },
+    {
+      "form_id": "5006-C",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 4,
+      "candidate_count": 136,
+      "identifier_cell_suggestion_count": 29
+    },
+    {
+      "form_id": "5006-D",
+      "language": "en",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 3,
+      "candidate_count": 3,
+      "identifier_cell_suggestion_count": 0
+    },
+    {
+      "form_id": "5006-D",
+      "language": "fr",
+      "status": "intake_complete",
+      "source_pdf_sha256": null,
+      "extractor_version": "static-vector-cells-v9",
+      "page_count": 3,
+      "candidate_count": 3,
+      "identifier_cell_suggestion_count": 0
+    }
+  ],
+  "sqlite_integrity_check": "not_completed_storage_wait"
+}

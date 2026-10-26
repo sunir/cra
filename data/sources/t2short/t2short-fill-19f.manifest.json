@@ -1,0 +1,55 @@
+{
+  "acquired_at": "2026-10-18",
+  "edition": "T2SHORT-2019",
+  "family": "T2",
+  "form_id": "T2SHORT",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2short.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/artifacts/discovery/ef4a1de77718e8c03d167c0dfd63f4cb7d15338f5d1cfdc429c0cf5345ea067b.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "ef4a1de77718e8c03d167c0dfd63f4cb7d15338f5d1cfdc429c0cf5345ea067b",
+      "source_text": "T2SHORT Déclaration T2 abrégée",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2short.html"
+    },
+    {
+      "artifact_path": "data/artifacts/discovery/ef4a1de77718e8c03d167c0dfd63f4cb7d15338f5d1cfdc429c0cf5345ea067b.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "ef4a1de77718e8c03d167c0dfd63f4cb7d15338f5d1cfdc429c0cf5345ea067b",
+      "source_text": "La T2 Abrégée est une version simplifiée de la T2 Déclaration de revenus des sociétés, que deux catégories de sociétés peuvent utiliser.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2short.html"
+    }
+  ],
+  "purpose": "La T2 Abrégée est une version simplifiée de la T2 Déclaration de revenus des sociétés, que deux catégories de sociétés peuvent utiliser.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2short-fill-19f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2017 – PDF à remplir (t2short-fill-17f.pdf) 2016 – PDF à remplir (t2short-fill-16f.pdf) 2015 – PDF à remplir (t2short-fill-15f.pdf) 2013 – PDF à remplir (t2short-fill-13f.pdf) 2012 – PDF à remplir (t2short-fill-12f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2short-fill-19f.pdf)",
+  "role": "return",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2short/t2short-fill-19f.pdf",
+  "title": "T2SHORT Déclaration T2 abrégée",
+  "sha256": "8600888e9b873d933f346abd748f4002175d8c11ef4e55207ea7fecba5fd9fc1",
+  "capability_scope": {
+    "scope_id": "T2SHORT-2019-mapped-tax-fields-v5",
+    "semantic_field_count": 129,
+    "writable_field_count": 127,
+    "read_only_field_count": 2,
+    "normalized_widget_count": 149,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 5,
+    "unresolved_xfa_field_count": 2,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_widget_reasons": [
+      "action_button_not_tax_data",
+      "warning_button_not_tax_data",
+      "semantic_mapping_unreviewed"
+    ],
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page1.What_should_attach_section.Note"
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "acquired_at": "2026-10-09",
+  "edition": "5000-D1-2025-Federal",
+  "family": "T1",
+  "form_id": "5000-D1",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-d1.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/9a25ff4ab4d80e5a7752b84b02ac7d600331649fab35dc63aca7bd24c53717ed.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "9a25ff4ab4d80e5a7752b84b02ac7d600331649fab35dc63aca7bd24c53717ed",
+      "source_text": "5000-D1 Federal Worksheet (for all except non-residents)",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-d1.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/9a25ff4ab4d80e5a7752b84b02ac7d600331649fab35dc63aca7bd24c53717ed.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "9a25ff4ab4d80e5a7752b84b02ac7d600331649fab35dc63aca7bd24c53717ed",
+      "source_text": "Use this federal worksheet to make calculations needed to complete your individual tax return.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-d1.html"
+    }
+  ],
+  "purpose": "Use this federal worksheet to make calculations needed to complete your individual tax return.",
+  "purpose_status": "source_text_candidate",
+  "resource_link_context": "Download and fill out using Acrobat Reader You cannot save a form completed online. You must download and open fillable PDFs in Acrobat Reader 10 or higher. 2025 - Accessible Fillable PDF",
+  "resource_link_text": "2025 - Accessible Fillable PDF",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-d1/5000-d1-fill-25e.pdf",
+  "title": "5000-D1 Federal Worksheet (for all except non-residents)",
+  "sha256": "70bc4b41f3e6eea1cf559d6b2e4c0f09b46405c0bb43f2e93c14dc33f5b343f7",
+  "capability_scope": {
+    "scope_id": "5000-D1-2025-Federal-tax-fields-v1",
+    "semantic_field_count": 226,
+    "writable_field_count": 195,
+    "read_only_field_count": 31,
+    "normalized_widget_count": 226,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 11,
+    "unresolved_xfa_field_count": 21,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_EN",
+      "form1.Page8.Line40425.Group2.Line6.LineB.Note1",
+      "form1.Page8.Line40425.Group2.LineA.Note1",
+      "form1.Page1.Page_number.CurrentPage",
+      "form1.Page1.Page_number.PageCount",
+      "form1.Page2.Page_number.CurrentPage",
+      "form1.Page2.Page_number.PageCount",
+      "form1.Page3.Page_number.CurrentPage",
+      "form1.Page3.Page_number.PageCount",
+      "form1.Page4.Page_number.CurrentPage",
+      "form1.Page4.Page_number.PageCount",
+      "form1.Page5.Page_number.CurrentPage",
+      "form1.Page5.Page_number.PageCount",
+      "form1.Page6.Page_number.CurrentPage",
+      "form1.Page6.Page_number.PageCount",
+      "form1.Page7.Page_number.CurrentPage",
+      "form1.Page7.Page_number.PageCount",
+      "form1.Page8.Page_number.CurrentPage",
+      "form1.Page8.Page_number.PageCount",
+      "form1.Page9.Page_number.CurrentPage",
+      "form1.Page9.Page_number.PageCount"
+    ]
+  }
+}

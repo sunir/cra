@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cra-forms.local/schemas/discovery-page-result.schema.json",
+  "title": "CRA landing-page discovery result",
+  "type": "object",
+  "required": [
+    "contract_version", "operation", "status", "scope", "seed",
+    "page_metadata", "resources", "issues"
+  ],
+  "properties": {
+    "contract_version": {"const": "1"},
+    "operation": {"const": "discover"},
+    "status": {"const": "catalogued_review_required"},
+    "scope": {"const": "one_official_landing_page"},
+    "seed": {
+      "type": "object",
+      "required": [
+        "form_id", "family", "language", "seed_kind", "url", "sha256",
+        "artifact_path", "acquired_at"
+      ],
+      "properties": {
+        "form_id": {"type": "string", "minLength": 1},
+        "family": {"enum": ["T1", "T2"]},
+        "language": {"enum": ["en", "fr"]},
+        "seed_kind": {"enum": ["form_landing_page", "package_landing_page", "guide_landing_page"]},
+        "url": {"type": "string", "format": "uri"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "artifact_path": {"type": ["string", "null"]},
+        "acquired_at": {"type": ["string", "null"], "format": "date"},
+        "byte_size": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "page_metadata": {
+      "type": "object",
+      "required": ["title_candidate", "purpose_candidate", "metadata_status"],
+      "properties": {
+        "title_candidate": {"type": ["string", "null"]},
+        "purpose_candidate": {"type": ["string", "null"]},
+        "metadata_status": {"const": "source_text_candidate"}
+      },
+      "additionalProperties": false
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "url", "link_text", "section_heading", "link_context",
+          "resource_kind", "review_status"
+        ],
+        "properties": {
+          "url": {"type": "string", "format": "uri"},
+          "link_text": {"type": "string"},
+          "section_heading": {"type": "string"},
+          "link_context": {"type": "string"},
+          "resource_kind": {
+            "enum": [
+              "fillable_pdf_candidate", "standard_print_pdf_candidate",
+              "large_print_pdf_candidate", "accessible_text_candidate",
+              "form_landing_page_candidate", "package_page_candidate",
+              "guide_or_worksheet_candidate", "related_official_page_candidate"
+            ]
+          },
+          "review_status": {"const": "discovery_candidate"},
+          "candidate_form_id": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {"enum": ["page_title_not_extracted", "page_purpose_not_extracted"]}
+    }
+  },
+  "additionalProperties": false
+}

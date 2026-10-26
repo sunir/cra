@@ -1,0 +1,52 @@
+{
+  "acquired_at": "2026-10-08",
+  "edition": "5006-TC-2025-Ontario",
+  "family": "T1",
+  "form_id": "5006-TC",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-tc.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/31e795869cc0b53955a8ad0c3b1e7b6f7c8d33d7cc9adc385924fb7b0b553d6e.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "31e795869cc0b53955a8ad0c3b1e7b6f7c8d33d7cc9adc385924fb7b0b553d6e",
+      "source_text": "5006-TC ON479 - Ontario Credits",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-tc.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/31e795869cc0b53955a8ad0c3b1e7b6f7c8d33d7cc9adc385924fb7b0b553d6e.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "31e795869cc0b53955a8ad0c3b1e7b6f7c8d33d7cc9adc385924fb7b0b553d6e",
+      "source_text": "Use this form to calculate your Ontario credits.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-tc.html"
+    }
+  ],
+  "purpose": "Use this form to calculate your Ontario credits.",
+  "purpose_status": "source_text_candidate",
+  "resource_link_context": "Download and fill out using Acrobat Reader You cannot save a form completed online. You must download and open fillable PDFs in Acrobat Reader 10 or higher. 2025 - Accessible Fillable PDF",
+  "resource_link_text": "2025 - Accessible Fillable PDF",
+  "role": "schedule",
+  "sha256": "220b280ec7accba4e3de9166cfd922624f8892a8e30a3253369f708b3d3aab13",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tc/5006-tc-fill-25e.pdf",
+  "title": "5006-TC ON479 - Ontario Credits",
+  "capability_scope": {
+    "scope_id": "5006-TC-2025-Ontario-tax-fields-v1",
+    "semantic_field_count": 29,
+    "writable_field_count": 26,
+    "read_only_field_count": 3,
+    "normalized_widget_count": 30,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 2,
+    "unresolved_xfa_field_count": 5,
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_EN",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount",
+      "form1.Page2.PageNumbers.CurrentPage",
+      "form1.Page2.PageNumbers.PageCount"
+    ],
+    "excluded_pdf_widget_status": "action_button_not_tax_data"
+  }
+}

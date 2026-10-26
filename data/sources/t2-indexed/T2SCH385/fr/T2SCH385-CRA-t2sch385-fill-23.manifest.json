@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH385-CRA-t2sch385-fill-23",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH385",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch385.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/f62a8525529345d10efe73e5c6af0da4ebb6edd7404a020f397e0bb44dcd9a0f.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "f62a8525529345d10efe73e5c6af0da4ebb6edd7404a020f397e0bb44dcd9a0f",
+      "source_text": "T2SCH385 Crédit d'impôt du Manitoba pour la lutte contre l'émission d'odeurs",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch385.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/f62a8525529345d10efe73e5c6af0da4ebb6edd7404a020f397e0bb44dcd9a0f.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "f62a8525529345d10efe73e5c6af0da4ebb6edd7404a020f397e0bb44dcd9a0f",
+      "source_text": "Vous pouvez demander le crédit d'impôt du Manitoba pour la lutte contre l'émission d'odeurs si la société a un établissement stable au Manitoba et elle a effectué des dépenses admissibles dans l'année d'imposition courante.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch385.html"
+    }
+  ],
+  "purpose": "Vous pouvez demander le crédit d'impôt du Manitoba pour la lutte contre l'émission d'odeurs si la société a un établissement stable au Manitoba et elle a effectué des dépenses admissibles dans l'année d'imposition courante.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch385-fill-23f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2017 – PDF à remplir (t2sch385-fill-17f.pdf) 2014 – PDF à remplir (t2sch385-fill-14f.pdf) 2013 – PDF à remplir (t2sch385-fill-13f.pdf) 2012 – PDF à remplir (t2sch385-fill-12f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch385-fill-23f.pdf)",
+  "role": "schedule",
+  "sha256": "353ca1a59202301d00511169831ae21970f2266fe38273103195d305b8008f21",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch385/t2sch385-fill-23f.pdf",
+  "title": "T2SCH385 Crédit d'impôt du Manitoba pour la lutte contre l'émission d'odeurs"
+}

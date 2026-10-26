@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cra-forms.invalid/schemas/bilingual-xfa-index-mappings.schema.json",
+  "title": "Bilingual indexed XFA mapping draft batch result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version", "operation", "pairing_method", "form_count",
+    "persisted_draft_count", "proposal_candidate_count", "localized_candidate_count",
+    "unresolved_pair_count", "review_required", "semantic_mapping_created",
+    "applicable_to_ingest", "status_counts", "forms"
+  ],
+  "properties": {
+    "contract_version": {"const": "1"},
+    "operation": {"const": "draft_bilingual_xfa_index_mappings"},
+    "pairing_method": {"type": "string", "minLength": 1},
+    "form_count": {"type": "integer", "minimum": 0},
+    "persisted_draft_count": {"type": "integer", "minimum": 0},
+    "proposal_candidate_count": {"type": "integer", "minimum": 0},
+    "localized_candidate_count": {"type": "integer", "minimum": 0},
+    "unresolved_pair_count": {"type": "integer", "minimum": 0},
+    "review_required": {"const": true},
+    "semantic_mapping_created": {"const": false},
+    "applicable_to_ingest": {"const": false},
+    "status_counts": {
+      "type": "object",
+      "additionalProperties": {"type": "integer", "minimum": 0}
+    },
+    "forms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "form_id", "english_sha256", "french_sha256", "edition_id", "status",
+          "proposal_set_id", "proposal_candidate_count", "localized_candidate_count",
+          "unresolved_pair_count", "draft_path"
+        ],
+        "properties": {
+          "form_id": {"type": "string", "minLength": 1},
+          "english_sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+          "french_sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+          "edition_id": {"type": ["string", "null"]},
+          "status": {
+            "enum": [
+              "not_found", "missing_language_pdf", "ambiguous_pdf_selection",
+              "not_xfa", "shared_pdf_across_languages", "pairing_failed",
+              "pair_report_persisted", "already_current", "draft_persisted", "draft_failed"
+            ]
+          },
+          "proposal_set_id": {"type": ["string", "null"]},
+          "proposal_candidate_count": {"type": "integer", "minimum": 0},
+          "localized_candidate_count": {"type": "integer", "minimum": 0},
+          "unresolved_pair_count": {"type": "integer", "minimum": 0},
+          "draft_path": {"type": ["string", "null"]},
+          "error": {"type": "string"}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "acquired_at": "2026-10-08",
+  "edition": "T2SCH24-2023-fillable",
+  "family": "T2",
+  "form_id": "T2SCH24",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch24.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/e51d4d6538c27aecdf3c883cdfd458b413ec2e69a93342892f4c3d4ed891797f.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "e51d4d6538c27aecdf3c883cdfd458b413ec2e69a93342892f4c3d4ed891797f",
+      "source_text": "T2SCH24 Sociétés nouvellement constituées, sociétés fusionnées ou sociétés mères qui liquident une filiale",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch24.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/e51d4d6538c27aecdf3c883cdfd458b413ec2e69a93342892f4c3d4ed891797f.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "e51d4d6538c27aecdf3c883cdfd458b413ec2e69a93342892f4c3d4ed891797f",
+      "source_text": "Cette annexe doit être remplie, lorsqu'une première déclaration est produite par une société nouvellement constituée, par une société fusionnée ou par une société mère après la liquidation d'une filiale.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch24.html"
+    }
+  ],
+  "purpose": "Cette annexe doit être remplie, lorsqu'une première déclaration est produite par une société nouvellement constituée, par une société fusionnée ou par une société mère après la liquidation d'une filiale.",
+  "purpose_status": "source_text_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch24-fill-23f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2004 – PDF à remplir (t2sch24-fill-04f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch24-fill-23f.pdf)",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch24/t2sch24-fill-23f.pdf",
+  "title": "T2SCH24 Sociétés nouvellement constituées, sociétés fusionnées ou sociétés mères qui liquident une filiale",
+  "sha256": "b1463cf85caf1fdb8532680dc3d87b14462d3121e0899ee2a9b84cea48bcc712",
+  "capability_scope": {
+    "scope_id": "T2SCH24-2023-fillable-tax-fields-v1",
+    "semantic_field_count": 56,
+    "writable_field_count": 56,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 56,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 1,
+    "unresolved_xfa_field_count": 3,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_widget_reasons": [
+      "action_button_not_tax_data"
+    ],
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount"
+    ]
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cra-forms.invalid/schemas/read-result.schema.json",
+  "title": "CRA form read result",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "operation",
+    "document",
+    "status",
+    "coverage",
+    "fields",
+    "excluded_controls",
+    "issues",
+    "tax_validation_status"
+  ],
+  "properties": {
+    "contract_version": {"const": "2"},
+    "operation": {"const": "read"},
+    "document": {
+      "type": "object",
+      "required": ["family", "form_id", "edition_id", "language", "sha256"],
+      "properties": {
+        "family": {"type": "string", "minLength": 1},
+        "form_id": {"type": "string", "minLength": 1},
+        "edition_id": {"type": "string", "minLength": 1},
+        "language": {"enum": ["en", "fr"]},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "identity_method": {"enum": ["provided_hints", "catalogued_content_fingerprint"]}
+      },
+      "additionalProperties": false
+    },
+    "status": {"enum": ["complete_for_selected_fields", "partial"]},
+    "coverage": {
+      "type": "object",
+      "required": [
+        "read_capability_status", "fill_capability_status", "accounting_status",
+        "semantic_coverage_status", "semantic_field_count", "returned_field_count",
+        "unclassified_pdf_fields", "unclassified_widgets", "unclassified_xfa_fields",
+        "unresolved_xfa_fields"
+      ],
+      "properties": {
+        "read_capability_status": {"type": "string"},
+        "fill_capability_status": {"type": "string"},
+        "accounting_status": {"enum": ["complete", "partial"]},
+        "semantic_coverage_status": {"type": "string"},
+        "semantic_field_count": {"type": "integer", "minimum": 0},
+        "returned_field_count": {"type": "integer", "minimum": 0},
+        "unclassified_pdf_fields": {"type": "integer", "minimum": 0},
+        "unclassified_widgets": {"type": "integer", "minimum": 0},
+        "unclassified_xfa_fields": {"type": "integer", "minimum": 0},
+        "unresolved_xfa_fields": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["field_id", "value_type", "value", "value_status", "method", "evidence"],
+        "properties": {
+          "field_id": {"type": "string", "minLength": 1},
+          "value_type": {"type": ["string", "null"], "minLength": 1},
+          "value": {
+            "anyOf": [
+              {"type": "null"},
+              {"type": "string"},
+              {"type": "boolean"},
+              {"type": "array", "items": {"type": "string"}}
+            ]
+          },
+          "value_status": {"type": "string", "minLength": 1},
+          "method": {"type": ["string", "null"]},
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["page_index", "bbox", "coordinate_space"],
+              "properties": {
+                "widget_id": {"type": "string", "minLength": 1},
+                "widget_index": {"type": "integer", "minimum": 0},
+                "page_index": {"type": "integer", "minimum": 0},
+                "bbox": {
+                  "type": "array",
+                  "items": {"type": "number"},
+                  "minItems": 4,
+                  "maxItems": 4
+                },
+                "coordinate_space": {"type": "string", "minLength": 1},
+                "canonical_bbox": {
+                  "type": "array",
+                  "items": {"type": "number"},
+                  "minItems": 4,
+                  "maxItems": 4
+                },
+                "canonical_coordinate_space": {
+                  "const": "crop_relative_top_left_display_points"
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "excluded_controls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["field_id", "reason"],
+        "properties": {
+          "field_id": {"type": "string", "minLength": 1},
+          "reason": {"type": "string", "minLength": 1},
+          "parent_field_id": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["field_id", "code"],
+        "properties": {
+          "field_id": {"type": "string", "minLength": 1},
+          "code": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": true
+      }
+    },
+    "tax_validation_status": {"const": "not_implemented"}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,149 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH88-CRA-t2sch88-fill-20",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH88",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch88.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/d07de205989a728eeed2442f0562b12176214a70201ce2e592d8c353076d778d.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "d07de205989a728eeed2442f0562b12176214a70201ce2e592d8c353076d778d",
+      "source_text": "T2SCH88 Activités des entreprises sur Internet",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch88.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/d07de205989a728eeed2442f0562b12176214a70201ce2e592d8c353076d778d.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "d07de205989a728eeed2442f0562b12176214a70201ce2e592d8c353076d778d",
+      "source_text": "Annexe pour une société qui gagne un revenu d'au moins une page ou un site Web.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch88.html"
+    }
+  ],
+  "purpose": "Annexe pour une société qui gagne un revenu d'au moins une page ou un site Web.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch88-fill-20f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch88-fill-20f.pdf)",
+  "role": "schedule",
+  "sha256": "5d0a00debd19fd13135cdb64f184c2e95a4133e5ac41331a55f7e979bc892d80",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch88/t2sch88-fill-20f.pdf",
+  "title": "T2SCH88 Activités des entreprises sur Internet",
+  "capability_scope": {
+    "scope_id": "T2SCH88-CRA-t2sch88-fill-20-mapped-fields-v1",
+    "semantic_field_count": 10,
+    "writable_field_count": 10,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 10,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 2,
+    "unresolved_xfa_field_count": 2,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_widget_reasons": [
+      "action_button_not_tax_data",
+      "warning_button_not_tax_data"
+    ],
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page1.Wsite_sf.Remarque"
+    ]
+  },
+  "xfa_field_mappings": [
+    {
+      "template_path": "form1.Page1.Num_Entreprise",
+      "semantic_key": "business_number",
+      "value_type": "identifier",
+      "input_type": "text",
+      "control_type": "textEdit",
+      "format_picture": "text{999999999 AA 9999}",
+      "accessible_label": "Numéro d'entreprise. 9 chiffres, 2 lettres, et 4 chiffres."
+    },
+    {
+      "template_path": "form1.Page1.Nom_Société",
+      "semantic_key": "corporation_name",
+      "value_type": "text",
+      "input_type": "text",
+      "control_type": "textEdit",
+      "format_picture": null,
+      "accessible_label": "Nom de la société"
+    },
+    {
+      "template_path": "form1.Page1.DateYYYYMMDD_Comb",
+      "semantic_key": "tax_year_end",
+      "value_type": "date",
+      "input_type": "text",
+      "control_type": "textEdit",
+      "format_picture": "text{99999999}",
+      "accessible_label": "Fin de l'année d'imposition. Date. Année 4 chiffres. Mois 2 chiffres. Jour 2 chiffres.",
+      "pdf_template_path": "form1.Page1.DateYYYYMMDD_Comb_BordersAll.DateYYYYMMDD_Comb"
+    },
+    {
+      "template_path": "form1.Page1.Percentage_sf.Percent_Amt",
+      "semantic_key": "internet_revenue_percentage",
+      "value_type": "percentage",
+      "input_type": "decimal",
+      "control_type": "numericEdit",
+      "format_picture": "num{zz9.99}",
+      "accessible_label": "Quel pourcentage du total du revenu brut de la société est généré par Internet?"
+    },
+    {
+      "template_path": "form1.Page1.Wpage_sf.Amt_of_Wpage",
+      "semantic_key": "income_earning_website_count",
+      "value_type": "integer",
+      "input_type": "decimal",
+      "control_type": "numericEdit",
+      "format_picture": "num{s zzz,zzz,zzz,zz9}",
+      "accessible_label": "Combien de pages ou sites Web sur Internet permettent à votre société de gagner des revenus?"
+    },
+    {
+      "template_path": "form1.Page1.URL_Adress_sf.Addresse_1",
+      "semantic_key": "website_address_1",
+      "value_type": "text",
+      "input_type": "text",
+      "control_type": "textEdit",
+      "format_picture": null,
+      "accessible_label": "Adresse de page ou de site Web sur Internet 1."
+    },
+    {
+      "template_path": "form1.Page1.URL_Adress_sf.Addresse_2",
+      "semantic_key": "website_address_2",
+      "value_type": "text",
+      "input_type": "text",
+      "control_type": "textEdit",
+      "format_picture": null,
+      "accessible_label": "Adresse de page ou de site Web sur Internet 2."
+    },
+    {
+      "template_path": "form1.Page1.URL_Adress_sf.Addresse_3",
+      "semantic_key": "website_address_3",
+      "value_type": "text",
+      "input_type": "text",
+      "control_type": "textEdit",
+      "format_picture": null,
+      "accessible_label": "Adresse de page ou de site Web sur Internet 3."
+    },
+    {
+      "template_path": "form1.Page1.URL_Adress_sf.Addresse_4",
+      "semantic_key": "website_address_4",
+      "value_type": "text",
+      "input_type": "text",
+      "control_type": "textEdit",
+      "format_picture": null,
+      "accessible_label": "Adresse de page ou de site Web sur Internet 4."
+    },
+    {
+      "template_path": "form1.Page1.URL_Adress_sf.Addresse_5",
+      "semantic_key": "website_address_5",
+      "value_type": "text",
+      "input_type": "text",
+      "control_type": "textEdit",
+      "format_picture": null,
+      "accessible_label": "Adresse de page ou de site Web sur Internet 5."
+    }
+  ]
+}

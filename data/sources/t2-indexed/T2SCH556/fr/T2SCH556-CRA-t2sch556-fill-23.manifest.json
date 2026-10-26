@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH556-CRA-t2sch556-fill-23",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH556",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch556.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/fa6f5450cd7772747fe57015799ab3feba4c9ca1300bffefcdb02d167bbb1fc2.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "fa6f5450cd7772747fe57015799ab3feba4c9ca1300bffefcdb02d167bbb1fc2",
+      "source_text": "T2SCH556 Crédit d'impôt pour la production cinématographique et télévisuelle ontarienne",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch556.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/fa6f5450cd7772747fe57015799ab3feba4c9ca1300bffefcdb02d167bbb1fc2.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "fa6f5450cd7772747fe57015799ab3feba4c9ca1300bffefcdb02d167bbb1fc2",
+      "source_text": "Vous pouvez demander un crédit d'impôt de l'Ontario pour la production cinématographique et télévisuelle ontarienne (CIPCTO).",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch556.html"
+    }
+  ],
+  "purpose": "Vous pouvez demander un crédit d'impôt de l'Ontario pour la production cinématographique et télévisuelle ontarienne (CIPCTO).",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch556-fill-23f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2017 – PDF à remplir (t2sch556-fill-17f.pdf) 2009 – PDF à remplir (t2sch556-fill-09f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch556-fill-23f.pdf)",
+  "role": "schedule",
+  "sha256": "6222fe2447e658e877a0665fdcdf739a239e1ea49fd60df66fa9b4f908c47555",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch556/t2sch556-fill-23f.pdf",
+  "title": "T2SCH556 Crédit d'impôt pour la production cinématographique et télévisuelle ontarienne"
+}

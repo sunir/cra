@@ -1,0 +1,61 @@
+{
+  "acquired_at": "2026-10-09",
+  "edition": "5000-S6-2025-Ontario",
+  "family": "T1",
+  "form_id": "5000-S6",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s6.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/a74f188eed7d1a4d8550c279d526c3a86f1c0dc9de3a7023f330cfd9dcad470b.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "a74f188eed7d1a4d8550c279d526c3a86f1c0dc9de3a7023f330cfd9dcad470b",
+      "source_text": "5000-S6 Schedule 6 - Canada Workers Benefit (for all except QC, AB, and NU)",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s6.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/a74f188eed7d1a4d8550c279d526c3a86f1c0dc9de3a7023f330cfd9dcad470b.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "a74f188eed7d1a4d8550c279d526c3a86f1c0dc9de3a7023f330cfd9dcad470b",
+      "source_text": "If you were a resident of a province or territory other than Alberta, Nunavut, or Quebec, use this version of Schedule 6 to calculate the Canada Workers Benefit.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s6.html"
+    }
+  ],
+  "purpose": "If you were a resident of a province or territory other than Alberta, Nunavut, or Quebec, use this version of Schedule 6 to calculate the Canada Workers Benefit.",
+  "purpose_status": "source_text_candidate",
+  "resource_link_context": "Download and fill out using Acrobat Reader You cannot save a form completed online. You must download and open fillable PDFs in Acrobat Reader 10 or higher. 2025 - Accessible Fillable PDF",
+  "resource_link_text": "2025 - Accessible Fillable PDF",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s6/5000-s6-fill-25e.pdf",
+  "title": "5000-S6 Schedule 6 - Canada Workers Benefit (for all except QC, AB, and NU)",
+  "sha256": "a31ecaf0c664485b616c6726ba14b0194891ae81e6297abfd28adcee3da78574",
+  "capability_scope": {
+    "scope_id": "5000-S6-2025-Ontario-tax-fields-v1",
+    "semantic_field_count": 68,
+    "writable_field_count": 63,
+    "read_only_field_count": 5,
+    "normalized_widget_count": 74,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 8,
+    "unresolved_xfa_field_count": 14,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_EN",
+      "form1.Page1.Pages.CurrentPage",
+      "form1.Page1.Pages.PageCount",
+      "form1.Page2.Pages.CurrentPage",
+      "form1.Page2.Pages.PageCount",
+      "form1.Page2.PartA.Chart.Line3.Footnote2",
+      "form1.Page2.PartA.Chart.line4.Footnote1",
+      "form1.Page2.Step1_tickboxes.Questions.Line38105.Footnote1",
+      "form1.Page3.Page.CurrentPage",
+      "form1.Page3.Page.PageCount",
+      "form1.Page4.Pages.CurrentPage",
+      "form1.Page4.Pages.PageCount",
+      "form1.Page5.Pages.CurrentPage",
+      "form1.Page5.Pages.PageCount"
+    ]
+  }
+}

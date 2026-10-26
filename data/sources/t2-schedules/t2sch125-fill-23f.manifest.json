@@ -1,0 +1,85 @@
+{
+  "form_id": "T2SCH125",
+  "family": "T2",
+  "role": "schedule",
+  "title": "T2SCH125 Renseignements de l'état des résultats",
+  "purpose": "Les annexes T2SCH100, Renseignements du bilan, T2SCH101, Renseignements du bilan d'ouverture, et T2SCH125, Renseignements de l'état des résultats, vous permettent d'inscrire dans des colonnes les postes de l'IGRF et les montants correspondants.",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch125.html",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch125/t2sch125-fill-23f.pdf",
+  "language": "fr",
+  "edition": "T2SCH125-2023-fillable",
+  "published_date": "2023-08-23",
+  "acquired_at": "2026-10-08",
+  "sha256": "390514fed175e2f50ed27f8081c941f3a54b960a634ec12fefba43f396d4883b",
+  "localization_sources": [
+    {
+      "metadata_key": "title",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch125.html",
+      "source_sha256": "c130f57c0e645efbf87b107185e7d1f2d608f4cde434410fad283ab4088ce03c",
+      "source_text": "T2SCH125 Renseignements de l'état des résultats",
+      "extraction_method": "landing-page-h1-v1",
+      "artifact_path": "data/sources/discovery/t2-schedules-html/c130f57c0e645efbf87b107185e7d1f2d608f4cde434410fad283ab4088ce03c.html"
+    },
+    {
+      "metadata_key": "purpose",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/publications/rc4088/general-renseignements-financiers-igrf.html",
+      "source_sha256": "76efd317ba4cad80fe6b4dfeb771f7280d8444c88d837cfb3c00f7f770efea60",
+      "source_text": "Les annexes T2SCH100, Renseignements du bilan, T2SCH101, Renseignements du bilan d'ouverture, et T2SCH125, Renseignements de l'état des résultats, vous permettent d'inscrire dans des colonnes les postes de l'IGRF et les montants correspondants.",
+      "extraction_method": "rc4088-gifi-schedule-purpose-v1",
+      "artifact_path": "data/sources/t2-schedules/guides/76efd317ba4cad80fe6b4dfeb771f7280d8444c88d837cfb3c00f7f770efea60.html"
+    }
+  ],
+  "guide_sources": [
+    {
+      "form_id": "RC4088",
+      "edition": "RC4088-Rev-23",
+      "language": "fr",
+      "title": "Index général des renseignements financiers (IGRF)",
+      "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/publications/rc4088/general-renseignements-financiers-igrf.html",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/publications/rc4088/general-renseignements-financiers-igrf.html",
+      "sha256": "76efd317ba4cad80fe6b4dfeb771f7280d8444c88d837cfb3c00f7f770efea60",
+      "artifact_path": "data/sources/t2-schedules/guides/76efd317ba4cad80fe6b4dfeb771f7280d8444c88d837cfb3c00f7f770efea60.html",
+      "acquired_at": "2026-10-08",
+      "section_keys": [
+        "gifi_appendix_a",
+        "gifi_reporting_in_dollars"
+      ]
+    }
+  ],
+  "capability_scope": {
+    "scope_id": "T2SCH125-2023-fillable-tax-fields-v1",
+    "semantic_field_count": 321,
+    "writable_field_count": 314,
+    "read_only_field_count": 7,
+    "normalized_widget_count": 321,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 16,
+    "unresolved_xfa_field_count": 19,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_widget_reasons": [
+      "action_button_not_tax_data",
+      "warning_button_not_tax_data"
+    ],
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page1.Footer_sf.PageNumbers.CurrentPage",
+      "form1.Page1.Footer_sf.PageNumbers.PageCount",
+      "form1.Page1.Pg1_ident_bar2.Line_0003.Note_1",
+      "form1.Page1.Pg1_tables.Pg1_table1.Row33.cellule1.Note_2",
+      "form1.Page1.Pg1_tables.Pg1_table3.Row33.cellule1.Note_2",
+      "form1.Page1.Pg1_tables.Pg1_table3.Row34.cellule1.Note_2",
+      "form1.Page2.Pg2_Sch140.Pg2_Sch140_Tables.Pg2_Sch140_Table1.Row1.cellule1.Note_4",
+      "form1.Page2.Pg2_Sch140.Pg2_Sch140_Tables.Pg2_Sch140_Table2.Row9.cellule1.Note_4",
+      "form1.Page2.Pg2_Tables.Pg2_Table1.Row10.cellule1.Note_1",
+      "form1.Page2.Pg2_Tables.Pg2_Table3.Row20.cellule1.Note_1",
+      "form1.Page2.Pg2_Tables.Pg2_Table3.Row21.cellule1.Note_1",
+      "form1.Page2.Pg2_Tables.Pg2_Table3.Row22.cellule1.Note_2",
+      "form1.Page2.Pg2_Tables.Pg2_Table4.Row9.cellule1.Note_2",
+      "form1.Page2.Pg2_Tables.Pg2_Table5.Row8.cellule1.Note_3",
+      "form1.Page3.PageNumbers.CurrentPage",
+      "form1.Page3.PageNumbers.PageCount",
+      "form1.Page4.PageNumbers.CurrentPage",
+      "form1.Page4.PageNumbers.PageCount"
+    ]
+  }
+}

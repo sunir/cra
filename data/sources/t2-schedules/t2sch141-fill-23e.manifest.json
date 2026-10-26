@@ -1,0 +1,65 @@
+{
+  "form_id": "T2SCH141",
+  "family": "T2",
+  "role": "schedule",
+  "title": "T2SCH141 General Index of Financial Information (GIFI) - Additional Information",
+  "purpose": "Schedule T2SCH141, General Index of Financial Information (GIFI) – Additional Information, is for providing the additional information.",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch141.html",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch141/t2sch141-fill-23e.pdf",
+  "language": "en",
+  "edition": "T2SCH141-2023-fillable",
+  "published_date": "2023-08-23",
+  "acquired_at": "2026-10-08",
+  "sha256": "0ac113aa49c0c686cb73088085ae389db9036b2fecbca6aeedcc75bf2fae5f17",
+  "localization_sources": [
+    {
+      "metadata_key": "title",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch141.html",
+      "source_sha256": "967c2606c3fc3ad7f7deb1b19df6022ec7bdd84b3c08b835c284ce75f32b7188",
+      "source_text": "T2SCH141 General Index of Financial Information (GIFI) - Additional Information",
+      "extraction_method": "landing-page-h1-v1",
+      "artifact_path": "data/sources/discovery/t2-schedules-html/967c2606c3fc3ad7f7deb1b19df6022ec7bdd84b3c08b835c284ce75f32b7188.html"
+    },
+    {
+      "metadata_key": "purpose",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4088/general-index-financial-information-gifi.html",
+      "source_sha256": "76b8787fd09cd6efa62b55cc5a9ed82d07d153db89af0b52d7b15d5cacfa5d30",
+      "source_text": "Schedule T2SCH141, General Index of Financial Information (GIFI) – Additional Information, is for providing the additional information.",
+      "extraction_method": "rc4088-gifi-schedule-purpose-v1",
+      "artifact_path": "data/sources/t2-schedules/guides/76b8787fd09cd6efa62b55cc5a9ed82d07d153db89af0b52d7b15d5cacfa5d30.html"
+    }
+  ],
+  "guide_sources": [
+    {
+      "form_id": "RC4088",
+      "edition": "RC4088-Rev-23",
+      "language": "en",
+      "title": "General Index of Financial Information (GIFI)",
+      "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4088/general-index-financial-information-gifi.html",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4088/general-index-financial-information-gifi.html",
+      "sha256": "76b8787fd09cd6efa62b55cc5a9ed82d07d153db89af0b52d7b15d5cacfa5d30",
+      "artifact_path": "data/sources/t2-schedules/guides/76b8787fd09cd6efa62b55cc5a9ed82d07d153db89af0b52d7b15d5cacfa5d30.html",
+      "acquired_at": "2026-10-08"
+    }
+  ],
+  "capability_scope": {
+    "scope_id": "T2SCH141-2023-fillable-tax-fields-v1",
+    "semantic_field_count": 39,
+    "writable_field_count": 39,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 54,
+    "unmapped_widget_count": 4,
+    "unclassified_widget_count": 0,
+    "unresolved_xfa_field_count": 7,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_EN",
+      "form1.Page1.P1_sf.Line_097_sf.Footnote2",
+      "form1.Page1.P1_sf.Line_111_sf.Footnote1",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount",
+      "form1.Page2.PageNumbers.CurrentPage",
+      "form1.Page2.PageNumbers.PageCount"
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH44-CRA-t2sch44-fill-07",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH44",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch44.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/74fe506b410064888d7eba25f0faae4edb2e425f8080629ed70bc1eef8d72ac8.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "74fe506b410064888d7eba25f0faae4edb2e425f8080629ed70bc1eef8d72ac8",
+      "source_text": "T2SCH44 Transactions avec un lien de dépendance",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch44.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/74fe506b410064888d7eba25f0faae4edb2e425f8080629ed70bc1eef8d72ac8.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "74fe506b410064888d7eba25f0faae4edb2e425f8080629ed70bc1eef8d72ac8",
+      "source_text": "Fournissez cette annexe lorsque des biens d'une société ayant un lien de dépendance ont été transférés ou reçus, dans l'année d'imposition, en vertu d'un choix selon le paragraphe 85(1) ou (2) ou 142.7(3) de la Loi de l'impôt sur le revenu fédérale.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch44.html"
+    }
+  ],
+  "purpose": "Fournissez cette annexe lorsque des biens d'une société ayant un lien de dépendance ont été transférés ou reçus, dans l'année d'imposition, en vertu d'un choix selon le paragraphe 85(1) ou (2) ou 142.7(3) de la Loi de l'impôt sur le revenu fédérale.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch44-fill-07f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch44-fill-07f.pdf)",
+  "role": "schedule",
+  "sha256": "51d38935125b74dfe3ba0a90f8d9a285db37e138e24eab18168ddc6be32ce15d",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch44/t2sch44-fill-07f.pdf",
+  "title": "T2SCH44 Transactions avec un lien de dépendance"
+}

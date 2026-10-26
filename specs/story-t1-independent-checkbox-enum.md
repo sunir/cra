@@ -1,0 +1,7 @@
+# T1 line 26600: independent yes/no buttons
+
+The Ontario 5006-R return prints foreign-property reporting as line 26600. Its bilingual XFA templates expose separate, unbound yes/no checkButton children, and its AcroForm uses two independently named `/Btn` widgets with distinct `/1` and `/2` on appearances. Treating either child as an isolated Boolean would lose the mutual-exclusion choice and duplicate the printed line.
+
+The T1 normalizer groups only the two line 26600 children when the localized question, `Yes`/`No` or `Oui`/`Non` labels, XFA states, exact PDF paths, button export states and widget count all agree. It emits `5006-R:{edition}:line:26600:0:enum`, with canonical `yes` and `no` values and localized labels. The candidate binding explicitly records no XFA dataset path and `candidate_acroform_only`; the two source child fields remain available as raw evidence.
+
+The runtime reads the widgets by their catalogued indices, returns blank when both are off, and reports conflicting state if both are selected. Fill selects one native button and clears the other, then checks the requested enum through catalog readback. `tests/test_t1_foreign_property_choice.py` covers both answers, blank values, and a deliberately conflicting PDF in English and French; `tests/test_package_fill.py` fills `yes` in a generated T1 return with Schedule 3. Opt-in PDF.js cases assert that the selected answer renders checked and the other answer renders clear in both languages. Whole-return readiness remains review-required.

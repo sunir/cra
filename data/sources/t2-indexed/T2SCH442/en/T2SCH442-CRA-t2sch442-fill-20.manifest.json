@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH442-CRA-t2sch442-fill-20",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH442",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch442.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/ceea1db738d1c49e51a86a47a6b2dcf8f62c143f8d95478037a968db8d096a36.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "ceea1db738d1c49e51a86a47a6b2dcf8f62c143f8d95478037a968db8d096a36",
+      "source_text": "T2SCH442 Yukon Research and Development Tax Credit",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch442.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/ceea1db738d1c49e51a86a47a6b2dcf8f62c143f8d95478037a968db8d096a36.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "ceea1db738d1c49e51a86a47a6b2dcf8f62c143f8d95478037a968db8d096a36",
+      "source_text": "A schedule for corporations who have incurred eligible expenditures for scientific research and experimental development carried out in the Yukon.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch442.html"
+    }
+  ],
+  "purpose": "A schedule for corporations who have incurred eligible expenditures for scientific research and experimental development carried out in the Yukon.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t2sch442-fill-20e.pdf) Previous years: Accessible Fillable PDFs This form is also available for the years listed below: 2011 – Fillable PDF (t2sch442-fill-11e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t2sch442-fill-20e.pdf)",
+  "role": "schedule",
+  "sha256": "c52820238798154871fe3815c4a30c028ea60563c258ce68072f8f39d16cf2a5",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch442/t2sch442-fill-20e.pdf",
+  "title": "T2SCH442 Yukon Research and Development Tax Credit"
+}

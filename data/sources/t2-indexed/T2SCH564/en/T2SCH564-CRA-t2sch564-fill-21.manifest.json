@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH564-CRA-t2sch564-fill-21",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH564",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch564.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/92f0c36ca2c7d78b2143746d5ed9c0cd364a21b52589bc9e3f7fcd07d5018a62.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "92f0c36ca2c7d78b2143746d5ed9c0cd364a21b52589bc9e3f7fcd07d5018a62",
+      "source_text": "T2SCH564 Ontario Book Publishing Tax Credit",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch564.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/92f0c36ca2c7d78b2143746d5ed9c0cd364a21b52589bc9e3f7fcd07d5018a62.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "92f0c36ca2c7d78b2143746d5ed9c0cd364a21b52589bc9e3f7fcd07d5018a62",
+      "source_text": "Use this form to claim an Ontario book publishing tax credit (OBPTC).",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch564.html"
+    }
+  ],
+  "purpose": "Use this form to claim an Ontario book publishing tax credit (OBPTC).",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t2sch564-fill-21e.pdf) Previous years: Accessible Fillable PDFs This form is also available for the years listed below: 2011 – Fillable PDF (t2sch564-fill-11e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t2sch564-fill-21e.pdf)",
+  "role": "schedule",
+  "sha256": "1bce3c3f8b5ddc89bba79140ac2b18a7397f2896183a0c0cff743e92f2f4363c",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch564/t2sch564-fill-21e.pdf",
+  "title": "T2SCH564 Ontario Book Publishing Tax Credit"
+}

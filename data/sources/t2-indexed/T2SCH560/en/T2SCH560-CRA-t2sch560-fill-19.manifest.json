@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH560-CRA-t2sch560-fill-19",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH560",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch560.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/2b7be0a2b44dac4434aadad1c7dc19d9e54b280ef93ad9e76b65479b5c601448.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "2b7be0a2b44dac4434aadad1c7dc19d9e54b280ef93ad9e76b65479b5c601448",
+      "source_text": "T2SCH560 Ontario Interactive Digital Media Tax Credit",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch560.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/2b7be0a2b44dac4434aadad1c7dc19d9e54b280ef93ad9e76b65479b5c601448.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "2b7be0a2b44dac4434aadad1c7dc19d9e54b280ef93ad9e76b65479b5c601448",
+      "source_text": "Use this form to claim an Ontario interactive digital media tax credit (OIDMTC).",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch560.html"
+    }
+  ],
+  "purpose": "Use this form to claim an Ontario interactive digital media tax credit (OIDMTC).",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t2sch560-fill-19e.pdf) Previous years: Accessible Fillable PDFs This form is also available for the years listed below: 2017 – Fillable PDF (t2sch560-fill-17e.pdf) 2011 – Fillable PDF (t2sch560-fill-11e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t2sch560-fill-19e.pdf)",
+  "role": "schedule",
+  "sha256": "89e83b0e29b5e57868f86afa6294e8a66ce2019d948aeabc3e228bf9c6be1516",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch560/t2sch560-fill-19e.pdf",
+  "title": "T2SCH560 Ontario Interactive Digital Media Tax Credit"
+}

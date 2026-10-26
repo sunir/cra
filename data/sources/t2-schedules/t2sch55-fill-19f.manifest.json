@@ -1,0 +1,54 @@
+{
+  "acquired_at": "2026-10-09",
+  "edition": "T2SCH55-2019-fillable",
+  "family": "T2",
+  "form_id": "T2SCH55",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch55.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/1cd51ac3c7b054bde2dac15bdceb32c30897f1a99eb06551ca5fe1732f1213f8.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "1cd51ac3c7b054bde2dac15bdceb32c30897f1a99eb06551ca5fe1732f1213f8",
+      "source_text": "T2SCH55 Impôt de la Partie III.1 sur les désignations excessives de dividendes déterminés",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch55.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/1cd51ac3c7b054bde2dac15bdceb32c30897f1a99eb06551ca5fe1732f1213f8.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "1cd51ac3c7b054bde2dac15bdceb32c30897f1a99eb06551ca5fe1732f1213f8",
+      "source_text": "Chaque société résidente du Canada qui paie un dividende imposable (autre qu'un dividende sur les gains en capital selon le paragraphe 130.1(4) ou 131(1)) dans l'année d'imposition doit remplir cette annexe.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch55.html"
+    }
+  ],
+  "purpose": "Chaque société résidente du Canada qui paie un dividende imposable (autre qu'un dividende sur les gains en capital selon le paragraphe 130.1(4) ou 131(1)) dans l'année d'imposition doit remplir cette annexe.",
+  "purpose_status": "source_text_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch55-fill-19f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2015 – PDF à remplir (t2sch55-fill-15f.pdf) 2011 – PDF à remplir (t2sch55-fill-11f.pdf) 2007 – PDF à remplir (t2sch55-fill-07f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch55-fill-19f.pdf)",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch55/t2sch55-fill-19f.pdf",
+  "title": "T2SCH55 Impôt de la Partie III.1 sur les désignations excessives de dividendes déterminés",
+  "sha256": "14ceacf8e3045031be3876df7c6cf39d3a397b154bf5c9330f1b59a7b449546b",
+  "capability_scope": {
+    "scope_id": "T2SCH55-2019-fillable-tax-fields-v1",
+    "semantic_field_count": 15,
+    "writable_field_count": 15,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 15,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 3,
+    "unresolved_xfa_field_count": 3,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_widget_reasons": [
+      "action_button_not_tax_data",
+      "warning_button_not_tax_data"
+    ],
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page1.Part1_content.Line_180.Note",
+      "form1.Page1.Part2.Line_280.Note"
+    ]
+  }
+}

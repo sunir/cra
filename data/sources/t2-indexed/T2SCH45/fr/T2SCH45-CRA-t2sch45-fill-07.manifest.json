@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH45-CRA-t2sch45-fill-07",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH45",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch45.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/336eeca8b36f87a15bfa7b45492337f2cc328089b22ccb856857102aca269f08.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "336eeca8b36f87a15bfa7b45492337f2cc328089b22ccb856857102aca269f08",
+      "source_text": "T2SCH45 Convention concernant l'obligation de payer l'impôt de la Partie VI.1",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch45.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/336eeca8b36f87a15bfa7b45492337f2cc328089b22ccb856857102aca269f08.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "336eeca8b36f87a15bfa7b45492337f2cc328089b22ccb856857102aca269f08",
+      "source_text": "Annexe pour transférer la totalité ou une partie de l'impôt de la partie VI.1 à payer d'une société (cédante) à une société canadienne imposable liée (cessionnaire).",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch45.html"
+    }
+  ],
+  "purpose": "Annexe pour transférer la totalité ou une partie de l'impôt de la partie VI.1 à payer d'une société (cédante) à une société canadienne imposable liée (cessionnaire).",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch45-fill-07f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch45-fill-07f.pdf)",
+  "role": "schedule",
+  "sha256": "b0193b843bc6036ea66ebd9d12d6c84ca9aef2ba8833a9e101a3e45c6f23148c",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch45/t2sch45-fill-07f.pdf",
+  "title": "T2SCH45 Convention concernant l'obligation de payer l'impôt de la Partie VI.1"
+}

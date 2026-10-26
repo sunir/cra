@@ -1,0 +1,25 @@
+{
+  "coverage": {
+    "current_intake_complete": 2480,
+    "current_terminal_nonpdf": 54,
+    "discovery_rows_present": 2534,
+    "indexed_form_languages": 2534,
+    "outcome_counts": {
+      "intake_complete": 2480,
+      "no_pdf_link": 54
+    },
+    "pending_refresh": 0
+  },
+  "database": "build/cra-index-intake.sqlite",
+  "database_integrity": "not_completed",
+  "offline": true,
+  "operation": "cra-index-v9-final-currentness-census",
+  "outcome_interpretation": {
+    "ambiguous_pdf_candidates": "current review-required PDF selection ambiguity",
+    "intake_complete": "current v9 PDF intakes with current extraction stages",
+    "no_pdf_link": "terminal entries whose official landing pages expose no PDF candidate"
+  },
+  "requested": 0,
+  "skipped_already_complete": 2480,
+  "skipped_terminal_outcomes": 2534
+}

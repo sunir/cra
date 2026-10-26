@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cra-forms.local/schemas/bilingual-pdf-rule-pairs.schema.json",
+  "title": "Review-only bilingual PDF rule pair suggestions",
+  "type": "object",
+  "required": [
+    "schema_version", "operation", "source_hashes", "pairing_method",
+    "review_status", "logic_status", "semantic_equivalence_asserted", "counts", "pairs"
+  ],
+  "properties": {
+    "schema_version": {"const": "2"},
+    "operation": {"const": "suggest_bilingual_pdf_rule_pairs"},
+    "source_hashes": {
+      "type": "object",
+      "required": ["en", "fr"],
+      "properties": {
+        "en": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "fr": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      },
+      "additionalProperties": false
+    },
+    "pairing_method": {"const": "exact_reference_signature_v2"},
+    "review_status": {"const": "review_required"},
+    "logic_status": {"const": "text_only"},
+    "semantic_equivalence_asserted": {"const": false},
+    "counts": {
+      "type": "object",
+      "required": ["english_rule_candidates", "french_rule_candidates", "paired_candidates",
+        "unpaired_english_candidates", "unpaired_french_candidates", "ambiguous_signatures",
+        "english_field_match_candidates", "french_field_match_candidates",
+        "paired_rules_with_field_candidates_both_languages"],
+      "properties": {
+        "english_rule_candidates": {"type": "integer", "minimum": 0},
+        "french_rule_candidates": {"type": "integer", "minimum": 0},
+        "paired_candidates": {"type": "integer", "minimum": 0},
+        "unpaired_english_candidates": {"type": "integer", "minimum": 0},
+        "unpaired_french_candidates": {"type": "integer", "minimum": 0},
+        "ambiguous_signatures": {"type": "integer", "minimum": 0},
+        "english_field_match_candidates": {"type": "integer", "minimum": 0},
+        "french_field_match_candidates": {"type": "integer", "minimum": 0},
+        "paired_rules_with_field_candidates_both_languages": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "pairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["english_candidate_id", "french_candidate_id", "kind_candidate",
+          "reference_signature", "english", "french", "match_method", "review_status",
+          "logic_status", "semantic_equivalence"],
+        "properties": {
+          "english_candidate_id": {"type": "string"},
+          "french_candidate_id": {"type": "string"},
+          "kind_candidate": {"enum": ["eligibility_condition", "calculation_instruction", "form_instruction"]},
+          "reference_signature": {"type": "array", "minItems": 1, "items": {
+            "type": "object", "required": ["kind_candidate", "relation_candidate", "role_candidate", "identifiers"],
+            "properties": {
+              "kind_candidate": {"enum": ["line", "box"]},
+              "relation_candidate": {"enum": ["single", "list", "range"]},
+              "role_candidate": {"enum": ["source", "destination", "unspecified"]},
+              "identifiers": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+            }, "additionalProperties": false
+          }},
+          "english": {"$ref": "#/$defs/localizedText"},
+          "french": {"$ref": "#/$defs/localizedText"},
+          "match_method": {"const": "exact_reference_signature_v2"},
+          "review_status": {"const": "review_required"},
+          "logic_status": {"const": "text_only"},
+          "semantic_equivalence": {"const": false}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "$defs": {
+    "sourceDestinationLinks": {"type": "array", "items": {"type": "object",
+      "required": ["relation_index", "source_reference_index", "relation_candidate",
+        "relation_method", "review_status", "resolution_status"],
+      "properties": {
+        "relation_index": {"type": "integer", "minimum": 0},
+        "source_reference_index": {"type": "integer", "minimum": 0},
+        "destination_phrase_index": {"type": "integer", "minimum": 0},
+        "destination_reference_index": {"type": "integer", "minimum": 0},
+        "relation_candidate": {"const": "source_to_destination"},
+        "relation_method": {"type": "string"},
+        "review_status": {"const": "review_required"},
+        "resolution_status": {"const": "unresolved"}
+      }, "oneOf": [
+        {"required": ["destination_phrase_index"]},
+        {"required": ["destination_reference_index"]}
+      ], "additionalProperties": false}},
+    "localizedText": {
+      "type": "object",
+      "required": ["page_index", "text", "bbox", "bbox_coordinate_space", "source_spans",
+        "printed_reference_candidates", "field_phrase_candidates", "source_destination_links"],
+      "properties": {
+        "page_index": {"type": "integer", "minimum": 0},
+        "text": {"type": "string", "minLength": 1},
+        "bbox": {"oneOf": [{"type": "null"}, {"type": "array", "minItems": 4,
+          "maxItems": 4, "items": {"type": "number"}}]},
+        "bbox_coordinate_space": {"const": "crop_relative_top_left_rotated_pdf_points"},
+        "source_spans": {"type": "array", "items": {"type": "object",
+          "required": ["source_order", "page_index", "span_index", "extraction_method", "bbox", "text"],
+          "properties": {
+            "source_order": {"type": "integer", "minimum": 0},
+            "page_index": {"type": "integer", "minimum": 0},
+            "span_index": {"type": "integer", "minimum": 0},
+            "extraction_method": {"type": "string"},
+            "bbox": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+            "text": {"type": "string"}
+          }, "additionalProperties": false}},
+        "printed_reference_candidates": {"type": "array", "items": {"type": "object",
+          "required": ["reference_index", "kind_candidate", "mention_text", "identifiers",
+            "relation_candidate", "role_candidate", "role_method", "extraction_method",
+            "review_status", "resolution_status", "field_match_candidates"],
+          "properties": {
+            "reference_index": {"type": "integer", "minimum": 0},
+            "kind_candidate": {"enum": ["line", "box"]},
+            "mention_text": {"type": "string"},
+            "identifiers": {"type": "array", "items": {"type": "string"}},
+            "relation_candidate": {"enum": ["single", "list", "range"]},
+            "role_candidate": {"enum": ["source", "destination", "unspecified"]},
+            "role_method": {"type": "string"},
+            "extraction_method": {"type": "string"},
+            "review_status": {"const": "review_required"},
+            "resolution_status": {"const": "unresolved"},
+            "field_match_candidates": {"type": "array", "items": {"type": "object",
+              "required": ["identifier", "field_candidate_id", "match_method", "review_status",
+                "target_status", "source_kind", "source_index", "source_ref", "semantic_key_candidate",
+                "occurrence_candidate", "value_type_candidate", "access_candidate", "printed_identifier",
+                "description_candidate"],
+              "properties": {
+                "identifier": {"type": "string"},
+                "field_candidate_id": {"type": "string"},
+                "match_method": {"type": "string"},
+                "review_status": {"const": "review_required"},
+                "target_status": {"const": "unresolved"},
+                "source_kind": {"enum": ["xfa", "acroform"]},
+                "source_index": {"type": "integer"},
+                "source_ref": {"type": "string"},
+                "semantic_key_candidate": {"type": "string"},
+                "occurrence_candidate": {"type": "integer"},
+                "value_type_candidate": {"type": "string"},
+                "access_candidate": {"type": ["string", "null"]},
+                "printed_identifier": {"type": ["string", "null"]},
+                "description_candidate": {"type": ["string", "null"]}
+              }, "additionalProperties": false}}
+          }, "additionalProperties": false}},
+        "field_phrase_candidates": {"type": "array", "items": {"type": "object",
+          "required": ["phrase_index", "phrase_text", "normalized_phrase", "page_index_hint",
+            "extraction_method", "review_status", "role_candidate", "role_method", "field_match_candidates"],
+          "properties": {
+            "phrase_index": {"type": "integer", "minimum": 0},
+            "phrase_text": {"type": "string"},
+            "normalized_phrase": {"type": "string"},
+            "page_index_hint": {"type": ["integer", "null"]},
+            "extraction_method": {"type": "string"},
+            "review_status": {"const": "review_required"},
+            "role_candidate": {"enum": ["source", "destination", "unspecified"]},
+            "role_method": {"type": "string"},
+            "field_match_candidates": {"type": "array", "items": {"type": "object",
+              "required": ["field_candidate_id", "match_method", "review_status", "target_status",
+                "source_kind", "source_index", "source_ref", "semantic_key_candidate", "occurrence_candidate",
+                "value_type_candidate", "access_candidate", "printed_identifier", "description_candidate"],
+              "properties": {
+                "field_candidate_id": {"type": "string"},
+                "match_method": {"type": "string"},
+                "review_status": {"const": "review_required"},
+                "target_status": {"const": "unresolved"},
+                "source_kind": {"enum": ["xfa", "acroform"]},
+                "source_index": {"type": "integer"},
+                "source_ref": {"type": "string"},
+                "semantic_key_candidate": {"type": "string"},
+                "occurrence_candidate": {"type": "integer"},
+                "value_type_candidate": {"type": "string"},
+                "access_candidate": {"type": ["string", "null"]},
+                "printed_identifier": {"type": ["string", "null"]},
+                "description_candidate": {"type": ["string", "null"]}
+              }, "additionalProperties": false}}
+          }, "additionalProperties": false}},
+        "source_destination_links": {"type": "object",
+          "required": ["reference_to_phrase", "reference_to_reference"],
+          "properties": {
+            "reference_to_phrase": {"$ref": "#/$defs/sourceDestinationLinks"},
+            "reference_to_reference": {"$ref": "#/$defs/sourceDestinationLinks"}
+          }, "additionalProperties": false}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,22 @@
+{
+  "renderer": "Mozilla PDF.js",
+  "renderer_version": "5.4.624",
+  "template_sha256": "0b242d7ea6f05b532dcb6718d8a7946981b212aa598b679064171a02ba94aaa1",
+  "input_sha256": "3b3de664669cfe9ff09fa67188621e8c29c3413788eb1b0d3459878c50cc0fa2",
+  "page_count": 9,
+  "xfa_mode": "hybrid_pdf_with_xfa",
+  "field_name": "form1[0].Page1[0].ID_Sub[0].Left_sub[0].Field_011[0]",
+  "baseline_value": "",
+  "baseline_display_value": "",
+  "value": "123 Example Street",
+  "display_value": "123 Example Street",
+  "visible": true,
+  "bbox_viewport_css_px": [
+    407.328125,
+    371.328125,
+    317.328125,
+    14.65625
+  ],
+  "appearance_status": "visible_value_matched",
+  "screenshot": "../../specs/evidence/t2-line-011-pdfjs.png"
+}

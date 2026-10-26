@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH54-CRA-t2sch54-fill-24",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH54",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch54.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/df2f0aca5dbbed6c2c0c06f987b3e3d34d3117d93b74120560dd9fbcb5be4571.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "df2f0aca5dbbed6c2c0c06f987b3e3d34d3117d93b74120560dd9fbcb5be4571",
+      "source_text": "T2SCH54 Calcul du compte de revenu à taux réduit (CRTR)",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch54.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/df2f0aca5dbbed6c2c0c06f987b3e3d34d3117d93b74120560dd9fbcb5be4571.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "df2f0aca5dbbed6c2c0c06f987b3e3d34d3117d93b74120560dd9fbcb5be4571",
+      "source_text": "Utilisez cette annexe pour calculer le solde du compte de revenu à taux réduit (CRTR) à tout moment dans l'année d'imposition si vous êtes une société résidente du Canada et que vous remplissez l'une des conditions requise.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch54.html"
+    }
+  ],
+  "purpose": "Utilisez cette annexe pour calculer le solde du compte de revenu à taux réduit (CRTR) à tout moment dans l'année d'imposition si vous êtes une société résidente du Canada et que vous remplissez l'une des conditions requise.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch54-fill-24f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2021 – PDF à remplir (t2sch54-fill-21f.pdf) 2019 – PDF à remplir (t2sch54-fill-19f.pdf) 2017 – PDF à remplir (t2sch54-fill-17f.pdf) 2015 – PDF à remplir (t2sch54-fill-15f.pdf) 2007 – PDF à remplir (t2sch54-fill-07f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch54-fill-24f.pdf)",
+  "role": "schedule",
+  "sha256": "4fb1ad9531c59218d08ab01e4b891b545bbb9eab7b1e4372b6ae695b6fa10219",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch54/t2sch54-fill-24f.pdf",
+  "title": "T2SCH54 Calcul du compte de revenu à taux réduit (CRTR)"
+}

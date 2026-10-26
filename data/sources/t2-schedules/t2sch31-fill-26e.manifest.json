@@ -1,0 +1,67 @@
+{
+  "acquired_at": "2026-10-08",
+  "edition": "T2SCH31-2026-fillable",
+  "family": "T2",
+  "form_id": "T2SCH31",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch31.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/7bcba1670c48f0a0d0ba7ea8f7044e63e2cf10e4756718aa24d712cf5dfa9c1b.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "7bcba1670c48f0a0d0ba7ea8f7044e63e2cf10e4756718aa24d712cf5dfa9c1b",
+      "source_text": "T2SCH31 Investment Tax Credit - Corporations",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch31.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/7bcba1670c48f0a0d0ba7ea8f7044e63e2cf10e4756718aa24d712cf5dfa9c1b.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "7bcba1670c48f0a0d0ba7ea8f7044e63e2cf10e4756718aa24d712cf5dfa9c1b",
+      "source_text": "Schedule for use by corporations to claim, deduct, carry forward, carry back or transfer an investment tax credit (ITC), or have it recaptured. ITCs are earned on qualified properties and expenditures (SR&ED, pre-production mining, apprenticeship, child care spaces).",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch31.html"
+    }
+  ],
+  "purpose": "Schedule for use by corporations to claim, deduct, carry forward, carry back or transfer an investment tax credit (ITC), or have it recaptured. ITCs are earned on qualified properties and expenditures (SR&ED, pre-production mining, apprenticeship, child care spaces).",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t2sch31-fill-26e.pdf) Previous years: Accessible Fillable PDFs This form is also available for the years listed below: 2024 – Fillable PDF (t2sch31-fill-11-24e.pdf) 2022 – Fillable PDF (t2sch31-fill-22e.pdf) 2021 – Fillable PDF (t2sch31-fill-21e.pdf) 2019 – Fillable PDF (t2sch31-fill-19e.pdf) 2017 – Fillable PDF (t2sch31-fill-17e.pdf) 2016 – Fillable PDF (t2sch31-fill-16e.pdf) 2015 – Fillable PDF (t2sch31-fill-15e.pdf) 2013 – Fillable PDF (t2sch31-fill-13e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t2sch31-fill-26e.pdf)",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch31/t2sch31-fill-26e.pdf",
+  "title": "T2SCH31 Investment Tax Credit - Corporations",
+  "sha256": "99a776df50712d743d13ff53afee5354c163896e41ca024e58297c989e3a5f79",
+  "capability_scope": {
+    "scope_id": "T2SCH31-2026-fillable-tax-fields-v1",
+    "semantic_field_count": 278,
+    "writable_field_count": 278,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 285,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 25,
+    "unresolved_xfa_field_count": 16,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_widget_reasons": [
+      "action_button_not_tax_data",
+      "informational_note_button_not_tax_data",
+      "warning_button_not_tax_data"
+    ],
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_EN",
+      "form1.Page10.Part19.Table.HeaderRow.Header4.Footnote11",
+      "form1.Page3.Part2A_sub.Footnote_1",
+      "form1.Page3.Part2A_sub.Footnote_2",
+      "form1.Page3.Part3_sub.Footnote3",
+      "form1.Page4.Part8_sub.Footnote4",
+      "form1.Page5.Part10A.Footnote6",
+      "form1.Page5.Part10A.Footnote_6",
+      "form1.Page5.Part10B.Footnote7",
+      "form1.Page5.Part10B.Footnote_7",
+      "form1.Page5.Part9_sub.Footnote5",
+      "form1.Page6.Part11.Footnote8",
+      "form1.Page6.Part11.Footnote9",
+      "form1.Page7.Part14_sub.Footnote10",
+      "form1.Page8.Part16.Table_1.HeaderRow.Header2.Footnote",
+      "form1.designer__defaultHyphenation"
+    ]
+  }
+}

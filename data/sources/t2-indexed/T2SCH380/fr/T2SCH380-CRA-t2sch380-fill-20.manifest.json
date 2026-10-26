@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH380-CRA-t2sch380-fill-20",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH380",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch380.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/ccda5b770434d0fca45120a91e4c96c8075943826c94a95358eb0a0188613f4b.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "ccda5b770434d0fca45120a91e4c96c8075943826c94a95358eb0a0188613f4b",
+      "source_text": "T2SCH380 Crédit d'impôt du Manitoba pour la recherche et le développement",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch380.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/ccda5b770434d0fca45120a91e4c96c8075943826c94a95358eb0a0188613f4b.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "ccda5b770434d0fca45120a91e4c96c8075943826c94a95358eb0a0188613f4b",
+      "source_text": "À l'usage des sociétés ayant un établissement stable au Manitoba, qui ont engagé des dépenses admissibles après le 11 mars 1992 pour la recherche scientifique et le développement expérimental effectués dans la province.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch380.html"
+    }
+  ],
+  "purpose": "À l'usage des sociétés ayant un établissement stable au Manitoba, qui ont engagé des dépenses admissibles après le 11 mars 1992 pour la recherche scientifique et le développement expérimental effectués dans la province.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch380-fill-20f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2017 – PDF à remplir (t2sch380-fill-17f.pdf) 2015 – PDF à remplir (t2sch380-fill-15f.pdf) 2014 – PDF à remplir (t2sch380-fill-14f.pdf) 2010 – PDF à remplir (t2sch380-fill-10f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch380-fill-20f.pdf)",
+  "role": "schedule",
+  "sha256": "701c87a9f4e37360b501b29023c17c188d24821def287537e7d2e86c0c3c837a",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch380/t2sch380-fill-20f.pdf",
+  "title": "T2SCH380 Crédit d'impôt du Manitoba pour la recherche et le développement"
+}

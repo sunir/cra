@@ -1,0 +1,911 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "capability_scope": {
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_widget_reasons": [
+      "action_button_not_tax_data"
+    ],
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_EN"
+    ],
+    "normalized_widget_count": 78,
+    "read_only_field_count": 0,
+    "scope_id": "T2SCH25-CRA-t2sch25-fill-20-mapped-fields-v1",
+    "semantic_field_count": 78,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 1,
+    "unresolved_xfa_field_count": 1,
+    "writable_field_count": 78
+  },
+  "edition": "T2SCH25-CRA-t2sch25-fill-20",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH25",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch25.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/90d654c562ada10f6ee41830abe57fd0ef208c43df1ea6197ca9f4a396f9bd63.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "90d654c562ada10f6ee41830abe57fd0ef208c43df1ea6197ca9f4a396f9bd63",
+      "source_text": "T2SCH25 Investment in Foreign Affiliates",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch25.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/90d654c562ada10f6ee41830abe57fd0ef208c43df1ea6197ca9f4a396f9bd63.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "90d654c562ada10f6ee41830abe57fd0ef208c43df1ea6197ca9f4a396f9bd63",
+      "source_text": "Complete this form if a corporation is resident, or is deemed to be resident,and owns shares in one or more foreign affiliates, as defined in subsection 95(1) of the Income Tax Act",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch25.html"
+    }
+  ],
+  "purpose": "Complete this form if a corporation is resident, or is deemed to be resident,and owns shares in one or more foreign affiliates, as defined in subsection 95(1) of the Income Tax Act",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t2sch25-fill-20e.pdf) Previous years: Accessible Fillable PDFs This form is also available for the years listed below: 1999 – Fillable PDF (t2sch25-fill-99e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t2sch25-fill-20e.pdf)",
+  "role": "schedule",
+  "sha256": "4bb4e304aab5151d1a901baf30242b28832e44279f1cdfd59961239f8acccf77",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch25/t2sch25-fill-20e.pdf",
+  "title": "T2SCH25 Investment in Foreign Affiliates",
+  "xfa_field_mappings": [
+    {
+      "template_path": "form1.Page1.BN",
+      "semantic_key": "business_number",
+      "value_type": "identifier",
+      "input_type": "text",
+      "control_type": "textEdit",
+      "format_picture": "text{999999999 AA 9999}",
+      "accessible_label": "Business number. 9 digits, 2 letters, and 4 digits."
+    },
+    {
+      "template_path": "form1.Page1.Corp_Nm",
+      "semantic_key": "corporation_name",
+      "value_type": "text",
+      "input_type": "text",
+      "control_type": "textEdit",
+      "format_picture": null,
+      "accessible_label": "Corporation's name"
+    },
+    {
+      "template_path": "form1.Page1.DateYYYYMMDD_Comb",
+      "semantic_key": "tax_year_end",
+      "value_type": "date",
+      "input_type": "text",
+      "control_type": "textEdit",
+      "format_picture": "text{99999999}",
+      "accessible_label": "Tax year-end. Date. Year 4 digits. Month 2 digits. Day 2 digits.",
+      "pdf_template_path": "form1.Page1.DateYYYYMMDD_Comb_BordersAll.DateYYYYMMDD_Comb"
+    }
+  ],
+  "xfa_option_mappings": [
+    {
+      "template_path": "form1.Page1.Table1.Row1.Cell3",
+      "accessible_label": "Line 300. Is foreign affiliate: 1 controlled, 2 other. Select your option from the drop down menu. Row 1.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Controlled",
+        "Other"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row2.Cell3",
+      "accessible_label": "Line 300. Is foreign affiliate: 1 controlled, 2 other. Select your option from the drop down menu. Row 2.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Controlled",
+        "Other"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row3.Cell3",
+      "accessible_label": "Line 300. Is foreign affiliate: 1 controlled, 2 other. Select your option from the drop down menu. Row 3.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Controlled",
+        "Other"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row4.Cell3",
+      "accessible_label": "Line 300. Is foreign affiliate: 1 controlled, 2 other. Select your option from the drop down menu. Row 4.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Controlled",
+        "Other"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row5.Cell3",
+      "accessible_label": "Line 300. Is foreign affiliate: 1 controlled, 2 other. Select your option from the drop down menu. Row 5.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Controlled",
+        "Other"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row6.Cell3",
+      "accessible_label": "Line 300. Is foreign affiliate: 1 controlled, 2 other. Select your option from the drop down menu. Row 6.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Controlled",
+        "Other"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row7.Cell3",
+      "accessible_label": "Line 300. Is foreign affiliate: 1 controlled, 2 other. Select your option from the drop down menu. Row 7.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Controlled",
+        "Other"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row8.Cell3",
+      "accessible_label": "Line 300. Is foreign affiliate: 1 controlled, 2 other. Select your option from the drop down menu. Row 8.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Controlled",
+        "Other"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row9.Cell3",
+      "accessible_label": "Line 300. Is foreign affiliate: 1 controlled, 2 other. Select your option from the drop down menu. Row 9.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Controlled",
+        "Other"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row10.Cell3",
+      "accessible_label": "Line 300. Is foreign affiliate: 1 controlled, 2 other. Select your option from the drop down menu. Row 10.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Controlled",
+        "Other"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row11.Cell3",
+      "accessible_label": "Line 300. Is foreign affiliate: 1 controlled, 2 other. Select your option from the drop down menu. Row 11.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Controlled",
+        "Other"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row12.Cell3",
+      "accessible_label": "Line 300. Is foreign affiliate: 1 controlled, 2 other. Select your option from the drop down menu. Row 12.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Controlled",
+        "Other"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row13.Cell3",
+      "accessible_label": "Line 300. Is foreign affiliate: 1 controlled, 2 other. Select your option from the drop down menu. Row 13.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Controlled",
+        "Other"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row14.Cell3",
+      "accessible_label": "Line 300. Is foreign affiliate: 1 controlled, 2 other. Select your option from the drop down menu. Row 14.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Controlled",
+        "Other"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row15.Cell3",
+      "accessible_label": "Line 300. Is foreign affiliate: 1 controlled, 2 other. Select your option from the drop down menu. Row 15.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Controlled",
+        "Other"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row16.Cell3",
+      "accessible_label": "Line 300. Is foreign affiliate: 1 controlled, 2 other. Select your option from the drop down menu. Row 16.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Controlled",
+        "Other"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row17.Cell3",
+      "accessible_label": "Line 300. Is foreign affiliate: 1 controlled, 2 other. Select your option from the drop down menu. Row 17.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Controlled",
+        "Other"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row18.Cell3",
+      "accessible_label": "Line 300. Is foreign affiliate: 1 controlled, 2 other. Select your option from the drop down menu. Row 18.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Controlled",
+        "Other"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row19.Cell3",
+      "accessible_label": "Line 300. Is foreign affiliate: 1 controlled, 2 other. Select your option from the drop down menu. Row 19.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Controlled",
+        "Other"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row20.Cell3",
+      "accessible_label": "Line 300. Is foreign affiliate: 1 controlled, 2 other. Select your option from the drop down menu. Row 20.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Controlled",
+        "Other"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row21.Cell3",
+      "accessible_label": "Line 300. Is foreign affiliate: 1 controlled, 2 other. Select your option from the drop down menu. Row 21.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Controlled",
+        "Other"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row22.Cell3",
+      "accessible_label": "Line 300. Is foreign affiliate: 1 controlled, 2 other. Select your option from the drop down menu. Row 22.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Controlled",
+        "Other"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row23.Cell3",
+      "accessible_label": "Line 300. Is foreign affiliate: 1 controlled, 2 other. Select your option from the drop down menu. Row 23.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Controlled",
+        "Other"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row24.Cell3",
+      "accessible_label": "Line 300. Is foreign affiliate: 1 controlled, 2 other. Select your option from the drop down menu. Row 24.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Controlled",
+        "Other"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row25.Cell3",
+      "accessible_label": "Line 300. Is foreign affiliate: 1 controlled, 2 other. Select your option from the drop down menu. Row 25.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Controlled",
+        "Other"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    }
+  ]
+}

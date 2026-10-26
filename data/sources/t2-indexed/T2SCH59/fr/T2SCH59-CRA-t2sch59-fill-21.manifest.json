@@ -1,0 +1,29 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH59-CRA-t2sch59-fill-21",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH59",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch59.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/195ecd1669f3bd5b412129f7992e8859b84d53295dc9d2564faffc0312d27732.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "195ecd1669f3bd5b412129f7992e8859b84d53295dc9d2564faffc0312d27732",
+      "source_text": "T2SCH59 Déclaration de renseignements pour les titres non admissibles",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch59.html"
+    }
+  ],
+  "purpose": "",
+  "purpose_status": "unresolved",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch59-fill-21f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch59-fill-21f.pdf)",
+  "role": "schedule",
+  "sha256": "6e4f4abb0320d2157e317a88c795c94241ad05c93b174aac15eb8201acd4efc5",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch59/t2sch59-fill-21f.pdf",
+  "title": "T2SCH59 Déclaration de renseignements pour les titres non admissibles"
+}

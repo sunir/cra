@@ -1,0 +1,641 @@
+from __future__ import annotations
+
+import hashlib
+import json
+import base64
+import sqlite3
+import subprocess
+import sys
+from pathlib import Path
+
+from jsonschema import validate
+import pymupdf
+import pytest
+
+from cra_forms.ingest import ingest_pdf
+from cra_forms import generic_intake
+from cra_forms import __main__ as cra_cli
+from cra_forms.generic_intake import load_intake_ocr_spans
+from cra_forms.static_discovery import (
+    _suggest_identifier_cell_pairs, discover_static_layout,
+    persist_static_layout_discovery,
+)
+from cra_forms.static_runtime import _static_mapping_sha256, fill_static_form, read_static_form
+
+ROOT = Path(__file__).resolve().parents[1]
+READ_RESULT_SCHEMA = json.loads(
+    (ROOT / "specs/schemas/read-result.schema.json").read_text(encoding="utf-8")
+)
+FILL_RESULT_SCHEMA = json.loads(
+    (ROOT / "specs/schemas/fill-result.schema.json").read_text(encoding="utf-8")
+)
+
+
+def _fixture_pdf() -> bytes:
+    document = pymupdf.open()
+    page = document.new_page(width=612, height=792)
+    page.insert_text((30, 98), "Net income on line 23600")
+    page.draw_rect(pymupdf.Rect(200, 83, 280, 107), color=(0, 0, 0), width=.5)
+    page.insert_text((30, 145), "Tax credit from line 12000")
+    for start, end in [((400, 130), (480, 130)), ((480, 130), (480, 154)),
+                       ((480, 154), (400, 154)), ((400, 154), (400, 130))]:
+        page.draw_line(start, end, color=(0, 0, 0), width=.5)
+    page.draw_rect(pymupdf.Rect(300, 160, 380, 184), color=(0, 0, 0), width=.5)
+    page.insert_text((320, 176), "printed")
+    payload = document.tobytes()
+    document.close()
+    return payload
+
+
+def _three_sided_cell_pdf() -> bytes:
+    document = pymupdf.open()
+    page = document.new_page(width=612, height=792)
+    page.insert_text((30, 98), "Net income on line 23600")
+    page.draw_line((200, 83), (200, 107), color=(0, 0, 0), width=.5)
+    page.draw_line((280, 83), (280, 107), color=(0, 0, 0), width=.5)
+    page.draw_line((200, 83), (280, 83), color=(0, 0, 0), width=.5)
+    payload = document.tobytes()
+    document.close()
+    return payload
+
+
+def _full_page_raster_pdf() -> bytes:
+    document = pymupdf.open()
+    page = document.new_page(width=612, height=792)
+    one_pixel_png = base64.b64decode(
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/"
+        "pKcAAAAASUVORK5CYII="
+    )
+    page.insert_image(page.rect, stream=one_pixel_png)
+    payload = document.tobytes()
+    document.close()
+    return payload
+
+
+def _rasterized_cell_pdf() -> bytes:
+    source = pymupdf.open()
+    page = source.new_page(width=612, height=792)
+    page.insert_text((30, 98), "Net income on line 23600")
+    page.draw_rect(pymupdf.Rect(200, 83, 280, 107), color=(0, 0, 0), width=.5)
+    image = page.get_pixmap(dpi=144, alpha=False).tobytes("png")
+    source.close()
+
+    scanned = pymupdf.open()
+    page = scanned.new_page(width=612, height=792)
+    page.insert_image(page.rect, stream=image)
+    payload = scanned.tobytes()
+    scanned.close()
+    return payload
+
+
+def _near_duplicate_open_cell_pdf() -> bytes:
+    document = pymupdf.open()
+    page = document.new_page(width=612, height=792)
+    page.draw_rect(pymupdf.Rect(200, 83, 280, 107), color=(0, 0, 0), width=.5)
+    page.draw_line((200.2, 83.2), (200.2, 107), color=(0, 0, 0), width=.5)
+    page.draw_line((280.2, 83.2), (280.2, 107), color=(0, 0, 0), width=.5)
+    page.draw_line((200.2, 83.2), (280.2, 83.2), color=(0, 0, 0), width=.5)
+    payload = document.tobytes()
+    document.close()
+    return payload
+
+
+def _percentage_cell_pdf() -> bytes:
+    document = pymupdf.open()
+    page = document.new_page(width=612, height=792)
+    page.insert_text((30, 98), "Tax credit rate 15% on line 12345")
+    page.draw_rect(pymupdf.Rect(260, 83, 340, 107), color=(0, 0, 0), width=.5)
+    payload = document.tobytes()
+    document.close()
+    return payload
+
+
+def _short_box_identifier_pdf(label: str) -> bytes:
+    document = pymupdf.open()
+    page = document.new_page(width=612, height=792)
+    page.insert_text((30, 98), label)
+    page.draw_rect(pymupdf.Rect(250, 83, 340, 107), color=(0, 0, 0), width=.5)
+    payload = document.tobytes()
+    document.close()
+    return payload
+
+
+def _address_number_cell_pdf() -> bytes:
+    document = pymupdf.open()
+    page = document.new_page(width=612, height=792)
+    page.insert_text((30, 210), "Mailing address (apartment - number, street)")
+    page.draw_rect(pymupdf.Rect(315, 201, 450, 212), color=(0, 0, 0), width=.5)
+    payload = document.tobytes()
+    document.close()
+    return payload
+
+
+def test_discover_static_layout_emits_unwritable_review_candidates():
+    report = discover_static_layout(_fixture_pdf())
+    schema = Path(__file__).resolve().parents[1] / "cra_forms/schemas/static-layout-discovery.schema.json"
+    validate(report, json.loads(schema.read_text(encoding="utf-8")))
+    assert report["operation"] == "discover_static_layout"
+    assert report["contract_version"] == "7"
+    assert report["candidate_count"] == 2
+    assert report["identifier_cell_suggestion_count"] >= 1
+    assert report["semantic_mapping_created"] is False
+    assert any(c["bbox"] == [400.0, 130.0, 480.0, 154.0]
+               for c in report["pages"][0]["candidates"])
+    candidate = next(c for c in report["pages"][0]["candidates"]
+                     if c["bbox"] == [200.0, 83.0, 280.0, 107.0])
+    assert candidate["bbox"] == [200.0, 83.0, 280.0, 107.0]
+    assert candidate["boundary_status"] == "closed"
+    assert candidate["label_text_candidate"] == "Net income on line 23600"
+    assert candidate["label_bbox_candidate"] is not None
+    assert candidate["label_bbox_candidate"][0] < candidate["label_bbox_candidate"][2]
+    assert candidate["printed_identifier_candidates"] == ["23600"]
+    assert candidate["value_type_guess"] == "decimal"
+    assert candidate["review_status"] == "review_required"
+    assert candidate["writable"] is False
+    suggestion = next(item for page in report["pages"]
+                      for item in page["identifier_cell_suggestions"]
+                      if item["printed_identifier"] == "23600")
+    assert suggestion["candidate_id"] == candidate["candidate_id"]
+    assert suggestion["review_status"] == "review_required"
+    assert suggestion["writable"] is False
+
+
+def test_discovery_finds_three_sided_vector_cell_as_review_only_candidate():
+    report = discover_static_layout(_three_sided_cell_pdf())
+    schema = Path(__file__).resolve().parents[1] / "cra_forms/schemas/static-layout-discovery.schema.json"
+    validate(report, json.loads(schema.read_text(encoding="utf-8")))
+    candidate = next(
+        item for page in report["pages"] for item in page["candidates"]
+        if item["bbox"] == [200.0, 83.0, 280.0, 107.0]
+    )
+    assert candidate["boundary_status"] == "open_three_sided"
+    assert candidate["printed_identifier_candidates"] == ["23600"]
+    assert candidate["review_status"] == "review_required"
+    assert candidate["writable"] is False
+
+
+def test_discovery_marks_full_page_raster_as_requiring_ocr():
+    report = discover_static_layout(_full_page_raster_pdf())
+    page = report["pages"][0]
+    assert page["raster_image_count"] == 1
+    assert page["raster_image_bboxes"] == [[0.0, 0.0, 612.0, 792.0]]
+    assert page["raster_layout_status"] == "full_page_image_requires_ocr"
+    assert page["candidate_count"] == 0
+
+
+def test_discovery_finds_closed_answer_cell_in_full_page_raster():
+    report = discover_static_layout(_rasterized_cell_pdf())
+    schema = ROOT / "cra_forms/schemas/static-layout-discovery.schema.json"
+    validate(report, json.loads(schema.read_text(encoding="utf-8")))
+    page = report["pages"][0]
+    assert page["raster_layout_status"] == "raster_cells_detected"
+    candidates = page["candidates"]
+    assert len(candidates) == 1
+    candidate = candidates[0]
+    assert candidate["boundary_status"] == "raster_closed"
+    assert candidate["bbox"] == pytest.approx([200, 83, 280, 107], abs=1)
+    assert candidate["label_text_candidate"] == ""
+    assert candidate["value_type_guess"] == "unknown"
+    assert candidate["review_status"] == "review_required"
+    assert candidate["writable"] is False
+
+
+def test_raster_candidate_uses_persisted_ocr_label_with_explicit_provenance():
+    ocr_spans = {
+        0: [{
+            "bbox": [30, 86, 185, 102],
+            "text": "Net income on line 23600",
+            "extraction_method": "tesseract_ocr",
+        }],
+    }
+    report = discover_static_layout(
+        _rasterized_cell_pdf(), additional_text_spans_by_page=ocr_spans,
+    )
+    schema = ROOT / "cra_forms/schemas/static-layout-discovery.schema.json"
+    validate(report, json.loads(schema.read_text(encoding="utf-8")))
+    candidate = report["pages"][0]["candidates"][0]
+    assert candidate["boundary_status"] == "raster_closed"
+    assert candidate["label_text_candidate"] == "Net income on line 23600"
+    assert candidate["label_bbox_candidate"] == [30.0, 86.0, 185.0, 102.0]
+    assert candidate["printed_identifier_candidates"] == ["23600"]
+    assert candidate["label_evidence_methods"] == ["tesseract_ocr"]
+    assert candidate["value_type_guess"] == "decimal"
+    assert candidate["review_status"] == "review_required"
+    assert candidate["writable"] is False
+
+
+def test_intake_ocr_spans_flow_into_database_backed_static_discovery(
+    tmp_path, monkeypatch, capsys,
+):
+    pdf = tmp_path / "scanned-form.pdf"
+    database = tmp_path / "intake.sqlite"
+    pdf.write_bytes(_rasterized_cell_pdf())
+    monkeypatch.setattr(
+        generic_intake,
+        "_page_text_and_spans",
+        lambda page: (
+            "Net income on line 23600", "ocr_extracted",
+            [{"bbox": [30, 86, 185, 102], "text": "Net income on line 23600",
+              "extraction_method": "tesseract_ocr"}], None,
+        ),
+    )
+    monkeypatch.setattr(sys, "argv", [
+        "cra-forms", "intake-pdf", "--pdf", str(pdf), "--database", str(database),
+        "--include-static-layout",
+    ])
+    cra_cli.main()
+    intake = json.loads(capsys.readouterr().out)
+    assert intake["static_layout"]["candidate_count"] == 1
+    assert load_intake_ocr_spans(database, intake["sha256"])[0][0]["text"] == (
+        "Net income on line 23600"
+    )
+
+    monkeypatch.setattr(sys, "argv", [
+        "cra-forms", "discover-static-layout", "--pdf", str(pdf), "--database", str(database),
+    ])
+    cra_cli.main()
+    report = json.loads(capsys.readouterr().out)
+    candidate = report["pages"][0]["candidates"][0]
+    assert candidate["label_text_candidate"] == "Net income on line 23600"
+    assert candidate["label_evidence_methods"] == ["tesseract_ocr"]
+    assert candidate["printed_identifier_candidates"] == ["23600"]
+    assert candidate["writable"] is False
+
+
+def test_raster_cell_candidate_persists_without_becoming_writable(tmp_path):
+    database = tmp_path / "raster-layout.sqlite"
+    report = discover_static_layout(_rasterized_cell_pdf())
+
+    loaded = persist_static_layout_discovery(str(database), report)
+
+    assert loaded["candidate_count"] == 1
+    with sqlite3.connect(database) as db:
+        row = db.execute(
+            "SELECT value_type_guess,review_status,writable,candidate_json "
+            "FROM static_layout_candidates"
+        ).fetchone()
+    assert row[:3] == ("unknown", "review_required", 0)
+    assert json.loads(row[3])["boundary_status"] == "raster_closed"
+
+
+def test_open_cell_near_duplicate_of_closed_geometry_is_deduplicated():
+    report = discover_static_layout(_near_duplicate_open_cell_pdf())
+    candidates = report["pages"][0]["candidates"]
+    assert len(candidates) == 1
+    assert candidates[0]["boundary_status"] == "closed"
+
+
+def test_discovery_identifies_percentage_cells_from_localized_label_text():
+    report = discover_static_layout(_percentage_cell_pdf())
+    schema = ROOT / "cra_forms/schemas/static-layout-discovery.schema.json"
+    validate(report, json.loads(schema.read_text(encoding="utf-8")))
+    candidate = next(item for page in report["pages"] for item in page["candidates"])
+    assert candidate["value_type_guess"] == "percentage"
+
+
+def test_discovery_identifies_plural_french_revenue_as_decimal():
+    document = pymupdf.open()
+    page = document.new_page(width=612, height=792)
+    page.insert_text((30, 98), "Autres revenus de la ligne 13000")
+    page.draw_rect(pymupdf.Rect(250, 83, 340, 107), color=(0, 0, 0), width=.5)
+    payload = document.tobytes()
+    document.close()
+
+    report = discover_static_layout(payload)
+    candidate = report["pages"][0]["candidates"][0]
+    assert candidate["label_text_candidate"] == "Autres revenus de la ligne 13000"
+    assert candidate["value_type_guess"] == "decimal"
+
+
+@pytest.mark.parametrize(("label", "printed_identifier"), [
+    ("Box 10 Employment income", "10"),
+    ("Case 11 Prestations imposables", "11"),
+    ("Option 2 Oui / Non", "2"),
+])
+def test_discovery_finds_short_explicitly_labeled_printed_identifiers(label, printed_identifier):
+    report = discover_static_layout(_short_box_identifier_pdf(label))
+    candidate = report["pages"][0]["candidates"][0]
+    assert candidate["printed_identifier_candidates"] == [printed_identifier]
+    assert len(candidate["printed_identifier_bboxes"]) == 1
+    assert candidate["printed_identifier_bboxes"][0]["identifier"] == printed_identifier
+    x0, y0, x1, y1 = candidate["printed_identifier_bboxes"][0]["bbox"]
+    assert x0 < x1 and y0 < y1
+    assert x1 <= candidate["bbox"][0]
+    assert candidate["review_status"] == "review_required"
+    assert candidate["writable"] is False
+
+
+def test_discovery_does_not_treat_unlabeled_short_numbers_as_field_ids():
+    report = discover_static_layout(_short_box_identifier_pdf("3 months claimed"))
+    candidate = report["pages"][0]["candidates"][0]
+    assert candidate["printed_identifier_candidates"] == []
+
+
+def test_address_with_word_number_is_not_mistyped_as_integer():
+    report = discover_static_layout(_address_number_cell_pdf())
+    candidate = next(item for page in report["pages"] for item in page["candidates"])
+
+    assert candidate["label_text_candidate"] == "Mailing address (apartment - number, street)"
+    assert candidate["value_type_guess"] == "text"
+
+
+def test_french_prenom_label_is_typed_as_text():
+    document = pymupdf.open()
+    page = document.new_page(width=612, height=792)
+    page.insert_text((30, 98), "Prénom")
+    page.draw_rect(pymupdf.Rect(200, 83, 280, 107), color=(0, 0, 0), width=.5)
+    payload = document.tobytes()
+    document.close()
+
+    report = discover_static_layout(payload)
+    candidate = next(item for page in report["pages"] for item in page["candidates"])
+    assert candidate["label_text_candidate"] == "Prénom"
+    assert candidate["value_type_guess"] == "text"
+    assert candidate["review_status"] == "review_required"
+    assert candidate["writable"] is False
+
+
+def test_static_type_cue_migration_reuses_pinned_geometry(tmp_path):
+    pdf = tmp_path / "french-name.pdf"
+    document = pymupdf.open()
+    page = document.new_page(width=612, height=792)
+    page.insert_text((30, 98), "Prénom")
+    page.draw_rect(pymupdf.Rect(200, 83, 280, 107), color=(0, 0, 0), width=.5)
+    document.save(pdf)
+    document.close()
+
+    database = tmp_path / "intake.sqlite"
+    intake = generic_intake.ingest_unclassified_pdf(pdf, database)
+    old_report = discover_static_layout(pdf.read_bytes())
+    old_report["extractor_version"] = "static-vector-raster-ocr-labels-v12"
+    old_candidate = old_report["pages"][0]["candidates"][0]
+    old_candidate["value_type_guess"] = "unknown"
+    persist_static_layout_discovery(str(database), old_report)
+    with sqlite3.connect(database) as db:
+        db.execute(
+            "CREATE TABLE intake_discoveries(artifact_sha256 TEXT, static_layout_version TEXT)"
+        )
+        db.execute("INSERT INTO intake_discoveries VALUES (?,?)",
+                   (intake["sha256"], "static-vector-raster-ocr-labels-v12"))
+
+    result = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "reclassify-static-layout-types",
+         "--database", str(database)],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    migrated = json.loads(result.stdout)
+    assert migrated["reports_reclassified"] == 1
+    assert migrated["candidate_records_reclassified"] == 1
+    assert migrated["candidate_value_types_changed"] == 1
+    assert migrated["index_entries_updated"] == 1
+    assert migrated["current_version_report_count"] == 1
+    assert migrated["source_version_reports_remaining"] == 0
+    assert migrated["review_status"] == "review_required"
+    assert migrated["semantic_mapping_created"] is False
+
+    with sqlite3.connect(database) as db:
+        previous = db.execute(
+            "SELECT value_type_guess,candidate_json FROM static_layout_candidates "
+            "WHERE source_sha256=? AND extractor_version=?",
+            (intake["sha256"], "static-vector-raster-ocr-labels-v12"),
+        ).fetchone()
+        current = db.execute(
+            "SELECT value_type_guess,candidate_json,x0,y0,x1,y1 FROM static_layout_candidates "
+            "WHERE source_sha256=? AND extractor_version=?",
+            (intake["sha256"], "static-vector-raster-ocr-labels-v13"),
+        ).fetchone()
+        assert previous[0] == "unknown"
+        assert json.loads(previous[1])["review_status"] == "review_required"
+        assert current[0] == "text"
+        assert json.loads(current[1])["label_text_candidate"] == "Prénom"
+        assert current[2:] == (200.0, 83.0, 280.0, 107.0)
+        assert db.execute(
+            "SELECT static_layout_version FROM intake_discoveries WHERE artifact_sha256=?",
+            (intake["sha256"],),
+        ).fetchone() == ("static-vector-raster-ocr-labels-v13",)
+        assert db.execute("PRAGMA integrity_check").fetchone() == ("ok",)
+        assert db.execute("PRAGMA foreign_key_check").fetchall() == []
+
+    repeated = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "reclassify-static-layout-types",
+         "--database", str(database)],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    assert json.loads(repeated.stdout)["reports_reclassified"] == 0
+
+
+def test_identifier_pairing_preserves_ambiguous_geometric_ties():
+    identifier_bbox = [100.0, 50.0, 125.0, 60.0]
+    candidates = [
+        {
+            "candidate_id": f"candidate-{index}",
+            "bbox": [126.0, 49.0, 206.0, 61.0],
+            "printed_identifier_bboxes": [{
+                "identifier": "23600", "bbox": identifier_bbox,
+            }],
+        }
+        for index in (1, 2)
+    ]
+    suggestions = _suggest_identifier_cell_pairs(0, candidates)
+    assert len(suggestions) == 2
+    assert {item["pairing_status"] for item in suggestions} == {"ambiguous"}
+    assert all(item["review_status"] == "review_required" for item in suggestions)
+    assert all(item["writable"] is False for item in suggestions)
+
+
+def test_discover_static_layout_cli_writes_the_same_report(tmp_path):
+    pdf = tmp_path / "unseen-cra-static.pdf"
+    output = tmp_path / "report.json"
+    database = tmp_path / "discovery.sqlite"
+    pdf.write_bytes(_fixture_pdf())
+    completed = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "discover-static-layout",
+         "--pdf", str(pdf), "--output", str(output), "--database", str(database)],
+        capture_output=True, text=True, check=False,
+    )
+    assert completed.returncode == 0, completed.stderr
+    stdout = json.loads(completed.stdout)
+    persisted = json.loads(output.read_text(encoding="utf-8"))
+    assert {key: value for key, value in stdout.items() if key != "database_load"} == {
+        key: value for key, value in persisted.items() if key != "database_load"
+    }
+    assert stdout["candidate_count"] == 2
+    assert stdout["semantic_mapping_created"] is False
+    assert stdout["database_load"]["candidate_count"] == 2
+    with sqlite3.connect(database) as db:
+        assert db.execute("SELECT count(*) FROM static_layout_runs").fetchone()[0] == 1
+        assert db.execute("SELECT count(*) FROM static_layout_candidates").fetchone()[0] == 2
+        assert db.execute("SELECT count(*) FROM static_layout_pair_suggestions").fetchone()[0] == stdout[
+            "identifier_cell_suggestion_count"
+        ]
+        assert {row[0] for row in db.execute(
+            "SELECT DISTINCT pairing_status FROM static_layout_pair_suggestions"
+        )} <= {"review_required", "ambiguous"}
+        assert db.execute("SELECT count(*) FROM static_field_candidates").fetchone()[0] == 0
+        assert db.execute("SELECT DISTINCT writable FROM static_layout_candidates").fetchall() == [(0,)]
+    coverage_result = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "report-intake", "--database", str(database)],
+        cwd=ROOT, capture_output=True, text=True, check=False,
+    )
+    assert coverage_result.returncode == 0, coverage_result.stderr
+    coverage_report = json.loads(coverage_result.stdout)
+    validate(coverage_report, json.loads(
+        (ROOT / "cra_forms/schemas/generic-intake-coverage-report.schema.json").read_text()
+    ))
+    artifact = coverage_report["document_coverage"]
+    assert len(artifact) == 1
+    assert artifact[0]["sha256"] == stdout["source_sha256"]
+    assert artifact[0]["page_count"] == stdout["page_count"]
+    assert artifact[0]["field_candidate_count"] == 0
+    assert artifact[0]["static_layout_run_count"] == 1
+    assert artifact[0]["latest_static_layout_version"] == stdout["extractor_version"]
+    assert artifact[0]["static_layout_candidate_count"] == 2
+    assert artifact[0]["static_layout_pair_suggestion_count"] == stdout[
+        "identifier_cell_suggestion_count"
+    ]
+    assert artifact[0]["static_layout_mapping_status"] == "review_required"
+    assert artifact[0]["whole_document_readiness"] == "review_required"
+
+
+def test_static_layout_discovery_sqlite_replay_is_idempotent(tmp_path):
+    database = tmp_path / "catalog.sqlite"
+    report = discover_static_layout(_fixture_pdf())
+    first = persist_static_layout_discovery(str(database), report)
+    second = persist_static_layout_discovery(str(database), report)
+    assert first == second
+    with sqlite3.connect(database) as db:
+        assert db.execute("SELECT count(*) FROM static_layout_runs").fetchone()[0] == 1
+        assert db.execute("SELECT count(*) FROM static_layout_candidates").fetchone()[0] == 2
+
+
+def test_static_layout_loader_rejects_semantic_promotion(tmp_path):
+    report = discover_static_layout(_fixture_pdf())
+    report["semantic_mapping_created"] = True
+    try:
+        persist_static_layout_discovery(str(tmp_path / "bad.sqlite"), report)
+    except ValueError as exc:
+        assert "cannot create semantic mappings" in str(exc)
+    else:
+        raise AssertionError("unsafe static-layout report was accepted")
+
+
+@pytest.mark.parametrize("pdf_bytes", [_fixture_pdf(), _three_sided_cell_pdf()],
+                         ids=["closed-cell", "three-sided-open-cell"])
+def test_reviewed_generic_static_mapping_survives_ingest_and_fills_roundtrip(tmp_path, pdf_bytes):
+    pdf = tmp_path / "reviewable-form.pdf"
+    pdf.write_bytes(pdf_bytes)
+    database = tmp_path / "catalog.sqlite"
+    manifest = {
+        "form_id": "TEST-STATIC", "family": "T1", "role": "schedule",
+        "title": "Synthetic static test form", "purpose": "Testing static PDF mappings",
+        "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/test.html",
+        "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/test/test-e.pdf",
+        "language": "en", "edition": "TEST-STATIC-1",
+        "resource_kind": "standard_print_pdf_candidate",
+    }
+    ingest_pdf(pdf, manifest, database)
+    report = discover_static_layout(pdf.read_bytes())
+    persist_static_layout_discovery(str(database), report)
+    candidate = next(item for page in report["pages"] for item in page["candidates"]
+                     if item["printed_identifier_candidates"] == ["23600"])
+    mapping = {
+        "schema_version": "1", "source_sha256": report["source_sha256"],
+        "extractor_version": report["extractor_version"], "reviewer": "test reviewer",
+        "mappings": [{
+            "candidate_id": candidate["candidate_id"],
+            "field_id": "TEST-STATIC:TEST-STATIC-1:line:23600:0:decimal",
+            "identifier_kind": "line", "printed_identifier": "23600", "occurrence": 0,
+            "value_type": "decimal", "description": "Synthetic net income amount",
+            "rationale": "The adjacent printed label identifies the income amount field.",
+        }],
+    }
+    mapping_path = tmp_path / "review.json"
+    mapping_path.write_text(json.dumps(mapping), encoding="utf-8")
+    completed = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "review-static-layout",
+         "--mapping", str(mapping_path), "--database", str(database)],
+        capture_output=True, text=True, check=False,
+    )
+    assert completed.returncode == 0, completed.stderr
+    loaded = json.loads(completed.stdout)
+    assert loaded["mapping_count"] == 1
+    replayed_review = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "review-static-layout",
+         "--mapping", str(mapping_path), "--database", str(database)],
+        capture_output=True, text=True, check=False,
+    )
+    assert replayed_review.returncode == 0, replayed_review.stderr
+    with sqlite3.connect(database) as db:
+        assert db.execute(
+            "SELECT count(*) FROM static_layout_mapping_overrides WHERE active=1"
+        ).fetchone()[0] == 1
+        assert db.execute("PRAGMA foreign_key_check").fetchall() == []
+        assert db.execute(
+            "SELECT max(revision) FROM static_layout_mapping_overrides"
+        ).fetchone()[0] == 1
+    field_id = mapping["mappings"][0]["field_id"]
+    output = tmp_path / "completed.pdf"
+    fill_result = fill_static_form(
+        pdf, {field_id: "1234.56"}, output, database,
+        "TEST-STATIC", "TEST-STATIC-1", "en",
+    )
+    validate(fill_result, FILL_RESULT_SCHEMA)
+    assert fill_result["document"]["template_sha256"] == hashlib.sha256(pdf.read_bytes()).hexdigest()
+    assert fill_result["document"]["output_sha256"] == hashlib.sha256(output.read_bytes()).hexdigest()
+    assert len(fill_result["document"]["mapping_sha256"]) == 64
+    assert fill_result["fields"][0]["value_status"] == "present"
+    read_result = read_static_form(
+        output, database, "TEST-STATIC", "TEST-STATIC-1", "en", [field_id],
+    )
+    validate(read_result, READ_RESULT_SCHEMA)
+    assert read_result["fields"][0]["value"] == "1234.56"
+    assert read_result["fields"][0]["value_status"] == "present"
+    # Replaying the discovery is idempotent and leaves its reviewed override intact.
+    assert persist_static_layout_discovery(str(database), report)["candidate_count"] == report["candidate_count"]
+
+    # Re-ingestion rebuilds extracted static candidates and must replay the
+    # source-pinned reviewed override rather than discard the mapping.
+    ingest_pdf(pdf, manifest, database)
+    with sqlite3.connect(database) as db:
+        stored = db.execute(
+            "SELECT status, evidence_json FROM static_field_candidates WHERE sha256=? AND field_id=?",
+            (report["source_sha256"], field_id),
+        ).fetchone()
+        assert stored[0] == "reviewed_static_mapping"
+        evidence = json.loads(stored[1])
+        assert evidence["reviewer"] == "test reviewer"
+        assert db.execute(
+            "SELECT count(*) FROM static_layout_mapping_overrides WHERE active=1"
+        ).fetchone()[0] == 1
+    replayed = read_static_form(
+        output, database, "TEST-STATIC", "TEST-STATIC-1", "en", [field_id],
+    )
+    assert replayed["fields"][0]["value"] == "1234.56"
+    with sqlite3.connect(database) as db:
+        db.execute(
+            "UPDATE static_field_candidates SET status='review_required' "
+            "WHERE sha256=? AND field_id=?",
+            (report["source_sha256"], field_id),
+        )
+    assert _static_mapping_sha256(database, report["source_sha256"]) != fill_result["document"]["mapping_sha256"]
+    with pytest.raises(ValueError, match="not mapped on the selected artifact"):
+        fill_static_form(
+            pdf, {field_id: "99.00"}, tmp_path / "unreviewed.pdf", database,
+            "TEST-STATIC", "TEST-STATIC-1", "en",
+        )
+
+
+def test_discover_static_layout_finds_real_cra_cells_without_a_form_mapping():
+    source = Path(__file__).resolve().parents[1] / "data/sources/t1-t2203/t2203-25e.pdf"
+    full = pymupdf.open(source)
+    single_page = pymupdf.open()
+    single_page.insert_pdf(full, from_page=58, to_page=58)
+    report = discover_static_layout(single_page.tobytes())
+    candidates = report["pages"][0]["candidates"]
+    count_cell = next(candidate for candidate in candidates
+                      if candidate["bbox"][0] == 381.0
+                      and 203 <= candidate["bbox"][1] <= 205)
+    assert count_cell["printed_identifier_candidates"] == ["60720"]
+    assert count_cell["value_type_guess"] == "integer"
+    assert count_cell["writable"] is False
+    assert report["semantic_mapping_created"] is False

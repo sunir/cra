@@ -1,0 +1,60 @@
+{
+  "form_id": "T2",
+  "family": "T2",
+  "role": "return",
+  "title": "T2 – Déclaration de revenus des sociétés",
+  "purpose": "Utilisez ce formulaire comme déclaration de revenus fédérale et provinciale ou territoriale, sauf si la société est située au Québec ou en Alberta. Dans ce cas, vous devez produire une déclaration de revenus provinciale distincte.",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2.html",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2/t2-fill-26f.pdf",
+  "language": "fr",
+  "edition": "T2-2025-and-later-2026-05-04",
+  "published_date": "2026-05-04",
+  "acquired_at": "2026-10-08",
+  "capability_scope": {
+    "scope_id": "T2-2025-and-later-2026-05-04-tax-fields-v1",
+    "semantic_field_count": 318,
+    "writable_field_count": 317,
+    "read_only_field_count": 1,
+    "normalized_widget_count": 346,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 22,
+    "unresolved_xfa_field_count": 14,
+    "excluded_xfa_path_rule": "catalogued-non-tax-controls-v1",
+    "excluded_widget_reasons": [
+      "action_button_not_tax_data",
+      "warning_button_not_tax_data",
+      "informational_note_button_not_tax_data"
+    ],
+    "verification": {
+      "cli_roundtrip": "tests/test_cli_runtime.py::test_t2_complete_writable_slice_through_cli",
+      "pdfjs_render": "tests/test_pdfjs_render.py::test_current_t2_all_writable_fields_render_bilingually"
+    }
+  },
+  "sha256": "ce4fd600ec4205a4eaa27ba6862aeaf4279e5796af7e5d6558f34b2d4fc5e591",
+  "guide_sources": [
+    {
+      "form_id": "T4012",
+      "edition": "2025",
+      "language": "fr",
+      "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/publications/t4012.html",
+      "online_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/publications/t4012/guide-t2-declaration-revenus-societes.html",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/publications/t4012/guide-t2-declaration-revenus-societes-chapitre-1-page-1-declaration-t2.html",
+      "artifact_path": "data/sources/t2/guides/ec73fc01caf17f1db841b8a81d6a3f09e4d14b4f661bfd159713d5c10829dc21.html",
+      "sha256": "ec73fc01caf17f1db841b8a81d6a3f09e4d14b4f661bfd159713d5c10829dc21",
+      "acquired_at": "2026-10-08",
+      "media_type": "text/html",
+      "section_scope": "T2 lignes 060 et 061"
+    }
+  ],
+  "purpose_status": "source_text_candidate",
+  "localization_sources": [
+    {
+      "metadata_key": "purpose",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2.html",
+      "source_sha256": "3b60e2539320523403e9a16fa835ec27fb002b2f626b33c0050ec0fb044d1295",
+      "source_text": "Utilisez ce formulaire comme déclaration de revenus fédérale et provinciale ou territoriale, sauf si la société est située au Québec ou en Alberta. Dans ce cas, vous devez produire une déclaration de revenus provinciale distincte.",
+      "extraction_method": "landing-page-purpose-v1",
+      "artifact_path": "data/sources/discovery/html/3b60e2539320523403e9a16fa835ec27fb002b2f626b33c0050ec0fb044d1295.html"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "form_id": "5000-R",
+  "family": "T1",
+  "role": "return",
+  "title": "5000-R Income Tax and Benefit Return (for select provinces and territories, depending on the tax year)",
+  "purpose": "For the current tax year, if you were a resident of Saskatchewan, Manitoba, New Brunswick, Nova Scotia, or Prince Edward Island, use this return to report income, claim deductions and credits and determine any refund or balance owing. For previous years, find out, in the table below, if you must use this return for your province or territory.",
+  "purpose_status": "source_text_candidate",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-r.html",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-r/5000-r-25e.pdf",
+  "language": "en",
+  "edition": "5000-R-2025-standard-print",
+  "published_date": "2026-09-04",
+  "acquired_at": "2026-10-16",
+  "sha256": "15c0e42a494d59580da868c6e2c25e98d50caa45b5a5fd8b9816a9c7a2d0d0e4",
+  "resource_kind": "standard_print_pdf_candidate",
+  "localization_sources": [
+    {
+      "metadata_key": "title",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-r.html",
+      "source_sha256": "8c7af400f623d70b5afd89c85359060d2be8f90dc05290d6a5cbdf2672237f5f",
+      "source_text": "5000-R Income Tax and Benefit Return (for select provinces and territories, depending on the tax year)",
+      "extraction_method": "landing-page-title-v1",
+      "artifact_path": "data/sources/discovery/html/8c7af400f623d70b5afd89c85359060d2be8f90dc05290d6a5cbdf2672237f5f.html"
+    },
+    {
+      "metadata_key": "purpose",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-r.html",
+      "source_sha256": "8c7af400f623d70b5afd89c85359060d2be8f90dc05290d6a5cbdf2672237f5f",
+      "source_text": "For the current tax year, if you were a resident of Saskatchewan, Manitoba, New Brunswick, Nova Scotia, or Prince Edward Island, use this return to report income, claim deductions and credits and determine any refund or balance owing. For previous years, find out, in the table below, if you must use this return for your province or territory.",
+      "extraction_method": "landing-page-purpose-v1",
+      "artifact_path": "data/sources/discovery/html/8c7af400f623d70b5afd89c85359060d2be8f90dc05290d6a5cbdf2672237f5f.html"
+    }
+  ]
+}

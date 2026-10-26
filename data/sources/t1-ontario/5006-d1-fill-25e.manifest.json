@@ -1,0 +1,51 @@
+{
+  "acquired_at": "2026-10-09",
+  "edition": "5006-D1-2025-Ontario",
+  "family": "T1",
+  "form_id": "5006-D1",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-d1.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/c016524b9ddf82777bec2b25fbb86dcc2b05050ab6dcca9a5b9bd23c506a3af1.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "c016524b9ddf82777bec2b25fbb86dcc2b05050ab6dcca9a5b9bd23c506a3af1",
+      "source_text": "5006-D1 Worksheet ON479 (for ON)",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-d1.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/c016524b9ddf82777bec2b25fbb86dcc2b05050ab6dcca9a5b9bd23c506a3af1.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "c016524b9ddf82777bec2b25fbb86dcc2b05050ab6dcca9a5b9bd23c506a3af1",
+      "source_text": "Use these charts to do calculations you may need to complete Form ON479, Ontario Credits.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-d1.html"
+    }
+  ],
+  "purpose": "Use these charts to do calculations you may need to complete Form ON479, Ontario Credits.",
+  "purpose_status": "source_text_candidate",
+  "resource_link_context": "Download and fill out using Acrobat Reader You cannot save a form completed online. You must download and open fillable PDFs in Acrobat Reader 10 or higher. 2025 - Accessible Fillable PDF",
+  "resource_link_text": "2025 - Accessible Fillable PDF",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-d1/5006-d1-fill-25e.pdf",
+  "title": "5006-D1 Worksheet ON479 (for ON)",
+  "sha256": "1afaab06f8aae6c00bd454973c77e0e9fac96671e07d2cb0a258c483cf21025d",
+  "capability_scope": {
+    "scope_id": "5006-D1-2025-Ontario-tax-fields-v1",
+    "semantic_field_count": 38,
+    "writable_field_count": 25,
+    "read_only_field_count": 13,
+    "normalized_widget_count": 38,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 2,
+    "unresolved_xfa_field_count": 4,
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_EN",
+      "form1.Page1.Line20.Line1.LineA.Note1",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount"
+    ],
+    "excluded_pdf_widget_status": "action_button_not_tax_data"
+  }
+}

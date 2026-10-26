@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH508-CRA-t2sch508-fill-17",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH508",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch508.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/d55fd7d2e46ec107b5615811a4230d797a31b02d6939f5a741f1087596930887.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "d55fd7d2e46ec107b5615811a4230d797a31b02d6939f5a741f1087596930887",
+      "source_text": "T2SCH508 Ontario Research and Development Tax Credit",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch508.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/d55fd7d2e46ec107b5615811a4230d797a31b02d6939f5a741f1087596930887.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "d55fd7d2e46ec107b5615811a4230d797a31b02d6939f5a741f1087596930887",
+      "source_text": "Use this form to calculate, claim, carry forward, carry back, or transfer an Ontario research and development tax credit (ORDTC).",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch508.html"
+    }
+  ],
+  "purpose": "Use this form to calculate, claim, carry forward, carry back, or transfer an Ontario research and development tax credit (ORDTC).",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t2sch508-fill-17e.pdf) Previous years: Accessible Fillable PDFs This form is also available for the years listed below: 2008 – Fillable PDF (t2sch508-fill-08e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t2sch508-fill-17e.pdf)",
+  "role": "schedule",
+  "sha256": "4d24fd1a31c66a186717b511de40fc172286bbc064b44f0bdad15afdcd414fdd",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch508/t2sch508-fill-17e.pdf",
+  "title": "T2SCH508 Ontario Research and Development Tax Credit"
+}

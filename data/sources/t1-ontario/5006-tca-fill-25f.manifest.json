@@ -1,0 +1,52 @@
+{
+  "acquired_at": "2026-10-08",
+  "edition": "5006-TCA-2025-Ontario",
+  "family": "T1",
+  "form_id": "5006-TCA",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5006-tca.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/9e957148e98589c72d8a97a3cb83062bb02cc611ae0b29e3205f7e72b0eaf099.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "9e957148e98589c72d8a97a3cb83062bb02cc611ae0b29e3205f7e72b0eaf099",
+      "source_text": "5006-TCA Annexe ON479–A, Crédit d'impôt de l'Ontario pour l'accès aux services de garde d'enfants et l'allègement des dépenses (ASGE)",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5006-tca.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/9e957148e98589c72d8a97a3cb83062bb02cc611ae0b29e3205f7e72b0eaf099.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "9e957148e98589c72d8a97a3cb83062bb02cc611ae0b29e3205f7e72b0eaf099",
+      "source_text": "Utilisez ce formulaire pour calculer votre crédit d’impôt de l’Ontario pour l'ASGE.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5006-tca.html"
+    }
+  ],
+  "purpose": "Utilisez ce formulaire pour calculer votre crédit d’impôt de l’Ontario pour l'ASGE.",
+  "purpose_status": "source_text_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le à l'aide d'Acrobat Reader Vous ne pouvez pas enregistrer un formulaire rempli en ligne. Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. 2025 - PDF à remplir accessible",
+  "resource_link_text": "2025 - PDF à remplir accessible",
+  "role": "schedule",
+  "sha256": "450ffc7b2afe4f1851a625a2f7efeb9c146dfba75270805d61abd6c5d2993fb1",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tca/5006-tca-fill-25f.pdf",
+  "title": "5006-TCA Annexe ON479–A, Crédit d'impôt de l'Ontario pour l'accès aux services de garde d'enfants et l'allègement des dépenses (ASGE)",
+  "capability_scope": {
+    "scope_id": "5006-TCA-2025-Ontario-tax-fields-v1",
+    "semantic_field_count": 12,
+    "writable_field_count": 12,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 12,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 2,
+    "unresolved_xfa_field_count": 5,
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount",
+      "form1.Page2.PageNumbers.CurrentPage",
+      "form1.Page2.PageNumbers.PageCount"
+    ],
+    "excluded_pdf_widget_status": "action_button_not_tax_data"
+  }
+}

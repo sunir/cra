@@ -1,0 +1,51 @@
+{
+  "acquired_at": "2026-10-09",
+  "edition": "T5-2025",
+  "family": "T1",
+  "form_id": "T5",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t5.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/artifacts/discovery/27e2ff353e735461fada60b5b9b88b0bb03e1b7387fb334cfc655446657ff76d.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "27e2ff353e735461fada60b5b9b88b0bb03e1b7387fb334cfc655446657ff76d",
+      "source_text": "T5 État des revenus de placements",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t5.html"
+    },
+    {
+      "artifact_path": "data/artifacts/discovery/27e2ff353e735461fada60b5b9b88b0bb03e1b7387fb334cfc655446657ff76d.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "27e2ff353e735461fada60b5b9b88b0bb03e1b7387fb334cfc655446657ff76d",
+      "source_text": "Feuillet de renseignements t5, pour les déclarants de certains revenus de placements payés à un résident du Canada ou à un mandataire ou un agent d'une personne résidant au Canada.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t5.html"
+    }
+  ],
+  "purpose": "Feuillet de renseignements t5, pour les déclarants de certains revenus de placements payés à un résident du Canada ou à un mandataire ou un agent d'une personne résidant au Canada.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t5-fill-25f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t5-fill-25f.pdf)",
+  "role": "supporting_input",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t5/t5-fill-25f.pdf",
+  "title": "T5 État des revenus de placements",
+  "sha256": "1124cae11d3057a9b97d17f5115bf857a9695deb55f237fc722d9030d8dc9174",
+  "capability_scope": {
+    "scope_id": "T5-2025-slip1-tax-fields-v1",
+    "semantic_field_count": 23,
+    "writable_field_count": 23,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 23,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 49,
+    "unresolved_xfa_field_count": 3,
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page2.ClearData_FR",
+      "form1.Page2.Guide_FR"
+    ],
+    "excluded_pdf_widget_status": "action_button_not_tax_data"
+  }
+}

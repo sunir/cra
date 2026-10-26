@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH302-CRA-t2sch302-fill-03",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH302",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch302.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/4f2e078ccb45334ff8a96d136658ddfef849e749e532704b6ca9df6b14e40754.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "4f2e078ccb45334ff8a96d136658ddfef849e749e532704b6ca9df6b14e40754",
+      "source_text": "T2SCH302 Additional Certificate Numbers for the Newfoundland and Labrador Film and Video Industry Tax Credit",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch302.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/4f2e078ccb45334ff8a96d136658ddfef849e749e532704b6ca9df6b14e40754.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "4f2e078ccb45334ff8a96d136658ddfef849e749e532704b6ca9df6b14e40754",
+      "source_text": "For use by a corporation that has more than one certificate number for the Newfoundland and Labrador film and video industry tax credit.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch302.html"
+    }
+  ],
+  "purpose": "For use by a corporation that has more than one certificate number for the Newfoundland and Labrador film and video industry tax credit.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t2sch302-fill-03e.pdf) Previous years: Accessible Fillable PDFs This form is also available for the years listed below: 2000 – (t2sch302-00e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t2sch302-fill-03e.pdf)",
+  "role": "schedule",
+  "sha256": "91bbeba62d5907498cd80e770d5d17f888aedcdfadf8ab23a6d97ce79275f362",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch302/t2sch302-fill-03e.pdf",
+  "title": "T2SCH302 Additional Certificate Numbers for the Newfoundland and Labrador Film and Video Industry Tax Credit"
+}

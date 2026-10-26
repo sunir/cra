@@ -1,0 +1,30 @@
+{
+  "schema_version": "1",
+  "form_id": "T4RSP",
+  "edition": "T4RSP-2026",
+  "role": "supporting_input",
+  "languages": {
+    "en": {
+      "title": "T4RSP Statement of RRSP Income",
+      "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t4rsp.html",
+      "landing_sha256": "aafe489b32624d7131954db84450f872584ca1c5fa8884146c172464497f8306",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4rsp/t4rsp-fill-26e.pdf",
+      "pdf_sha256": "023d28107019b5eb51ed3701402603859ae662bb167c18bb316e09f0e45d4195",
+      "pdf_path": "data/sources/t4rsp/t4rsp-fill-26e.pdf",
+      "landing_snapshot_path": "data/sources/t1-inputs/t4rsp/en/landing.html",
+      "purpose_candidate": "This form is used by the administrator of an RRSP to report income withdrawn from the plan that has to be included in the recipient's income.",
+      "purpose_method": "meta_description"
+    },
+    "fr": {
+      "title": "T4RSP État du revenu provenant d'un REER",
+      "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t4rsp.html",
+      "landing_sha256": "adf50b959b2ccce3552e102dd45578673458fe1d532981068c47006e319de0aa",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4rsp/t4rsp-fill-26f.pdf",
+      "pdf_sha256": "25b536d221494804cbd5e5b7523094c0580aec0a6cecf754cd00b08a56de49ce",
+      "pdf_path": "data/sources/t4rsp/t4rsp-fill-26f.pdf",
+      "landing_snapshot_path": "data/sources/t1-inputs/t4rsp/fr/landing.html",
+      "purpose_candidate": "Ce formulaire est utilisé par l'entreprise, les administrateurs pour déclarer l'état du revenu provenant d'un régime enregistré d'épargne-retraite",
+      "purpose_method": "meta_description"
+    }
+  }
+}

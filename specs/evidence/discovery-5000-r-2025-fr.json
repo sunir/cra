@@ -1,0 +1,82 @@
+{
+  "contract_version": "1",
+  "issues": [],
+  "operation": "discover",
+  "page_metadata": {
+    "metadata_status": "source_text_candidate",
+    "purpose_candidate": "Pour l’année d’imposition en cours, si vous étiez résident de la Saskatchewan, du Manitoba, du Nouveau-Brunswick, de la Nouvelle-Écosse ou de l’Île-du-Prince-Édouard, utilisez cette déclaration pour déclarer vos revenus, demander des déductions et des crédits et déterminer tout remboursement ou solde dû. Pour les années précédentes, vérifiez si vous devez utiliser cette déclaration selon votre province ou territoire dans le tableau ci-dessous.",
+    "title_candidate": "5000-R Déclaration de revenus et de prestations (pour les provinces et territoires visés, selon l'année d'imposition)"
+  },
+  "resources": [
+    {
+      "link_context": "Vous cherchez peut-être : Toutes les trousses d’impôt pour les particuliers",
+      "link_text": "Toutes les trousses d’impôt pour les particuliers",
+      "resource_kind": "package_page_candidate",
+      "review_status": "discovery_candidate",
+      "section_heading": "5000-R Déclaration de revenus et de prestations (pour les provinces et territoires visés, selon l'année d'imposition)",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/trousses-impot-toutes-annees-imposition.html"
+    },
+    {
+      "candidate_form_id": "5000-R",
+      "link_context": "Téléchargez le formulaire et remplissez-le à l'aide d'Acrobat Reader Vous ne pouvez pas enregistrer un formulaire rempli en ligne. Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. 2025 - PDF à remplir accessible",
+      "link_text": "télécharger et ouvrir le formulaire PDF à remplir",
+      "resource_kind": "form_landing_page_candidate",
+      "review_status": "discovery_candidate",
+      "section_heading": "Téléchargez le formulaire et remplissez-le à l'aide d'Acrobat Reader",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5000-r.html#instructions"
+    },
+    {
+      "link_context": "Téléchargez le formulaire et remplissez-le à l'aide d'Acrobat Reader Vous ne pouvez pas enregistrer un formulaire rempli en ligne. Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. 2025 - PDF à remplir accessible",
+      "link_text": "2025 - PDF à remplir accessible",
+      "resource_kind": "fillable_pdf_candidate",
+      "review_status": "discovery_candidate",
+      "section_heading": "Téléchargez le formulaire et remplissez-le à l'aide d'Acrobat Reader",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-r/5000-r-fill-25f.pdf"
+    },
+    {
+      "link_context": "Imprimez le formulaire et remplissez-le à la main 2025 - PDF standard 2025 - PDF en gros caractères",
+      "link_text": "2025 - PDF standard",
+      "resource_kind": "standard_print_pdf_candidate",
+      "review_status": "discovery_candidate",
+      "section_heading": "Imprimez le formulaire et remplissez-le à la main",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-r/5000-r-25f.pdf"
+    },
+    {
+      "link_context": "Imprimez le formulaire et remplissez-le à la main 2025 - PDF standard 2025 - PDF en gros caractères",
+      "link_text": "2025 - PDF en gros caractères",
+      "resource_kind": "large_print_pdf_candidate",
+      "review_status": "discovery_candidate",
+      "section_heading": "Imprimez le formulaire et remplissez-le à la main",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-r/5000-r-lp-25f.pdf"
+    },
+    {
+      "link_context": "Téléchargez le formulaire et écoutez le texte Utilisez le lecteur d'écran de votre choix pour écouter le fichier texte électronique. 2025 - Texte électronique (.txt)",
+      "link_text": "2025 - Texte électronique (.txt)",
+      "resource_kind": "accessible_text_candidate",
+      "review_status": "discovery_candidate",
+      "section_heading": "Téléchargez le formulaire et écoutez le texte",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-r/5000-r-25f.txt"
+    },
+    {
+      "link_context": "Demandez un format substitut Vous pouvez commander des formulaires et des publications en fichier audio numérique, en texte électronique, en braille ou en gros caractères afin qu'ils vous soient envoyés par la poste : Commander des formats substituts pour les personnes en situation de handicap",
+      "link_text": "Commander des formats substituts pour les personnes en situation de handicap",
+      "resource_kind": "related_official_page_candidate",
+      "review_status": "discovery_candidate",
+      "section_heading": "Demandez un format substitut",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/aide-formulaires-publications/a-propos-formats-alternatifs-substituts.html"
+    }
+  ],
+  "scope": "one_official_landing_page",
+  "seed": {
+    "acquired_at": "2026-10-14",
+    "artifact_path": "data/sources/discovery/html/a6b854520b6609b791452a52e2305fb6db9530717897cc10cce9ada2a38c1f14.html",
+    "byte_size": 26864,
+    "family": "T1",
+    "form_id": "5000-R",
+    "language": "fr",
+    "seed_kind": "form_landing_page",
+    "sha256": "a6b854520b6609b791452a52e2305fb6db9530717897cc10cce9ada2a38c1f14",
+    "url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5000-r.html"
+  },
+  "status": "catalogued_review_required"
+}

@@ -1,0 +1,50 @@
+{
+  "acquired_at": "2026-10-08",
+  "edition": "5006-S2-2025-Ontario",
+  "family": "T1",
+  "form_id": "5006-S2",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5006-s2.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/73ecbc5274c8f891d8d6e6f24b93011ed52862602491dc35a170b425d7f22551.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "73ecbc5274c8f891d8d6e6f24b93011ed52862602491dc35a170b425d7f22551",
+      "source_text": "5006-S2 Annexe ON(S2) - Montants provinciaux transférés de votre époux ou conjoint de fait (pour ON)",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5006-s2.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/73ecbc5274c8f891d8d6e6f24b93011ed52862602491dc35a170b425d7f22551.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "73ecbc5274c8f891d8d6e6f24b93011ed52862602491dc35a170b425d7f22551",
+      "source_text": "Utilisez cette annexe pour demander le transfert de la partie inutilisée des montants provinciaux de votre époux ou conjoint de fait.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5006-s2.html"
+    }
+  ],
+  "purpose": "Utilisez cette annexe pour demander le transfert de la partie inutilisée des montants provinciaux de votre époux ou conjoint de fait.",
+  "purpose_status": "source_text_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le à l'aide d'Acrobat Reader Vous ne pouvez pas enregistrer un formulaire rempli en ligne. Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. 2025 - PDF à remplir accessible",
+  "resource_link_text": "2025 - PDF à remplir accessible",
+  "role": "schedule",
+  "sha256": "071e2a13484affeb2b252fdd8bf126ab6cc9616c03dd6362ccb2c4a08e9d6ca3",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-s2/5006-s2-fill-25f.pdf",
+  "title": "5006-S2 Annexe ON(S2) - Montants provinciaux transférés de votre époux ou conjoint de fait (pour ON)",
+  "capability_scope": {
+    "scope_id": "5006-S2-2025-Ontario-tax-fields-v1",
+    "semantic_field_count": 14,
+    "writable_field_count": 14,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 14,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 1,
+    "unresolved_xfa_field_count": 3,
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount"
+    ],
+    "excluded_pdf_widget_status": "action_button_not_tax_data"
+  }
+}

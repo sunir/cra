@@ -1,0 +1,74 @@
+{
+  "acquired_at": "2026-10-09",
+  "edition": "T3-2025",
+  "family": "T1",
+  "form_id": "T3",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t3.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/artifacts/discovery/41797b94fc87af4a5bc5de8d5abc3f02d55f0176c945e5901f620ba9861eaf1d.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "41797b94fc87af4a5bc5de8d5abc3f02d55f0176c945e5901f620ba9861eaf1d",
+      "source_text": "T3 État des revenus de fiducie (répartitions et attributions)",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t3.html"
+    },
+    {
+      "artifact_path": "data/artifacts/discovery/41797b94fc87af4a5bc5de8d5abc3f02d55f0176c945e5901f620ba9861eaf1d.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "41797b94fc87af4a5bc5de8d5abc3f02d55f0176c945e5901f620ba9861eaf1d",
+      "source_text": "Formulaire t3 à utiliser par les administrateurs pour État des revenus de fiducie (Répartitions et attributions).",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t3.html"
+    }
+  ],
+  "purpose": "Formulaire t3 à utiliser par les administrateurs pour État des revenus de fiducie (Répartitions et attributions).",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t3-fill-26f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2025 – PDF à remplir (t3-fill-25f.pdf) 2024 – PDF à remplir (t3-fill-24f.pdf) 2023 – PDF à remplir (t3-fill-23f.pdf) 2022 – PDF à remplir (t3-fill-22f.pdf) 2021 – PDF à remplir (t3-fill-21f.pdf) 2020 – PDF à remplir (t3-fill-20f.pdf) 2019 – PDF à remplir (t3-fill-19f.pdf) 2018 – PDF à remplir (t3-fill-18f.pdf) 2017 – PDF à remplir (t3-fill-17f.pdf) 2016 – PDF à remplir (t3-fill-16f.pdf) 2015 – PDF à remplir (t3-fill-15f.pdf) 2014 – PDF à remplir (t3-fill-14f.pdf) 2013 – PDF à remplir (t3-fill-13b.pdf) 2012 – PDF à remplir (t3-fill-12b.pdf) 2011 – PDF à remplir (t3-fill-11b.pdf) 2010 – PDF à remplir (t3-fill-10b.pdf) 2008 – PDF à remplir (t3-fill-08b.pdf) 2007 – PDF à remplir (t3-fill-07b.pdf) 2006 – PDF à remplir (t3-fill-06b.pdf) 2005 – PDF à remplir (t3-fill-05b.pdf)",
+  "resource_link_text": "2025 – PDF à remplir (t3-fill-25f.pdf)",
+  "role": "supporting_input",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t3/t3-fill-25f.pdf",
+  "title": "T3 État des revenus de fiducie (répartitions et attributions)",
+  "sha256": "dc201757d9764525e0b8e068212fa31b43b4616d80196ff88e432b322fea8067",
+  "guide_sources": [
+    {
+      "form_id": "T3",
+      "edition": "T3-2025",
+      "language": "fr",
+      "section_keys": [
+        "t3_dividends_to_t1"
+      ],
+      "title": "T3 État des revenus de fiducie (Répartitions et attributions) – renseignements sur le feuillet pour les particuliers",
+      "landing_url": "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/tout-votre-declaration-revenus/declaration-revenus/remplir-declaration-revenus/feuillets-renseignements/comprendre-vos-feuillets-renseignements-fiscaux/t3-etat-revenus-fiducie-repartitions-attributions-renseignements-feuillet-particuliers.html",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/tout-votre-declaration-revenus/declaration-revenus/remplir-declaration-revenus/feuillets-renseignements/comprendre-vos-feuillets-renseignements-fiscaux/t3-etat-revenus-fiducie-repartitions-attributions-renseignements-feuillet-particuliers.html",
+      "sha256": "36a313b1eb4e628dfe818979425822000bad855efd34d1356e89d84f2a4167cc",
+      "byte_size": 36267,
+      "media_type": "text/html",
+      "artifact_path": "data/artifacts/discovery/36a313b1eb4e628dfe818979425822000bad855efd34d1356e89d84f2a4167cc.html",
+      "acquired_at": "2026-10-09"
+    }
+  ],
+  "capability_scope": {
+    "scope_id": "T3-2025-first-slip-input-v1",
+    "semantic_field_count": 33,
+    "writable_field_count": 33,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 33,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 69,
+    "unresolved_xfa_field_count": 8,
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page2.ClearData_FR",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount",
+      "form1.Page2.Instruction_FR.PageNumbers.CurrentPage",
+      "form1.Page2.Instruction_FR.PageNumbers.PageCount",
+      "form1.Page3.PageNumbers.CurrentPage",
+      "form1.Page3.PageNumbers.PageCount"
+    ],
+    "excluded_pdf_widget_status": "action_button_not_tax_data"
+  }
+}

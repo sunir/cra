@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH89-CRA-t2sch89-fill-22",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH89",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch89.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/0694a6f1e86d4b68b348b9542575e7fd53e15cd78c14025dc8d6760d989a8df5.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "0694a6f1e86d4b68b348b9542575e7fd53e15cd78c14025dc8d6760d989a8df5",
+      "source_text": "T2SCH89 Demande de vérification du solde du compte de dividendes en capital",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch89.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/0694a6f1e86d4b68b348b9542575e7fd53e15cd78c14025dc8d6760d989a8df5.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "0694a6f1e86d4b68b348b9542575e7fd53e15cd78c14025dc8d6760d989a8df5",
+      "source_text": "Remplissez ce formulaire si vous êtes une société privée pour résumer les éléments de votre solde du compte de dividendes en capital à la date inscrite à la ligne 003.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch89.html"
+    }
+  ],
+  "purpose": "Remplissez ce formulaire si vous êtes une société privée pour résumer les éléments de votre solde du compte de dividendes en capital à la date inscrite à la ligne 003.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch89-fill-22f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch89-fill-22f.pdf)",
+  "role": "schedule",
+  "sha256": "d85910c0eebb8f82ade1c4a6327b3c2d2cd5b1a67be89786d5ba86cf229b6b3e",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch89/t2sch89-fill-22f.pdf",
+  "title": "T2SCH89 Demande de vérification du solde du compte de dividendes en capital"
+}

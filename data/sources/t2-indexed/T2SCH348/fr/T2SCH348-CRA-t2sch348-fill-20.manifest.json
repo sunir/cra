@@ -1,0 +1,131 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH348-CRA-t2sch348-fill-20",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH348",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch348.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/675c7476c3a914e079e0c3b85153b310302e5513aea40adf088af7b611a212cd.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "675c7476c3a914e079e0c3b85153b310302e5513aea40adf088af7b611a212cd",
+      "source_text": "T2SCH348 Numéros de certificat supplémentaires pour le crédit d'impôt de la Nouvelle-Écosse pour l'animation numérique",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch348.html"
+    },
+    {
+      "artifact_path": "data/sources/t2-indexed/T2SCH348/fr/T2SCH348-CRA-t2sch348-fill-20.pdf",
+      "extraction_method": "first-page-purpose-sentence-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "f80a49a82e2c15e877691d6f1d6f9d7dc2350252b903c74f63f5c90619ad8981",
+      "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch348/t2sch348-fill-20f.pdf",
+      "source_text": "Utilisez cette annexe si vous avez plus d'un numéro de certificat pour le crédit d'impôt de la Nouvelle-Écosse pour l'animation numérique."
+    }
+  ],
+  "purpose": "Utilisez cette annexe si vous avez plus d'un numéro de certificat pour le crédit d'impôt de la Nouvelle-Écosse pour l'animation numérique.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch348-fill-20f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2017 – PDF à remplir (t2sch348-fill-17f.pdf) 2015 – PDF à remplir (t2sch348-fill-15f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch348-fill-20f.pdf)",
+  "role": "schedule",
+  "sha256": "f80a49a82e2c15e877691d6f1d6f9d7dc2350252b903c74f63f5c90619ad8981",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch348/t2sch348-fill-20f.pdf",
+  "title": "T2SCH348 Numéros de certificat supplémentaires pour le crédit d'impôt de la Nouvelle-Écosse pour l'animation numérique",
+  "xfa_field_mappings": [
+    {
+      "template_path": "form1.Pge1.Num_Entreprise",
+      "value_type": "identifier",
+      "input_type": "text",
+      "control_type": "textEdit",
+      "format_picture": "text{999999999 AA 9999}",
+      "accessible_label": "Numéro d'entreprise. 9 chiffres, 2 lettres, et 4 chiffres.",
+      "pdf_template_path": "form1.Pge1.Num_Entreprise",
+      "pdf_field_type": "/Tx",
+      "identifier_kind": "field_key",
+      "binding_mode": "xfa_dataset",
+      "semantic_key": "business_number",
+      "description": "Numéro d'entreprise"
+    },
+    {
+      "template_path": "form1.Pge1.Nom_Société",
+      "value_type": "text",
+      "input_type": "text",
+      "control_type": "textEdit",
+      "format_picture": null,
+      "accessible_label": "Nom de la société",
+      "pdf_template_path": "form1.Pge1.Nom_Société",
+      "pdf_field_type": "/Tx",
+      "identifier_kind": "field_key",
+      "binding_mode": "xfa_dataset",
+      "semantic_key": "corporation_name",
+      "description": "Nom de la société"
+    },
+    {
+      "template_path": "form1.Pge1.DateYYYYMMDD_Comb",
+      "value_type": "date",
+      "input_type": "text",
+      "control_type": "textEdit",
+      "format_picture": "text{99999999}",
+      "accessible_label": "Fin de l'année d'imposition. Date. Année 4 chiffres. Mois 2 chiffres. Jour 2 chiffres.",
+      "pdf_template_path": "form1.Pge1.DateYYYYMMDD_Comb_BordersAll.DateYYYYMMDD_Comb",
+      "pdf_field_type": "/Tx",
+      "identifier_kind": "field_key",
+      "binding_mode": "xfa_dataset",
+      "semantic_key": "tax_year_end",
+      "description": "Fin de l'année d'imposition"
+    }
+  ],
+  "capability_scope": {
+    "verification_mode": "catalog-evidence-v1",
+    "scope_id": "T2SCH348-T2SCH348-CRA-t2sch348-fill-20-reviewed-tax-fields-v1",
+    "reviewer": "codex-capability-review-2026-10-21",
+    "semantic_field_count": 42,
+    "writable_field_count": 42,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 42,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 1,
+    "unresolved_xfa_field_count": 1,
+    "excluded_pdf_widget_status": "catalogued_non_tax_control",
+    "excluded_widget_reasons": [
+      "action_button_not_tax_data"
+    ],
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR"
+    ],
+    "verification": {
+      "cli_roundtrip": "tests/test_t2_additional_certificate_schedules.py::test_t2_additional_certificate_schedule_all_fields_roundtrip_bilingually",
+      "pdfjs_render": "tests/test_pdfjs_render.py::test_t2_additional_certificate_schedule_all_mapped_candidates_render_bilingually"
+    }
+  },
+  "written_rule_candidates": [
+    {
+      "rule_key": "when_to_use",
+      "rule_kind": "eligibility_instruction",
+      "rule_text": "Utilisez cette annexe si vous avez plus d'un numéro de certificat pour le crédit d'impôt de la Nouvelle-Écosse pour l'animation numérique.",
+      "source_page_index": 0
+    },
+    {
+      "rule_key": "claim_document_package",
+      "rule_kind": "filing_instruction",
+      "rule_text": "Pour demander le crédit d'impôt de la Nouvelle-Écosse pour l'animation numérique, produisez cette annexe, l'annexe 5, Calcul supplémentaire de l'impôt – Sociétés et chaque certificat d'admissibilité avec votre T2 – Déclaration de revenus des sociétés.",
+      "source_page_index": 0
+    },
+    {
+      "rule_key": "line300_transfer",
+      "rule_kind": "transfer_instruction",
+      "rule_text": "Inscrivez ce montant à la ligne 569 de la section 2 de l'annexe 5.",
+      "source_page_index": 0,
+      "source_template_path": "form1.Pge1.amt_Ln300",
+      "target_reference": {
+        "target_form_id": "T2SCH5",
+        "target_identifier": "569",
+        "target_identifier_kind": "line",
+        "relationship": "writes_to"
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "acquired_at": "2026-10-09",
+  "edition": "T4FHSA-2025",
+  "family": "T1",
+  "form_id": "T4FHSA",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t4fhsa.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "metadata_key": "purpose",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/compte-epargne-libre-impot-achat-premiere-propriete/declarer-activites-celiapp-declaration-revenus-prestations.html",
+      "source_sha256": "8a79180e2e7ba775dda42c3681a5b7384b71ae7ed5805980f21ed2a6fb0814dc",
+      "source_text": "L’émetteur de votre compte d'épargne libre d'impôt pour l'achat d'une première propriété (CELIAPP) vous remettra un feuillet T4FHSA, État du compte d'épargne libre d'impôt pour l'achat d'une première propriété indiquant le total des transactions que vous avez effectuées dans chacun de vos CELIAPP pour l’année. Ces montants doivent être déclarés lorsque vous produisez votre déclaration de revenus et de prestations pour l’année.",
+      "extraction_method": "t4fhsa-reporting-guide-purpose-v1",
+      "artifact_path": "data/sources/discovery/html/8a79180e2e7ba775dda42c3681a5b7384b71ae7ed5805980f21ed2a6fb0814dc.html"
+    },
+    {
+      "artifact_path": "data/artifacts/discovery/c951526434b9df34d023ac7a5cfa8600923a5cccfda0c957403c348e8c49eead.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "c951526434b9df34d023ac7a5cfa8600923a5cccfda0c957403c348e8c49eead",
+      "source_text": "T4FHSA État du compte d'épargne libre d'impôt pour l'achat d'une première propriété",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t4fhsa.html"
+    }
+  ],
+  "purpose": "L’émetteur de votre compte d'épargne libre d'impôt pour l'achat d'une première propriété (CELIAPP) vous remettra un feuillet T4FHSA, État du compte d'épargne libre d'impôt pour l'achat d'une première propriété indiquant le total des transactions que vous avez effectuées dans chacun de vos CELIAPP pour l’année. Ces montants doivent être déclarés lorsque vous produisez votre déclaration de revenus et de prestations pour l’année.",
+  "purpose_status": "source_text_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t4fhsa-fill-25f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t4fhsa-fill-25f.pdf)",
+  "role": "supporting_input",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4fhsa/t4fhsa-fill-25f.pdf",
+  "title": "T4FHSA État du compte d'épargne libre d'impôt pour l'achat d'une première propriété",
+  "sha256": "6d0a6d95aa75570042b252ea52add68a746d47e48bedd157e042d8ed1442180b",
+  "capability_scope": {
+    "scope_id": "T4FHSA-2025-tax-fields-v1",
+    "semantic_field_count": 21,
+    "writable_field_count": 21,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 21,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 23,
+    "unresolved_xfa_field_count": 1,
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR"
+    ],
+    "excluded_pdf_widget_status": "action_button_not_tax_data"
+  }
+}

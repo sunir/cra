@@ -1,0 +1,52 @@
+{
+  "acquired_at": "2026-10-09",
+  "edition": "5000-S9-2025-Ontario",
+  "family": "T1",
+  "form_id": "5000-S9",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s9.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/b138b8e0757f68f0d0441009b45b75c31b0ac0710b21d1c8bf1129e1ce059eec.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "b138b8e0757f68f0d0441009b45b75c31b0ac0710b21d1c8bf1129e1ce059eec",
+      "source_text": "5000-S9 Schedule 9 - Donations and Gifts",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s9.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/b138b8e0757f68f0d0441009b45b75c31b0ac0710b21d1c8bf1129e1ce059eec.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "b138b8e0757f68f0d0441009b45b75c31b0ac0710b21d1c8bf1129e1ce059eec",
+      "source_text": "Use Schedule 9 to calculate donations and gifts.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s9.html"
+    }
+  ],
+  "purpose": "Use Schedule 9 to calculate donations and gifts.",
+  "purpose_status": "source_text_candidate",
+  "resource_link_context": "Download and fill out using Acrobat Reader You cannot save a form completed online. You must download and open fillable PDFs in Acrobat Reader 10 or higher. 2025 - Accessible Fillable PDF",
+  "resource_link_text": "2025 - Accessible Fillable PDF",
+  "role": "schedule",
+  "sha256": "aac16785c69833801b8b4c4d0203b6cfc49f48cd7638dc6e61b69a294ddc5542",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s9/5000-s9-fill-25e.pdf",
+  "title": "5000-S9 Schedule 9 - Donations and Gifts",
+  "capability_scope": {
+    "scope_id": "5000-S9-2025-Ontario-tax-fields-v1",
+    "semantic_field_count": 40,
+    "writable_field_count": 39,
+    "read_only_field_count": 1,
+    "normalized_widget_count": 40,
+    "unclassified_widget_count": 0,
+    "unmapped_action_widget_count": 2,
+    "unresolved_xfa_field_count": 5,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_EN",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount",
+      "form1.Page2.PageNumbers.CurrentPage",
+      "form1.Page2.PageNumbers.PageCount"
+    ]
+  }
+}

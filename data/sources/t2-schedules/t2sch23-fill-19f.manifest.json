@@ -1,0 +1,53 @@
+{
+  "acquired_at": "2026-10-08",
+  "edition": "T2SCH23-2019-fillable",
+  "family": "T2",
+  "form_id": "T2SCH23",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch23.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/506c0ce67505454d6d2b44e177bca79ef89d4f877c1ee7503727585fefabfc4a.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "506c0ce67505454d6d2b44e177bca79ef89d4f877c1ee7503727585fefabfc4a",
+      "source_text": "T2SCH23 Convention entre sociétés privées sous contrôle canadien associées pour l'attribution du plafond des affaires",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch23.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/506c0ce67505454d6d2b44e177bca79ef89d4f877c1ee7503727585fefabfc4a.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "506c0ce67505454d6d2b44e177bca79ef89d4f877c1ee7503727585fefabfc4a",
+      "source_text": "Les sociétés privées sous contrôle canadien (SPCC) associées utilisent cette annexe pour attribuer le plafond des affaires en vue de la déduction accordée aux petites entreprises.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch23.html"
+    }
+  ],
+  "purpose": "Les sociétés privées sous contrôle canadien (SPCC) associées utilisent cette annexe pour attribuer le plafond des affaires en vue de la déduction accordée aux petites entreprises.",
+  "purpose_status": "source_text_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch23-fill-19f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2018 – PDF à remplir (t2sch23-fill-18f.pdf) 2015 – PDF à remplir (t2sch23-fill-15f.pdf) 2009 – PDF à remplir (t2sch23-fill-09f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch23-fill-19f.pdf)",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch23/t2sch23-fill-19f.pdf",
+  "title": "T2SCH23 Convention entre sociétés privées sous contrôle canadien associées pour l'attribution du plafond des affaires",
+  "sha256": "75aefb99c10cf4a2a032b95ab71830525175e654f04a1635aa325f8f4912db83",
+  "capability_scope": {
+    "scope_id": "T2SCH23-2019-fillable-tax-fields-v1",
+    "semantic_field_count": 34,
+    "writable_field_count": 33,
+    "read_only_field_count": 1,
+    "normalized_widget_count": 35,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 2,
+    "unresolved_xfa_field_count": 2,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_widget_reasons": [
+      "action_button_not_tax_data",
+      "warning_button_not_tax_data"
+    ],
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page1.Tbl_2_sf.Table.HeaderRow.Colonne6.Note_1"
+    ]
+  }
+}

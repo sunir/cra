@@ -1,0 +1,52 @@
+{
+  "acquired_at": "2026-10-09",
+  "edition": "T2SCH20-2017-fillable",
+  "family": "T2",
+  "form_id": "T2SCH20",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch20.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/aa1dd3df4ff2fef83a18e0d4d174533c6d6437d1acdcbe7992d7e74403e353e8.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "aa1dd3df4ff2fef83a18e0d4d174533c6d6437d1acdcbe7992d7e74403e353e8",
+      "source_text": "T2SCH20 Partie XIV - Impôt supplémentaire des sociétés non-résidentes",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch20.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/aa1dd3df4ff2fef83a18e0d4d174533c6d6437d1acdcbe7992d7e74403e353e8.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "aa1dd3df4ff2fef83a18e0d4d174533c6d6437d1acdcbe7992d7e74403e353e8",
+      "source_text": "Remplissez cette annexe si votre société est une société non résidente qui a tiré un revenu d'une entreprise qu'elle exploitait au Canada par le biais d'une succursale.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch20.html"
+    }
+  ],
+  "purpose": "Remplissez cette annexe si votre société est une société non résidente qui a tiré un revenu d'une entreprise qu'elle exploitait au Canada par le biais d'une succursale.",
+  "purpose_status": "source_text_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch20-fill-17f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2014 – PDF à remplir (t2sch20-fill-14f.pdf) 2011 – PDF à remplir (t2sch20-fill-11f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch20-fill-17f.pdf)",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch20/t2sch20-fill-17f.pdf",
+  "title": "T2SCH20 Partie XIV - Impôt supplémentaire des sociétés non-résidentes",
+  "sha256": "dd3d252476998db4b9811c7573a67bc0a3ef1f7e7dd50c2469cb61c1ea3cc669",
+  "capability_scope": {
+    "scope_id": "T2SCH20-2017-fillable-tax-fields-v1",
+    "semantic_field_count": 176,
+    "writable_field_count": 176,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 176,
+    "unmapped_widget_count": 11,
+    "unclassified_widget_count": 0,
+    "unresolved_xfa_field_count": 5,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_EN",
+      "form1.Page1.Help_EN",
+      "form1.Page2.subPart4.Ln510.Note",
+      "form1.Page4.subPart6.Table1.Header.A.Note_A",
+      "form1.Page4.subPart6.Table1.Header.D.Note_D"
+    ]
+  }
+}

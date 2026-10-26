@@ -1,0 +1,23 @@
+{
+  "renderer": "Mozilla PDF.js",
+  "renderer_version": "5.4.624",
+  "template_sha256": "3c3c4f19cc1830dfcec95f132db0cf2003ab0e615327ec00d3ead656911d9e99",
+  "input_sha256": "64c982f2d4baa6817406a5d514d9ee79886a38ed05ac7dae9557ae265b1dd41e",
+  "page_count": 8,
+  "xfa_mode": "hybrid_pdf_with_xfa",
+  "field_name": "form1[0].Page1[0].Return-pg1-f[0].Residence_Info[0].Prov_DropDown_Residence[0]",
+  "baseline_value": " ",
+  "baseline_display_value": "",
+  "value": "ON",
+  "display_value": "Ontario",
+  "visible": true,
+  "bbox_viewport_css_px": [
+    382,
+    543.03125,
+    366.65625,
+    13.328125
+  ],
+  "appearance_status": "visible_value_and_label_matched",
+  "screenshot": "../../specs/evidence/t1-fr-residence-dropdown-pdfjs.png"
+}
+

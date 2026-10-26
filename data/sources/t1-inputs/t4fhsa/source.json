@@ -1,0 +1,33 @@
+{
+  "schema_version": "1",
+  "form_id": "T4FHSA",
+  "edition": "T4FHSA-2025",
+  "role": "supporting_input",
+  "purpose_candidate": null,
+  "purpose_note": "The CRA landing pages contain no purpose metadata. The hash-pinned bilingual reporting-guide sources in specs/evidence/cra-purpose-source-map.json add separate review-required purpose evidence during generic index harvest.",
+  "purpose_source_map_path": "specs/evidence/cra-purpose-source-map.json",
+  "languages": {
+    "en": {
+      "title": "First Home Savings Account Statement",
+      "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t4fhsa.html",
+      "landing_sha256": "867c97f30eab39e0e36ab56331c9c695bfdd96267beff39f886fbaf66f467c46",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4fhsa/t4fhsa-fill-25e.pdf",
+      "pdf_sha256": "39e25e0200b280af71b424f21d0737052776efbe9b35f59c16a3a4b89a5ff8cb",
+      "pdf_path": "data/sources/t4fhsa/t4fhsa-fill-25e.pdf",
+      "landing_snapshot_path": "data/sources/t1-inputs/t4fhsa/en/landing.html",
+      "purpose_candidate": null,
+      "purpose_method": null
+    },
+    "fr": {
+      "title": "État du compte d'épargne libre d'impôt pour l'achat d'une première propriété",
+      "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t4fhsa.html",
+      "landing_sha256": "499494a5722e6575350dbb5c3ac781f99cd52f27a3808019cd5fc2e9ae389f87",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4fhsa/t4fhsa-fill-25f.pdf",
+      "pdf_sha256": "6d0a6d95aa75570042b252ea52add68a746d47e48bedd157e042d8ed1442180b",
+      "pdf_path": "data/sources/t4fhsa/t4fhsa-fill-25f.pdf",
+      "landing_snapshot_path": "data/sources/t1-inputs/t4fhsa/fr/landing.html",
+      "purpose_candidate": null,
+      "purpose_method": null
+    }
+  }
+}

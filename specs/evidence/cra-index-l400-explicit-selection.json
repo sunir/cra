@@ -1,0 +1,34 @@
+{
+  "database": "build/cra-index-intake.sqlite",
+  "database_selection_method": "explicit_source_selection",
+  "entries": [
+    {
+      "landing_sha256": "6a3dd92ff2de344644168a8a945873e28329c8660e2845e1ef7ebcf4acf10809",
+      "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/l400.html",
+      "language": "en",
+      "page_count": 5,
+      "pdf_creation_date": "D:20230717125746-04'00'",
+      "pdf_modification_date": "D:20230718133648-04'00'",
+      "pdf_sha256": "85939e07e2b5d62024edc1f4a5c72704a5a85d23f71f8c6e74df20547cecd8cd",
+      "selected_pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/l400/l400-fill-04-23e.pdf",
+      "selection_method": "explicit_source_selection",
+      "widget_count": 59
+    },
+    {
+      "landing_sha256": "3f2828b8a3557513512ecc989233678858979c9b62ed8473a0d058219f9c53f6",
+      "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/l400.html",
+      "language": "fr",
+      "page_count": 5,
+      "pdf_creation_date": "D:20230717125819-04'00'",
+      "pdf_modification_date": "D:20230718133650-04'00'",
+      "pdf_sha256": "da89559d7c38b00cad2b3f3b88ac26af6a7fa62941f60207a14056343d5d8d2c",
+      "selected_pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/l400/l400-fill-04-23f.pdf",
+      "selection_method": "explicit_source_selection",
+      "widget_count": 59
+    }
+  ],
+  "form_id": "L400",
+  "operation": "reviewed-cra-pdf-selection-evidence",
+  "selection_basis": "The CRA page lists two distinct fillable 2023 PDFs. The 04-23 files carry July 2023 creation/modification metadata and 59 widgets; the 23 files carry January 2023 metadata and 55 widgets. The later 04-23 edition was chosen in both languages.",
+  "source_page": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/l400.html"
+}

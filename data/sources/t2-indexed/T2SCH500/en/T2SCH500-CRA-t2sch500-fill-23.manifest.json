@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH500-CRA-t2sch500-fill-23",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH500",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch500.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/186529c2bea63edc55dad61f912e45f226826dbcf1a21b80d481da3c58df4d77.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "186529c2bea63edc55dad61f912e45f226826dbcf1a21b80d481da3c58df4d77",
+      "source_text": "T2SCH500 Ontario Corporation Tax Calculation",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch500.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/186529c2bea63edc55dad61f912e45f226826dbcf1a21b80d481da3c58df4d77.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "186529c2bea63edc55dad61f912e45f226826dbcf1a21b80d481da3c58df4d77",
+      "source_text": "A worksheet for use by corporations with a permanent establishment in Ontario to calculate their provincial tax before credits.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch500.html"
+    }
+  ],
+  "purpose": "A worksheet for use by corporations with a permanent establishment in Ontario to calculate their provincial tax before credits.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t2sch500-fill-23e.pdf) Previous years: Accessible Fillable PDFs This form is also available for the years listed below: 2022 – Fillable PDF (t2sch500-fill-22e.pdf) 2020 – Fillable PDF (t2sch500-fill-20e.pdf) 2019 – Fillable PDF (t2sch500-fill-19e.pdf) 2018 – Fillable PDF (t2sch500-fill-18e.pdf) 2017 – Fillable PDF (t2sch500-fill-17e.pdf) 2014 – Fillable PDF (t2sch500-fill-14e.pdf) 2012 – Fillable PDF (t2sch500-fill-12e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t2sch500-fill-23e.pdf)",
+  "role": "schedule",
+  "sha256": "b045d8fe72041e529960e6788731dac3ed6bfeccdea93ab2941a980996106828",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch500/t2sch500-fill-23e.pdf",
+  "title": "T2SCH500 Ontario Corporation Tax Calculation"
+}

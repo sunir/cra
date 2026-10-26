@@ -1,0 +1,911 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "capability_scope": {
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_widget_reasons": [
+      "action_button_not_tax_data"
+    ],
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR"
+    ],
+    "normalized_widget_count": 78,
+    "read_only_field_count": 0,
+    "scope_id": "T2SCH25-CRA-t2sch25-fill-20-mapped-fields-v1",
+    "semantic_field_count": 78,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 1,
+    "unresolved_xfa_field_count": 1,
+    "writable_field_count": 78
+  },
+  "edition": "T2SCH25-CRA-t2sch25-fill-20",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH25",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch25.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/ea5dfd61669cd3f8d119c173e178d76d1994538cef3f3a2ca09eb0c9e3384cf3.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "ea5dfd61669cd3f8d119c173e178d76d1994538cef3f3a2ca09eb0c9e3384cf3",
+      "source_text": "T2SCH25 Investissements dans des sociétés étrangères affiliées",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch25.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/ea5dfd61669cd3f8d119c173e178d76d1994538cef3f3a2ca09eb0c9e3384cf3.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "ea5dfd61669cd3f8d119c173e178d76d1994538cef3f3a2ca09eb0c9e3384cf3",
+      "source_text": "Fournissez cette annexe si la société est résidente, ou réputée être résidente, et qu'elle détient des actions dans une ou plusieurs sociétés étrangères affiliées, tel qu'il est énoncé au paragraphe 95(1) de la Loi de l'impôt sur le revenu.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch25.html"
+    }
+  ],
+  "purpose": "Fournissez cette annexe si la société est résidente, ou réputée être résidente, et qu'elle détient des actions dans une ou plusieurs sociétés étrangères affiliées, tel qu'il est énoncé au paragraphe 95(1) de la Loi de l'impôt sur le revenu.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch25-fill-20f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 1999 – PDF à remplir (t2sch25-fill-99f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch25-fill-20f.pdf)",
+  "role": "schedule",
+  "sha256": "2d55b42e12763452191defe6f4f2739ffadcab1027b8fc1809be0e3ddec91ca5",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch25/t2sch25-fill-20f.pdf",
+  "title": "T2SCH25 Investissements dans des sociétés étrangères affiliées",
+  "xfa_field_mappings": [
+    {
+      "template_path": "form1.Page1.Num_Entreprise",
+      "semantic_key": "business_number",
+      "value_type": "identifier",
+      "input_type": "text",
+      "control_type": "textEdit",
+      "format_picture": "text{999999999 AA 9999}",
+      "accessible_label": "Numéro d'entreprise. 9 chiffres, 2 lettres, et 4 chiffres."
+    },
+    {
+      "template_path": "form1.Page1.Nom_Société",
+      "semantic_key": "corporation_name",
+      "value_type": "text",
+      "input_type": "text",
+      "control_type": "textEdit",
+      "format_picture": null,
+      "accessible_label": "Nom de la société"
+    },
+    {
+      "template_path": "form1.Page1.DateYYYYMMDD_Comb",
+      "semantic_key": "tax_year_end",
+      "value_type": "date",
+      "input_type": "text",
+      "control_type": "textEdit",
+      "format_picture": "text{99999999}",
+      "accessible_label": "Fin de l'année d'imposition. Date. Année 4 chiffres. Mois 2 chiffres. Jour 2 chiffres.",
+      "pdf_template_path": "form1.Page1.DateYYYYMMDD_Comb_BordersAll.DateYYYYMMDD_Comb"
+    }
+  ],
+  "xfa_option_mappings": [
+    {
+      "template_path": "form1.Page1.Table1.Row1.Cellule3",
+      "accessible_label": "Ligne 300. La société étrangère est-elle : 1 contrôlée, 2 autre. Sélectionnez votre option dans le menu déroulant. Rangée 1.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Contrôlée",
+        "Autre"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row2.Cellule3",
+      "accessible_label": "Ligne 300. La société étrangère est-elle : 1 contrôlée, 2 autre. Sélectionnez votre option dans le menu déroulant. Rangée 2.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Contrôlée",
+        "Autre"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row3.Cellule3",
+      "accessible_label": "Ligne 300. La société étrangère est-elle : 1 contrôlée, 2 autre. Sélectionnez votre option dans le menu déroulant. Rangée 3.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Contrôlée",
+        "Autre"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row4.Cellule3",
+      "accessible_label": "Ligne 300. La société étrangère est-elle : 1 contrôlée, 2 autre. Sélectionnez votre option dans le menu déroulant. Rangée 4.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Contrôlée",
+        "Autre"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row5.Cellule3",
+      "accessible_label": "Ligne 300. La société étrangère est-elle : 1 contrôlée, 2 autre. Sélectionnez votre option dans le menu déroulant. Rangée 5.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Contrôlée",
+        "Autre"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row6.Cellule3",
+      "accessible_label": "Ligne 300. La société étrangère est-elle : 1 contrôlée, 2 autre. Sélectionnez votre option dans le menu déroulant. Rangée 6.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Contrôlée",
+        "Autre"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row7.Cellule3",
+      "accessible_label": "Ligne 300. La société étrangère est-elle : 1 contrôlée, 2 autre. Sélectionnez votre option dans le menu déroulant. Rangée 7.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Contrôlée",
+        "Autre"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row8.Cellule3",
+      "accessible_label": "Ligne 300. La société étrangère est-elle : 1 contrôlée, 2 autre. Sélectionnez votre option dans le menu déroulant. Rangée 8.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Contrôlée",
+        "Autre"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row9.Cellule3",
+      "accessible_label": "Ligne 300. La société étrangère est-elle : 1 contrôlée, 2 autre. Sélectionnez votre option dans le menu déroulant. Rangée 9.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Contrôlée",
+        "Autre"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row10.Cellule3",
+      "accessible_label": "Ligne 300. La société étrangère est-elle : 1 contrôlée, 2 autre. Sélectionnez votre option dans le menu déroulant. Rangée 10.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Contrôlée",
+        "Autre"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row11.Cellule3",
+      "accessible_label": "Ligne 300. La société étrangère est-elle : 1 contrôlée, 2 autre. Sélectionnez votre option dans le menu déroulant. Rangée 11.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Contrôlée",
+        "Autre"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row12.Cellule3",
+      "accessible_label": "Ligne 300. La société étrangère est-elle : 1 contrôlée, 2 autre. Sélectionnez votre option dans le menu déroulant. Rangée 12.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Contrôlée",
+        "Autre"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row13.Cellule3",
+      "accessible_label": "Ligne 300. La société étrangère est-elle : 1 contrôlée, 2 autre. Sélectionnez votre option dans le menu déroulant. Rangée 13.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Contrôlée",
+        "Autre"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row14.Cellule3",
+      "accessible_label": "Ligne 300. La société étrangère est-elle : 1 contrôlée, 2 autre. Sélectionnez votre option dans le menu déroulant. Rangée 14.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Contrôlée",
+        "Autre"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row15.Cellule3",
+      "accessible_label": "Ligne 300. La société étrangère est-elle : 1 contrôlée, 2 autre. Sélectionnez votre option dans le menu déroulant. Rangée 15.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Contrôlée",
+        "Autre"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row16.Cellule3",
+      "accessible_label": "Ligne 300. La société étrangère est-elle : 1 contrôlée, 2 autre. Sélectionnez votre option dans le menu déroulant. Rangée 16.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Contrôlée",
+        "Autre"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row17.Cellule3",
+      "accessible_label": "Ligne 300. La société étrangère est-elle : 1 contrôlée, 2 autre. Sélectionnez votre option dans le menu déroulant. Rangée 17.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Contrôlée",
+        "Autre"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row18.Cellule3",
+      "accessible_label": "Ligne 300. La société étrangère est-elle : 1 contrôlée, 2 autre. Sélectionnez votre option dans le menu déroulant. Rangée 18.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Contrôlée",
+        "Autre"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row19.Cellule3",
+      "accessible_label": "Ligne 300. La société étrangère est-elle : 1 contrôlée, 2 autre. Sélectionnez votre option dans le menu déroulant. Rangée 19.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Contrôlée",
+        "Autre"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row20.Cellule3",
+      "accessible_label": "Ligne 300. La société étrangère est-elle : 1 contrôlée, 2 autre. Sélectionnez votre option dans le menu déroulant. Rangée 20.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Contrôlée",
+        "Autre"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row21.Cellule3",
+      "accessible_label": "Ligne 300. La société étrangère est-elle : 1 contrôlée, 2 autre. Sélectionnez votre option dans le menu déroulant. Rangée 21.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Contrôlée",
+        "Autre"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row22.Cellule3",
+      "accessible_label": "Ligne 300. La société étrangère est-elle : 1 contrôlée, 2 autre. Sélectionnez votre option dans le menu déroulant. Rangée 22.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Contrôlée",
+        "Autre"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row23.Cellule3",
+      "accessible_label": "Ligne 300. La société étrangère est-elle : 1 contrôlée, 2 autre. Sélectionnez votre option dans le menu déroulant. Rangée 23.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Contrôlée",
+        "Autre"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row24.Cellule3",
+      "accessible_label": "Ligne 300. La société étrangère est-elle : 1 contrôlée, 2 autre. Sélectionnez votre option dans le menu déroulant. Rangée 24.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Contrôlée",
+        "Autre"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "template_path": "form1.Page1.Table1.Row25.Cellule3",
+      "accessible_label": "Ligne 300. La société étrangère est-elle : 1 contrôlée, 2 autre. Sélectionnez votre option dans le menu déroulant. Rangée 25.",
+      "option_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "option_labels": [
+        "",
+        "Contrôlée",
+        "Autre"
+      ],
+      "pdf_export_values": [
+        " ",
+        "1",
+        "2"
+      ],
+      "native_pdf_options": [
+        [
+          " ",
+          " "
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ]
+    }
+  ]
+}

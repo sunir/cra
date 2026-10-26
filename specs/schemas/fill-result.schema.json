@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cra-forms.local/schemas/fill-result.schema.json",
+  "title": "CRA form fill result",
+  "oneOf": [
+    {
+      "title": "XFA/AcroForm field fill result",
+      "type": "object",
+      "required": ["contract_version", "operation", "status", "output", "document", "written", "readback", "field_accounting", "appearance_status", "tax_validation_status"],
+      "properties": {
+        "contract_version": {"const": "1"},
+        "operation": {"const": "fill"},
+        "status": {"const": "written_with_readback"},
+        "output": {"type": "string", "minLength": 1},
+        "document": {
+          "type": "object",
+          "required": ["family", "form_id", "edition_id", "language", "template_sha256", "mapping_sha256", "output_sha256", "signature_policy", "signature_evidence"],
+          "properties": {
+            "family": {"type": "string", "minLength": 1},
+            "form_id": {"type": "string", "minLength": 1},
+            "edition_id": {"type": "string", "minLength": 1},
+            "language": {"enum": ["en", "fr"]},
+            "template_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "mapping_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "output_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "signature_policy": {"enum": ["no_signature_invalidation", "reader_extensions_signature_invalidation_reported"]},
+            "signature_evidence": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+          },
+          "additionalProperties": false
+        },
+        "written": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "readback": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "#/$defs/value"}},
+        "field_accounting": {"$ref": "#/$defs/field_accounting"},
+        "appearance_status": {"const": "unverified"},
+        "tax_validation_status": {"const": "not_implemented"}
+      },
+      "additionalProperties": false
+    },
+    {
+      "title": "Reviewed static-cell fill result",
+      "type": "object",
+      "required": ["contract_version", "operation", "status", "document", "fields", "issues", "tax_validation_status"],
+      "properties": {
+        "contract_version": {"const": "1"},
+        "operation": {"const": "fill"},
+        "status": {"const": "partial"},
+        "document": {
+          "type": "object",
+          "required": ["family", "form_id", "edition_id", "language", "template_sha256", "mapping_sha256", "output_sha256", "output_path", "signature_policy", "signature_evidence"],
+          "properties": {
+            "family": {"type": "string", "minLength": 1},
+            "form_id": {"type": "string", "minLength": 1},
+            "edition_id": {"type": "string", "minLength": 1},
+            "language": {"enum": ["en", "fr"]},
+            "template_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "mapping_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "output_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "output_path": {"type": "string", "minLength": 1},
+            "signature_policy": {"enum": ["no_signature_invalidation", "reader_extensions_signature_invalidation_reported"]},
+            "signature_evidence": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+          },
+          "additionalProperties": false
+        },
+        "fields": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/field"}},
+        "issues": {"type": "array", "items": {"type": "object"}},
+        "tax_validation_status": {"const": "not_implemented"}
+      },
+      "additionalProperties": false
+    }
+  ],
+  "$defs": {
+    "field_accounting": {
+      "type": "object",
+      "required": ["written", "omitted", "rejected", "unknown", "read_only", "unsupported", "excluded_controls"],
+      "properties": {
+        "written": {"$ref": "#/$defs/field_id_list"},
+        "omitted": {"$ref": "#/$defs/field_id_list"},
+        "rejected": {"$ref": "#/$defs/field_id_list"},
+        "unknown": {"$ref": "#/$defs/field_id_list"},
+        "read_only": {"$ref": "#/$defs/field_id_list"},
+        "unsupported": {"$ref": "#/$defs/field_id_list"},
+        "excluded_controls": {"$ref": "#/$defs/field_id_list"}
+      },
+      "additionalProperties": false
+    },
+    "field_id_list": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "value": {
+      "anyOf": [
+        {"type": "null"},
+        {"type": "string"},
+        {"type": "boolean"},
+        {"type": "array", "items": {"type": "string"}}
+      ]
+    },
+    "field": {
+      "type": "object",
+      "required": ["field_id", "value_type", "value", "value_status", "method", "evidence"],
+      "properties": {
+        "field_id": {"type": "string", "minLength": 1},
+        "identifier_kind": {"type": ["string", "null"]},
+        "printed_identifier": {"type": ["string", "null"]},
+        "occurrence": {"type": "integer", "minimum": 0},
+        "value_type": {"type": ["string", "null"]},
+        "value": {"$ref": "#/$defs/value"},
+        "raw_value": {"type": ["string", "null"]},
+        "value_status": {"type": "string", "minLength": 1},
+        "description": {"type": ["string", "null"]},
+        "method": {"type": ["string", "null"]},
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["page_index", "bbox", "coordinate_space"],
+            "properties": {
+              "page_index": {"type": "integer", "minimum": 0},
+              "bbox": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+              "coordinate_space": {"type": "string", "minLength": 1}
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "acquired_at": "2026-10-09",
+  "edition": "T2SCH55-2019-fillable",
+  "family": "T2",
+  "form_id": "T2SCH55",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch55.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/5d4ab025c41921c4a16acfab66f33ad01f50330b0f8adb51a7467c81f6c6c13b.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "5d4ab025c41921c4a16acfab66f33ad01f50330b0f8adb51a7467c81f6c6c13b",
+      "source_text": "T2SCH55 Part III.1 Tax on Excessive Eligible Dividend Designations",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch55.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/5d4ab025c41921c4a16acfab66f33ad01f50330b0f8adb51a7467c81f6c6c13b.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "5d4ab025c41921c4a16acfab66f33ad01f50330b0f8adb51a7467c81f6c6c13b",
+      "source_text": "Every corporation resident in Canada that pays a taxable dividend (other than a capital gains dividend within the meaning assigned by subsection 130.1(4) or 131(1)) in the tax year must file this schedule.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch55.html"
+    }
+  ],
+  "purpose": "Every corporation resident in Canada that pays a taxable dividend (other than a capital gains dividend within the meaning assigned by subsection 130.1(4) or 131(1)) in the tax year must file this schedule.",
+  "purpose_status": "source_text_candidate",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t2sch55-fill-19e.pdf) Previous years: Accessible Fillable PDFs This form is also available for the years listed below: 2015 – Fillable PDF (t2sch55-fill-15e.pdf) 2011 – Fillable PDF (t2sch55-fill-11e.pdf) 2007 – Fillable PDF (t2sch55-fill-07e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t2sch55-fill-19e.pdf)",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch55/t2sch55-fill-19e.pdf",
+  "title": "T2SCH55 Part III.1 Tax on Excessive Eligible Dividend Designations",
+  "sha256": "238127c21a95096390726def06dce1519c05e90c6ddebd45261ee5cf728eab42",
+  "capability_scope": {
+    "scope_id": "T2SCH55-2019-fillable-tax-fields-v1",
+    "semantic_field_count": 15,
+    "writable_field_count": 15,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 15,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 3,
+    "unresolved_xfa_field_count": 3,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_widget_reasons": [
+      "action_button_not_tax_data",
+      "warning_button_not_tax_data"
+    ],
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_EN",
+      "form1.Page1.Part1_content.Line_180.Footnote",
+      "form1.Page1.Part2_content.Line_280.Footnote"
+    ]
+  }
+}

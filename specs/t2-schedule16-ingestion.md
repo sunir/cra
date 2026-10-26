@@ -1,0 +1,11 @@
+# T2 Schedule 16 ingestion scope
+
+The current bilingual T2 Schedule 16 PDFs use edition `T2SCH16-CRA-t2sch16-fill-26`. Their pinned fillable PDFs and reviewed manifests are under `data/sources/t2-indexed/T2SCH16/{en,fr}/`. The manifest hashes bind each language's field mappings and capability scope to its exact PDF artifact.
+
+The reviewed tax-data contract contains 70 semantic fields in each language: 61 decimal values, four percentages, two yes/no radio groups, corporation name, business number, and tax year-end. Sixty-nine fields are writable. The fourth percentage is the preset read-only amount-code 1E total, which reads as `100` and is preserved by fills. The three occurrences of percentage 1C retain their amount-code identity and occurrence numbers. The seven path differences across languages are recorded in the localized manifests, with paths verified against native PDF fields and widget geometry.
+
+The scope accounts for all 75 widgets and all 79 XFA paths per artifact. It maps 72 widgets and explicitly excludes the three Clear Data actions and six page counters. The hash-pinned `catalog-evidence-v1` capability scope verifies 70 semantic fields, 69 writable fields, one read-only field, 72 normalized widgets, zero unclassified widgets, and the seven excluded XFA paths. The normal catalog runtime therefore reports read/fill `supported` for this declared tax-data scope. The remaining excluded controls do not affect the scoped tax-data operations.
+
+Use the [Schedule 16 CLI example](testing-the-library.md#manifest-free-intake-on-t2-schedule-16) to ingest, fill, and read the English artifact. Replace the language directory and values file with `fr` to exercise French. `specs/examples/t2sch16-catalog-fill.en.json` and `.fr.json` contain synthetic corporation identity, line 101, and percentage 1C values.
+
+`tests/test_t2_schedule16.py` verifies bilingual field identity, blank reads, fills of every writable field, preservation and write rejection for the 1E value, capability-scope drift rejection, bounding boxes, result schemas, SQLite integrity, and public CLI roundtrip. `tests/test_pdfjs_render.py::test_t2_schedule16_all_mapped_fields_render_bilingually` independently checks all writable appearances in both languages. Written explanations remain non-executable; Schedule 16 calculations and tax validation are not implemented.

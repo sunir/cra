@@ -1,0 +1,51 @@
+{
+  "acquired_at": "2026-10-09",
+  "edition": "T2SCH56-2024-fillable",
+  "family": "T2",
+  "form_id": "T2SCH56",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch56.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/b71df31142eda1d8cdddaa6476da7666dc6174aa570cae613038f585f7cdcfcd.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "b71df31142eda1d8cdddaa6476da7666dc6174aa570cae613038f585f7cdcfcd",
+      "source_text": "T2SCH56 Impôt de la partie II.2 sur les rachats de capitaux propres",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch56.html"
+    }
+  ],
+  "purpose": "",
+  "purpose_status": "unresolved",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch56-fill-24f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch56-fill-24f.pdf)",
+  "role": "schedule",
+  "sha256": "63ee6b2eb1442d4fc887d02437dd56f8242fef2e5e1aa0f923a4e80bf54208af",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch56/t2sch56-fill-24f.pdf",
+  "title": "T2SCH56 Impôt de la partie II.2 sur les rachats de capitaux propres",
+  "capability_scope": {
+    "scope_id": "T2SCH56-2024-fillable-tax-fields-v1",
+    "semantic_field_count": 15,
+    "writable_field_count": 15,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 15,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 6,
+    "unresolved_xfa_field_count": 8,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_widget_reasons": [
+      "action_button_not_tax_data",
+      "informational_note_button_not_tax_data"
+    ],
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page1.Content.Amount_A.Note2",
+      "form1.Page1.Content.Amount_B.Note3",
+      "form1.Page1.Content.Amount_E.Note4",
+      "form1.Page1.Content.Amount_G.Note5",
+      "form1.Page1.Content.Line_200.Note1",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount"
+    ]
+  }
+}

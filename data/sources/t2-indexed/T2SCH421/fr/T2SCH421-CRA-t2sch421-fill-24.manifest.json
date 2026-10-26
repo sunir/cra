@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH421-CRA-t2sch421-fill-24",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH421",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch421.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/11f88e8b2428ba4e0615e021456bba10407d00c4d71e52bc9ebf4e41259fe94c.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "11f88e8b2428ba4e0615e021456bba10407d00c4d71e52bc9ebf4e41259fe94c",
+      "source_text": "T2SCH421 Crédit d'impôt de la Colombie-Britannique pour l'exploration minière",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch421.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/11f88e8b2428ba4e0615e021456bba10407d00c4d71e52bc9ebf4e41259fe94c.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "11f88e8b2428ba4e0615e021456bba10407d00c4d71e52bc9ebf4e41259fe94c",
+      "source_text": "Une annexe pour les sociétés en Colombie-Britannique qui ont engagées des dépenses d'exploration minières et qui veulent reduire l'impôt provincial.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch421.html"
+    }
+  ],
+  "purpose": "Une annexe pour les sociétés en Colombie-Britannique qui ont engagées des dépenses d'exploration minières et qui veulent reduire l'impôt provincial.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch421-fill-24f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2019 – PDF à remplir (t2sch421-fill-19f.pdf) 2017 – PDF à remplir (t2sch421-fill-17f.pdf) 2016 – PDF à remplir (t2sch421-fill-16f.pdf) 2008 – PDF à remplir (t2sch421-fill-08f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch421-fill-24f.pdf)",
+  "role": "schedule",
+  "sha256": "7a96f8cb7c1b4db94b406b2279fbadfd7aadb0b6b9fb0ea6c45830eb1dd7d93f",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch421/t2sch421-fill-24f.pdf",
+  "title": "T2SCH421 Crédit d'impôt de la Colombie-Britannique pour l'exploration minière"
+}

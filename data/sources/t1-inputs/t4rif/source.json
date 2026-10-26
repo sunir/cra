@@ -1,0 +1,30 @@
+{
+  "schema_version": "1",
+  "form_id": "T4RIF",
+  "edition": "T4RIF-2026",
+  "role": "supporting_input",
+  "languages": {
+    "en": {
+      "title": "T4RIF Statement of Income From a Registered Retirement Income Fund",
+      "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t4rif.html",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4rif/t4rif-fill-26e.pdf",
+      "pdf_path": "data/sources/t4rif/t4rif-fill-26e.pdf",
+      "purpose_candidate": "The T4RIF form is to be used by payers (issuers or carriers) to report income received by an individual from a registered retirement income fund (RRIF).",
+      "landing_sha256": "1b7bf612f96087af2920def37ea81b7e23dbc91e4b94fc60262ad6bdb54b4c02",
+      "landing_snapshot_path": "data/sources/t1-inputs/t4rif/en/landing.html",
+      "pdf_sha256": "7c8b7844f955200477576b328f2356caba8b658d4a7fb04c874ac04d9adf27b7",
+      "purpose_method": "meta_description"
+    },
+    "fr": {
+      "title": "T4RIF État du revenu provenant d'un fonds enregistré de revenu de retraite",
+      "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t4rif.html",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4rif/t4rif-fill-26f.pdf",
+      "pdf_path": "data/sources/t4rif/t4rif-fill-26f.pdf",
+      "purpose_candidate": "Le formulaire T4RIF est utilisé par les payeurs (émetteurs) afin de déclarer le revenu provenant d'un FERR par un particulier.",
+      "landing_sha256": "c83ffd4c8aa5b60f2e720541192c70d8a1756b92f9790a4afc0aebf10937b344",
+      "landing_snapshot_path": "data/sources/t1-inputs/t4rif/fr/landing.html",
+      "pdf_sha256": "e84424eb5932876a6585a6ca13ac1f2b4b7c62e98399f90d6710e57c5fd72166",
+      "purpose_method": "meta_description"
+    }
+  }
+}

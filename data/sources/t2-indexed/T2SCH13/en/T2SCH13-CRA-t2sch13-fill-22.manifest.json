@@ -1,0 +1,84 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "capability_scope": {
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_widget_reasons": [
+      "action_button_not_tax_data"
+    ],
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_EN"
+    ],
+    "normalized_widget_count": 51,
+    "read_only_field_count": 0,
+    "scope_id": "T2SCH13-CRA-t2sch13-fill-22-mapped-fields-v1",
+    "semantic_field_count": 51,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 1,
+    "unresolved_xfa_field_count": 1,
+    "writable_field_count": 51
+  },
+  "edition": "T2SCH13-CRA-t2sch13-fill-22",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH13",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch13.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/8cf2ef31ff45cc493d29a3dc91e847696aa1c6f80a3d7341317395a3e7c22c0f.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "8cf2ef31ff45cc493d29a3dc91e847696aa1c6f80a3d7341317395a3e7c22c0f",
+      "source_text": "T2SCH13 Continuity of Reserves",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch13.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/8cf2ef31ff45cc493d29a3dc91e847696aa1c6f80a3d7341317395a3e7c22c0f.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "8cf2ef31ff45cc493d29a3dc91e847696aa1c6f80a3d7341317395a3e7c22c0f",
+      "source_text": "For use by corporations to provide a continuity of all reserves claimed which are allowed for tax purposes.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch13.html"
+    }
+  ],
+  "purpose": "For use by corporations to provide a continuity of all reserves claimed which are allowed for tax purposes.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t2sch13-fill-22e.pdf) Previous years: Accessible Fillable PDFs This form is also available for the years listed below: 2011 – Fillable PDF (t2sch13-fill-11e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t2sch13-fill-22e.pdf)",
+  "role": "schedule",
+  "sha256": "d534ace0baf3c46608305815c0cfc2da12acd08a7f3ec9cf68ed9ecb102cab17",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch13/t2sch13-fill-22e.pdf",
+  "title": "T2SCH13 Continuity of Reserves",
+  "xfa_field_mappings": [
+    {
+      "template_path": "form1.Page1.BusinessID_sub.BN_Inpt",
+      "semantic_key": "business_number",
+      "value_type": "identifier",
+      "input_type": "text",
+      "control_type": "textEdit",
+      "format_picture": "text{999999999 AA 9999}",
+      "accessible_label": "Business number. 9 digits, 2 letters, and 4 digits."
+    },
+    {
+      "template_path": "form1.Page1.BusinessID_sub.NC_Inpt",
+      "semantic_key": "corporation_name",
+      "value_type": "text",
+      "input_type": "text",
+      "control_type": "textEdit",
+      "format_picture": null,
+      "accessible_label": "Name of corporation."
+    },
+    {
+      "template_path": "form1.Page1.BusinessID_sub.DateYYYYMMDD_Comb",
+      "semantic_key": "tax_year_end",
+      "value_type": "date",
+      "input_type": "text",
+      "control_type": "textEdit",
+      "format_picture": "text{99999999}",
+      "accessible_label": "Tax year end. Year 4 digits. Month 2 digits. Day 2 digits.",
+      "pdf_template_path": "form1.Page1.BusinessID_sub.TaxYearEnd_Inpt.DateYYYYMMDD_Comb"
+    }
+  ]
+}

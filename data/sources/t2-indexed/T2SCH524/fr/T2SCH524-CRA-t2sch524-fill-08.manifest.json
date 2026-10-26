@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH524-CRA-t2sch524-fill-08",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH524",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch524.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/8246365eda3887be50350c0585a97968010d53edd201054851146f913d2f96a1.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "8246365eda3887be50350c0585a97968010d53edd201054851146f913d2f96a1",
+      "source_text": "T2SCH524 Types de spécialités de l'Ontario",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch524.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/8246365eda3887be50350c0585a97968010d53edd201054851146f913d2f96a1.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "8246365eda3887be50350c0585a97968010d53edd201054851146f913d2f96a1",
+      "source_text": "Produisez cette annexe pour indiquer le type de spécialité d'une société en Ontario lorsque son année d'imposition comprend le 1er Janvier 2009, l'année d'imposition est la première année après une constitution en société ou une fusion ou il y a un changement au type de spécialité.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch524.html"
+    }
+  ],
+  "purpose": "Produisez cette annexe pour indiquer le type de spécialité d'une société en Ontario lorsque son année d'imposition comprend le 1er Janvier 2009, l'année d'imposition est la première année après une constitution en société ou une fusion ou il y a un changement au type de spécialité.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch524-fill-08f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch524-fill-08f.pdf)",
+  "role": "schedule",
+  "sha256": "9edad5e28a86c4e337ccdcfb0ce78ea8758042ac487c128e50de0177fe766b0b",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch524/t2sch524-fill-08f.pdf",
+  "title": "T2SCH524 Types de spécialités de l'Ontario"
+}

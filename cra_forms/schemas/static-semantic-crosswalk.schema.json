@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cra-forms.invalid/schemas/static-semantic-crosswalk.schema.json",
+  "title": "Review-only static layout semantic crosswalk suggestions",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version", "operation", "source_sha256", "extractor_version",
+    "form_id", "source_edition_id", "source_year", "language",
+    "semantic_mapping_created", "suggestion_count", "unique_identifier_match_count",
+    "ambiguous_count", "type_conflict_count", "no_semantic_match_count", "suggestions"
+  ],
+  "properties": {
+    "contract_version": {"const": "1"},
+    "operation": {"const": "suggest_static_semantic_crosswalk"},
+    "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "extractor_version": {"type": "string", "minLength": 1},
+    "form_id": {"type": "string", "minLength": 1},
+    "source_edition_id": {"type": "string", "minLength": 1},
+    "source_year": {"type": ["string", "null"], "pattern": "^20[0-9]{2}$"},
+    "language": {"enum": ["en", "fr"]},
+    "semantic_mapping_created": {"const": false},
+    "suggestion_count": {"type": "integer", "minimum": 0},
+    "unique_identifier_match_count": {"type": "integer", "minimum": 0},
+    "ambiguous_count": {"type": "integer", "minimum": 0},
+    "type_conflict_count": {"type": "integer", "minimum": 0},
+    "no_semantic_match_count": {"type": "integer", "minimum": 0},
+    "suggestions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "page_index", "suggestion_id", "candidate_id", "printed_identifier",
+          "printed_identifier_bbox", "cell_bbox", "candidate_value_type_guess", "candidate_label_text",
+          "pairing_status", "crosswalk_status",
+          "semantic_matches", "review_status", "writable"
+        ],
+        "properties": {
+          "page_index": {"type": "integer", "minimum": 0},
+          "suggestion_id": {"type": "string", "minLength": 1},
+          "candidate_id": {"type": "string", "minLength": 1},
+          "printed_identifier": {"type": "string", "minLength": 1},
+          "printed_identifier_bbox": {"$ref": "#/$defs/bbox"},
+          "cell_bbox": {"$ref": "#/$defs/bbox"},
+          "candidate_value_type_guess": {"enum": ["decimal", "integer", "percentage", "text", "unknown"]},
+          "candidate_label_text": {"type": "string"},
+          "pairing_status": {"enum": ["review_required", "ambiguous"]},
+          "crosswalk_status": {
+            "enum": ["unique_identifier_match_requires_review", "ambiguous", "ambiguous_geometry", "type_conflict_requires_review", "no_semantic_match"]
+          },
+          "semantic_matches": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "source_field_id", "source_edition_id", "source_artifact_sha256",
+                "target_field_id_candidate", "identifier_kind", "occurrence", "value_type",
+                "normalization_status", "description", "filling_instructions", "localization_status"
+              ],
+              "properties": {
+                "source_field_id": {"type": "string", "minLength": 1},
+                "source_edition_id": {"type": "string", "minLength": 1},
+                "source_artifact_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                "target_field_id_candidate": {"type": "string", "minLength": 1},
+                "identifier_kind": {"type": "string", "minLength": 1},
+                "occurrence": {"type": "integer", "minimum": 0},
+                "value_type": {"type": "string", "minLength": 1},
+                "normalization_status": {"type": "string", "minLength": 1},
+                "description": {"type": ["string", "null"]},
+                "filling_instructions": {"type": ["string", "null"]},
+                "localization_status": {"type": ["string", "null"]}
+              }
+            }
+          },
+          "review_status": {"const": "review_required"},
+          "writable": {"const": false}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "bbox": {
+      "type": "array",
+      "prefixItems": [
+        {"type": "number"}, {"type": "number"},
+        {"type": "number"}, {"type": "number"}
+      ],
+      "items": false
+    }
+  }
+}

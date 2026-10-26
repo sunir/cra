@@ -1,0 +1,1378 @@
+{
+  "contract_version": "1",
+  "operation": "suggest_bilingual_xfa_mapping_reuse",
+  "status": "review_required",
+  "source": {
+    "form_id": "T5013SCH52",
+    "edition": "T5013SCH52-2023",
+    "language": "en",
+    "source_sha256": "e40a622b1aa09953b059f02bc60041a5bb3d6e1f82a2a848082334ba16be8506"
+  },
+  "target": {
+    "form_id": "T5013SCH52",
+    "edition": "T5013SCH52-2023",
+    "language": "fr",
+    "source_sha256": "946db232857473f7e3ec6b5e69d14d5d7b9ddb87a96a6cd8f6b9a2c356e2aeac"
+  },
+  "counts": {
+    "mapping_suggestions": 43,
+    "unresolved_candidates": 72
+  },
+  "suggestions": [
+    {
+      "template_path": "form1.Page1.Identification.Account_Number_RT1",
+      "source_template_path": "form1.Page1.Account_Number_RT1",
+      "suggested_identifier_kind": "field_key",
+      "suggested_value_type": "identifier",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "First 9 digits of the partnership account number.",
+      "target_accessible_label": "Premiers 9 chiffres du numéro de compte de la société de personnes.",
+      "target_pdf_binding_status": "unique_nested_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].Identification[0].Account_Number_EN[0].Account_Number_RT1[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 5.998000000000047,
+      "suggested_semantic_key": "partnership_account_number_first_nine_digits",
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.Identification.Account_Number_RT1",
+        "decision": "approve",
+        "semantic_key": "partnership_account_number_first_nine_digits",
+        "value_type": "identifier",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.Identification.Account_Number_RT2",
+      "source_template_path": "form1.Page1.Account_Number_RT2",
+      "suggested_identifier_kind": "field_key",
+      "suggested_value_type": "identifier",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Last 4 digits of the partnership account number.",
+      "target_accessible_label": "4 derniers chiffres du numéro de compte de la société de personnes.",
+      "target_pdf_binding_status": "unique_nested_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].Identification[0].Account_Number_EN[0].Account_Number_RT2[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 5.998000000000047,
+      "suggested_semantic_key": "partnership_account_number_last_four_digits",
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.Identification.Account_Number_RT2",
+        "decision": "approve",
+        "semantic_key": "partnership_account_number_last_four_digits",
+        "value_type": "identifier",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.Identification.Info_grp_inpt-FYED",
+      "source_template_path": "form1.Page1.DateYYYYMMDD_BordersAll",
+      "suggested_identifier_kind": "field_key",
+      "suggested_value_type": "date",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Fiscal period end. Year 4 digits. Month 2 digits. Day 2 digits.",
+      "target_accessible_label": "Fin de l'exercice. Année 4 chiffres. Mois 2 chiffres. Jour 2 chiffres.",
+      "target_pdf_binding_status": "unique_nested_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].Identification[0].Info_grp[0].Info_grp_inpt-FYED[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 5.998000000000047,
+      "suggested_semantic_key": "fiscal_period_end",
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.Identification.Info_grp_inpt-FYED",
+        "decision": "approve",
+        "semantic_key": "fiscal_period_end",
+        "value_type": "date",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.Identification.Info_inpt-Name",
+      "source_template_path": "form1.Page1.inpt",
+      "suggested_identifier_kind": "field_key",
+      "suggested_value_type": "text",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Partnership name.",
+      "target_accessible_label": "Nom de la société de personnes.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].Identification[0].Info_inpt-Name[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 5.998000000000047,
+      "suggested_semantic_key": "partnership_name",
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.Identification.Info_inpt-Name",
+        "decision": "approve",
+        "semantic_key": "partnership_name",
+        "value_type": "text",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.P1.Allocated_sf.Table.Rangée1.Cellule1",
+      "source_template_path": "form1.Page1.Prt1_sf.Allocated_sf.Table.row1.cell1",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "text",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 200. Identification number. Row 1.",
+      "target_accessible_label": "Ligne 200. Numéro d'identification. Rangée 1.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].P1[0].Allocated_sf[0].Table[0].Rangée1[0].Cellule1[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 4.998000000000047,
+      "suggested_printed_identifier": "200",
+      "suggested_occurrence": 0,
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.P1.Allocated_sf.Table.Rangée1.Cellule1",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "200",
+        "occurrence": 0,
+        "value_type": "text",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.P1.Allocated_sf.Table.Rangée1.Cellule3",
+      "source_template_path": "form1.Page1.Prt1_sf.Allocated_sf.Table.row1.cell3",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "decimal",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 204. Canadian exploration expenses. Row 1.",
+      "target_accessible_label": "Ligne 204. Frais d'exploration au Canada. Rangée 1.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].P1[0].Allocated_sf[0].Table[0].Rangée1[0].Cellule3[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 4.998000000000047,
+      "suggested_printed_identifier": "204",
+      "suggested_occurrence": 0,
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.P1.Allocated_sf.Table.Rangée1.Cellule3",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "204",
+        "occurrence": 0,
+        "value_type": "decimal",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.P1.Allocated_sf.Table.Rangée1.Cellule4",
+      "source_template_path": "form1.Page1.Prt1_sf.Allocated_sf.Table.row1.cell4",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "decimal",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 206. Canadian development expenses. Row 1.",
+      "target_accessible_label": "Ligne 206. Frais d'aménagement au Canada. Rangée 1.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].P1[0].Allocated_sf[0].Table[0].Rangée1[0].Cellule4[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 4.998000000000047,
+      "suggested_printed_identifier": "206",
+      "suggested_occurrence": 0,
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.P1.Allocated_sf.Table.Rangée1.Cellule4",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "206",
+        "occurrence": 0,
+        "value_type": "decimal",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.P1.Allocated_sf.Table.Rangée2.Cellule1",
+      "source_template_path": "form1.Page1.Prt1_sf.Allocated_sf.Table.row2.cell1",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "text",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 200. Identification number. Row 2.",
+      "target_accessible_label": "Ligne 200. Numéro d'identification. Rangée 2.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].P1[0].Allocated_sf[0].Table[0].Rangée2[0].Cellule1[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 1.995999999999981,
+      "suggested_printed_identifier": "200",
+      "suggested_occurrence": 1,
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.P1.Allocated_sf.Table.Rangée2.Cellule1",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "200",
+        "occurrence": 1,
+        "value_type": "text",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.P1.Allocated_sf.Table.Rangée2.Cellule3",
+      "source_template_path": "form1.Page1.Prt1_sf.Allocated_sf.Table.row2.cell3",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "decimal",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 204. Canadian exploration expenses. Row 2.",
+      "target_accessible_label": "Ligne 204. Frais d'exploration au Canada. Rangée 2.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].P1[0].Allocated_sf[0].Table[0].Rangée2[0].Cellule3[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 1.995999999999981,
+      "suggested_printed_identifier": "204",
+      "suggested_occurrence": 1,
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.P1.Allocated_sf.Table.Rangée2.Cellule3",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "204",
+        "occurrence": 1,
+        "value_type": "decimal",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.P1.Allocated_sf.Table.Rangée2.Cellule4",
+      "source_template_path": "form1.Page1.Prt1_sf.Allocated_sf.Table.row2.cell4",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "decimal",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 206. Canadian development expenses. Row 2.",
+      "target_accessible_label": "Ligne 206. Frais d'aménagement au Canada. Rangée 2.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].P1[0].Allocated_sf[0].Table[0].Rangée2[0].Cellule4[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 1.995999999999981,
+      "suggested_printed_identifier": "206",
+      "suggested_occurrence": 1,
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.P1.Allocated_sf.Table.Rangée2.Cellule4",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "206",
+        "occurrence": 1,
+        "value_type": "decimal",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.P1.Allocated_sf.Table.Rangée3.Cellule1",
+      "source_template_path": "form1.Page1.Prt1_sf.Allocated_sf.Table.row3.cell1",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "text",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 200. Identification number. Row 3.",
+      "target_accessible_label": "Ligne 200. Numéro d'identification. Rangée 3.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].P1[0].Allocated_sf[0].Table[0].Rangée3[0].Cellule1[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 3.008000000000038,
+      "suggested_printed_identifier": "200",
+      "suggested_occurrence": 2,
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.P1.Allocated_sf.Table.Rangée3.Cellule1",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "200",
+        "occurrence": 2,
+        "value_type": "text",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.P1.Allocated_sf.Table.Rangée3.Cellule3",
+      "source_template_path": "form1.Page1.Prt1_sf.Allocated_sf.Table.row3.cell3",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "decimal",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 204. Canadian exploration expenses. Row 3.",
+      "target_accessible_label": "Ligne 204. Frais d'exploration au Canada. Rangée 3.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].P1[0].Allocated_sf[0].Table[0].Rangée3[0].Cellule3[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 3.008000000000038,
+      "suggested_printed_identifier": "204",
+      "suggested_occurrence": 2,
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.P1.Allocated_sf.Table.Rangée3.Cellule3",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "204",
+        "occurrence": 2,
+        "value_type": "decimal",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.P1.Allocated_sf.Table.Rangée3.Cellule4",
+      "source_template_path": "form1.Page1.Prt1_sf.Allocated_sf.Table.row3.cell4",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "decimal",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 206. Canadian development expenses. Row 3.",
+      "target_accessible_label": "Ligne 206. Frais d'aménagement au Canada. Rangée 3.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].P1[0].Allocated_sf[0].Table[0].Rangée3[0].Cellule4[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 3.008000000000038,
+      "suggested_printed_identifier": "206",
+      "suggested_occurrence": 2,
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.P1.Allocated_sf.Table.Rangée3.Cellule4",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "206",
+        "occurrence": 2,
+        "value_type": "decimal",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.P1.Allocated_sf.Total1_sf.total",
+      "source_template_path": "form1.Page1.Prt1_sf.Allocated_sf.Total1_sf.total",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "decimal",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 124. Total assistance allocated or to be allocated. Canadian exploration expenses. Enter each partner's share of the amount from lines 124 and 125 in each of the corresponding boxes 192 and 193 of the T5013 slips. Instance 1.",
+      "target_accessible_label": "Ligne 124. Total des montants d'aide répartis ou à répartir. Frais d'exploration au Canada. Inscrivez la part des montants des lignes 124 et 125 attribuée à chaque associé dans les cases 192 et 193 correspondantes des feuillets T5013. Cas 1.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].P1[0].Allocated_sf[0].Total1_sf[0].total[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 3.0049999999998818,
+      "suggested_printed_identifier": "124",
+      "suggested_occurrence": 0,
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.P1.Allocated_sf.Total1_sf.total",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "124",
+        "occurrence": 0,
+        "value_type": "decimal",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.P1.Allocated_sf.Total2_sf.total",
+      "source_template_path": "form1.Page1.Prt1_sf.Allocated_sf.Total2_sf.total",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "decimal",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 125. Total assistance allocated or to be allocated. Canadian development expenses. Enter each partner's share of the amount from lines 124 and 125 in each of the corresponding boxes 192 and 193 of the T5013 slips. Instance 1.",
+      "target_accessible_label": "Ligne 125. Total des montants d'aide répartis ou à répartir. Frais d'aménagement au Canada. Inscrivez la part des montants des lignes 124 et 125 attribuée à chaque associé dans les cases 192 et 193 correspondantes des feuillets T5013. Cas 1.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].P1[0].Allocated_sf[0].Total2_sf[0].total[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 3.0049999999998818,
+      "suggested_printed_identifier": "125",
+      "suggested_occurrence": 0,
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.P1.Allocated_sf.Total2_sf.total",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "125",
+        "occurrence": 0,
+        "value_type": "decimal",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée1.cellule1",
+      "source_template_path": "form1.Page1.Prt1_sf.QualifyingExpenses_sf.Table.Row2.cell1",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "text",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 300. Identification number. Row 2.",
+      "target_accessible_label": "Ligne 300. Numéro d'identification. Rangée 1.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].P1[0].QualifyingExpenses_sf[0].Table[0].Rangée1[0].cellule1[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 6.006999999999948,
+      "suggested_printed_identifier": "300",
+      "suggested_occurrence": 1,
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée1.cellule1",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "300",
+        "occurrence": 1,
+        "value_type": "text",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée1.cellule3",
+      "source_template_path": "form1.Page1.Prt1_sf.QualifyingExpenses_sf.Table.Row2.cell3",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "decimal",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 304. Mineral exploration tax credit. Row 2.",
+      "target_accessible_label": "Ligne 304. Crédit d'impôt pour l'exploration minière. Rangée 1.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].P1[0].QualifyingExpenses_sf[0].Table[0].Rangée1[0].cellule3[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 6.006999999999948,
+      "suggested_printed_identifier": "304",
+      "suggested_occurrence": 1,
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée1.cellule3",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "304",
+        "occurrence": 1,
+        "value_type": "decimal",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée1.cellule4",
+      "source_template_path": "form1.Page1.Prt1_sf.QualifyingExpenses_sf.Table.Row2.cell4",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "decimal",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 306. Portion subject to an interest-free period. Mineral exploration tax credit. Row 2.",
+      "target_accessible_label": "Ligne 306. Partie d'une réduction donnant lieu à une période sans intérêt. Crédit d'impôt pour l'exploration minière. Rangée 1.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].P1[0].QualifyingExpenses_sf[0].Table[0].Rangée1[0].cellule4[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 6.006999999999948,
+      "suggested_printed_identifier": "306",
+      "suggested_occurrence": 1,
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée1.cellule4",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "306",
+        "occurrence": 1,
+        "value_type": "decimal",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée1.cellule5",
+      "source_template_path": "form1.Page1.Prt1_sf.QualifyingExpenses_sf.Table.Row2.cell5",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "decimal",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 310. Line 310. Critical mineral exploration tax credit. Row 2.",
+      "target_accessible_label": "Ligne 310. Crédit d'impôt pour l'exploration de minéraux critiques. Rangée 1.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].P1[0].QualifyingExpenses_sf[0].Table[0].Rangée1[0].cellule5[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 6.006999999999948,
+      "suggested_printed_identifier": "310",
+      "suggested_occurrence": 1,
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée1.cellule5",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "310",
+        "occurrence": 1,
+        "value_type": "decimal",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée1.cellule6",
+      "source_template_path": "form1.Page1.Prt1_sf.QualifyingExpenses_sf.Table.Row2.cell6",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "decimal",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 312. Portion subject to an interest-free period. Critical mineral exploration tax credit. Row 2.",
+      "target_accessible_label": "Ligne 312. Partie d'une réduction donnant lieu à une période sans intérêt. Crédit d'impôt pour l'exploration de minéraux critiques. Rangée 1.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].P1[0].QualifyingExpenses_sf[0].Table[0].Rangée1[0].cellule6[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 6.006999999999948,
+      "suggested_printed_identifier": "312",
+      "suggested_occurrence": 1,
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée1.cellule6",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "312",
+        "occurrence": 1,
+        "value_type": "decimal",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée3.cellule1",
+      "source_template_path": "form1.Page1.Prt1_sf.QualifyingExpenses_sf.Table.Row3.cell1",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "text",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 300. Identification number. Row 3.",
+      "target_accessible_label": "Ligne 300. Numéro d'identification. Rangée 3.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].P1[0].QualifyingExpenses_sf[0].Table[0].Rangée3[0].cellule1[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 4.991999999999962,
+      "suggested_printed_identifier": "300",
+      "suggested_occurrence": 2,
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée3.cellule1",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "300",
+        "occurrence": 2,
+        "value_type": "text",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée3.cellule3",
+      "source_template_path": "form1.Page1.Prt1_sf.QualifyingExpenses_sf.Table.Row3.cell3",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "decimal",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 304. Mineral exploration tax credit. Row 3.",
+      "target_accessible_label": "Ligne 304. Crédit d'impôt pour l'exploration minière. Rangée 3.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].P1[0].QualifyingExpenses_sf[0].Table[0].Rangée3[0].cellule3[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 4.991999999999962,
+      "suggested_printed_identifier": "304",
+      "suggested_occurrence": 2,
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée3.cellule3",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "304",
+        "occurrence": 2,
+        "value_type": "decimal",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée3.cellule4",
+      "source_template_path": "form1.Page1.Prt1_sf.QualifyingExpenses_sf.Table.Row3.cell4",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "decimal",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 306. Portion subject to an interest-free period. Mineral exploration tax credit. Row 3.",
+      "target_accessible_label": "Ligne 306. Partie d'une réduction donnant lieu à une période sans intérêt. Crédit d'impôt pour l'exploration minière. Rangée 3.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].P1[0].QualifyingExpenses_sf[0].Table[0].Rangée3[0].cellule4[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 4.991999999999962,
+      "suggested_printed_identifier": "306",
+      "suggested_occurrence": 2,
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée3.cellule4",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "306",
+        "occurrence": 2,
+        "value_type": "decimal",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée3.cellule5",
+      "source_template_path": "form1.Page1.Prt1_sf.QualifyingExpenses_sf.Table.Row3.cell5",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "decimal",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 310. Critical mineral exploration tax credit. Row 3.",
+      "target_accessible_label": "Ligne 310. Crédit d'impôt pour l'exploration de minéraux critiques. Rangée 3.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].P1[0].QualifyingExpenses_sf[0].Table[0].Rangée3[0].cellule5[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 4.991999999999962,
+      "suggested_printed_identifier": "310",
+      "suggested_occurrence": 2,
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée3.cellule5",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "310",
+        "occurrence": 2,
+        "value_type": "decimal",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée3.cellule6",
+      "source_template_path": "form1.Page1.Prt1_sf.QualifyingExpenses_sf.Table.Row3.cell6",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "decimal",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 312. Portion subject to an interest-free period. Critical mineral exploration tax credit. Row 3.",
+      "target_accessible_label": "Ligne 312. Partie d'une réduction donnant lieu à une période sans intérêt. Crédit d'impôt pour l'exploration de minéraux critiques. Rangée 3.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].P1[0].QualifyingExpenses_sf[0].Table[0].Rangée3[0].cellule6[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 4.991999999999962,
+      "suggested_printed_identifier": "312",
+      "suggested_occurrence": 2,
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée3.cellule6",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "312",
+        "occurrence": 2,
+        "value_type": "decimal",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée1.Cellule1",
+      "source_template_path": "form1.Page1.Prt1_sf.Table.Row1.cell1",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "text",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 100. Identification number. Row 1.",
+      "target_accessible_label": "Ligne 100. Numéro d'identification. Rangée 1.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].P1[0].Renouncedresource_sf[0].Table[0].rangée1[0].Cellule1[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 5.9950000000000045,
+      "suggested_printed_identifier": "100",
+      "suggested_occurrence": 0,
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée1.Cellule1",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "100",
+        "occurrence": 0,
+        "value_type": "text",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée1.Cellule3",
+      "source_template_path": "form1.Page1.Prt1_sf.Table.Row1.cell3",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "decimal",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 104. Canadian exploration expenses. Row 1.",
+      "target_accessible_label": "Ligne 104. Frais d'exploration au Canada. Rangée 1.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].P1[0].Renouncedresource_sf[0].Table[0].rangée1[0].Cellule3[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 4.9950000000000045,
+      "suggested_printed_identifier": "104",
+      "suggested_occurrence": 0,
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée1.Cellule3",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "104",
+        "occurrence": 0,
+        "value_type": "decimal",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée1.Cellule4",
+      "source_template_path": "form1.Page1.Prt1_sf.Table.Row1.cell4",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "decimal",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 106. Canadian development expenses. Row 1.",
+      "target_accessible_label": "Ligne 106. Frais d'aménagement au Canada. Rangée 1.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].P1[0].Renouncedresource_sf[0].Table[0].rangée1[0].Cellule4[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 4.9950000000000045,
+      "suggested_printed_identifier": "106",
+      "suggested_occurrence": 0,
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée1.Cellule4",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "106",
+        "occurrence": 0,
+        "value_type": "decimal",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée1.Cellule5",
+      "source_template_path": "form1.Page1.Prt1_sf.Table.Row1.cell5",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "decimal",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 108. Portion of any reduction subject to an interest-free period. Canadian exploration expenses. Row 1.",
+      "target_accessible_label": "Ligne 108. Partie d'une réduction donnant lieu à une période sans intérêt. Frais d'exploration au Canada. Rangée 1.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].P1[0].Renouncedresource_sf[0].Table[0].rangée1[0].Cellule5[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 4.9950000000000045,
+      "suggested_printed_identifier": "108",
+      "suggested_occurrence": 0,
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée1.Cellule5",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "108",
+        "occurrence": 0,
+        "value_type": "decimal",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée2.Cellule1",
+      "source_template_path": "form1.Page1.Prt1_sf.Table.Row2.cell1",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "text",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 100. Identification number. Row 2.",
+      "target_accessible_label": "Ligne 100. Numéro d'identification. Rangée 2.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].P1[0].Renouncedresource_sf[0].Table[0].rangée2[0].Cellule1[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 2.992999999999995,
+      "suggested_printed_identifier": "100",
+      "suggested_occurrence": 1,
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée2.Cellule1",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "100",
+        "occurrence": 1,
+        "value_type": "text",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée2.Cellule3",
+      "source_template_path": "form1.Page1.Prt1_sf.Table.Row2.cell3",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "decimal",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 104. Canadian exploration expenses. Row 2.",
+      "target_accessible_label": "Ligne 104. Frais d'exploration au Canada. Rangée 2.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].P1[0].Renouncedresource_sf[0].Table[0].rangée2[0].Cellule3[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 1.992999999999995,
+      "suggested_printed_identifier": "104",
+      "suggested_occurrence": 1,
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée2.Cellule3",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "104",
+        "occurrence": 1,
+        "value_type": "decimal",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée2.Cellule4",
+      "source_template_path": "form1.Page1.Prt1_sf.Table.Row2.cell4",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "decimal",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 106. Canadian development expenses. Row 2.",
+      "target_accessible_label": "Ligne 106. Frais d'aménagement au Canada. Rangée 2.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].P1[0].Renouncedresource_sf[0].Table[0].rangée2[0].Cellule4[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 1.992999999999995,
+      "suggested_printed_identifier": "106",
+      "suggested_occurrence": 1,
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée2.Cellule4",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "106",
+        "occurrence": 1,
+        "value_type": "decimal",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée2.Cellule5",
+      "source_template_path": "form1.Page1.Prt1_sf.Table.Row2.cell5",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "decimal",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 108. Portion of any reduction subject to an interest-free period. Canadian exploration expenses. Row 2.",
+      "target_accessible_label": "Ligne 108. Partie d'une réduction donnant lieu à une période sans intérêt. Frais d'exploration au Canada. Rangée 2.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].P1[0].Renouncedresource_sf[0].Table[0].rangée2[0].Cellule5[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 1.992999999999995,
+      "suggested_printed_identifier": "108",
+      "suggested_occurrence": 1,
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée2.Cellule5",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "108",
+        "occurrence": 1,
+        "value_type": "decimal",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée3.Cellule1",
+      "source_template_path": "form1.Page1.Prt1_sf.Table.Row3.cell1",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "text",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 100. Identification number. Row 3.",
+      "target_accessible_label": "Ligne 100. Numéro d'identification. Rangée 3.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].P1[0].Renouncedresource_sf[0].Table[0].rangée3[0].Cellule1[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 3.0109999999999673,
+      "suggested_printed_identifier": "100",
+      "suggested_occurrence": 2,
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée3.Cellule1",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "100",
+        "occurrence": 2,
+        "value_type": "text",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée3.Cellule3",
+      "source_template_path": "form1.Page1.Prt1_sf.Table.Row3.cell3",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "decimal",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 104. Canadian exploration expenses. Row 3.",
+      "target_accessible_label": "Ligne 104. Frais d'exploration au Canada. Rangée 3.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].P1[0].Renouncedresource_sf[0].Table[0].rangée3[0].Cellule3[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 3.0109999999999673,
+      "suggested_printed_identifier": "104",
+      "suggested_occurrence": 2,
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée3.Cellule3",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "104",
+        "occurrence": 2,
+        "value_type": "decimal",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée3.Cellule4",
+      "source_template_path": "form1.Page1.Prt1_sf.Table.Row3.cell4",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "decimal",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 106. Canadian development expenses. Row 3.",
+      "target_accessible_label": "Ligne 106. Frais d'aménagement au Canada. Rangée 3.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].P1[0].Renouncedresource_sf[0].Table[0].rangée3[0].Cellule4[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 3.0109999999999673,
+      "suggested_printed_identifier": "106",
+      "suggested_occurrence": 2,
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée3.Cellule4",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "106",
+        "occurrence": 2,
+        "value_type": "decimal",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée3.Cellule5",
+      "source_template_path": "form1.Page1.Prt1_sf.Table.Row3.cell5",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "decimal",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 108. Portion of any reduction subject to an interest-free period. Canadian exploration expenses. Row 3.",
+      "target_accessible_label": "Ligne 108. Partie d'une réduction donnant lieu à une période sans intérêt. Frais d'exploration au Canada. Rangée 3.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].P1[0].Renouncedresource_sf[0].Table[0].rangée3[0].Cellule5[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 3.0109999999999673,
+      "suggested_printed_identifier": "108",
+      "suggested_occurrence": 2,
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée3.Cellule5",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "108",
+        "occurrence": 2,
+        "value_type": "decimal",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.P1.Renouncedresource_sf.Total1_sf.total",
+      "source_template_path": "form1.Page1.Prt1_sf.Total1_sf.total",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "decimal",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 120. Total expenses allocated to the members. Canadian exploration expenses. Enter each partner's share of the amount from lines 120, 121, and 130 in each of the corresponding boxes 190, 191, and 196 of the T5013 slips. Instance 1.",
+      "target_accessible_label": "Ligne 120. Total des frais répartis entre les associés. Frais d'exploration au Canada. Inscrivez la part des montants des lignes 120, 121 et 130 attribuée à chaque associé dans les cases 190, 191 et 196 correspondantes des feuillets T5013. Cas 1.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].P1[0].Renouncedresource_sf[0].Total1_sf[0].total[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 3.008000000000038,
+      "suggested_printed_identifier": "120",
+      "suggested_occurrence": 0,
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.P1.Renouncedresource_sf.Total1_sf.total",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "120",
+        "occurrence": 0,
+        "value_type": "decimal",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page1.P1.Renouncedresource_sf.Total2_sf.total",
+      "source_template_path": "form1.Page1.Prt1_sf.Total2_sf.total",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "decimal",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 121. Total expenses allocated to the members. Canadian development expenses. Enter each partner's share of the amount from lines 120, 121, and 130 in each of the corresponding boxes 190, 191, and 196 of the T5013 slips. Instance 1.",
+      "target_accessible_label": "Ligne 121. Total des frais répartis entre les associés. Frais d'aménagement au Canada. Inscrivez la part des montants des lignes 120, 121 et 130 attribuée à chaque associé dans les cases 190, 191 et 196 correspondantes des feuillets T5013. Cas 1.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page1[0].P1[0].Renouncedresource_sf[0].Total2_sf[0].total[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 3.008000000000038,
+      "suggested_printed_identifier": "121",
+      "suggested_occurrence": 0,
+      "review_decision_candidate": {
+        "template_path": "form1.Page1.P1.Renouncedresource_sf.Total2_sf.total",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "121",
+        "occurrence": 0,
+        "value_type": "decimal",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page2.Prt2_sf.ln_111_inpt1",
+      "source_template_path": "form1.Page2.Part2_sf.ln_120-121.ln_111_inpt1",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "decimal",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 111. Penalty amount for lines 120 and 121. Enter the middle amount of A, B, and C, or, if two of the amounts are equal, enter that amount. Instance 1.",
+      "target_accessible_label": "Ligne 111. Montant de pénalité des lignes 120 et 121. Inscrivez la valeur médiane de A, B, et C, ou, si le même montant apparaît sur deux lignes, inscrivez ce montant. Cas 1.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page2[0].Prt2_sf[0].ln_111_inpt1[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 3.0020000000000095,
+      "suggested_printed_identifier": "111",
+      "suggested_occurrence": 0,
+      "review_decision_candidate": {
+        "template_path": "form1.Page2.Prt2_sf.ln_111_inpt1",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "111",
+        "occurrence": 0,
+        "value_type": "decimal",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page2.Prt2_sf.ln_111_inpt2",
+      "source_template_path": "form1.Page2.Part2_sf.ln_120-121.ln_111_inpt2",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "decimal",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 111. Instance 2.",
+      "target_accessible_label": "Ligne 111. Cas 2.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page2[0].Prt2_sf[0].ln_111_inpt2[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 3.0020000000000095,
+      "suggested_printed_identifier": "111",
+      "suggested_occurrence": 1,
+      "review_decision_candidate": {
+        "template_path": "form1.Page2.Prt2_sf.ln_111_inpt2",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "111",
+        "occurrence": 1,
+        "value_type": "decimal",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page2.Prt2_sf.ln_222_inpt1",
+      "source_template_path": "form1.Page2.Part2_sf.ln_124-125.ln_222_inpt1",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "decimal",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 222. Penalty amount for lines 124 and 125. Enter the middle amount of D, E, and F, or, if two of the amounts are equal, enter that amount. Instance 1.",
+      "target_accessible_label": "Ligne 222. Montant de pénalité des lignes 124 et 125. Inscrivez la valeur médiane de D, E, et F, ou, si le même montant apparaît sur deux lignes, inscrivez ce montant. Cas 1.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page2[0].Prt2_sf[0].ln_222_inpt1[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 2.9990000000000236,
+      "suggested_printed_identifier": "222",
+      "suggested_occurrence": 0,
+      "review_decision_candidate": {
+        "template_path": "form1.Page2.Prt2_sf.ln_222_inpt1",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "222",
+        "occurrence": 0,
+        "value_type": "decimal",
+        "binding_mode": "xfa_dataset"
+      }
+    },
+    {
+      "template_path": "form1.Page2.Prt2_sf.ln_222_inpt2",
+      "source_template_path": "form1.Page2.Part2_sf.ln_124-125.ln_222_inpt2",
+      "suggested_identifier_kind": "line",
+      "suggested_value_type": "decimal",
+      "suggested_binding_mode": "xfa_dataset",
+      "source_accessible_label": "Line 222. Instance 2.",
+      "target_accessible_label": "Ligne 222. Cas 2.",
+      "target_pdf_binding_status": "unique_canonical_path_candidate",
+      "target_pdf_field_name": "form1[0].Page2[0].Prt2_sf[0].ln_222_inpt2[0]",
+      "match_method": "unique_same_page_widget_geometry",
+      "review_status": "review_required",
+      "geometry_max_edge_delta_points": 2.9990000000000236,
+      "suggested_printed_identifier": "222",
+      "suggested_occurrence": 1,
+      "review_decision_candidate": {
+        "template_path": "form1.Page2.Prt2_sf.ln_222_inpt2",
+        "decision": "approve",
+        "identifier_kind": "line",
+        "printed_identifier": "222",
+        "occurrence": 1,
+        "value_type": "decimal",
+        "binding_mode": "xfa_dataset"
+      }
+    }
+  ],
+  "unresolved_candidates": [
+    {
+      "template_path": "form1.Page1.Identification.Account_Number_RT",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page1.Identification.OriginalAmended.RadioButtonGroup.Option1",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page1.Identification.OriginalAmended.RadioButtonGroup.Option2",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page1.P1.Allocated_sf.Table.Rangée1.Cellule2",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page1.P1.Allocated_sf.Table.Rangée2.Cellule2",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page1.P1.Allocated_sf.Table.Rangée3.Cellule2",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée1.cellule2",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée2.cellule1",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée2.cellule2",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée2.cellule3",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée2.cellule4",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée2.cellule5",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée2.cellule6",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Table.Rangée3.cellule2",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Total1_sf.total",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Total2_sf.total",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Total3_sf.total",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page1.P1.QualifyingExpenses_sf.Total4_sf.total",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée1.Cellule2",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée2.Cellule2",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page1.P1.Renouncedresource_sf.Table.rangée3.Cellule2",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page1.P1.Renouncedresource_sf.Total3_sf.total",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page1.PageNumbers.CurrentPage",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page1.PageNumbers.PageCount",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.PageNumbers.CurrentPage",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.PageNumbers.PageCount",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Prt2_sf.amnt_A_amnt_txt",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Prt2_sf.amnt_B_ln_120_inpt",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Prt2_sf.amnt_B_ln_121_inpt",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Prt2_sf.amnt_B_total_inpt",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Prt2_sf.amnt_C_amnt_txt",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Prt2_sf.amnt_D_amnt_txt",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Prt2_sf.amnt_E_ln_124_inpt",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Prt2_sf.amnt_E_ln_125_inpt",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Prt2_sf.amnt_E_total_inpt",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Prt2_sf.amnt_F_amnt_txt",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Prt2_sf.ln_307_inpt",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée1.cellule1",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée1.cellule2",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée1.cellule3",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée1.cellule4",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée1.cellule5",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée1.cellule6",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée1.cellule7",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée1.cellule8",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée1.cellule9",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée2.cellule1",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée2.cellule2",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée2.cellule3",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée2.cellule4",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée2.cellule5",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée2.cellule6",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée2.cellule7",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée2.cellule8",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée2.cellule9",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée3.cellule1",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée3.cellule2",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée3.cellule3",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée3.cellule4",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée3.cellule5",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée3.cellule6",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée3.cellule7",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée3.cellule8",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Summary_expenses_sf.Table.rangée3.cellule9",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Summary_expenses_sf.Total1_sf.total",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Summary_expenses_sf.Total2_sf.total",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Summary_expenses_sf.Total3_sf.total",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Summary_expenses_sf.Total4_sf.total",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Summary_expenses_sf.ln145.total",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Summary_expenses_sf.ln_144.total",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Summary_expenses_sf.ln_154.total",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    },
+    {
+      "template_path": "form1.Page2.Summary_expenses_sf.ln_155.total",
+      "reason": "no_safe_exact_or_geometry_source_mapping"
+    }
+  ],
+  "semantic_mappings_created": false,
+  "capability_promoted": false
+}

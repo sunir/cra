@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH513-CRA-t2sch513-fill-08",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH513",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch513.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/86502fd8cdbc74f2250eb7ad74e44039e3bc109b99c4f8983de892fa5e2861e6.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "86502fd8cdbc74f2250eb7ad74e44039e3bc109b99c4f8983de892fa5e2861e6",
+      "source_text": "T2SCH513 Convention entre compagnies d'assurance-vie liées (Ontario)",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch513.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/86502fd8cdbc74f2250eb7ad74e44039e3bc109b99c4f8983de892fa5e2861e6.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "86502fd8cdbc74f2250eb7ad74e44039e3bc109b99c4f8983de892fa5e2861e6",
+      "source_text": "Une annexe pour les compagnies d'assurance-vie liées, qui sont assujetties à l'impôt supplémentaire spécial sur les compagnies d'assurance-vie, pour répartir l'exemption de capital du groupe lié entre les membres du groupe.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch513.html"
+    }
+  ],
+  "purpose": "Une annexe pour les compagnies d'assurance-vie liées, qui sont assujetties à l'impôt supplémentaire spécial sur les compagnies d'assurance-vie, pour répartir l'exemption de capital du groupe lié entre les membres du groupe.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch513-fill-08f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch513-fill-08f.pdf)",
+  "role": "schedule",
+  "sha256": "fd102f0b842b49ce0673ed28ab5c0736c166a28a6b7338f0c05f0a82e1a5a7f8",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch513/t2sch513-fill-08f.pdf",
+  "title": "T2SCH513 Convention entre compagnies d'assurance-vie liées (Ontario)"
+}

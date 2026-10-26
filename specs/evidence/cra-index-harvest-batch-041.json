@@ -1,0 +1,29 @@
+{
+  "batch": "041",
+  "operation": "harvest_cra_form_index",
+  "offline": false,
+  "requested_language_entries": 100,
+  "distinct_forms_processed": 50,
+  "result_status_counts": {
+    "intake_complete": 100
+  },
+  "text_extraction_issues": 0,
+  "ledger_language_entries": 2450,
+  "ledger_distinct_form_ids": 1225,
+  "ledger_status_counts": {
+    "ambiguous_pdf_candidates": 9,
+    "intake_complete": 2387,
+    "no_pdf_link": 54
+  },
+  "extractor_version_counts": {
+    "3": 1350,
+    "4": 1100
+  },
+  "static_layout_version_counts": {
+    "none": 63,
+    "static-vector-cells-v8": 2387
+  },
+  "index_inventory_language_entries": 2534,
+  "index_inventory_distinct_form_ids": 1267,
+  "semantic_catalog_forms": 183
+}

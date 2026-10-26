@@ -1,0 +1,128 @@
+{
+  "operation": "generic_xfa_read_fill_readback_e2e",
+  "form_id": "T2",
+  "edition": "2026",
+  "languages": [
+    {
+      "language": "en",
+      "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2/t2-fill-26e.pdf",
+      "template_sha256": "0b242d7ea6f05b532dcb6718d8a7946981b212aa598b679064171a02ba94aaa1",
+      "xfa_template_sha256": "0130e43568fad763f189b1e957c8918bc45d313bc2ad0c3a3c14409a23bb0192",
+      "page_count": 9,
+      "xfa_field_count": 382,
+      "candidate_id": "xfa:00009",
+      "template_path": "form1.Page1.ID_Sub.Left_sub.Field_011",
+      "dataset_path_candidate": "form1.Page1.ID_Sub.Left_sub.Field_011",
+      "dataset_status": "unique_name_candidate",
+      "candidate_label": "Line 011. Address of head office.",
+      "value_type": "text",
+      "widget_bbox": [
+        48.999000549316406,
+        270.99700927734375,
+        287.0,
+        281.9960021972656
+      ],
+      "native_pdf_field_name": "form1[0].Page1[0].ID_Sub[0].Left_sub[0].Field_011[0]",
+      "test_value": "123 Example Street",
+      "blank_read_status": "blank",
+      "xfa_readback": "123 Example Street",
+      "native_field_readback": "123 Example Street",
+      "read_result": "123 Example Street",
+      "output_sha256": "709ccdccaad801f95f40ed4095060230eb95fd34c5675adc4a81c18ab16d4970",
+      "result_schema_valid": true
+    },
+    {
+      "language": "fr",
+      "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2/t2-fill-26f.pdf",
+      "template_sha256": "ce4fd600ec4205a4eaa27ba6862aeaf4279e5796af7e5d6558f34b2d4fc5e591",
+      "xfa_template_sha256": "04d1e0f10640d8dbac8d249621a38b3e243057638862057ef1cc639945f0697c",
+      "page_count": 9,
+      "xfa_field_count": 382,
+      "candidate_id": "xfa:00009",
+      "template_path": "form1.Page1.ID_sub.Left_sub.Field_011",
+      "dataset_path_candidate": "form1.Page1.ID_sub.Left_sub.Field_011",
+      "dataset_status": "unique_name_candidate",
+      "candidate_label": "Ligne 011. Adresse du siège social.",
+      "value_type": "text",
+      "widget_bbox": [
+        49.007999420166016,
+        270.99700927734375,
+        287.0090026855469,
+        281.9960021972656
+      ],
+      "native_pdf_field_name": "form1[0].Page1[0].ID_sub[0].Left_sub[0].Field_011[0]",
+      "test_value": "123 rue Exemple",
+      "blank_read_status": "blank",
+      "xfa_readback": "123 rue Exemple",
+      "native_field_readback": "123 rue Exemple",
+      "read_result": "123 rue Exemple",
+      "output_sha256": "b8e9ca6f9c7b39643e6e5f8014e1d1efd49b7e155e91002a78351c642d43e437",
+      "result_schema_valid": true
+    }
+  ],
+  "all_results_schema_valid": true,
+  "llm_used": false,
+  "semantic_mapping_status": "review_required",
+  "tax_validation_status": "not_implemented",
+  "appearance_status": "not_independently_verified",
+  "native_field_synced_only_when_unique": true,
+  "radio_group_roundtrip": {
+    "candidate_id": "xfa:00006",
+    "template_path": "form1.Page1.ID_Sub.Left_sub.RadioButtonGroup_010",
+    "dataset_path_candidate": "form1.Page1.ID_Sub.Left_sub.RadioButtonGroup_010",
+    "dataset_status": "unique_name_candidate",
+    "value_type": "boolean",
+    "control_type": "exclusiveGroup",
+    "state_options": [
+      {
+        "value": "1",
+        "label": "Yes",
+        "mapping_status": "raw_xfa_state_unmapped",
+        "extraction_method": "xfa-exclgroup-items-v1"
+      },
+      {
+        "value": "2",
+        "label": "No",
+        "mapping_status": "raw_xfa_state_unmapped",
+        "extraction_method": "xfa-exclgroup-items-v1"
+      }
+    ],
+    "widget_bboxes": [
+      [
+        218.9980010986328,
+        243.4959716796875,
+        230.9980010986328,
+        255.4959716796875
+      ],
+      [
+        275.99700927734375,
+        243.4959716796875,
+        287.99700927734375,
+        255.4959716796875
+      ]
+    ],
+    "selected_raw_export": "1",
+    "readback": "1",
+    "native_pdf_field_name": "form1[0].Page1[0].ID_Sub[0].Left_sub[0].RadioButtonGroup_010[0]",
+    "native_pdf_field_readback": "/0",
+    "output_sha256": "08358970132a6281200c83cd8dbe1c2d6c3ad90bfcf98374426bf5e4876c3008",
+    "result_schemas_valid": true,
+    "alternate_raw_export": "2",
+    "alternate_native_pdf_field_readback": "/1",
+    "native_mapping_evidence": {
+      "native_option_values_match_xfa_exports_in_order": [
+        "1",
+        "2"
+      ],
+      "distinct_widget_on_states": [
+        "/0",
+        "/1"
+      ],
+      "widget_states_declared_on_native_field": true,
+      "readback_assertions": [
+        "XFA dataset exact raw export",
+        "native PDF /V exact appearance state"
+      ]
+    }
+  }
+}

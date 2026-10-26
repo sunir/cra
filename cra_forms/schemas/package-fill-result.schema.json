@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cra-forms.local/schemas/package-fill-result.schema.json",
+  "title": "CRA package fill and readback report",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "operation",
+    "status",
+    "context",
+    "primary_return",
+    "generated_documents",
+    "source_documents",
+    "transfers",
+    "dependencies",
+    "applicability_status",
+    "tax_validation_status"
+  ],
+  "properties": {
+    "contract_version": {"const": "2"},
+    "operation": {"const": "fill_package"},
+    "status": {"const": "partial_package_filled"},
+    "context": {"type": "object"},
+    "primary_return": {"type": "object"},
+    "generated_documents": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["form_id", "edition_id", "language", "path", "sha256", "template_sha256", "mapping_sha256", "signature_policy", "signature_evidence", "written", "readback", "field_accounting", "appearance_status", "status", "role"],
+        "properties": {
+          "form_id": {"type": "string"},
+          "edition_id": {"type": "string"},
+          "language": {"enum": ["en", "fr"]},
+          "path": {"type": "string"},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "template_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "mapping_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "signature_policy": {"enum": ["no_signature_invalidation", "reader_extensions_signature_invalidation_reported"]},
+          "signature_evidence": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+          "written": {"type": "array", "items": {"type": "string"}},
+          "readback": {"type": "object", "additionalProperties": {"type": "string"}},
+          "field_accounting": {"$ref": "#/$defs/field_accounting"},
+          "appearance_status": {"const": "unverified"},
+          "status": {"const": "written_with_readback"},
+          "role": {"enum": ["return", "schedule", "worksheet"]}
+        },
+        "additionalProperties": false
+      }
+    },
+    "dependencies": {"type": "array"},
+    "source_documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["document_id", "form_id", "edition_id", "language", "path", "sha256", "readback", "status"],
+        "properties": {
+          "document_id": {"type": "string"},
+          "form_id": {"type": "string"},
+          "edition_id": {"type": "string"},
+          "language": {"enum": ["en", "fr"]},
+          "path": {"type": "string"},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "readback": {"type": "object", "additionalProperties": {"type": ["string", "null"]}},
+          "status": {"enum": ["complete_for_selected_fields", "partial"]}
+        },
+        "additionalProperties": false
+      }
+    },
+    "transfers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source_document_id", "source_field_id", "target_field_id", "target_form_id", "source_form_id", "value", "status", "reference"],
+        "properties": {
+          "source_document_id": {"type": "string"},
+          "source_field_id": {"type": "string"},
+          "source_identifier_field_id": {"type": "string"},
+          "source_identifier_value": {"type": "string"},
+          "target_field_id": {"type": "string"},
+          "target_form_id": {"type": "string"},
+          "source_form_id": {"type": "string"},
+          "value": {"type": "string"},
+          "status": {"const": "copied"},
+          "reference": {
+            "type": "object",
+            "required": ["artifact_sha256", "language", "relationship", "evidence_text", "assertion_template_path", "source_field_id", "source_identifier", "source_identifier_kind", "target_form_id", "target_identifier", "target_identifier_kind"],
+            "properties": {
+              "artifact_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+              "language": {"enum": ["en", "fr"]},
+              "relationship": {"enum": ["supported_by", "writes_to"]},
+              "evidence_text": {"type": "string"},
+              "assertion_template_path": {"type": ["string", "null"]},
+              "source_field_id": {"type": ["string", "null"]},
+              "source_identifier": {"type": "string"},
+              "source_identifier_kind": {"type": "string"},
+              "target_form_id": {"type": "string"},
+              "target_identifier": {"type": "string"},
+              "target_identifier_kind": {"type": "string"}
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "applicability_status": {"const": "not_evaluated"},
+    "tax_validation_status": {"const": "not_implemented"}
+  },
+  "$defs": {
+    "field_accounting": {
+      "type": "object",
+      "required": ["written", "omitted", "rejected", "unknown", "read_only", "unsupported", "excluded_controls"],
+      "properties": {
+        "written": {"$ref": "#/$defs/field_id_list"},
+        "omitted": {"$ref": "#/$defs/field_id_list"},
+        "rejected": {"$ref": "#/$defs/field_id_list"},
+        "unknown": {"$ref": "#/$defs/field_id_list"},
+        "read_only": {"$ref": "#/$defs/field_id_list"},
+        "unsupported": {"$ref": "#/$defs/field_id_list"},
+        "excluded_controls": {"$ref": "#/$defs/field_id_list"}
+      },
+      "additionalProperties": false
+    },
+    "field_id_list": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+  },
+  "additionalProperties": false
+}

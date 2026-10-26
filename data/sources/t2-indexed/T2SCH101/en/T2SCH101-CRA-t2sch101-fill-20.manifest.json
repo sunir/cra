@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH101-CRA-t2sch101-fill-20",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH101",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch101.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/c98b1a31ac172343d4af979b2a2553537377150d4a020c53a55a1d8083b3d177.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "c98b1a31ac172343d4af979b2a2553537377150d4a020c53a55a1d8083b3d177",
+      "source_text": "T2SCH101 Opening Balance Sheet Information",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch101.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/c98b1a31ac172343d4af979b2a2553537377150d4a020c53a55a1d8083b3d177.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "c98b1a31ac172343d4af979b2a2553537377150d4a020c53a55a1d8083b3d177",
+      "source_text": "This schedule is for new corporations who do not use tax preparation software and do not meet the criteria for the GIFI short form to report their opening balance sheet information.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch101.html"
+    }
+  ],
+  "purpose": "This schedule is for new corporations who do not use tax preparation software and do not meet the criteria for the GIFI short form to report their opening balance sheet information.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t2sch101-fill-20e.pdf) Previous years: Accessible Fillable PDFs This form is also available for the years listed below: 2018 – Fillable PDF (t2sch101-fill-18e.pdf) 2014 – Fillable PDF (t2sch101-fill-14e.pdf) 2008 – Fillable PDF (t2sch101-fill-08e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t2sch101-fill-20e.pdf)",
+  "role": "schedule",
+  "sha256": "bf5e6c8a9ed21419f5d3774fdd8541be6bc7843437848126dd97827868654e70",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch101/t2sch101-fill-20e.pdf",
+  "title": "T2SCH101 Opening Balance Sheet Information"
+}

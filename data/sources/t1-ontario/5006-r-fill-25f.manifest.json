@@ -1,0 +1,67 @@
+{
+  "form_id": "5006-R",
+  "family": "T1",
+  "purpose": "Cette déclaration permet aux résidents de l’Ontario de déclarer leurs revenus, de demander des déductions et des crédits, et de déterminer leur remboursement ou solde dû.",
+  "edition": "5006-R-2025-Ontario",
+  "published_date": "2026-09-04",
+  "acquired_at": "2026-10-08",
+  "capability_scope": {
+    "scope_id": "5006-R-2025-Ontario-tax-fields-v1",
+    "semantic_field_count": 272,
+    "writable_field_count": 256,
+    "read_only_field_count": 16,
+    "normalized_widget_count": 283,
+    "unclassified_widget_count": 0,
+    "unmapped_action_widget_count": 8,
+    "unresolved_xfa_field_count": 17,
+    "excluded_xfa_path_rule": "localized-clear-data-and-eight-page-number-pairs-v1",
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "verification": {
+      "cli_roundtrip": "tests/test_cli_runtime.py::test_t1_complete_writable_slice_through_cli",
+      "pdfjs_render": "tests/test_pdfjs_render.py::test_t1_all_writable_semantic_fields_render_bilingually"
+    }
+  },
+  "title": "5006-R Déclaration de revenus et de prestations (pour ON)",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5006-r.html",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-r/5006-r-fill-25f.pdf",
+  "language": "fr",
+  "sha256": "3c3c4f19cc1830dfcec95f132db0cf2003ab0e615327ec00d3ead656911d9e99",
+  "role": "return",
+  "guide_sources": [
+    {
+      "form_id": "T1-LINE-11900",
+      "edition": "T1-line-11900-current",
+      "language": "fr",
+      "section_key": "t4e_box14_to_line11900",
+      "landing_url": "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/tout-votre-declaration-revenus/declaration-revenus/remplir-declaration-revenus/revenu-personnel/ligne-11900-prestations-assurance-emploi-autres-prestations.html",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/tout-votre-declaration-revenus/declaration-revenus/remplir-declaration-revenus/revenu-personnel/ligne-11900-prestations-assurance-emploi-autres-prestations.html",
+      "artifact_path": "data/artifacts/discovery/965a1d83e18d052d1fd80f4bc3b2fd5e3685ddd62d4a1a9ca2e42786584c12d8.html",
+      "sha256": "965a1d83e18d052d1fd80f4bc3b2fd5e3685ddd62d4a1a9ca2e42786584c12d8",
+      "acquired_at": "2026-10-13",
+      "media_type": "text/html"
+    },
+    {
+      "form_id": "T1-LINE-43700",
+      "edition": "T1-line-43700-current",
+      "language": "fr",
+      "section_key": "t4e_box22_to_line43700",
+      "landing_url": "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/tout-votre-declaration-revenus/declaration-revenus/remplir-declaration-revenus/deductions-credits-depenses/ligne-43700-impot-total-retenu.html",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/tout-votre-declaration-revenus/declaration-revenus/remplir-declaration-revenus/deductions-credits-depenses/ligne-43700-impot-total-retenu.html",
+      "artifact_path": "data/artifacts/discovery/068c4416f1c10cc59cc328a3f7e828afd499fad310aa8cc77c8b263aab8cdc6d.html",
+      "sha256": "068c4416f1c10cc59cc328a3f7e828afd499fad310aa8cc77c8b263aab8cdc6d",
+      "acquired_at": "2026-10-13",
+      "media_type": "text/html"
+    }
+  ],
+  "purpose_status": "source_text_candidate",
+  "localization_sources": [
+    {
+      "metadata_key": "purpose",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/5006-r.html",
+      "source_sha256": "b971fdadce73c9e790c45015494eae2a118243ef989b6eae0fffab93ad06d1d8",
+      "source_text": "Cette déclaration permet aux résidents de l’Ontario de déclarer leurs revenus, de demander des déductions et des crédits, et de déterminer leur remboursement ou solde dû.",
+      "extraction_method": "landing-page-purpose-v1",
+      "artifact_path": "data/sources/discovery/crawl-html/b971fdadce73c9e790c45015494eae2a118243ef989b6eae0fffab93ad06d1d8.html"
+    }
+  ]
+}

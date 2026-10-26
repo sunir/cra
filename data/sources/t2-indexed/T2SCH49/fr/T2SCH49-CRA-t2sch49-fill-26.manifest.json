@@ -1,0 +1,130 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH49-CRA-t2sch49-fill-26",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH49",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch49.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/dbc504db4cf30d18f1488d5fec3cf7b76f9d639b318a576be572f44c5b48afd3.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "dbc504db4cf30d18f1488d5fec3cf7b76f9d639b318a576be572f44c5b48afd3",
+      "source_text": "T2SCH49 Convention entre sociétés privées sous contrôle canadien associées pour l'attribution de la limite de dépenses",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch49.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/dbc504db4cf30d18f1488d5fec3cf7b76f9d639b318a576be572f44c5b48afd3.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "dbc504db4cf30d18f1488d5fec3cf7b76f9d639b318a576be572f44c5b48afd3",
+      "source_text": "Annexe pour répartir la limite de dépenses pour l'année entre les sociétés privées sous contrôle canadien, afin de calculer le crédit d'impôt à l'investissement au taux de 35 % sur les dépenses de recherche scientifique et développement exp. admissibles.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch49.html"
+    }
+  ],
+  "purpose": "Annexe pour répartir la limite de dépenses pour l'année entre les sociétés privées sous contrôle canadien, afin de calculer le crédit d'impôt à l'investissement au taux de 35 % sur les dépenses de recherche scientifique et développement exp. admissibles.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch49-fill-26f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2019 – PDF à remplir (t2sch49-fill-19f.pdf) 2013 – PDF à remplir (t2sch49-fill-13f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch49-fill-26f.pdf)",
+  "role": "schedule",
+  "sha256": "2ba6df09c1d5683853eb1e93874806028cb08a809dc5912fc053b5be601c5be3",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch49/t2sch49-fill-26f.pdf",
+  "title": "T2SCH49 Convention entre sociétés privées sous contrôle canadien associées pour l'attribution de la limite de dépenses",
+  "xfa_field_mappings": [
+    {
+      "template_path": "form1.Page1.Allocating_Sub.Ln495_sf.Amount_495",
+      "value_type": "decimal",
+      "input_type": "decimal",
+      "control_type": "numericEdit",
+      "format_picture": "num{s z,zzz,zzz,zzz,zz9}",
+      "accessible_label": "Ligne 495. Montant A.",
+      "pdf_template_path": "form1.Page1.Allocating_Sub.Ln495_sf.Amount_495",
+      "pdf_field_type": "/Tx",
+      "identifier_kind": "line",
+      "printed_identifier": "495",
+      "occurrence": 0,
+      "binding_mode": "acroform_only",
+      "description": "Ligne 495. Montant A."
+    }
+  ],
+  "mapping_review_evidence": {
+    "reviewer": "codex-source-evidence-review-2026-10-22",
+    "source_sha256": "2ba6df09c1d5683853eb1e93874806028cb08a809dc5912fc053b5be601c5be3",
+    "approved_mapping_count": 1,
+    "excluded_candidate_count": 0,
+    "status": "reviewed",
+    "approved_repeated_checkbox_group_count": 1
+  },
+  "xfa_repeated_checkbox_group_mappings": [
+    {
+      "template_path": "form1.Page1.Allocating_Sub.RadioButtonGroup_075.Option1",
+      "identifier_kind": "line",
+      "printed_identifier": "075",
+      "occurrence": 0,
+      "value_type": "enum",
+      "binding_mode": "acroform_only",
+      "native_choice_mode": "acroform_radio_group",
+      "accessible_label": "Ligne 075. S'agit-il d'une convention modifiée pour l'année civile mentionnée ci-dessus visant à remplacer une convention précédemment produite par une des sociétés énumérées ci-dessous?",
+      "description": "Ligne 075. S'agit-il d'une convention modifiée pour l'année civile mentionnée ci-dessus visant à remplacer une convention précédemment produite par une des sociétés énumérées ci-dessous?",
+      "options": [
+        {
+          "option_index": 0,
+          "option_value": "1",
+          "option_label": "Oui",
+          "xfa_on_value": "1",
+          "xfa_off_value": null,
+          "xfa_template_path": "form1.Page1.Allocating_Sub.RadioButtonGroup_075.Option1",
+          "xfa_accessible_label": "Ligne 075. S'agit-il d'une convention modifiée pour l'année civile mentionnée ci-dessus visant à remplacer une convention précédemment produite par une des sociétés énumérées ci-dessous? Oui.",
+          "pdf_field_path": "form1[0].Page1[0].Allocating_Sub[0].RadioButtonGroup_075[0]",
+          "pdf_widget_index": 3,
+          "pdf_export_value": "0"
+        },
+        {
+          "option_index": 1,
+          "option_value": "2",
+          "option_label": "Non",
+          "xfa_on_value": "2",
+          "xfa_off_value": null,
+          "xfa_template_path": "form1.Page1.Allocating_Sub.RadioButtonGroup_075.Option2",
+          "xfa_accessible_label": "Ligne 075. S'agit-il d'une convention modifiée pour l'année civile mentionnée ci-dessus visant à remplacer une convention précédemment produite par une des sociétés énumérées ci-dessous? Non.",
+          "pdf_field_path": "form1[0].Page1[0].Allocating_Sub[0].RadioButtonGroup_075[0]",
+          "pdf_widget_index": 4,
+          "pdf_export_value": "1"
+        }
+      ]
+    }
+  ],
+  "capability_scope": {
+    "scope_id": "T2SCH49-T2SCH49-CRA-t2sch49-fill-26-reviewed-tax-fields-v1",
+    "verification_mode": "catalog-evidence-v1",
+    "reviewer": "codex-source-evidence-review-2026-10-23",
+    "semantic_field_count": 25,
+    "writable_field_count": 24,
+    "read_only_field_count": 1,
+    "normalized_widget_count": 26,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 5,
+    "unresolved_xfa_field_count": 5,
+    "excluded_pdf_widget_status": "catalogued_non_tax_control",
+    "excluded_widget_reasons": [
+      "action_button_not_tax_data",
+      "informational_note_button_not_tax_data"
+    ],
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page1.Allocating_Sub.Tbl1.Tbl1_Footer.Note3",
+      "form1.Page1.Allocating_Sub.Tbl1.Tbl1_Footer.Note4",
+      "form1.Page1.Allocating_Sub.Tbl1.Tbl1_Header.Note1",
+      "form1.Page1.Allocating_Sub.Tbl1.Tbl1_Header.Note2"
+    ],
+    "verification": {
+      "runtime_roundtrip": "tests/test_t2_schedule49_reviewed_field.py::test_t2_schedule49_all_mapped_fields_roundtrip",
+      "cli_smoke": "tools/smoke-test-sample-forms.sh",
+      "pdfjs_render": "tests/test_pdfjs_render.py::test_reviewed_t2_schedule49_all_writable_fields_render_bilingually"
+    }
+  }
+}

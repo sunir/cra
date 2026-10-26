@@ -1,0 +1,51 @@
+{
+  "acquired_at": "2026-10-09",
+  "edition": "T2SCH56-2024-fillable",
+  "family": "T2",
+  "form_id": "T2SCH56",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch56.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/91fce7d63be76f37adf8b912f56911a149792f9cfe373eece76ca6c390f54f6c.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "91fce7d63be76f37adf8b912f56911a149792f9cfe373eece76ca6c390f54f6c",
+      "source_text": "T2SCH56 Part II.2 Tax on Repurchases of Equity",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch56.html"
+    }
+  ],
+  "purpose": "",
+  "purpose_status": "unresolved",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t2sch56-fill-24e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t2sch56-fill-24e.pdf)",
+  "role": "schedule",
+  "sha256": "8f7b51468d8f138b846a5d39deb6106088dfedb7d4e21676ff049d4700ebfc18",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch56/t2sch56-fill-24e.pdf",
+  "title": "T2SCH56 Part II.2 Tax on Repurchases of Equity",
+  "capability_scope": {
+    "scope_id": "T2SCH56-2024-fillable-tax-fields-v1",
+    "semantic_field_count": 15,
+    "writable_field_count": 15,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 15,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 6,
+    "unresolved_xfa_field_count": 8,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_widget_reasons": [
+      "action_button_not_tax_data",
+      "informational_note_button_not_tax_data"
+    ],
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_EN",
+      "form1.Page1.Content.Amount_A.Note2",
+      "form1.Page1.Content.Amount_B.Note3",
+      "form1.Page1.Content.Amount_E.Note4",
+      "form1.Page1.Content.Amount_G.Note5",
+      "form1.Page1.Content.Line_200.Note1",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount"
+    ]
+  }
+}

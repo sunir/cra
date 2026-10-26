@@ -1,0 +1,54 @@
+{
+  "form_id": "T2SCH1",
+  "family": "T2",
+  "role": "schedule",
+  "title": "T2SCH1 Revenu net (perte nette) aux fins de l'impôt sur le revenu",
+  "purpose": "Cette annexe est utilisée pour effectuer le rapprochement entre le revenu net (la perte nette) de la société selon les états financiers et le revenu net (la perte nette) aux fins de l'impôt sur le revenu.",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch1.html",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch1/t2sch1-fill-25f.pdf",
+  "language": "fr",
+  "edition": "T2SCH1-2025-fillable",
+  "published_date": "2025",
+  "acquired_at": "2026-10-08",
+  "sha256": "4ce3be1a3e7938d53dbb3083e2a3ef07e9f5e79d3f76ccf6c2263c5bd6e298d5",
+  "localization_sources": [
+    {
+      "metadata_key": "title",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch1.html",
+      "source_sha256": "c3ce53593079aae229a48a3877dba995eee6b3e08fd0468f3abbef77c619f82b",
+      "source_text": "T2SCH1 Revenu net (perte nette) aux fins de l'impôt sur le revenu",
+      "extraction_method": "landing-page-h1-v1",
+      "artifact_path": "data/sources/discovery/t2-schedules-html/c3ce53593079aae229a48a3877dba995eee6b3e08fd0468f3abbef77c619f82b.html"
+    },
+    {
+      "metadata_key": "purpose",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch1.html",
+      "source_sha256": "c3ce53593079aae229a48a3877dba995eee6b3e08fd0468f3abbef77c619f82b",
+      "source_text": "Cette annexe est utilisée pour effectuer le rapprochement entre le revenu net (la perte nette) de la société selon les états financiers et le revenu net (la perte nette) aux fins de l'impôt sur le revenu.",
+      "extraction_method": "landing-page-purpose-v1",
+      "artifact_path": "data/sources/discovery/t2-schedules-html/c3ce53593079aae229a48a3877dba995eee6b3e08fd0468f3abbef77c619f82b.html"
+    }
+  ],
+  "capability_scope": {
+    "scope_id": "T2SCH1-2025-fillable-tax-fields-v1",
+    "semantic_field_count": 145,
+    "writable_field_count": 145,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 145,
+    "unmapped_widget_count": 4,
+    "unclassified_widget_count": 0,
+    "unresolved_xfa_field_count": 9,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount",
+      "form1.Page2.PageNumbers.CurrentPage",
+      "form1.Page2.PageNumbers.PageCount",
+      "form1.Page3.PageNumbers.CurrentPage",
+      "form1.Page3.PageNumbers.PageCount",
+      "form1.Page4.PageNumbers.CurrentPage",
+      "form1.Page4.PageNumbers.PageCount"
+    ]
+  }
+}

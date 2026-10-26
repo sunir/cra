@@ -1,0 +1,72 @@
+{
+  "acquired_at": "2026-10-08",
+  "edition": "T2SCH78-2025-fillable",
+  "family": "T2",
+  "form_id": "T2SCH78",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch78.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-schedules-html/9f440c068f9cfd8bd4b2d55c944291c405830b542b4e00c4fef6bf296e04c571.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "9f440c068f9cfd8bd4b2d55c944291c405830b542b4e00c4fef6bf296e04c571",
+      "source_text": "T2SCH78 Crédit d'impôt à l'investissement pour le captage, l'utilisation et le stockage du carbone",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch78.html"
+    }
+  ],
+  "purpose": "",
+  "purpose_status": "unresolved",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch78-fill-25f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2024 – PDF à remplir (t2sch78-fill-24f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch78-fill-25f.pdf)",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch78/t2sch78-fill-25f.pdf",
+  "title": "T2SCH78 Crédit d'impôt à l'investissement pour le captage, l'utilisation et le stockage du carbone",
+  "sha256": "3402537e24a951b008b21154b49e089ddf7fb855d883efee014c6c8762648083",
+  "capability_scope": {
+    "scope_id": "T2SCH78-2025-fillable-tax-fields-v1",
+    "semantic_field_count": 201,
+    "writable_field_count": 201,
+    "read_only_field_count": 0,
+    "normalized_widget_count": 203,
+    "unclassified_widget_count": 0,
+    "unmapped_widget_count": 21,
+    "unresolved_xfa_field_count": 29,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_widget_reasons": [
+      "action_button_not_tax_data",
+      "informational_note_button_not_tax_data"
+    ],
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_FR",
+      "form1.Page1.PageNumbers.CurrentPage",
+      "form1.Page1.PageNumbers.PageCount",
+      "form1.Page2.ClearData_FR",
+      "form1.Page2.P1_content.Line_170.Note6",
+      "form1.Page2.P1_content.Line_180.Note7",
+      "form1.Page2.P1_content.P1_table.En-tête.En-tête10.Note5",
+      "form1.Page2.P1_content.P1_table.En-tête.En-tête5.Note1",
+      "form1.Page2.P1_content.P1_table.En-tête.En-tête6.Note2",
+      "form1.Page2.P1_content.P1_table.En-tête.En-tête7.Note3",
+      "form1.Page2.P1_content.P1_table.En-tête.En-tête8.Note4",
+      "form1.Page2.PageNumbers.CurrentPage",
+      "form1.Page2.PageNumbers.PageCount",
+      "form1.Page3.P3_content.Line_310.Note8",
+      "form1.Page3.P3_content.Line_315.Note9",
+      "form1.Page3.P3_content.Line_330.Note9",
+      "form1.Page3.P3_content.SH2_text.Note10",
+      "form1.Page3.PageNumbers.CurrentPage",
+      "form1.Page3.PageNumbers.PageCount",
+      "form1.Page4.P4_content.P4_instr_list.List_item5.P4_table1.En-tête.En-tête4.Note11",
+      "form1.Page4.P4_content.P4_instr_list.List_item5.P4_table1.En-tête.En-tête5.Note11",
+      "form1.Page4.P4_content.P4_subheading2.Note12",
+      "form1.Page4.P4_content.P4_subheading3.Note12",
+      "form1.Page4.PageNumbers.CurrentPage",
+      "form1.Page4.PageNumbers.PageCount",
+      "form1.Page5.P4_contd_content.P4_table.En-tête.En-tête4.Note13",
+      "form1.Page5.PageNumbers.CurrentPage",
+      "form1.Page5.PageNumbers.PageCount",
+      "form1.designer__defaultHyphenation"
+    ]
+  }
+}

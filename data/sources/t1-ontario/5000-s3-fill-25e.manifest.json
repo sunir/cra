@@ -1,0 +1,47 @@
+{
+  "acquired_at": "2026-10-08",
+  "edition": "5000-S3-2025-Ontario",
+  "family": "T1",
+  "form_id": "5000-S3",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s3.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/7f7baf33acc48c2c9ac208655550cff822ee58934e37feca3a87702e13c397bf.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "7f7baf33acc48c2c9ac208655550cff822ee58934e37feca3a87702e13c397bf",
+      "source_text": "5000-S3 Schedule 3 - Capital Gains or Losses",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s3.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/crawl-html/7f7baf33acc48c2c9ac208655550cff822ee58934e37feca3a87702e13c397bf.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "7f7baf33acc48c2c9ac208655550cff822ee58934e37feca3a87702e13c397bf",
+      "source_text": "Use Schedule 3 to calculate capital gains or losses.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s3.html"
+    }
+  ],
+  "purpose": "Use Schedule 3 to calculate capital gains or losses.",
+  "resource_link_context": "Download and fill out using Acrobat Reader You cannot save a form completed online. You must download and open fillable PDFs in Acrobat Reader 10 or higher. 2025 - Accessible Fillable PDF",
+  "resource_link_text": "2025 - Accessible Fillable PDF",
+  "role": "schedule",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s3/5000-s3-fill-25e.pdf",
+  "title": "5000-S3 Schedule 3 - Capital Gains or Losses",
+  "sha256": "23f3a645303fdc8b070dfbbd9559f0992e37d73d02a7df6fbdc589b832082565",
+  "capability_scope": {
+    "scope_id": "5000-S3-2025-Ontario-tax-fields-v1",
+    "semantic_field_count": 107,
+    "writable_field_count": 96,
+    "read_only_field_count": 11,
+    "normalized_widget_count": 118,
+    "unclassified_widget_count": 0,
+    "unmapped_action_widget_count": 4,
+    "unresolved_xfa_field_count": 1,
+    "excluded_pdf_widget_status": "action_button_not_tax_data",
+    "excluded_xfa_paths": [
+      "form1.Page1.ClearData_EN"
+    ]
+  }
+}

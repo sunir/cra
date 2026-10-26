@@ -1,0 +1,32 @@
+{
+  "schema_version": "1",
+  "form_id": "T5008",
+  "edition": "T5008-2026",
+  "role": "supporting_input",
+  "languages": {
+    "en": {
+      "title": "Statement of Securities Transactions",
+      "landing_title_candidate": "T5008 Statement of Securities Transactions",
+      "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t5008.html",
+      "landing_sha256": "85265607c45e2c129903b03d3c93768cde955301563b3f30bb0cc45d0a198aa2",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t5008/t5008-fill-26e.pdf",
+      "pdf_sha256": "15b443b916d10e980eddc5bc326231569e192dbe28f16f154ee7da4b4fb05036",
+      "pdf_path": "data/sources/t1-inputs/t5008/en/t5008-fill-26e.pdf",
+      "landing_snapshot_path": "data/sources/t1-inputs/t5008/en/landing.html",
+      "purpose_candidate": "The T5008 information slip for traders or dealers to report purchases and sales securities as part of a T5008 information return.",
+      "purpose_method": "meta_description"
+    },
+    "fr": {
+      "title": "État des opérations sur titres",
+      "landing_title_candidate": "T5008 État des opérations sur titres",
+      "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t5008.html",
+      "landing_sha256": "031898be1f5131256dd07469ccc1dc4e0f0ff6152740316dd6afe4c1b941ca04",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t5008/t5008-fill-26f.pdf",
+      "pdf_sha256": "d44be1ea5b1d28e1a0a8f046df3113df9e4d2950b3871364700d297088fe2125",
+      "pdf_path": "data/sources/t1-inputs/t5008/fr/t5008-fill-26f.pdf",
+      "landing_snapshot_path": "data/sources/t1-inputs/t5008/fr/landing.html",
+      "purpose_candidate": "Le T5008 feuillet de renseignements pour les négociants ou les courtiers en valeurs pour déclarer leurs achats et leurs ventes de titres faisant partie de la déclaration de renseignements T5008.",
+      "purpose_method": "meta_description"
+    }
+  }
+}

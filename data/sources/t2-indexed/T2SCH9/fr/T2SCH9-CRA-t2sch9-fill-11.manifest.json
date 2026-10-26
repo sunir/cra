@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-10-11",
+  "applicability": "not_evaluated",
+  "edition": "T2SCH9-CRA-t2sch9-fill-11",
+  "edition_identity_method": "first_official_fillable_resource_bilingual_filename_match",
+  "family": "T2",
+  "form_id": "T2SCH9",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch9.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/8dcfb1fecfb8d6a87eac98fdee28999b01b12bac7e2d73d52d4d36851e91a0ca.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "8dcfb1fecfb8d6a87eac98fdee28999b01b12bac7e2d73d52d4d36851e91a0ca",
+      "source_text": "T2SCH9 Sociétés liées et sociétés associées",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch9.html"
+    },
+    {
+      "artifact_path": "data/sources/discovery/t2-all-indexed-html/8dcfb1fecfb8d6a87eac98fdee28999b01b12bac7e2d73d52d4d36851e91a0ca.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "8dcfb1fecfb8d6a87eac98fdee28999b01b12bac7e2d73d52d4d36851e91a0ca",
+      "source_text": "Cette annexe doit être remplie par les sociétés qui ont au moins une société liée ou une société associée, pour indiquer les relations entre les sociétés.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2sch9.html"
+    }
+  ],
+  "purpose": "Cette annexe doit être remplie par les sociétés qui ont au moins une société liée ou une société associée, pour indiquer les relations entre les sociétés.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t2sch9-fill-11f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t2sch9-fill-11f.pdf)",
+  "role": "schedule",
+  "sha256": "ccaaa032d17c5905db6233e8082992dba37998862aeb9976cf4d499715289562",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch9/t2sch9-fill-11f.pdf",
+  "title": "T2SCH9 Sociétés liées et sociétés associées"
+}

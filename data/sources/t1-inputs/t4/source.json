@@ -1,0 +1,30 @@
+{
+  "schema_version": "1",
+  "form_id": "T4",
+  "edition": "T4-2026",
+  "role": "supporting_input",
+  "languages": {
+    "en": {
+      "title": "Statement of Remuneration Paid (slip)",
+      "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t4.html",
+      "landing_sha256": "8c918df8cc860d3abfd8ff73cbafa8aff6a2e5ba1f16d279ca2a198e49bebd90",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4/t4-fill-26e.pdf",
+      "pdf_sha256": "7ec003a892deaa170467b468ada33384bc64a3ded677be05af2e7d6757c8a94c",
+      "pdf_path": "data/sources/t1-inputs/t4/en/t4-fill-26e.pdf",
+      "landing_snapshot_path": "data/sources/t1-inputs/t4/en/landing.html",
+      "purpose_candidate": "A T4 slip identifies all of the remuneration paid by an employer to an employee during a calendar year.",
+      "purpose_method": "meta_description"
+    },
+    "fr": {
+      "title": "État de la rémunération payée (feuillet)",
+      "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t4.html",
+      "landing_sha256": "b07999fe26f645668374d518dc60bdf9eb8ab685fe220f2b035cfe9daa34d14e",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4/t4-fill-26f.pdf",
+      "pdf_sha256": "42a2932877014af76f14ac59dd6af23eacfb49dc272f6d3c5ab455599e2d3b39",
+      "pdf_path": "data/sources/t1-inputs/t4/fr/t4-fill-26f.pdf",
+      "landing_snapshot_path": "data/sources/t1-inputs/t4/fr/landing.html",
+      "purpose_candidate": "Un feuillet T4 indique toute la rémunération versée par un employeur à un employé au cours d'une année civile.",
+      "purpose_method": "meta_description"
+    }
+  }
+}
