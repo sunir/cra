@@ -1704,6 +1704,68 @@ def test_offline_harvest_replays_stale_extractor_from_hash_pinned_artifacts(tmp_
     database = tmp_path / "catalog.sqlite"
     module.harvest_index_pdfs(inventory, database, artifacts, include_static_layout=True)
     with sqlite3.connect(database) as db:
+        digest = pdf_hash
+        span = db.execute(
+            "SELECT s.page_index,s.span_index FROM intake_text_spans s "
+            "WHERE s.sha256=? AND NOT EXISTS (SELECT 1 FROM intake_pdf_rule_candidates r "
+            "WHERE r.sha256=s.sha256 AND r.page_index=s.page_index AND r.span_index=s.span_index) "
+            "LIMIT 1", (digest,),
+        ).fetchone()
+        assert span is not None
+        db.execute(
+            "INSERT INTO intake_pdf_rule_candidates VALUES(?,?,?,?,?,?,?,?,?,?)",
+            (digest, span[0], span[1], "replay-rule", "en", "Enter amount on line 1.",
+             "form_instruction", "test_fixture", "review_required", "text_only"),
+        )
+        db.execute(
+            "INSERT INTO intake_bilingual_pdf_rule_pairs_v2 VALUES(?,?,?,?,?,?,?,?)",
+            (digest, digest, "replay-rule", "replay-rule", "[]",
+             "exact_reference_signature_v2", "review_required", "text_only"),
+        )
+        db.execute(
+            "INSERT INTO intake_bilingual_pdf_rule_reviews("
+            "review_id,english_sha256,french_sha256,english_candidate_id,french_candidate_id,"
+            "decision,reviewer_id,rationale,decision_sha256,logic_status,applicable_to_ingest) "
+            "VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+            ("replay-review", digest, digest, "replay-rule", "replay-rule",
+             "confirmed_equivalent", "test", "synthetic replay dependency", "d" * 64,
+             "text_only", 0),
+        )
+        db.execute(
+            "INSERT INTO intake_field_candidates(sha256,candidate_id,source_kind,source_index,"
+            "source_ref,semantic_key_candidate,occurrence_candidate,value_type_candidate,"
+            "value_type_method,pdf_binding_status) VALUES(?,?,?,?,?,?,?,?,?,?)",
+            (digest, "xfa:replay", "xfa", 0, "form1.Page1.Name", "name", 0,
+             "text", "test_fixture", "xfa_template_path"),
+        )
+        db.execute(
+            "INSERT INTO intake_semantic_proposal_sets(proposal_set_id,form_id,edition_id,"
+            "english_sha256,french_sha256,review_required,semantic_mapping_created,"
+            "applicable_to_ingest,proposal_json_sha256) VALUES(?,?,?,?,?,?,?,?,?)",
+            ("replay-proposal", "T4", "T4-test", digest, digest, 1, 0, 0, "e" * 64),
+        )
+        db.execute(
+            "INSERT INTO intake_semantic_proposals VALUES(?,?,?,?,?,?,?,?)",
+            ("replay-proposal", "T4:field:name:0:text", "field_key", None,
+             "name", 0, "text", "review_required"),
+        )
+        db.execute(
+            "INSERT INTO intake_semantic_proposal_localizations VALUES(?,?,?,?,?,?,?,?,?,?)",
+            ("replay-proposal", "T4:field:name:0:text", "en", digest, "xfa:replay",
+             "Name", "Enter a name", "[]", "{}", "review_required"),
+        )
+        db.execute(
+            "INSERT INTO intake_bilingual_xfa_pair_runs VALUES(?,?,?,?,?,?,?,?)",
+            ("replay-pair-run", "T4", digest, digest, "test_pairing_v1", 1,
+             "f" * 64, "2026-01-01T00:00:00Z"),
+        )
+        db.execute(
+            "INSERT INTO intake_bilingual_xfa_pairs VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+            ("replay-pair-run", 0, "name", "unique_xfa_path_match_requires_review",
+             "same_path", digest, "xfa:replay", digest, "xfa:replay",
+             "review_required", 0, "{}"),
+        )
+        assert db.execute("PRAGMA foreign_key_check").fetchall() == []
         # The prior release skipped this document when only its discovery row
         # looked stale; the actual PDF extractor version must participate too.
         db.execute("UPDATE intake_discoveries SET extractor_version='5' WHERE form_id='T4' AND language='en'")
@@ -1738,6 +1800,11 @@ def test_offline_harvest_replays_stale_extractor_from_hash_pinned_artifacts(tmp_
         )
         assert db.execute("SELECT count(*) FROM intake_pages WHERE sha256=?", (pdf_hash,)).fetchone()[0] == 1
         assert db.execute("SELECT count(*) FROM static_layout_runs").fetchone()[0] == 1
+        assert db.execute("SELECT count(*) FROM intake_bilingual_pdf_rule_reviews").fetchone()[0] == 0
+        assert db.execute("SELECT count(*) FROM intake_bilingual_pdf_rule_pairs_v2").fetchone()[0] == 0
+        assert db.execute("SELECT count(*) FROM intake_semantic_proposal_sets").fetchone()[0] == 0
+        assert db.execute("SELECT count(*) FROM intake_bilingual_xfa_pair_runs").fetchone()[0] == 0
+        assert db.execute("PRAGMA foreign_key_check").fetchall() == []
         legacy_run_count = db.execute(
             "SELECT count(*) FROM intake_stage_results WHERE sha256=?", (pdf_hash,),
         ).fetchone()[0]

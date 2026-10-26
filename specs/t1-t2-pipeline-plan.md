@@ -8122,6 +8122,9 @@ reference those candidates. Re-ingestion now invalidates those dependent rows
 in child-to-parent order before replacing the raw snapshot. A regression builds
 all four derived layers and re-ingests the same PDF; it passes with no foreign
 key violations. The focused refresh, failed-refresh rollback, and OCR-upgrade
-tests pass (3 tests). The interrupted full catalog replay still needs to be
-re-run before claiming refreshed corpus coverage.
+tests pass (3 tests). The public offline harvest regression now also seeds
+these derived rows before forcing a stale extraction; the replay succeeds,
+removes the stale rows, and passes its foreign-key check. The interrupted full
+catalog replay still needs to be re-run before claiming refreshed corpus
+coverage.
 
