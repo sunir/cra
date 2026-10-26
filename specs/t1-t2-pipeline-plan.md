@@ -8156,3 +8156,26 @@ one-off 2,534-URL coverage check repeatable whenever the URL parser changes.
 Candidates remain `review_required`; complete identifier extraction does not
 approve form identity or establish PDF availability, semantic field mappings,
 or tax validation.
+
+### 2026-10-26: reject accessibility boilerplate as a form purpose
+
+A live manifest-free intake of the previously uncatalogued T1-ADJ page exposed
+that the page-purpose heuristic selected “Use your preferred screen reader to
+listen to the e-text file” after skipping download instructions. The form page
+does not provide a purpose paragraph; its pinned fillable PDF does. The
+heuristic now filters common English and French download, screen-reader, and
+alternate-format instructions in both metadata and paragraphs, allowing the
+existing PDF-first-page purpose extractor to supply sourced purpose evidence.
+Landing evidence is versioned as v7 so cached discovery records can be
+re-evaluated from pinned page snapshots.
+
+The T1-ADJ page selected the official `t1-adj-fill-23e.pdf` automatically.
+After an offline v7 replay, the intake stores its PDF-derived adjustment
+purpose, retains the exact PDF hash, and passes SQLite `quick_check` and
+`foreign_key_check`. The page heading is preserved as published (“T1-ADJ T1
+Adjustment Request”). A bilingual unit regression checks the boilerplate
+filters, and a public intake-path regression checks PDF purpose fallback. The
+full index-harvest module passes (52 tests). The all-index catalog still needs
+a v7 offline evidence refresh; this focused replay does not claim that broad
+refresh is complete or promote T1-ADJ structural candidates to reviewed
+semantic mappings.

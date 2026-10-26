@@ -27,7 +27,7 @@ from .static_discovery import discover_static_layout, persist_static_layout_disc
 TERMINAL_DISCOVERY_STATUSES = {
     "intake_complete", "no_pdf_link", "ambiguous_pdf_candidates", "low_confidence_pdf_candidate",
 }
-LANDING_EVIDENCE_VERSION = "cra-landing-evidence-v6"
+LANDING_EVIDENCE_VERSION = "cra-landing-evidence-v7"
 LANDING_RULE_EXTRACTOR_VERSION = "cra-landing-directive-pattern-v3"
 PDF_SELECTION_VERSION = "year-first-hash-verified-tie-v2"
 PAGE_FORM_ID_CANDIDATE_METHOD = "cra_landing_url_slug_v2"

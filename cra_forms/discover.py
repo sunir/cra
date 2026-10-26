@@ -111,19 +111,27 @@ def landing_page_purpose_candidate(
     meta_description: str | None, paragraphs: list[str],
 ) -> str | None:
     """Return a sourced purpose candidate while excluding generic PDF instructions."""
-    if meta_description and meta_description.strip():
-        return " ".join(meta_description.split())
     excluded_prefix = re.compile(
         r"(?:this form is also available|you must download|you can order alternate formats|"
+        r"you can order digital audio|use your preferred screen reader|"
+        r"use your screen reader|listen to the e-text|listen to the electronic text|"
+        r"you must use acrobat reader|you must download and open fillable pdfs|"
         r"download and save|open the downloaded|vous devez télécharger|vous devez telecharger|"
         r"ce formulaire est aussi offert|ce formulaire est aussi disponible|"
         r"ce formulaire est également disponible|ce formulaire est egalement disponible|"
         r"vous pouvez commander des formats de substitution|"
         r"vous pouvez commander le formulaire en d'autres formats|"
         r"vous pouvez commander le formulaire en d’autres formats|"
+        r"vous pouvez commander des versions audio|utilisez votre lecteur d’écran préféré|"
+        r"utilisez votre lecteur d'ecran prefere|écoutez le fichier en format électronique|"
+        r"ecoutez le fichier en format electronique|"
         r"téléchargez et enregistrez|telechargez et enregistrez|"
         r"ouvrez le fichier téléchargé|ouvrez le fichier telecharge)\b", re.I,
     )
+    if meta_description and meta_description.strip():
+        normalized_meta = " ".join(meta_description.split())
+        if not excluded_prefix.match(normalized_meta):
+            return normalized_meta
     return next((
         " ".join(paragraph.split()) for paragraph in paragraphs
         if paragraph.strip() and not excluded_prefix.match(paragraph)

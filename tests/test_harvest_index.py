@@ -13,6 +13,7 @@ from jsonschema import Draft202012Validator
 
 from cra_forms import harvest_index as module
 from cra_forms import __main__ as cli
+from cra_forms.discover import landing_page_purpose_candidate
 from cra_forms.generic_intake import (
     SIGNATURE_POLICY_VERSION, _intake_tool_versions, describe_intake,
 )
@@ -66,6 +67,32 @@ def test_page_form_id_candidates_cover_the_pinned_bilingual_cra_index_exactly():
             checked += 1
 
     assert checked == 2534
+
+
+@pytest.mark.parametrize(("boilerplate", "purpose"), [
+    (
+        [
+            "You must download the accessible fillable PDF to your computer.",
+            "Use your preferred screen reader to listen to the e-text file.",
+            "You can order digital audio, electronic text, braille or large print versions.",
+        ],
+        "Use this form to request an adjustment to an individual income tax return.",
+    ),
+    (
+        [
+            "Vous devez télécharger le formulaire PDF à remplir.",
+            "Utilisez votre lecteur d’écran préféré pour écouter le fichier en format électronique.",
+            "Vous pouvez commander des versions audio, électroniques, en braille ou en gros caractères.",
+        ],
+        "Utilisez ce formulaire pour demander un redressement d’une déclaration de revenus.",
+    ),
+], ids=("en", "fr"))
+def test_landing_page_purpose_skips_download_and_accessibility_boilerplate(
+    boilerplate, purpose,
+):
+    assert landing_page_purpose_candidate(None, boilerplate) is None
+    assert landing_page_purpose_candidate(None, [*boilerplate, purpose]) == purpose
+    assert landing_page_purpose_candidate(boilerplate[1], [purpose]) == purpose
 
 
 def test_harvest_schema_migrates_page_form_id_candidate_columns(tmp_path):
@@ -329,6 +356,53 @@ def test_landing_evidence_is_retained_when_pdf_fetch_fails(tmp_path, monkeypatch
             "FROM intake_landing_rule_candidates WHERE form_id='RC999' AND language='en'"
         ).fetchone()
         assert rule == ("Complete this form if you meet the stated conditions.", digest, "text_only")
+
+
+def test_intake_cra_page_uses_pdf_purpose_when_landing_has_only_accessibility_text(
+    tmp_path, monkeypatch,
+):
+    landing = tmp_path / "t1-adj.html"
+    landing.write_text('''<html><main><h1>T1-ADJ T1 Adjustment Request</h1>
+      <p>You must download the accessible fillable PDF to your computer.</p>
+      <p>Use your preferred screen reader to listen to the e-text file.</p>
+      <p>You can order digital audio, electronic text, braille or large print versions.</p>
+      <a href="https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1-adj/t1-adj-fill-23e.pdf">Fillable PDF</a>
+      </main></html>''', encoding="utf-8")
+    pdf = tmp_path / "t1-adj-fill-23e.pdf"
+    document = pymupdf.open()
+    page = document.new_page()
+    page.insert_text(
+        (40, 50),
+        "• Use this form to request an adjustment to an individual income tax return.",
+    )
+    document.save(pdf)
+    document.close()
+    landing_hash = hashlib.sha256(landing.read_bytes()).hexdigest()
+    pdf_hash = hashlib.sha256(pdf.read_bytes()).hexdigest()
+
+    monkeypatch.setattr(module, "fetch_html", lambda *_args, **_kwargs: (landing, landing_hash))
+    monkeypatch.setattr(module, "fetch_pdf", lambda *_args, **_kwargs: (pdf, pdf_hash))
+    database = tmp_path / "intake.sqlite"
+    result = module.intake_cra_landing_page(
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t1-adj.html",
+        "T1-ADJ", "en", database, tmp_path / "artifacts",
+    )
+
+    expected_purpose = (
+        "Use this form to request an adjustment to an individual income tax return."
+    )
+    assert result["status"] == "intake_complete"
+    assert result["pdf_url"].endswith("t1-adj-fill-23e.pdf")
+    assert result["landing_page_heading_candidate"] == "T1-ADJ T1 Adjustment Request"
+    assert result["landing_page_purpose_candidate"] == expected_purpose
+    assert result["landing_page_purpose_method"] == "pdf-first-page-purpose-bullet-v1"
+    assert "screen reader" not in result["landing_page_purpose_candidate"].casefold()
+    with sqlite3.connect(database) as db:
+        assert db.execute(
+            "SELECT landing_page_purpose_candidate,landing_page_purpose_method "
+            "FROM intake_discoveries WHERE form_id='T1-ADJ' AND language='en'"
+        ).fetchone() == (expected_purpose, "pdf-first-page-purpose-bullet-v1")
+        assert db.execute("PRAGMA foreign_key_check").fetchall() == []
 
 
 def test_intake_cra_page_requires_language_when_url_has_no_localized_prefix(tmp_path):
