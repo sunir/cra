@@ -8502,3 +8502,7 @@ readbacks without summing slips or running tax calculations.
 The bilingual T2 Schedule 125 package test passes again (2 cases), generating
 the return and schedule, roundtripping all 314 writable schedule fields, and
 preserving its seven read-only values.
+
+The T4A Box 034 repeated-row transfer test passes again: the package checks
+the printed box code before routing the amount to T1 line 20600 and verifies
+the generated return by readback.
