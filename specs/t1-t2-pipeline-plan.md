@@ -8293,3 +8293,10 @@ filled raw XFA candidates `xfa:00001` and `xfa:00002` and read both synthetic
 identity values back exactly. Both fresh catalogs pass SQLite integrity
 checks. Semantic mapping remains `review_required` and tax validation remains
 `not_implemented`.
+
+All four live description reports validate against the generic intake result
+schema. They contain 295 structural field candidates and 36 PDF rule-text
+candidates for each T1 language; T2 contains 382 structural field candidates
+and 39 English / 38 French PDF rule-text candidates. The rules remain
+`text_only`, and the fields remain review candidates rather than approved
+semantic mappings.
