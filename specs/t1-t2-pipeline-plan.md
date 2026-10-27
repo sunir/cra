@@ -28,12 +28,13 @@ controls remain explicit in the partial result. The bilingual T1032 regression
 also checks the complete candidate inventory, identity, source pension lines
 68020 and 68025, elected split line 22, SIN read/fill, format rejection, and
 SQLite integrity. A bilingual end-to-end test now reads, fills, and reads back
-T776 line 8141 from the pinned English and French editions using only the
-intake database and discovered candidate ID. It checks the localized
+T776 lines 8141 (gross rents) and 8299 (total expenses) from the pinned
+English and French editions using only the intake database and discovered
+candidate IDs. It checks the localized
 description, value type, native field binding, and widget geometry. Both
 T776 cases pass, and the supporting-intake suite passes all 10 cases. Opt-in
-PDF.js checks confirm all seven T1032 values and the T776 line 8141 amount are
-visible in both language editions (4 renderer cases with
+PDF.js checks confirm all seven T1032 values and both T776 amounts are visible
+in both language editions (4 renderer cases with
 `CRA_PDFJS_RENDER=1`).
 
 The v14 offline CRA-index replay completed all 2,534 form-language entries.
