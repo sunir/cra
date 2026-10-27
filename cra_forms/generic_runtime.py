@@ -1277,7 +1277,7 @@ def _native_xfa_checkbox_read(
 def _native_xfa_radio_option_mapping(
     pdf_path: Path | str, field: Mapping[str, Any], native_fields: Mapping[str, Any],
 ) -> dict[str, Any] | None:
-    """Verify one XFA OptionN leaf against its exact ordered native radio kid."""
+    """Verify one XFA radio option leaf against its exact ordered native radio kid."""
     if (field.get("input_type") != "boolean" or field.get("control_type") != "checkButton"
             or field.get("dataset_match_status") == "unique_name_candidate"
             or field.get("pdf_binding_status") != "unique_widget_path_candidate"
@@ -1286,7 +1286,7 @@ def _native_xfa_radio_option_mapping(
             or str(field["widgets"][0].get("field_type", "")).casefold() != "radiobutton"):
         return None
     path_match = re.fullmatch(
-        r"(.+\.(?:RadioButtonGroup(?:_[^.]+)?|ExclusiveGroup(?:_[^.]+)?))\.Option(\d+)",
+        r"(.+)\.(?:Option\d+|Yes|No|Oui|Non)",
         str(field.get("source_ref") or ""),
     )
     if path_match is None:

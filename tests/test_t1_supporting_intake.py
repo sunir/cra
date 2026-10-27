@@ -693,7 +693,7 @@ def test_t776_amount_lines_roundtrip_without_a_manifest(
     ("en", "t776-fill-25e.pdf"),
     ("fr", "t776-fill-25f.pdf"),
 ])
-def test_t776_non_money_fields_roundtrip_and_radio_stays_unresolved(
+def test_t776_mixed_value_fields_roundtrip(
     tmp_path: Path, language: str, filename: str,
 ) -> None:
     """Exercise distinct non-money XFA types through generic intake and I/O."""
@@ -722,9 +722,18 @@ def test_t776_non_money_fields_roundtrip_and_radio_stays_unresolved(
                              and f["source_ref"].endswith(
                                  "P1_Frm_Ln3_Grp2_inpt1" if language == "en"
                                  else "P1_Frm_Ln3_Grp1_grp_inpt")),
+        "final_year_yes": next(f for f in fields if f["value_type_candidate"] == "boolean"
+                                and f["source_ref"].endswith(
+                                    "P1_Frm_Ln3_Grp2_op.Yes" if language == "en"
+                                    else "P1_Frm_Ln3_Grp2_rdb.Oui")),
+        "final_year_no": next(f for f in fields if f["value_type_candidate"] == "boolean"
+                               and f["source_ref"].endswith(
+                                   "P1_Frm_Ln3_Grp2_op.No" if language == "en"
+                                   else "P1_Frm_Ln3_Grp2_rdb.Non")),
     }
     expected_types = {"name": "text", "rental_address": "text",
-                      "period_start": "date"}
+                      "period_start": "date", "final_year_yes": "boolean",
+                      "final_year_no": "boolean"}
     assert {key: field["value_type_candidate"] for key, field in selected.items()} == expected_types
     assert all(field["localization"]["language"] == language
                and field["localization"]["description_candidate"]
@@ -732,18 +741,15 @@ def test_t776_non_money_fields_roundtrip_and_radio_stays_unresolved(
                and field["widget_candidates"][0]["display_bbox"]
                and field["review_status"] == "review_required"
                for field in selected.values())
-    # The bilingual final-year radio control is recognized, but its native
-    # widget path is ambiguous and must not be offered as a writable input.
-    final_year_radio = next(field for field in fields
-                            if field["value_type_candidate"] == "boolean"
-                            and field["source_ref"].endswith(
-                                "P1_Frm_Ln3_Grp2_op.Yes" if language == "en"
-                                else "P1_Frm_Ln3_Grp2_rdb.Oui"))
-    assert final_year_radio["pdf_binding_status"] in {
-        "multiple_widgets_for_native_path", "no_exact_native_field_path_candidate",
-    }
-    assert final_year_radio["review_status"] == "review_required"
-    assert not final_year_radio["native_pdf_field_candidates"]
+    assert {field["source_ref"].rsplit(".", 1)[-1]: field["pdf_binding_status"]
+            for field in (selected["final_year_yes"], selected["final_year_no"])} == {
+                ("Yes" if language == "en" else "Oui"): "unique_widget_path_candidate",
+                ("No" if language == "en" else "Non"): "unique_widget_path_candidate",
+            }
+    assert (selected["final_year_yes"]["native_pdf_field_candidates"]
+            == selected["final_year_no"]["native_pdf_field_candidates"])
+    assert (selected["final_year_yes"]["widget_candidates"][0]["control_index"]
+            != selected["final_year_no"]["widget_candidates"][0]["control_index"])
 
     candidate_ids = [field["candidate_id"] for field in selected.values()]
     blank = subprocess.run(
@@ -763,6 +769,8 @@ def test_t776_non_money_fields_roundtrip_and_radio_stays_unresolved(
         selected["name"]["candidate_id"]: "Taylor Example",
         selected["rental_address"]["candidate_id"]: "123 Test Street, Ottawa ON",
         selected["period_start"]["candidate_id"]: "2025-01-01",
+        selected["final_year_yes"]["candidate_id"]: "true",
+        selected["final_year_no"]["candidate_id"]: "false",
     }
     request = tmp_path / f"t776-mixed-{language}-fill.json"
     request.write_text(json.dumps({

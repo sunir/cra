@@ -1,6 +1,6 @@
 # T1/T2 inputs, outputs, and form-normalization pipeline
 
-### 2026-10-27: roundtrip T776 text and date fields
+### 2026-10-27: roundtrip T776 mixed values, including named radio options
 
 Added bilingual generic-CLI roundtrips for the T776 taxpayer name, first
 rental-property address, and fiscal-period start date. The test discovers
@@ -8,11 +8,15 @@ these through the SQLite intake candidates, checks localized labels, value
 types and bounding boxes, validates blank and filled read results against the
 runtime schema, then reads back values after writing. The English and French
 PDFs use different XFA paths for the same date and property-address concepts;
-the test captures those differences without assuming one shared path. It also
-checks the final-year radio option remains unresolved because its XFA leaf has
-no exact native widget binding, rather than treating the recognized label as
-a writable control. Both language cases pass. No whole-form readiness is
-implied.
+the test captures those differences without assuming one shared path.
+
+This slice also resolves the final-year Yes/No radio leaves. The generic XFA
+radio binder now accepts explicitly named Yes/No/Oui/Non leaves as well as
+OptionN leaves, but only maps them when each XFA export value uniquely matches
+the native radio `/Opt` entry and ordered widget kid. The T776 bilingual test
+verifies both choices map to separate widgets and that selected/unselected
+states roundtrip. Both language cases pass. The mappings remain
+review-required; no whole-form readiness is implied.
 
 ### 2026-10-27: distinguish repeated T776 expense columns by PDF binding
 

@@ -1552,10 +1552,10 @@ def _bind_xfa_radio_option_widgets(
     widgets_by_field: dict[str, list[int]],
     pdf_fields: Mapping[str, Any],
 ) -> list[tuple[dict[str, Any], list[str], list[int]]]:
-    """Bind XFA RadioButtonGroup.OptionN leaves to ordered, matching PDF radio kids."""
+    """Bind XFA radio option leaves to ordered, matching PDF radio kids."""
     for row_index, (field, native_paths, widget_indices) in enumerate(xfa_rows):
         match = re.fullmatch(
-            r"(.+\.(?:RadioButtonGroup(?:_[^.]+)?|ExclusiveGroup(?:_[^.]+)?))\.Option(\d+)",
+            r"(.+)\.(?:Option\d+|Yes|No|Oui|Non)",
             str(field.get("template_path") or ""),
         )
         if (native_paths or widget_indices or match is None
