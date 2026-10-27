@@ -1445,6 +1445,49 @@ def _xfa_shared_checkbox_group(
     return result
 
 
+def _native_xfa_value_fallback_candidate(field: Mapping[str, Any]) -> bool:
+    """Allow a typed XFA control to use its unique native text widget when no bind exists."""
+    native_names = field.get("pdf_field_candidates", [])
+    widgets = field.get("widgets", [])
+    return (
+        field.get("path_status") == "unsupported"
+        and field.get("dataset_match_status") == "unique_name_candidate"
+        and field.get("bind_match") is None
+        and field.get("bind_ref") is None
+        and field.get("control_type") in {"textEdit", "numericEdit"}
+        and field.get("input_type") in {"text", "decimal", "percentage", "identifier", "date"}
+        and field.get("value_type_candidate") in {"text", "decimal", "percentage", "identifier", "date"}
+        and field.get("pdf_binding_status") == "unique_widget_path_candidate"
+        and len(native_names) == 1
+        and len(widgets) == 1
+        and str(widgets[0].get("field_type", "")).casefold() == "text"
+        and field.get("access") not in {"readOnly", "protected"}
+    )
+
+
+def _native_xfa_value_max_length(field: Mapping[str, Any]) -> int | None:
+    lengths = [int(widget["max_length"]) for widget in field.get("widgets", [])
+               if widget.get("max_length") is not None]
+    if field.get("max_length") is not None:
+        lengths.append(int(field["max_length"]))
+    picture = field.get("format_picture")
+    match = re.fullmatch(r"text\{(9{2,32})\}", picture or "")
+    if match:
+        lengths.append(len(match.group(1)))
+    return min(lengths) if lengths else None
+
+
+def _validate_native_xfa_value_format(field: Mapping[str, Any], value: str) -> str:
+    """Enforce exact digit masks for native fields whose XFA bind is absent."""
+    picture = field.get("format_picture")
+    match = re.fullmatch(r"text\{(9{2,32})\}", picture or "")
+    if match and not re.fullmatch(rf"\d{{{len(match.group(1))}}}", value):
+        raise ValueError(
+            f"{field['candidate_id']}: value must contain exactly {len(match.group(1))} digits"
+        )
+    return value
+
+
 def read_intake_xfa_fields(pdf_path: Path | str, database_path: Path | str, template_sha256: str,
                            candidate_ids: Sequence[str] | None = None) -> dict[str, Any]:
     """Read XFA dataset leaves through hash-pinned generic candidates."""
@@ -1456,8 +1499,12 @@ def read_intake_xfa_fields(pdf_path: Path | str, database_path: Path | str, temp
     for field in fields:
         dataset_path = field["dataset_path_candidate"]
         value_source_method = None
-        native_field_name = (field["pdf_field_candidates"][0]
-                             if field["path_status"] == "native_candidate" else None)
+        invalid_native_format = False
+        native_fallback = _native_xfa_value_fallback_candidate(field)
+        native_field_name = (
+            field["pdf_field_candidates"][0]
+            if field["path_status"] == "native_candidate" or native_fallback else None
+        )
         if native_field_name is not None:
             try:
                 _validate_widget_geometry(pdf_path, [{"source_ref": native_field_name,
@@ -1467,7 +1514,17 @@ def read_intake_xfa_fields(pdf_path: Path | str, database_path: Path | str, temp
                     raise ValueError("native-only XFA candidate is not a text or choice PDF field")
                 raw_value = native.get("/V")
                 value = None if raw_value is None else str(raw_value)
-                eligible = True
+                if value and native_fallback:
+                    try:
+                        value = _validate_native_xfa_value_format(field, value)
+                    except ValueError as exc:
+                        eligible = False
+                        invalid_native_format = True
+                        native_error = str(exc)
+                    else:
+                        eligible = True
+                else:
+                    eligible = True
             except ValueError as exc:
                 value = None
                 eligible = False
@@ -1507,7 +1564,8 @@ def read_intake_xfa_fields(pdf_path: Path | str, database_path: Path | str, temp
             else [{key: state[key] for key in ("value", "label", "mapping_status", "extraction_method")
                    if key in state} for state in field["control_states"]])
         if eligible:
-            value_source_method = "xfa_dataset_value_v1"
+            value_source_method = ("native_pdf_value_v1" if native_field_name is not None
+                                   else "xfa_dataset_value_v1")
         else:
             native_checkbox = _native_xfa_checkbox_read(pdf_path, field, native_fields)
             if native_checkbox is not None:
@@ -1546,6 +1604,7 @@ def read_intake_xfa_fields(pdf_path: Path | str, database_path: Path | str, temp
         if not eligible:
             code = ("INVALID_XFA_DATASET_PATH" if dataset_path in path_errors else
                     "INVALID_XFA_DATE" if invalid_xfa_date else
+                    "INVALID_NATIVE_XFA_FORMAT" if invalid_native_format else
                     "UNSUPPORTED_NATIVE_ONLY_BINDING" if native_field_name is not None else
                     "UNSUPPORTED_SHARED_XFA_PATH" if field["path_status"] == "duplicate_candidate" else
                     "INVALID_XFA_CHOICE_STATE" if invalid_choice_state else
@@ -1815,8 +1874,14 @@ def fill_intake_xfa_fields(pdf_path: Path | str, database_path: Path | str, temp
         field = field_by_id[candidate_id]
         group_path = field["dataset_path_candidate"]
         is_group_checkbox = group_path in pdf_checkbox_groups
+        native_fallback = _native_xfa_value_fallback_candidate(field)
+        native_source_read = (
+            source_values[candidate_id]["value_status"] in {"blank", "present"}
+            and source_values[candidate_id]["value_source_method"] == "native_pdf_value_v1"
+        )
         if (source_values[candidate_id]["value_status"] == "unsupported" and not is_group_checkbox
-                and field["path_status"] != "native_radio_option_candidate"):
+                and field["path_status"] != "native_radio_option_candidate"
+                and not (native_fallback and native_source_read)):
             issue = next((item for item in source_read["issues"]
                           if item["candidate_id"] == candidate_id), None)
             raise ValueError(f"{candidate_id}: {issue['message'] if issue else 'selected PDF binding is unsupported'}")
@@ -1869,18 +1934,30 @@ def fill_intake_xfa_fields(pdf_path: Path | str, database_path: Path | str, temp
             dataset_values[group_path] = value
             handled_checkbox_groups.add(group_path)
             continue
-        if field["path_status"] == "native_candidate":
+        if field["path_status"] == "native_candidate" or (native_fallback and native_source_read):
             if value_type not in {"text", "decimal", "percentage", "identifier", "date"}:
                 raise ValueError(f"{candidate_id}: unsupported native-only candidate type {value_type!r}")
             if field["pdf_binding_status"] != "unique_widget_path_candidate" \
                     or len(field["pdf_field_candidates"]) != 1:
                 raise ValueError(f"{candidate_id}: native-only PDF field binding is not unique")
             native_name = field["pdf_field_candidates"][0]
+            if native_fallback:
+                native_field = source_native_fields.get(native_name)
+                if native_field is None or str(native_field.get("/FT")) != "/Tx":
+                    raise ValueError(f"{candidate_id}: native-only PDF field is not a text field")
+                if int(native_field.get("/Ff", 0)) & 1:
+                    raise ValueError(f"{candidate_id}: native-only PDF field is read-only")
+                _validate_widget_geometry(source, [{"source_ref": native_name,
+                                                     "widgets": field["widgets"]}])
             native_value = _validate_value(
                 {"candidate_id": candidate_id, "value_type": value_type}, value,
             )
+            max_length = (_native_xfa_value_max_length(field) if native_fallback
+                          else field.get("max_length"))
+            if native_fallback:
+                native_value = _validate_native_xfa_value_format(field, native_value)
             acroform_values[native_name] = _validate_max_length(
-                candidate_id, native_value, field.get("max_length"),
+                candidate_id, native_value, max_length,
             )
             native_only_field_names[candidate_id] = native_name
             continue

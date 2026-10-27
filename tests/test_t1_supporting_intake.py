@@ -117,12 +117,14 @@ def test_real_cra_supporting_pdf_intakes_bilingually_without_review_promotion(
         assert db.execute("PRAGMA foreign_key_check").fetchall() == []
 
 
-@pytest.mark.parametrize(("language", "suffix", "last_name", "first_name"), [
-    ("en", "e", "Pipeline", "Ada"),
-    ("fr", "f", "Pipeline", "Élodie"),
+@pytest.mark.parametrize(("language", "suffix", "last_name", "first_name",
+                          "blank_count", "unsupported_count"), [
+    ("en", "e", "Pipeline", "Ada", 59, 11),
+    ("fr", "f", "Pipeline", "Élodie", 57, 13),
 ])
 def test_t1032_xfa_and_native_fields_fill_and_readback_end_to_end(
     tmp_path: Path, language: str, suffix: str, last_name: str, first_name: str,
+    blank_count: int, unsupported_count: int,
 ) -> None:
     """Pinned T1032 identity and line fields round-trip without an LLM."""
     pdf = ROOT / f"data/sources/t1-inputs/t1032/{language}/t1032-fill-25{suffix}.pdf"
@@ -140,16 +142,24 @@ def test_t1032_xfa_and_native_fields_fill_and_readback_end_to_end(
     )
     description = json.loads(described.stdout)
     fields = description["documents"][0]["field_candidates"]
+    runtime_schema = json.loads(
+        (ROOT / "cra_forms/schemas/generic-intake-runtime-result.schema.json")
+        .read_text(encoding="utf-8")
+    )
     name_fields = {
         "last_name": next(field for field in fields
                            if field["source_ref"].endswith("Step1_LastName")),
         "first_name": next(field for field in fields
                            if field["source_ref"].endswith("Step1_FirstName")),
     }
+    sin_fields = [field for field in fields
+                  if field["value_type_candidate"] == "identifier"
+                  and field["source_ref"].endswith("SIN_Comb")]
     line_22 = next(field for field in fields
                    if field.get("printed_identifier") == "22"
                    and "Page2" in field["source_ref"]
                    and "Line22" in field["source_ref"])
+    assert len(sin_fields) == 2
     assert all(field["localization"]["language"] == language
                and field["review_status"] == "review_required"
                and field["widget_candidates"][0]["display_bbox"]
@@ -159,8 +169,32 @@ def test_t1032_xfa_and_native_fields_fill_and_readback_end_to_end(
     assert line_22["dataset_path_candidate"] is None
     assert len(line_22["native_pdf_field_candidates"]) == 1
     assert line_22["review_status"] == "review_required"
+    assert all(field["format_picture"] == "text{999999999}"
+               and len(field["native_pdf_field_candidates"]) == 1
+               and field["review_status"] == "review_required"
+               for field in sin_fields)
+
+    all_read = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "read-intake", "--pdf", str(pdf),
+         "--database", str(database), "--template-sha256", digest],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    all_result = json.loads(all_read.stdout)
+    validate_contract(runtime_schema, all_result)
+    assert len(all_result["fields"]) == 70
+    assert all_result["status"] == "partial"
+    assert sum(field["value_status"] == "blank" for field in all_result["fields"]) == blank_count
+    assert sum(field["value_status"] == "unsupported"
+               for field in all_result["fields"]) == unsupported_count
+    sin_results = [field for field in all_result["fields"]
+                   if field["candidate_id"] in {item["candidate_id"] for item in sin_fields}]
+    assert len(sin_results) == 2
+    assert all(field["value_status"] == "blank"
+               and field["value_source_method"] == "native_pdf_value_v1"
+               for field in sin_results)
 
     candidate_ids = [field["candidate_id"] for field in name_fields.values()]
+    candidate_ids.extend(field["candidate_id"] for field in sin_fields)
     blank_read = subprocess.run(
         [sys.executable, "-m", "cra_forms", "read-intake-xfa", "--pdf", str(pdf),
          "--database", str(database), "--template-sha256", digest,
@@ -177,6 +211,8 @@ def test_t1032_xfa_and_native_fields_fill_and_readback_end_to_end(
     values = {
         name_fields["last_name"]["candidate_id"]: last_name,
         name_fields["first_name"]["candidate_id"]: first_name,
+        sin_fields[0]["candidate_id"]: "000123456",
+        sin_fields[1]["candidate_id"]: "987654321",
         line_22["candidate_id"]: "1250",
     }
     request = tmp_path / f"t1032-{language}-fill.json"
@@ -190,16 +226,14 @@ def test_t1032_xfa_and_native_fields_fill_and_readback_end_to_end(
         cwd=ROOT, capture_output=True, text=True, check=True,
     )
     fill_result = json.loads(filled.stdout)
-    runtime_schema = json.loads(
-        (ROOT / "cra_forms/schemas/generic-intake-runtime-result.schema.json")
-        .read_text(encoding="utf-8")
-    )
     validate_contract(runtime_schema, fill_result)
     written = {field["candidate_id"]: field for field in fill_result["written"]}
     assert {candidate_id: field["readback_value"]
             for candidate_id, field in written.items()} == values
     assert written[line_22["candidate_id"]]["dataset_path_candidate"] is None
     assert written[line_22["candidate_id"]]["native_pdf_field_readback"] == "1250"
+    assert [written[field["candidate_id"]]["native_pdf_field_readback"]
+            for field in sin_fields] == ["000123456", "987654321"]
     assert fill_result["semantic_mapping_status"] == "review_required"
 
     readback = subprocess.run(
@@ -213,6 +247,25 @@ def test_t1032_xfa_and_native_fields_fill_and_readback_end_to_end(
     assert {field["candidate_id"]: field["value"] for field in observed["fields"]} == {
         candidate_id: values[candidate_id] for candidate_id in candidate_ids
     }
+    assert all(field["value_source_method"] == "native_pdf_value_v1"
+               for field in observed["fields"]
+               if field["candidate_id"] in {item["candidate_id"] for item in sin_fields})
+
+    oversized_request = tmp_path / f"t1032-{language}-oversized-sin.json"
+    oversized_request.write_text(json.dumps({
+        "schema_version": "1", "template_sha256": digest,
+        "values": {sin_fields[0]["candidate_id"]: "1234567890"},
+    }), encoding="utf-8")
+    oversized_output = tmp_path / f"t1032-{language}-oversized-sin.pdf"
+    rejected = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "fill-intake", "--pdf", str(pdf),
+         "--database", str(database), "--request", str(oversized_request),
+         "--output", str(oversized_output)],
+        cwd=ROOT, capture_output=True, text=True,
+    )
+    assert rejected.returncode != 0
+    assert not oversized_output.exists()
+    assert "exactly 9 digits" in rejected.stderr
     with sqlite3.connect(database) as db:
         assert db.execute("PRAGMA quick_check").fetchone() == ("ok",)
         assert db.execute("PRAGMA foreign_key_check").fetchall() == []

@@ -1,5 +1,30 @@
 # T1/T2 inputs, outputs, and form-normalization pipeline
 
+### 2026-10-27: read and fill unbound T1032 identifiers through native fields
+
+The generic XFA runtime now falls back to the AcroForm value for a narrowly
+verified class of controls whose XFA name is unique but has no dataset bind:
+typed text controls with one native text field, one widget, and matching
+hash-pinned geometry. T1032's two nine-digit SIN inputs meet that gate. Their
+synthetic values, including a leading-zero value, round-trip in both language
+editions. The `text{999999999}` format is enforced, so non-nine-digit or
+non-numeric values are rejected before an output PDF is created. These remain
+review-required candidates and use a distinct `native_pdf_value_v1` provenance
+method.
+
+The public `read-intake` command now returns all 70 T1032 field candidates in
+both languages. The blank English edition reports 59 blank and 11 unsupported
+fields; French reports 57 blank and 13 unsupported fields. Unsupported
+controls remain explicit in the partial result. The bilingual T1032 regression
+also checks the complete candidate inventory, identity and line 22 read/fill,
+SIN read/fill, format rejection, and SQLite integrity. The new test plus the
+existing generic T1/T2 XFA round-trip regressions pass (5 cases); the complete
+supporting-intake suite passes (7 cases).
+
+The v14 offline CRA-index replay has reached 2,308 of 2,534 form-language
+entries in its latest progress output: 2,254 PDF intakes, 54 terminal no-PDF
+outcomes, and no failures. Its queued v15 replay has not started.
+
 ### 2026-10-27: round-trip a T1032 field slice in English and French
 
 The pinned 2025 T1032 English and French PDFs now have a public-CLI end-to-end
