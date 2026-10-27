@@ -1637,6 +1637,10 @@ def test_harvest_index_cli_parses_explicit_pdf_selections(tmp_path, monkeypatch,
 
     def harvest(_inventory, database, artifact_dir, **kwargs):
         captured.update(kwargs)
+        kwargs["progress_callback"]({
+            "completed": 1, "total": 1, "form_id": "T4", "language": "en",
+            "status": "intake_complete", "status_counts": {"intake_complete": 1},
+        })
         return {
             "contract_version": "1", "operation": "harvest-cra-index",
             "requested": 0, "skipped_already_complete": 0,
@@ -1662,7 +1666,14 @@ def test_harvest_index_cli_parses_explicit_pdf_selections(tmp_path, monkeypatch,
     cli.main()
 
     assert captured["pdf_selections"] == {("T4", "en"): selected}
-    assert json.loads(capsys.readouterr().out)["operation"] == "harvest-cra-index"
+    captured_output = capsys.readouterr()
+    assert json.loads(captured_output.out)["operation"] == "harvest-cra-index"
+    progress = json.loads(captured_output.err)
+    assert progress == {
+        "operation": "harvest-cra-index-progress", "completed": 1, "total": 1,
+        "form_id": "T4", "language": "en", "status": "intake_complete",
+        "status_counts": {"intake_complete": 1},
+    }
 
 
 def test_parallel_batches_skip_no_pdf_and_retry_transient_failures(tmp_path, monkeypatch, capsys):
@@ -1720,7 +1731,11 @@ def test_parallel_batches_skip_no_pdf_and_retry_transient_failures(tmp_path, mon
     }
     database = tmp_path / "batch.sqlite"
 
-    first = module.harvest_index_pdfs(inventory, database, tmp_path / "artifacts", limit=2, workers=2)
+    progress_events = []
+    first = module.harvest_index_pdfs(
+        inventory, database, tmp_path / "artifacts", limit=2, workers=2,
+        progress_callback=progress_events.append,
+    )
     result_schema = json.loads(Path("cra_forms/schemas/harvest-cra-index-result.schema.json").read_text())
     Draft202012Validator.check_schema(result_schema)
     Draft202012Validator(result_schema).validate(first)
@@ -1736,6 +1751,11 @@ def test_parallel_batches_skip_no_pdf_and_retry_transient_failures(tmp_path, mon
 
     assert first["requested"] == 2
     assert first["workers"] == 2
+    assert [event["completed"] for event in progress_events] == [1, 2]
+    assert {event["form_id"] for event in progress_events} == {"T3", "T4"}
+    assert all(event["total"] == 2 for event in progress_events)
+    assert all(sum(event["status_counts"].values()) == event["completed"]
+               for event in progress_events)
     assert first["status_counts"] == {"no_pdf_link": 1, "discovery_failed": 1}
     assert first["coverage"] == {
         "indexed_form_languages": 3,

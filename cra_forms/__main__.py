@@ -1102,6 +1102,12 @@ def main() -> None:
                 load_purpose_source_map(args.purpose_source_map)
                 if args.purpose_source_map else {}
             )
+
+            def report_harvest_progress(event: dict) -> None:
+                print(json.dumps({
+                    "operation": "harvest-cra-index-progress", **event,
+                }, ensure_ascii=False, sort_keys=True), file=sys.stderr, flush=True)
+
             result = harvest_index_pdfs(
                 inventory, args.database, args.artifact_dir, limit=args.limit,
                 form_ids=set(args.form_ids or []),
@@ -1109,6 +1115,7 @@ def main() -> None:
                 purpose_sources=purpose_sources,
                 workers=args.workers, include_static_layout=args.include_static_layout,
                 offline=args.offline, landing_evidence_only=args.landing_evidence_only,
+                progress_callback=report_harvest_progress,
             )
             schema_path = Path(__file__).parent / "schemas/harvest-cra-index-result.schema.json"
             schema = json.loads(schema_path.read_text(encoding="utf-8"))

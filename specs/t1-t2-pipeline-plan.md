@@ -8436,3 +8436,14 @@ test checks all 317. Combined with the Schedule 15 gate above, all six
 bilingual mapped-slice appearance cases complete successfully. The tests
 verify widget appearance and location for these mapped values; they do not
 claim whole-form semantic coverage or tax calculation.
+
+### 2026-10-27: stream index-harvest progress without changing its result
+
+`harvest-cra-index` now emits one JSON progress event to stderr as each
+form-language entry completes, with completed/total counts, the entry identity,
+status, and cumulative status counts. Final machine-readable JSON remains on
+stdout and the result list stays in inventory order even when workers finish
+out of order. The 54-test harvester module passes, including new callback and
+CLI-stream assertions and the existing final-result schema checks. The long
+v13 replay already in progress predates this change; a later replay will expose
+live per-entry progress while it runs.

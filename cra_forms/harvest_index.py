@@ -8,7 +8,7 @@ import re
 import sqlite3
 import time
 import unicodedata
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Callable
 from urllib.parse import urlparse
@@ -1011,6 +1011,7 @@ def harvest_index_pdfs(
     purpose_sources: dict[tuple[str, str], dict[str, Any]] | None = None,
     workers: int = 4, include_static_layout: bool = False, offline: bool = False,
     landing_evidence_only: bool = False,
+    progress_callback: Callable[[dict[str, Any]], None] | None = None,
 ) -> dict[str, Any]:
     """Discover and structurally intake the top direct PDF candidate per index row.
 
@@ -1207,8 +1208,24 @@ def harvest_index_pdfs(
         )
         return row
 
+    result_rows_by_index: list[tuple[int, dict[str, Any]]] = []
+    progress_status_counts: dict[str, int] = {}
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        result_rows = list(pool.map(run_one, pending))
+        futures = {pool.submit(run_one, item): index for index, item in enumerate(pending)}
+        for completed, future in enumerate(as_completed(futures), start=1):
+            row = future.result()
+            result_rows_by_index.append((futures[future], row))
+            progress_status_counts[row["status"]] = progress_status_counts.get(row["status"], 0) + 1
+            if progress_callback is not None:
+                progress_callback({
+                    "completed": completed,
+                    "total": len(pending),
+                    "form_id": row["form_id"],
+                    "language": row["language"],
+                    "status": row["status"],
+                    "status_counts": dict(sorted(progress_status_counts.items())),
+                })
+    result_rows = [row for _, row in sorted(result_rows_by_index)]
 
     counts: dict[str, int] = {}
     for row in result_rows:
