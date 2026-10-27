@@ -104,6 +104,24 @@ def _two_rasterized_cells_pdf() -> bytes:
     return payload
 
 
+def _rasterized_table_grid_pdf() -> bytes:
+    source = pymupdf.open()
+    page = source.new_page(width=612, height=792)
+    for x in (120, 220, 320, 420):
+        page.draw_line((x, 140), (x, 180), color=(0, 0, 0), width=.5)
+    for y in (140, 160, 180):
+        page.draw_line((120, y), (420, y), color=(0, 0, 0), width=.5)
+    image = page.get_pixmap(dpi=144, alpha=False).tobytes("png")
+    source.close()
+
+    scanned = pymupdf.open()
+    page = scanned.new_page(width=612, height=792)
+    page.insert_image(page.rect, stream=image)
+    payload = scanned.tobytes()
+    scanned.close()
+    return payload
+
+
 def _near_duplicate_open_cell_pdf() -> bytes:
     document = pymupdf.open()
     page = document.new_page(width=612, height=792)
@@ -232,6 +250,24 @@ def test_raster_run_detection_finds_multiple_cells_in_page_order():
                and candidate["writable"] is False for candidate in page["candidates"])
 
 
+def test_raster_run_detection_splits_continuous_table_rules_into_cells():
+    report = discover_static_layout(_rasterized_table_grid_pdf())
+    page = report["pages"][0]
+
+    assert page["raster_layout_status"] == "raster_cells_detected"
+    assert [candidate["bbox"] for candidate in page["candidates"]] == [
+        pytest.approx([120, 140, 220, 160], abs=1),
+        pytest.approx([220, 140, 320, 160], abs=1),
+        pytest.approx([320, 140, 420, 160], abs=1),
+        pytest.approx([120, 160, 220, 180], abs=1),
+        pytest.approx([220, 160, 320, 180], abs=1),
+        pytest.approx([320, 160, 420, 180], abs=1),
+    ]
+    assert all(candidate["boundary_status"] == "raster_closed"
+               and candidate["review_status"] == "review_required"
+               and candidate["writable"] is False for candidate in page["candidates"])
+
+
 def test_raster_candidate_uses_persisted_ocr_label_with_explicit_provenance():
     ocr_spans = {
         0: [{
@@ -308,6 +344,36 @@ def test_raster_cell_candidate_persists_without_becoming_writable(tmp_path):
         ).fetchone()
     assert row[:3] == ("unknown", "review_required", 0)
     assert json.loads(row[3])["boundary_status"] == "raster_closed"
+
+
+def test_raster_table_grid_persists_each_cell_as_review_required(tmp_path):
+    database = tmp_path / "raster-table.sqlite"
+    report = discover_static_layout(_rasterized_table_grid_pdf())
+
+    loaded = persist_static_layout_discovery(str(database), report)
+
+    assert loaded["candidate_count"] == 6
+    with sqlite3.connect(database) as db:
+        rows = db.execute(
+            "SELECT page_index,x0,y0,x1,y1,review_status,writable,candidate_json "
+            "FROM static_layout_candidates ORDER BY y0,x0"
+        ).fetchall()
+        assert db.execute("PRAGMA integrity_check").fetchone() == ("ok",)
+        assert db.execute("PRAGMA foreign_key_check").fetchall() == []
+    assert len(rows) == 6
+    expected_boxes = [
+        (120, 140, 220, 160),
+        (220, 140, 320, 160),
+        (320, 140, 420, 160),
+        (120, 160, 220, 180),
+        (220, 160, 320, 180),
+        (320, 160, 420, 180),
+    ]
+    assert all(actual == pytest.approx(expected, abs=1)
+               for actual, expected in zip((row[1:5] for row in rows), expected_boxes))
+    assert all(row[0] == 0 and row[5:7] == ("review_required", 0)
+               and json.loads(row[7])["boundary_status"] == "raster_closed"
+               for row in rows)
 
 
 def test_open_cell_near_duplicate_of_closed_geometry_is_deduplicated():
@@ -420,7 +486,8 @@ def test_static_type_cue_migration_reuses_pinned_geometry(tmp_path):
     assert migrated["candidate_records_reclassified"] == 1
     assert migrated["candidate_value_types_changed"] == 1
     assert migrated["index_entries_updated"] == 1
-    assert migrated["current_version_report_count"] == 1
+    assert migrated["extractor_version"] == "static-vector-raster-ocr-labels-v13"
+    assert migrated["current_version_report_count"] == 0
     assert migrated["source_version_reports_remaining"] == 0
     assert migrated["review_status"] == "review_required"
     assert migrated["semantic_mapping_created"] is False

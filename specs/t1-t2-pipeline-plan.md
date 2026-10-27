@@ -1,5 +1,28 @@
 # T1/T2 inputs, outputs, and form-normalization pipeline
 
+### 2026-10-27: split continuous raster-table rules under extractor v14
+
+Raster segment merging treated every negative x gap as adjacent, which could
+merge distant vertical rules into a false middle edge. Requiring the absolute
+pixel gap to stay within the three-pixel merge threshold fixes that geometry.
+The detector now pairs shared horizontal rules with vertical dividers to find
+individual cells in continuous raster tables, suppresses composite row boxes,
+and deduplicates antialiasing jitter within 1.1 points. A synthetic 3-column by
+2-row scan now yields exactly six cell candidates; its SQLite persistence test
+checks their page coordinates, review-required/unwritable status, and database
+integrity. The static-discovery suite passes (27 tests), the pinned T1 5000-R
+static suite passes (2 tests), and real bilingual T1 OCR passes (2 tests).
+
+On the real two-copy T1CSB scan, the current geometry pass finds 118 cells in
+English, matching the visible grid, and 82 in French. The French page is
+skewed, so some row rules do not join across the table; those missing boxes
+remain a known extraction gap. All candidates stay review-required and
+unwritable. Static extractor v14 invalidates cached raster layouts, so an
+offline refresh from the pinned CRA index/PDF cache is running across all
+2,534 form-language entries. Progress is written to stderr and its final
+schema-validated report will be retained at
+`build/cra-index-intake-v14-refresh-2026-10-27.json`.
+
 ### 2026-10-27: verify real bilingual T1 OCR and retry the locked index entry
 
 Installed Tesseract and its English/French language data in a temporary

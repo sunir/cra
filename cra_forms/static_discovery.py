@@ -34,7 +34,8 @@ _LABELED_SHORT_ID = re.compile(
     r"\b(?:box|case|line|ligne|option)\s*(?:no\.?\s*)?#?\s*(\d{1,3})(?!\w)",
     re.IGNORECASE,
 )
-EXTRACTOR_VERSION = "static-vector-raster-ocr-labels-v13"
+EXTRACTOR_VERSION = "static-vector-raster-ocr-labels-v14"
+TYPE_CUE_MIGRATION_VERSION = "static-vector-raster-ocr-labels-v13"
 _DARK_PIXEL_TRANSLATION = bytes(1 if value < 170 else 0 for value in range(256))
 _DARK_PIXEL_RUN = re.compile(b"\x01+")
 
@@ -369,12 +370,10 @@ def reclassify_static_layout_types(
 
     The v12-to-v13 change only adds localized label cues. This migration copies
     each hash-pinned report, recalculates candidate value types from its stored
-    labels, and persists the result under the current extractor version. It
-    leaves geometry, identifiers, pair suggestions, and review status intact.
+    labels, and persists the result under the v13 type-cue version. It leaves
+    geometry, identifiers, pair suggestions, and review status intact.
     """
-    if from_version != "static-vector-raster-ocr-labels-v12" or EXTRACTOR_VERSION != (
-        "static-vector-raster-ocr-labels-v13"
-    ):
+    if from_version != "static-vector-raster-ocr-labels-v12":
         raise ValueError("only the v12-to-v13 static-layout type-cue migration is supported")
     if limit is not None and (not isinstance(limit, int) or isinstance(limit, bool) or limit <= 0):
         raise ValueError("limit must be a positive integer")
@@ -400,7 +399,7 @@ def reclassify_static_layout_types(
                 "AND current.extractor_version=? WHERE old.extractor_version=? "
                 "AND current.source_sha256 IS NULL AND old.source_sha256>? "
                 "ORDER BY old.source_sha256 LIMIT 1",
-                (EXTRACTOR_VERSION, from_version, last_sha),
+                (TYPE_CUE_MIGRATION_VERSION, from_version, last_sha),
             ).fetchone()
             db.commit()
             if row is None:
@@ -421,13 +420,15 @@ def reclassify_static_layout_types(
                         candidate["value_type_guess"] = inferred
             if candidate_count != report.get("candidate_count"):
                 raise ValueError(f"stored static report candidate count mismatch for {source_sha256}")
-            report["extractor_version"] = EXTRACTOR_VERSION
+            # This is a label/type-only migration. Do not claim the geometry
+            # improvements of the current v14 extractor without re-reading PDF.
+            report["extractor_version"] = TYPE_CUE_MIGRATION_VERSION
             Draft202012Validator(schema).validate(report)
             persist_static_layout_discovery(str(database), report)
             if "intake_discoveries" in tables:
                 updated = db.execute(
                     "UPDATE intake_discoveries SET static_layout_version=? WHERE artifact_sha256=?",
-                    (EXTRACTOR_VERSION, source_sha256),
+                    (TYPE_CUE_MIGRATION_VERSION, source_sha256),
                 )
                 updated_index_entries += updated.rowcount
                 db.commit()
@@ -438,7 +439,7 @@ def reclassify_static_layout_types(
             "SELECT COUNT(*) FROM static_layout_runs old LEFT JOIN static_layout_runs current "
             "ON current.source_sha256=old.source_sha256 AND current.extractor_version=? "
             "WHERE old.extractor_version=? AND current.source_sha256 IS NULL",
-            (EXTRACTOR_VERSION, from_version),
+            (TYPE_CUE_MIGRATION_VERSION, from_version),
         ).fetchone()[0]
         current_reports = db.execute(
             "SELECT COUNT(*) FROM static_layout_runs WHERE extractor_version=?",
@@ -446,7 +447,7 @@ def reclassify_static_layout_types(
         ).fetchone()[0]
         return {
             "contract_version": "1", "operation": "reclassify_static_layout_types",
-            "from_version": from_version, "extractor_version": EXTRACTOR_VERSION,
+            "from_version": from_version, "extractor_version": TYPE_CUE_MIGRATION_VERSION,
             "reports_reclassified": reclassified,
             "candidate_records_reclassified": reclassified_candidates,
             "candidate_value_types_changed": changed_type_candidates,
@@ -703,7 +704,7 @@ def _merge_raster_segments(
         matching = next((group for group in reversed(groups)
                          if abs(segment[1] - group[0][1]) <= 3
                          and abs(segment[2] - group[0][2]) <= 3
-                         and segment[0] - group[-1][0] <= 3), None)
+                         and abs(segment[0] - group[-1][0]) <= 3), None)
         if matching is None:
             groups.append([segment])
         else:
@@ -772,6 +773,13 @@ def _raster_cells(page: pymupdf.Page) -> list[tuple[pymupdf.Rect, str]]:
             cell_width = (right - left) * width_points
             if cell_width < 18 or cell_width > 420:
                 continue
+            if any(
+                left + 3 <= x <= right - 3
+                and y0 <= top + 3 and y1 >= bottom - 3
+                for x, y0, y1 in vertical
+            ):
+                # An internal vertical rule divides this outline into cells.
+                continue
             if not any(abs(x - left) <= 3 and y0 <= top + 3 and y1 >= bottom - 3
                        for x, y0, y1 in vertical):
                 continue
@@ -783,8 +791,56 @@ def _raster_cells(page: pymupdf.Page) -> list[tuple[pymupdf.Rect, str]]:
                 right * width_points, bottom * height_points,
             )
             key = tuple(round(float(value), 2) for value in rect)
-            if not _near_geometry(key, result):
+            if not _near_geometry(key, result, tolerance=1.1):
                 result[key] = rect
+
+    # A scanned table uses continuous horizontal rules across adjacent cells,
+    # so the row boundaries do not end at each cell's vertical edges. Pair the
+    # vertical and horizontal rules to recover cells from that shared grid.
+    for top_index, (top, _, _) in enumerate(horizontal):
+        for bottom, _, _ in horizontal[top_index + 1:]:
+            if bottom - top > max_height_pixels:
+                break
+            cell_height = (bottom - top) * height_points
+            if cell_height < 7 or cell_height > 42:
+                continue
+            vertical_boundaries = sorted({
+                round(x, 2) for x, y0, y1 in vertical
+                if y0 <= top + 3 and y1 >= bottom - 3
+            })
+            adjacent_boundaries: list[float] = []
+            for boundary in vertical_boundaries:
+                if adjacent_boundaries and boundary - adjacent_boundaries[-1] <= 3:
+                    adjacent_boundaries[-1] = (adjacent_boundaries[-1] + boundary) / 2
+                else:
+                    adjacent_boundaries.append(boundary)
+            for left, right in zip(adjacent_boundaries, adjacent_boundaries[1:]):
+                cell_width = (right - left) * width_points
+                if cell_width < 18 or cell_width > 420:
+                    continue
+                top_is_printed = any(
+                    abs(y - top) <= 3 and x0 <= left + 3 and x1 >= right - 3
+                    for y, x0, x1 in horizontal
+                )
+                bottom_is_printed = any(
+                    abs(y - bottom) <= 3 and x0 <= left + 3 and x1 >= right - 3
+                    for y, x0, x1 in horizontal
+                )
+                if not top_is_printed or not bottom_is_printed:
+                    continue
+                if any(
+                    top + 3 < y < bottom - 3
+                    and x0 <= left + 3 and x1 >= right - 3
+                    for y, x0, x1 in horizontal
+                ):
+                    continue
+                rect = pymupdf.Rect(
+                    left * width_points, top * height_points,
+                    right * width_points, bottom * height_points,
+                )
+                key = tuple(round(float(value), 2) for value in rect)
+                if not _near_geometry(key, result, tolerance=1.1):
+                    result[key] = rect
     # Text strokes inside a scanned answer box can look like a second horizontal
     # rule. They produce partial rectangles with the same vertical sides as the
     # true outer box, so retain only the largest closed rectangle for those
