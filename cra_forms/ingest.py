@@ -245,6 +245,7 @@ from importlib.resources import files as package_files
 
 _REQUIRED = ("form_id", "family", "role", "title", "landing_url", "source_url", "language", "edition")
 _LINE_IDENTIFIER = re.compile(r"\b(?:line|ligne)\s+(\d{1,5})\b", re.IGNORECASE)
+_AMOUNT_IDENTIFIER = re.compile(r"^\s*(?:amount|montant)\s+(\d{1,5})\b", re.IGNORECASE)
 _ENTRY_FORMAT_HINT = re.compile(
     r"\b(?:year|month|day|année|mois|jour)\s+\d+\s+(?:digits?|chiffres?)\b"
     r"|\b\d+\s+(?:digits?|chiffres?|letters?|lettres)\b",
@@ -316,6 +317,22 @@ _T4_REFERENCE = re.compile(
     re.IGNORECASE,
 )
 _AMOUNT_CODE_IDENTIFIER = re.compile(r"^(?:Amount|Montant)\s+([0-9]*[A-Z])\b", re.IGNORECASE)
+
+
+def _primary_field_identifier(label: str | None) -> tuple[re.Match[str] | None, str | None]:
+    """Extract a leading amount number before line references in its instructions."""
+    amount_match = _AMOUNT_IDENTIFIER.match(label or "")
+    if amount_match:
+        return amount_match, "amount"
+    line_match = _LINE_IDENTIFIER.search(label or "")
+    if line_match:
+        return line_match, "line"
+    box_match = _BOX_IDENTIFIER.search(label or "")
+    if box_match:
+        return box_match, "box"
+    return None, None
+
+
 _T2SCH21_COLUMN_TOTAL = re.compile(
     r"\b(?:total of column|total de la colonne)\s+([1-9][A-Z])\b", re.IGNORECASE
 )
@@ -593,8 +610,8 @@ def _validated_manifest(manifest: dict[str, Any]) -> None:
         if not isinstance(mapping, dict):
             raise ValueError("each XFA mapping must be an object")
         identifier_kind = mapping.get("identifier_kind", "field_key")
-        if identifier_kind not in {"field_key", "line", "box", "amount_code"}:
-            raise ValueError("XFA mapping identifier_kind must be field_key, line, box, or amount_code")
+        if identifier_kind not in {"field_key", "line", "box", "amount", "amount_code"}:
+            raise ValueError("XFA mapping identifier_kind must be field_key, line, box, amount, or amount_code")
         identity_key = "semantic_key" if identifier_kind == "field_key" else "printed_identifier"
         required_mapping_keys = {
             "template_path", identity_key, "value_type", "input_type",
@@ -1062,11 +1079,7 @@ def _extract_xfa_fields(
                 })
             if is_yes_no_group:
                 label = child_details[0][0] or None
-                identifier_match = _LINE_IDENTIFIER.search(label or "")
-                identifier_kind = "line" if identifier_match else None
-                if identifier_match is None:
-                    identifier_match = _BOX_IDENTIFIER.search(label or "")
-                    identifier_kind = "box" if identifier_match else None
+                identifier_match, identifier_kind = _primary_field_identifier(label)
                 rows.append({
                     "template_path": _join_xfa_path(current),
                     "field_name": name,
@@ -1154,11 +1167,7 @@ def _extract_xfa_fields(
                     input_type = "identifier"
                 elif _ACCOUNT_NUMBER_LABEL.search(label) and "9" in mask and "A" in mask.upper():
                     input_type = "identifier"
-            identifier_match = _LINE_IDENTIFIER.search(label or "")
-            identifier_kind = "line" if identifier_match else None
-            if identifier_match is None:
-                identifier_match = _BOX_IDENTIFIER.search(label or "")
-                identifier_kind = "box" if identifier_match else None
+            identifier_match, identifier_kind = _primary_field_identifier(label)
             # Acro/XFA option widgets carry their own printed option code as well
             # as the enclosing line number. Preserve that answer identity instead
             # of collapsing every option into one repeated line candidate.

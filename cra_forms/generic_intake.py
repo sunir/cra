@@ -29,7 +29,7 @@ from .db_writes import OCR_LOCK, SQLITE_WRITE_LOCK
 from .geometry import pdf_rect_to_canonical_top_left
 from .pdf_safety import signature_status as _pdf_signature_status
 
-INTAKE_EXTRACTOR_VERSION = "39"
+INTAKE_EXTRACTOR_VERSION = "40"
 PDF_RULE_EXTRACTOR_VERSION = "generic-pdf-directive-paragraph-v11"
 OCR_POLICY = "native_text_plus_bilingual_sparse_page_ocr"
 SIGNATURE_POLICY_VERSION = "pdf-signature-state-v1"

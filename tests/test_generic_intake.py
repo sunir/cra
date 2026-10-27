@@ -18,12 +18,27 @@ from pypdf.errors import PdfReadError
 
 from cra_forms import generic_intake
 from cra_forms.generic_intake import describe_intake, ingest_unclassified_pdf
+from cra_forms.ingest import _primary_field_identifier
 from cra_forms.generic_runtime import (
     fill_intake_document, fill_intake_fields, fill_intake_xfa_fields,
     read_intake_document, read_intake_xfa_fields,
 )
 from cra_forms.intake_coverage import intake_coverage_report
 from cra_forms.schema_validation import validate_contract
+
+
+@pytest.mark.parametrize(("label", "expected"), [
+    ("Amount 2. Co-owners. Calculate your share from line 9369.", ("2", "amount")),
+    ("Montant 2. Copropriétaires. Calculez votre part de la ligne 9369.", ("2", "amount")),
+    ("Line 9369. Net income or loss before adjustments.", ("9369", "line")),
+    ("Case 12. Revenu imposable", ("12", "box")),
+])
+def test_primary_xfa_identifier_prefers_leading_amount_over_referenced_line(
+    label: str, expected: tuple[str, str],
+) -> None:
+    match, kind = _primary_field_identifier(label)
+    assert match is not None
+    assert (match.group(1), kind) == expected
 
 
 def test_image_page_ocr_is_serialized_across_harvest_workers():
@@ -1725,7 +1740,7 @@ def test_language_guess_preserves_bilingual_t4_and_replay_updates_metadata(tmp_p
     )
 
     assert first["detected_language"] == replay["detected_language"] == "bilingual"
-    assert generic_intake.INTAKE_EXTRACTOR_VERSION == "39"
+    assert generic_intake.INTAKE_EXTRACTOR_VERSION == "40"
     with sqlite3.connect(database) as db:
         assert db.execute(
             "SELECT detected_language,source_language,extractor_version FROM intake_documents WHERE sha256=?",
@@ -2276,7 +2291,7 @@ def test_bilingual_pdf_fields_are_localized_from_field_text_without_language_hin
     assert result["detected_language"] == "bilingual"
     assert counts == expected_counts
     assert box14 == (expected_box14_language, "candidate_label_language_cues_v2")
-    assert generic_intake.INTAKE_EXTRACTOR_VERSION == "39"
+    assert generic_intake.INTAKE_EXTRACTOR_VERSION == "40"
     described = describe_intake(database, sha256=result["sha256"])
     contract_schema = json.loads(
         (Path(__file__).parents[1] / "cra_forms/schemas/generic-intake-result.schema.json").read_text()

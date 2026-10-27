@@ -15,7 +15,10 @@ from cra_forms.ingest import ingest_pdf
 from cra_forms.catalog import describe_form
 from cra_forms.runtime import fill_form, read_form
 from cra_forms.xfa_mapping_draft import draft_xfa_mapping_proposal
-from cra_forms.xfa_mapping_review import review_xfa_mapping_proposal
+from cra_forms.xfa_mapping_review import (
+    merge_reviewed_xfa_fragment,
+    review_xfa_mapping_proposal,
+)
 
 ROOT = Path(__file__).parents[1]
 
@@ -52,6 +55,104 @@ def test_review_accepts_date_value_type_for_native_xfa_date_input():
         "value_type": "date",
     }])
     assert fragment["xfa_field_mappings"][0]["value_type"] == "date"
+
+
+def test_review_accepts_numeric_amount_identifier_for_xfa_field():
+    proposal = {
+        "operation": "draft_xfa_mapping_proposal",
+        "status": "review_required",
+        "semantic_mappings_created": False,
+        "source_sha256": "b" * 64,
+        "artifact": {"form_id": "TEST", "edition_id": "TEST-1", "language": "en"},
+        "mappings": [{
+            "template_path": "form1.Page2.CoownerAmount",
+            "input_type": "decimal",
+            "control_type": "numericEdit",
+            "format_picture": "num{zz,zzz,zz9.99}",
+            "accessible_label": "Amount 2. Co-owners. Calculate your share from line 9369.",
+            "pdf_binding_status": "unique_canonical_path_candidate",
+            "pdf_binding_candidates": [{
+                "pdf_field_name": "form1[0].Page2[0].CoownerAmount[0]",
+                "pdf_field_type": "/Tx",
+                "widgets": [{"widget_index": 2}],
+            }],
+            "dataset_match_status": "unique_name_candidate",
+            "access": "open",
+        }],
+    }
+    fragment = review_xfa_mapping_proposal(proposal, "reviewer", [{
+        "template_path": "form1.Page2.CoownerAmount",
+        "decision": "approve",
+        "identifier_kind": "amount",
+        "printed_identifier": "2",
+        "occurrence": 0,
+        "value_type": "decimal",
+    }])
+    assert fragment["xfa_field_mappings"][0]["identifier_kind"] == "amount"
+    assert fragment["xfa_field_mappings"][0]["printed_identifier"] == "2"
+
+
+def test_t776_amount_two_can_be_reviewed_into_the_normalized_catalog(tmp_path):
+    source = json.loads(
+        (ROOT / "data/sources/t1-inputs/t776/source.json")
+        .read_text(encoding="utf-8")
+    )
+    localized = source["languages"]["en"]
+    manifest_path = ROOT / "data/sources/t1-inputs/t776/en/t776-fill-25e.manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["sha256"] = localized["pdf_sha256"]
+    pdf = ROOT / localized["pdf_path"]
+
+    structural_db = tmp_path / "t776-structural.sqlite"
+    intake = ingest_pdf(pdf, manifest, structural_db)
+    proposal = draft_xfa_mapping_proposal(structural_db, intake["sha256"])
+    amount_two = next(
+        item for item in proposal["mappings"]
+        if (item.get("accessible_label") or "").casefold().startswith("amount 2")
+    )
+    assert amount_two["identifier_kind_candidate"] == "amount"
+    assert amount_two["printed_identifier_candidate"] == "2"
+    assert amount_two["pdf_binding_status"] == "unique_canonical_path_candidate"
+
+    decisions = []
+    for candidate in proposal["mappings"]:
+        if candidate["template_path"] == amount_two["template_path"]:
+            decisions.append({
+                "template_path": candidate["template_path"],
+                "decision": "approve",
+                "identifier_kind": "amount",
+                "printed_identifier": "2",
+                "occurrence": 0,
+                "value_type": "decimal",
+                "binding_mode": "acroform_only",
+            })
+        else:
+            decisions.append({
+                "template_path": candidate["template_path"],
+                "decision": "exclude",
+                "rationale": "Outside the focused T776 amount-two normalization regression.",
+            })
+    fragment = review_xfa_mapping_proposal(proposal, "test-reviewer", decisions)
+    reviewed_manifest = merge_reviewed_xfa_fragment(manifest, fragment)
+    normalized_db = tmp_path / "t776-normalized.sqlite"
+    normalized = ingest_pdf(pdf, reviewed_manifest, normalized_db)
+    assert normalized["sha256"] == intake["sha256"]
+    assert normalized["read_ready"] is False
+    assert normalized["fill_ready"] is False
+
+    with sqlite3.connect(normalized_db) as db:
+        field = db.execute(
+            "SELECT s.field_id,s.normalization_status,b.template_path,b.pdf_match_status "
+            "FROM semantic_fields s JOIN field_bindings b USING(field_id) "
+            "WHERE s.form_id='T776' AND s.edition_id='T776-2025' "
+            "AND s.identifier_kind='amount' AND s.printed_identifier='2' AND s.occurrence=0",
+        ).fetchone()
+        assert field is not None
+        assert field[1] == "candidate"
+        assert field[2] == amount_two["template_path"]
+        assert field[3] == "unique_exact_path"
+        assert db.execute("PRAGMA quick_check").fetchone() == ("ok",)
+        assert db.execute("PRAGMA foreign_key_check").fetchall() == []
 
 
 def test_draft_xfa_mapping_proposal_cli_is_review_only_and_schema_valid(tmp_path):

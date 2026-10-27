@@ -11,7 +11,7 @@ _VALUE_TYPES = {
     "boolean", "date", "decimal", "enum", "identifier", "integer",
     "month_day", "multi_enum", "percentage", "text", "year",
 }
-_IDENTIFIER_KINDS = {"field_key", "line", "box", "amount_code"}
+_IDENTIFIER_KINDS = {"field_key", "line", "box", "amount", "amount_code"}
 _TYPE_COMPATIBILITY = {
     "text": {"text", "date", "year", "identifier", "month_day"},
     "date": {"date"},
@@ -92,7 +92,7 @@ def review_xfa_mapping_proposal(
 
         identifier_kind = decision.get("identifier_kind", "field_key")
         if identifier_kind not in _IDENTIFIER_KINDS:
-            raise ValueError("identifier_kind must be field_key, line, box, or amount_code")
+            raise ValueError("identifier_kind must be field_key, line, box, amount, or amount_code")
         value_type = decision.get("value_type")
         if value_type not in _VALUE_TYPES:
             raise ValueError("approved candidate requires a supported reviewed value_type")

@@ -425,6 +425,18 @@ def test_t776_amount_lines_roundtrip_without_a_manifest(
                          and field["value_type_candidate"] == "decimal")
         for identifier in ("8141", "8299")
     }
+    coowner_amount = next(field for field in fields
+                          if field["source_ref"].endswith("P4_Frm_Ln2_sf.P4_Frm_Ln2_inpt"))
+    net_income = next(field for field in fields
+                      if field["source_ref"].endswith(
+                          "P4_Frm_Ln9369_sf.P4_Frm_Ln9369_inpt"))
+    assert coowner_amount["identifier_kind"] == "amount"
+    assert coowner_amount["printed_identifier"] == "2"
+    assert coowner_amount["localization"]["description_candidate"].casefold().startswith(
+        ("amount 2", "montant 2"))
+    assert net_income["identifier_kind"] == "line"
+    assert net_income["printed_identifier"] == "9369"
+    assert coowner_amount["candidate_id"] != net_income["candidate_id"]
     for amount in amounts.values():
         assert amount["localization"]["language"] == language
         assert amount["localization"]["description_candidate"]
@@ -437,6 +449,7 @@ def test_t776_amount_lines_roundtrip_without_a_manifest(
         .read_text(encoding="utf-8")
     )
     candidate_ids = [amount["candidate_id"] for amount in amounts.values()]
+    candidate_ids.append(coowner_amount["candidate_id"])
     blank = subprocess.run(
         [sys.executable, "-m", "cra_forms", "read-intake", "--pdf", str(pdf),
          "--database", str(database), "--template-sha256", digest,
@@ -448,7 +461,7 @@ def test_t776_amount_lines_roundtrip_without_a_manifest(
     assert all(field["value_status"] == "blank" for field in blank_result["fields"])
     assert all(field["evidence"][0]["bbox"] for field in blank_result["fields"])
 
-    values = dict(zip(candidate_ids, ("1234.56", "789.01"), strict=True))
+    values = dict(zip(candidate_ids, ("1234.56", "789.01", "456.78"), strict=True))
     request = tmp_path / f"t776-{language}-fill.json"
     request.write_text(json.dumps({
         "schema_version": "1", "template_sha256": digest,
@@ -554,9 +567,9 @@ def test_t776_bilingual_written_rules_pair_without_executable_logic(
     validate_contract(schema, result)
     assert result["counts"] == {
         "ambiguous_signatures": 1,
-        "english_field_match_candidates": 7,
+        "english_field_match_candidates": 6,
         "english_rule_candidates": 26,
-        "french_field_match_candidates": 7,
+        "french_field_match_candidates": 6,
         "french_rule_candidates": 27,
         "paired_candidates": 4,
         "paired_rules_with_field_candidates_both_languages": 4,
@@ -647,8 +660,13 @@ def test_t776_and_t1032_manifests_load_into_a_bilingual_review_catalog(
             "GROUP BY form_id,normalization_status ORDER BY form_id,normalization_status"
         ).fetchall() == [
             ("T1032", "candidate", 36),
-            ("T776", "candidate", 20),
+            ("T776", "candidate", 32),
         ]
+        assert db.execute(
+            "SELECT printed_identifier FROM semantic_fields "
+            "WHERE form_id='T776' AND identifier_kind='amount' "
+            "ORDER BY printed_identifier"
+        ).fetchall() == [(str(amount),) for amount in range(1, 8)]
         assert db.execute(
             "SELECT s.form_id,l.language,count(*) FROM field_localizations l "
             "JOIN semantic_fields s USING(field_id) "
@@ -656,14 +674,14 @@ def test_t776_and_t1032_manifests_load_into_a_bilingual_review_catalog(
         ).fetchall() == [
             ("T1032", "en", 36),
             ("T1032", "fr", 36),
-            ("T776", "en", 20),
-            ("T776", "fr", 20),
+            ("T776", "en", 32),
+            ("T776", "fr", 32),
         ]
         assert db.execute(
             "SELECT count(*) FROM field_localizations "
             "WHERE localization_status='source_label_candidate' "
             "AND trim(description)<>''"
-        ).fetchone() == (112,)
+        ).fetchone() == (136,)
         assert db.execute(
             "SELECT count(*) FROM semantic_fields "
             "WHERE normalization_status<>'candidate'"

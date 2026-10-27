@@ -35,19 +35,30 @@ bindings, and widget geometry; both bilingual amount cases pass. The T776
 rules pipeline also extracts 26 English and 27 French written-rule
 candidates and proposes four bilingual pairs with field candidates on both
 sides; pairs and field relations remain review-required, text-only, and
-unresolved. The supporting-intake suite now has 11 cases. Opt-in PDF.js checks
-confirm all seven T1032 values and both T776 amounts are visible in both
-language editions (4 renderer cases with
-`CRA_PDFJS_RENDER=1`).
+unresolved. The supporting-intake suite passes all 11 cases. Opt-in PDF.js
+checks confirm all seven T1032 values and all three T776 values are visible in
+both language editions (4 renderer cases with `CRA_PDFJS_RENDER=1`).
+
+A T776 label exposed an identifier collision: the co-owner field is “Amount 2”
+but its instructions mention line 9369. Intake extractor v40 now prioritizes
+leading Amount/Montant plus a number over referenced lines, preserving this as
+`amount:2` and the separate net-income field as `line:9369`. The T776 normalized
+catalog now has 32 field candidates per language, including amount rows 1–7
+(previously 20); all remain candidates until reviewed. The review and manifest
+ingestion stages accept numeric amount identifiers. An end-to-end review test
+adds the no-bind co-owner amount as an `acroform_only` mapping to the normalized
+catalog while keeping whole-form read/fill readiness false. The generic intake
+suite passes 60 tests (2 skipped). The mapping-review suite passes all 17 cases.
 
 The v14 offline CRA-index replay completed all 2,534 form-language entries.
 Its final report at `build/cra-index-intake-v14-refresh-2026-10-27.json` passes
 the harvest-result schema and records 2,480 PDF intakes, 54 terminal no-PDF
 outcomes, zero pending refreshes, and zero deferred unpinned entries. The
 low-priority v15 offline replay is running as process 265850. Its SQLite
-state currently shows 540 of 2,480 PDF intakes refreshed to static extractor
-v15, with 1,940 still on v14 and all 54 no-PDF outcomes unchanged. The final
-report has not yet been written.
+state shows 1,135 of 2,480 PDF intakes refreshed to static extractor v15, with
+1,345 still on v14 and all 54 no-PDF outcomes unchanged. The replay uses
+extractor v39; a separate corpus replay will be needed after it completes to
+apply intake extractor v40. The final report has not yet been written.
 
 ### 2026-10-27: round-trip a T1032 field slice in English and French
 
