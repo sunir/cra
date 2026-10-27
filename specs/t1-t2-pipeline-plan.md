@@ -2,8 +2,8 @@
 
 ### 2026-10-27: roundtrip T776 mixed values, including named radio options
 
-Added bilingual generic-CLI roundtrips for the T776 taxpayer name, first
-rental-property address, and fiscal-period start date. The test discovers
+Added bilingual generic-CLI roundtrips for the T776 taxpayer name, all three
+rental-property address rows, and fiscal-period start date. The test discovers
 these through the SQLite intake candidates, checks localized labels, value
 types and bounding boxes, validates blank and filled read results against the
 runtime schema, then reads back values after writing. The English and French

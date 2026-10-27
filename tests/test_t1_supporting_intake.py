@@ -714,10 +714,16 @@ def test_t776_mixed_value_fields_roundtrip(
     selected = {
         "name": next(f for f in fields if f["value_type_candidate"] == "text"
                       and f["source_ref"].endswith("P1_Frm_Ln1_Grp1_inpt")),
-        "rental_address": next(f for f in fields if f["value_type_candidate"] == "text"
-                                and ("rental properties. row 1" if language == "en"
-                                     else "immeubles de location. rangée 1")
-                                in f["localization"]["description_candidate"].casefold()),
+        **{
+            f"rental_address_{row}": next(
+                f for f in fields
+                if f["value_type_candidate"] == "text"
+                and (f"rental properties. row {row}" if language == "en"
+                     else f"immeubles de location. rangée {row}")
+                in f["localization"]["description_candidate"].casefold()
+            )
+            for row in (1, 2, 3)
+        },
         "period_start": next(f for f in fields if f["value_type_candidate"] == "date"
                              and f["source_ref"].endswith(
                                  "P1_Frm_Ln3_Grp2_inpt1" if language == "en"
@@ -731,7 +737,8 @@ def test_t776_mixed_value_fields_roundtrip(
                                    "P1_Frm_Ln3_Grp2_op.No" if language == "en"
                                    else "P1_Frm_Ln3_Grp2_rdb.Non")),
     }
-    expected_types = {"name": "text", "rental_address": "text",
+    expected_types = {"name": "text", "rental_address_1": "text",
+                      "rental_address_2": "text", "rental_address_3": "text",
                       "period_start": "date", "final_year_yes": "boolean",
                       "final_year_no": "boolean"}
     assert {key: field["value_type_candidate"] for key, field in selected.items()} == expected_types
@@ -767,7 +774,9 @@ def test_t776_mixed_value_fields_roundtrip(
     assert all(item["value_status"] == "blank" for item in blank_result["fields"])
     values = {
         selected["name"]["candidate_id"]: "Taylor Example",
-        selected["rental_address"]["candidate_id"]: "123 Test Street, Ottawa ON",
+        selected["rental_address_1"]["candidate_id"]: "123 First Street, Ottawa ON",
+        selected["rental_address_2"]["candidate_id"]: "456 Second Street, Ottawa ON",
+        selected["rental_address_3"]["candidate_id"]: "789 Third Street, Ottawa ON",
         selected["period_start"]["candidate_id"]: "2025-01-01",
         selected["final_year_yes"]["candidate_id"]: "true",
         selected["final_year_no"]["candidate_id"]: "false",
