@@ -92,17 +92,18 @@ def test_employer_summary_pdfs_enter_the_generic_intake_pipeline(
         assert db.execute("PRAGMA foreign_key_check").fetchall() == []
 
 
+@pytest.mark.parametrize("form_id", ("T4SUM", "T4ASUM", "T5SUM"))
 @pytest.mark.parametrize("language", ("en", "fr"))
-def test_t4sum_employment_income_reads_fills_and_reads_back(
-    tmp_path: Path, language: str,
+def test_employer_summary_amount_reads_fills_and_reads_back(
+    tmp_path: Path, form_id: str, language: str,
 ) -> None:
     source = json.loads(
-        (ROOT / "data/sources/t1-inputs/t4sum/source.json")
+        (ROOT / f"data/sources/t1-inputs/{form_id.lower()}/source.json")
         .read_text(encoding="utf-8")
     )
     localized = source["languages"][language]
     pdf_path = ROOT / localized["pdf_path"]
-    database = tmp_path / f"t4sum-{language}.sqlite"
+    database = tmp_path / f"{form_id.lower()}-{language}.sqlite"
     intake = subprocess.run(
         [sys.executable, "-m", "cra_forms", "intake-pdf", "--pdf", str(pdf_path),
          "--database", str(database), "--form-id", source["form_id"], "--title",
@@ -111,15 +112,16 @@ def test_t4sum_employment_income_reads_fills_and_reads_back(
         check=True, capture_output=True, text=True, cwd=ROOT,
     )
     assert json.loads(intake.stdout)["sha256"] == localized["pdf_sha256"]
+    line_number = {"T4SUM": "14", "T4ASUM": "048", "T5SUM": "10"}[form_id]
     with sqlite3.connect(database) as db:
-        line14_rows = db.execute(
+        line_rows = db.execute(
             "SELECT candidate_id FROM intake_field_candidates "
-            "WHERE sha256=? AND identifier_kind='line' AND printed_identifier='14' "
+            "WHERE sha256=? AND identifier_kind='line' AND printed_identifier=? "
             "AND value_type_candidate='decimal'",
-            (localized["pdf_sha256"],),
+            (localized["pdf_sha256"], line_number),
         ).fetchall()
-    assert len(line14_rows) == 1
-    line14_candidate = line14_rows[0][0]
+    assert len(line_rows) == 1
+    line_candidate = line_rows[0][0]
     runtime_schema = json.loads(
         (ROOT / "cra_forms/schemas/generic-intake-runtime-result.schema.json")
         .read_text(encoding="utf-8")
@@ -128,23 +130,28 @@ def test_t4sum_employment_income_reads_fills_and_reads_back(
     blank = subprocess.run(
         [sys.executable, "-m", "cra_forms", "read-intake", "--pdf", str(pdf_path),
          "--database", str(database), "--template-sha256", localized["pdf_sha256"],
-         "--field", line14_candidate],
+         "--field", line_candidate],
         check=True, capture_output=True, text=True, cwd=ROOT,
     )
     blank_result = json.loads(blank.stdout)
     validate_contract(runtime_schema, blank_result)
     blank_field = blank_result["fields"][0]
-    assert blank_field["printed_identifier_candidate"] == "14"
+    assert blank_field["printed_identifier_candidate"] == line_number
+    assert blank_field["value_type_candidate"] == "decimal"
     assert blank_field["value_status"] == "blank"
+    assert blank_field["description_candidate"]
     assert blank_field["evidence"][0]["bbox"]
     assert blank_field["language"] == language
+    assert blank_field["value_source_method"] == (
+        "native_pdf_value_v1" if form_id == "T4ASUM" else "xfa_dataset_value_v1"
+    )
 
-    request = tmp_path / f"t4sum-{language}-fill.json"
+    request = tmp_path / f"{form_id.lower()}-{language}-fill.json"
     request.write_text(json.dumps({
         "schema_version": "1", "template_sha256": localized["pdf_sha256"],
-        "values": {line14_candidate: "1234.56"},
+        "values": {line_candidate: "1234.56"},
     }), encoding="utf-8")
-    output_pdf = tmp_path / f"t4sum-{language}-filled.pdf"
+    output_pdf = tmp_path / f"{form_id.lower()}-{language}-filled.pdf"
     filled = subprocess.run(
         [sys.executable, "-m", "cra_forms", "fill-intake", "--pdf", str(pdf_path),
          "--database", str(database), "--request", str(request), "--output", str(output_pdf)],
@@ -158,7 +165,7 @@ def test_t4sum_employment_income_reads_fills_and_reads_back(
     readback = subprocess.run(
         [sys.executable, "-m", "cra_forms", "read-intake", "--pdf", str(output_pdf),
          "--database", str(database), "--template-sha256", localized["pdf_sha256"],
-         "--field", line14_candidate],
+         "--field", line_candidate],
         check=True, capture_output=True, text=True, cwd=ROOT,
     )
     observed = json.loads(readback.stdout)
