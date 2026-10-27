@@ -47,13 +47,64 @@ def test_local_pdf_roundtrip_script_runs_t1_intake_fill_and_independent_readback
     artifacts = {key: pathlib.Path(value) for key, value in report["artifacts"].items()}
     assert all(path.is_file() for path in artifacts.values())
     intake = json.loads(artifacts["intake.json"].read_text(encoding="utf-8"))
-    assert intake["source_language"] == language
+    # Language is not provided to this manifest-free intake path; localization
+    # cues are attached to individual candidates instead.
+    assert intake["source_language"] is None
 
     readback = json.loads(artifacts["readback.json"].read_text(encoding="utf-8"))
     assert {
         field["candidate_id"]: field["value"] for field in readback["fields"]
     } == {"xfa:00001": "Codex", "xfa:00007": province_value, "xfa:00044": "1234.56"}
 
+    with sqlite3.connect(artifacts["intake.sqlite"]) as database:
+        assert database.execute("PRAGMA quick_check").fetchone()[0] == "ok"
+        assert database.execute("PRAGMA foreign_key_check").fetchall() == []
+
+
+@pytest.mark.parametrize(
+    "language,suffix,value,expected_label",
+    [
+        ("en", "e", "Synthetic T183 Name", "First Name"),
+        ("fr", "f", "Nom T183 Synthétique", "Prénom"),
+    ],
+)
+def test_local_pdf_roundtrip_script_runs_bilingual_manifest_free_t183(
+    tmp_path, language, suffix, value, expected_label,
+):
+    pdf = ROOT / f"tests/fixtures/t183/t183-fill-25{suffix}.pdf"
+    values_path = tmp_path / "values.json"
+    values_path.write_text(json.dumps({"values": {"xfa:00003": value}}), encoding="utf-8")
+    manual_output = tmp_path / "manual-test"
+    result = subprocess.run(
+        ["bash", str(ROOT / "tools/roundtrip-local-pdf.sh"), str(pdf), str(values_path)],
+        cwd=ROOT,
+        env={**os.environ, "CRA_FORMS_MANUAL_TEST_DIR": str(manual_output)},
+        capture_output=True, text=True, check=False, timeout=300,
+    )
+
+    assert result.returncode == 0, result.stderr
+    report = json.loads(result.stdout)
+    assert report["status"] == "complete"
+    assert report["candidate_count"] == 1
+    assert report["template_sha256"] == hashlib.sha256(pdf.read_bytes()).hexdigest()
+    assert report["semantic_mapping_status"] == "review_required"
+    assert report["tax_validation_status"] == "not_implemented"
+    artifacts = {key: pathlib.Path(path) for key, path in report["artifacts"].items()}
+    intake = json.loads(artifacts["intake.json"].read_text(encoding="utf-8"))
+    # This manifest-free path does not assign a document language; each field
+    # candidate carries its own language cue.
+    assert intake["source_language"] is None
+    description = json.loads(artifacts["description.json"].read_text(encoding="utf-8"))
+    candidate = next(
+        item for item in description["documents"][0]["field_candidates"]
+        if item["candidate_id"] == "xfa:00003"
+    )
+    assert expected_label in candidate["localization"]["description_candidate"]
+    readback = json.loads(artifacts["readback.json"].read_text(encoding="utf-8"))
+    filled = next(item for item in readback["fields"] if item["candidate_id"] == "xfa:00003")
+    assert filled["value"] == value
+    assert filled["value_status"] == "present"
+    assert filled["language"] == language
     with sqlite3.connect(artifacts["intake.sqlite"]) as database:
         assert database.execute("PRAGMA quick_check").fetchone()[0] == "ok"
         assert database.execute("PRAGMA foreign_key_check").fetchall() == []
