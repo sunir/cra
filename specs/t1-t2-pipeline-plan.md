@@ -8382,6 +8382,12 @@ cases). It roundtrips the selected T3 fields, transfers box 32 to line 12010,
 and keeps the guide's box 32/50 inputs to line 12000 distinct from box 39/51
 inputs to line 40425; no dividend arithmetic is executed.
 
+The bilingual Federal Worksheet CLI gate passes
+(`tests/test_t1_federal_worksheet.py::test_federal_worksheet_complete_scoped_contract_through_cli`;
+2 cases): all 226 mapped fields have descriptions and widget geometry, all 195
+writable values roundtrip, and 31 read-only values are preserved. It also
+rejects a read-only write before creating an output PDF.
+
 ### 2026-10-27: accelerate raster answer-cell discovery
 
 `_raster_cells` previously inspected each grayscale pixel in Python once by
