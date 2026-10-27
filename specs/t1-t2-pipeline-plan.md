@@ -55,8 +55,9 @@ Its final report at `build/cra-index-intake-v14-refresh-2026-10-27.json` passes
 the harvest-result schema and records 2,480 PDF intakes, 54 terminal no-PDF
 outcomes, zero pending refreshes, and zero deferred unpinned entries. The
 low-priority v15 offline replay is running as process 265850. Its SQLite
-state shows 1,135 of 2,480 PDF intakes refreshed to static extractor v15, with
-1,345 still on v14 and all 54 no-PDF outcomes unchanged. The replay uses
+as-of-20:30-UTC SQLite snapshot shows 1,152 of 2,480 PDF intakes refreshed
+to static extractor v15, with 1,328 still on v14 and all 54 no-PDF outcomes
+unchanged. The replay uses
 extractor v39; a separate corpus replay will be needed after it completes to
 apply intake extractor v40. The final report has not yet been written.
 
