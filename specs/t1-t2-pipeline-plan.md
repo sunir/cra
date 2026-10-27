@@ -8475,3 +8475,8 @@ The current public CLI runtime module passes again (16 tests). Its bilingual
 T1 and T2 main-return cases exercise ingest, contract description, blank read,
 full mapped writable-slice fill, populated read, and schema validation without
 using the corpus replay database.
+
+The bilingual T4FHSA package path also passes again (2 cases): it reads the
+caller-selected Box 18 value, routes it into T1 Schedule 15, generates the
+return package, and verifies the generated PDFs by readback without deriving
+contribution totals.
