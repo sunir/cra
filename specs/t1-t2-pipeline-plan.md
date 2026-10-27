@@ -8300,3 +8300,16 @@ candidates for each T1 language; T2 contains 382 structural field candidates
 and 39 English / 38 French PDF rule-text candidates. The rules remain
 `text_only`, and the fields remain review candidates rather than approved
 semantic mappings.
+
+### 2026-10-27: reverify bilingual T1/T2 return and package slices
+
+The public CLI complete-writable-slice tests pass again for both returns
+(`tests/test_cli_runtime.py::test_t1_complete_writable_slice_through_cli` and
+`test_t2_complete_writable_slice_through_cli`; 4 language cases). They roundtrip
+256 T1 writable fields and 317 T2 writable fields per language. Package tests
+also pass for T1 plus Schedule 3 and T2 plus Schedule 1
+(`tests/test_package_fill.py::test_t1_package_generates_return_and_schedule3_output`
+and `test_t2_package_generates_return_and_all_schedule1_tax_fields`; 4 language
+cases). Those cases produce the requested PDFs and verify readback of the
+supplied values. The tests confirm these mapped slices and package paths; they
+do not establish full-return field coverage or calculate tax.
