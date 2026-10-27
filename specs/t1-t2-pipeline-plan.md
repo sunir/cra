@@ -1,5 +1,17 @@
 # T1/T2 inputs, outputs, and form-normalization pipeline
 
+### 2026-10-27: distinguish repeated T776 expense columns by PDF binding
+
+Extended the bilingual T776 read/fill/readback test to include all three
+line 8710 values: total interest and bank charges, personal portion, and
+short-term-rental portion. These share the printed line number, so the test
+selects them through their distinct native XFA paths and asserts that all
+three retain localized labels, decimal typing, widget geometry, and
+review-required status. The seven-field slice now also checks that separate
+same-line controls fill and read back independently in English and French;
+the focused test passes in both languages (2 cases). This remains a selected
+field slice, not whole-form readiness or rental expense calculation.
+
 ### 2026-10-27: roundtrip T776 net-income line 9369
 
 Extended the bilingual T776 field-slice test from three to four discovered

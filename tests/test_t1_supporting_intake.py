@@ -563,6 +563,15 @@ def test_t776_amount_lines_roundtrip_without_a_manifest(
                          and field["value_type_candidate"] == "decimal")
         for identifier in ("8141", "8299")
     }
+    # Line 8710 is printed three times as separate total, personal, and
+    # short-term-rental values. The native XFA path, rather than the printed
+    # line number, is what distinguishes these independently fillable inputs.
+    interest_columns = {
+        column: next(field for field in fields
+                     if field["source_ref"].endswith(
+                         f"P4_Frm_Ln8710_sf.P4_Frm_Ln8710_inpt{column}"))
+        for column in (1, 2, 3)
+    }
     coowner_amount = next(field for field in fields
                           if field["source_ref"].endswith("P4_Frm_Ln2_sf.P4_Frm_Ln2_inpt"))
     net_income = next(field for field in fields
@@ -591,7 +600,16 @@ def test_t776_amount_lines_roundtrip_without_a_manifest(
         .read_text(encoding="utf-8")
     )
     candidate_ids = [amount["candidate_id"] for amount in amounts.values()]
+    candidate_ids.extend(field["candidate_id"] for field in interest_columns.values())
     candidate_ids.extend((coowner_amount["candidate_id"], net_income["candidate_id"]))
+    assert len(set(candidate_ids)) == 7
+    assert all(field["identifier_kind"] == "line"
+               and field["printed_identifier"] == "8710"
+               and field["value_type_candidate"] == "decimal"
+               and field["localization"]["language"] == language
+               and field["widget_candidates"][0]["display_bbox"]
+               and field["review_status"] == "review_required"
+               for field in interest_columns.values())
     blank = subprocess.run(
         [sys.executable, "-m", "cra_forms", "read-intake", "--pdf", str(pdf),
          "--database", str(database), "--template-sha256", digest,
@@ -604,7 +622,9 @@ def test_t776_amount_lines_roundtrip_without_a_manifest(
     assert all(field["evidence"][0]["bbox"] for field in blank_result["fields"])
 
     values = dict(zip(
-        candidate_ids, ("1234.56", "789.01", "456.78", "321.09"), strict=True,
+        candidate_ids,
+        ("1234.56", "789.01", "111.11", "222.22", "333.33", "456.78", "321.09"),
+        strict=True,
     ))
     request = tmp_path / f"t776-{language}-fill.json"
     request.write_text(json.dumps({
