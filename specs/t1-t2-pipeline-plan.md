@@ -30,11 +30,14 @@ also checks the complete candidate inventory, identity, source pension lines
 SQLite integrity. A bilingual end-to-end test now reads, fills, and reads back
 T776 lines 8141 (gross rents) and 8299 (total expenses) from the pinned
 English and French editions using only the intake database and discovered
-candidate IDs. It checks the localized
-description, value type, native field binding, and widget geometry. Both
-T776 cases pass, and the supporting-intake suite passes all 10 cases. Opt-in
-PDF.js checks confirm all seven T1032 values and both T776 amounts are visible
-in both language editions (4 renderer cases with
+candidate IDs. It checks localized descriptions, value types, native field
+bindings, and widget geometry; both bilingual amount cases pass. The T776
+rules pipeline also extracts 26 English and 27 French written-rule
+candidates and proposes four bilingual pairs with field candidates on both
+sides; pairs and field relations remain review-required, text-only, and
+unresolved. The supporting-intake suite now has 11 cases. Opt-in PDF.js checks
+confirm all seven T1032 values and both T776 amounts are visible in both
+language editions (4 renderer cases with
 `CRA_PDFJS_RENDER=1`).
 
 The v14 offline CRA-index replay completed all 2,534 form-language entries.

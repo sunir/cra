@@ -505,6 +505,85 @@ def test_t776_amount_lines_roundtrip_without_a_manifest(
         assert db.execute("PRAGMA foreign_key_check").fetchall() == []
 
 
+def test_t776_bilingual_written_rules_pair_without_executable_logic(
+    tmp_path: Path,
+) -> None:
+    source = json.loads(
+        (ROOT / "data/sources/t1-inputs/t776/source.json")
+        .read_text(encoding="utf-8")
+    )
+    database = tmp_path / "t776-bilingual-rules.sqlite"
+    hashes = {}
+    rule_counts = {"en": 26, "fr": 27}
+    for language in ("en", "fr"):
+        localized = source["languages"][language]
+        pdf = ROOT / localized["pdf_path"]
+        digest = hashlib.sha256(pdf.read_bytes()).hexdigest()
+        assert digest == localized["pdf_sha256"]
+        intake = subprocess.run(
+            [sys.executable, "-m", "cra_forms", "intake-pdf", "--pdf", str(pdf),
+             "--database", str(database), "--form-id", "T776", "--language", language],
+            cwd=ROOT, capture_output=True, text=True, check=True,
+        )
+        hashes[language] = json.loads(intake.stdout)["sha256"]
+        assert hashes[language] == digest
+        described = subprocess.run(
+            [sys.executable, "-m", "cra_forms", "describe-intake", "--database",
+             str(database), "--sha256", digest],
+            cwd=ROOT, capture_output=True, text=True, check=True,
+        )
+        document = json.loads(described.stdout)["documents"][0]
+        assert len(document["pdf_rule_candidates"]) == rule_counts[language]
+        assert all(rule["language"] == language
+                   and rule["review_status"] == "review_required"
+                   and rule["logic_status"] == "text_only"
+                   and rule["source_spans"]
+                   for rule in document["pdf_rule_candidates"])
+
+    paired = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "suggest-bilingual-pdf-rule-pairs",
+         "--english-sha256", hashes["en"], "--french-sha256", hashes["fr"],
+         "--database", str(database)],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    result = json.loads(paired.stdout)
+    schema = json.loads(
+        (ROOT / "cra_forms/schemas/bilingual-pdf-rule-pairs.schema.json")
+        .read_text(encoding="utf-8")
+    )
+    validate_contract(schema, result)
+    assert result["counts"] == {
+        "ambiguous_signatures": 1,
+        "english_field_match_candidates": 7,
+        "english_rule_candidates": 26,
+        "french_field_match_candidates": 7,
+        "french_rule_candidates": 27,
+        "paired_candidates": 4,
+        "paired_rules_with_field_candidates_both_languages": 4,
+        "unpaired_english_candidates": 22,
+        "unpaired_french_candidates": 23,
+    }
+    assert all(pair["review_status"] == "review_required"
+               and pair["logic_status"] == "text_only"
+               and pair["semantic_equivalence"] is False
+               and pair["english"]["source_spans"]
+               and pair["french"]["source_spans"]
+               for pair in result["pairs"])
+    assert all(match["target_status"] == "unresolved"
+               for pair in result["pairs"]
+               for rule in (pair["english"], pair["french"])
+               for reference in rule["printed_reference_candidates"]
+               for match in reference["field_match_candidates"])
+    with sqlite3.connect(database) as db:
+        assert db.execute(
+            "SELECT count(*) FROM intake_bilingual_pdf_rule_pairs_v2 "
+            "WHERE english_sha256=? AND french_sha256=?",
+            (hashes["en"], hashes["fr"]),
+        ).fetchone()[0] == 4
+        assert db.execute("PRAGMA quick_check").fetchone() == ("ok",)
+        assert db.execute("PRAGMA foreign_key_check").fetchall() == []
+
+
 def test_t776_and_t1032_manifests_load_into_a_bilingual_review_catalog(
     tmp_path: Path,
 ) -> None:
