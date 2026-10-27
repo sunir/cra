@@ -26,6 +26,11 @@ schema-validated report will be retained at
 fixture end to end: it persisted all six cells to SQLite as unwritable
 review-required candidates. The catalog refresh has reached 126 of 2,534
 entries so far, with no failures reported.
+An isolated deskew experiment on the French scan increased detection from 82
+to 107 cells at a correction near -0.3 degrees, but it still missed part of
+the grid. Brute-force angle search is not integrated because repeating many
+full-page renders per scanned form would make corpus intake too costly; a
+cheaper skew estimator or line-geometry method is still needed.
 
 ### 2026-10-27: verify real bilingual T1 OCR and retry the locked index entry
 
