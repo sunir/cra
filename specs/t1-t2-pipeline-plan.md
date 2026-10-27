@@ -8339,6 +8339,11 @@ The bilingual Ontario package test also passes
 (`test_t1_package_generates_ontario_return_and_provincial_schedule`; 2 cases),
 using the crawled T1 package evidence to authorize a 5006-C output beside the
 5006-R return and checking readback from both generated PDFs.
+The ON(S2) package transfer also passes in both languages
+(`tests/test_t1_ontario_schedule2.py::test_ontario_schedule2_roundtrips_and_transfers_to_on428`;
+2 cases): it reads the completed Schedule 2, copies line 11 to ON428 line
+58640 through sourced dependency evidence, and verifies both generated schedule
+and return readbacks without running the written calculation rules.
 Repeated code/amount rows also pass through the package path in both languages
 (`test_package_fill_resolves_t4_box42_inside_a_repeating_code_amount_row` and
 `test_package_fill_resolves_t4a_box034_inside_a_repeating_code_amount_row`):
