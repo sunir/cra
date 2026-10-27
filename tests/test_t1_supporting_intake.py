@@ -689,6 +689,106 @@ def test_t776_amount_lines_roundtrip_without_a_manifest(
         assert db.execute("PRAGMA foreign_key_check").fetchall() == []
 
 
+@pytest.mark.parametrize(("language", "filename"), [
+    ("en", "t776-fill-25e.pdf"),
+    ("fr", "t776-fill-25f.pdf"),
+])
+def test_t776_non_money_fields_roundtrip_and_radio_stays_unresolved(
+    tmp_path: Path, language: str, filename: str,
+) -> None:
+    """Exercise distinct non-money XFA types through generic intake and I/O."""
+    pdf = ROOT / "data/sources/t1-inputs/t776" / language / filename
+    database = tmp_path / f"t776-mixed-{language}.sqlite"
+    intake = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "intake-pdf", "--pdf", str(pdf),
+         "--database", str(database), "--form-id", "T776", "--language", language],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    digest = json.loads(intake.stdout)["sha256"]
+    described = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "describe-intake", "--database",
+         str(database), "--sha256", digest],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    fields = json.loads(described.stdout)["documents"][0]["field_candidates"]
+    selected = {
+        "name": next(f for f in fields if f["value_type_candidate"] == "text"
+                      and f["source_ref"].endswith("P1_Frm_Ln1_Grp1_inpt")),
+        "rental_address": next(f for f in fields if f["value_type_candidate"] == "text"
+                                and ("rental properties. row 1" if language == "en"
+                                     else "immeubles de location. rangée 1")
+                                in f["localization"]["description_candidate"].casefold()),
+        "period_start": next(f for f in fields if f["value_type_candidate"] == "date"
+                             and f["source_ref"].endswith(
+                                 "P1_Frm_Ln3_Grp2_inpt1" if language == "en"
+                                 else "P1_Frm_Ln3_Grp1_grp_inpt")),
+    }
+    expected_types = {"name": "text", "rental_address": "text",
+                      "period_start": "date"}
+    assert {key: field["value_type_candidate"] for key, field in selected.items()} == expected_types
+    assert all(field["localization"]["language"] == language
+               and field["localization"]["description_candidate"]
+               and len(field["native_pdf_field_candidates"]) == 1
+               and field["widget_candidates"][0]["display_bbox"]
+               and field["review_status"] == "review_required"
+               for field in selected.values())
+    # The bilingual final-year radio control is recognized, but its native
+    # widget path is ambiguous and must not be offered as a writable input.
+    final_year_radio = next(field for field in fields
+                            if field["value_type_candidate"] == "boolean"
+                            and field["source_ref"].endswith(
+                                "P1_Frm_Ln3_Grp2_op.Yes" if language == "en"
+                                else "P1_Frm_Ln3_Grp2_rdb.Oui"))
+    assert final_year_radio["pdf_binding_status"] in {
+        "multiple_widgets_for_native_path", "no_exact_native_field_path_candidate",
+    }
+    assert final_year_radio["review_status"] == "review_required"
+    assert not final_year_radio["native_pdf_field_candidates"]
+
+    candidate_ids = [field["candidate_id"] for field in selected.values()]
+    blank = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "read-intake", "--pdf", str(pdf),
+         "--database", str(database), "--template-sha256", digest,
+         *(arg for candidate_id in candidate_ids for arg in ("--field", candidate_id))],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    runtime_schema = json.loads(
+        (ROOT / "cra_forms/schemas/generic-intake-runtime-result.schema.json")
+        .read_text(encoding="utf-8")
+    )
+    blank_result = json.loads(blank.stdout)
+    validate_contract(runtime_schema, blank_result)
+    assert all(item["value_status"] == "blank" for item in blank_result["fields"])
+    values = {
+        selected["name"]["candidate_id"]: "Taylor Example",
+        selected["rental_address"]["candidate_id"]: "123 Test Street, Ottawa ON",
+        selected["period_start"]["candidate_id"]: "2025-01-01",
+    }
+    request = tmp_path / f"t776-mixed-{language}-fill.json"
+    request.write_text(json.dumps({
+        "schema_version": "1", "template_sha256": digest, "values": values,
+    }), encoding="utf-8")
+    output = tmp_path / f"t776-mixed-{language}-filled.pdf"
+    subprocess.run(
+        [sys.executable, "-m", "cra_forms", "fill-intake", "--pdf", str(pdf),
+         "--database", str(database), "--request", str(request), "--output", str(output)],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    readback = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "read-intake", "--pdf", str(output),
+         "--database", str(database), "--template-sha256", digest,
+         *(arg for candidate_id in candidate_ids for arg in ("--field", candidate_id))],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    result = json.loads(readback.stdout)
+    validate_contract(runtime_schema, result)
+    assert {field["candidate_id"]: field["value"] for field in result["fields"]} == values
+    assert all(field["value_status"] == "present" for field in result["fields"])
+    with sqlite3.connect(database) as db:
+        assert db.execute("PRAGMA quick_check").fetchone() == ("ok",)
+        assert db.execute("PRAGMA foreign_key_check").fetchall() == []
+
+
 def test_t776_bilingual_written_rules_pair_without_executable_logic(
     tmp_path: Path,
 ) -> None:

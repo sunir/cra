@@ -1,5 +1,19 @@
 # T1/T2 inputs, outputs, and form-normalization pipeline
 
+### 2026-10-27: roundtrip T776 text and date fields
+
+Added bilingual generic-CLI roundtrips for the T776 taxpayer name, first
+rental-property address, and fiscal-period start date. The test discovers
+these through the SQLite intake candidates, checks localized labels, value
+types and bounding boxes, validates blank and filled read results against the
+runtime schema, then reads back values after writing. The English and French
+PDFs use different XFA paths for the same date and property-address concepts;
+the test captures those differences without assuming one shared path. It also
+checks the final-year radio option remains unresolved because its XFA leaf has
+no exact native widget binding, rather than treating the recognized label as
+a writable control. Both language cases pass. No whole-form readiness is
+implied.
+
 ### 2026-10-27: distinguish repeated T776 expense columns by PDF binding
 
 Extended the bilingual T776 read/fill/readback test to include all 39 expense
