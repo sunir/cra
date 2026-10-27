@@ -8322,3 +8322,9 @@ The T1 package input path also passes
 it reads a selected value from a supporting T4 PDF, copies it along the sourced
 T4 box 14 → T1 line 10100 relationship, and verifies the generated return by
 readback. This exercises an input-to-output transfer without slip aggregation.
+Repeated code/amount rows also pass through the package path in both languages
+(`test_package_fill_resolves_t4_box42_inside_a_repeating_code_amount_row` and
+`test_package_fill_resolves_t4a_box034_inside_a_repeating_code_amount_row`):
+the runner checks the row's box code before transferring its amount to T1 lines
+10120 and 20600, then verifies source and return readbacks. A mismatched T4A
+box code is rejected before an output PDF is created.
