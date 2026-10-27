@@ -8484,3 +8484,8 @@ contribution totals.
 The bilingual T4RSP package input path passes again (2 cases): selected boxes
 are read as separate sourced inputs to the T1 package, with no implicit
 aggregation across slips; generated return outputs are verified by readback.
+
+The T5 Box 30 → Federal Worksheet → T1 return transfer passes again in both
+languages (2 cases). It reads the selected slip value, carries the supplied
+worksheet result into the return, and verifies all generated document values
+by readback without executing worksheet arithmetic.
