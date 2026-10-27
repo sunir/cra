@@ -79,3 +79,9 @@ For the full command list, run:
 ```sh
 uv run --active python -m cra_forms --help
 ```
+
+## License
+
+The CRA Forms software and project documentation are available under the
+Apache License 2.0; see [LICENSE](LICENSE). Official CRA forms and other source
+documents retain their own terms and are not relicensed by this project.
