@@ -995,6 +995,106 @@ def test_real_t5007_page_auto_selects_fillable_pdf_and_replays_offline(
         assert db.execute("PRAGMA foreign_key_check").fetchall() == []
 
 
+@pytest.mark.parametrize("language", ("en", "fr"))
+def test_t4sum_cra_page_auto_selects_fillable_pdf_and_replays_offline(
+    tmp_path, monkeypatch, capsys, language,
+):
+    """A pinned official T4SUM page drives PDF selection and raw intake."""
+    for key in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GOOGLE_API_KEY"):
+        monkeypatch.delenv(key, raising=False)
+    source = json.loads(
+        (ROOT / "data/sources/t1-inputs/t4sum/source.json")
+        .read_text(encoding="utf-8")
+    )
+    localized = source["languages"][language]
+    landing_path = ROOT / localized["landing_snapshot_path"]
+    pdf_path = ROOT / localized["pdf_path"]
+    landing_hash = hashlib.sha256(landing_path.read_bytes()).hexdigest()
+    pdf_hash = hashlib.sha256(pdf_path.read_bytes()).hexdigest()
+    assert landing_hash == localized["landing_sha256"]
+    assert pdf_hash == localized["pdf_sha256"]
+
+    def cached_fixture(source_path: Path, directory: Path, digest: str, suffix: str):
+        assert hashlib.sha256(source_path.read_bytes()).hexdigest() == digest
+        cached = directory / f"{digest}{suffix}"
+        cached.parent.mkdir(parents=True, exist_ok=True)
+        cached.write_bytes(source_path.read_bytes())
+        return cached, digest
+
+    monkeypatch.setattr(
+        module, "fetch_html",
+        lambda _url, directory, **_kwargs: cached_fixture(
+            landing_path, Path(directory), landing_hash, ".html",
+        ),
+    )
+
+    def fetch_pdf(url, directory, **_kwargs):
+        assert url == localized["pdf_url"]
+        return cached_fixture(pdf_path, Path(directory), pdf_hash, ".pdf")
+
+    monkeypatch.setattr(module, "fetch_pdf", fetch_pdf)
+    database = tmp_path / f"t4sum-page-{language}.sqlite"
+    artifact_dir = tmp_path / f"t4sum-artifacts-{language}"
+    arguments = [
+        "cra-forms", "intake-cra-page", "--url", localized["landing_url"],
+        "--database", str(database), "--artifact-dir", str(artifact_dir),
+    ]
+
+    def invoke(argv: list[str]) -> dict:
+        monkeypatch.setattr(sys, "argv", argv)
+        cli.main()
+        return json.loads(capsys.readouterr().out)
+
+    result_schema = json.loads(
+        (ROOT / "cra_forms/schemas/cra-page-intake-result.schema.json")
+        .read_text(encoding="utf-8")
+    )
+    acquired = invoke(arguments)
+    validate_contract(result_schema, acquired)
+    assert acquired["status"] == "intake_complete"
+    assert acquired["identity_method"] == "url_sha256_prefix"
+    assert acquired["form_id"] == "CRA-PAGE-" + hashlib.sha256(
+        localized["landing_url"].encode("utf-8")
+    ).hexdigest()[:16]
+    assert acquired["language"] == language
+    assert acquired["landing_sha256"] == landing_hash
+    assert acquired["pdf_url"] == localized["pdf_url"]
+    assert acquired["intake"]["sha256"] == pdf_hash
+    assert acquired["page_form_id_candidate"] == {
+        "value": "T4SUM",
+        "method": "cra_landing_url_slug_v2",
+        "review_status": "review_required",
+        "source_url": localized["landing_url"],
+        "source_sha256": landing_hash,
+    }
+
+    description = describe_intake(database, sha256=pdf_hash)["documents"][0]
+    assert description["identity"]["source_form_id"] == acquired["form_id"]
+    assert description["identity"]["source_title"] == f"T4SUM {localized['title']}"
+    assert description["identity"]["source_language"] == language
+    assert description["landing_evidence"][0]["landing_sha256"] == landing_hash
+    assert any(
+        field["printed_identifier"] == "14"
+        and field["localization"]["language"] == language
+        for field in description["field_candidates"]
+    )
+
+    def unexpected_network(*_args, **_kwargs):
+        pytest.fail("offline T4SUM page replay must use only pinned source artifacts")
+
+    monkeypatch.setattr(module, "fetch_html", unexpected_network)
+    monkeypatch.setattr(module, "fetch_pdf", unexpected_network)
+    replay = invoke([*arguments, "--offline"])
+    validate_contract(result_schema, replay)
+    assert replay["status"] == "intake_complete"
+    assert replay["landing_sha256"] == landing_hash
+    assert replay["artifact_sha256"] == pdf_hash
+    assert replay["intake"]["reused_existing_intake"] is True
+    with sqlite3.connect(database) as db:
+        assert db.execute("PRAGMA integrity_check").fetchone() == ("ok",)
+        assert db.execute("PRAGMA foreign_key_check").fetchall() == []
+
+
 def test_cra_index_harvest_selects_bilingual_t5007_by_id(tmp_path, monkeypatch, capsys):
     """A CRA form ID drives bilingual page discovery through SQLite intake."""
     for key in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GOOGLE_API_KEY"):
