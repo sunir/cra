@@ -8335,6 +8335,10 @@ The T1 package input path also passes
 it reads a selected value from a supporting T4 PDF, copies it along the sourced
 T4 box 14 → T1 line 10100 relationship, and verifies the generated return by
 readback. This exercises an input-to-output transfer without slip aggregation.
+The bilingual Ontario package test also passes
+(`test_t1_package_generates_ontario_return_and_provincial_schedule`; 2 cases),
+using the crawled T1 package evidence to authorize a 5006-C output beside the
+5006-R return and checking readback from both generated PDFs.
 Repeated code/amount rows also pass through the package path in both languages
 (`test_package_fill_resolves_t4_box42_inside_a_repeating_code_amount_row` and
 `test_package_fill_resolves_t4a_box034_inside_a_repeating_code_amount_row`):
