@@ -5,6 +5,7 @@ import shutil
 import sqlite3
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import pymupdf
@@ -1701,6 +1702,9 @@ def test_parallel_batches_skip_no_pdf_and_retry_transient_failures(tmp_path, mon
         attempts[url] = attempts.get(url, 0) + 1
         if url == landing_urls["T3"]:
             return no_pdf_file, "c" * 64
+        if url == landing_urls["T5"]:
+            # Force completion order to differ from inventory order on batch two.
+            time.sleep(0.5)
         if url == landing_urls["T4"] and attempts[url] == 1:
             raise OSError("temporary network failure")
         return page_file, "b" * 64
@@ -1740,9 +1744,10 @@ def test_parallel_batches_skip_no_pdf_and_retry_transient_failures(tmp_path, mon
     Draft202012Validator.check_schema(result_schema)
     Draft202012Validator(result_schema).validate(first)
     validate_contract(result_schema, first)
+    second_progress = []
     second = module.harvest_index_pdfs(
         inventory, database, tmp_path / "artifacts", limit=2, workers=2,
-        include_static_layout=True,
+        include_static_layout=True, progress_callback=second_progress.append,
     )
     third = module.harvest_index_pdfs(
         inventory, database, tmp_path / "artifacts", limit=2, workers=2,
@@ -1769,6 +1774,7 @@ def test_parallel_batches_skip_no_pdf_and_retry_transient_failures(tmp_path, mon
     assert second["requested"] == 2
     assert second["skipped_already_complete"] == 0
     assert second["skipped_terminal_outcomes"] == 1
+    assert [event["form_id"] for event in second_progress] == ["T4", "T5"]
     assert [row["form_id"] for row in second["results"]] == ["T5", "T4"]
     assert second["status_counts"] == {"intake_complete": 2}, second["results"]
     assert second["coverage"]["pending_refresh"] == 0

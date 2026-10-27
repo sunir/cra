@@ -8454,3 +8454,8 @@ event to stderr and the final `intake_complete` report to stdout. Its temporary
 catalog passed `PRAGMA quick_check` and `foreign_key_check`, with exactly one
 stored T4 English discovery row. This confirms the progress/result stream
 separation on a real CRA PDF, not only through a mocked CLI test.
+
+The parallel-batch regression now deliberately slows the first scheduled T5
+entry so T4 completes first. It verifies that progress events report actual
+completion order while the final result array remains in inventory order; the
+focused regression passes.
