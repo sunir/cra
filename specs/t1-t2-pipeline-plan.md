@@ -8349,3 +8349,18 @@ and `test_t3_dividend_guide_routes_bilingual_boxes_to_distinct_t1_lines`; 3
 cases). It roundtrips the selected T3 fields, transfers box 32 to line 12010,
 and keeps the guide's box 32/50 inputs to line 12000 distinct from box 39/51
 inputs to line 40425; no dividend arithmetic is executed.
+
+### 2026-10-27: accelerate raster answer-cell discovery
+
+`_raster_cells` previously inspected each grayscale pixel in Python once by
+row and again by column. It now thresholds the page into a byte mask and uses
+regular-expression run detection on rows and strided columns, preserving the
+same pixel threshold and run endpoints. The complete static-discovery module
+passes (25 tests), including synthetic full-page scans that expect one and two
+answer cells at their original bounding boxes. On four full-page image pages
+from two indexed CRA PDFs, measured scan time fell from 0.81–1.37 seconds per
+page to 0.086–0.103 seconds; these particular real pages contain no detected
+answer cells. This is a performance-only change and does not alter the
+extractor contract/version. The already-running v13 replay loaded the prior
+code and does not receive this speedup; its reports and integrity still need
+validation on completion.

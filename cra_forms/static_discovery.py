@@ -35,6 +35,8 @@ _LABELED_SHORT_ID = re.compile(
     re.IGNORECASE,
 )
 EXTRACTOR_VERSION = "static-vector-raster-ocr-labels-v13"
+_DARK_PIXEL_TRANSLATION = bytes(1 if value < 170 else 0 for value in range(256))
+_DARK_PIXEL_RUN = re.compile(b"\x01+")
 
 
 def _printed_identifiers(text: str) -> list[str]:
@@ -725,34 +727,31 @@ def _raster_cells(page: pymupdf.Page) -> list[tuple[pymupdf.Rect, str]]:
     if pixmap.n != 1:
         return []
     width, height = pixmap.width, pixmap.height
-    samples = pixmap.samples
-    threshold = 170
     minimum_horizontal = int(18 * dpi / 72)
     minimum_vertical = int(7 * dpi / 72)
     horizontal_raw: list[tuple[int, int, int]] = []
     vertical_raw: list[tuple[int, int, int]] = []
-
+    # Translate grayscale samples to a compact binary mask in C, then let the
+    # regex engine find contiguous dark runs. The former nested Python loops
+    # inspected every pixel twice and made full-page scans dominate corpus
+    # replay time. Strided byte slices expose columns without a Python pixel
+    # loop and preserve the same threshold/run endpoints.
+    dark_pixels = pixmap.samples.translate(_DARK_PIXEL_TRANSLATION)
     for y in range(height):
         row_offset = y * width
-        start = -1
-        for x in range(width + 1):
-            dark = x < width and samples[row_offset + x] < threshold
-            if dark and start < 0:
-                start = x
-            elif not dark and start >= 0:
-                if x - start >= minimum_horizontal:
-                    horizontal_raw.append((y, start, x - 1))
-                start = -1
+        row = dark_pixels[row_offset:row_offset + width]
+        horizontal_raw.extend(
+            (y, match.start(), match.end() - 1)
+            for match in _DARK_PIXEL_RUN.finditer(row)
+            if match.end() - match.start() >= minimum_horizontal
+        )
     for x in range(width):
-        start = -1
-        for y in range(height + 1):
-            dark = y < height and samples[y * width + x] < threshold
-            if dark and start < 0:
-                start = y
-            elif not dark and start >= 0:
-                if y - start >= minimum_vertical:
-                    vertical_raw.append((x, start, y - 1))
-                start = -1
+        column = dark_pixels[x::width]
+        vertical_raw.extend(
+            (x, match.start(), match.end() - 1)
+            for match in _DARK_PIXEL_RUN.finditer(column)
+            if match.end() - match.start() >= minimum_vertical
+        )
 
     horizontal = sorted(_merge_raster_segments(horizontal_raw), key=lambda item: item[0])
     vertical = _merge_raster_segments(vertical_raw)

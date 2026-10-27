@@ -88,6 +88,22 @@ def _rasterized_cell_pdf() -> bytes:
     return payload
 
 
+def _two_rasterized_cells_pdf() -> bytes:
+    source = pymupdf.open()
+    page = source.new_page(width=612, height=792)
+    page.draw_rect(pymupdf.Rect(120, 140, 190, 164), color=(0, 0, 0), width=.5)
+    page.draw_rect(pymupdf.Rect(300, 240, 390, 266), color=(0, 0, 0), width=.5)
+    image = page.get_pixmap(dpi=144, alpha=False).tobytes("png")
+    source.close()
+
+    scanned = pymupdf.open()
+    page = scanned.new_page(width=612, height=792)
+    page.insert_image(page.rect, stream=image)
+    payload = scanned.tobytes()
+    scanned.close()
+    return payload
+
+
 def _near_duplicate_open_cell_pdf() -> bytes:
     document = pymupdf.open()
     page = document.new_page(width=612, height=792)
@@ -198,6 +214,22 @@ def test_discovery_finds_closed_answer_cell_in_full_page_raster():
     assert candidate["value_type_guess"] == "unknown"
     assert candidate["review_status"] == "review_required"
     assert candidate["writable"] is False
+
+
+def test_raster_run_detection_finds_multiple_cells_in_page_order():
+    report = discover_static_layout(_two_rasterized_cells_pdf())
+    page = report["pages"][0]
+
+    assert page["raster_layout_status"] == "raster_cells_detected"
+    assert [candidate["boundary_status"] for candidate in page["candidates"]] == [
+        "raster_closed", "raster_closed",
+    ]
+    assert [candidate["bbox"] for candidate in page["candidates"]] == [
+        pytest.approx([120, 140, 190, 164], abs=1),
+        pytest.approx([300, 240, 390, 266], abs=1),
+    ]
+    assert all(candidate["review_status"] == "review_required"
+               and candidate["writable"] is False for candidate in page["candidates"])
 
 
 def test_raster_candidate_uses_persisted_ocr_label_with_explicit_provenance():
