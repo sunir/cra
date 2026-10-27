@@ -8265,3 +8265,12 @@ retry succeeds after transient contention and that invalid-PDF failures are
 not retried (2 passed). `git diff --check` passes. The already-running v13
 corpus replay predates this code change; its recorded French RC243 lock failure
 will need an offline retry after that process exits.
+
+### 2026-10-27: revalidate generic T1 XFA and static-print I/O
+
+The manifest-free T1 CLI paths pass again for both languages: the 5000-R XFA
+PDF and the non-interactive standard-print PDF (4 cases). These tests validate
+intake/description contracts, localized field candidates and bounding boxes,
+blank reads, fill requests, and readback. The XFA cases explicitly remove LLM
+credential environment variables. This confirms both widget-backed and
+vector-cell input paths independently of the running full-index replay.
