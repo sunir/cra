@@ -8480,3 +8480,7 @@ The bilingual T4FHSA package path also passes again (2 cases): it reads the
 caller-selected Box 18 value, routes it into T1 Schedule 15, generates the
 return package, and verifies the generated PDFs by readback without deriving
 contribution totals.
+
+The bilingual T4RSP package input path passes again (2 cases): selected boxes
+are read as separate sourced inputs to the T1 package, with no implicit
+aggregation across slips; generated return outputs are verified by readback.
