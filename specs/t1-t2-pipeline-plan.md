@@ -38,8 +38,8 @@ bilingual source-label localizations. All remain `candidate`; both forms stay
 `tests/test_t1_supporting_intake.py`.
 
 The v14 offline index refresh is still running at low CPU and disk priority;
-its latest observed progress is 1,779 of 2,534 form-language entries, with
-1,725 successful PDF intakes, 54 terminal no-PDF outcomes, and no failures. A
+its latest observed progress is 1,820 of 2,534 form-language entries, with
+1,766 successful PDF intakes, 54 terminal no-PDF outcomes, and no failures. A
 v15 offline replay
 is queued to start at low priority when the v14 process exits, refreshing the
 catalog with the new geometry evidence.
