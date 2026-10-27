@@ -8470,3 +8470,8 @@ now emits parse progress while preserving its all-or-nothing database update.
 Both phase paths pass focused regressions (3 tests). The `entry_saved` callback
 regression now queries SQLite inside the callback and confirms the matching
 form-language discovery row is committed before the progress event is emitted.
+
+The current public CLI runtime module passes again (16 tests). Its bilingual
+T1 and T2 main-return cases exercise ingest, contract description, blank read,
+full mapped writable-slice fill, populated read, and schema validation without
+using the corpus replay database.
