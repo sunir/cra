@@ -9,8 +9,13 @@ the PDFs are blank templates and no filled examples were added. A six-case
 public-CLI regression sends each file through `intake-pdf` into an isolated
 SQLite database, checks the intake contract, confirms two-page XFA extraction
 and localized field candidates, and verifies SQLite and foreign-key integrity.
-All six cases pass. See `tests/test_t1_supporting_intake.py::
-test_employer_summary_pdfs_enter_the_generic_intake_pipeline`.
+All six cases pass. A second bilingual end-to-end regression discovers T4
+Summary line 14 from the database, reads it as blank, fills a synthetic amount,
+and reads it back from the generated PDF. The field remains review-required;
+this verifies input/output mechanics without asserting tax meaning or filing
+correctness. All eight focused cases pass. See
+`tests/test_t1_supporting_intake.py::test_employer_summary_pdfs_enter_the_generic_intake_pipeline`
+and `test_t4sum_employment_income_reads_fills_and_reads_back`.
 
 ### 2026-10-27: read and fill unbound T1032 identifiers through native fields
 

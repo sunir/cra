@@ -92,6 +92,84 @@ def test_employer_summary_pdfs_enter_the_generic_intake_pipeline(
         assert db.execute("PRAGMA foreign_key_check").fetchall() == []
 
 
+@pytest.mark.parametrize("language", ("en", "fr"))
+def test_t4sum_employment_income_reads_fills_and_reads_back(
+    tmp_path: Path, language: str,
+) -> None:
+    source = json.loads(
+        (ROOT / "data/sources/t1-inputs/t4sum/source.json")
+        .read_text(encoding="utf-8")
+    )
+    localized = source["languages"][language]
+    pdf_path = ROOT / localized["pdf_path"]
+    database = tmp_path / f"t4sum-{language}.sqlite"
+    intake = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "intake-pdf", "--pdf", str(pdf_path),
+         "--database", str(database), "--form-id", source["form_id"], "--title",
+         localized["title"], "--landing-url", localized["landing_url"],
+         "--landing-sha256", localized["landing_sha256"], "--language", language],
+        check=True, capture_output=True, text=True, cwd=ROOT,
+    )
+    assert json.loads(intake.stdout)["sha256"] == localized["pdf_sha256"]
+    with sqlite3.connect(database) as db:
+        line14_rows = db.execute(
+            "SELECT candidate_id FROM intake_field_candidates "
+            "WHERE sha256=? AND identifier_kind='line' AND printed_identifier='14' "
+            "AND value_type_candidate='decimal'",
+            (localized["pdf_sha256"],),
+        ).fetchall()
+    assert len(line14_rows) == 1
+    line14_candidate = line14_rows[0][0]
+    runtime_schema = json.loads(
+        (ROOT / "cra_forms/schemas/generic-intake-runtime-result.schema.json")
+        .read_text(encoding="utf-8")
+    )
+
+    blank = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "read-intake", "--pdf", str(pdf_path),
+         "--database", str(database), "--template-sha256", localized["pdf_sha256"],
+         "--field", line14_candidate],
+        check=True, capture_output=True, text=True, cwd=ROOT,
+    )
+    blank_result = json.loads(blank.stdout)
+    validate_contract(runtime_schema, blank_result)
+    blank_field = blank_result["fields"][0]
+    assert blank_field["printed_identifier_candidate"] == "14"
+    assert blank_field["value_status"] == "blank"
+    assert blank_field["evidence"][0]["bbox"]
+    assert blank_field["language"] == language
+
+    request = tmp_path / f"t4sum-{language}-fill.json"
+    request.write_text(json.dumps({
+        "schema_version": "1", "template_sha256": localized["pdf_sha256"],
+        "values": {line14_candidate: "1234.56"},
+    }), encoding="utf-8")
+    output_pdf = tmp_path / f"t4sum-{language}-filled.pdf"
+    filled = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "fill-intake", "--pdf", str(pdf_path),
+         "--database", str(database), "--request", str(request), "--output", str(output_pdf)],
+        check=True, capture_output=True, text=True, cwd=ROOT,
+    )
+    fill_result = json.loads(filled.stdout)
+    validate_contract(runtime_schema, fill_result)
+    assert fill_result["semantic_mapping_status"] == "review_required"
+    assert fill_result["written"][0]["readback_value"] == "1234.56"
+
+    readback = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "read-intake", "--pdf", str(output_pdf),
+         "--database", str(database), "--template-sha256", localized["pdf_sha256"],
+         "--field", line14_candidate],
+        check=True, capture_output=True, text=True, cwd=ROOT,
+    )
+    observed = json.loads(readback.stdout)
+    validate_contract(runtime_schema, observed)
+    assert observed["fields"][0]["value"] == "1234.56"
+    assert observed["fields"][0]["value_status"] == "present"
+    with sqlite3.connect(database) as db:
+        assert db.execute("PRAGMA quick_check").fetchone() == ("ok",)
+        assert db.execute("PRAGMA foreign_key_check").fetchall() == []
+
+
 @pytest.mark.parametrize("form_id", ("T776", "T1032"))
 @pytest.mark.parametrize("language", ("en", "fr"))
 def test_real_cra_supporting_pdf_intakes_bilingually_without_review_promotion(
