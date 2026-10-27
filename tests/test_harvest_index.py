@@ -1639,6 +1639,7 @@ def test_harvest_index_cli_parses_explicit_pdf_selections(tmp_path, monkeypatch,
     def harvest(_inventory, database, artifact_dir, **kwargs):
         captured.update(kwargs)
         kwargs["progress_callback"]({
+            "phase": "entry_saved",
             "completed": 1, "total": 1, "form_id": "T4", "language": "en",
             "status": "intake_complete", "status_counts": {"intake_complete": 1},
         })
@@ -1672,6 +1673,7 @@ def test_harvest_index_cli_parses_explicit_pdf_selections(tmp_path, monkeypatch,
     progress = json.loads(captured_output.err)
     assert progress == {
         "contract_version": "1", "operation": "harvest-cra-index-progress",
+        "phase": "entry_saved",
         "completed": 1, "total": 1,
         "form_id": "T4", "language": "en", "status": "intake_complete",
         "status_counts": {"intake_complete": 1},
@@ -1768,6 +1770,7 @@ def test_parallel_batches_skip_no_pdf_and_retry_transient_failures(tmp_path, mon
     assert [event["completed"] for event in progress_events] == [1, 2]
     assert {event["form_id"] for event in progress_events} == {"T3", "T4"}
     assert all(event["total"] == 2 for event in progress_events)
+    assert all(event["phase"] == "entry_saved" for event in progress_events)
     assert all(sum(event["status_counts"].values()) == event["completed"]
                for event in progress_events)
     assert first["status_counts"] == {"no_pdf_link": 1, "discovery_failed": 1}
@@ -1892,8 +1895,10 @@ def test_offline_harvest_replays_stale_extractor_from_hash_pinned_artifacts(tmp_
         module, "_reused_pdf_path",
         lambda *_args, **_kwargs: pytest.fail("landing-only replay must not open an unchanged PDF"),
     )
+    evidence_progress = []
     evidence_refresh = module.harvest_index_pdfs(
         inventory, database, artifacts, offline=True, landing_evidence_only=True,
+        progress_callback=evidence_progress.append,
     )
     result_schema = json.loads(
         (ROOT / "cra_forms/schemas/harvest-cra-index-result.schema.json").read_text()
@@ -1905,6 +1910,15 @@ def test_offline_harvest_replays_stale_extractor_from_hash_pinned_artifacts(tmp_
     assert evidence_refresh["coverage"]["pdf_stage_pending_refresh"] == 1
     assert evidence_refresh["coverage"]["landing_evidence_current"] == 1
     assert evidence_refresh["coverage"]["landing_evidence_pending"] == 0
+    assert evidence_progress == [{
+        "phase": "landing_evidence_parsed",
+        "completed": 1,
+        "total": 1,
+        "form_id": "T4",
+        "language": "en",
+        "status": "intake_complete",
+        "status_counts": {"intake_complete": 1},
+    }]
     with sqlite3.connect(database) as db:
         assert db.execute(
             "SELECT count(*) FROM intake_stage_results WHERE sha256=?", (pdf_hash,),

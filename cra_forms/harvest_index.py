@@ -755,6 +755,7 @@ def _refresh_landing_evidence_batch(
     artifact_dir: Path | str,
     current_stage_hashes: set[str],
     *, limit: int | None, workers: int,
+    progress_callback: Callable[[dict[str, Any]], None] | None = None,
 ) -> dict[str, Any]:
     """Reparse hash-pinned landing pages and commit all evidence in one transaction."""
     pending = []
@@ -843,8 +844,25 @@ def _refresh_landing_evidence_batch(
             ),
         }
 
+    updates_by_index: list[dict[str, Any] | None] = [None] * len(pending)
+    progress_status_counts: dict[str, int] = {}
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        updates = list(pool.map(parse_one, pending))
+        futures = {pool.submit(parse_one, item): index for index, item in enumerate(pending)}
+        for completed, future in enumerate(as_completed(futures), start=1):
+            row = future.result()
+            updates_by_index[futures[future]] = row
+            progress_status_counts[row["status"]] = progress_status_counts.get(row["status"], 0) + 1
+            if progress_callback is not None:
+                progress_callback({
+                    "phase": "landing_evidence_parsed",
+                    "completed": completed,
+                    "total": len(pending),
+                    "form_id": row["form_id"],
+                    "language": row["language"],
+                    "status": row["status"],
+                    "status_counts": dict(sorted(progress_status_counts.items())),
+                })
+    updates = [row for row in updates_by_index if row is not None]
 
     with SQLITE_WRITE_LOCK, sqlite3.connect(database_path, timeout=180) as db:
         for row in updates:
@@ -1128,7 +1146,7 @@ def harvest_index_pdfs(
     if landing_evidence_only:
         return _refresh_landing_evidence_batch(
             todo, prior_by_key, db_path, artifact_dir, current_stage_hashes,
-            limit=limit, workers=workers,
+            limit=limit, workers=workers, progress_callback=progress_callback,
         )
     for entry, language, localized in todo:
         previous = prior_by_key.get((entry["form_id"], language))
@@ -1218,6 +1236,7 @@ def harvest_index_pdfs(
             progress_status_counts[row["status"]] = progress_status_counts.get(row["status"], 0) + 1
             if progress_callback is not None:
                 progress_callback({
+                    "phase": "entry_saved",
                     "completed": completed,
                     "total": len(pending),
                     "form_id": row["form_id"],

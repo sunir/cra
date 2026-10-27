@@ -6,6 +6,7 @@
   "required": [
     "contract_version",
     "operation",
+    "phase",
     "completed",
     "total",
     "form_id",
@@ -16,6 +17,7 @@
   "properties": {
     "contract_version": {"const": "1"},
     "operation": {"const": "harvest-cra-index-progress"},
+    "phase": {"enum": ["entry_saved", "landing_evidence_parsed"]},
     "completed": {"type": "integer", "minimum": 1},
     "total": {"type": "integer", "minimum": 1},
     "form_id": {"type": "string", "minLength": 1},

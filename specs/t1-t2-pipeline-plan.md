@@ -8453,7 +8453,9 @@ A fresh online CLI smoke run selected the pinned T4 English index entry with
 event to stderr and the final `intake_complete` report to stdout. Its temporary
 catalog passed `PRAGMA quick_check` and `foreign_key_check`, with exactly one
 stored T4 English discovery row. This confirms the progress/result stream
-separation on a real CRA PDF, not only through a mocked CLI test.
+separation on a real CRA PDF, not only through a mocked CLI test. The run was
+repeated against the versioned progress schema; both its progress event and
+final harvest result validate, and SQLite integrity remains clean.
 
 The parallel-batch regression now deliberately slows the first scheduled T5
 entry so T4 completes first. It verifies that progress events report actual
@@ -8462,4 +8464,7 @@ focused regression passes. Progress lines have their own version-1 JSON Schema
 in both the package and specs schema directories, and the CLI contract test
 validates emitted stderr events against it. The focused CLI/schema and
 out-of-order regressions pass (2 tests). A wheel build confirms the schema is
-included in the installed package data.
+included in the installed package data. The event phase distinguishes a saved
+PDF-intake entry from parsed landing evidence; the landing-evidence-only path
+now emits parse progress while preserving its all-or-nothing database update.
+Both phase paths pass focused regressions (3 tests).
