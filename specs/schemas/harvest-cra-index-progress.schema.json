@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cra-forms.invalid/schemas/harvest-cra-index-progress.schema.json",
+  "title": "CRA index harvest progress event",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "operation",
+    "completed",
+    "total",
+    "form_id",
+    "language",
+    "status",
+    "status_counts"
+  ],
+  "properties": {
+    "contract_version": {"const": "1"},
+    "operation": {"const": "harvest-cra-index-progress"},
+    "completed": {"type": "integer", "minimum": 1},
+    "total": {"type": "integer", "minimum": 1},
+    "form_id": {"type": "string", "minLength": 1},
+    "language": {"enum": ["en", "fr"]},
+    "status": {
+      "enum": [
+        "intake_complete",
+        "no_pdf_link",
+        "ambiguous_pdf_candidates",
+        "low_confidence_pdf_candidate",
+        "discovery_failed"
+      ]
+    },
+    "status_counts": {
+      "type": "object",
+      "additionalProperties": {"type": "integer", "minimum": 0}
+    }
+  },
+  "additionalProperties": false
+}

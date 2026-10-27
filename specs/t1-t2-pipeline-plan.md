@@ -8458,4 +8458,8 @@ separation on a real CRA PDF, not only through a mocked CLI test.
 The parallel-batch regression now deliberately slows the first scheduled T5
 entry so T4 completes first. It verifies that progress events report actual
 completion order while the final result array remains in inventory order; the
-focused regression passes.
+focused regression passes. Progress lines have their own version-1 JSON Schema
+in both the package and specs schema directories, and the CLI contract test
+validates emitted stderr events against it. The focused CLI/schema and
+out-of-order regressions pass (2 tests). A wheel build confirms the schema is
+included in the installed package data.

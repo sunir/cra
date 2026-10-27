@@ -1105,6 +1105,7 @@ def main() -> None:
 
             def report_harvest_progress(event: dict) -> None:
                 print(json.dumps({
+                    "contract_version": "1",
                     "operation": "harvest-cra-index-progress", **event,
                 }, ensure_ascii=False, sort_keys=True), file=sys.stderr, flush=True)
 

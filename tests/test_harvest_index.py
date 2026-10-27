@@ -1671,10 +1671,19 @@ def test_harvest_index_cli_parses_explicit_pdf_selections(tmp_path, monkeypatch,
     assert json.loads(captured_output.out)["operation"] == "harvest-cra-index"
     progress = json.loads(captured_output.err)
     assert progress == {
-        "operation": "harvest-cra-index-progress", "completed": 1, "total": 1,
+        "contract_version": "1", "operation": "harvest-cra-index-progress",
+        "completed": 1, "total": 1,
         "form_id": "T4", "language": "en", "status": "intake_complete",
         "status_counts": {"intake_complete": 1},
     }
+    progress_schema = json.loads(
+        (ROOT / "cra_forms/schemas/harvest-cra-index-progress.schema.json").read_text()
+    )
+    Draft202012Validator.check_schema(progress_schema)
+    Draft202012Validator(progress_schema).validate(progress)
+    assert progress_schema == json.loads(
+        (ROOT / "specs/schemas/harvest-cra-index-progress.schema.json").read_text()
+    )
 
 
 def test_parallel_batches_skip_no_pdf_and_retry_transient_failures(tmp_path, monkeypatch, capsys):
