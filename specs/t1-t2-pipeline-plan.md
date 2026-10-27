@@ -8421,8 +8421,10 @@ widget coverage or execute the printed calculations. The full offline v13
 catalog replay remains active and still requires report and SQLite-integrity
 validation after it exits.
 
-An optional independent PDF.js appearance check was attempted for all mapped
-Schedule 15 inputs, but both browser cases stop before rendering because
-Chromium cannot load the system library `libatk-1.0.so.0`. This is not an
-appearance result; the CLI write/readback gate above remains the verified
-result for this environment.
+The optional independent PDF.js appearance check for all mapped Schedule 15
+inputs passes in both languages (2 cases). Chromium's Ubuntu runtime libraries
+were missing from the host, so the required packages were extracted into a
+temporary directory and supplied through `LD_LIBRARY_PATH`; no system or
+repository dependency changed. The renderer confirms all 63 mapped writable
+values, including both controls, appear at their expected page and widget
+locations.
