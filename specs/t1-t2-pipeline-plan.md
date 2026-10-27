@@ -8503,6 +8503,10 @@ The bilingual T2 Schedule 125 package test passes again (2 cases), generating
 the return and schedule, roundtripping all 314 writable schedule fields, and
 preserving its seven read-only values.
 
+The bilingual T2 Schedule 1 package test also passes again (2 cases),
+generating the T2 return and Schedule 1 outputs and verifying the supplied
+package values by readback.
+
 The T4A Box 034 repeated-row transfer test passes again: the package checks
 the printed box code before routing the amount to T1 line 20600 and verifies
 the generated return by readback.
