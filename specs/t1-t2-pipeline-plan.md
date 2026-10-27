@@ -8339,6 +8339,11 @@ The bilingual Ontario package test also passes
 (`test_t1_package_generates_ontario_return_and_provincial_schedule`; 2 cases),
 using the crawled T1 package evidence to authorize a 5006-C output beside the
 5006-R return and checking readback from both generated PDFs.
+The bilingual ON428-A LIFT transfer regression
+(`tests/test_t1_ontario_lift.py::test_ontario_lift_schedule_roundtrips_and_transfers_to_on428`;
+2 cases) passes: it transfers the caller-supplied T1 line 10100 value to LIFT
+line 1 and LIFT line 20 to ON428 line 62140, then reads all three generated
+documents back. Eligibility and credit arithmetic remain outside the runtime.
 The ON(S2) package transfer also passes in both languages
 (`tests/test_t1_ontario_schedule2.py::test_ontario_schedule2_roundtrips_and_transfers_to_on428`;
 2 cases): it reads the completed Schedule 2, copies line 11 to ON428 line
