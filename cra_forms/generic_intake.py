@@ -1889,7 +1889,7 @@ def _xfa_table_header_candidate(
     header = " ".join(line_texts).strip()
     if not header:
         return None
-    row_label = "ligne" if language == "fr" else "row"
+    row_label = "rangée" if language == "fr" else "row"
     return f"{header} ({row_label} {row_number})"
 
 
@@ -1897,7 +1897,7 @@ def _xfa_table_column_identity(field: dict[str, Any]) -> tuple[str, int, int] | 
     """Parse generic row/cell paths under named XFA table subforms."""
     path = str(field.get("template_path") or "")
     match = re.search(
-        r"\.(?:Row|Rangée)(\d+)(?:\[\d+\])?\.(?:Cell|Cellule)(\d+)$",
+        r"(?:\.|_)(?:Row|Rangée)(\d+)(?:\[\d+\])?\.(?:Cell|Cellule)(\d+)$",
         path, re.IGNORECASE,
     )
     if not match:
@@ -1930,7 +1930,7 @@ def _xfa_table_header_map(
         )
         if not header_with_row:
             continue
-        row_label = "ligne" if language == "fr" else "row"
+        row_label = "rangée" if language == "fr" else "row"
         header = header_with_row.removesuffix(f" ({row_label} {identity[1]})")
         if header:
             headers[key] = header
@@ -2189,7 +2189,7 @@ def _ingest_unclassified_pdf(
             table_header_method = "xfa_table_column_header_v1" if table_header else None
             table_identity = _xfa_table_column_identity(field)
             if table_identity and (table_identity[0], table_identity[2]) in table_headers:
-                row_label = "ligne" if localization_language == "fr" else "row"
+                row_label = "rangée" if localization_language == "fr" else "row"
                 table_header = (
                     f"{table_headers[(table_identity[0], table_identity[2])]} "
                     f"({row_label} {table_identity[1]})"

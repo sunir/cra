@@ -1,5 +1,19 @@
 # T1/T2 inputs, outputs, and form-normalization pipeline
 
+### 2026-10-27: infer T776 capital-cost table column descriptions
+
+Extended generic XFA table-path recognition to the CRA naming pattern
+`tableN_rowN.cellN` and its French `tableN_rowN.celluleN` variant. This lets
+the existing geometric header matcher attach bilingual printed column labels
+to the six-row capital-cost table instead of generic `cellN` tooltips. French
+rows are described as “rangée N,” not “ligne N”; this distinction prevents
+the printed-reference extractor from treating table row numbers as tax line
+numbers. Both T776 editions retain the expected 78 printed-reference
+candidates, and the full 497-field inventory checks the Area A labels and row
+identities. The geometric-header unit tests pass, as do the T776 English and
+French whole-intake/read cases. All inferred descriptions remain
+review-required.
+
 ### 2026-10-27: read the complete T776 bilingual candidate inventory
 
 Expanded the pinned T776 intake regression to run `read-intake` without field

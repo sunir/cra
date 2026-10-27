@@ -387,6 +387,17 @@ def test_xfa_generic_cell_label_uses_only_aligned_table_header():
         [0], controls, spans,
     ) == "Payments (row 1)"
     assert generic_intake._xfa_table_header_candidate(
+        {"accessible_label": "cell1",
+         "template_path": "form1.Page3.AreaA_sf.AreaA_Frm_sf.AreaA_Frm_table1_row1.cell1"},
+        [0], controls, spans,
+    ) == "Payments (row 1)"
+    assert generic_intake._field_printed_reference_candidates(
+        "Numéro de la catégorie (rangée 1)"
+    ) == []
+    assert generic_intake._field_printed_reference_candidates(
+        "Montant déclaré à la ligne 1"
+    )[0]["identifier"] == "1"
+    assert generic_intake._xfa_table_header_candidate(
         {**field, "template_path": "form1.Page2.tblCalulation1.Row1.Cell2"},
         [0], controls, spans,
     ) == "Payments (row 1)"

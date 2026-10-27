@@ -289,6 +289,21 @@ def test_real_cra_supporting_pdf_intakes_bilingually_without_review_promotion(
         )
         assert sum(field["candidate_role"] == "xfa_no_recognized_ui_control"
                    for field in fields) == 17
+        area_a_cells = {
+            row: next(field for field in fields
+                      if field["source_ref"].endswith(
+                              f"AreaA_Frm_table1_row{row}."
+                              f"{'cellule' if language == 'fr' else 'cell'}1"))
+            for row in (1, 2)
+        }
+        for row, field in area_a_cells.items():
+            description = field["description_candidate"].casefold()
+            assert description != "cell1"
+            assert (f"(row {row})" if language == "en" else f"(rangée {row})") in description
+        assert area_a_cells[1]["description_candidate"].casefold() == (
+            "class number (row 1)"
+            if language == "en" else "numéro de la catégorie (rangée 1)"
+        )
 
 
 @pytest.mark.parametrize(("language", "suffix", "last_name", "first_name",
