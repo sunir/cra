@@ -143,7 +143,25 @@ def test_t1032_xfa_and_native_fields_fill_and_readback_end_to_end(
         cwd=ROOT, capture_output=True, text=True, check=True,
     )
     description = json.loads(described.stdout)
-    fields = description["documents"][0]["field_candidates"]
+    document = description["documents"][0]
+    fields = document["field_candidates"]
+    rule_candidates = document["pdf_rule_candidates"]
+    assert rule_candidates
+    assert all(rule["language"] == language
+               and rule["review_status"] == "review_required"
+               and rule["logic_status"] == "text_only"
+               for rule in rule_candidates)
+    assert any(rule["kind_candidate"] == "eligibility_condition" for rule in rule_candidates)
+    rule_references = [reference for rule in rule_candidates
+                       for reference in rule["printed_reference_candidates"]]
+    assert any(reference["identifiers"] == ["8"] for reference in rule_references)
+    field_relations = [relation for rule in rule_candidates
+                       for relation in rule["field_relation_candidates"]]
+    assert any(relation["destination_field_candidate_ids"]
+               and relation["destination_identifiers"]
+               and relation["review_status"] == "review_required"
+               and relation["resolution_status"] == "unresolved"
+               for relation in field_relations)
     runtime_schema = json.loads(
         (ROOT / "cra_forms/schemas/generic-intake-runtime-result.schema.json")
         .read_text(encoding="utf-8")
@@ -157,6 +175,12 @@ def test_t1032_xfa_and_native_fields_fill_and_readback_end_to_end(
     sin_fields = [field for field in fields
                   if field["value_type_candidate"] == "identifier"
                   and field["source_ref"].endswith("SIN_Comb")]
+    line_68020 = next(field for field in fields
+                      if field.get("printed_identifier") == "68020"
+                      and field["value_type_candidate"] == "decimal")
+    line_68025 = next(field for field in fields
+                      if field.get("printed_identifier") == "68025"
+                      and field["value_type_candidate"] == "decimal")
     line_22 = next(field for field in fields
                    if field.get("printed_identifier") == "22"
                    and "Page2" in field["source_ref"]
@@ -171,6 +195,12 @@ def test_t1032_xfa_and_native_fields_fill_and_readback_end_to_end(
     assert line_22["dataset_path_candidate"] is None
     assert len(line_22["native_pdf_field_candidates"]) == 1
     assert line_22["review_status"] == "review_required"
+    for line_field, printed_id in ((line_68020, "68020"), (line_68025, "68025")):
+        assert line_field["printed_identifier"] == printed_id
+        assert len(line_field["native_pdf_field_candidates"]) == 1
+        assert line_field["localization"]["language"] == language
+        assert line_field["widget_candidates"][0]["display_bbox"]
+        assert line_field["review_status"] == "review_required"
     assert all(field["format_picture"] == "text{999999999}"
                and len(field["native_pdf_field_candidates"]) == 1
                and field["review_status"] == "review_required"
@@ -195,8 +225,8 @@ def test_t1032_xfa_and_native_fields_fill_and_readback_end_to_end(
                and field["value_source_method"] == "native_pdf_value_v1"
                for field in sin_results)
 
-    candidate_ids = [field["candidate_id"] for field in name_fields.values()]
-    candidate_ids.extend(field["candidate_id"] for field in sin_fields)
+    selected_fields = [*name_fields.values(), *sin_fields, line_68020, line_68025, line_22]
+    candidate_ids = [field["candidate_id"] for field in selected_fields]
     blank_read = subprocess.run(
         [sys.executable, "-m", "cra_forms", "read-intake-xfa", "--pdf", str(pdf),
          "--database", str(database), "--template-sha256", digest,
@@ -215,6 +245,8 @@ def test_t1032_xfa_and_native_fields_fill_and_readback_end_to_end(
         name_fields["first_name"]["candidate_id"]: first_name,
         sin_fields[0]["candidate_id"]: "000123456",
         sin_fields[1]["candidate_id"]: "987654321",
+        line_68020["candidate_id"]: "12500",
+        line_68025["candidate_id"]: "3750",
         line_22["candidate_id"]: "1250",
     }
     request = tmp_path / f"t1032-{language}-fill.json"
@@ -298,6 +330,69 @@ def test_t1032_xfa_and_native_fields_fill_and_readback_end_to_end(
     assert not oversized_output.exists()
     assert "exactly 9 digits" in rejected.stderr
     with sqlite3.connect(database) as db:
+        assert db.execute("PRAGMA quick_check").fetchone() == ("ok",)
+        assert db.execute("PRAGMA foreign_key_check").fetchall() == []
+
+
+def test_t1032_bilingual_written_rules_pair_without_executable_logic(tmp_path: Path) -> None:
+    source = json.loads(
+        (ROOT / "data/sources/t1-inputs/t1032/source.json")
+        .read_text(encoding="utf-8")
+    )
+    database = tmp_path / "t1032-bilingual-rules.sqlite"
+    hashes = {}
+    for language in ("en", "fr"):
+        localized = source["languages"][language]
+        pdf = ROOT / localized["pdf_path"]
+        digest = hashlib.sha256(pdf.read_bytes()).hexdigest()
+        assert digest == localized["pdf_sha256"]
+        intake = subprocess.run(
+            [sys.executable, "-m", "cra_forms", "intake-pdf", "--pdf", str(pdf),
+             "--database", str(database), "--form-id", "T1032", "--language", language],
+            cwd=ROOT, capture_output=True, text=True, check=True,
+        )
+        result = json.loads(intake.stdout)
+        hashes[language] = result["sha256"]
+        assert hashes[language] == digest
+
+    paired = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "suggest-bilingual-pdf-rule-pairs",
+         "--english-sha256", hashes["en"], "--french-sha256", hashes["fr"],
+         "--database", str(database)],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    result = json.loads(paired.stdout)
+    schema = json.loads(
+        (ROOT / "cra_forms/schemas/bilingual-pdf-rule-pairs.schema.json")
+        .read_text(encoding="utf-8")
+    )
+    validate_contract(schema, result)
+    assert result["counts"]["english_rule_candidates"] > 0
+    assert result["counts"]["french_rule_candidates"] > 0
+    assert result["counts"]["paired_candidates"] > 0
+    assert result["counts"]["paired_rules_with_field_candidates_both_languages"] > 0
+    assert all(pair["review_status"] == "review_required"
+               and pair["logic_status"] == "text_only"
+               and pair["semantic_equivalence"] is False
+               for pair in result["pairs"])
+    assert all(pair["english"]["text"] and pair["french"]["text"]
+               and pair["english"]["source_spans"]
+               and pair["french"]["source_spans"]
+               for pair in result["pairs"])
+    assert any(
+        reference["field_match_candidates"]
+        and all(match["target_status"] == "unresolved"
+                for match in reference["field_match_candidates"])
+        for pair in result["pairs"]
+        for rule in (pair["english"], pair["french"])
+        for reference in rule["printed_reference_candidates"]
+    )
+    with sqlite3.connect(database) as db:
+        assert db.execute(
+            "SELECT count(*) FROM intake_bilingual_pdf_rule_pairs_v2 "
+            "WHERE english_sha256=? AND french_sha256=?",
+            (hashes["en"], hashes["fr"]),
+        ).fetchone()[0] == result["counts"]["paired_candidates"]
         assert db.execute("PRAGMA quick_check").fetchone() == ("ok",)
         assert db.execute("PRAGMA foreign_key_check").fetchall() == []
 

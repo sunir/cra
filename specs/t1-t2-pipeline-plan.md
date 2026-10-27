@@ -12,20 +12,32 @@ non-numeric values are rejected before an output PDF is created. These remain
 review-required candidates and use a distinct `native_pdf_value_v1` provenance
 method.
 
+The same T1032 intake also persists bilingual written-rule candidates from the
+PDF instructions (37 English, 34 French in the pinned 2025 edition). The
+public `suggest-bilingual-pdf-rule-pairs` command proposes 12 pairs from exact
+printed-reference signatures; 9 have same-document field candidates in both
+languages. The regression checks source text and spans, localized references,
+and field links. Every pair remains `review_required`/`text_only`, equivalence
+is explicitly false, and field targets remain unresolved; no tax logic is
+generated.
+
 The public `read-intake` command now returns all 70 T1032 field candidates in
 both languages. The blank English edition reports 59 blank and 11 unsupported
 fields; French reports 57 blank and 13 unsupported fields. Unsupported
 controls remain explicit in the partial result. The bilingual T1032 regression
-also checks the complete candidate inventory, identity and line 22 read/fill,
-SIN read/fill, format rejection, and SQLite integrity. The new test plus the
+also checks the complete candidate inventory, identity, source pension lines
+68020 and 68025, elected split line 22, SIN read/fill, format rejection, and
+SQLite integrity. The new test plus the
 existing generic T1/T2 XFA round-trip regressions pass (5 cases); the complete
 supporting-intake suite passes (7 cases). Its opt-in PDF.js batch-render gate
-also confirms that all five supplied values are visible in both language
+also confirms that all seven supplied values are visible in both language
 editions (2 cases using `CRA_PDFJS_RENDER=1`).
 
-The v14 offline CRA-index replay has reached 2,414 of 2,534 form-language
-entries in its latest progress output: 2,360 PDF intakes, 54 terminal no-PDF
-outcomes, and no failures. Its queued v15 replay has not started.
+The v14 offline CRA-index replay completed all 2,534 form-language entries.
+Its final report at `build/cra-index-intake-v14-refresh-2026-10-27.json` passes
+the harvest-result schema and records 2,480 PDF intakes, 54 terminal no-PDF
+outcomes, zero pending refreshes, and zero deferred unpinned entries. The
+low-priority v15 replay is queued to start after v14 exits.
 
 ### 2026-10-27: round-trip a T1032 field slice in English and French
 
