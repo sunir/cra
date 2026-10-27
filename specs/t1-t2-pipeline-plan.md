@@ -8494,3 +8494,7 @@ T3 input and guide routing also pass again (3 bilingual cases): selected Box
 32 transfers to T1 line 12010, while the guide keeps dividend inputs for lines
 12000 and 40425 distinct; generated documents are checked by readback and no
 dividend calculation is executed.
+
+The T4 Box 14 package input test passes again: it reads the supplied slip value,
+transfers it to T1 line 10100, and verifies source and generated-return
+readbacks without summing slips or running tax calculations.
