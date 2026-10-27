@@ -8277,11 +8277,12 @@ vector-cell input paths independently of the running full-index replay.
 
 ### 2026-10-27: run the published T2 landing-page path end to end
 
-`tools/roundtrip-local-pdf.sh` completed against the live official T2 landing
-page, automatically selecting `t2-fill-26e.pdf`. It filled raw candidate
-`xfa:00001` (printed line 001) with `012345678` and independently read back
-the same nine-digit value with its leading zero intact. The fresh SQLite
-catalog passes `quick_check` with zero foreign-key violations. The report keeps
-semantic mapping `review_required` and tax validation `not_implemented`; this
-proves the online discovery/download/intake/fill/readback path without
-promoting a raw candidate to an approved semantic mapping.
+`tools/roundtrip-local-pdf.sh` completed against both live official T2 landing
+pages, automatically selecting `t2-fill-26e.pdf` and `t2-fill-26f.pdf`. In
+each language it filled raw candidate `xfa:00001` (printed line 001) with
+`012345678` and independently read back the same nine-digit value with its
+leading zero intact. Both fresh SQLite catalogs pass `quick_check` with zero
+foreign-key violations. The reports keep semantic mapping `review_required`
+and tax validation `not_implemented`; this proves the bilingual online
+discovery/download/intake/fill/readback path without promoting a raw candidate
+to an approved semantic mapping.
