@@ -8498,3 +8498,7 @@ dividend calculation is executed.
 The T4 Box 14 package input test passes again: it reads the supplied slip value,
 transfers it to T1 line 10100, and verifies source and generated-return
 readbacks without summing slips or running tax calculations.
+
+The bilingual T2 Schedule 125 package test passes again (2 cases), generating
+the return and schedule, roundtripping all 314 writable schedule fields, and
+preserving its seven read-only values.
