@@ -8354,6 +8354,11 @@ The bilingual CARE-to-ON479 package regression
 2 cases) also passes: it reads CARE line 8, transfers the supplied amount to
 ON479 line 63050, and verifies readback on the generated return and schedule.
 The care-credit calculation remains written-only.
+The bilingual ON(S11) package input path passes
+(`tests/test_t1_ontario_schedule11.py::test_ontario_tuition_schedule_reads_and_uses_on428_source`;
+2 cases): it reads ON428 line 31 as an input to Schedule ON(S11) line 3,
+generates the return and schedule, and verifies the copied value by readback.
+The schedule's tuition calculations remain written-only.
 Repeated code/amount rows also pass through the package path in both languages
 (`test_package_fill_resolves_t4_box42_inside_a_repeating_code_amount_row` and
 `test_package_fill_resolves_t4a_box034_inside_a_repeating_code_amount_row`):
