@@ -91,9 +91,10 @@ def test_local_pdf_roundtrip_script_runs_bilingual_manifest_free_t183(
     assert report["tax_validation_status"] == "not_implemented"
     artifacts = {key: pathlib.Path(path) for key, path in report["artifacts"].items()}
     intake = json.loads(artifacts["intake.json"].read_text(encoding="utf-8"))
-    # This manifest-free path does not assign a document language; each field
-    # candidate carries its own language cue.
+    # The local-PDF route leaves source metadata unset while still detecting
+    # the document language from the PDF text.
     assert intake["source_language"] is None
+    assert intake["detected_language"] == language
     description = json.loads(artifacts["description.json"].read_text(encoding="utf-8"))
     candidate = next(
         item for item in description["documents"][0]["field_candidates"]

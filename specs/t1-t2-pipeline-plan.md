@@ -8247,3 +8247,11 @@ and had no foreign-key violations. The helper preserved `review_required`
 semantic status and `not_implemented` tax validation. This verifies the generic
 pipeline can operate on a document before it has a reviewed semantic catalog
 mapping; it does not make the raw candidate an approved field contract.
+
+The T183 path now has checked-in blank English and French 2025 PDF fixtures
+with source URLs and SHA-256 values. A manifest-free regression runs each
+through local intake, candidate description, fill, independent PDF readback,
+and SQLite integrity checks. It verifies document-language detection from PDF
+text and localized candidate labels, while keeping semantic mapping
+`review_required` and tax validation `not_implemented`. Both language cases
+pass; this is a reusable generic-form I/O slice, not a reviewed T183 schema.
