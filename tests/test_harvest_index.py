@@ -25,6 +25,40 @@ from cra_forms.schema_validation import validate_contract
 ROOT = Path(__file__).parents[1]
 
 
+def test_harvest_retries_transient_sqlite_lock_failures(monkeypatch):
+    attempts = 0
+    delays = []
+
+    def run_one():
+        nonlocal attempts
+        attempts += 1
+        if attempts < 3:
+            return {"status": "discovery_failed", "error": "OperationalError: database is locked"}
+        return {"status": "intake_complete"}
+
+    monkeypatch.setattr(module.time, "sleep", delays.append)
+    result = module._retry_transient_database_locks(run_one)
+
+    assert result == {"status": "intake_complete"}
+    assert attempts == 3
+    assert delays == [0.25, 0.5]
+
+
+def test_harvest_does_not_retry_non_lock_failures(monkeypatch):
+    attempts = 0
+
+    def run_one():
+        nonlocal attempts
+        attempts += 1
+        return {"status": "discovery_failed", "error": "ValueError: invalid PDF"}
+
+    monkeypatch.setattr(module.time, "sleep", pytest.fail)
+    result = module._retry_transient_database_locks(run_one)
+
+    assert result["status"] == "discovery_failed"
+    assert attempts == 1
+
+
 @pytest.mark.parametrize(("url", "expected"), [
     ("https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-r.html", "5000-R"),
     ("https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2.html", "T2"),

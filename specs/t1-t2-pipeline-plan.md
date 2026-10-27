@@ -8255,3 +8255,13 @@ and SQLite integrity checks. It verifies document-language detection from PDF
 text and localized candidate labels, while keeping semantic mapping
 `review_required` and tax validation `not_implemented`. Both language cases
 pass; this is a reusable generic-form I/O slice, not a reviewed T183 schema.
+
+### 2026-10-27: retry transient SQLite locks in index harvesting
+
+Index harvesting now retries a per-entry `discovery_failed` result when its
+error is specifically `database is locked`, using two short bounded backoffs.
+Other failures remain terminal and unchanged. Focused unit tests verify the
+retry succeeds after transient contention and that invalid-PDF failures are
+not retried (2 passed). `git diff --check` passes. The already-running v13
+corpus replay predates this code change; its recorded French RC243 lock failure
+will need an offline retry after that process exits.

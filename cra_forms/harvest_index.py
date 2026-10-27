@@ -6,10 +6,11 @@ import hashlib
 import json
 import re
 import sqlite3
+import time
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 from urllib.parse import urlparse
 
 from .discover import _LandingPageParser, _official_url, landing_page_purpose_candidate
@@ -113,6 +114,19 @@ def _index_entry_fingerprint(localized: dict[str, Any]) -> str:
     evidence = {key: localized.get(key) for key in ("title", "landing_url", "last_updated", "listed_status")}
     payload = json.dumps(evidence, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def _retry_transient_database_locks(run_one: Callable[[], dict[str, Any]]) -> dict[str, Any]:
+    """Retry only harvest failures explicitly caused by transient SQLite locks."""
+    result: dict[str, Any] = {}
+    for attempt in range(3):
+        result = run_one()
+        error = str(result.get("error", "")).casefold()
+        if result.get("status") != "discovery_failed" or "database is locked" not in error:
+            return result
+        if attempt < 2:
+            time.sleep(0.25 * (2 ** attempt))
+    return result
 
 
 def _current_discovery_state(
@@ -1181,10 +1195,12 @@ def harvest_index_pdfs(
 
     def run_one(item: tuple[dict[str, Any], str, dict[str, Any]]) -> dict[str, Any]:
         entry, language, localized, previous = item
-        row = _harvest_one(entry, language, localized, index_sources, db_path, artifact_dir,
-                           include_static_layout, previous, offline,
-                           selected_pdf_url=pdf_selections.get((entry["form_id"], language)),
-                           purpose_source=purpose_sources.get((entry["form_id"], language)))
+        row = _retry_transient_database_locks(lambda: _harvest_one(
+            entry, language, localized, index_sources, db_path, artifact_dir,
+            include_static_layout, previous, offline,
+            selected_pdf_url=pdf_selections.get((entry["form_id"], language)),
+            purpose_source=purpose_sources.get((entry["form_id"], language)),
+        ))
         row["refresh_reason"] = (
             "index_entry_changed" if previous and previous[10] != _index_entry_fingerprint(localized)
             else "new_or_incomplete" if previous is None else "extractor_refresh"
