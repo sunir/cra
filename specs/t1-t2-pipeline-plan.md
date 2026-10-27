@@ -1,5 +1,16 @@
 # T1/T2 inputs, outputs, and form-normalization pipeline
 
+### 2026-10-27: roundtrip T776 net-income line 9369
+
+Extended the bilingual T776 field-slice test from three to four discovered
+inputs by adding line 9369 (net income) alongside line 8141, line 8299, and
+the co-owner's Amount 2. The test checks decimal typing, localized description,
+widget geometry, blank read, fill, and PDF readback while leaving all fields
+review-required and performing no rental-income calculation. Both languages
+pass the selected-field roundtrip and the independent PDF.js appearance check
+for all four entered values. See
+`tests/test_t1_supporting_intake.py::test_t776_amount_lines_roundtrip_without_a_manifest`.
+
 ### 2026-10-27: add bilingual employer summary PDFs to intake
 
 Added the current CRA fillable PDFs for T4 Summary (2026), T4A Summary

@@ -542,7 +542,7 @@ def test_t1032_bilingual_written_rules_pair_without_executable_logic(tmp_path: P
 def test_t776_amount_lines_roundtrip_without_a_manifest(
     tmp_path: Path, language: str, filename: str,
 ) -> None:
-    """A printed rental-income line reads and fills through discovered XFA evidence."""
+    """Rental income, expenses, co-owner amount, and net income roundtrip bilingually."""
     pdf = ROOT / "data/sources/t1-inputs/t776" / language / filename
     database = tmp_path / f"t776-{language}.sqlite"
     intake = subprocess.run(
@@ -574,6 +574,10 @@ def test_t776_amount_lines_roundtrip_without_a_manifest(
         ("amount 2", "montant 2"))
     assert net_income["identifier_kind"] == "line"
     assert net_income["printed_identifier"] == "9369"
+    assert net_income["value_type_candidate"] == "decimal"
+    assert len(net_income["native_pdf_field_candidates"]) == 1
+    assert net_income["widget_candidates"][0]["display_bbox"]
+    assert net_income["review_status"] == "review_required"
     assert coowner_amount["candidate_id"] != net_income["candidate_id"]
     for amount in amounts.values():
         assert amount["localization"]["language"] == language
@@ -587,7 +591,7 @@ def test_t776_amount_lines_roundtrip_without_a_manifest(
         .read_text(encoding="utf-8")
     )
     candidate_ids = [amount["candidate_id"] for amount in amounts.values()]
-    candidate_ids.append(coowner_amount["candidate_id"])
+    candidate_ids.extend((coowner_amount["candidate_id"], net_income["candidate_id"]))
     blank = subprocess.run(
         [sys.executable, "-m", "cra_forms", "read-intake", "--pdf", str(pdf),
          "--database", str(database), "--template-sha256", digest,
@@ -599,7 +603,9 @@ def test_t776_amount_lines_roundtrip_without_a_manifest(
     assert all(field["value_status"] == "blank" for field in blank_result["fields"])
     assert all(field["evidence"][0]["bbox"] for field in blank_result["fields"])
 
-    values = dict(zip(candidate_ids, ("1234.56", "789.01", "456.78"), strict=True))
+    values = dict(zip(
+        candidate_ids, ("1234.56", "789.01", "456.78", "321.09"), strict=True,
+    ))
     request = tmp_path / f"t776-{language}-fill.json"
     request.write_text(json.dumps({
         "schema_version": "1", "template_sha256": digest,
