@@ -1,31 +1,31 @@
 # CRA Forms
 
-CRA Forms is a local, no-LLM toolkit for inspecting, reading, and filling Canada Revenue Agency PDFs. It turns a PDF into a SQLite record of its structure—fields, labels, page locations, and source evidence—then lets you read or write selected values and verify them against the resulting PDF.
+This project is a Python library and command-line tool for working with Canada Revenue Agency PDF forms. It can inspect a form, save what it finds in SQLite, read values from supported PDFs, and fill supported fields. It runs locally and does not use an LLM.
 
-The pipeline can start from a local PDF, a direct CRA PDF URL, or a CRA form page. It handles fillable XFA and AcroForm PDFs, and can identify answer-cell geometry on standard-print PDFs. What it can do with a particular field depends on the PDF: structural candidates can be inspected immediately, while semantic names and tax meaning require a reviewed mapping. It does not calculate tax or decide whether a form or schedule applies.
+The project is still under development. A form can be inspected without prior setup, but inspection does not always tell us what a field means for tax purposes. The tool reports what it can find in the PDF—such as field names, printed labels, and page locations—and marks uncertain matches for review. Reviewed T1 and T2 fields have broader support. Tax calculations and deciding which forms apply are outside the current scope.
 
-## Try a CRA form
+## Try it on a PDF
 
-You need Python 3.11 or later and [`uv`](https://docs.astral.sh/uv/). From the repository root:
+You need Python 3.11 or newer and [uv](https://docs.astral.sh/uv/). In the repository directory, install the project:
 
 ```sh
 uv sync
 ```
 
-Inspect a local PDF or an official CRA form page:
+Give the tool a CRA PDF you have downloaded:
 
 ```sh
-tools/inspect-local-pdf.sh data/sources/t2/t2-fill-26e.pdf T2 en
+tools/inspect-local-pdf.sh /path/to/form.pdf
 ```
 
-The command creates a fresh SQLite database and JSON reports under `build/manual-test/`. The description lists candidate IDs, labels, candidate value types, and PDF bounding boxes. These are extracted observations; they may need review before you can treat a field as a tax value.
+It creates a new run folder under `build/manual-test/`. Open `description.json` in that folder to see the fields and locations found in the PDF. The SQLite database and `intake.json` are saved beside it. This first step only inspects the PDF; it does not change it.
 
-To fill chosen candidates and check the values by reading the generated PDF back, prepare a JSON file with the candidate IDs from the inspection report:
+You can also give it an official CRA form page URL or a direct PDF URL to inspect and fill a downloaded form in one run. To do that, prepare a JSON file containing the field IDs from `description.json` and the values you want written:
 
 ```json
 {
   "values": {
-    "xfa:00001": "012345678"
+    "FIELD_ID_FROM_DESCRIPTION": "Example value"
   }
 }
 ```
@@ -33,49 +33,53 @@ To fill chosen candidates and check the values by reading the generated PDF back
 Then run:
 
 ```sh
-tools/roundtrip-local-pdf.sh data/sources/t2/t2-fill-26e.pdf values.json T2 en
+tools/roundtrip-local-pdf.sh /path/to/form.pdf values.json T1 en
 ```
 
-The helper also accepts an official CRA form landing-page URL in place of a local PDF. It selects a linked PDF, records it by content hash, fills the requested candidates, and checks independent readback. Outputs are written to a new run directory under `build/manual-test/`. Candidate IDs and supported write types vary by PDF; use the inspection report rather than assuming IDs from this example apply to another form.
+The command writes a new PDF under `build/manual-test/` and reads the requested values back to check that they were saved. It does not overwrite your original PDF. Field IDs and fields the tool can write vary by form, so use the IDs in that form's `description.json`. Use test data first.
 
-For a direct CLI workflow or more examples, see the [library guide](specs/testing-the-library.md).
+## What works today
 
-## T1 and T2
+- **Unfamiliar forms:** inspect local CRA PDFs or PDFs linked from CRA form pages; record the PDF, its source, and extracted field and layout information in SQLite.
+- **Reading and filling:** read or write supported PDF fields using the command line, then check the written values by reading the PDF again.
+- **Known T1 and T2 fields:** use reviewed mappings for the implemented portions of T1 and T2 forms. This is not complete coverage of every field, schedule, or edition.
+- **English and French:** many supported forms have bilingual field descriptions and tests. Coverage differs by form.
 
-The repository includes pinned English and French T1 and T2 PDFs, example requests, and end-to-end tests. The mapped T1 5006-R and T2 return slices can be filled through the public CLI and read back without an LLM:
+It cannot reliably assign tax meaning to every box on an unfamiliar PDF, validate tax rules, calculate a return, or fill every kind of printed or scanned form automatically. Those capabilities require more form mappings and validation work.
+
+## Check the T1 and T2 examples
+
+The repository includes sample CRA PDFs and automated tests for the currently mapped T1 and T2 fields. To run the tests for the main return slices:
 
 ```sh
+uv sync --extra test
 uv run pytest -q \
   tests/test_cli_runtime.py::test_t1_complete_writable_slice_through_cli \
   tests/test_cli_runtime.py::test_t2_complete_writable_slice_through_cli
 ```
 
-These tests exercise the currently mapped writable fields, not every field in every T1 or T2 edition. The [coverage report](specs/evidence/cra-form-completeness.md) describes indexed form coverage; [the pipeline plan](specs/t1-t2-pipeline-plan.md) tracks remaining work.
+For a broader sample of bilingual return and supporting forms, run:
 
-## How the pipeline works
+```sh
+tools/smoke-test-sample-forms.sh
+```
 
-1. **Intake** records the source PDF, its hash, and structural evidence in SQLite. For a CRA landing page, `intake-cra-page` also records the page and discovers its PDF links.
-2. **Describe** returns localized text, field and control candidates, bounding boxes, and extraction provenance as JSON.
-3. **Review and map** connects PDF controls to stable form fields. Suggestions are kept separate from approved mappings so uncertain extraction does not silently become tax meaning.
-4. **Read or fill** operates on selected, supported fields. Readback checks what the generated PDF contains; an optional PDF.js test can also check whether values appear when rendered.
+The test results show which fields and forms are covered; a passing test does not mean every field on that form is implemented.
 
-The stages are deterministic and run locally. OCR can extract text from image-based pages when Tesseract and its language data are installed. Geometry or OCR alone cannot identify the meaning of an unknown answer box; that requires a known-form crosswalk or review.
+## More information
+
+- [Hands-on library guide](specs/testing-the-library.md): more commands and sample PDFs.
+- [T1 and T2 work plan](specs/t1-t2-pipeline-plan.md): current project plan and progress.
+- [Form coverage report](specs/evidence/cra-form-completeness.md): what has been inventoried and how complete the records are.
+- [Schemas](specs/schemas/): formats for machine-readable requests and results.
 
 ## Development
 
-Install test dependencies and run the suite:
+Run the full test suite with:
 
 ```sh
 uv sync --extra test
 uv run pytest
 ```
 
-The opt-in PDF.js rendering checks require the dependencies documented in [`tools/pdfjs-xfa-renderer/README.md`](tools/pdfjs-xfa-renderer/README.md). Additional CLI commands are available with `uv run python -m cra_forms --help`.
-
-## Project documents
-
-- [T1/T2 pipeline plan](specs/t1-t2-pipeline-plan.md): project scope and next steps.
-- [Library guide](specs/testing-the-library.md): hands-on intake, fill, and readback workflows.
-- [Form coverage](specs/evidence/cra-form-completeness.md): indexed CRA forms and current completeness evidence.
-- [Schema definitions](specs/schemas/): machine-readable command result and request formats.
-- [Discovery notes](specs/story-discovery.md): source inventory, matching limits, and unresolved coverage.
+See available commands with `uv run python -m cra_forms --help`.
