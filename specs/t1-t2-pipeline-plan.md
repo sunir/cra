@@ -8349,6 +8349,11 @@ The ON(S2) package transfer also passes in both languages
 2 cases): it reads the completed Schedule 2, copies line 11 to ON428 line
 58640 through sourced dependency evidence, and verifies both generated schedule
 and return readbacks without running the written calculation rules.
+The bilingual CARE-to-ON479 package regression
+(`tests/test_t1_ontario_care.py::test_ontario_care_credit_transfers_to_on479_and_generates_package`;
+2 cases) also passes: it reads CARE line 8, transfers the supplied amount to
+ON479 line 63050, and verifies readback on the generated return and schedule.
+The care-credit calculation remains written-only.
 Repeated code/amount rows also pass through the package path in both languages
 (`test_package_fill_resolves_t4_box42_inside_a_repeating_code_amount_row` and
 `test_package_fill_resolves_t4a_box034_inside_a_repeating_code_amount_row`):
