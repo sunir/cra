@@ -44,8 +44,10 @@ The v14 offline CRA-index replay completed all 2,534 form-language entries.
 Its final report at `build/cra-index-intake-v14-refresh-2026-10-27.json` passes
 the harvest-result schema and records 2,480 PDF intakes, 54 terminal no-PDF
 outcomes, zero pending refreshes, and zero deferred unpinned entries. The
-low-priority v15 offline replay is running as process 265850; its report
-file is still empty, so no v15 completion counts are claimed yet.
+low-priority v15 offline replay is running as process 265850. Its SQLite
+state currently shows 540 of 2,480 PDF intakes refreshed to static extractor
+v15, with 1,940 still on v14 and all 54 no-PDF outcomes unchanged. The final
+report has not yet been written.
 
 ### 2026-10-27: round-trip a T1032 field slice in English and French
 
