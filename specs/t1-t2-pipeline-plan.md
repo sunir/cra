@@ -8337,3 +8337,9 @@ The bilingual T4FHSA input path passes as well
 2 language cases): T4FHSA box 18 supplies T1 Schedule 15, and the package
 report verifies readback from the generated return and schedule without
 deriving contribution totals.
+The T3 input and guide path passes its bilingual checks
+(`tests/test_t1_t3_input.py::test_t3_first_slip_roundtrips_and_box32_transfers_to_t1_line12010`
+and `test_t3_dividend_guide_routes_bilingual_boxes_to_distinct_t1_lines`; 3
+cases). It roundtrips the selected T3 fields, transfers box 32 to line 12010,
+and keeps the guide's box 32/50 inputs to line 12000 distinct from box 39/51
+inputs to line 40425; no dividend arithmetic is executed.
