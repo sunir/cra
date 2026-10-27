@@ -1,0 +1,30 @@
+{
+  "schema_version": "1",
+  "form_id": "T1032",
+  "edition": "T1032-2025",
+  "role": "supporting_input",
+  "languages": {
+    "en": {
+      "title": "Joint Election to Split Pension Income",
+      "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t1032.html",
+      "landing_sha256": "fa634e60ae9877b998f3ebb662924f1e766d63b122fc6c32d040849e6b9d558b",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1032/t1032-fill-25e.pdf",
+      "pdf_sha256": "c7ca11d6256823e9b8821fbef0fa987725e6e64dfd3dd9b3794bacd69c47ba9d",
+      "pdf_path": "data/sources/t1-inputs/t1032/en/t1032-fill-25e.pdf",
+      "landing_snapshot_path": "data/sources/t1-inputs/t1032/en/landing.html",
+      "purpose_candidate": "Complete this form if you are electing to split your eligible pension income with your spouse or common-law partner.",
+      "purpose_method": "meta_description"
+    },
+    "fr": {
+      "title": "Choix conjoint visant le fractionnement du revenu de pension",
+      "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t1032.html",
+      "landing_sha256": "3820f79483b4d5e2a4583e5e2bbf2e75b867c1c15699527c09da74616c534b33",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1032/t1032-fill-25f.pdf",
+      "pdf_sha256": "fd3d53084fa0fbd82df5bf6c7887194f65858d956b75dc44ef0a45bdc5b9623c",
+      "pdf_path": "data/sources/t1-inputs/t1032/fr/t1032-fill-25f.pdf",
+      "landing_snapshot_path": "data/sources/t1-inputs/t1032/fr/landing.html",
+      "purpose_candidate": "Remplissez ce formulaire si vous faites le choix de fractionner votre revenu de pension admissible avec votre époux ou conjoint de fait.",
+      "purpose_method": "meta_description"
+    }
+  }
+}

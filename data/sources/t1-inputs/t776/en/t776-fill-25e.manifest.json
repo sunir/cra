@@ -1,0 +1,33 @@
+{
+  "edition": "T776-2025",
+  "family": "T1",
+  "form_id": "T776",
+  "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t776.html",
+  "language": "en",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/t1-inputs/t776/en/landing.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "ac2bfb1a1ae21fe46c04b7bbdcb38347b37cb44cf6833e3b84d47d419fda8b1a",
+      "source_text": "T776 Statement of Real Estate Rentals",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t776.html"
+    },
+    {
+      "artifact_path": "data/sources/t1-inputs/t776/en/landing.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "ac2bfb1a1ae21fe46c04b7bbdcb38347b37cb44cf6833e3b84d47d419fda8b1a",
+      "source_text": "This form is used by rental property owners to report their rental income and expenses for income tax purposes.",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t776.html"
+    }
+  ],
+  "purpose": "This form is used by rental property owners to report their rental income and expenses for income tax purposes.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Download and fill out with Acrobat Reader You must download and open fillable PDFs in Acrobat Reader 10 or higher. Accessible Fillable PDF (t776-fill-25e.pdf) Previous years: Accessible Fillable PDFs This form is also available for the years listed below: 2024 – Fillable PDF (t776-fill-24e.pdf) 2023 – Fillable PDF (t776-fill-23e.pdf) 2022 – Fillable PDF (t776-fill-22e.pdf) 2021 – Fillable PDF (t776-fill-21e.pdf) 2020 – Fillable PDF (t776-fill-20e.pdf) 2019 – Fillable PDF (t776-fill-19e.pdf) 2018 – Fillable PDF (t776-fill-18e.pdf) 2017 – Fillable PDF (t776-fill-17e.pdf) 2016 – Fillable PDF (t776-fill-16e.pdf) 2015 – Fillable PDF (t776-fill-15e.pdf) 2014 – Fillable PDF (t776-fill-14e.pdf) 2013 – Fillable PDF (t776-fill-13e.pdf) 2012 – Fillable PDF (t776-fill-12e.pdf) 2009 – Fillable PDF (t776-fill-09e.pdf) 2007 – Fillable PDF (t776-fill-07e.pdf) 2006 – Fillable PDF (t776-fill-06e.pdf) 2004 – Fillable PDF (t776-fill-04e.pdf) 2001 – Fillable PDF (t776-fill-01e.pdf)",
+  "resource_link_text": "Accessible Fillable PDF (t776-fill-25e.pdf)",
+  "role": "supporting_input",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t776/t776-fill-25e.pdf",
+  "title": "T776 Statement of Real Estate Rentals"
+}

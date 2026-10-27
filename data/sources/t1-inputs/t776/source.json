@@ -1,0 +1,30 @@
+{
+  "schema_version": "1",
+  "form_id": "T776",
+  "edition": "T776-2025",
+  "role": "supporting_input",
+  "languages": {
+    "en": {
+      "title": "Statement of Real Estate Rentals",
+      "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t776.html",
+      "landing_sha256": "ac2bfb1a1ae21fe46c04b7bbdcb38347b37cb44cf6833e3b84d47d419fda8b1a",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t776/t776-fill-25e.pdf",
+      "pdf_sha256": "16ac7e48b64c9f35d0f6713e2010b31dcb9f50f5074cda0a02d6a3c0af7bff2f",
+      "pdf_path": "data/sources/t1-inputs/t776/en/t776-fill-25e.pdf",
+      "landing_snapshot_path": "data/sources/t1-inputs/t776/en/landing.html",
+      "purpose_candidate": "This form is used by rental property owners to report their rental income and expenses for income tax purposes.",
+      "purpose_method": "meta_description"
+    },
+    "fr": {
+      "title": "État des loyers de biens immeubles",
+      "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t776.html",
+      "landing_sha256": "866b9b995eaa2b5d4edfa3d6489e7912abd893fd06da441aba60183f8c7c7a49",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t776/t776-fill-25f.pdf",
+      "pdf_sha256": "1a7ed9d8e3a1b7a001017bc114aa7dac1cbdb9c33d2501eef067e0ea811d2304",
+      "pdf_path": "data/sources/t1-inputs/t776/fr/t776-fill-25f.pdf",
+      "landing_snapshot_path": "data/sources/t1-inputs/t776/fr/landing.html",
+      "purpose_candidate": "Ce formulaire est utilisé par les propriétaire d'immeubles ou de biens locatifs afin de les aider à calculer leurs revenus et dépenses de location aux fins de l'impôt sur le revenu.",
+      "purpose_method": "meta_description"
+    }
+  }
+}

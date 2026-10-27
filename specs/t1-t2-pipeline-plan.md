@@ -23,9 +23,24 @@ path also ran on both editions with English/French Tesseract data: it persisted
 Both SQLite catalogs pass `quick_check` with no foreign-key violations. The
 mapped T1 and T2 public-CLI roundtrip gates also pass under v15 (4 bilingual
 cases), and the hash-pinned offline replay test passes for a stale extractor
-result (1 test). The v14 offline index refresh is still running at low CPU and
-disk priority; its latest observed progress is 1,366 of 2,534 form-language
-entries, with 54 terminal no-PDF outcomes and no failures. A v15 offline replay
+result (1 test).
+
+The 2025 English and French T776 and T1032 PDFs are now pinned with their CRA
+landing-page snapshots and `discover`-generated manifests under
+`data/sources/t1-inputs/`. An offline public-CLI regression exercises all four
+PDFs: T776 yields 497 typed XFA candidates and 350 review-only static geometry
+candidates per language; T1032 yields 70 typed XFA candidates per language and
+no static cells. The tests verify printed-reference counts, widget bindings,
+source hashes, and SQLite integrity. Ingesting the four manifests into a clean
+catalog produces 20 T776 and 36 T1032 heuristic semantic candidates with
+bilingual source-label localizations. All remain `candidate`; both forms stay
+`unsupported_xfa` for whole-form read/fill. See
+`tests/test_t1_supporting_intake.py`.
+
+The v14 offline index refresh is still running at low CPU and disk priority;
+its latest observed progress is 1,779 of 2,534 form-language entries, with
+1,725 successful PDF intakes, 54 terminal no-PDF outcomes, and no failures. A
+v15 offline replay
 is queued to start at low priority when the v14 process exits, refreshing the
 catalog with the new geometry evidence.
 

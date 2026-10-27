@@ -1,0 +1,33 @@
+{
+  "edition": "T776-2025",
+  "family": "T1",
+  "form_id": "T776",
+  "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t776.html",
+  "language": "fr",
+  "localization_sources": [
+    {
+      "artifact_path": "data/sources/t1-inputs/t776/fr/landing.html",
+      "extraction_method": "landing-page-h1-v1",
+      "metadata_key": "title",
+      "source_sha256": "866b9b995eaa2b5d4edfa3d6489e7912abd893fd06da441aba60183f8c7c7a49",
+      "source_text": "T776 État des loyers de biens immeubles",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t776.html"
+    },
+    {
+      "artifact_path": "data/sources/t1-inputs/t776/fr/landing.html",
+      "extraction_method": "landing-page-purpose-v1",
+      "metadata_key": "purpose",
+      "source_sha256": "866b9b995eaa2b5d4edfa3d6489e7912abd893fd06da441aba60183f8c7c7a49",
+      "source_text": "Ce formulaire est utilisé par les propriétaire d'immeubles ou de biens locatifs afin de les aider à calculer leurs revenus et dépenses de location aux fins de l'impôt sur le revenu.",
+      "source_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t776.html"
+    }
+  ],
+  "purpose": "Ce formulaire est utilisé par les propriétaire d'immeubles ou de biens locatifs afin de les aider à calculer leurs revenus et dépenses de location aux fins de l'impôt sur le revenu.",
+  "purpose_status": "source_text_candidate",
+  "resource_kind": "fillable_pdf_candidate",
+  "resource_link_context": "Téléchargez le formulaire et remplissez-le avec Acrobat Reader Vous devez télécharger et ouvrir le formulaire PDF à remplir dans Acrobat Reader 10 ou dans une version plus récente. PDF à remplir accessibles (t776-fill-25f.pdf) Années précédentes : Formulaires PDF à remplir accessibles Ce formulaire est également disponible pour les années suivantes : 2024 – PDF à remplir (t776-fill-24f.pdf) 2023 – PDF à remplir (t776-fill-23f.pdf) 2022 – PDF à remplir (t776-fill-22f.pdf) 2021 – PDF à remplir (t776-fill-21f.pdf) 2020 – PDF à remplir (t776-fill-20f.pdf) 2019 – PDF à remplir (t776-fill-19f.pdf) 2018 – PDF à remplir (t776-fill-18f.pdf) 2017 – PDF à remplir (t776-fill-17f.pdf) 2016 – PDF à remplir (t776-fill-16f.pdf) 2015 – PDF à remplir (t776-fill-15f.pdf) 2014 – PDF à remplir (t776-fill-14f.pdf) 2013 – PDF à remplir (t776-fill-13f.pdf) 2012 – PDF à remplir (t776-fill-12f.pdf) 2009 – PDF à remplir (t776-fill-09f.pdf) 2007 – PDF à remplir (t776-fill-07f.pdf) 2006 – PDF à remplir (t776-fill-06f.pdf) 2004 – PDF à remplir (t776-fill-04f.pdf) 2001 – PDF à remplir (t776-fill-01f.pdf)",
+  "resource_link_text": "PDF à remplir accessibles (t776-fill-25f.pdf)",
+  "role": "supporting_input",
+  "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t776/t776-fill-25f.pdf",
+  "title": "T776 État des loyers de biens immeubles"
+}

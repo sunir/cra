@@ -1,0 +1,3 @@
+# CRA landing-page snapshots are SHA-256-pinned source evidence; preserve their
+# original line endings and treat them as binary for whitespace checks.
+data/sources/t1-inputs/*/*/landing.html -text -diff
