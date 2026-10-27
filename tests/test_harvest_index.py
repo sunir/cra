@@ -995,15 +995,16 @@ def test_real_t5007_page_auto_selects_fillable_pdf_and_replays_offline(
         assert db.execute("PRAGMA foreign_key_check").fetchall() == []
 
 
+@pytest.mark.parametrize("form_id", ("T4SUM", "T4ASUM", "T5SUM"))
 @pytest.mark.parametrize("language", ("en", "fr"))
-def test_t4sum_cra_page_auto_selects_fillable_pdf_and_replays_offline(
-    tmp_path, monkeypatch, capsys, language,
+def test_employer_summary_cra_page_auto_selects_fillable_pdf_and_replays_offline(
+    tmp_path, monkeypatch, capsys, form_id, language,
 ):
-    """A pinned official T4SUM page drives PDF selection and raw intake."""
+    """Pinned CRA summary pages drive fillable-PDF selection and raw intake."""
     for key in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GOOGLE_API_KEY"):
         monkeypatch.delenv(key, raising=False)
     source = json.loads(
-        (ROOT / "data/sources/t1-inputs/t4sum/source.json")
+        (ROOT / f"data/sources/t1-inputs/{form_id.lower()}/source.json")
         .read_text(encoding="utf-8")
     )
     localized = source["languages"][language]
@@ -1033,8 +1034,8 @@ def test_t4sum_cra_page_auto_selects_fillable_pdf_and_replays_offline(
         return cached_fixture(pdf_path, Path(directory), pdf_hash, ".pdf")
 
     monkeypatch.setattr(module, "fetch_pdf", fetch_pdf)
-    database = tmp_path / f"t4sum-page-{language}.sqlite"
-    artifact_dir = tmp_path / f"t4sum-artifacts-{language}"
+    database = tmp_path / f"{form_id.lower()}-page-{language}.sqlite"
+    artifact_dir = tmp_path / f"{form_id.lower()}-artifacts-{language}"
     arguments = [
         "cra-forms", "intake-cra-page", "--url", localized["landing_url"],
         "--database", str(database), "--artifact-dir", str(artifact_dir),
@@ -1061,7 +1062,7 @@ def test_t4sum_cra_page_auto_selects_fillable_pdf_and_replays_offline(
     assert acquired["pdf_url"] == localized["pdf_url"]
     assert acquired["intake"]["sha256"] == pdf_hash
     assert acquired["page_form_id_candidate"] == {
-        "value": "T4SUM",
+        "value": form_id,
         "method": "cra_landing_url_slug_v2",
         "review_status": "review_required",
         "source_url": localized["landing_url"],
@@ -1070,17 +1071,19 @@ def test_t4sum_cra_page_auto_selects_fillable_pdf_and_replays_offline(
 
     description = describe_intake(database, sha256=pdf_hash)["documents"][0]
     assert description["identity"]["source_form_id"] == acquired["form_id"]
-    assert description["identity"]["source_title"] == f"T4SUM {localized['title']}"
+    assert description["identity"]["source_title"] == f"{form_id} {localized['title']}"
     assert description["identity"]["source_language"] == language
     assert description["landing_evidence"][0]["landing_sha256"] == landing_hash
     assert any(
-        field["printed_identifier"] == "14"
+        field["printed_identifier"] == {
+            "T4SUM": "14", "T4ASUM": "048", "T5SUM": "10",
+        }[form_id]
         and field["localization"]["language"] == language
         for field in description["field_candidates"]
     )
 
     def unexpected_network(*_args, **_kwargs):
-        pytest.fail("offline T4SUM page replay must use only pinned source artifacts")
+        pytest.fail("offline summary-page replay must use only pinned source artifacts")
 
     monkeypatch.setattr(module, "fetch_html", unexpected_network)
     monkeypatch.setattr(module, "fetch_pdf", unexpected_network)

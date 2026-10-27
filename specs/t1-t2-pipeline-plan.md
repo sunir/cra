@@ -15,14 +15,14 @@ database, reads each as blank, fills a synthetic amount, and reads it back
 from the generated PDF. T4A exercises the unique-native-widget fallback for
 an XFA control with no dataset bind; the other two use dataset bindings. All
 fields remain review-required, so this verifies input/output mechanics without
-asserting tax meaning or filing correctness. An additional two-language
-`intake-cra-page` regression starts from the official T4SUM landing URLs,
-infers the language, selects the fillable PDF from the page, stores the
-landing-page ID as reviewable evidence, and replays offline from hash-pinned
-artifacts. Both page-intake cases pass. See
+asserting tax meaning or filing correctness. A six-case `intake-cra-page`
+regression starts from the official T4SUM, T4ASUM, and T5SUM landing URLs in
+both languages, infers the language, selects each fillable PDF from its page,
+stores the landing-page ID as reviewable evidence, and replays offline from
+hash-pinned artifacts. All six page-intake cases pass. See
 `tests/test_t1_supporting_intake.py::test_employer_summary_pdfs_enter_the_generic_intake_pipeline`
 and `test_employer_summary_amount_reads_fills_and_reads_back`, plus
-`tests/test_harvest_index.py::test_t4sum_cra_page_auto_selects_fillable_pdf_and_replays_offline`.
+`tests/test_harvest_index.py::test_employer_summary_cra_page_auto_selects_fillable_pdf_and_replays_offline`.
 
 ### 2026-10-27: read and fill unbound T1032 identifiers through native fields
 
