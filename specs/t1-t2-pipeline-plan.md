@@ -8407,3 +8407,16 @@ answer cells. This is a performance-only change and does not alter the
 extractor contract/version. The already-running v13 replay loaded the prior
 code and does not receive this speedup; its reports and integrity still need
 validation on completion.
+
+### 2026-10-27: verify the complete bilingual T1 Schedule 15 CLI slice
+
+The public CLI contract regression
+(`tests/test_t1_schedule15.py::test_t1_schedule15_complete_scoped_contract_through_cli`)
+passes for English and French (2 cases). Each edition describes all 66 mapped
+fields with supported read/fill status, reads the blank PDF, roundtrips all 63
+writable values, preserves all three read-only values, validates the read
+result schema, and checks the filled PDF again by readback. This verifies the
+mapped Schedule 15 slice and adapter behavior; it does not establish complete
+widget coverage or execute the printed calculations. The full offline v13
+catalog replay remains active and still requires report and SQLite-integrity
+validation after it exits.
