@@ -21,11 +21,12 @@ These two blank CRA PDFs are pinned with source URLs and hashes under
 path also ran on both editions with English/French Tesseract data: it persisted
 681 and 787 OCR spans alongside 118 and 103 static candidates respectively.
 Both SQLite catalogs pass `quick_check` with no foreign-key violations. The
-v14 offline index refresh is still running at low CPU and disk priority; its
-latest observed progress is 1,206 of 2,534 form-language entries, with 54
-terminal no-PDF outcomes and no failures. That run will leave v14 static
-evidence in the catalog, so a v15 offline replay is still required after it
-finishes.
+mapped T1 and T2 public-CLI roundtrip gates also pass under v15 (4 bilingual
+cases). The v14 offline index refresh is still running at low CPU and disk
+priority; its latest observed progress is 1,246 of 2,534 form-language
+entries, with 54 terminal no-PDF outcomes and no failures. That run will leave
+v14 static evidence in the catalog, so a v15 offline replay is still required
+after it finishes.
 
 ### 2026-10-27: split continuous raster-table rules under extractor v14
 
