@@ -8428,3 +8428,11 @@ temporary directory and supplied through `LD_LIBRARY_PATH`; no system or
 repository dependency changed. The renderer confirms all 63 mapped writable
 values, including both controls, appear at their expected page and widget
 locations.
+
+Using the same temporary Chromium library path, the independent PDF.js gates
+for the complete mapped T1 5006-R return and T2 return also pass in both
+languages (4 cases): the T1 test checks all 256 writable values, and the T2
+test checks all 317. Combined with the Schedule 15 gate above, all six
+bilingual mapped-slice appearance cases complete successfully. The tests
+verify widget appearance and location for these mapped values; they do not
+claim whole-form semantic coverage or tax calculation.
