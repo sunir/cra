@@ -1756,9 +1756,19 @@ def test_parallel_batches_skip_no_pdf_and_retry_transient_failures(tmp_path, mon
     Draft202012Validator(result_schema).validate(first)
     validate_contract(result_schema, first)
     second_progress = []
+
+    def verify_saved_progress(event):
+        with module.SQLITE_WRITE_LOCK, sqlite3.connect(database) as db:
+            saved_status = db.execute(
+                "SELECT status FROM intake_discoveries WHERE form_id=? AND language=?",
+                (event["form_id"], event["language"]),
+            ).fetchone()
+        assert saved_status == (event["status"],)
+        second_progress.append(event)
+
     second = module.harvest_index_pdfs(
         inventory, database, tmp_path / "artifacts", limit=2, workers=2,
-        include_static_layout=True, progress_callback=second_progress.append,
+        include_static_layout=True, progress_callback=verify_saved_progress,
     )
     third = module.harvest_index_pdfs(
         inventory, database, tmp_path / "artifacts", limit=2, workers=2,

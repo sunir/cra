@@ -8467,4 +8467,6 @@ out-of-order regressions pass (2 tests). A wheel build confirms the schema is
 included in the installed package data. The event phase distinguishes a saved
 PDF-intake entry from parsed landing evidence; the landing-evidence-only path
 now emits parse progress while preserving its all-or-nothing database update.
-Both phase paths pass focused regressions (3 tests).
+Both phase paths pass focused regressions (3 tests). The `entry_saved` callback
+regression now queries SQLite inside the callback and confirms the matching
+form-language discovery row is committed before the progress event is emitted.
