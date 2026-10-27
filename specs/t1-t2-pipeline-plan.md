@@ -8328,3 +8328,7 @@ Repeated code/amount rows also pass through the package path in both languages
 the runner checks the row's box code before transferring its amount to T1 lines
 10120 and 20600, then verifies source and return readbacks. A mismatched T4A
 box code is rejected before an output PDF is created.
+The bilingual T4RSP input regression also passes
+(`tests/test_t4rsp_package_input.py::test_t4rsp_selected_boxes_are_read_into_t1_package_without_implicit_aggregation`;
+2 language cases), reading selected slip boxes into the package and preserving
+each as a separate sourced input instead of silently summing repeated slips.
