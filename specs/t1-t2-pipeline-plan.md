@@ -24,10 +24,10 @@ Both SQLite catalogs pass `quick_check` with no foreign-key violations. The
 mapped T1 and T2 public-CLI roundtrip gates also pass under v15 (4 bilingual
 cases), and the hash-pinned offline replay test passes for a stale extractor
 result (1 test). The v14 offline index refresh is still running at low CPU and
-disk priority; its latest observed progress is 1,318 of 2,534 form-language
-entries, with 54 terminal no-PDF outcomes and no failures. That run will leave
-v14 static evidence in the catalog, so a v15 offline replay is still required
-after it finishes.
+disk priority; its latest observed progress is 1,366 of 2,534 form-language
+entries, with 54 terminal no-PDF outcomes and no failures. A v15 offline replay
+is queued to start at low priority when the v14 process exits, refreshing the
+catalog with the new geometry evidence.
 
 ### 2026-10-27: split continuous raster-table rules under extractor v14
 
