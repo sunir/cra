@@ -8489,3 +8489,8 @@ The T5 Box 30 → Federal Worksheet → T1 return transfer passes again in both
 languages (2 cases). It reads the selected slip value, carries the supplied
 worksheet result into the return, and verifies all generated document values
 by readback without executing worksheet arithmetic.
+
+T3 input and guide routing also pass again (3 bilingual cases): selected Box
+32 transfers to T1 line 12010, while the guide keeps dividend inputs for lines
+12000 and 40425 distinct; generated documents are checked by readback and no
+dividend calculation is executed.
