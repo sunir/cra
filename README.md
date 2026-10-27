@@ -12,20 +12,20 @@ You need Python 3.11 or newer and [uv](https://docs.astral.sh/uv/). In the repos
 uv sync
 ```
 
-Give the tool a CRA PDF you have downloaded:
+Try the included English T2 return first:
 
 ```sh
-tools/inspect-local-pdf.sh /path/to/form.pdf
+tools/inspect-local-pdf.sh data/sources/t2/t2-fill-26e.pdf T2 en
 ```
 
-It creates a new run folder under `build/manual-test/`. Open `description.json` in that folder to see the fields and locations found in the PDF. The SQLite database and `intake.json` are saved beside it. This first step only inspects the PDF; it does not change it.
+It creates a new run folder under `build/manual-test/`. Open `description.json` and look under `documents[0].field_candidates` to see candidate IDs, printed line numbers, descriptions, value types, and PDF locations. For example, in this sample `xfa:00001` is the first nine digits of the business number. The SQLite database and `intake.json` are saved beside the description. Inspection does not change the PDF.
 
-You can also give it an official CRA form page URL or a direct PDF URL to inspect and fill a downloaded form in one run. To do that, prepare a JSON file containing the field IDs from `description.json` and the values you want written:
+To fill that sample field, create `values.json`:
 
 ```json
 {
   "values": {
-    "FIELD_ID_FROM_DESCRIPTION": "Example value"
+    "xfa:00001": "123456789"
   }
 }
 ```
@@ -33,10 +33,10 @@ You can also give it an official CRA form page URL or a direct PDF URL to inspec
 Then run:
 
 ```sh
-tools/roundtrip-local-pdf.sh /path/to/form.pdf values.json T1 en
+tools/roundtrip-local-pdf.sh data/sources/t2/t2-fill-26e.pdf values.json T2 en
 ```
 
-The command writes a new PDF under `build/manual-test/` and reads the requested values back to check that they were saved. It does not overwrite your original PDF. Field IDs and fields the tool can write vary by form, so use the IDs in that form's `description.json`. Use test data first.
+The command writes a new PDF under `build/manual-test/` and reads the requested value back to check that it was saved. It does not overwrite the original. The same commands accept a local CRA PDF in place of the sample; the roundtrip command also accepts an official CRA form page URL or a direct PDF URL. Candidate IDs vary by PDF, so inspect each form and use its own IDs. Use test data first.
 
 ## What works today
 
