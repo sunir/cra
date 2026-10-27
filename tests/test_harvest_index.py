@@ -995,12 +995,12 @@ def test_real_t5007_page_auto_selects_fillable_pdf_and_replays_offline(
         assert db.execute("PRAGMA foreign_key_check").fetchall() == []
 
 
-@pytest.mark.parametrize("form_id", ("T4SUM", "T4ASUM", "T5SUM"))
+@pytest.mark.parametrize("form_id", ("T776", "T1032", "T4SUM", "T4ASUM", "T5SUM"))
 @pytest.mark.parametrize("language", ("en", "fr"))
-def test_employer_summary_cra_page_auto_selects_fillable_pdf_and_replays_offline(
+def test_t1_supporting_form_cra_page_auto_selects_fillable_pdf_and_replays_offline(
     tmp_path, monkeypatch, capsys, form_id, language,
 ):
-    """Pinned CRA summary pages drive fillable-PDF selection and raw intake."""
+    """Pinned CRA supporting-form pages drive PDF selection and raw intake."""
     for key in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GOOGLE_API_KEY"):
         monkeypatch.delenv(key, raising=False)
     source = json.loads(
@@ -1076,14 +1076,15 @@ def test_employer_summary_cra_page_auto_selects_fillable_pdf_and_replays_offline
     assert description["landing_evidence"][0]["landing_sha256"] == landing_hash
     assert any(
         field["printed_identifier"] == {
-            "T4SUM": "14", "T4ASUM": "048", "T5SUM": "10",
+            "T776": "8141", "T1032": "22", "T4SUM": "14",
+            "T4ASUM": "048", "T5SUM": "10",
         }[form_id]
         and field["localization"]["language"] == language
         for field in description["field_candidates"]
     )
 
     def unexpected_network(*_args, **_kwargs):
-        pytest.fail("offline summary-page replay must use only pinned source artifacts")
+        pytest.fail("offline CRA-page replay must use only pinned source artifacts")
 
     monkeypatch.setattr(module, "fetch_html", unexpected_network)
     monkeypatch.setattr(module, "fetch_pdf", unexpected_network)
