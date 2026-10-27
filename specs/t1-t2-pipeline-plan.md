@@ -8321,6 +8321,11 @@ The T2 Schedule 125 package regression passes in both languages
 (`test_t2_package_generates_return_and_all_schedule125_writable_fields`; 2
 cases): it generates the return and schedule, fills all 314 writable fields,
 preserves seven read-only values, and verifies exact schedule readback.
+The T2 Schedule 100 package regression also passes bilingually
+(`test_t2_package_generates_return_and_explicit_schedule_output`; 2 cases),
+generating the T2 return and GIFI schedule and verifying exact readback for all
+220 writable Schedule 100 fields, including the fixed total and a dynamic
+code/amount row.
 Package safety regressions pass (3 tests): unsourced schedules are rejected
 without replacing an existing return, supporting input PDFs are never
 overwritten, and a simulated later-output installation failure restores all
