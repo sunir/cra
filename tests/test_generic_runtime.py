@@ -2403,6 +2403,42 @@ def test_manifest_free_t2_schedule101_field_code_and_amount_roundtrip(
     assert description["landing_evidence"][0]["purpose_candidate"] == manifest["purpose"]
 
     candidates = {field["candidate_id"]: field for field in description["field_candidates"]}
+    assert set(candidates) == {f"xfa:{index:05d}" for index in range(230)}
+    assert {
+        value_type: sum(field["value_type_candidate"] == value_type
+                        for field in candidates.values())
+        for value_type in ("text", "identifier", "decimal", "date", "unknown")
+    } == {"text": 2, "identifier": 107, "decimal": 115, "date": 1, "unknown": 5}
+    readonly_ids = {
+        field["candidate_id"] for field in description["xfa_fields"]
+        if field["access"] == "readOnly"
+    }
+    assert readonly_ids == {"xfa:00196", "xfa:00226", "xfa:00227", "xfa:00228", "xfa:00229"}
+    assert {candidate_id for candidate_id in readonly_ids
+            if candidates[candidate_id]["widget_candidates"]} == {"xfa:00196"}
+    assert candidates["xfa:00196"]["widget_candidates"][0]["value"] == "3640"
+    clear_data_label = "Clear Data" if language == "en" else "Effacer les données"
+    assert candidates["xfa:00000"]["localization"]["description_candidate"] == clear_data_label
+    footnote_ids = {
+        candidate_id for candidate_id, field in candidates.items()
+        if field["localization"]["description_candidate"] == "Footnote"
+        or field["localization"]["description_candidate"] in {f"Note_{n}" for n in range(1, 5)}
+    }
+    assert footnote_ids == {"xfa:00082", "xfa:00162", "xfa:00194", "xfa:00224"}
+    writable_candidates = {
+        candidate_id: field for candidate_id, field in candidates.items()
+        if len(field["widget_candidates"]) == 1
+        and field["value_type_candidate"] in {"text", "identifier", "decimal", "date"}
+        and candidate_id not in readonly_ids
+    }
+    assert set(writable_candidates) == {
+        f"xfa:{index:05d}" for index in range(1, 226)
+        if index not in {82, 162, 194, 196, 224}
+    }
+    assert len(writable_candidates) == 220
+    assert all(field["review_status"] == "review_required" for field in writable_candidates.values())
+    assert all(field["widget_candidates"][0]["display_bbox"]
+               for field in writable_candidates.values())
     field_code = candidates["xfa:00004"]
     amount = candidates["xfa:00005"]
     fixed_code_amount = candidates["xfa:00225"]
@@ -2418,13 +2454,36 @@ def test_manifest_free_t2_schedule101_field_code_and_amount_roundtrip(
     assert "3849" in fixed_code_amount["localization"]["description_candidate"]
     assert "amount" in fixed_code_amount["localization"]["description_candidate"].casefold() \
         or "montant" in fixed_code_amount["localization"]["description_candidate"].casefold()
+    mixed_code_amount_ids = {"xfa:00083", "xfa:00163", "xfa:00195", "xfa:00197", "xfa:00225"}
+    assert all(candidates[candidate_id]["value_type_candidate"] == "decimal"
+               and candidates[candidate_id]["value_type_method"] == "xfa_input_type"
+               for candidate_id in mixed_code_amount_ids)
     assert all(candidates[candidate_id]["widget_candidates"][0]["display_bbox"]
                for candidate_id in ("xfa:00001", "xfa:00002", "xfa:00004", "xfa:00005", "xfa:00225"))
 
     request = ROOT / f"specs/examples/t2sch101-generic-fill.{language}.json"
-    values = json.loads(request.read_text(encoding="utf-8"))["values"]
-    assert set(values) == {"xfa:00001", "xfa:00002", "xfa:00004", "xfa:00005", "xfa:00225"}
-    assert json.loads(request.read_text(encoding="utf-8"))["template_sha256"] == digest
+    example_request = json.loads(request.read_text(encoding="utf-8"))
+    example_values = example_request["values"]
+    assert set(example_values) == {"xfa:00001", "xfa:00002", "xfa:00004", "xfa:00005", "xfa:00225"}
+    assert example_request["template_sha256"] == digest
+    values = {}
+    for candidate_id, field in writable_candidates.items():
+        value_type = field["value_type_candidate"]
+        if candidate_id in example_values:
+            value = example_values[candidate_id]
+        elif value_type == "decimal":
+            value = "1234.56"
+        elif value_type == "date":
+            value = "2025-12-31"
+        elif value_type == "text":
+            value = "Synthetic T2 input"
+        else:
+            value = "0100"
+        values[candidate_id] = value
+    full_request = tmp_path / f"t2sch101-{language}-all-fields.json"
+    full_request.write_text(json.dumps({
+        "schema_version": "1", "template_sha256": digest, "values": values,
+    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     field_args = [arg for candidate_id in values for arg in ("--field", candidate_id)]
     runtime_schema = json.loads(
         (ROOT / "cra_forms/schemas/generic-intake-runtime-result.schema.json").read_text()
@@ -2445,7 +2504,7 @@ def test_manifest_free_t2_schedule101_field_code_and_amount_roundtrip(
     output = tmp_path / f"t2sch101-{language}-filled.pdf"
     filled = subprocess.run(
         [sys.executable, "-m", "cra_forms", "fill-intake", "--pdf", str(pdf),
-         "--database", str(database), "--request", str(request), "--output", str(output)],
+         "--database", str(database), "--request", str(full_request), "--output", str(output)],
         cwd=ROOT, capture_output=True, text=True, check=True,
     )
     fill_result = json.loads(filled.stdout)
@@ -2465,7 +2524,10 @@ def test_manifest_free_t2_schedule101_field_code_and_amount_roundtrip(
     native_fields = PdfReader(output, strict=True).get_fields() or {}
     for candidate_id in values:
         native_name = candidates[candidate_id]["native_pdf_field_candidates"][0]
-        assert str(native_fields[native_name].get("/V")) == values[candidate_id]
+        native_value = values[candidate_id]
+        if candidates[candidate_id]["value_type_candidate"] == "date":
+            native_value = native_value.replace("-", "")
+        assert str(native_fields[native_name].get("/V")) == native_value
     with sqlite3.connect(database) as db:
         assert db.execute("PRAGMA integrity_check").fetchone() == ("ok",)
         assert db.execute("PRAGMA foreign_key_check").fetchall() == []

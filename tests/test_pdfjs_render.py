@@ -369,7 +369,7 @@ def test_manifest_free_t2_schedule16_fields_render_bilingually(tmp_path, languag
     reason="set CRA_PDFJS_RENDER=1 and install tools/pdfjs-xfa-renderer dependencies/browser",
 )
 @pytest.mark.parametrize("language", ("en", "fr"))
-def test_manifest_free_t2_schedule101_identity_code_and_amount_render(tmp_path, language):
+def test_manifest_free_t2_schedule101_all_writable_fields_render_bilingually(tmp_path, language):
     source_dir = ROOT / f"data/sources/t2-indexed/T2SCH101/{language}"
     manifest = json.loads(next(source_dir.glob("*.manifest.json")).read_text(encoding="utf-8"))
     pdf = next(source_dir.glob("*.pdf"))
@@ -385,22 +385,48 @@ def test_manifest_free_t2_schedule101_identity_code_and_amount_render(tmp_path, 
         cwd=ROOT, capture_output=True, text=True, check=True,
     ).stdout)["documents"][0]
     candidates = {field["candidate_id"]: field for field in description["field_candidates"]}
-    selected = [candidates[candidate_id] for candidate_id in
-                ("xfa:00001", "xfa:00002", "xfa:00004", "xfa:00005")]
-    values = {
-        "xfa:00001": "Example Opening Corporation",
-        "xfa:00002": "123456789RC0001",
-        "xfa:00004": "1000",
-        "xfa:00005": "1234.56",
+    readonly_ids = {
+        field["candidate_id"] for field in description["xfa_fields"]
+        if field["access"] == "readOnly"
     }
+    writable = {
+        candidate_id: field for candidate_id, field in candidates.items()
+        if len(field["widget_candidates"]) == 1
+        and field["value_type_candidate"] in {"text", "identifier", "decimal", "date"}
+        and candidate_id not in readonly_ids
+    }
+    assert len(writable) == 220
+    example_path = ROOT / f"specs/examples/t2sch101-generic-fill.{language}.json"
+    examples = json.loads(example_path.read_text(encoding="utf-8"))["values"]
+    values = {}
+    for candidate_id, field in writable.items():
+        value_type = field["value_type_candidate"]
+        if candidate_id in examples:
+            value = examples[candidate_id]
+        elif value_type == "decimal":
+            value = "1234.56"
+        elif value_type == "date":
+            value = "2025-12-31"
+        elif value_type == "text":
+            value = "Synthetic T2 input"
+        else:
+            value = "0100"
+        values[candidate_id] = value
     output = tmp_path / f"t2sch101-generic-filled-{language}.pdf"
     filled = fill_intake_document(pdf, database, digest, values, output)
     assert {item["candidate_id"]: item["readback_value"] for item in filled["written"]} == values
     expected = [{
         "field_name": field["native_pdf_field_candidates"][0],
         "page_index": field["widget_candidates"][0]["page_index"],
-        "expected_value": values[field["candidate_id"]],
-    } for field in selected]
+        "widget_index": field["widget_candidates"][0]["control_index"],
+        "expected_value": (
+            values[candidate_id].replace("-", "")
+            if field["value_type_candidate"] == "date"
+            and field.get("format_picture") == "text{99999999}"
+            else values[candidate_id]
+        ),
+    } for candidate_id, field in writable.items()]
+    expected.sort(key=lambda item: (item["page_index"], item["widget_index"]))
     expected_path = tmp_path / f"t2sch101-expected-{language}.json"
     expected_path.write_text(json.dumps(expected), encoding="utf-8")
     rendered = subprocess.run(
@@ -411,7 +437,7 @@ def test_manifest_free_t2_schedule101_identity_code_and_amount_render(tmp_path, 
     assert rendered.returncode == 0, rendered.stderr
     report = json.loads(rendered.stdout)
     assert report["template_sha256"] == digest
-    assert report["checked_field_count"] == len(expected)
+    assert report["checked_field_count"] == 220
     assert report["appearance_status"] == "all_expected_values_visible"
     assert all(field["visible"] for field in report["fields"])
 

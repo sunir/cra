@@ -8530,3 +8530,28 @@ extractor version 38, which were updated and then passed in the focused rerun.
 This corrects a specific field-type inference; Schedule 101's other generic
 candidates remain review-required and no GIFI accounting semantics are
 inferred.
+
+### 2026-10-27: roundtrip every writable T2 Schedule 101 input
+
+The bilingual manifest-free Schedule 101 CLI regression now accounts for all
+230 candidate IDs from the two-page PDF. It identifies 220 writable values,
+one visible read-only prepopulated code (3640), four read-only XFA internals
+without widgets, one two-widget Clear Data action, and four localized footnote
+controls. Every writable candidate has a localized description and bounding
+box and remains explicitly review-required. The test reads all 220 blank
+fields, fills synthetic values for every type and row, validates the CLI
+result schema, checks exact generic readback and native PDF values (including
+the compact date storage), and verifies SQLite integrity for English and
+French. The focused type-inference and full bilingual roundtrip suite passes
+(3 cases, 213.17 seconds). The operator guide now distinguishes its five-value
+example request from the full 220-field regression. This establishes complete
+generic I/O accounting for these two Schedule 101 editions; it does not attach
+GIFI descriptions to arbitrary codes, approve semantic mappings, or calculate
+opening balances.
+
+The independent PDF.js regression now renders every one of those 220 writable
+values and confirms its visible value in the correct widget. Both English and
+French cases pass (2 cases, 194.13 seconds). The operator guide documents this
+optional appearance gate. Schedule 101 candidates remain review-required, and
+the remaining known limits are semantic GIFI-code interpretation and tax
+logic, not field read/write coverage for these editions.

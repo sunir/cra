@@ -1253,9 +1253,11 @@ CRA_PDFJS_RENDER=1 uv run --active pytest -q \
 The bilingual [T2 Schedule 101](https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch101.html)
 roundtrip runs without a semantic manifest or LLM. It reads corporation
 identity and the opening-balance table, distinguishes the numeric GIFI field
-code from its decimal amount using the localized column label, fills synthetic
-values, and verifies exact PDF readback, geometry, and SQLite integrity. The
-fields remain review-required, and blank rows are not assigned GIFI meanings.
+code from its decimal amount using the localized column label, and accounts
+for all 230 generic field candidates. It roundtrips all 220 writable data
+fields, checks the visible read-only code and non-data controls, verifies exact
+PDF readback and bounding boxes, and checks SQLite integrity. The fields
+remain review-required, and blank rows are not assigned GIFI meanings.
 
 ```sh
 uv run --active pytest -q \
@@ -1264,7 +1266,16 @@ uv run --active pytest -q \
 
 The checked-in requests are
 `specs/examples/t2sch101-generic-fill.en.json` and
-`specs/examples/t2sch101-generic-fill.fr.json`.
+`specs/examples/t2sch101-generic-fill.fr.json`. They show a small sample
+request; the regression builds synthetic values for every writable field.
+
+An optional PDF.js test independently checks that all 220 values are visible
+in the filled PDFs in both languages:
+
+```sh
+CRA_PDFJS_RENDER=1 uv run --active pytest -q \
+  tests/test_pdfjs_render.py::test_manifest_free_t2_schedule101_all_writable_fields_render_bilingually
+```
 
 ## Manifest-free intake on T2 Schedule 11
 
