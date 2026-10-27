@@ -74,6 +74,7 @@ def test_page_form_id_candidates_cover_the_pinned_bilingual_cra_index_exactly():
         [
             "You must download the accessible fillable PDF to your computer.",
             "Use your preferred screen reader to listen to the e-text file.",
+            "You can order forms and publications in digital audio, electronic text, braille, or large print.",
             "You can order digital audio, electronic text, braille or large print versions.",
         ],
         "Use this form to request an adjustment to an individual income tax return.",
@@ -82,6 +83,8 @@ def test_page_form_id_candidates_cover_the_pinned_bilingual_cra_index_exactly():
         [
             "Vous devez télécharger le formulaire PDF à remplir.",
             "Utilisez votre lecteur d’écran préféré pour écouter le fichier en format électronique.",
+            "Utilisez le lecteur d'écran de votre choix pour écouter le fichier texte électronique.",
+            "Vous pouvez commander des formulaires et des publications en fichier audio numérique, en texte électronique, en braille ou en gros caractères afin qu'ils vous soient envoyés par la poste :",
             "Vous pouvez commander des versions audio, électroniques, en braille ou en gros caractères.",
         ],
         "Utilisez ce formulaire pour demander un redressement d’une déclaration de revenus.",

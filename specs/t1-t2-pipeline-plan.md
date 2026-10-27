@@ -8207,8 +8207,43 @@ work. Its coverage now includes `landing_evidence_current` and
 existing `pending_refresh` retained for compatibility). The packaged and
 specification schemas are synchronized. A schema-validated no-op replay reports
 2,534 current landing-evidence rows, zero pending landing refreshes, 2,257
-current PDF intakes, and 223 pending PDF-stage refreshes. All 914 indexed T1/T2
-form-language entries are current under the full intake freshness check; the
-223 stale PDF-stage entries are outside the T1/T2 prefix slice. The focused
+current PDF intakes, and 223 pending PDF-stage refreshes. All 914 indexed form-language entries whose IDs begin with T1 or T2 are current
+under the full intake freshness check; the 223 stale PDF-stage entries are
+outside that ID-prefix slice. The focused
 offline replay regression passes and asserts these two freshness scopes
 independently.
+
+### 2026-10-27: expose raw intake separately from semantic coverage
+
+The all-form completeness builder now reads the semantic catalog and generic
+intake ledger separately, with the per-document `report-intake` output used for
+efficient raw field aggregation. The generated 1,267-row bilingual table now
+shows raw discovery/intake status, PDFs, field candidates, geometry, localized
+descriptions, PDF/landing rule candidates, and landing purpose alongside
+semantic fields and verified read/fill capability. It records bilingual raw
+PDF intake for 1,237 IDs; among target objectives, 50/53 T1 IDs and 145/145 T2
+IDs have raw PDFs in both languages. T183 remains semantically uncatalogued
+while its 31 bilingual raw field candidates, geometry, descriptions, and
+written-rule evidence are visible. The regression creates bilingual generic
+PDF intakes and verifies language-scoped raw counts stay distinct from zero
+semantic catalog fields.
+
+That refreshed inventory exposed another French T1-ADJ accessibility paragraph
+that had passed the earlier v7/v8 purpose filters. The bilingual boilerplate
+filter now covers CRA's alternate-format ordering wording, versioned as v9.
+An offline replay of all 2,534 pinned language entries completed without PDF
+re-extraction; all rows use v9, with 2,480 PDF intakes, 54 no-PDF outcomes,
+and zero landing-evidence rows pending. T1-ADJ's English purpose remains
+PDF-sourced; its French purpose is now unresolved rather than accessibility
+text. The v9 run report is retained locally under `build/`; the v7 checked-in
+run record remains historical. PDF-stage freshness is separate: 2,257 current
+and 223 pending. See `specs/evidence/cra-form-completeness-raw-intake-update-2026-10-27.md`.
+
+The same raw-intake evidence selected T183 as a representative uncatalogued T1
+supporting document. Running `tools/roundtrip-local-pdf.sh` on its English 2025
+CRA PDF filled raw XFA candidate `xfa:00003` with a synthetic name and
+independently read it back; the generated SQLite database passed `quick_check`
+and had no foreign-key violations. The helper preserved `review_required`
+semantic status and `not_implemented` tax validation. This verifies the generic
+pipeline can operate on a document before it has a reviewed semantic catalog
+mapping; it does not make the raw candidate an approved field contract.

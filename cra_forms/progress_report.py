@@ -6,7 +6,7 @@ import csv
 import json
 import re
 import sqlite3
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
@@ -47,8 +47,204 @@ def _query_one(db: sqlite3.Connection, sql: str, params: tuple[Any, ...]) -> int
     return int(db.execute(sql, params).fetchone()[0])
 
 
+def _empty_generic_intake_metrics() -> dict[str, Any]:
+    metrics: dict[str, Any] = {}
+    for language in ("en", "fr"):
+        metrics[f"raw_intake_status_{language}"] = "not_index_discovered"
+        metrics[f"generic_intake_status_{language}"] = "not_intaken"
+        metrics[f"raw_pdf_artifacts_{language}"] = 0
+        metrics[f"raw_field_candidates_{language}"] = 0
+        metrics[f"raw_fields_with_geometry_{language}"] = 0
+        metrics[f"raw_static_geometry_candidates_{language}"] = 0
+        metrics[f"raw_localized_descriptions_{language}"] = 0
+        metrics[f"raw_pdf_rule_candidates_{language}"] = 0
+        metrics[f"landing_rule_candidates_{language}"] = 0
+        metrics[f"landing_purpose_candidate_{language}"] = ""
+    return metrics
+
+
+def _generic_intake_metrics_by_form(db: sqlite3.Connection) -> dict[tuple[str, str], dict[str, Any]]:
+    """Aggregate the raw intake ledger in grouped scans for all indexed forms."""
+    tables = {row[0] for row in db.execute(
+        "SELECT name FROM sqlite_master WHERE type='table'"
+    )}
+    metrics: dict[tuple[str, str], dict[str, Any]] = {}
+    hashes_by_key: dict[tuple[str, str], set[str]] = defaultdict(set)
+
+    def for_key(key: tuple[str, str]) -> dict[str, Any]:
+        return metrics.setdefault(key, _empty_generic_intake_metrics())
+
+    if "intake_discoveries" in tables:
+        for form_id, language, status, digest, purpose in db.execute(
+            "SELECT form_id,language,status,artifact_sha256,landing_page_purpose_candidate "
+            "FROM intake_discoveries"
+        ):
+            row = for_key((form_id, language))
+            if status:
+                row[f"raw_intake_status_{language}"] = status
+            if digest:
+                hashes_by_key[(form_id, language)].add(digest)
+            if purpose and not row[f"landing_purpose_candidate_{language}"]:
+                row[f"landing_purpose_candidate_{language}"] = purpose
+    if "intake_documents" in tables:
+        for form_id, language, digest, status in db.execute(
+            "SELECT source_form_id,source_language,sha256,intake_status FROM intake_documents "
+            "WHERE source_form_id IS NOT NULL AND source_language IN ('en','fr')"
+        ):
+            key = (form_id, language)
+            row = for_key(key)
+            if digest:
+                hashes_by_key[key].add(digest)
+            if status and row[f"generic_intake_status_{language}"] == "not_intaken":
+                row[f"generic_intake_status_{language}"] = status
+            elif status and status not in row[f"generic_intake_status_{language}"].split(","):
+                row[f"generic_intake_status_{language}"] += f",{status}"
+
+    hash_owners: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    for key, hashes in hashes_by_key.items():
+        for digest in hashes:
+            hash_owners[digest].append(key)
+            for_key(key)[f"raw_pdf_artifacts_{key[1]}"] += 1
+
+    all_hashes = sorted(hash_owners)
+
+    def add_digest_count(query: str, target_field: str, extra_language: bool = False) -> None:
+        # Restrict each aggregate to source hashes linked to the inventory.
+        # Full GROUP BY scans over large historical intake tables are needlessly
+        # expensive when the indexed hash is already the leading key.
+        for start in range(0, len(all_hashes), 500):
+            chunk = all_hashes[start:start + 500]
+            marks = ",".join("?" for _ in chunk)
+            for digest, *values in db.execute(query.format(marks=marks), chunk):
+                for key in hash_owners.get(digest, ()):
+                    if extra_language:
+                        language, count = values
+                        if language == key[1]:
+                            for_key(key)[f"{target_field}_{key[1]}"] += count
+                    else:
+                        for_key(key)[f"{target_field}_{key[1]}"] += values[0]
+
+    if "intake_field_candidates" in tables:
+        add_digest_count(
+            "SELECT sha256,count(*) FROM intake_field_candidates "
+            "WHERE sha256 IN ({marks}) GROUP BY sha256",
+            "raw_field_candidates",
+        )
+    if {"intake_field_widgets", "intake_controls"} <= tables:
+        add_digest_count(
+            "SELECT w.sha256,count(DISTINCT w.candidate_id) FROM intake_field_widgets w "
+            "JOIN intake_controls c ON c.sha256=w.sha256 AND c.control_index=w.control_index "
+            "WHERE w.sha256 IN ({marks}) AND c.x0 IS NOT NULL AND c.y0 IS NOT NULL "
+            "AND c.x1 IS NOT NULL AND c.y1 IS NOT NULL GROUP BY w.sha256",
+            "raw_fields_with_geometry",
+        )
+    if "static_layout_candidates" in tables:
+        add_digest_count(
+            "SELECT source_sha256,count(*) FROM static_layout_candidates "
+            "WHERE source_sha256 IN ({marks}) GROUP BY source_sha256",
+            "raw_static_geometry_candidates",
+        )
+    if "intake_field_localizations" in tables:
+        add_digest_count(
+            "SELECT sha256,language,count(*) FROM intake_field_localizations "
+            "WHERE sha256 IN ({marks}) AND "
+            "description_candidate IS NOT NULL AND trim(description_candidate)<>'' "
+            "GROUP BY sha256,language", "raw_localized_descriptions", extra_language=True,
+        )
+    if "intake_pdf_rule_candidates" in tables:
+        add_digest_count(
+            "SELECT sha256,language,count(*) FROM intake_pdf_rule_candidates "
+            "WHERE sha256 IN ({marks}) GROUP BY sha256,language",
+            "raw_pdf_rule_candidates", extra_language=True,
+        )
+    if "intake_landing_rule_candidates" in tables:
+        for form_id, language, count in db.execute(
+            "SELECT form_id,language,count(*) FROM intake_landing_rule_candidates GROUP BY form_id,language"
+        ):
+            for_key((form_id, language))[f"landing_rule_candidates_{language}"] = count
+    return metrics
+
+
+def _generic_intake_metrics(db: sqlite3.Connection, form_id: str) -> dict[str, Any]:
+    """Report raw generic-intake evidence separately from reviewed catalog fields."""
+    all_metrics = _generic_intake_metrics_by_form(db)
+    return _combined_generic_intake_metrics(form_id, all_metrics)
+
+
+def _generic_intake_metrics_from_report(
+    db: sqlite3.Connection, intake_report: dict[str, Any],
+) -> dict[tuple[str, str], dict[str, Any]]:
+    """Use the generated per-document coverage report for large raw corpora."""
+    metrics: dict[tuple[str, str], dict[str, Any]] = {}
+    hashes_by_key: dict[tuple[str, str], set[str]] = defaultdict(set)
+
+    def for_key(key: tuple[str, str]) -> dict[str, Any]:
+        return metrics.setdefault(key, _empty_generic_intake_metrics())
+
+    for document in intake_report.get("document_coverage", []):
+        form_id = document.get("source_form_id")
+        language = document.get("source_language")
+        digest = document.get("sha256")
+        if not form_id or language not in {"en", "fr"}:
+            continue
+        key = (form_id, language)
+        row = for_key(key)
+        if digest:
+            hashes_by_key[key].add(digest)
+        row[f"generic_intake_status_{language}"] = document.get(
+            "latest_stage_status", "review_required",
+        )
+        row[f"raw_field_candidates_{language}"] += int(document.get("field_candidate_count", 0))
+        row[f"raw_fields_with_geometry_{language}"] += max(
+            0, int(document.get("field_candidate_count", 0))
+            - int(document.get("missing_widget_geometry_count", 0)),
+        )
+        row[f"raw_static_geometry_candidates_{language}"] += int(
+            document.get("static_layout_candidate_count", 0)
+        )
+        row[f"raw_localized_descriptions_{language}"] += int(
+            document.get(f"localized_description_{language}_count", 0)
+        )
+        row[f"raw_pdf_rule_candidates_{language}"] += int(
+            document.get("pdf_rule_candidate_count", 0)
+        )
+    for key, hashes in hashes_by_key.items():
+        for_key(key)[f"raw_pdf_artifacts_{key[1]}"] = len(hashes)
+
+    tables = {row[0] for row in db.execute(
+        "SELECT name FROM sqlite_master WHERE type='table'"
+    )}
+    if "intake_discoveries" in tables:
+        for form_id, language, status, purpose in db.execute(
+            "SELECT form_id,language,status,landing_page_purpose_candidate "
+            "FROM intake_discoveries"
+        ):
+            row = for_key((form_id, language))
+            row[f"raw_intake_status_{language}"] = status or "not_index_discovered"
+            if purpose:
+                row[f"landing_purpose_candidate_{language}"] = purpose
+    if "intake_landing_rule_candidates" in tables:
+        for form_id, language, count in db.execute(
+            "SELECT form_id,language,count(*) FROM intake_landing_rule_candidates GROUP BY form_id,language"
+        ):
+            for_key((form_id, language))[f"landing_rule_candidates_{language}"] = count
+    return metrics
+
+
+def _combined_generic_intake_metrics(
+    form_id: str, generic_metrics: dict[tuple[str, str], dict[str, Any]],
+) -> dict[str, Any]:
+    result = _empty_generic_intake_metrics()
+    for language in ("en", "fr"):
+        values = generic_metrics.get((form_id, language), {})
+        result.update({key: value for key, value in values.items() if key.endswith(f"_{language}")})
+    return result
+
+
 def _form_metrics(
     db: sqlite3.Connection, form_id: str, catalog_form: dict[str, Any] | None,
+    intake_db: sqlite3.Connection | None = None,
+    generic_metrics: dict[tuple[str, str], dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     editions = catalog_form["editions"] if catalog_form else []
     edition_ids = [e["edition_id"] for e in editions]
@@ -68,6 +264,7 @@ def _form_metrics(
             "write_status_en": "not catalogued", "write_status_fr": "not catalogued",
             "ocr_status": "not assessed",
             "written_rules_en": 0, "written_rules_fr": 0,
+            **_metrics_for_form(intake_db or db, form_id, generic_metrics),
         }
 
     artifacts = [a for e in editions for a in e["artifacts"]]
@@ -135,21 +332,45 @@ def _form_metrics(
         counts["ocr_status"] = "not implemented for unmapped raster/print pages"
     else:
         counts["ocr_status"] = "not assessed"
-    return counts
+    return {**counts, **_metrics_for_form(intake_db or db, form_id, generic_metrics)}
 
 
-def build_inventory(index_path: Path, report_path: Path, database_path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def _metrics_for_form(
+    db: sqlite3.Connection, form_id: str,
+    generic_metrics: dict[tuple[str, str], dict[str, Any]] | None,
+) -> dict[str, Any]:
+    if generic_metrics is None:
+        return _generic_intake_metrics(db, form_id)
+    return _combined_generic_intake_metrics(form_id, generic_metrics)
+
+
+def build_inventory(
+    index_path: Path, report_path: Path, database_path: Path,
+    intake_database_path: Path | None = None,
+    intake_report_path: Path | None = None,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     index = json.loads(index_path.read_text(encoding="utf-8"))
     report = json.loads(report_path.read_text(encoding="utf-8"))
     forms = {form["form_id"]: form for form in report["forms"]}
     db = sqlite3.connect(database_path)
+    intake_db = db
+    close_intake_db = False
+    if intake_database_path and intake_database_path.resolve() != database_path.resolve():
+        intake_db = sqlite3.connect(intake_database_path)
+        close_intake_db = True
+    if intake_report_path and intake_report_path.exists():
+        generic_metrics = _generic_intake_metrics_from_report(
+            intake_db, json.loads(intake_report_path.read_text(encoding="utf-8")),
+        )
+    else:
+        generic_metrics = _generic_intake_metrics_by_form(intake_db)
     rows: list[dict[str, Any]] = []
     for entry in index["entries"]:
         form_id = entry["form_id"]
         title_en = entry["languages"]["en"]["title"]
         cat = forms.get(form_id)
         objective, basis = classify_objective(form_id, title_en, cat.get("family") if cat else None)
-        metrics = _form_metrics(db, form_id, cat)
+        metrics = _form_metrics(db, form_id, cat, intake_db, generic_metrics)
         rows.append({
             "form_id": form_id, "target_objective": objective, "objective_basis": basis,
             "title_en": title_en, "title_fr": entry["languages"]["fr"]["title"],
@@ -188,15 +409,21 @@ def build_inventory(index_path: Path, report_path: Path, database_path: Path) ->
             "partial_static_both_languages": sum(
                 int(r["static_fields_en"]) > 0 and int(r["static_fields_fr"]) > 0 for r in group
             ),
+            "raw_intake_both_languages": sum(
+                int(r["raw_pdf_artifacts_en"]) > 0 and int(r["raw_pdf_artifacts_fr"]) > 0
+                for r in group
+            ),
         }
     db.close()
+    if close_intake_db:
+        intake_db.close()
     return rows, summary
 
 
 def write_inventory(rows: list[dict[str, Any]], summary: dict[str, Any], csv_path: Path, markdown_path: Path) -> None:
     csv_path.parent.mkdir(parents=True, exist_ok=True)
     with csv_path.open("w", encoding="utf-8-sig", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     lines = [
@@ -213,21 +440,29 @@ def write_inventory(rows: list[dict[str, Any]], summary: dict[str, Any], csv_pat
         "Objective grouping outside catalogued T1/T2 family labels is deterministic title/ID keyword matching "
         "and should be reviewed before using it as a filing dependency graph.",
         "",
-        "| Target objective | CRA index IDs | Catalogued | Any edition read-supported EN/FR | Any edition write-supported EN/FR | Partial static mappings EN/FR |",
-        "|---|---:|---:|---:|---:|---:|",
+        "| Target objective | CRA index IDs | Catalogued | Raw PDF intake EN/FR | Any edition read-supported EN/FR | Any edition write-supported EN/FR | Partial static mappings EN/FR |",
+        "|---|---:|---:|---:|---:|---:|---:|",
     ]
     for objective in OBJECTIVES:
         group = summary["objectives"][objective]
         lines.append(
-            f"| {objective} | {group['indexed']} | {group['catalogued']} | "
+            f"| {objective} | {group['indexed']} | {group['catalogued']} | {group.get('raw_intake_both_languages', 0)} | "
             f"{group.get('supported_read_both_languages', 0)} | {group.get('supported_write_both_languages', 0)} | "
             f"{group.get('partial_static_both_languages', 0)} |"
         )
+    lines.extend([
+        "",
+        "‘Raw PDF intake EN/FR’ counts unique form IDs with at least one generic PDF intake in both languages. "
+        "The detailed table separates index discovery status, generic extraction status, heuristic field candidates, "
+        "geometry, localized candidate descriptions, and written rule candidates from normalized semantic fields "
+        "and verified read/fill capability. Generic candidates remain review-required and do not count as approved "
+        "form mappings.",
+    ])
     detail_path = markdown_path.with_name("cra-form-completeness-forms.md")
     detail_link = detail_path.name
     lines.extend([
         "", "The full table includes every indexed ID, English/French names and landing pages, archive status, "
-        "catalog/edition/artifact coverage, semantic and static field counts, value-region bounding boxes, "
+        "catalog/edition/artifact coverage, raw generic-intake candidates and rules, semantic and static field counts, value-region bounding boxes, "
         "scoped read/write capability, OCR status, and written-only rule counts:",
         "", f"[View the objective-grouped table for every indexed form]({detail_link})", "",
         "[Download the full bilingual form inventory CSV](evidence/cra-form-completeness.csv)", "",
@@ -251,7 +486,8 @@ def write_inventory(rows: list[dict[str, Any]], summary: dict[str, Any], csv_pat
         "and cancelled entries. Objective assignment for T1/T2 uses the catalog family; other objectives use form-ID "
         "and title evidence and may need review. NOAs are CRA-issued account records rather than blank forms, so "
         "the NOA objective is shown separately and has no standalone form IDs in this index.", "",
-        "Field counts are per language and aggregate all indexed editions currently in the catalog. Semantic fields "
+        "Raw intake fields are heuristic candidates and do not imply approved mappings; their counts come from the "
+        "generic intake ledger. Field counts are per language and aggregate all indexed editions currently in the catalog. Semantic fields "
         "are normalized database fields; static fields are mapped fields for noninteractive PDF overlays; bbox "
         "counts include those static rectangles and native widget boxes. Read/fill support applies to at least one "
         "mapped scope in a cataloged edition, not the whole form. Rules are written-only unless a separate logic "
@@ -263,8 +499,8 @@ def write_inventory(rows: list[dict[str, Any]], summary: dict[str, Any], csv_pat
         group = [row for row in rows if row["target_objective"] == objective]
         detail.extend([
             f"## {objective} ({len(group)} indexed IDs; {sum(r['catalogued'] == 'yes' for r in group)} catalogued)", "",
-            "| Form ID | CRA name / stated purpose (EN) | CRA name / stated purpose (FR) | Index status | Catalogued | Semantic fields EN/FR | Static fields EN/FR | Bboxes EN/FR | Read EN/FR | Fill EN/FR | Written rules EN/FR | OCR |",
-            "|---|---|---|---|---:|---:|---:|---:|---|---|---:|---|",
+            "| Form ID | CRA title (EN) | CRA title (FR) | Purpose candidate EN/FR | Index status | Catalogued | Discovery status EN/FR | Generic status EN/FR | Raw PDFs EN/FR | Raw fields EN/FR | Raw fields with geometry EN/FR | Static geometry candidates EN/FR | Semantic fields EN/FR | Static fields EN/FR | Bboxes EN/FR | Read EN/FR | Fill EN/FR | PDF rules EN/FR | Landing rules EN/FR | Written rules EN/FR | OCR |",
+            "|---|---|---|---|---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|---:|---:|---:|---|",
         ])
         for row in group:
             name_en = row["title_en"].replace("|", "\\|").replace("\n", " ")
@@ -280,10 +516,22 @@ def write_inventory(rows: list[dict[str, Any]], summary: dict[str, Any], csv_pat
             read = f"{row['read_status_en']} / {row['read_status_fr']}"
             fill = f"{row['write_status_en']} / {row['write_status_fr']}"
             rules = f"{row['written_rules_en']}/{row['written_rules_fr']}"
+            raw_status = f"{row['raw_intake_status_en']} / {row['raw_intake_status_fr']}"
+            generic_status = f"{row['generic_intake_status_en']} / {row['generic_intake_status_fr']}"
+            purposes = " / ".join(
+                value.replace("|", "\\|").replace("\n", " ")
+                for value in (row["landing_purpose_candidate_en"], row["landing_purpose_candidate_fr"])
+            )
+            raw_pdfs = f"{row['raw_pdf_artifacts_en']}/{row['raw_pdf_artifacts_fr']}"
+            raw_fields = f"{row['raw_field_candidates_en']}/{row['raw_field_candidates_fr']}"
+            raw_bbox = f"{row['raw_fields_with_geometry_en']}/{row['raw_fields_with_geometry_fr']}"
+            raw_static = f"{row['raw_static_geometry_candidates_en']}/{row['raw_static_geometry_candidates_fr']}"
+            pdf_rules = f"{row['raw_pdf_rule_candidates_en']}/{row['raw_pdf_rule_candidates_fr']}"
+            landing_rules = f"{row['landing_rule_candidates_en']}/{row['landing_rule_candidates_fr']}"
             ocr = row["ocr_status"].replace("|", "\\|")
             detail.append(
-                f"| {form_link} | {name_en} | {name_fr} | {row['index_status_en']} | {row['catalogued']} | {semantic} | {static} | "
-                f"{bboxes} | {read} | {fill} | {rules} | {ocr} |"
+                f"| {form_link} | {name_en} | {name_fr} | {purposes} | {row['index_status_en']} | {row['catalogued']} | {raw_status} | {generic_status} | {raw_pdfs} | {raw_fields} | {raw_bbox} | {raw_static} | {semantic} | {static} | "
+                f"{bboxes} | {read} | {fill} | {pdf_rules} | {landing_rules} | {rules} | {ocr} |"
             )
         detail.append("")
     detail_path.write_text("\n".join(detail), encoding="utf-8")
