@@ -34,7 +34,7 @@ _LABELED_SHORT_ID = re.compile(
     r"\b(?:box|case|line|ligne|option)\s*(?:no\.?\s*)?#?\s*(\d{1,3})(?!\w)",
     re.IGNORECASE,
 )
-EXTRACTOR_VERSION = "static-vector-raster-ocr-labels-v14"
+EXTRACTOR_VERSION = "static-vector-raster-ocr-labels-v15"
 TYPE_CUE_MIGRATION_VERSION = "static-vector-raster-ocr-labels-v13"
 _DARK_PIXEL_TRANSLATION = bytes(1 if value < 170 else 0 for value in range(256))
 _DARK_PIXEL_RUN = re.compile(b"\x01+")
@@ -421,7 +421,7 @@ def reclassify_static_layout_types(
             if candidate_count != report.get("candidate_count"):
                 raise ValueError(f"stored static report candidate count mismatch for {source_sha256}")
             # This is a label/type-only migration. Do not claim the geometry
-            # improvements of the current v14 extractor without re-reading PDF.
+            # improvements of the current v15 extractor without re-reading PDF.
             report["extractor_version"] = TYPE_CUE_MIGRATION_VERSION
             Draft202012Validator(schema).validate(report)
             persist_static_layout_discovery(str(database), report)
@@ -717,17 +717,100 @@ def _merge_raster_segments(
     ]
 
 
+def _estimate_raster_skew(page: pymupdf.Page) -> float:
+    """Estimate a small page rotation from horizontal ink concentration.
+
+    Nine low-resolution renders avoid requiring an optional image-processing
+    dependency. A material gain over the unrotated score is required before
+    changing the measured geometry.
+    """
+    scores: list[tuple[int, float]] = []
+    translation = bytes(1 if value < 210 else 0 for value in range(256))
+    for step in range(-8, 9, 2):
+        angle = step / 10
+        pixmap = page.get_pixmap(
+            matrix=pymupdf.Matrix(1, 1).prerotate(angle),
+            colorspace=pymupdf.csGRAY, alpha=False,
+        )
+        if pixmap.n != 1:
+            continue
+        mask = pixmap.samples.translate(translation)
+        row_width = pixmap.width
+        score = sum(
+            count * count
+            for count in (
+                mask[y * row_width:(y + 1) * row_width].count(1)
+                for y in range(pixmap.height)
+            )
+            if count > 30
+        )
+        scores.append((score, angle))
+    if not scores:
+        return 0.0
+    best_score, best_angle = max(scores, key=lambda item: (item[0], -abs(item[1])))
+    zero_score = next((score for score, angle in scores if angle == 0), 0)
+    if best_angle == 0 or best_score <= zero_score * 1.1:
+        return 0.0
+    return best_angle
+
+
 def _raster_cells(page: pymupdf.Page) -> list[tuple[pymupdf.Rect, str]]:
+    """Find review-only raster cells, deskewing only when the score improves."""
+    base_pixmap = page.get_pixmap(dpi=144, colorspace=pymupdf.csGRAY, alpha=False)
+    if base_pixmap.n != 1:
+        return []
+    base_cells = _raster_cells_from_pixmap(page.rect, base_pixmap)
+    angle = _estimate_raster_skew(page)
+    if angle == 0:
+        return base_cells
+
+    scale = 2
+    matrix = pymupdf.Matrix(scale, scale).prerotate(angle)
+    rotated_pixmap = page.get_pixmap(
+        matrix=matrix, colorspace=pymupdf.csGRAY, alpha=False,
+    )
+    rotated_page_rect = pymupdf.Rect(
+        0, 0, rotated_pixmap.width / scale, rotated_pixmap.height / scale,
+    )
+    rotated_cells = _raster_cells_from_pixmap(rotated_page_rect, rotated_pixmap)
+    if len(rotated_cells) <= len(base_cells):
+        return base_cells
+
+    inverse = pymupdf.Matrix(matrix)
+    inverse.invert()
+    mapped: list[tuple[pymupdf.Rect, str]] = []
+    for rect, boundary_status in rotated_cells:
+        points = [
+            pymupdf.Point(
+                x * scale + rotated_pixmap.irect[0],
+                y * scale + rotated_pixmap.irect[1],
+            ) * inverse
+            for x, y in (
+                (rect.x0, rect.y0), (rect.x1, rect.y0),
+                (rect.x1, rect.y1), (rect.x0, rect.y1),
+            )
+        ]
+        original_rect = pymupdf.Rect(
+            min(point.x for point in points), min(point.y for point in points),
+            max(point.x for point in points), max(point.y for point in points),
+        ) & page.rect
+        if original_rect.is_valid and not original_rect.is_empty:
+            mapped.append((original_rect, boundary_status))
+    return mapped if len(mapped) > len(base_cells) else base_cells
+
+
+def _raster_cells_from_pixmap(
+    page_rect: pymupdf.Rect, pixmap: pymupdf.Pixmap,
+) -> list[tuple[pymupdf.Rect, str]]:
     """Find axis-aligned closed answer cells in a full-page raster scan.
 
     Pixel geometry is only a review candidate. Labels, types, and semantic
     meanings still require OCR evidence and human review.
     """
-    dpi = 144
-    pixmap = page.get_pixmap(dpi=dpi, colorspace=pymupdf.csGRAY, alpha=False)
     if pixmap.n != 1:
         return []
     width, height = pixmap.width, pixmap.height
+    dpi = 144
     minimum_horizontal = int(18 * dpi / 72)
     minimum_vertical = int(7 * dpi / 72)
     horizontal_raw: list[tuple[int, int, int]] = []
@@ -756,8 +839,8 @@ def _raster_cells(page: pymupdf.Page) -> list[tuple[pymupdf.Rect, str]]:
 
     horizontal = sorted(_merge_raster_segments(horizontal_raw), key=lambda item: item[0])
     vertical = _merge_raster_segments(vertical_raw)
-    width_points = page.rect.width / width
-    height_points = page.rect.height / height
+    width_points = page_rect.width / width
+    height_points = page_rect.height / height
     result: dict[tuple[float, float, float, float], pymupdf.Rect] = {}
     max_height_pixels = int(42 / height_points)
     for top_index, (top, top_left, top_right) in enumerate(horizontal):

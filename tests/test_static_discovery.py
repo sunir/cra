@@ -1,8 +1,9 @@
 from __future__ import annotations
 
+import base64
 import hashlib
 import json
-import base64
+import math
 import sqlite3
 import subprocess
 import sys
@@ -15,9 +16,10 @@ import pytest
 from cra_forms.ingest import ingest_pdf
 from cra_forms import generic_intake
 from cra_forms import __main__ as cra_cli
+from cra_forms import static_discovery as static_discovery_module
 from cra_forms.generic_intake import load_intake_ocr_spans
 from cra_forms.static_discovery import (
-    _suggest_identifier_cell_pairs, discover_static_layout,
+    EXTRACTOR_VERSION, _suggest_identifier_cell_pairs, discover_static_layout,
     persist_static_layout_discovery,
 )
 from cra_forms.static_runtime import _static_mapping_sha256, fill_static_form, read_static_form
@@ -104,13 +106,23 @@ def _two_rasterized_cells_pdf() -> bytes:
     return payload
 
 
-def _rasterized_table_grid_pdf() -> bytes:
+def _rasterized_table_grid_pdf(angle_degrees: float = 0) -> bytes:
     source = pymupdf.open()
     page = source.new_page(width=612, height=792)
+    angle = math.radians(angle_degrees)
+    center_x, center_y = 270, 160
+
+    def rotated(x, y):
+        dx, dy = x - center_x, y - center_y
+        return (
+            center_x + dx * math.cos(angle) - dy * math.sin(angle),
+            center_y + dx * math.sin(angle) + dy * math.cos(angle),
+        )
+
     for x in (120, 220, 320, 420):
-        page.draw_line((x, 140), (x, 180), color=(0, 0, 0), width=.5)
+        page.draw_line(rotated(x, 140), rotated(x, 180), color=(0, 0, 0), width=.5)
     for y in (140, 160, 180):
-        page.draw_line((120, y), (420, y), color=(0, 0, 0), width=.5)
+        page.draw_line(rotated(120, y), rotated(420, y), color=(0, 0, 0), width=.5)
     image = page.get_pixmap(dpi=144, alpha=False).tobytes("png")
     source.close()
 
@@ -194,6 +206,19 @@ def test_discover_static_layout_emits_unwritable_review_candidates():
     assert suggestion["writable"] is False
 
 
+def test_skew_estimation_is_skipped_for_vector_only_pages(monkeypatch):
+    def unexpected_skew_estimation(_page):
+        raise AssertionError("skew estimation should be limited to scanned pages")
+
+    monkeypatch.setattr(
+        static_discovery_module, "_estimate_raster_skew", unexpected_skew_estimation,
+    )
+
+    report = discover_static_layout(_fixture_pdf())
+
+    assert report["candidate_count"] == 2
+
+
 def test_discovery_finds_three_sided_vector_cell_as_review_only_candidate():
     report = discover_static_layout(_three_sided_cell_pdf())
     schema = Path(__file__).resolve().parents[1] / "cra_forms/schemas/static-layout-discovery.schema.json"
@@ -266,6 +291,47 @@ def test_raster_run_detection_splits_continuous_table_rules_into_cells():
     assert all(candidate["boundary_status"] == "raster_closed"
                and candidate["review_status"] == "review_required"
                and candidate["writable"] is False for candidate in page["candidates"])
+
+
+@pytest.mark.parametrize("angle", [-0.5, -0.25, 0.25, 0.5])
+def test_raster_skew_estimation_recovers_cells_and_maps_boxes_back(angle):
+    report = discover_static_layout(_rasterized_table_grid_pdf(angle))
+    page = report["pages"][0]
+
+    assert len(page["candidates"]) == 6
+    boxes = [candidate["bbox"] for candidate in page["candidates"]]
+    assert all(98 <= box[2] - box[0] <= 102 for box in boxes)
+    assert all(18 <= box[3] - box[1] <= 22 for box in boxes)
+    assert all(candidate["boundary_status"] == "raster_closed"
+               and candidate["review_status"] == "review_required"
+               and candidate["writable"] is False for candidate in page["candidates"])
+
+
+@pytest.mark.parametrize(("filename", "expected_count"), [
+    ("t1csb-93e.pdf", 118),
+    ("t1csb-93f.pdf", 103),
+])
+def test_archived_bilingual_cra_scan_recovers_real_raster_cells(filename, expected_count):
+    pdf_path = ROOT / "tests/fixtures/cra/t1csb" / filename
+    payload = pdf_path.read_bytes()
+    metadata = json.loads((pdf_path.parent / "metadata.json").read_text(encoding="utf-8"))
+    source = next(item for item in metadata["documents"] if item["path"] == filename)
+    assert hashlib.sha256(payload).hexdigest() == source["sha256"]
+
+    report = discover_static_layout(payload)
+
+    assert report["extractor_version"] == EXTRACTOR_VERSION
+    assert report["page_count"] == 2
+    assert report["candidate_count"] == expected_count
+    first_page = report["pages"][0]
+    assert first_page["candidate_count"] == expected_count
+    assert report["pages"][1]["candidate_count"] == 0
+    assert all(
+        candidate["review_status"] == "review_required"
+        and candidate["writable"] is False
+        and candidate["boundary_status"] == "raster_closed"
+        for candidate in first_page["candidates"]
+    )
 
 
 def test_raster_candidate_uses_persisted_ocr_label_with_explicit_provenance():
@@ -390,7 +456,7 @@ def test_intake_pdf_cli_persists_each_raster_table_cell(tmp_path, monkeypatch, c
     intake = json.loads(capsys.readouterr().out)
     assert intake["intake_status"] == "review_required"
     assert intake["static_layout"]["extractor_version"] == (
-        "static-vector-raster-ocr-labels-v14"
+        EXTRACTOR_VERSION
     )
     assert intake["static_layout"]["candidate_count"] == 6
     with sqlite3.connect(database) as db:

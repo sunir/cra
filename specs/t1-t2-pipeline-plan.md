@@ -1,5 +1,32 @@
 # T1/T2 inputs, outputs, and form-normalization pipeline
 
+### 2026-10-27: deskew mildly rotated raster tables under extractor v15
+
+Full-page scanned forms now get a bounded skew estimate before raster-cell
+detection. The estimator scores nine low-resolution page renders from -0.8 to
+0.8 degrees in 0.2-degree steps. It accepts a correction only when horizontal
+ink concentration improves by more than 10%, reruns cell detection at 144 dpi,
+and maps candidate boxes back to the original page coordinates. It keeps the
+original detection unless the corrected render finds more cells. This work is
+limited to pages already identified as full-page scans; vector-only pages do
+not pay the angle-search cost. Extracted cells remain review-required and
+unwritable.
+
+The static-discovery suite passes all 35 tests, including four rotated
+synthetic table angles, pinned English/French scans, and a guard that skips
+skew estimation for vector-only pages. On the archived bilingual T1CSB scan,
+English remains at 118 cell candidates and French improves from 82 to 103.
+These two blank CRA PDFs are pinned with source URLs and hashes under
+`tests/fixtures/cra/t1csb/`. The public `intake-pdf --include-static-layout`
+path also ran on both editions with English/French Tesseract data: it persisted
+681 and 787 OCR spans alongside 118 and 103 static candidates respectively.
+Both SQLite catalogs pass `quick_check` with no foreign-key violations. The
+v14 offline index refresh is still running at low CPU and disk priority; its
+latest observed progress is 1,206 of 2,534 form-language entries, with 54
+terminal no-PDF outcomes and no failures. That run will leave v14 static
+evidence in the catalog, so a v15 offline replay is still required after it
+finishes.
+
 ### 2026-10-27: split continuous raster-table rules under extractor v14
 
 Raster segment merging treated every negative x gap as adjacent, which could
