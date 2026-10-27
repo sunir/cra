@@ -1,5 +1,27 @@
 # T1/T2 inputs, outputs, and form-normalization pipeline
 
+### 2026-10-27: verify real bilingual T1 OCR and retry the locked index entry
+
+Installed Tesseract and its English/French language data in a temporary
+user-space directory, then ran the opt-in real-PDF OCR regression against the
+pinned English and French T1 5006-R samples. Both cases passed (2 tests): the
+pipeline recognized the form title, persisted OCR text and page-coordinate
+spans, validated the intake contract, and passed SQLite integrity and foreign
+key checks. A direct `intake-pdf` run on the bilingual T1CSB raster sample also
+completed OCR on both pages in each language (681 English and 787 French text
+spans); those candidates remain review-required. Tesseract remains an optional
+runtime dependency for scanned PDFs and was not installed system-wide.
+
+The v13 full-index replay had one transient SQLite lock for French RC243.
+After the catalog integrity scan completed, an online two-language retry
+reported both RC243 editions as `intake_complete`; its result passed the
+harvest schema, and the main catalog passed `PRAGMA quick_check` and
+`PRAGMA foreign_key_check` after the retry. This resolves the only failed row
+from that replay. Raster grid splitting was explored against a synthetic
+table, but the heuristic also split ordinary answer boxes; that unverified
+change was removed. Detecting every cell in continuous raster table rules
+remains open work.
+
 ### 2026-10-25: carry persisted OCR labels into raster-cell candidates
 
 Generic intake stores page-indexed OCR text, geometry, and extraction method.
