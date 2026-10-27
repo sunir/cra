@@ -8317,6 +8317,10 @@ The bilingual package-report and request/result-schema regressions also pass
 (`test_package_fill_reports_bilingual_t1_t2_output_and_unresolved_dependencies`
 and `test_fill_package_cli_and_request_result_schemas`; 2 tests), confirming
 that unresolved dependencies remain explicit in the machine-readable reports.
+The T2 Schedule 125 package regression passes in both languages
+(`test_t2_package_generates_return_and_all_schedule125_writable_fields`; 2
+cases): it generates the return and schedule, fills all 314 writable fields,
+preserves seven read-only values, and verifies exact schedule readback.
 The T1 package input path also passes
 (`test_package_fill_reads_supporting_t4_and_copies_selected_value_into_t1`):
 it reads a selected value from a supporting T4 PDF, copies it along the sourced
