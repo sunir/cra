@@ -24,7 +24,7 @@ EXPECTED = {
         "acroform_fields": {"en": 827, "fr": 778},
         "fields": 497,
         "printed_references": {"en": 78, "fr": 78},
-        "field_widgets": 493,
+        "field_widgets": 497,
         "static_candidates": 350,
     },
     "T1032": {
@@ -90,7 +90,6 @@ def test_employer_summary_pdfs_enter_the_generic_intake_pipeline(
         ).fetchone() == (candidate_count,)
         assert db.execute("PRAGMA quick_check").fetchone() == ("ok",)
         assert db.execute("PRAGMA foreign_key_check").fetchall() == []
-
 
 @pytest.mark.parametrize("form_id", ("T4SUM", "T4ASUM", "T5SUM"))
 @pytest.mark.parametrize("language", ("en", "fr"))
@@ -255,6 +254,41 @@ def test_real_cra_supporting_pdf_intakes_bilingually_without_review_promotion(
         ).fetchone() == (expected["static_candidates"], "review_required")
         assert db.execute("PRAGMA quick_check").fetchone() == ("ok",)
         assert db.execute("PRAGMA foreign_key_check").fetchall() == []
+
+    if form_id == "T776":
+        with sqlite3.connect(database) as db:
+            candidate_ids = {
+                row[0] for row in db.execute(
+                    "SELECT candidate_id FROM intake_field_candidates WHERE sha256=?",
+                    (localized["pdf_sha256"],),
+                )
+            }
+        runtime_schema = json.loads(
+            (ROOT / "cra_forms/schemas/generic-intake-runtime-result.schema.json")
+            .read_text(encoding="utf-8")
+        )
+        read_all = subprocess.run(
+            [sys.executable, "-m", "cra_forms", "read-intake", "--pdf", str(pdf_path),
+             "--database", str(database), "--template-sha256", localized["pdf_sha256"]],
+            check=True, capture_output=True, text=True, cwd=ROOT,
+        )
+        all_result = json.loads(read_all.stdout)
+        validate_contract(runtime_schema, all_result)
+        fields = all_result["fields"]
+        assert all_result["status"] == "partial"
+        assert all_result["semantic_mapping_status"] == "review_required"
+        assert all_result["tax_validation_status"] == "not_implemented"
+        assert len(fields) == len(candidate_ids) == expected["fields"] == 497
+        assert {field["candidate_id"] for field in fields} == candidate_ids
+        assert {field["value_status"] for field in fields} == {"blank", "unsupported"}
+        assert sum(field["value_status"] == "blank" for field in fields) == (
+            436 if language == "en" else 448
+        )
+        assert sum(field["value_status"] == "unsupported" for field in fields) == (
+            61 if language == "en" else 49
+        )
+        assert sum(field["candidate_role"] == "xfa_no_recognized_ui_control"
+                   for field in fields) == 17
 
 
 @pytest.mark.parametrize(("language", "suffix", "last_name", "first_name",

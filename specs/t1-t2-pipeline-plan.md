@@ -1,5 +1,17 @@
 # T1/T2 inputs, outputs, and form-normalization pipeline
 
+### 2026-10-27: read the complete T776 bilingual candidate inventory
+
+Expanded the pinned T776 intake regression to run `read-intake` without field
+filters after ingest and validate the complete runtime result against its
+schema. Both language editions return all 497 stored candidate IDs exactly
+once. English reports 436 blank and 61 unsupported controls; French reports
+448 blank and 49 unsupported controls. The 17 non-UI XFA controls remain
+explicit candidates, and the result remains partial with semantic mapping
+review-required and tax validation not implemented. This proves full inventory
+preservation through intake and read; it does not claim that all controls are
+usable for extraction or filling.
+
 ### 2026-10-27: roundtrip T776 mixed values, including named radio options
 
 Added bilingual generic-CLI roundtrips for the T776 taxpayer name, all three
