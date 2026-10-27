@@ -2409,10 +2409,15 @@ def test_manifest_free_t2_schedule101_field_code_and_amount_roundtrip(
                         for field in candidates.values())
         for value_type in ("text", "identifier", "decimal", "date", "unknown")
     } == {"text": 2, "identifier": 107, "decimal": 115, "date": 1, "unknown": 5}
-    readonly_ids = {
+    xfa_readonly_ids = {
         field["candidate_id"] for field in description["xfa_fields"]
         if field["access"] == "readOnly"
     }
+    readonly_ids = {
+        candidate_id for candidate_id, field in candidates.items()
+        if field["access_candidate"] == "readOnly"
+    }
+    assert readonly_ids == xfa_readonly_ids
     assert readonly_ids == {"xfa:00196", "xfa:00226", "xfa:00227", "xfa:00228", "xfa:00229"}
     assert {candidate_id for candidate_id in readonly_ids
             if candidates[candidate_id]["widget_candidates"]} == {"xfa:00196"}

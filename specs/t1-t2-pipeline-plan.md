@@ -8555,3 +8555,9 @@ French cases pass (2 cases, 194.13 seconds). The operator guide documents this
 optional appearance gate. Schedule 101 candidates remain review-required, and
 the remaining known limits are semantic GIFI-code interpretation and tax
 logic, not field read/write coverage for these editions.
+
+The full CLI test also takes `access_candidate` from each candidate record as
+the writable/read-only signal and checks it against the detailed XFA field
+record. This confirms that an agent can see the visible read-only GIFI code
+and the four hidden read-only internals directly on the candidate, without
+joining a separate field list. The updated bilingual gate passes (2 cases).

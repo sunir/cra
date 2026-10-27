@@ -385,15 +385,11 @@ def test_manifest_free_t2_schedule101_all_writable_fields_render_bilingually(tmp
         cwd=ROOT, capture_output=True, text=True, check=True,
     ).stdout)["documents"][0]
     candidates = {field["candidate_id"]: field for field in description["field_candidates"]}
-    readonly_ids = {
-        field["candidate_id"] for field in description["xfa_fields"]
-        if field["access"] == "readOnly"
-    }
     writable = {
         candidate_id: field for candidate_id, field in candidates.items()
         if len(field["widget_candidates"]) == 1
         and field["value_type_candidate"] in {"text", "identifier", "decimal", "date"}
-        and candidate_id not in readonly_ids
+        and field["access_candidate"] != "readOnly"
     }
     assert len(writable) == 220
     example_path = ROOT / f"specs/examples/t2sch101-generic-fill.{language}.json"
