@@ -8447,3 +8447,10 @@ out of order. The 54-test harvester module passes, including new callback and
 CLI-stream assertions and the existing final-result schema checks. The long
 v13 replay already in progress predates this change; a later replay will expose
 live per-entry progress while it runs.
+
+A fresh online CLI smoke run selected the pinned T4 English index entry with
+`--form-id T4 --limit 1 --workers 1`. It emitted the expected progress JSONL
+event to stderr and the final `intake_complete` report to stdout. Its temporary
+catalog passed `PRAGMA quick_check` and `foreign_key_check`, with exactly one
+stored T4 English discovery row. This confirms the progress/result stream
+separation on a real CRA PDF, not only through a mocked CLI test.
