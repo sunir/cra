@@ -1,5 +1,27 @@
 # T1/T2 inputs, outputs, and form-normalization pipeline
 
+### 2026-10-27: round-trip a T1032 field slice in English and French
+
+The pinned 2025 T1032 English and French PDFs now have a public-CLI end-to-end
+regression for three selected fields: transferring-spouse last and first name
+through their unique XFA dataset paths, and printed line 22 (the elected
+split-pension amount) through its unique native PDF field. The test starts from
+each blank PDF, runs generic intake, discovers candidate IDs from the stored
+descriptions, fills through `fill-intake`, checks native writer readback, and
+reads the XFA identity values back from the filled PDF. French accented text
+round-trips. It also checks each candidate's localized language, value type,
+printed identifier where applicable, widget geometry, and SQLite integrity.
+All three mappings remain review-required; this field slice does not promote
+T1032 to whole-form read/fill support or implement tax-rule validation. The
+focused bilingual round-trip passes (2 cases), and the complete supporting
+intake suite passes (7 cases). See
+`tests/test_t1_supporting_intake.py::test_t1032_xfa_and_native_fields_fill_and_readback_end_to_end`.
+
+The concurrent v14 offline CRA-index replay has reached 2,049 of 2,534
+form-language entries in its latest progress output: 1,995 PDF intakes, 54
+terminal no-PDF outcomes, and no failures. A v15 offline replay remains queued
+to start after v14 exits.
+
 ### 2026-10-27: deskew mildly rotated raster tables under extractor v15
 
 Full-page scanned forms now get a bounded skew estimate before raster-cell

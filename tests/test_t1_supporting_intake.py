@@ -117,6 +117,107 @@ def test_real_cra_supporting_pdf_intakes_bilingually_without_review_promotion(
         assert db.execute("PRAGMA foreign_key_check").fetchall() == []
 
 
+@pytest.mark.parametrize(("language", "suffix", "last_name", "first_name"), [
+    ("en", "e", "Pipeline", "Ada"),
+    ("fr", "f", "Pipeline", "Élodie"),
+])
+def test_t1032_xfa_and_native_fields_fill_and_readback_end_to_end(
+    tmp_path: Path, language: str, suffix: str, last_name: str, first_name: str,
+) -> None:
+    """Pinned T1032 identity and line fields round-trip without an LLM."""
+    pdf = ROOT / f"data/sources/t1-inputs/t1032/{language}/t1032-fill-25{suffix}.pdf"
+    database = tmp_path / f"t1032-{language}.sqlite"
+    intake = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "intake-pdf", "--pdf", str(pdf),
+         "--database", str(database), "--form-id", "T1032", "--language", language],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    digest = json.loads(intake.stdout)["sha256"]
+    described = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "describe-intake", "--database",
+         str(database), "--sha256", digest],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    description = json.loads(described.stdout)
+    fields = description["documents"][0]["field_candidates"]
+    name_fields = {
+        "last_name": next(field for field in fields
+                           if field["source_ref"].endswith("Step1_LastName")),
+        "first_name": next(field for field in fields
+                           if field["source_ref"].endswith("Step1_FirstName")),
+    }
+    line_22 = next(field for field in fields
+                   if field.get("printed_identifier") == "22"
+                   and "Page2" in field["source_ref"]
+                   and "Line22" in field["source_ref"])
+    assert all(field["localization"]["language"] == language
+               and field["review_status"] == "review_required"
+               and field["widget_candidates"][0]["display_bbox"]
+               for field in name_fields.values())
+    assert line_22["printed_identifier"] == "22"
+    assert line_22["value_type_candidate"] == "decimal"
+    assert line_22["dataset_path_candidate"] is None
+    assert len(line_22["native_pdf_field_candidates"]) == 1
+    assert line_22["review_status"] == "review_required"
+
+    candidate_ids = [field["candidate_id"] for field in name_fields.values()]
+    blank_read = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "read-intake-xfa", "--pdf", str(pdf),
+         "--database", str(database), "--template-sha256", digest,
+         *(arg for candidate_id in candidate_ids for arg in ("--field", candidate_id))],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    blank_result = json.loads(blank_read.stdout)
+    assert {field["candidate_id"]: field["value_status"]
+            for field in blank_result["fields"]} == {
+                candidate_id: "blank" for candidate_id in candidate_ids
+            }
+    assert all(field["evidence"][0]["bbox"] for field in blank_result["fields"])
+
+    values = {
+        name_fields["last_name"]["candidate_id"]: last_name,
+        name_fields["first_name"]["candidate_id"]: first_name,
+        line_22["candidate_id"]: "1250",
+    }
+    request = tmp_path / f"t1032-{language}-fill.json"
+    request.write_text(json.dumps({
+        "schema_version": "1", "template_sha256": digest, "values": values,
+    }, ensure_ascii=False), encoding="utf-8")
+    output = tmp_path / f"t1032-{language}-filled.pdf"
+    filled = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "fill-intake", "--pdf", str(pdf),
+         "--database", str(database), "--request", str(request), "--output", str(output)],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    fill_result = json.loads(filled.stdout)
+    runtime_schema = json.loads(
+        (ROOT / "cra_forms/schemas/generic-intake-runtime-result.schema.json")
+        .read_text(encoding="utf-8")
+    )
+    validate_contract(runtime_schema, fill_result)
+    written = {field["candidate_id"]: field for field in fill_result["written"]}
+    assert {candidate_id: field["readback_value"]
+            for candidate_id, field in written.items()} == values
+    assert written[line_22["candidate_id"]]["dataset_path_candidate"] is None
+    assert written[line_22["candidate_id"]]["native_pdf_field_readback"] == "1250"
+    assert fill_result["semantic_mapping_status"] == "review_required"
+
+    readback = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "read-intake-xfa", "--pdf", str(output),
+         "--database", str(database), "--template-sha256", digest,
+         *(arg for candidate_id in candidate_ids for arg in ("--field", candidate_id))],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    observed = json.loads(readback.stdout)
+    validate_contract(runtime_schema, observed)
+    assert {field["candidate_id"]: field["value"] for field in observed["fields"]} == {
+        candidate_id: values[candidate_id] for candidate_id in candidate_ids
+    }
+    with sqlite3.connect(database) as db:
+        assert db.execute("PRAGMA quick_check").fetchone() == ("ok",)
+        assert db.execute("PRAGMA foreign_key_check").fetchall() == []
+
+
 def test_t776_and_t1032_manifests_load_into_a_bilingual_review_catalog(
     tmp_path: Path,
 ) -> None:
