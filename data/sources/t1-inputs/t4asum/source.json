@@ -1,0 +1,30 @@
+{
+  "schema_version": "1",
+  "form_id": "T4ASUM",
+  "edition": "T4ASUM-2025",
+  "role": "supporting_input",
+  "languages": {
+    "en": {
+      "title": "Summary of Pension, Retirement, Annuity, and Other income",
+      "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t4asum.html",
+      "landing_sha256": "e2818cee31ee34d7fdd4cb635ca9608eb4b8911f032dc3425aae8697ed6347cd",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4asum/t4asum-fill-25e.pdf",
+      "pdf_sha256": "468a40f73fcd3564637e8a371ed379489e226f35e25392b396932cbb55a8e9c1",
+      "pdf_path": "data/sources/t1-inputs/t4asum/en/t4asum-fill-25e.pdf",
+      "landing_snapshot_path": "data/sources/t1-inputs/t4asum/en/landing.html",
+      "purpose_candidate": "The T4A Summary represents totals from all T4A slips an employer prepares for recipients for the calendar year.",
+      "purpose_method": "landing_page_description"
+    },
+    "fr": {
+      "title": "Sommaire du revenu de pension, de retraite, de rente ou d'autres sources",
+      "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t4asum.html",
+      "landing_sha256": "50c3046e2bc528d70c43559c4ef02946148d7f6e1f298942e507dfd3f5624d03",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4asum/t4asum-fill-25f.pdf",
+      "pdf_sha256": "52698d785f1f1c7eaed94f7fab08af47426221cc0f53f869125b891b619f87a7",
+      "pdf_path": "data/sources/t1-inputs/t4asum/fr/t4asum-fill-25f.pdf",
+      "landing_snapshot_path": "data/sources/t1-inputs/t4asum/fr/landing.html",
+      "purpose_candidate": "Le T4A Sommaire représente le total des renseignements déclarés sur les feuillets T4A préparés par l’employeur pour chaque bénéficiaire pour l’année civile.",
+      "purpose_method": "landing_page_description"
+    }
+  }
+}

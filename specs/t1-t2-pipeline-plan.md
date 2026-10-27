@@ -1,5 +1,17 @@
 # T1/T2 inputs, outputs, and form-normalization pipeline
 
+### 2026-10-27: add bilingual employer summary PDFs to intake
+
+Added the current CRA fillable PDFs for T4 Summary (2026), T4A Summary
+(2025), and T5 Summary (2026), in English and French. Each has a pinned CRA
+landing-page snapshot, official PDF URL, and SHA-256 in its `source.json`;
+the PDFs are blank templates and no filled examples were added. A six-case
+public-CLI regression sends each file through `intake-pdf` into an isolated
+SQLite database, checks the intake contract, confirms two-page XFA extraction
+and localized field candidates, and verifies SQLite and foreign-key integrity.
+All six cases pass. See `tests/test_t1_supporting_intake.py::
+test_employer_summary_pdfs_enter_the_generic_intake_pipeline`.
+
 ### 2026-10-27: read and fill unbound T1032 identifiers through native fields
 
 The generic XFA runtime now falls back to the AcroForm value for a narrowly

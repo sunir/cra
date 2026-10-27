@@ -1,0 +1,30 @@
+{
+  "schema_version": "1",
+  "form_id": "T5SUM",
+  "edition": "T5SUM-2026",
+  "role": "supporting_input",
+  "languages": {
+    "en": {
+      "title": "Return of Investment Income",
+      "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t5sum.html",
+      "landing_sha256": "98c8d28408481534298604edc0c28f39f602ccba02aa3c8a95eff98a226f9364",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t5sum/t5sum-fill-26e.pdf",
+      "pdf_sha256": "3aa9103259fd06f8cd6dbf5998eec095e9d10c0c3d009d50bc364e03d881f2d0",
+      "pdf_path": "data/sources/t1-inputs/t5sum/en/t5sum-fill-26e.pdf",
+      "landing_snapshot_path": "data/sources/t1-inputs/t5sum/en/landing.html",
+      "purpose_candidate": "Summary form for filers to report certain investment income paid to a resident of Canada or to a nominee or agent for a person resident in Canada.",
+      "purpose_method": "landing_page_description"
+    },
+    "fr": {
+      "title": "Déclaration des revenus de placements",
+      "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t5sum.html",
+      "landing_sha256": "2420fbff51857be5f0c574c3c93ed4cf1b0a3cc1a48c53cf9ab3729d58001e46",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t5sum/t5sum-fill-26f.pdf",
+      "pdf_sha256": "7b20cf9b0c4801d9a1d6628b680c9eacd8dad17eeb184f6c630ec09856a5ee1c",
+      "pdf_path": "data/sources/t1-inputs/t5sum/fr/t5sum-fill-26f.pdf",
+      "landing_snapshot_path": "data/sources/t1-inputs/t5sum/fr/landing.html",
+      "purpose_candidate": "Sommaire de renseignements pour déclarer certains revenus de placements payés à un résident du Canada ou à son mandataire ou agent.",
+      "purpose_method": "landing_page_description"
+    }
+  }
+}

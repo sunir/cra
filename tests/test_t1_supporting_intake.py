@@ -39,6 +39,59 @@ EXPECTED = {
 }
 
 
+@pytest.mark.parametrize("form_id", ("T4SUM", "T4ASUM", "T5SUM"))
+@pytest.mark.parametrize("language", ("en", "fr"))
+def test_employer_summary_pdfs_enter_the_generic_intake_pipeline(
+    tmp_path: Path, form_id: str, language: str,
+) -> None:
+    source_path = ROOT / f"data/sources/t1-inputs/{form_id.lower()}/source.json"
+    source = json.loads(source_path.read_text(encoding="utf-8"))
+    localized = source["languages"][language]
+    pdf_path = ROOT / localized["pdf_path"]
+    landing_path = ROOT / localized["landing_snapshot_path"]
+    assert hashlib.sha256(pdf_path.read_bytes()).hexdigest() == localized["pdf_sha256"]
+    assert hashlib.sha256(landing_path.read_bytes()).hexdigest() == localized["landing_sha256"]
+
+    database = tmp_path / f"{form_id.lower()}-{language}.sqlite"
+    completed = subprocess.run(
+        [
+            sys.executable, "-m", "cra_forms", "intake-pdf",
+            "--pdf", str(pdf_path), "--database", str(database),
+            "--form-id", source["form_id"], "--title", localized["title"],
+            "--landing-url", localized["landing_url"], "--landing-sha256",
+            localized["landing_sha256"], "--language", language,
+        ],
+        check=True, capture_output=True, text=True, cwd=ROOT,
+    )
+    result = json.loads(completed.stdout)
+    ingest_schema = json.loads(
+        (ROOT / "cra_forms/schemas/generic-intake-ingest-result.schema.json")
+        .read_text(encoding="utf-8")
+    )
+    validate_contract(ingest_schema, result)
+
+    assert result["sha256"] == localized["pdf_sha256"]
+    assert result["source_form_id"] == form_id
+    assert result["source_language"] == language
+    with sqlite3.connect(database) as db:
+        document = db.execute(
+            "SELECT source_language,page_count,has_xfa,intake_status "
+            "FROM intake_documents WHERE sha256=?", (localized["pdf_sha256"],),
+        ).fetchone()
+        assert document == (language, 2, 1, "review_required")
+        candidate_count = db.execute(
+            "SELECT count(*) FROM intake_field_candidates WHERE sha256=?",
+            (localized["pdf_sha256"],),
+        ).fetchone()[0]
+        assert candidate_count > 0
+        assert db.execute(
+            "SELECT count(*) FROM intake_field_localizations "
+            "WHERE sha256=? AND language=?", (localized["pdf_sha256"], language),
+        ).fetchone() == (candidate_count,)
+        assert db.execute("PRAGMA quick_check").fetchone() == ("ok",)
+        assert db.execute("PRAGMA foreign_key_check").fetchall() == []
+
+
 @pytest.mark.parametrize("form_id", ("T776", "T1032"))
 @pytest.mark.parametrize("language", ("en", "fr"))
 def test_real_cra_supporting_pdf_intakes_bilingually_without_review_promotion(

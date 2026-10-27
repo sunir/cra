@@ -1,0 +1,30 @@
+{
+  "schema_version": "1",
+  "form_id": "T4SUM",
+  "edition": "T4SUM-2026",
+  "role": "supporting_input",
+  "languages": {
+    "en": {
+      "title": "Summary of Remuneration Paid",
+      "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t4sum.html",
+      "landing_sha256": "6dd2371f7fdbe99eac51091df9fb62f96e3c9a401932ff5d1f82d97a670d0151",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4sum/t4sum-fill-26e.pdf",
+      "pdf_sha256": "e1f90adfee70679e564dc390814486fbe2910a43ed9b8d3d954bd5d25ab49c23",
+      "pdf_path": "data/sources/t1-inputs/t4sum/en/t4sum-fill-26e.pdf",
+      "landing_snapshot_path": "data/sources/t1-inputs/t4sum/en/landing.html",
+      "purpose_candidate": "The T4 Summary represents totals from all T4 slips prepared by an employer for employees for the calendar year.",
+      "purpose_method": "landing_page_description"
+    },
+    "fr": {
+      "title": "Sommaire de la rémunération payée",
+      "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t4sum.html",
+      "landing_sha256": "be1a4afa57e7ee0da69cd5ee9abd0e93b85670726bf2eeacf635a1bfa3c8a313",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4sum/t4sum-fill-26f.pdf",
+      "pdf_sha256": "ebc87c0ceb1a6d4ff10b44ff219b9e86b2cddb8ab5845d16bdeb0e3035c68ece",
+      "pdf_path": "data/sources/t1-inputs/t4sum/fr/t4sum-fill-26f.pdf",
+      "landing_snapshot_path": "data/sources/t1-inputs/t4sum/fr/landing.html",
+      "purpose_candidate": "Le T4 Sommaire représente les renseignements déclarés sur les feuillets T4 préparés par l’employeur pour l’année civile.",
+      "purpose_method": "landing_page_description"
+    }
+  }
+}
