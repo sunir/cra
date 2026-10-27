@@ -8313,3 +8313,7 @@ and `test_t2_package_generates_return_and_all_schedule1_tax_fields`; 4 language
 cases). Those cases produce the requested PDFs and verify readback of the
 supplied values. The tests confirm these mapped slices and package paths; they
 do not establish full-return field coverage or calculate tax.
+The bilingual package-report and request/result-schema regressions also pass
+(`test_package_fill_reports_bilingual_t1_t2_output_and_unresolved_dependencies`
+and `test_fill_package_cli_and_request_result_schemas`; 2 tests), confirming
+that unresolved dependencies remain explicit in the machine-readable reports.
