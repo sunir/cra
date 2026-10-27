@@ -397,6 +397,107 @@ def test_t1032_bilingual_written_rules_pair_without_executable_logic(tmp_path: P
         assert db.execute("PRAGMA foreign_key_check").fetchall() == []
 
 
+@pytest.mark.parametrize(("language", "filename"), [
+    ("en", "t776-fill-25e.pdf"),
+    ("fr", "t776-fill-25f.pdf"),
+])
+def test_t776_line_8141_amount_roundtrips_without_a_manifest(
+    tmp_path: Path, language: str, filename: str,
+) -> None:
+    """A printed rental-income line reads and fills through discovered XFA evidence."""
+    pdf = ROOT / "data/sources/t1-inputs/t776" / language / filename
+    database = tmp_path / f"t776-{language}.sqlite"
+    intake = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "intake-pdf", "--pdf", str(pdf),
+         "--database", str(database), "--form-id", "T776", "--language", language],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    digest = json.loads(intake.stdout)["sha256"]
+    described = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "describe-intake", "--database",
+         str(database), "--sha256", digest],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    fields = json.loads(described.stdout)["documents"][0]["field_candidates"]
+    amount = next(field for field in fields
+                  if field.get("printed_identifier") == "8141"
+                  and field["value_type_candidate"] == "decimal")
+    assert amount["localization"]["language"] == language
+    assert amount["localization"]["description_candidate"]
+    assert len(amount["native_pdf_field_candidates"]) == 1
+    assert amount["widget_candidates"][0]["display_bbox"]
+    assert amount["review_status"] == "review_required"
+
+    runtime_schema = json.loads(
+        (ROOT / "cra_forms/schemas/generic-intake-runtime-result.schema.json")
+        .read_text(encoding="utf-8")
+    )
+    candidate_id = amount["candidate_id"]
+    blank = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "read-intake", "--pdf", str(pdf),
+         "--database", str(database), "--template-sha256", digest,
+         "--field", candidate_id],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    blank_result = json.loads(blank.stdout)
+    validate_contract(runtime_schema, blank_result)
+    assert blank_result["fields"][0]["value_status"] == "blank"
+    assert blank_result["fields"][0]["evidence"][0]["bbox"]
+
+    value = "1234.56"
+    request = tmp_path / f"t776-{language}-fill.json"
+    request.write_text(json.dumps({
+        "schema_version": "1", "template_sha256": digest,
+        "values": {candidate_id: value},
+    }), encoding="utf-8")
+    output = tmp_path / f"t776-{language}-filled.pdf"
+    filled = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "fill-intake", "--pdf", str(pdf),
+         "--database", str(database), "--request", str(request), "--output", str(output)],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    result = json.loads(filled.stdout)
+    validate_contract(runtime_schema, result)
+    assert result["semantic_mapping_status"] == "review_required"
+    assert result["written"][0]["readback_value"] == value
+    if os.environ.get("CRA_PDFJS_RENDER") == "1":
+        npm = shutil.which("npm")
+        assert npm is not None, "CRA_PDFJS_RENDER=1 requires npm"
+        written = result["written"][0]
+        render_request = tmp_path / f"t776-{language}-render-fields.json"
+        render_request.write_text(json.dumps([{
+            "field_name": written["native_pdf_field_name"],
+            "expected_value": value,
+            "page_index": written["evidence"][0]["page_index"],
+        }]), encoding="utf-8")
+        rendered = subprocess.run(
+            [npm, "run", "--silent", "render-batch-check", "--",
+             "--baseline-pdf", str(pdf), "--pdf", str(output),
+             "--fields-json", str(render_request)],
+            cwd=ROOT / "tools/pdfjs-xfa-renderer", capture_output=True, text=True,
+        )
+        assert rendered.returncode == 0, rendered.stderr + rendered.stdout
+        render_result = json.loads(rendered.stdout)
+        assert render_result["renderer"] == "Mozilla PDF.js"
+        assert render_result["checked_field_count"] == 1
+        assert render_result["appearance_status"] == "all_expected_values_visible"
+        assert all(field["visible"] for field in render_result["fields"])
+
+    readback = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "read-intake", "--pdf", str(output),
+         "--database", str(database), "--template-sha256", digest,
+         "--field", candidate_id],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    observed = json.loads(readback.stdout)
+    validate_contract(runtime_schema, observed)
+    assert observed["fields"][0]["value"] == value
+    assert observed["fields"][0]["value_status"] == "present"
+    with sqlite3.connect(database) as db:
+        assert db.execute("PRAGMA quick_check").fetchone() == ("ok",)
+        assert db.execute("PRAGMA foreign_key_check").fetchall() == []
+
+
 def test_t776_and_t1032_manifests_load_into_a_bilingual_review_catalog(
     tmp_path: Path,
 ) -> None:

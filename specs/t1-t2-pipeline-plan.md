@@ -27,17 +27,21 @@ fields; French reports 57 blank and 13 unsupported fields. Unsupported
 controls remain explicit in the partial result. The bilingual T1032 regression
 also checks the complete candidate inventory, identity, source pension lines
 68020 and 68025, elected split line 22, SIN read/fill, format rejection, and
-SQLite integrity. The new test plus the
-existing generic T1/T2 XFA round-trip regressions pass (5 cases); the complete
-supporting-intake suite passes (7 cases). Its opt-in PDF.js batch-render gate
-also confirms that all seven supplied values are visible in both language
-editions (2 cases using `CRA_PDFJS_RENDER=1`).
+SQLite integrity. A bilingual end-to-end test now reads, fills, and reads back
+T776 line 8141 from the pinned English and French editions using only the
+intake database and discovered candidate ID. It checks the localized
+description, value type, native field binding, and widget geometry. Both
+T776 cases pass, and the supporting-intake suite passes all 10 cases. Opt-in
+PDF.js checks confirm all seven T1032 values and the T776 line 8141 amount are
+visible in both language editions (4 renderer cases with
+`CRA_PDFJS_RENDER=1`).
 
 The v14 offline CRA-index replay completed all 2,534 form-language entries.
 Its final report at `build/cra-index-intake-v14-refresh-2026-10-27.json` passes
 the harvest-result schema and records 2,480 PDF intakes, 54 terminal no-PDF
 outcomes, zero pending refreshes, and zero deferred unpinned entries. The
-low-priority v15 replay is queued to start after v14 exits.
+low-priority v15 offline replay is running as process 265850; its report
+file is still empty, so no v15 completion counts are claimed yet.
 
 ### 2026-10-27: round-trip a T1032 field slice in English and French
 
