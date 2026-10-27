@@ -563,13 +563,18 @@ def test_t776_amount_lines_roundtrip_without_a_manifest(
                          and field["value_type_candidate"] == "decimal")
         for identifier in ("8141", "8299")
     }
-    # Line 8710 is printed three times as separate total, personal, and
-    # short-term-rental values. The native XFA path, rather than the printed
-    # line number, is what distinguishes these independently fillable inputs.
-    interest_columns = {
-        column: next(field for field in fields
-                     if field["source_ref"].endswith(
-                         f"P4_Frm_Ln8710_sf.P4_Frm_Ln8710_inpt{column}"))
+    # Each expense line is printed three times for total, personal, and
+    # short-term-rental values. The native XFA path distinguishes controls
+    # that share a printed identifier.
+    expense_lines = (
+        "8521", "8690", "8710", "8810", "8860", "8871", "8960",
+        "9060", "9180", "9200", "9220", "9270", "9281",
+    )
+    expense_columns = {
+        (line, column): next(field for field in fields
+                             if field["source_ref"].endswith(
+                                 f"P4_Frm_Ln{line}_sf.P4_Frm_Ln{line}_inpt{column}"))
+        for line in expense_lines
         for column in (1, 2, 3)
     }
     coowner_amount = next(field for field in fields
@@ -600,16 +605,16 @@ def test_t776_amount_lines_roundtrip_without_a_manifest(
         .read_text(encoding="utf-8")
     )
     candidate_ids = [amount["candidate_id"] for amount in amounts.values()]
-    candidate_ids.extend(field["candidate_id"] for field in interest_columns.values())
+    candidate_ids.extend(field["candidate_id"] for field in expense_columns.values())
     candidate_ids.extend((coowner_amount["candidate_id"], net_income["candidate_id"]))
-    assert len(set(candidate_ids)) == 7
+    assert len(set(candidate_ids)) == 43
     assert all(field["identifier_kind"] == "line"
-               and field["printed_identifier"] == "8710"
+               and field["printed_identifier"] == line
                and field["value_type_candidate"] == "decimal"
                and field["localization"]["language"] == language
                and field["widget_candidates"][0]["display_bbox"]
                and field["review_status"] == "review_required"
-               for field in interest_columns.values())
+               for (line, _), field in expense_columns.items())
     blank = subprocess.run(
         [sys.executable, "-m", "cra_forms", "read-intake", "--pdf", str(pdf),
          "--database", str(database), "--template-sha256", digest,
@@ -621,11 +626,13 @@ def test_t776_amount_lines_roundtrip_without_a_manifest(
     assert all(field["value_status"] == "blank" for field in blank_result["fields"])
     assert all(field["evidence"][0]["bbox"] for field in blank_result["fields"])
 
-    values = dict(zip(
-        candidate_ids,
-        ("1234.56", "789.01", "111.11", "222.22", "333.33", "456.78", "321.09"),
-        strict=True,
-    ))
+    values = {
+        **dict(zip(candidate_ids[:2], ("1234.56", "789.01"), strict=True)),
+        **{field["candidate_id"]: f"{100 + index}.{index:02d}"
+           for index, field in enumerate(expense_columns.values())},
+        coowner_amount["candidate_id"]: "456.78",
+        net_income["candidate_id"]: "321.09",
+    }
     request = tmp_path / f"t776-{language}-fill.json"
     request.write_text(json.dumps({
         "schema_version": "1", "template_sha256": digest,
