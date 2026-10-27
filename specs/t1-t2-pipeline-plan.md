@@ -8286,3 +8286,10 @@ foreign-key violations. The reports keep semantic mapping `review_required`
 and tax validation `not_implemented`; this proves the bilingual online
 discovery/download/intake/fill/readback path without promoting a raw candidate
 to an approved semantic mapping.
+
+The same live landing-page roundtrip also passed for bilingual T1 5000-R. The
+official pages selected the 2025 English and French fillable PDFs; each run
+filled raw XFA candidates `xfa:00001` and `xfa:00002` and read both synthetic
+identity values back exactly. Both fresh catalogs pass SQLite integrity
+checks. Semantic mapping remains `review_required` and tax validation remains
+`not_implemented`.
