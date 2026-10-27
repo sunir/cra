@@ -19,10 +19,12 @@ controls remain explicit in the partial result. The bilingual T1032 regression
 also checks the complete candidate inventory, identity and line 22 read/fill,
 SIN read/fill, format rejection, and SQLite integrity. The new test plus the
 existing generic T1/T2 XFA round-trip regressions pass (5 cases); the complete
-supporting-intake suite passes (7 cases).
+supporting-intake suite passes (7 cases). Its opt-in PDF.js batch-render gate
+also confirms that all five supplied values are visible in both language
+editions (2 cases using `CRA_PDFJS_RENDER=1`).
 
-The v14 offline CRA-index replay has reached 2,308 of 2,534 form-language
-entries in its latest progress output: 2,254 PDF intakes, 54 terminal no-PDF
+The v14 offline CRA-index replay has reached 2,414 of 2,534 form-language
+entries in its latest progress output: 2,360 PDF intakes, 54 terminal no-PDF
 outcomes, and no failures. Its queued v15 replay has not started.
 
 ### 2026-10-27: round-trip a T1032 field slice in English and French

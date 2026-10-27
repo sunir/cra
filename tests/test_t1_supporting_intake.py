@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import shutil
 import sqlite3
 import subprocess
 import sys
@@ -250,6 +252,35 @@ def test_t1032_xfa_and_native_fields_fill_and_readback_end_to_end(
     assert all(field["value_source_method"] == "native_pdf_value_v1"
                for field in observed["fields"]
                if field["candidate_id"] in {item["candidate_id"] for item in sin_fields})
+
+    if os.environ.get("CRA_PDFJS_RENDER") == "1":
+        npm = shutil.which("npm")
+        assert npm is not None, "CRA_PDFJS_RENDER=1 requires npm"
+        render_fields = []
+        for candidate_id in values:
+            result_field = written[candidate_id]
+            assert result_field["native_pdf_field_name"]
+            render_fields.append({
+                "field_name": result_field["native_pdf_field_name"],
+                "expected_value": values[candidate_id],
+                "page_index": result_field["evidence"][0]["page_index"],
+            })
+        render_fields.sort(key=lambda field: field["page_index"])
+        render_request = tmp_path / f"t1032-{language}-render-fields.json"
+        render_request.write_text(json.dumps(render_fields), encoding="utf-8")
+        rendered = subprocess.run(
+            [npm, "run", "--silent", "render-batch-check", "--",
+             "--baseline-pdf", str(pdf), "--pdf", str(output),
+             "--fields-json", str(render_request)],
+            cwd=ROOT / "tools/pdfjs-xfa-renderer", capture_output=True, text=True,
+        )
+        assert rendered.returncode == 0, rendered.stderr + rendered.stdout
+        render_result = json.loads(rendered.stdout)
+        assert render_result["renderer"] == "Mozilla PDF.js"
+        assert render_result["template_sha256"] == digest
+        assert render_result["checked_field_count"] == len(values)
+        assert render_result["appearance_status"] == "all_expected_values_visible"
+        assert all(field["visible"] for field in render_result["fields"])
 
     oversized_request = tmp_path / f"t1032-{language}-oversized-sin.json"
     oversized_request.write_text(json.dumps({
