@@ -8317,3 +8317,8 @@ The bilingual package-report and request/result-schema regressions also pass
 (`test_package_fill_reports_bilingual_t1_t2_output_and_unresolved_dependencies`
 and `test_fill_package_cli_and_request_result_schemas`; 2 tests), confirming
 that unresolved dependencies remain explicit in the machine-readable reports.
+The T1 package input path also passes
+(`test_package_fill_reads_supporting_t4_and_copies_selected_value_into_t1`):
+it reads a selected value from a supporting T4 PDF, copies it along the sourced
+T4 box 14 → T1 line 10100 relationship, and verifies the generated return by
+readback. This exercises an input-to-output transfer without slip aggregation.
