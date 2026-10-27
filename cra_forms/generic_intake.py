@@ -29,7 +29,7 @@ from .db_writes import OCR_LOCK, SQLITE_WRITE_LOCK
 from .geometry import pdf_rect_to_canonical_top_left
 from .pdf_safety import signature_status as _pdf_signature_status
 
-INTAKE_EXTRACTOR_VERSION = "38"
+INTAKE_EXTRACTOR_VERSION = "39"
 PDF_RULE_EXTRACTOR_VERSION = "generic-pdf-directive-paragraph-v11"
 OCR_POLICY = "native_text_plus_bilingual_sparse_page_ocr"
 SIGNATURE_POLICY_VERSION = "pdf-signature-state-v1"
@@ -1466,7 +1466,8 @@ def _xfa_value_type_candidate(field: Mapping[str, Any]) -> tuple[str, str]:
         r"\b(?:field\s+code|payment\s+code|code\s+(?:de\s+)?"
         r"(?:zone|champ|ligne|paiement))\b", label,
     )
-    if value_type in {"decimal", "integer"} and code_column_label:
+    amount_label = re.search(r"\b(?:amount|montant)\b", label)
+    if value_type in {"decimal", "integer"} and code_column_label and not amount_label:
         return "identifier", "xfa_code_column_label_v1"
     receipt_number_label = re.search(
         r"\b(?:tax\s+credit\s+)?receipt\s+number\b|"

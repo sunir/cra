@@ -327,6 +327,13 @@ def test_xfa_table_code_columns_are_identifiers_in_both_languages():
         assert generic_intake._xfa_value_type_candidate({
             "input_type": "decimal", "accessible_label": label,
         }) == ("identifier", "xfa_code_column_label_v1")
+    for label in (
+        "Retained earnings. Field code 3849. Amount.",
+        "Bénéfices non répartis. Code de zone 3849. Montant.",
+    ):
+        assert generic_intake._xfa_value_type_candidate({
+            "input_type": "decimal", "accessible_label": label,
+        }) == ("decimal", "xfa_input_type")
 
 
 def test_xfa_compact_year_month_day_text_is_typed_as_date_bilingually():
@@ -1718,7 +1725,7 @@ def test_language_guess_preserves_bilingual_t4_and_replay_updates_metadata(tmp_p
     )
 
     assert first["detected_language"] == replay["detected_language"] == "bilingual"
-    assert generic_intake.INTAKE_EXTRACTOR_VERSION == "38"
+    assert generic_intake.INTAKE_EXTRACTOR_VERSION == "39"
     with sqlite3.connect(database) as db:
         assert db.execute(
             "SELECT detected_language,source_language,extractor_version FROM intake_documents WHERE sha256=?",
@@ -2269,7 +2276,7 @@ def test_bilingual_pdf_fields_are_localized_from_field_text_without_language_hin
     assert result["detected_language"] == "bilingual"
     assert counts == expected_counts
     assert box14 == (expected_box14_language, "candidate_label_language_cues_v2")
-    assert generic_intake.INTAKE_EXTRACTOR_VERSION == "38"
+    assert generic_intake.INTAKE_EXTRACTOR_VERSION == "39"
     described = describe_intake(database, sha256=result["sha256"])
     contract_schema = json.loads(
         (Path(__file__).parents[1] / "cra_forms/schemas/generic-intake-result.schema.json").read_text()

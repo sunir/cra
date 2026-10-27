@@ -8510,3 +8510,23 @@ package values by readback.
 The T4A Box 034 repeated-row transfer test passes again: the package checks
 the printed box code before routing the amount to T1 line 20600 and verifies
 the generated return by readback.
+
+### 2026-10-27: preserve amount typing for a mixed GIFI field label
+
+Generic intake had typed T2 Schedule 101's writable retained-earnings amount
+for fixed GIFI code 3849 as an `identifier`: its XFA accessible label contains
+both “Field code 3849” and “Amount.” The numeric XFA input type and exact
+amount-column widget show that the value is decimal. Amount cues now take
+precedence over the code-column label heuristic, while standalone “Field
+code” / “Code de zone” and payment-code labels remain identifiers. The intake
+extractor version is 39 so cached candidates are regenerated. The bilingual
+manifest-free Schedule 101 CLI regression now asserts the candidate is a
+decimal with localized amount wording and bounding-box evidence, then fills
+and independently reads it back alongside the existing identity and GIFI row
+values. Focused classification, cache invalidation, and Schedule 101/T4
+localization regressions pass (6 cases). The full generic-intake module had 54
+passes and two skips; its only two failures were stale assertions expecting
+extractor version 38, which were updated and then passed in the focused rerun.
+This corrects a specific field-type inference; Schedule 101's other generic
+candidates remain review-required and no GIFI accounting semantics are
+inferred.

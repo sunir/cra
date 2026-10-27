@@ -2405,6 +2405,7 @@ def test_manifest_free_t2_schedule101_field_code_and_amount_roundtrip(
     candidates = {field["candidate_id"]: field for field in description["field_candidates"]}
     field_code = candidates["xfa:00004"]
     amount = candidates["xfa:00005"]
+    fixed_code_amount = candidates["xfa:00225"]
     assert field_code["value_type_candidate"] == "identifier"
     assert field_code["value_type_method"] == "xfa_code_column_label_v1"
     expected_code_cue = "Field Code" if language == "en" else "Code de zone"
@@ -2412,12 +2413,17 @@ def test_manifest_free_t2_schedule101_field_code_and_amount_roundtrip(
     assert field_code["review_status"] == "review_required"
     assert amount["value_type_candidate"] == "decimal"
     assert amount["localization"]["description_candidate"]
+    assert fixed_code_amount["value_type_candidate"] == "decimal"
+    assert fixed_code_amount["value_type_method"] == "xfa_input_type"
+    assert "3849" in fixed_code_amount["localization"]["description_candidate"]
+    assert "amount" in fixed_code_amount["localization"]["description_candidate"].casefold() \
+        or "montant" in fixed_code_amount["localization"]["description_candidate"].casefold()
     assert all(candidates[candidate_id]["widget_candidates"][0]["display_bbox"]
-               for candidate_id in ("xfa:00001", "xfa:00002", "xfa:00004", "xfa:00005"))
+               for candidate_id in ("xfa:00001", "xfa:00002", "xfa:00004", "xfa:00005", "xfa:00225"))
 
     request = ROOT / f"specs/examples/t2sch101-generic-fill.{language}.json"
     values = json.loads(request.read_text(encoding="utf-8"))["values"]
-    assert set(values) == {"xfa:00001", "xfa:00002", "xfa:00004", "xfa:00005"}
+    assert set(values) == {"xfa:00001", "xfa:00002", "xfa:00004", "xfa:00005", "xfa:00225"}
     assert json.loads(request.read_text(encoding="utf-8"))["template_sha256"] == digest
     field_args = [arg for candidate_id in values for arg in ("--field", candidate_id)]
     runtime_schema = json.loads(
