@@ -21,7 +21,11 @@ unwritable. Static extractor v14 invalidates cached raster layouts, so an
 offline refresh from the pinned CRA index/PDF cache is running across all
 2,534 form-language entries. Progress is written to stderr and its final
 schema-validated report will be retained at
-`build/cra-index-intake-v14-refresh-2026-10-27.json`.
+`build/cra-index-intake-v14-refresh-2026-10-27.json`. The public
+`intake-pdf --include-static-layout` path also passed an image-only table
+fixture end to end: it persisted all six cells to SQLite as unwritable
+review-required candidates. The catalog refresh has reached 126 of 2,534
+entries so far, with no failures reported.
 
 ### 2026-10-27: verify real bilingual T1 OCR and retry the locked index entry
 

@@ -376,6 +376,34 @@ def test_raster_table_grid_persists_each_cell_as_review_required(tmp_path):
                for row in rows)
 
 
+def test_intake_pdf_cli_persists_each_raster_table_cell(tmp_path, monkeypatch, capsys):
+    pdf = tmp_path / "scanned-table.pdf"
+    database = tmp_path / "intake.sqlite"
+    pdf.write_bytes(_rasterized_table_grid_pdf())
+    monkeypatch.setattr(sys, "argv", [
+        "cra-forms", "intake-pdf", "--pdf", str(pdf), "--database", str(database),
+        "--include-static-layout",
+    ])
+
+    cra_cli.main()
+
+    intake = json.loads(capsys.readouterr().out)
+    assert intake["intake_status"] == "review_required"
+    assert intake["static_layout"]["extractor_version"] == (
+        "static-vector-raster-ocr-labels-v14"
+    )
+    assert intake["static_layout"]["candidate_count"] == 6
+    with sqlite3.connect(database) as db:
+        rows = db.execute(
+            "SELECT x0,y0,x1,y1,review_status,writable FROM static_layout_candidates "
+            "ORDER BY y0,x0"
+        ).fetchall()
+        assert db.execute("PRAGMA integrity_check").fetchone() == ("ok",)
+        assert db.execute("PRAGMA foreign_key_check").fetchall() == []
+    assert len(rows) == 6
+    assert all(row[4:] == ("review_required", 0) for row in rows)
+
+
 def test_open_cell_near_duplicate_of_closed_geometry_is_deduplicated():
     report = discover_static_layout(_near_duplicate_open_cell_pdf())
     candidates = report["pages"][0]["candidates"]
