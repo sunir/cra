@@ -8332,3 +8332,8 @@ The bilingual T4RSP input regression also passes
 (`tests/test_t4rsp_package_input.py::test_t4rsp_selected_boxes_are_read_into_t1_package_without_implicit_aggregation`;
 2 language cases), reading selected slip boxes into the package and preserving
 each as a separate sourced input instead of silently summing repeated slips.
+The bilingual T4FHSA input path passes as well
+(`tests/test_t4fhsa_package_input.py::test_t4fhsa_box18_flows_into_schedule15_through_t1_package`;
+2 language cases): T4FHSA box 18 supplies T1 Schedule 15, and the package
+report verifies readback from the generated return and schedule without
+deriving contribution totals.
