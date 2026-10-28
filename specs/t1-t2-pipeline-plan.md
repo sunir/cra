@@ -9,6 +9,9 @@ bilingual T1032 XFA/native-field fill-and-readback regression passes (2/2)
 against the current extractor. This verifies that this targeted form still
 works after the generic type-inference changes; the full 2,534-entry replay
 and database integrity checks remain in progress.
+The bilingual T2209 generic-intake read/fill/readback regression also passes
+against v42 (2/2). The corpus replay has not reached T2209 yet, so its
+full-corpus refresh remains pending.
 
 ### 2026-10-28: ingest T3SUM and roundtrip its count as an integer
 
