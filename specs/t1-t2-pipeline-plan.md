@@ -27,6 +27,14 @@ yet. T776's bilingual mixed-type roundtrip also passes (2/2), covering the
 taxpayer name, rental addresses, period date, final-year state, and radio
 choices through discovered generic candidates.
 
+The same replay refreshed the bilingual 2025 T1 5000-R Income Tax and Benefit
+Return to v42. CRA lists this edition for Saskatchewan, Manitoba, New
+Brunswick, Nova Scotia, and Prince Edward Island; it is a provincial return
+package with federal-return inputs, rather than a province-independent
+federal-only PDF. Reading the exact hash-pinned PDFs against the corpus
+database returns all 295 candidates per edition, with 243 blank, 49
+unsupported, and three prefilled values; all remain `review_required`.
+
 ### 2026-10-28: ingest T3SUM and roundtrip its count as an integer
 
 Pinned the official 2025 bilingual T3SUM fillable PDFs and CRA landing-page
