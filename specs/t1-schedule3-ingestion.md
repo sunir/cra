@@ -18,3 +18,9 @@ for the two-letter province/territory code; using generic `Test` had exposed the
 source widget's two-character display limit. Both checks ran with the existing
 Ubuntu Chromium libraries under `/tmp/cra-pdfjs-libs`, without changing system
 or repository dependencies.
+
+The complete public-CLI path passes in both languages: it ingests and describes
+the 107-field edition, reads all fields blank, fills and reads back all 96
+writable values, confirms 11 read-only values are preserved, and rejects an
+attempt to write a calculated field. See
+`tests/test_t1_schedule3.py::test_t1_schedule3_complete_scoped_contract_through_cli`.

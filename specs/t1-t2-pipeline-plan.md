@@ -9,7 +9,11 @@ fixture now uses `ON` for the two-letter province/territory widget; a generic
 runtime failure. Chromium used the existing Ubuntu libraries extracted under
 `/tmp/cra-pdfjs-libs`. See
 `tests/test_pdfjs_render.py::test_t1_5000_s3_all_transaction_inputs_render_bilingually`
-and `test_t1_5000_s3_all_writable_scalar_fields_render_bilingually`.
+and `test_t1_5000_s3_all_writable_scalar_fields_render_bilingually`. The public
+CLI full-scope regression also passes in both languages: all 107 fields are
+read, all 96 writable fields roundtrip, 11 read-only values stay unchanged, and
+writes to calculated values are rejected (2 cases). See
+`tests/test_t1_schedule3.py::test_t1_schedule3_complete_scoped_contract_through_cli`.
 
 ### 2026-10-28: verify T1 Schedule 7 output appearance
 
