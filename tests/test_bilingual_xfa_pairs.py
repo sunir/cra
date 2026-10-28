@@ -18,6 +18,7 @@ from cra_forms.bilingual_xfa_pairs import (
     build_bilingual_xfa_fill_request, draft_bilingual_xfa_mappings,
     persist_bilingual_xfa_mapping_draft,
 )
+from cra_forms.bilingual_xfa_pairs import _bilingual_xfa_path_key
 from cra_forms.intake_coverage import intake_coverage_report
 from cra_forms.bilingual_xfa_pairs import persist_bilingual_xfa_pair_report
 
@@ -26,6 +27,20 @@ ROOT = Path(__file__).parents[1]
 T2_SOURCE = ROOT / "data/sources/t2"
 T1_SOURCE = ROOT / "data/sources/t1-national"
 T1_ONTARIO_SOURCE = ROOT / "data/sources/t1-ontario"
+
+
+def test_bilingual_path_key_collapses_only_redundant_subform_and_cell_aliases():
+    english = (
+        "form1.Page3.AreaA_sf.AreaA_Frm_sf.AreaA_Frm_table1_sf."
+        "AreaA_Frm_table1.AreaA_Frm_table1_row1.cell1"
+    )
+    french = (
+        "form1.Page3.AreaA_sf.AreaA_Frm_sf.AreaA_Frm_table1."
+        "AreaA_Frm_table1_row1.cellule1"
+    )
+    assert _bilingual_xfa_path_key(english) == _bilingual_xfa_path_key(french)
+    assert _bilingual_xfa_path_key("form1.Table_sf.Other.Cell1") != \
+        _bilingual_xfa_path_key("form1.Table.Other.Cellule1")
 
 
 def _cli(*arguments: str, check: bool = True):

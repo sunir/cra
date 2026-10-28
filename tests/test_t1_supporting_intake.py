@@ -924,6 +924,34 @@ def test_t776_bilingual_written_rules_pair_without_executable_logic(
                for rule in (pair["english"], pair["french"])
                for reference in rule["printed_reference_candidates"]
                for match in reference["field_match_candidates"])
+
+    xfa_paired = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "suggest-bilingual-xfa-pairs",
+         "--english-sha256", hashes["en"], "--french-sha256", hashes["fr"],
+         "--database", str(database)],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    xfa_crosswalk = json.loads(xfa_paired.stdout)
+    xfa_schema = json.loads(
+        (ROOT / "cra_forms/schemas/bilingual-xfa-pairs.schema.json")
+        .read_text(encoding="utf-8")
+    )
+    validate_contract(xfa_schema, xfa_crosswalk)
+    area_a_cell = next(
+        pair for pair in xfa_crosswalk["pairs"]
+        if pair["english_candidate"] and pair["french_candidate"]
+        and pair["english_candidate"]["template_path"].endswith(
+            "AreaA_Frm_table1_row1.cell1")
+        and pair["french_candidate"]["template_path"].endswith(
+            "AreaA_Frm_table1_row1.cellule1")
+    )
+    assert area_a_cell["pairing_status"] == "unique_xfa_component_alias_match_requires_review"
+    assert area_a_cell["pairing_basis"] == "localized_xfa_component_alias"
+    assert area_a_cell["review_status"] == "review_required"
+    assert area_a_cell["semantic_equivalence_asserted"] is False
+    assert xfa_crosswalk["counts"]["unique_xfa_component_alias_match_requires_review"] == 212
+    assert xfa_crosswalk["counts"]["missing_path_counterpart"] == 360
+
     with sqlite3.connect(database) as db:
         assert db.execute(
             "SELECT count(*) FROM intake_bilingual_pdf_rule_pairs_v2 "

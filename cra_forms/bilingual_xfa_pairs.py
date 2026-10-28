@@ -48,12 +48,25 @@ def _bilingual_identifier_label_cue(english: str | None, french: str | None) -> 
 
 
 def _bilingual_xfa_path_key(path: str) -> str:
-    """Normalize only known French XFA component morphology for structural pairing."""
-    components = path.casefold().split(".")
-    return ".".join(
+    """Normalize known localized cell and redundant subform components."""
+    components = [
         re.sub(r"^cellule(?=\d|$)", "cell", component)
-        for component in components
-    )
+        for component in path.casefold().split(".")
+    ]
+    normalized = []
+    index = 0
+    while index < len(components):
+        component = components[index]
+        # Some CRA editions include both `Table_sf.Table` in the English
+        # template and only `Table` in French. Collapse only an adjacent exact
+        # `_sf`/base-name duplicate; retain all other structural components.
+        if (component.endswith("_sf") and index + 1 < len(components)
+                and components[index + 1] == component[:-3]):
+            index += 1
+            continue
+        normalized.append(component)
+        index += 1
+    return ".".join(normalized)
 
 
 def _repeated_checkbox_groups(document: dict[str, Any], language: str) -> list[dict[str, Any]]:

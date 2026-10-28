@@ -1,5 +1,19 @@
 # T1/T2 inputs, outputs, and form-normalization pipeline
 
+### 2026-10-28: pair localized T776 table paths across editions
+
+Extended bilingual XFA path normalization for two observed CRA template
+variants: French `celluleN` versus English `cellN`, and an adjacent redundant
+English `name_sf.name` pair that is omitted in French. The latter is collapsed
+only when the next component exactly matches the `_sf` component's base name.
+On the pinned T776 pair, the bilingual crosswalk now proposes 212 localized
+component-alias pairs and 81 exact-path pairs, with 360 candidates left
+without a path counterpart (down from 538). The Area A cell 1 pair is
+confirmed by both source paths and remains review-required with semantic
+equivalence false. T2 Schedule 1 pairing regressions still pass (2 cases), and
+the T776 bilingual rule/XFA integration test passes. These pairs are review
+evidence, not automatic semantic mappings.
+
 ### 2026-10-27: infer T776 capital-cost table column descriptions
 
 Extended generic XFA table-path recognition to the CRA naming pattern
