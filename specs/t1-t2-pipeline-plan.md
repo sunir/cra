@@ -186,7 +186,7 @@ replay attempt for intake extractor v40 exited with `DATABASE_ERROR: database
 is locked` while a full SQLite `quick_check` held the 2.9 GB catalog open and
 stalled in filesystem I/O. After stopping that scan, the retry started and is
 progressing against the hash-verified artifact corpus. Its latest observed
-progress is 202 of 2,534 form-language entries (168 PDF intakes, 34 terminal
+progress is 236 of 2,534 form-language entries (194 PDF intakes, 42 terminal
 no-PDF); progress and final output are at
 `build/cra-index-intake-v40-replay-2026-10-28.progress.jsonl` and
 `build/cra-index-intake-v40-replay-2026-10-28.json`. Catalog-wide SQLite
