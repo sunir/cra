@@ -800,12 +800,32 @@ def test_t776_mixed_value_fields_roundtrip(
                                and f["source_ref"].endswith(
                                    "P1_Frm_Ln3_Grp2_op.No" if language == "en"
                                    else "P1_Frm_Ln3_Grp2_rdb.Non")),
+        "equipment_details": next(
+            f for f in fields
+            if f["source_ref"].endswith(
+                "PB_Frm_table_row1.cell2.cell2" if language == "en"
+                else "PB_Frm_table_row1.cellule2")
+        ),
+        "equipment_total_cost": next(
+            f for f in fields
+            if f["source_ref"].endswith(
+                "PB_Frm_table_row1.cell3.cell3" if language == "en"
+                else "PB_Frm_table_row1.cellule3")
+        ),
     }
     expected_types = {"name": "text", "rental_address_1": "text",
                       "rental_address_2": "text", "rental_address_3": "text",
                       "period_start": "date", "final_year_yes": "boolean",
-                      "final_year_no": "boolean"}
+                      "final_year_no": "boolean", "equipment_details": "text",
+                      "equipment_total_cost": "decimal"}
     assert {key: field["value_type_candidate"] for key, field in selected.items()} == expected_types
+    assert selected["equipment_details"]["localization"]["description_candidate"].casefold() == (
+        "property details (row 1)" if language == "en"
+        else "détails sur les biens (rangée 1)"
+    )
+    assert selected["equipment_total_cost"]["localization"]["description_candidate"].casefold() == (
+        "total cost (row 1)" if language == "en" else "coût total (rangée 1)"
+    )
     assert all(field["localization"]["language"] == language
                and field["localization"]["description_candidate"]
                and len(field["native_pdf_field_candidates"]) == 1
@@ -844,6 +864,8 @@ def test_t776_mixed_value_fields_roundtrip(
         selected["period_start"]["candidate_id"]: "2025-01-01",
         selected["final_year_yes"]["candidate_id"]: "true",
         selected["final_year_no"]["candidate_id"]: "false",
+        selected["equipment_details"]["candidate_id"]: "Laptop computer",
+        selected["equipment_total_cost"]["candidate_id"]: "1250.50",
     }
     request = tmp_path / f"t776-mixed-{language}-fill.json"
     request.write_text(json.dumps({

@@ -2,6 +2,14 @@
 
 ### 2026-10-28: label T776's nested asset and chart tables
 
+The bilingual whole-inventory regression passed for both T776 PDFs after these
+changes (2 passed in 273 seconds); the focused header-matching unit test also
+passed (1 passed). The mixed-value end-to-end test now also fills and reads back
+the nested equipment-description text cell and total-cost decimal cell, with
+localized descriptions and widget geometry verified in both languages (2 passed
+in 45 seconds). The v40 corpus replay is still running, so it does not affect
+these isolated per-form results.
+
 Extended XFA table identity parsing to CRA's repeated `cellN.cellN` and
 `celluleN.celluleN` field-path pattern. Reduced the minimum header-to-widget
 gap from eight to one point so wrapped French column labels are not truncated
@@ -169,16 +177,20 @@ adds the no-bind co-owner amount as an `acroform_only` mapping to the normalized
 catalog while keeping whole-form read/fill readiness false. The generic intake
 suite passes 60 tests (2 skipped). The mapping-review suite passes all 17 cases.
 
-The v14 offline CRA-index replay completed all 2,534 form-language entries.
-Its final report at `build/cra-index-intake-v14-refresh-2026-10-27.json` passes
-the harvest-result schema and records 2,480 PDF intakes, 54 terminal no-PDF
-outcomes, zero pending refreshes, and zero deferred unpinned entries. The
-low-priority v15 offline replay is running as process 265850. Its SQLite
-as-of-20:30-UTC SQLite snapshot shows 1,152 of 2,480 PDF intakes refreshed
-to static extractor v15, with 1,328 still on v14 and all 54 no-PDF outcomes
-unchanged. The replay uses
-extractor v39; a separate corpus replay will be needed after it completes to
-apply intake extractor v40. The final report has not yet been written.
+The v15 offline CRA-index replay completed all 2,534 form-language entries.
+Its report at `build/cra-index-intake-v15-refresh-2026-10-27.json` passes the
+harvest-result schema with zero errors and records 2,480 PDF intakes, 54
+terminal no-PDF outcomes, zero pending refreshes, and zero deferred unpinned
+entries. Every PDF record has static-layout extractor v15. The first offline
+replay attempt for intake extractor v40 exited with `DATABASE_ERROR: database
+is locked` while a full SQLite `quick_check` held the 2.9 GB catalog open and
+stalled in filesystem I/O. After stopping that scan, the retry started and is
+progressing against the hash-verified artifact corpus. Its latest observed
+progress is 202 of 2,534 form-language entries (168 PDF intakes, 34 terminal
+no-PDF); progress and final output are at
+`build/cra-index-intake-v40-replay-2026-10-28.progress.jsonl` and
+`build/cra-index-intake-v40-replay-2026-10-28.json`. Catalog-wide SQLite
+integrity remains unverified; rerun `quick_check` after the replay completes.
 
 ### 2026-10-27: round-trip a T1032 field slice in English and French
 
