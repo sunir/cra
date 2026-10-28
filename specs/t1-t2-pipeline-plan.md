@@ -1,5 +1,16 @@
 # T1/T2 inputs, outputs, and form-normalization pipeline
 
+### 2026-10-28: complete the v42 full-index intake replay
+
+The offline `harvest-cra-index` replay completed all 2,534 pinned English and
+French form-language entries and its final report validates against the
+result schema. It records 2,480 current PDF intakes, 54 terminal no-PDF-link
+outcomes, zero pending refreshes, zero skipped or deferred entries, and no
+source-changed refreshes. The 2,480 entries represent 1,240 bilingual forms;
+27 forms have no PDF link in either language. The 2.8 GB catalog's read-only
+SQLite `quick_check` and foreign-key check are still running; database
+integrity is not yet verified.
+
 ### 2026-10-28: refresh T1032 through the v42 corpus pipeline
 
 The offline index replay has reached T1032 and refreshed both 2024 editions
