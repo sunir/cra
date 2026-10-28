@@ -23,7 +23,9 @@ The current v42 generic-CLI roundtrips also pass for the employer summaries
 (T4, T4A, and T5; six bilingual cases) and T776's amount lines 8141 and 8299
 (two bilingual cases). Those PDF-level regressions use the pinned source
 templates directly; the corpus replay has not reached these later index rows
-yet.
+yet. T776's bilingual mixed-type roundtrip also passes (2/2), covering the
+taxpayer name, rental addresses, period date, final-year state, and radio
+choices through discovered generic candidates.
 
 ### 2026-10-28: ingest T3SUM and roundtrip its count as an integer
 
