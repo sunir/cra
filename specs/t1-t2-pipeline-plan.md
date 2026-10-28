@@ -8,8 +8,12 @@ passed (1 passed). The mixed-value end-to-end test now also fills and reads back
 the nested equipment-description text cell and total-cost decimal cell, plus a
 Chart A row amount linked to printed line 9365. The roundtrip verifies localized
 descriptions, decimal typing, the review-required line reference, and widget
-geometry in both languages (2 passed in 53 seconds). The v40 corpus replay is
-still running, so it does not affect these isolated per-form results.
+geometry in both languages (2 passed in 53 seconds). The expanded 44-field
+rental roundtrip also passed in both languages (2 passed in 136 seconds); its
+optional `CRA_PDFJS_RENDER=1` attempt could not launch Chromium because this
+runtime lacks `libatk-1.0.so.0`, so visual appearance is not verified for the
+new Chart A cell. The v40 corpus replay is still running, independent of these
+per-form tests.
 
 Extended XFA table identity parsing to CRA's repeated `cellN.cellN` and
 `celluleN.celluleN` field-path pattern. Reduced the minimum header-to-widget
@@ -186,9 +190,10 @@ entries. Every PDF record has static-layout extractor v15. The first offline
 replay attempt for intake extractor v40 exited with `DATABASE_ERROR: database
 is locked` while a full SQLite `quick_check` held the 2.9 GB catalog open and
 stalled in filesystem I/O. After stopping that scan, the retry started and is
-progressing against the hash-verified artifact corpus. Its latest observed
-progress is 367 of 2,534 form-language entries (321 PDF intakes, 46 terminal
-no-PDF); progress and final output are at
+progressing against the hash-verified artifact corpus. At the most recent check
+it had processed 622 of 2,534 form-language entries
+(574 PDF intakes, 48 terminal no-PDF). Read the last complete JSON line in the
+progress log for the live count; progress and final output are at
 `build/cra-index-intake-v40-replay-2026-10-28.progress.jsonl` and
 `build/cra-index-intake-v40-replay-2026-10-28.json`. Catalog-wide SQLite
 integrity remains unverified; rerun `quick_check` after the replay completes.

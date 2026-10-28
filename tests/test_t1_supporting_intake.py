@@ -606,7 +606,7 @@ def test_t1032_bilingual_written_rules_pair_without_executable_logic(tmp_path: P
 def test_t776_amount_lines_roundtrip_without_a_manifest(
     tmp_path: Path, language: str, filename: str,
 ) -> None:
-    """Rental income, expenses, co-owner amount, and net income roundtrip bilingually."""
+    """Rental amounts and a line-linked Chart A table cell roundtrip bilingually."""
     pdf = ROOT / "data/sources/t1-inputs/t776" / language / filename
     database = tmp_path / f"t776-{language}.sqlite"
     intake = subprocess.run(
@@ -646,6 +646,12 @@ def test_t776_amount_lines_roundtrip_without_a_manifest(
     net_income = next(field for field in fields
                       if field["source_ref"].endswith(
                           "P4_Frm_Ln9369_sf.P4_Frm_Ln9369_inpt"))
+    chart_a_related_amount = next(
+        field for field in fields
+        if field["source_ref"].endswith(
+            "ChrtA_Frm_table_row1.cell3.cell3" if language == "en"
+            else "ChrtA_Frm_table_row1.cellule3.cellule3")
+    )
     assert coowner_amount["identifier_kind"] == "amount"
     assert coowner_amount["printed_identifier"] == "2"
     assert coowner_amount["localization"]["description_candidate"].casefold().startswith(
@@ -656,6 +662,20 @@ def test_t776_amount_lines_roundtrip_without_a_manifest(
     assert len(net_income["native_pdf_field_candidates"]) == 1
     assert net_income["widget_candidates"][0]["display_bbox"]
     assert net_income["review_status"] == "review_required"
+    assert chart_a_related_amount["value_type_candidate"] == "decimal"
+    assert chart_a_related_amount["localization"]["language"] == language
+    assert chart_a_related_amount["localization"]["description_candidate"].casefold() == (
+        "related portion of the total from line 9365 of part 4 (row 1)"
+        if language == "en" else
+        "partie correspondante du total de la ligne 9365 à la partie 4 (rangée 1)"
+    )
+    assert [(ref["identifier"], ref["reference_kind"], ref["review_status"])
+            for ref in chart_a_related_amount["printed_reference_candidates"]] == [
+                ("9365", "line", "review_required")
+            ]
+    assert len(chart_a_related_amount["native_pdf_field_candidates"]) == 1
+    assert chart_a_related_amount["widget_candidates"][0]["display_bbox"]
+    assert chart_a_related_amount["review_status"] == "review_required"
     assert coowner_amount["candidate_id"] != net_income["candidate_id"]
     for amount in amounts.values():
         assert amount["localization"]["language"] == language
@@ -670,8 +690,9 @@ def test_t776_amount_lines_roundtrip_without_a_manifest(
     )
     candidate_ids = [amount["candidate_id"] for amount in amounts.values()]
     candidate_ids.extend(field["candidate_id"] for field in expense_columns.values())
-    candidate_ids.extend((coowner_amount["candidate_id"], net_income["candidate_id"]))
-    assert len(set(candidate_ids)) == 43
+    candidate_ids.extend((coowner_amount["candidate_id"], net_income["candidate_id"],
+                          chart_a_related_amount["candidate_id"]))
+    assert len(set(candidate_ids)) == 44
     assert all(field["identifier_kind"] == "line"
                and field["printed_identifier"] == line
                and field["value_type_candidate"] == "decimal"
@@ -696,6 +717,7 @@ def test_t776_amount_lines_roundtrip_without_a_manifest(
            for index, field in enumerate(expense_columns.values())},
         coowner_amount["candidate_id"]: "456.78",
         net_income["candidate_id"]: "321.09",
+        chart_a_related_amount["candidate_id"]: "875.32",
     }
     request = tmp_path / f"t776-{language}-fill.json"
     request.write_text(json.dumps({
