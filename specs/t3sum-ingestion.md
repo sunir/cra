@@ -8,9 +8,11 @@ distribution that adjusts the beneficiary's adjusted cost base. Its other
 box totals aggregate amounts from the related T3 slips.
 
 The generic intake path stores 29 field candidates and 20 written-rule
-candidates for each edition. The public CLI regression reads box 10, fills the
-number of accompanying slips, and reads the value back in both languages. The
-candidate has a localized description, a unique native XFA binding, and a
+candidates for each edition. An unfiltered public-CLI read returns all 29
+candidate IDs in both languages: 20 controls are blank and nine are explicitly
+unsupported, so the result stays partial. The CLI regression also reads box 10,
+fills the number of accompanying slips, and reads it back in both languages.
+The candidate has a localized description, a unique native XFA binding, and a
 widget bounding box. Numeric count labels now produce integer candidates; the
 runtime accepts integer strings and rejects fractional input before creating
 an output PDF.

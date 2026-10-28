@@ -8,6 +8,7 @@ import os
 import sqlite3
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -94,6 +95,19 @@ def test_t3sum_count_field_intake_and_roundtrip_without_llm(
         (ROOT / "cra_forms/schemas/generic-intake-runtime-result.schema.json")
         .read_text(encoding="utf-8")
     )
+    inventory = cli(
+        "read-intake", "--pdf", pdf, "--database", database,
+        "--template-sha256", localized["pdf_sha256"],
+    )
+    Draft202012Validator(runtime_schema).validate(inventory)
+    inventory_fields = inventory["fields"]
+    assert len(inventory_fields) == len(document["field_candidates"]) == 29
+    assert len({field["candidate_id"] for field in inventory_fields}) == 29
+    assert Counter(field["value_status"] for field in inventory_fields) == {
+        "blank": 20, "unsupported": 9,
+    }
+    assert inventory["status"] == "partial"
+
     blank = cli(
         "read-intake", "--pdf", pdf, "--database", database,
         "--template-sha256", localized["pdf_sha256"], "--field", candidate_id,

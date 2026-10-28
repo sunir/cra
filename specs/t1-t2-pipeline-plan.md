@@ -4,7 +4,9 @@
 
 Pinned the official 2025 bilingual T3SUM fillable PDFs and CRA landing-page
 snapshots. The public generic-intake CLI stores 29 field candidates and 20
-written-rule candidates per edition; the end-to-end tests read, fill, and read
+written-rule candidates per edition. A complete unfiltered read returns all 29
+candidate IDs in both languages, with 20 blank controls and nine unsupported
+controls explicitly reported. The end-to-end tests also read, fill, and read
 back box 10 (number of T3 slips) and verify its widget geometry and SQLite
 integrity. This real form exposed that numeric XFA controls with a strong
 localized count label were mis-typed as decimal and could not be filled after
