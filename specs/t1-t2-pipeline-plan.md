@@ -21,11 +21,12 @@ confirms full-corpus persistence and runtime reads for T2209, not semantic
 approval or complete form-level support.
 The current v42 generic-CLI roundtrips also pass for the employer summaries
 (T4, T4A, and T5; six bilingual cases) and T776's amount lines 8141 and 8299
-(two bilingual cases). Those PDF-level regressions use the pinned source
-templates directly; the corpus replay has not reached these later index rows
-yet. T776's bilingual mixed-type roundtrip also passes (2/2), covering the
-taxpayer name, rental addresses, period date, final-year state, and radio
-choices through discovered generic candidates.
+(two bilingual cases). T776's bilingual mixed-type roundtrip also passes
+(2/2), covering the taxpayer name, rental addresses, period date, final-year
+state, and radio choices through discovered generic candidates. The shared
+corpus database now has v42 T4SUM and T4ASUM editions; direct database
+fill/readback passes for box 14 and box 048 in both languages (4 cases). The
+corpus refreshes for T5SUM and T776 are still pending.
 
 The same replay refreshed the bilingual 2025 T1 5000-R Income Tax and Benefit
 Return to v42. CRA lists this edition for Saskatchewan, Manitoba, New
