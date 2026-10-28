@@ -1,5 +1,16 @@
 # T1/T2 inputs, outputs, and form-normalization pipeline
 
+### 2026-10-28: verify T1 Schedule 7 output appearance
+
+The opt-in independent PDF.js batch check for T1 Schedule 7 passes in both
+languages (2 cases), confirming all 31 mapped values render in their expected
+widgets, including the explicit unchecked Boolean state. The host Chromium
+runtime was supplied from the existing Ubuntu user-space libraries under
+`/tmp/cra-pdfjs-libs`; no system or repository dependencies changed. This
+verifies the 2025 Ontario schedule's mapped output slice, not tax calculations
+or HBP/LLP eligibility. See
+`tests/test_pdfjs_render.py::test_t1_schedule7_all_mapped_fields_render_bilingually`.
+
 ### 2026-10-28: label T776's nested asset and chart tables
 
 The bilingual whole-inventory regression passed for both T776 PDFs after these
