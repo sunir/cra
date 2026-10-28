@@ -59,6 +59,11 @@ The official CRA landing-page route now also selects the pinned 2025 PDF via
 `--source-url`; bilingual online-acquisition and fully offline replay tests
 pass (2/2) without network access on replay. Source-title normalization avoids
 duplicating the form ID when the localized title already starts with it.
+The full-corpus v42 replay has now refreshed both editions in the shared
+SQLite database. Catalog-driven reads return all 29 candidates per language
+(20 blank, nine unsupported), and filling box 10 with `3` against that corpus
+database reads back as a present integer in both PDFs. Filled outputs remain
+temporary and are not stored in the archive.
 
 The v41 full-corpus replay was stopped after 626 of 2,534 language entries
 because the new integer inference requires the replayed candidates to be
