@@ -26,7 +26,10 @@ The current v42 generic-CLI roundtrips also pass for the employer summaries
 state, and radio choices through discovered generic candidates. The shared
 corpus database now has v42 T4SUM and T4ASUM editions; direct database
 fill/readback passes for box 14 and box 048 in both languages (4 cases). The
-corpus refreshes for T5SUM and T776 are still pending.
+full replay has now refreshed T5SUM and T776 to v42 as well. Against the exact
+corpus PDFs, box 10 roundtrips for T5SUM and lines 8141/8299 roundtrip for
+T776 in both languages (6 field/language checks); all read back as present
+decimal values. These outputs were temporary and were not added to the archive.
 
 The same replay refreshed the bilingual 2025 T1 5000-R Income Tax and Benefit
 Return to v42. CRA lists this edition for Saskatchewan, Manitoba, New
