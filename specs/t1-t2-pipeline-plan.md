@@ -1,5 +1,15 @@
 # T1/T2 inputs, outputs, and form-normalization pipeline
 
+### 2026-10-28: refresh T1032 through the v42 corpus pipeline
+
+The offline index replay has reached T1032 and refreshed both pinned 2025
+editions to intake extractor v42. Each edition retains 70 field candidates;
+the English and French PDFs contain 36 and 37 written-rule candidates. The
+bilingual T1032 XFA/native-field fill-and-readback regression passes (2/2)
+against the current extractor. This verifies that this targeted form still
+works after the generic type-inference changes; the full 2,534-entry replay
+and database integrity checks remain in progress.
+
 ### 2026-10-28: ingest T3SUM and roundtrip its count as an integer
 
 Pinned the official 2025 bilingual T3SUM fillable PDFs and CRA landing-page
