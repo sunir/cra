@@ -15,7 +15,8 @@ fills the number of accompanying slips, and reads it back in both languages.
 The candidate has a localized description, a unique native XFA binding, and a
 widget bounding box. Numeric count labels now produce integer candidates; the
 runtime accepts integer strings and rejects fractional input before creating
-an output PDF.
+an output PDF. An independent opt-in PDF.js check confirms the filled integer
+is visible in box 10's expected widget in both editions (2/2).
 
 The source identity is `T3SUM`, supplied by the CRA landing page and URL. The
 PDF itself titles the document “T3 Summary” and its repeated extracted form

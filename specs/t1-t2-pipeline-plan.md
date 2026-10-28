@@ -8,14 +8,16 @@ written-rule candidates per edition. A complete unfiltered read returns all 29
 candidate IDs in both languages, with 20 blank controls and nine unsupported
 controls explicitly reported. The end-to-end tests also read, fill, and read
 back box 10 (number of T3 slips) and verify its widget geometry and SQLite
-integrity. This real form exposed that numeric XFA controls with a strong
-localized count label were mis-typed as decimal and could not be filled after
-being typed as integer. Extractor v42 classifies English and French count
-labels as integer, and the generic XFA writer now accepts integer candidates
-while rejecting fractional strings. The whole T3SUM inventory and all mappings
-remain review-required; this does not total the underlying slips or validate
-trust tax calculations. The PDF's own title says “T3 Summary” and its embedded
-identifier is detected as T3; the official T3SUM landing-page ID is retained as
+integrity. The opt-in independent PDF.js check also confirms box 10 is visible
+in the correct widget for both editions (2/2). This real form exposed that
+numeric XFA controls with a strong localized count label were mis-typed as
+decimal and could not be filled after being typed as integer. Extractor v42
+classifies English and French count labels as integer, and the generic XFA
+writer now accepts integer candidates while rejecting fractional strings. The
+whole T3SUM inventory and all mappings remain review-required; this does not
+total the underlying slips or validate trust tax calculations. The PDF's own
+title says “T3 Summary” and its embedded identifier is detected as T3; the
+official T3SUM landing-page ID is retained as
 the source identity instead of silently overwriting that conflicting evidence.
 See `specs/t3sum-ingestion.md` and `tests/test_t3sum_intake.py`.
 

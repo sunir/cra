@@ -13676,3 +13676,61 @@ def test_alberta_worksheet_scoped_slices_render_bilingually(tmp_path, language):
     assert report["checked_field_count"] == 82
     assert report["appearance_status"] == "all_expected_values_visible"
     assert all(item["visible"] for item in report["fields"])
+
+
+@pytest.mark.skipif(
+    os.environ.get("CRA_PDFJS_RENDER") != "1"
+    or shutil.which("node") is None
+    or shutil.which("npm") is None,
+    reason="set CRA_PDFJS_RENDER=1 and install tools/pdfjs-xfa-renderer dependencies/browser",
+)
+@pytest.mark.parametrize("language", ("en", "fr"))
+def test_t3sum_integer_count_is_visible_in_pdfjs(tmp_path, language):
+    """The generic integer writer renders T3SUM box 10 in both languages."""
+    source = json.loads(
+        (ROOT / "data/sources/t1-inputs/t3sum/source.json").read_text(encoding="utf-8")
+    )
+    item = source["languages"][language]
+    pdf = ROOT / item["pdf_path"]
+    digest = item["pdf_sha256"]
+    assert hashlib.sha256(pdf.read_bytes()).hexdigest() == digest
+    database = tmp_path / f"t3sum-pdfjs-{language}.sqlite"
+    intake = ingest_unclassified_pdf(
+        pdf, database, source_form_id="T3SUM", source_title=item["title"],
+        source_landing_url=item["landing_url"], source_language=language,
+    )
+    assert intake["sha256"] == digest
+    description = json.loads(subprocess.run(
+        [sys.executable, "-m", "cra_forms", "describe-intake", "--database", str(database),
+         "--sha256", digest],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    ).stdout)["documents"][0]
+    count = next(field for field in description["field_candidates"]
+                 if field["printed_identifier"] == "10"
+                 and field["identifier_kind"] == "box")
+    assert count["value_type_candidate"] == "integer"
+    values = {count["candidate_id"]: "3"}
+    output = tmp_path / f"t3sum-pdfjs-filled-{language}.pdf"
+    filled = fill_intake_document(pdf, database, digest, values, output)
+    assert {field["candidate_id"]: field["readback_value"]
+            for field in filled["written"]} == values
+
+    expected = [{
+        "field_name": count["native_pdf_field_candidates"][0],
+        "page_index": count["widget_candidates"][0]["page_index"],
+        "expected_value": "3",
+    }]
+    expected_path = tmp_path / f"t3sum-pdfjs-expected-{language}.json"
+    expected_path.write_text(json.dumps(expected, ensure_ascii=False), encoding="utf-8")
+    result = subprocess.run(
+        [shutil.which("npm") or "npm", "run", "--silent", "render-batch-check", "--",
+         "--baseline-pdf", str(pdf), "--pdf", str(output), "--fields-json", str(expected_path)],
+        cwd=ROOT / "tools/pdfjs-xfa-renderer", capture_output=True, text=True, check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    report = json.loads(result.stdout)
+    assert report["renderer"] == "Mozilla PDF.js"
+    assert report["template_sha256"] == digest
+    assert report["checked_field_count"] == 1
+    assert report["appearance_status"] == "all_expected_values_visible"
+    assert report["fields"][0]["visible"]
