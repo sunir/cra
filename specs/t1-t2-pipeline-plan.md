@@ -190,13 +190,12 @@ entries. Every PDF record has static-layout extractor v15. The first offline
 replay attempt for intake extractor v40 exited with `DATABASE_ERROR: database
 is locked` while a full SQLite `quick_check` held the 2.9 GB catalog open and
 stalled in filesystem I/O. After stopping that scan, the retry started and is
-progressing against the hash-verified artifact corpus. At the most recent check
-it had processed 622 of 2,534 form-language entries
-(574 PDF intakes, 48 terminal no-PDF). Read the last complete JSON line in the
-progress log for the live count; progress and final output are at
-`build/cra-index-intake-v40-replay-2026-10-28.progress.jsonl` and
-`build/cra-index-intake-v40-replay-2026-10-28.json`. Catalog-wide SQLite
-integrity remains unverified; rerun `quick_check` after the replay completes.
+progressing against the hash-verified artifact corpus. Its progress log and
+final report are at `build/cra-index-intake-v40-replay-2026-10-28.progress.jsonl`
+and `build/cra-index-intake-v40-replay-2026-10-28.json`. Read the last complete
+JSON line for the live count; a line may be mid-write while an entry is being
+saved. Catalog-wide SQLite integrity remains unverified; rerun `quick_check`
+after the replay completes.
 
 ### 2026-10-27: round-trip a T1032 field slice in English and French
 
