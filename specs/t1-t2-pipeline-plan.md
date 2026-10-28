@@ -20,6 +20,10 @@ title says “T3 Summary” and its embedded identifier is detected as T3; the
 official T3SUM landing-page ID is retained as
 the source identity instead of silently overwriting that conflicting evidence.
 See `specs/t3sum-ingestion.md` and `tests/test_t3sum_intake.py`.
+The official CRA landing-page route now also selects the pinned 2025 PDF via
+`--source-url`; bilingual online-acquisition and fully offline replay tests
+pass (2/2) without network access on replay. Source-title normalization avoids
+duplicating the form ID when the localized title already starts with it.
 
 The v41 full-corpus replay was stopped after 626 of 2,534 language entries
 because the new integer inference requires the replayed candidates to be
