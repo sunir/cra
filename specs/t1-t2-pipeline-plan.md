@@ -12,6 +12,11 @@ and database integrity checks remain in progress.
 The bilingual T2209 generic-intake read/fill/readback regression also passes
 against v42 (2/2). The corpus replay has not reached T2209 yet, so its
 full-corpus refresh remains pending.
+The current v42 generic-CLI roundtrips also pass for the employer summaries
+(T4, T4A, and T5; six bilingual cases) and T776's amount lines 8141 and 8299
+(two bilingual cases). Those PDF-level regressions use the pinned source
+templates directly; the corpus replay has not reached these later index rows
+yet.
 
 ### 2026-10-28: ingest T3SUM and roundtrip its count as an integer
 
