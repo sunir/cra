@@ -1,5 +1,24 @@
 # T1/T2 inputs, outputs, and form-normalization pipeline
 
+### 2026-10-28: add T2209 to bilingual generic intake
+
+Pinned the blank English and French 2024 T2209 PDFs and CRA landing snapshots.
+The real-PDF CLI path now detects T2209 rather than T1032, whose code appears
+first in a cross-reference before the T2209 page footers. Form detection gives
+an identifier in PDF metadata priority, then uses the most frequent identifier
+across extracted document text and preserves first occurrence on ties; intake
+extractor version is 41. Both language editions retain 41 review-required XFA
+field candidates and localized written rules (31 English, 21 French). The
+public CLI roundtrip fills and reads back a decimal candidate without an LLM
+and verifies geometry and SQLite integrity (2 cases). These remain generic
+candidates, not an approved semantic map or tax calculation. See
+`specs/t2209-ingestion.md` and
+`tests/test_t2209_generic_intake.py::test_t2209_generic_intake_finds_fills_and_reads_back_fields_without_llm`.
+
+The full-corpus replay already running is still using intake extractor v40 from
+its process start. It will be allowed to finish; a full offline v41 replay is
+required afterward to apply the corrected form identity across the corpus.
+
 ### 2026-10-28: verify T1 Schedule 3 capital-gains inputs render
 
 Independent PDF.js checks pass in both languages for all 60 transaction and

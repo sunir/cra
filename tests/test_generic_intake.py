@@ -533,6 +533,24 @@ def test_manifest_free_intake_persists_raw_structure(tmp_path):
     Draft202012Validator(schema).validate(described)
 
 
+def test_form_id_detection_prefers_repeated_document_identifier_over_cross_reference():
+    text = (
+        "For more information, complete Form T1032.\n"
+        "T2209 E (24) Page 1 of 5\n"
+        "T2209 E (24) Page 2 of 5\n"
+        "T2209 E (24) Page 3 of 5\n"
+    )
+    assert generic_intake._detect_form_id(
+        text, {"/Title": "Federal Foreign Tax Credits"},
+    ) == "T2209"
+
+    # A form number explicitly included in PDF metadata remains stronger
+    # evidence than unrelated references in its body.
+    assert generic_intake._detect_form_id(
+        text, {"/Title": "T4 Statement"},
+    ) == "T4"
+
+
 def test_intake_coverage_report_distinguishes_candidates_from_reviewed_readiness(tmp_path):
     pdf = tmp_path / "coverage-input.pdf"
     doc = pymupdf.open()
@@ -1766,7 +1784,7 @@ def test_language_guess_preserves_bilingual_t4_and_replay_updates_metadata(tmp_p
     )
 
     assert first["detected_language"] == replay["detected_language"] == "bilingual"
-    assert generic_intake.INTAKE_EXTRACTOR_VERSION == "40"
+    assert generic_intake.INTAKE_EXTRACTOR_VERSION == "41"
     with sqlite3.connect(database) as db:
         assert db.execute(
             "SELECT detected_language,source_language,extractor_version FROM intake_documents WHERE sha256=?",
@@ -2317,7 +2335,7 @@ def test_bilingual_pdf_fields_are_localized_from_field_text_without_language_hin
     assert result["detected_language"] == "bilingual"
     assert counts == expected_counts
     assert box14 == (expected_box14_language, "candidate_label_language_cues_v2")
-    assert generic_intake.INTAKE_EXTRACTOR_VERSION == "40"
+    assert generic_intake.INTAKE_EXTRACTOR_VERSION == "41"
     described = describe_intake(database, sha256=result["sha256"])
     contract_schema = json.loads(
         (Path(__file__).parents[1] / "cra_forms/schemas/generic-intake-result.schema.json").read_text()

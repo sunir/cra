@@ -29,7 +29,7 @@ from .db_writes import OCR_LOCK, SQLITE_WRITE_LOCK
 from .geometry import pdf_rect_to_canonical_top_left
 from .pdf_safety import signature_status as _pdf_signature_status
 
-INTAKE_EXTRACTOR_VERSION = "40"
+INTAKE_EXTRACTOR_VERSION = "41"
 PDF_RULE_EXTRACTOR_VERSION = "generic-pdf-directive-paragraph-v11"
 OCR_POLICY = "native_text_plus_bilingual_sparse_page_ocr"
 SIGNATURE_POLICY_VERSION = "pdf-signature-state-v1"
@@ -1446,12 +1446,21 @@ def _localize_accessible_line_prefix(
 
 
 def _detect_form_id(text: str, metadata: dict[str, Any]) -> str | None:
-    candidates = [str(metadata.get("/Title", "")), text[:5000]]
-    for candidate in candidates:
-        match = re.search(r"\b(T\d{1,4}[A-Z]{0,4}|RC\d{4}|NR\d{4}|GST\d{4}|TP-\d{4})\b", candidate, re.I)
-        if match:
-            return match.group(0).upper()
-    return None
+    pattern = r"\b(T\d{1,4}[A-Z]{0,4}|RC\d{4}|NR\d{4}|GST\d{4}|TP-\d{4})\b"
+    title_match = re.search(pattern, str(metadata.get("/Title", "")), re.I)
+    if title_match:
+        return title_match.group(0).upper()
+
+    # A PDF can mention other CRA forms in its instructions before its own
+    # printed identifier appears in the repeated page footer. Use the most
+    # frequent document-wide candidate; preserve first occurrence on ties.
+    matches = [match.group(0).upper() for match in re.finditer(pattern, text, re.I)]
+    if not matches:
+        return None
+    counts = Counter(matches)
+    highest_count = max(counts.values())
+    leaders = {form_id for form_id, count in counts.items() if count == highest_count}
+    return next(form_id for form_id in matches if form_id in leaders)
 
 
 def _value_type_candidate(value: str | None) -> str:

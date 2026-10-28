@@ -1,0 +1,30 @@
+{
+  "schema_version": "1",
+  "form_id": "T2209",
+  "edition": "T2209-2024",
+  "role": "supporting_input",
+  "languages": {
+    "en": {
+      "title": "T2209 Federal Foreign Tax Credits",
+      "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2209.html",
+      "landing_sha256": "996c344b0717a13bb239d7907e3013c5f9eec40800e3abb8bedf6637f66006f0",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2209/t2209-fill-24e.pdf",
+      "pdf_sha256": "ed7726025cfe2a71fe98a378f0bb414029ee7cd79e23ff049a3818a38e17c3e7",
+      "pdf_path": "data/sources/t1-inputs/t2209/en/t2209-fill-24e.pdf",
+      "landing_snapshot_path": "data/sources/t1-inputs/t2209/en/landing.html",
+      "purpose_candidate": "Complete this form to calculate the federal foreign tax credit.",
+      "purpose_method": "meta_description"
+    },
+    "fr": {
+      "title": "T2209 Crédits fédéraux pour impôt étranger",
+      "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t2209.html",
+      "landing_sha256": "cf35dbcc0f18bea150f2fbbb7f26db7cce04f0f212f01763aeb0c8b634a37228",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2209/t2209-fill-24f.pdf",
+      "pdf_sha256": "bfda2a1ada1004d0575fd957efca392f1f7f1fb227e4cb53adb7030f3c23cf31",
+      "pdf_path": "data/sources/t1-inputs/t2209/fr/t2209-fill-24f.pdf",
+      "landing_snapshot_path": "data/sources/t1-inputs/t2209/fr/landing.html",
+      "purpose_candidate": "Remplissez ce formulaire pour calculer les crédits fédéraux pour impôt étranger.",
+      "purpose_method": "meta_description"
+    }
+  }
+}
