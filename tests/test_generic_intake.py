@@ -391,6 +391,21 @@ def test_xfa_generic_cell_label_uses_only_aligned_table_header():
          "template_path": "form1.Page3.AreaA_sf.AreaA_Frm_sf.AreaA_Frm_table1_row1.cell1"},
         [0], controls, spans,
     ) == "Payments (row 1)"
+    assert generic_intake._xfa_table_header_candidate(
+        {"accessible_label": "Cell2",
+         "template_path": "form1.Page4.PB_Frm_table.PB_Frm_table_row1.cell2.cell2"},
+        [0], controls, spans,
+    ) == "Payments (row 1)"
+    wrapped_header = [
+        {"page_index": 0, "bbox": [50.0, 50.0, 70.0, 60.0], "text": "Numéro"},
+        {"page_index": 0, "bbox": [50.0, 60.0, 70.0, 70.0], "text": "de la"},
+        {"page_index": 0, "bbox": [50.0, 70.0, 70.0, 80.0], "text": "catégorie"},
+    ]
+    wrapped_control = [{"page_index": 0, "bbox": [20.0, 82.0, 100.0, 102.0]}]
+    assert generic_intake._xfa_table_header_candidate(
+        {"accessible_label": "Cell1", "template_path": "form1.Table_row1.cell1"},
+        [0], wrapped_control, wrapped_header, language="fr",
+    ) == "Numéro de la catégorie (rangée 1)"
     assert generic_intake._field_printed_reference_candidates(
         "Numéro de la catégorie (rangée 1)"
     ) == []

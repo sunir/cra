@@ -1,5 +1,19 @@
 # T1/T2 inputs, outputs, and form-normalization pipeline
 
+### 2026-10-28: label T776's nested asset and chart tables
+
+Extended XFA table identity parsing to CRA's repeated `cellN.cellN` and
+`celluleN.celluleN` field-path pattern. Reduced the minimum header-to-widget
+gap from eight to one point so wrapped French column labels are not truncated
+when their last line sits directly above the input. The generic geometry
+matcher now supplies labels for the equipment/building/land and short-term
+rental chart tables, including bilingual equipment columns such as Property
+details / Détails sur les biens and Total cost / Coût total. The chart A header
+also contributes the row-specific line 9365 reference for its nine entries;
+the printed-reference count is now 87 per language. Unit and bilingual
+whole-inventory tests cover these labels and counts. Inferred mappings remain
+review-required.
+
 ### 2026-10-28: pair localized T776 table paths across editions
 
 Extended bilingual XFA path normalization for two observed CRA template
@@ -22,8 +36,7 @@ the existing geometric header matcher attach bilingual printed column labels
 to the six-row capital-cost table instead of generic `cellN` tooltips. French
 rows are described as “rangée N,” not “ligne N”; this distinction prevents
 the printed-reference extractor from treating table row numbers as tax line
-numbers. Both T776 editions retain the expected 78 printed-reference
-candidates, and the full 497-field inventory checks the Area A labels and row
+numbers. The full 497-field inventory checks the Area A labels and row
 identities. The geometric-header unit tests pass, as do the T776 English and
 French whole-intake/read cases. All inferred descriptions remain
 review-required.

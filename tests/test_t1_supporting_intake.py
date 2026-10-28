@@ -23,7 +23,7 @@ EXPECTED = {
         "widgets": 486,
         "acroform_fields": {"en": 827, "fr": 778},
         "fields": 497,
-        "printed_references": {"en": 78, "fr": 78},
+        "printed_references": {"en": 87, "fr": 87},
         "field_widgets": 497,
         "static_candidates": 350,
     },
@@ -304,6 +304,21 @@ def test_real_cra_supporting_pdf_intakes_bilingually_without_review_promotion(
             "class number (row 1)"
             if language == "en" else "numéro de la catégorie (rangée 1)"
         )
+        equipment_cells = {
+            column: next(field for field in fields
+                         if field["source_ref"].endswith(
+                             "PB_Frm_table_row1."
+                             + (f"cell{column}.cell{column}" if language == "en"
+                                else f"cellule{column}")))
+            for column in (2, 3)
+        }
+        expected_equipment_headers = (
+            {2: "property details (row 1)", 3: "total cost (row 1)"}
+            if language == "en" else
+            {2: "détails sur les biens (rangée 1)", 3: "coût total (rangée 1)"}
+        )
+        assert {column: field["description_candidate"].casefold()
+                for column, field in equipment_cells.items()} == expected_equipment_headers
 
 
 @pytest.mark.parametrize(("language", "suffix", "last_name", "first_name",

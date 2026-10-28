@@ -1829,7 +1829,7 @@ def _xfa_table_header_candidate(
             continue
         sx0, sy0, sx1, sy1 = span["bbox"]
         gap = y0 - sy1
-        if not 8.0 <= gap <= 110.0:
+        if not 1.0 <= gap <= 110.0:
             continue
         span_center_x = (sx0 + sx1) / 2
         centered = abs(span_center_x - center_x) <= max(16.0, width * 0.4)
@@ -1897,7 +1897,8 @@ def _xfa_table_column_identity(field: dict[str, Any]) -> tuple[str, int, int] | 
     """Parse generic row/cell paths under named XFA table subforms."""
     path = str(field.get("template_path") or "")
     match = re.search(
-        r"(?:\.|_)(?:Row|Rangée)(\d+)(?:\[\d+\])?\.(?:Cell|Cellule)(\d+)$",
+        r"(?:\.|_)(?:Row|Rangée)(\d+)(?:\[\d+\])?\.(?:Cell|Cellule)(\d+)"
+        r"(?:\.(?:Cell|Cellule)\2)?$",
         path, re.IGNORECASE,
     )
     if not match:
