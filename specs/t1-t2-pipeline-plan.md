@@ -5,10 +5,11 @@
 The bilingual whole-inventory regression passed for both T776 PDFs after these
 changes (2 passed in 273 seconds); the focused header-matching unit test also
 passed (1 passed). The mixed-value end-to-end test now also fills and reads back
-the nested equipment-description text cell and total-cost decimal cell, with
-localized descriptions and widget geometry verified in both languages (2 passed
-in 45 seconds). The v40 corpus replay is still running, so it does not affect
-these isolated per-form results.
+the nested equipment-description text cell and total-cost decimal cell, plus a
+Chart A row amount linked to printed line 9365. The roundtrip verifies localized
+descriptions, decimal typing, the review-required line reference, and widget
+geometry in both languages (2 passed in 53 seconds). The v40 corpus replay is
+still running, so it does not affect these isolated per-form results.
 
 Extended XFA table identity parsing to CRA's repeated `cellN.cellN` and
 `celluleN.celluleN` field-path pattern. Reduced the minimum header-to-widget
@@ -186,7 +187,7 @@ replay attempt for intake extractor v40 exited with `DATABASE_ERROR: database
 is locked` while a full SQLite `quick_check` held the 2.9 GB catalog open and
 stalled in filesystem I/O. After stopping that scan, the retry started and is
 progressing against the hash-verified artifact corpus. Its latest observed
-progress is 236 of 2,534 form-language entries (194 PDF intakes, 42 terminal
+progress is 367 of 2,534 form-language entries (321 PDF intakes, 46 terminal
 no-PDF); progress and final output are at
 `build/cra-index-intake-v40-replay-2026-10-28.progress.jsonl` and
 `build/cra-index-intake-v40-replay-2026-10-28.json`. Catalog-wide SQLite

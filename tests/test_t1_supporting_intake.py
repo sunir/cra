@@ -812,12 +812,19 @@ def test_t776_mixed_value_fields_roundtrip(
                 "PB_Frm_table_row1.cell3.cell3" if language == "en"
                 else "PB_Frm_table_row1.cellule3")
         ),
+        "chart_a_related_amount": next(
+            f for f in fields
+            if f["source_ref"].endswith(
+                "ChrtA_Frm_table_row1.cell3.cell3" if language == "en"
+                else "ChrtA_Frm_table_row1.cellule3.cellule3")
+        ),
     }
     expected_types = {"name": "text", "rental_address_1": "text",
                       "rental_address_2": "text", "rental_address_3": "text",
                       "period_start": "date", "final_year_yes": "boolean",
                       "final_year_no": "boolean", "equipment_details": "text",
-                      "equipment_total_cost": "decimal"}
+                      "equipment_total_cost": "decimal",
+                      "chart_a_related_amount": "decimal"}
     assert {key: field["value_type_candidate"] for key, field in selected.items()} == expected_types
     assert selected["equipment_details"]["localization"]["description_candidate"].casefold() == (
         "property details (row 1)" if language == "en"
@@ -826,6 +833,15 @@ def test_t776_mixed_value_fields_roundtrip(
     assert selected["equipment_total_cost"]["localization"]["description_candidate"].casefold() == (
         "total cost (row 1)" if language == "en" else "coût total (rangée 1)"
     )
+    assert selected["chart_a_related_amount"]["localization"]["description_candidate"].casefold() == (
+        "related portion of the total from line 9365 of part 4 (row 1)"
+        if language == "en" else
+        "partie correspondante du total de la ligne 9365 à la partie 4 (rangée 1)"
+    )
+    assert [(ref["identifier"], ref["reference_kind"], ref["review_status"])
+            for ref in selected["chart_a_related_amount"]["printed_reference_candidates"]] == [
+                ("9365", "line", "review_required")
+            ]
     assert all(field["localization"]["language"] == language
                and field["localization"]["description_candidate"]
                and len(field["native_pdf_field_candidates"]) == 1
@@ -866,6 +882,7 @@ def test_t776_mixed_value_fields_roundtrip(
         selected["final_year_no"]["candidate_id"]: "false",
         selected["equipment_details"]["candidate_id"]: "Laptop computer",
         selected["equipment_total_cost"]["candidate_id"]: "1250.50",
+        selected["chart_a_related_amount"]["candidate_id"]: "875.32",
     }
     request = tmp_path / f"t776-mixed-{language}-fill.json"
     request.write_text(json.dumps({
