@@ -12947,6 +12947,9 @@ def test_t1_5000_s3_all_writable_scalar_fields_render_bilingually(tmp_path, lang
             value = "2025"
         elif kind == "date":
             value = "2025-01-15"
+        elif "province" in field["pdf_field_name_candidate"].casefold():
+            # Province/territory cells are two-letter codes, not free text.
+            value = "ON"
         else:
             assert kind == "text", (field["field_id"], kind)
             value = "Test"

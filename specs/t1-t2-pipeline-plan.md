@@ -1,5 +1,16 @@
 # T1/T2 inputs, outputs, and form-normalization pipeline
 
+### 2026-10-28: verify T1 Schedule 3 capital-gains inputs render
+
+Independent PDF.js checks pass in both languages for all 60 transaction and
+property-detail inputs and all 93 writable scalar fields. The scalar renderer
+fixture now uses `ON` for the two-letter province/territory widget; a generic
+`Test` value was clipped to `Te`, exposing a test-data error rather than a
+runtime failure. Chromium used the existing Ubuntu libraries extracted under
+`/tmp/cra-pdfjs-libs`. See
+`tests/test_pdfjs_render.py::test_t1_5000_s3_all_transaction_inputs_render_bilingually`
+and `test_t1_5000_s3_all_writable_scalar_fields_render_bilingually`.
+
 ### 2026-10-28: verify T1 Schedule 7 output appearance
 
 The opt-in independent PDF.js batch check for T1 Schedule 7 passes in both

@@ -10,3 +10,11 @@ The French column-5 bindings are now explicitly covered in a shared bilingual SQ
 
 
 The remaining 20 tax-data widgets on page 3 now have typed semantic candidates in both languages: property names/descriptions, addresses, province or territory codes, share/unit counts, bond face value and maturity date, and prior-year listed-personal-property losses. These fields have no printed line or box number, so the schema stores `printed_identifier` as null and identifies them through stable semantic field IDs plus exact bilingual XFA paths and PDF widgets. English and French use different template leaf names for the crypto-asset cells, which are aligned by their matching source labels and line context. Bindings use the XFA dataset when uniquely bound and an explicitly labeled AcroForm-only candidate when the template declares no bind. The bilingual CLI regression now reads all 107 fields, fills and reads back all 96 writable fields, verifies that all 11 read-only values remain unchanged, validates the read schema, and rejects read-only writes. Scope-drift tests cover both manifests. The PDF.js appearance batch now checks all 93 writable scalar fields per language; separate tests cover checkbox choices and all 60 property-table/detail inputs. Run `uv run --active pytest -q tests/test_t1_schedule3.py`; renderer cases are opt-in with `CRA_PDFJS_RENDER=1`.
+
+
+The PDF.js appearance batches pass for all 93 writable scalar values and all 60
+transaction/detail values in both languages. The scalar fixture supplies `ON`
+for the two-letter province/territory code; using generic `Test` had exposed the
+source widget's two-character display limit. Both checks ran with the existing
+Ubuntu Chromium libraries under `/tmp/cra-pdfjs-libs`, without changing system
+or repository dependencies.
