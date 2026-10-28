@@ -1,5 +1,28 @@
 # T1/T2 inputs, outputs, and form-normalization pipeline
 
+### 2026-10-28: ingest T3SUM and roundtrip its count as an integer
+
+Pinned the official 2025 bilingual T3SUM fillable PDFs and CRA landing-page
+snapshots. The public generic-intake CLI stores 29 field candidates and 20
+written-rule candidates per edition; the end-to-end tests read, fill, and read
+back box 10 (number of T3 slips) and verify its widget geometry and SQLite
+integrity. This real form exposed that numeric XFA controls with a strong
+localized count label were mis-typed as decimal and could not be filled after
+being typed as integer. Extractor v42 classifies English and French count
+labels as integer, and the generic XFA writer now accepts integer candidates
+while rejecting fractional strings. The whole T3SUM inventory and all mappings
+remain review-required; this does not total the underlying slips or validate
+trust tax calculations. The PDF's own title says “T3 Summary” and its embedded
+identifier is detected as T3; the official T3SUM landing-page ID is retained as
+the source identity instead of silently overwriting that conflicting evidence.
+See `specs/t3sum-ingestion.md` and `tests/test_t3sum_intake.py`.
+
+The v41 full-corpus replay was stopped after 626 of 2,534 language entries
+because the new integer inference requires the replayed candidates to be
+regenerated. The final offline v42 replay is now running from the pinned
+inventory and artifact cache; its completion report and integrity checks are
+pending.
+
 ### 2026-10-28: add T2209 to bilingual generic intake
 
 Pinned the blank English and French 2024 T2209 PDFs and CRA landing snapshots.
@@ -15,12 +38,11 @@ candidates, not an approved semantic map or tax calculation. See
 `specs/t2209-ingestion.md` and
 `tests/test_t2209_generic_intake.py::test_t2209_generic_intake_finds_fills_and_reads_back_fields_without_llm`.
 
-The earlier full-corpus v40 replay was stopped after saving 1,855 of 2,534
-language entries because it could not produce the final catalog state: the
-v41 identity correction requires a full replay. The offline v41 replay is now
-running against the same pinned inventory and artifact cache. It recovered the
-large SQLite catalog and has begun saving entries. Its completion report and
-catalog integrity checks are still pending.
+The earlier v40 replay was stopped after saving 1,855 of 2,534 language
+entries, and the v41 replay was stopped after 626 entries, because each was
+superseded by a required extractor correction. The offline v42 replay above is
+the current full-corpus run; its completion report and catalog integrity
+checks are pending.
 
 ### 2026-10-28: verify T1 Schedule 3 capital-gains inputs render
 

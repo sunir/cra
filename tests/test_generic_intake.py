@@ -351,6 +351,25 @@ def test_xfa_table_code_columns_are_identifiers_in_both_languages():
         }) == ("decimal", "xfa_input_type")
 
 
+def test_xfa_numeric_count_labels_are_integer_in_both_languages():
+    for label in (
+        "Total number of T3 slips filed.",
+        "Number of beneficiaries.",
+        "Nombre de feuillets T3 produits.",
+        "Nombre total de bénéficiaires.",
+    ):
+        assert generic_intake._xfa_value_type_candidate({
+            "input_type": "decimal", "accessible_label": label,
+        }) == ("integer", "xfa_count_label_v1")
+    for label in (
+        "Total amount of dividends.",
+        "Montant total des dividendes.",
+    ):
+        assert generic_intake._xfa_value_type_candidate({
+            "input_type": "decimal", "accessible_label": label,
+        }) == ("decimal", "xfa_input_type")
+
+
 def test_xfa_compact_year_month_day_text_is_typed_as_date_bilingually():
     for label in (
         "Tax year-end. Date. Year 4 digits. Month 2 digits. Day 2 digits.",
@@ -1784,7 +1803,7 @@ def test_language_guess_preserves_bilingual_t4_and_replay_updates_metadata(tmp_p
     )
 
     assert first["detected_language"] == replay["detected_language"] == "bilingual"
-    assert generic_intake.INTAKE_EXTRACTOR_VERSION == "41"
+    assert generic_intake.INTAKE_EXTRACTOR_VERSION == "42"
     with sqlite3.connect(database) as db:
         assert db.execute(
             "SELECT detected_language,source_language,extractor_version FROM intake_documents WHERE sha256=?",
@@ -2335,7 +2354,7 @@ def test_bilingual_pdf_fields_are_localized_from_field_text_without_language_hin
     assert result["detected_language"] == "bilingual"
     assert counts == expected_counts
     assert box14 == (expected_box14_language, "candidate_label_language_cues_v2")
-    assert generic_intake.INTAKE_EXTRACTOR_VERSION == "41"
+    assert generic_intake.INTAKE_EXTRACTOR_VERSION == "42"
     described = describe_intake(database, sha256=result["sha256"])
     contract_schema = json.loads(
         (Path(__file__).parents[1] / "cra_forms/schemas/generic-intake-result.schema.json").read_text()

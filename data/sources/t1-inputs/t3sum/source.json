@@ -1,0 +1,30 @@
+{
+  "schema_version": "1",
+  "form_id": "T3SUM",
+  "edition": "T3SUM-2025",
+  "role": "supporting_output",
+  "languages": {
+    "en": {
+      "title": "T3SUM Summary of Trust Income Allocations and Designations",
+      "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t3sum.html",
+      "landing_sha256": "656837d39101d8085c82bf8a3443155e3fa5f65fd3122429bed4d3b7b0cc2884",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t3sum/t3sum-fill-25e.pdf",
+      "pdf_sha256": "600e0a93ca4306401fdbd560f10485ebf2ed9784de46850e134ad120d578cea7",
+      "pdf_path": "data/sources/t1-inputs/t3sum/en/t3sum-fill-25e.pdf",
+      "landing_snapshot_path": "data/sources/t1-inputs/t3sum/en/landing.html",
+      "purpose_candidate": "Complete this summary if the trust allocated income to a resident beneficiary in the year. Also complete it if the trust made any distribution of capital that would result in an adjustment to the adjusted cost base (ACB) of the beneficiary's interest in the trust.",
+      "purpose_method": "meta_description"
+    },
+    "fr": {
+      "title": "T3SUM Sommaire des répartitions et attributions des revenus de la fiducie",
+      "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t3sum.html",
+      "landing_sha256": "7735113a5cdaafde14945f44dba4ff62576832fd7959bcb1948ccb1a41e6269e",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t3sum/t3sum-fill-25f.pdf",
+      "pdf_sha256": "0e4e0bd1b653031b3aeefb6dead0b5b3d4cb116a0828815c4dcd596ec972ce07",
+      "pdf_path": "data/sources/t1-inputs/t3sum/fr/t3sum-fill-25f.pdf",
+      "landing_snapshot_path": "data/sources/t1-inputs/t3sum/fr/landing.html",
+      "purpose_candidate": "Remplissez ce sommaire si, dans l'année, la fiducie a réparti des revenus au profit d'un bénéficiaire résident. Remplissez-le aussi si la fiducie a fait une distribution de capital nécessitant un rajustement au prix de base rajusté (PBR) du droit de participation du bénéficiaire dans la fiducie.",
+      "purpose_method": "meta_description"
+    }
+  }
+}

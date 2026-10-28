@@ -958,7 +958,7 @@ def _source_xfa_candidates(database_path: Path | str, template_sha256: str,
         leaf = _path_parts(candidate_path)[-1]
         supported_input_type = (
             len(input_types) == 1
-            and input_types.issubset({"text", "decimal", "identifier"})
+            and input_types.issubset({"text", "decimal", "integer", "identifier"})
         )
         supported_identifier_picture = (
             input_types != {"identifier"}
@@ -992,7 +992,7 @@ def _source_xfa_candidates(database_path: Path | str, template_sha256: str,
                 and field["pdf_binding_status"] == "unique_widget_path_candidate"
                 and len(field["pdf_field_candidates"]) == 1
                 and len(field["widgets"]) == 1
-                and field["input_type"] in {"text", "decimal", "percentage", "identifier", "date"}
+                and field["input_type"] in {"text", "decimal", "integer", "percentage", "identifier", "date"}
                 and field["control_type"] in {"textEdit", "numericEdit", "dateTimeEdit"}):
             field["path_status"] = "native_candidate"
         elif (field["dataset_match_status"] != "unique_name_candidate"
@@ -1024,7 +1024,7 @@ def _source_xfa_candidates(database_path: Path | str, template_sha256: str,
                 "shared_readonly_candidate"
             )
             field["shared_pdf_field_candidates"] = shared_pdf_fields[field["dataset_path_candidate"]]
-        elif field["input_type"] in {"text", "decimal"}:
+        elif field["input_type"] in {"text", "decimal", "integer"}:
             field["path_status"] = "candidate"
         # Accept only the observed ISO text mask for a generic date writer;
         # arbitrary XFA date widgets may use a different storage convention.
@@ -1455,8 +1455,8 @@ def _native_xfa_value_fallback_candidate(field: Mapping[str, Any]) -> bool:
         and field.get("bind_match") is None
         and field.get("bind_ref") is None
         and field.get("control_type") in {"textEdit", "numericEdit"}
-        and field.get("input_type") in {"text", "decimal", "percentage", "identifier", "date"}
-        and field.get("value_type_candidate") in {"text", "decimal", "percentage", "identifier", "date"}
+        and field.get("input_type") in {"text", "decimal", "integer", "percentage", "identifier", "date"}
+        and field.get("value_type_candidate") in {"text", "decimal", "integer", "percentage", "identifier", "date"}
         and field.get("pdf_binding_status") == "unique_widget_path_candidate"
         and len(native_names) == 1
         and len(widgets) == 1
@@ -1935,7 +1935,7 @@ def fill_intake_xfa_fields(pdf_path: Path | str, database_path: Path | str, temp
             handled_checkbox_groups.add(group_path)
             continue
         if field["path_status"] == "native_candidate" or (native_fallback and native_source_read):
-            if value_type not in {"text", "decimal", "percentage", "identifier", "date"}:
+            if value_type not in {"text", "decimal", "integer", "percentage", "identifier", "date"}:
                 raise ValueError(f"{candidate_id}: unsupported native-only candidate type {value_type!r}")
             if field["pdf_binding_status"] != "unique_widget_path_candidate" \
                     or len(field["pdf_field_candidates"]) != 1:
@@ -1997,7 +1997,7 @@ def fill_intake_xfa_fields(pdf_path: Path | str, database_path: Path | str, temp
             dataset_values[path] = value
             native_pdf_field_names[path] = field["native_choice_pdf_field"]
         else:
-            if value_type not in {"text", "decimal", "identifier", "date"}:
+            if value_type not in {"text", "decimal", "integer", "identifier", "date"}:
                 raise ValueError(f"{candidate_id}: unsupported XFA candidate value type {value_type!r}")
             path = field["dataset_path_candidate"]
             validated_value = _validate_value(
@@ -2038,7 +2038,7 @@ def fill_intake_xfa_fields(pdf_path: Path | str, database_path: Path | str, temp
             for name in mirror_names:
                 acroform_values[name] = dataset_values[field["dataset_path_candidate"]]
         elif (field["path_status"] == "candidate"
-                and field["input_type"] in {"text", "decimal", "date"}
+                and field["input_type"] in {"text", "decimal", "integer", "date"}
                 and field["pdf_binding_status"] == "unique_widget_path_candidate"
                 and len(field["pdf_field_candidates"]) == 1):
             native_pdf_field_names[field["dataset_path_candidate"]] = field["pdf_field_candidates"][0]
