@@ -2,13 +2,16 @@
 
 ### 2026-10-28: refresh T1032 through the v42 corpus pipeline
 
-The offline index replay has reached T1032 and refreshed both pinned 2025
-editions to intake extractor v42. Each edition retains 70 field candidates;
-the English and French PDFs contain 36 and 37 written-rule candidates. The
-bilingual T1032 XFA/native-field fill-and-readback regression passes (2/2)
-against the current extractor. This verifies that this targeted form still
-works after the generic type-inference changes; the full 2,534-entry replay
-and database integrity checks remain in progress.
+The offline index replay has reached T1032 and refreshed both 2024 editions
+linked from the pinned CRA index to intake extractor v42. Each edition
+retains 70 field candidates; the English and French PDFs contain 36 and 37
+written-rule candidates. Reading those exact persisted PDFs from the corpus
+SQLite database returns all 70 candidates: English has 59 blank and 11
+unsupported controls, while French has 57 blank and 13 unsupported controls.
+All candidates remain `review_required`. Separately, the bilingual XFA/native
+field fill-and-readback regression for the pinned 2025 PDFs passes (2/2)
+against the current extractor. The full 2,534-entry replay and integrity
+checks remain in progress.
 The bilingual T2209 generic-intake read/fill/readback regression also passes
 against v42 (2/2). The corpus replay has now refreshed both T2209 rows to v42;
 the catalog-driven `read-intake` command returns all 41 candidates for each
