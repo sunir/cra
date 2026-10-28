@@ -10,8 +10,12 @@ against the current extractor. This verifies that this targeted form still
 works after the generic type-inference changes; the full 2,534-entry replay
 and database integrity checks remain in progress.
 The bilingual T2209 generic-intake read/fill/readback regression also passes
-against v42 (2/2). The corpus replay has not reached T2209 yet, so its
-full-corpus refresh remains pending.
+against v42 (2/2). The corpus replay has now refreshed both T2209 rows to v42;
+the catalog-driven `read-intake` command returns all 41 candidates for each
+edition (20 blank, 21 unsupported), with every candidate still
+`review_required`. Each edition also has one static-layout candidate. This
+confirms full-corpus persistence and runtime reads for T2209, not semantic
+approval or complete form-level support.
 The current v42 generic-CLI roundtrips also pass for the employer summaries
 (T4, T4A, and T5; six bilingual cases) and T776's amount lines 8141 and 8299
 (two bilingual cases). Those PDF-level regressions use the pinned source
