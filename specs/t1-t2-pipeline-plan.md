@@ -15,9 +15,12 @@ candidates, not an approved semantic map or tax calculation. See
 `specs/t2209-ingestion.md` and
 `tests/test_t2209_generic_intake.py::test_t2209_generic_intake_finds_fills_and_reads_back_fields_without_llm`.
 
-The full-corpus replay already running is still using intake extractor v40 from
-its process start. It will be allowed to finish; a full offline v41 replay is
-required afterward to apply the corrected form identity across the corpus.
+The earlier full-corpus v40 replay was stopped after saving 1,855 of 2,534
+language entries because it could not produce the final catalog state: the
+v41 identity correction requires a full replay. The offline v41 replay is now
+running against the same pinned inventory and artifact cache. It recovered the
+large SQLite catalog and has begun saving entries. Its completion report and
+catalog integrity checks are still pending.
 
 ### 2026-10-28: verify T1 Schedule 3 capital-gains inputs render
 
