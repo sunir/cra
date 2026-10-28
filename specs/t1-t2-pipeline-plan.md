@@ -14,6 +14,10 @@ CLI full-scope regression also passes in both languages: all 107 fields are
 read, all 96 writable fields roundtrip, 11 read-only values stay unchanged, and
 writes to calculated values are rejected (2 cases). See
 `tests/test_t1_schedule3.py::test_t1_schedule3_complete_scoped_contract_through_cli`.
+The selected-state renderer cases also pass for both languages: line 17905 Yes/No,
+all three line 17900 choices, and three simultaneous line 17906 selections (12
+cases). Together the scalar and state checks visibly verify all 96 writable
+Schedule 3 values in both editions.
 
 ### 2026-10-28: verify T1 Schedule 7 output appearance
 

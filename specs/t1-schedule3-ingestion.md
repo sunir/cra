@@ -24,3 +24,10 @@ the 107-field edition, reads all fields blank, fills and reads back all 96
 writable values, confirms 11 read-only values are preserved, and rejects an
 attempt to write a calculated field. See
 `tests/test_t1_schedule3.py::test_t1_schedule3_complete_scoped_contract_through_cli`.
+
+
+The selected-state renderer checks also pass for both languages: line 17905's
+Yes and No states, each of line 17900's three exclusive choices, and line
+17906's three simultaneous selections (12 cases total). Combined with the scalar
+render batches, these checks visually verify all 96 writable Schedule 3 values
+in both editions.
