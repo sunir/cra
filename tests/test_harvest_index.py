@@ -995,7 +995,7 @@ def test_real_t5007_page_auto_selects_fillable_pdf_and_replays_offline(
         assert db.execute("PRAGMA foreign_key_check").fetchall() == []
 
 
-@pytest.mark.parametrize("form_id", ("T776", "T1032", "T4SUM", "T4ASUM", "T5SUM"))
+@pytest.mark.parametrize("form_id", ("T776", "T1032", "T4SUM", "T4ASUM", "T5SUM", "T3SUM"))
 @pytest.mark.parametrize("language", ("en", "fr"))
 def test_t1_supporting_form_cra_page_auto_selects_fillable_pdf_and_replays_offline(
     tmp_path, monkeypatch, capsys, form_id, language,
@@ -1040,6 +1040,9 @@ def test_t1_supporting_form_cra_page_auto_selects_fillable_pdf_and_replays_offli
         "cra-forms", "intake-cra-page", "--url", localized["landing_url"],
         "--database", str(database), "--artifact-dir", str(artifact_dir),
     ]
+    if form_id == "T3SUM":
+        # The page now defaults to 2026; this test pins the 2025 edition.
+        arguments.extend(["--source-url", localized["pdf_url"]])
 
     def invoke(argv: list[str]) -> dict:
         monkeypatch.setattr(sys, "argv", argv)
@@ -1071,13 +1074,16 @@ def test_t1_supporting_form_cra_page_auto_selects_fillable_pdf_and_replays_offli
 
     description = describe_intake(database, sha256=pdf_hash)["documents"][0]
     assert description["identity"]["source_form_id"] == acquired["form_id"]
-    assert description["identity"]["source_title"] == f"{form_id} {localized['title']}"
+    expected_title = localized["title"]
+    if not expected_title.upper().startswith(form_id.upper()):
+        expected_title = f"{form_id} {expected_title}"
+    assert description["identity"]["source_title"] == expected_title
     assert description["identity"]["source_language"] == language
     assert description["landing_evidence"][0]["landing_sha256"] == landing_hash
     assert any(
         field["printed_identifier"] == {
             "T776": "8141", "T1032": "22", "T4SUM": "14",
-            "T4ASUM": "048", "T5SUM": "10",
+            "T4ASUM": "048", "T5SUM": "10", "T3SUM": "10",
         }[form_id]
         and field["localization"]["language"] == language
         for field in description["field_candidates"]
