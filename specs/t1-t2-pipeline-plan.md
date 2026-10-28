@@ -9,11 +9,12 @@ the nested equipment-description text cell and total-cost decimal cell, plus a
 Chart A row amount linked to printed line 9365. The roundtrip verifies localized
 descriptions, decimal typing, the review-required line reference, and widget
 geometry in both languages (2 passed in 53 seconds). The expanded 44-field
-rental roundtrip also passed in both languages (2 passed in 136 seconds); its
-optional `CRA_PDFJS_RENDER=1` attempt could not launch Chromium because this
-runtime lacks `libatk-1.0.so.0`, so visual appearance is not verified for the
-new Chart A cell. The v40 corpus replay is still running, independent of these
-per-form tests.
+rental roundtrip also passed in both languages (2 passed in 136 seconds). Its
+independent PDF.js appearance check confirms all 44 values, including the new
+Chart A cell, are visible in both editions (2 cases, 476.43 seconds). Chromium
+used Ubuntu libraries already extracted under `/tmp/cra-pdfjs-libs`; no system
+or repository dependency changed. The v40 corpus replay is still running,
+independent of these per-form tests.
 
 Extended XFA table identity parsing to CRA's repeated `cellN.cellN` and
 `celluleN.celluleN` field-path pattern. Reduced the minimum header-to-widget
