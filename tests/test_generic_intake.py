@@ -591,6 +591,24 @@ def test_form_id_detection_recognizes_numbered_t1_edition_footer():
     assert generic_intake._detect_form_id(text, {}) == "5000-R"
 
 
+@pytest.mark.parametrize(("relative_path", "expected_form_id"), [
+    ("data/sources/t1-inputs/t776/en/t776-fill-25e.pdf", "T776"),
+    ("data/sources/t1-national/5000-r-fill-25e.pdf", "5000-R"),
+])
+def test_pdf_only_intake_identifies_real_forms_without_source_metadata(
+    tmp_path, relative_path, expected_form_id,
+):
+    repository = Path(__file__).resolve().parents[1]
+    pdf = repository / relative_path
+    result = ingest_unclassified_pdf(
+        pdf, tmp_path / f"{expected_form_id}-intake.sqlite",
+    )
+
+    assert result["source_form_id"] is None
+    assert result["detected_form_id"] == expected_form_id
+    assert result["intake_status"] == "review_required"
+
+
 def test_intake_coverage_report_distinguishes_candidates_from_reviewed_readiness(tmp_path):
     pdf = tmp_path / "coverage-input.pdf"
     doc = pymupdf.open()
