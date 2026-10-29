@@ -1446,10 +1446,24 @@ def _localize_accessible_line_prefix(
 
 
 def _detect_form_id(text: str, metadata: dict[str, Any]) -> str | None:
-    pattern = r"\b(T\d{1,4}[A-Z]{0,4}|RC\d{4}|NR\d{4}|GST\d{4}|TP-\d{4})\b"
+    pattern = r"\b(T\d{1,4}[A-Z]{0,4}|RC\d{4}|NR\d{4}|GST\d{4}|TP-\d{4}|\d{4}-[A-Z]\d{0,2})\b"
     title_match = re.search(pattern, str(metadata.get("/Title", "")), re.I)
     if title_match:
         return title_match.group(0).upper()
+
+    # Edition-marked page footers are stronger identity evidence than guide or
+    # schedule references in the body. A rental return, for example, cites
+    # Guide T4036 more often than its own T776 footer appears.
+    footer_pattern = rf"({pattern})\s+[EF]\s*\(\s*\d{{2}}\s*\)"
+    footer_matches = [match.group(1).upper() for match in re.finditer(footer_pattern, text, re.I)]
+    if footer_matches:
+        footer_counts = Counter(footer_matches)
+        highest_footer_count = max(footer_counts.values())
+        footer_leaders = {
+            form_id for form_id, count in footer_counts.items()
+            if count == highest_footer_count
+        }
+        return next(form_id for form_id in footer_matches if form_id in footer_leaders)
 
     # A PDF can mention other CRA forms in its instructions before its own
     # printed identifier appears in the repeated page footer. Use the most

@@ -570,6 +570,27 @@ def test_form_id_detection_prefers_repeated_document_identifier_over_cross_refer
     ) == "T4"
 
 
+def test_form_id_detection_prefers_edition_footer_over_more_frequent_guide_reference():
+    text = (
+        "For information, see Guide T4036, Rental Income.\n"
+        "T776 E (25) Page 1 of 7\n"
+        "Guide T4036 describes rental expenses.\n"
+        "T776 E (25) Page 2 of 7\n"
+        "Guide T4036 describes capital cost allowance.\n"
+        "T776 E (25) Page 3 of 7\n"
+    )
+    assert generic_intake._detect_form_id(text, {}) == "T776"
+
+
+def test_form_id_detection_recognizes_numbered_t1_edition_footer():
+    text = (
+        "For more information, see Guide T4040.\n"
+        "5000-R E (25) Page 1 of 2\n"
+        "5000-R E (25) Page 2 of 2\n"
+    )
+    assert generic_intake._detect_form_id(text, {}) == "5000-R"
+
+
 def test_intake_coverage_report_distinguishes_candidates_from_reviewed_readiness(tmp_path):
     pdf = tmp_path / "coverage-input.pdf"
     doc = pymupdf.open()
