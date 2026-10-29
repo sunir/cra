@@ -591,12 +591,14 @@ def test_form_id_detection_recognizes_numbered_t1_edition_footer():
     assert generic_intake._detect_form_id(text, {}) == "5000-R"
 
 
-@pytest.mark.parametrize(("relative_path", "expected_form_id"), [
-    ("data/sources/t1-inputs/t776/en/t776-fill-25e.pdf", "T776"),
-    ("data/sources/t1-national/5000-r-fill-25e.pdf", "5000-R"),
+@pytest.mark.parametrize(("relative_path", "expected_form_id", "expected_language"), [
+    ("data/sources/t1-inputs/t776/en/t776-fill-25e.pdf", "T776", "en"),
+    ("data/sources/t1-inputs/t776/fr/t776-fill-25f.pdf", "T776", "fr"),
+    ("data/sources/t1-national/5000-r-fill-25e.pdf", "5000-R", "en"),
+    ("data/sources/t1-national/5000-r-fill-25f.pdf", "5000-R", "fr"),
 ])
 def test_pdf_only_intake_identifies_real_forms_without_source_metadata(
-    tmp_path, relative_path, expected_form_id,
+    tmp_path, relative_path, expected_form_id, expected_language,
 ):
     repository = Path(__file__).resolve().parents[1]
     pdf = repository / relative_path
