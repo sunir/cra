@@ -100,6 +100,8 @@ also requires its bundled PDFium third-party notices. See the
 [pypdfium2 licensing notes](https://github.com/pypdfium2-team/pypdfium2#licensing)
 and [API](https://pypdfium2.readthedocs.io/en/stable/python_api.html).
 
+A static overlay prototype also matched horizontal text bounds exactly on the CRA T1-M fixture at Helvetica sizes 5–9 pt; maximum glyph-box drift was 0.30 pt after calibrating ReportLab's baseline to the current top-left point coordinates. PDFium rendered both output pages at 1700×2200 RGB at 200 DPI. This supports ReportLab+pypdf for text placement but covers only one page and simple right-aligned text, not the production writer's fit checks or broader PDF preservation behavior. See [overlay evidence](evidence/reportlab-static-overlay-t1m.json).
+
 The first comparisons support this division: on the pinned six-page T1-M PDF,
 pypdfium2 and pdfplumber each reached 99.79% macro token F1 against PyMuPDF
 text; on bilingual 106-page T2203, a pdfplumber `rects`/`lines` adapter

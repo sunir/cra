@@ -1,0 +1,25 @@
+{
+  "experiment": "P6",
+  "hypothesis": "ReportLab plus pypdf page merging can place static-form overlay text with geometry comparable to the current PyMuPDF writer",
+  "date": "2026-11-29",
+  "fixture": {
+    "path": "tests/fixtures/t1m/t1-m-fill-25e.pdf",
+    "sha256": "4355582c27c8d30aead563d70b577c56de0d301a0fd1e6bdc98ea7e048e297d9",
+    "page_size_points": [612, 792]
+  },
+  "method": "For each font size, insert a right-aligned text marker into the same blank T1-M page with PyMuPDF and with ReportLab overlaid using pypdf. Compare marker glyph bounds using pdfplumber.",
+  "results": [
+    {"font_size_points": 5, "bbox_max_drift_points": 0.3, "horizontal_bounds_equal": true},
+    {"font_size_points": 6, "bbox_max_drift_points": 0.225, "horizontal_bounds_equal": true},
+    {"font_size_points": 7, "bbox_max_drift_points": 0.15, "horizontal_bounds_equal": true},
+    {"font_size_points": 8, "bbox_max_drift_points": 0.075, "horizontal_bounds_equal": true},
+    {"font_size_points": 9, "bbox_max_drift_points": 0.0, "horizontal_bounds_equal": true}
+  ],
+  "summary": {
+    "max_bbox_drift_points": 0.3,
+    "max_horizontal_drift_points": 0.0,
+    "pdfium_render_size_equal": true,
+    "coordinate_calibration": "ReportLab baseline conversion was calibrated against PyMuPDF's top-left point coordinates; an initial uncalibrated placement was 17.325 points too low. The final comparison uses a 0.675 point baseline adjustment."
+  },
+  "limitation": "This is a single-page, single-rectangle overlay geometry prototype with Helvetica. It does not validate field-fit rejection, decimal-cell splitting, rotations/crops, annotation preservation, signatures, or end-to-end production filling/readback."
+}
