@@ -1,0 +1,14 @@
+{
+  "experiment": "[P6] PDFium concurrent harvest safety",
+  "hypothesis": "The PDFium-backed unclassified-PDF intake path can safely open and read PDF pages from the harvest worker threads.",
+  "result": {
+    "status": "negative",
+    "observations": [
+      "A full tests/test_generic_runtime.py run terminated with SIGSEGV (exit 139) during manifest-free T2SCH525 intake.",
+      "The native stack shows two concurrent harvest worker threads in _ingest_unclassified_pdf at PdfDocument(data), followed by PdfDocument.__getitem__/get_page.",
+      "The focused generic AcroForm runtime tests passed: 3 passed, 128 deselected in 23.78 seconds. This validates the pypdf widget path in those fixtures, not PDFium thread safety."
+    ],
+    "limitation": "One observed crash is evidence of a concurrency risk, not proof of deterministic reproduction or root cause. Retest with serialized PDFium access or process isolation before relying on threaded harvesting."
+  },
+  "source": "tests/test_generic_runtime.py; stack trace from full test run on 2026-11-29"
+}
