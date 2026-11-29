@@ -1,0 +1,30 @@
+{
+  "experiment": "P6",
+  "date": "2026-11-29",
+  "hypothesis": "A small pdfplumber/PDFium compatibility adapter can replace PyMuPDF across the specialized T2203 static-layout extractors without rewriting their heuristics.",
+  "candidate": {
+    "text": "pdfplumber text flow/layout extraction",
+    "words": "pdfplumber positioned words",
+    "vectors": "pdfplumber rectangles and lines",
+    "numeric_compatibility": "Float32 coordinate quantization to reproduce PyMuPDF's threshold behavior"
+  },
+  "verification": {
+    "command": "pytest -q --tb=short tests/test_t1_t2203_printed_inventory.py",
+    "initial_full_run": {
+      "result": "192 failed, 71 passed, 38 skipped in 2420.13 seconds",
+      "scope": "301 collected cases, including parametrized English/French extraction and roundtrip coverage"
+    },
+    "follow_up_after_coordinate_and_text-order_tuning": {
+      "result": "6 failed, 2 passed in 34.08 seconds",
+      "selection": "NL428 rule extraction, PE(S2)MJ, PE(S11)MJ, and Part 1 end-to-end cases"
+    },
+    "direct_part1_extractor_after_float32_quantization": "Both official T2203 PDFs returned 28 candidates and 2 rules."
+  },
+  "findings": [
+    "pdfplumber decimal coordinates included a 120.0-point rectangle that PyMuPDF excluded because its float32 edge values produce a width slightly greater than 120. Float32 quantization removed that false extra cell and allowed both direct Part 1 extractors to complete.",
+    "Text reading order differs by page and extraction strategy. Default layout order, text-flow order, and layout=True each preserve different label fragments; the same choice that fixed one bilingual heading broke other specialized checks.",
+    "Exact coordinate filters, hard-coded row labels, and per-page validations make the 8,000-line static-layout module unsuitable for a drop-in API shim without extractor-specific evidence and adaptation."
+  ],
+  "decision": "The compatibility adapter was removed from static_layout.py and is not selected as a drop-in replacement. PyMuPDF remains in that production module until a lower-risk, extractor-by-extractor port is proven.",
+  "limitation": "The 192/71/38 full-run result was measured before the final adapter tuning. After tuning, the representative eight-case subset still had six failures; the full suite was not rerun because of its 40-minute runtime."
+}

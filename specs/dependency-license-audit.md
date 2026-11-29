@@ -184,6 +184,8 @@ useful reference implementation, but is not currently a drop-in, fully
 cleared dependency for CRA: its source grant needs a canonical license file,
 and the Poppler-backed operations need to stay external or be replaced.
 
+A static-layout compatibility adapter was also tested against the 301-case bilingual T2203 inventory: the first full run had 192 failures, 71 passes, and 38 skips. Float32 coordinate emulation fixed direct Part 1 extraction on both languages, but after text-order tuning 6 of 8 representative integration cases still failed. The adapter was removed from production; this path needs extractor-specific migration rather than a drop-in shim. See [static-layout experiment evidence](evidence/static-layout-pyread-adapter-t2203.json).
+
 The remaining compatibility gate is: remove PyMuPDF from the required and
 optional dependency sets, remove all remaining application and test imports,
 regenerate the lock, pass fixture-based text/layout/OCR/fill/readback/render
