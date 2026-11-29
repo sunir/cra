@@ -1,0 +1,35 @@
+{
+  "experiment": "P6",
+  "hypothesis": "pdfplumber rects/lines can reproduce CRA T2203 vector-cell geometry currently extracted with PyMuPDF",
+  "date": "2026-11-29",
+  "inputs": [
+    {
+      "path": "data/sources/t1-t2203/t2203-25e.pdf",
+      "sha256": "a78d849d0dfe286e7b9750acf8bfccc494c9e59ae3e1d9415c64e379c8d7c48d",
+      "pages": 106,
+      "baseline_cells": 641,
+      "candidate_cells": 641,
+      "matched_within_tolerance": 641,
+      "tolerance_points": 0.5,
+      "max_coordinate_drift_points": 0.01,
+      "mean_max_coordinate_drift_points": 0.0023,
+      "exact_rounded_matches": 100,
+      "mismatched_pages": 0
+    },
+    {
+      "path": "data/sources/t1-t2203/t2203-25f.pdf",
+      "sha256": "80b34cc8cd545080fa317170573cd7c66a94c1782a6ebaf2660039f715ecca17",
+      "pages": 106,
+      "baseline_cells": 653,
+      "candidate_cells": 653,
+      "matched_within_tolerance": 653,
+      "tolerance_points": 0.5,
+      "max_coordinate_drift_points": 0.01,
+      "mean_max_coordinate_drift_points": 0.0019,
+      "exact_rounded_matches": 117,
+      "mismatched_pages": 0
+    }
+  ],
+  "result": "Candidate adapter matched 100% of baseline vector cells on both PDFs within 0.5 points.",
+  "limitation": "This is cross-engine parity against PyMuPDF output, not independent ground truth. The adapter was a prototype and has not been integrated into production."
+}

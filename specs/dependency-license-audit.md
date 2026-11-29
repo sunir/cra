@@ -91,25 +91,30 @@ own binary and operating-system notice review.
 ## Replacement direction
 
 Do not replace PyMuPDF with another engine based only on its top-level license.
-The current code needs independent checks for text ordering, vector-cell
-discovery, page/widget coordinates, raster rendering and OCR, and static overlay
-placement. `pypdfium2` is a candidate for reading/rendering: its bindings are
-Apache-2.0 OR BSD-3-Clause and its bundled PDFium is BSD-style, but its binary
-build's third-party notices must travel with distributions. See the
+The current best candidate stack is `pdfplumber`/`pdfminer.six` for positioned
+text and vector layout, `pypdfium2` for raster rendering and independent text
+checks, `pypdf` for PDF structure and AcroForm/XFA data I/O, and ReportLab plus
+pypdf page merging for static text overlays. Their pinned versions in
+`../pdf/uv.lock` are MIT, BSD, or Apache-2.0; pypdfium2's binary distribution
+also requires its bundled PDFium third-party notices. See the
 [pypdfium2 licensing notes](https://github.com/pypdfium2-team/pypdfium2#licensing)
-and [API](https://pypdfium2.readthedocs.io/en/stable/python_api.html). `pypdf`
-(BSD-3-Clause) remains suitable for structure and form I/O; ReportLab's open
-toolkit is BSD-licensed and is a candidate for generated text overlays. These
-are candidate components only: the replacement is not implemented or validated
-by this audit.
+and [API](https://pypdfium2.readthedocs.io/en/stable/python_api.html).
 
-Kreuzberg's current PyPI release is the MIT-licensed v4 LTS line, whose
-best-effort maintenance ends in December 2026. Its successor, Xberg, is also
-MIT-licensed and actively developed as of this audit. Both target document
-extraction; they still need feature-level evaluation for our PDF-point geometry
-and overlay-write needs. See [Kreuzberg on PyPI](https://pypi.org/project/kreuzberg/),
-the [Kreuzberg LTS policy](https://docs.kreuzberg.dev/), and [Xberg's license
-and migration description](https://github.com/xberg-io/xberg).
+The first comparisons support this division: on the pinned six-page T1-M PDF,
+pypdfium2 and pdfplumber each reached 99.79% macro token F1 against PyMuPDF
+text; on bilingual 106-page T2203, a pdfplumber `rects`/`lines` adapter
+reproduced all 641 English and 653 French PyMuPDF vector-cell boxes within 0.5
+points, with maximum observed coordinate drift of 0.01 points. These are
+cross-engine comparisons, not independent gold accuracy, and the adapter is
+not yet integrated into production.
+
+Kreuzberg is not selected for the CRA migration: its pinned v4 package is
+permissively licensed, but duplicates the proposed readers and is at the end
+of its best-effort support period. Xberg is a possible later evaluation, not a
+current dependency choice. Static overlay, OCR, rotated/cropped geometry,
+form-data handling, and the rest of the existing discovery corpus still need
+parity tests before PyMuPDF can be removed. See [Kreuzberg on PyPI](https://pypi.org/project/kreuzberg/),
+the [Kreuzberg LTS policy](https://docs.kreuzberg.dev/), and [Xberg](https://github.com/xberg-io/xberg).
 
 ## Colony `../pdf` tool assessment
 
