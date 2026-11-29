@@ -1,0 +1,18 @@
+{
+  "experiment": "[P6] Serialize PDFium calls during concurrent harvest",
+  "hypothesis": "A process-wide mutex around every CRA PDFium call will prevent the native crash seen when parallel harvest workers process PDFs concurrently while preserving harvest completion.",
+  "change_under_test": "Added a process-wide reentrant lock around PDFium document construction, page acquisition, render/bitmap conversion, and document close. Text parsing, OCR subprocess calls, fetching, and database work remain outside the lock.",
+  "result": {
+    "status": "passed",
+    "tests": "tests/test_generic_runtime.py -k manifest_free_t2_schedule525_form_id_intake_fill_readback",
+    "passed": 2,
+    "deselected": 129,
+    "duration_seconds": 20.90,
+    "coverage": "English and French T2SCH525 manifest-free harvest, intake, fill, and readback using the CLI default worker count."
+  },
+  "limitations": [
+    "This targeted result demonstrates the former crash path completes; it does not establish stability for every PDF or a large corpus.",
+    "PDFium native work is serialized within a process, which limits render and page-acquisition parallelism. Broader throughput should be measured before release."
+  ],
+  "source": "tests/test_generic_runtime.py; local run on 2026-11-29"
+}
