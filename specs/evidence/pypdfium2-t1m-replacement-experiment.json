@@ -1,0 +1,43 @@
+{
+  "experiment": "P6",
+  "date": "2026-11-29",
+  "hypothesis": "The Apache-2.0/BSD-3-Clause pypdfium2 version already locked by ../pdf can replace PyMuPDF for embedded-text reading and page rendering on a CRA form, while providing usable page-point character geometry.",
+  "input": {
+    "path": "tests/fixtures/t1m/t1-m-fill-25e.pdf",
+    "sha256": "4355582c27c8d30aead563d70b577c56de0d301a0fd1e6bdc98ea7e048e297d9",
+    "pages": 6
+  },
+  "versions": {
+    "pymupdf_baseline": "1.28.2",
+    "pypdfium2": "5.13.0",
+    "pdfplumber": "0.11.10",
+    "pdfminer_six": "20260107"
+  },
+  "method": {
+    "text_metric": "Per-page case-folded token multiset precision/recall/F1 against PyMuPDF text; whitespace and token order ignored.",
+    "bbox_probe": "Union character boxes for the text 'Net eligible income' on zero-based page 5, converted to top-left page points; compared with PyMuPDF search_for output.",
+    "render_probe": "Render pages 0 and 5 at 200 DPI and inspect raster dimensions, mode, and one background pixel."
+  },
+  "results": {
+    "pypdfium2_token_f1_by_page": [0.9988, 0.9988, 0.9987, 0.9967, 0.9972, 0.9970],
+    "pypdfium2_macro_token_f1": 0.9979,
+    "pypdfium2_token_precision_by_page": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+    "pypdfium2_token_recall_by_page": [0.9977, 0.9977, 0.9974, 0.9934, 0.9944, 0.9940],
+    "pdfplumber_token_f1_by_page": [0.9988, 0.9988, 0.9987, 0.9967, 0.9972, 0.9970],
+    "pdfplumber_macro_token_f1": 0.9979,
+    "pyMuPDF_bbox_top_left_points": [29.999, 81.238, 130.253, 96.385],
+    "pypdfium2_bbox_top_left_points": [30.76, 85.03, 129.94, 95.38],
+    "pdfplumber_bbox_top_left_points": [30.0, 84.29, 130.25, 95.29],
+    "pypdfium2_rendered_page_0_and_5_pixels": [1700, 2200],
+    "pypdfium2_render_mode": "RGB"
+  },
+  "conclusion": "Promising candidate for reading and rendering: pypdfium2 achieved 99.79% macro token F1 and rendered the sampled CRA pages at expected 200-DPI dimensions. It is not a drop-in replacement yet. The sampled text bbox differed from PyMuPDF by up to 3.79 points vertically; this is a cross-engine comparison, not ground truth. Vector-path discovery, OCR preprocessing quality, AcroForm/XFA interaction, static overlay writing, rotated/cropped page transforms, and independently labelled geometry still need tests.",
+  "license_evidence": {
+    "pypdfium2": "Apache-2.0 OR BSD-3-Clause",
+    "pdfium": "BSD-style with bundled third-party notices; preserve the notices when redistributing its binary",
+    "sources": [
+      "https://github.com/pypdfium2-team/pypdfium2#licensing",
+      "https://pypdfium2.readthedocs.io/en/stable/python_api.html"
+    ]
+  }
+}

@@ -1,0 +1,151 @@
+# Dependency license audit
+
+**Audited:** 2026-11-29
+**Policy requested:** Apache-2.0-compatible or permissive licenses such as MIT.
+**Result:** **FAIL** for the current Python application dependency set. PyMuPDF is
+required at runtime and is offered under AGPL-3.0 or a commercial license.
+
+This is a package-lock audit, not legal advice or a complete audit of every
+operating-system library on every deployment target. Python versions come from
+`uv.lock`; JavaScript versions come from
+`tools/pdfjs-xfa-renderer/package-lock.json`. License metadata was checked
+against the version-specific PyPI JSON and npm registry package records on the
+audit date. Browser downloads and system-installed OCR tools are listed
+separately because neither is pinned in those lockfiles.
+
+## Finding
+
+`pymupdf==1.28.2` is a direct, required dependency in `pyproject.toml`, and the
+application imports it from core intake, static discovery, and static runtime
+modules. The project therefore cannot claim that its current runtime dependency
+set is Apache-2.0-compatible/permissively licensed. PyMuPDF's stated choices
+are AGPLv3 or Artifex commercial licensing; the lockfile does not establish a
+commercial grant. See [PyMuPDF licensing](https://pymupdf.io/licensing) and its
+[PyPI release metadata](https://pypi.org/project/PyMuPDF/1.28.2/).
+
+The code uses PyMuPDF for embedded text/layout extraction, vector and raster
+geometry, page rendering for OCR, and static-PDF text overlays/readback. Merely
+moving it to a test extra or making the import optional would leave these
+supported paths dependent on the incompatible license.
+
+## Locked Python dependency inventory
+
+| Package | Locked version | Declared license | Assessment |
+|---|---:|---|---|
+| attrs | 26.1.0 | MIT | Acceptable |
+| certifi | 2026.7.22 | MPL-2.0 | Apache-compatible per Mozilla's [MPL 2.0 FAQ](https://www.mozilla.org/en-US/MPL/2.0/FAQ/); retain notice |
+| cffi | 2.1.1 | MIT-0 | Acceptable |
+| charset-normalizer | 3.5.2 | MIT | Acceptable |
+| colorama | 0.4.6 | BSD | Acceptable |
+| cryptography | 50.0.2 | Apache-2.0 OR BSD-3-Clause | Acceptable |
+| fonttools | 4.66.1 | MIT | Acceptable |
+| idna | 3.20 | BSD-3-Clause | Acceptable |
+| iniconfig | 2.3.1 | MIT | Acceptable (test dependency) |
+| jsonschema | 4.26.0 | MIT | Acceptable |
+| jsonschema-specifications | 2025.9.1 | MIT | Acceptable |
+| packaging | 26.3 | Apache-2.0 OR BSD-2-Clause | Acceptable |
+| pluggy | 1.6.0 | MIT | Acceptable (test dependency) |
+| pycparser | 3.0 | BSD-3-Clause | Acceptable |
+| Pygments | 2.21.0 | BSD-2-Clause | Acceptable (test dependency) |
+| PyMuPDF | 1.28.2 | AGPL-3.0 OR Artifex Commercial | **Blocker** |
+| pypdf | 6.19.0 | BSD-3-Clause | Acceptable |
+| pytest | 9.1.1 | MIT | Acceptable (test dependency) |
+| referencing | 0.37.0 | MIT | Acceptable |
+| requests | 2.34.2 | Apache-2.0 | Acceptable |
+| rpds-py | 2026.9.1 | MIT | Acceptable |
+| typing-extensions | 4.16.0 | PSF-2.0 | Acceptable |
+| urllib3 | 2.8.0 | MIT | Acceptable |
+
+The `cra-form-pipeline` entry in the lock is this project, licensed Apache-2.0,
+not a third-party dependency.
+
+## Locked PDF.js renderer dependency inventory
+
+All 16 third-party package entries in the npm lock use MIT or Apache-2.0:
+
+| Package(s) | Locked version | License |
+|---|---:|---|
+| `@napi-rs/canvas` and its 11 platform packages | 0.1.100 | MIT |
+| `node-readable-to-web-readable-stream` | 0.4.2 | MIT |
+| `pdfjs-dist` | 5.4.624 | Apache-2.0 |
+| `playwright`, `playwright-core` | 1.64.0 | Apache-2.0 |
+
+These are renderer/test dependencies, not the Python library's runtime PDF
+engine. Playwright's separately downloaded Chromium and host shared libraries
+are not in `package-lock.json`; a deployment that redistributes them needs its
+own binary and operating-system notice review.
+
+## External tools and data
+
+- Tesseract is an optional system executable documented by the project, not a
+  locked Python dependency. Upstream Tesseract is Apache-2.0; the installed
+  binary version and its Leptonica/system-library build were not verified in
+  this audit. See the [upstream Tesseract license](https://github.com/tesseract-ocr/tesseract/blob/main/LICENSE).
+  Treat OS package contents as deployment-specific.
+- The PDF.js/Playwright instructions may download Chromium. Its source license
+  and bundled third-party notices must be reviewed for any redistributed
+  browser image; no such image is pinned or shipped by the Python package.
+- CRA PDFs and CRA HTML snapshots are input data, not software dependencies;
+  this package audit does not determine their reuse terms.
+
+## Replacement direction
+
+Do not replace PyMuPDF with another engine based only on its top-level license.
+The current code needs independent checks for text ordering, vector-cell
+discovery, page/widget coordinates, raster rendering and OCR, and static overlay
+placement. `pypdfium2` is a candidate for reading/rendering: its bindings are
+Apache-2.0 OR BSD-3-Clause and its bundled PDFium is BSD-style, but its binary
+build's third-party notices must travel with distributions. See the
+[pypdfium2 licensing notes](https://github.com/pypdfium2-team/pypdfium2#licensing)
+and [API](https://pypdfium2.readthedocs.io/en/stable/python_api.html). `pypdf`
+(BSD-3-Clause) remains suitable for structure and form I/O; ReportLab's open
+toolkit is BSD-licensed and is a candidate for generated text overlays. These
+are candidate components only: the replacement is not implemented or validated
+by this audit.
+
+Kreuzberg's current PyPI release is the MIT-licensed v4 LTS line, whose
+best-effort maintenance ends in December 2026. Its successor, Xberg, is also
+MIT-licensed and actively developed as of this audit. Both target document
+extraction; they still need feature-level evaluation for our PDF-point geometry
+and overlay-write needs. See [Kreuzberg on PyPI](https://pypi.org/project/kreuzberg/),
+the [Kreuzberg LTS policy](https://docs.kreuzberg.dev/), and [Xberg's license
+and migration description](https://github.com/xberg-io/xberg).
+
+## Colony `../pdf` tool assessment
+
+The sibling tool's locked Python dependency tree (`uv tree --locked`, 22
+resolved entries including the local project) contains no PyMuPDF/AGPL package.
+Its PDF stack is pypdf 6.16.2 (BSD-3-Clause), pdfplumber 0.11.10 (MIT),
+pdfminer.six 20260107 (MIT), Pillow 12.3.0 (permissive MIT-CMU), ReportLab
+5.0.1 (BSD), pypdfium2 5.13.0 (Apache-2.0 OR BSD-3-Clause plus PDFium notices),
+and Kreuzberg 4.10.3 (MIT). The local `data-grammar` dependency declares MIT.
+This makes its **Python dependency set compatible with the requested
+permissive policy**, based on the pinned versions and their package metadata.
+
+There are two qualifications before calling the *whole tool* cleared for
+redistribution or copying its source into CRA:
+
+1. `../pdf/README.md` says MIT, but the repository has no tracked LICENSE file
+   and `pyproject.toml` has no license metadata. The declared intent is
+   permissive, but the repository should add the canonical MIT text and
+   copyright notice before redistributing or copying its source.
+2. Several operations shell out to Poppler utilities (`pdfinfo`, `pdffonts`,
+   `pdfseparate`, `pdfunite`, `pdftoppm`, and related commands). Poppler's
+   licensing includes GPL components; those executables are system
+   prerequisites, not Python lock entries. Do not bundle them into an
+   Apache-only distribution without a separate packaging/license review. The
+   [Poppler project](https://poppler.freedesktop.org/) and distribution
+   manifests (for example [Fedora's Poppler license inventory](https://packages.fedoraproject.org/pkgs/poppler/poppler/))
+   describe the relevant GPL/LGPL components.
+
+The practical reuse direction is to depend on or adapt the already-used
+permissive libraries (`pypdf`, `pdfplumber`, `pdfminer.six`, `pypdfium2`, and
+ReportLab), rather than shelling out to Poppler. The `../pdf` executable is a
+useful reference implementation, but is not currently a drop-in, fully
+cleared dependency for CRA: its source grant needs a canonical license file,
+and the Poppler-backed operations need to stay external or be replaced.
+
+The compatibility gate for closing this finding is: remove PyMuPDF from the
+required and optional dependency sets, remove all application/test imports,
+regenerate the lock, pass fixture-based text/layout/OCR/fill/readback/render
+tests on representative CRA PDFs, and audit all selected engine binary notices.
