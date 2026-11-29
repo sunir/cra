@@ -1,0 +1,4 @@
+# 2026-11-29T20:08:07.791971+00:00 | branch:main | commit:2594416 | id:3
+[todo ] Audit ../pdf license compatibility and assess reuse for CRA PDF work
+  # Audited ../pdf uv.lock: 22 locked entries, no PyMuPDF; dependency stack is permissive, but Poppler CLI components and missing canonical MIT notice need separate handling
+
