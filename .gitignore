@@ -1,11 +1,21 @@
+
+# CRA pipeline generated state and local-only caches.
+/build/
+/data/artifacts/
+/data/catalog.sqlite
+/cra_form_pipeline.egg-info/
+/tools/pdfjs-xfa-renderer/node_modules/
+
 # === COLONY MANAGED RULES ===
 # Do not edit - managed by: colony git sync
-# Last sync: 2026-10-08 00:13:54
+# Last sync: 2026-11-28 23:13:13
 
 # Prohibit patterns (must ignore)
 *.backup*
 *.db-shm
 *.db-wal
+*.local
+*.local.*
 *.pyc
 *.pyo
 *.tmp
@@ -120,10 +130,3 @@ venv/
 !stories/*.md
 
 # === END COLONY RULES ===
-
-# CRA pipeline generated state and local-only caches.
-/build/
-/data/artifacts/
-/data/catalog.sqlite
-/cra_form_pipeline.egg-info/
-/tools/pdfjs-xfa-renderer/node_modules/
