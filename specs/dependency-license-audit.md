@@ -44,12 +44,17 @@ supported paths dependent on the incompatible license.
 | jsonschema | 4.26.0 | MIT | Acceptable |
 | jsonschema-specifications | 2025.9.1 | MIT | Acceptable |
 | packaging | 26.3 | Apache-2.0 OR BSD-2-Clause | Acceptable |
+| pdfminer.six | 20260107 | MIT | Acceptable; transitive through pdfplumber |
+| pdfplumber | 0.11.11 | MIT | Acceptable; used by generic intake |
 | pluggy | 1.6.0 | MIT | Acceptable (test dependency) |
 | pycparser | 3.0 | BSD-3-Clause | Acceptable |
+| Pillow | 13.0.0 | MIT-CMU | Acceptable; image support |
 | Pygments | 2.21.0 | BSD-2-Clause | Acceptable (test dependency) |
 | PyMuPDF | 1.28.2 | AGPL-3.0 OR Artifex Commercial | **Blocker** |
 | pypdf | 6.19.0 | BSD-3-Clause | Acceptable |
+| pypdfium2 | 5.15.2 | Apache-2.0 OR BSD-3-Clause | Acceptable; include PDFium and third-party notices |
 | pytest | 9.1.1 | MIT | Acceptable (test dependency) |
+| ReportLab | 5.1.2 | BSD | Acceptable; static overlay candidate |
 | referencing | 0.37.0 | MIT | Acceptable |
 | requests | 2.34.2 | Apache-2.0 | Acceptable |
 | rpds-py | 2026.9.1 | MIT | Acceptable |
@@ -113,10 +118,37 @@ not yet integrated into production.
 Kreuzberg is not selected for the CRA migration: its pinned v4 package is
 permissively licensed, but duplicates the proposed readers and is at the end
 of its best-effort support period. Xberg is a possible later evaluation, not a
-current dependency choice. Static overlay, OCR, rotated/cropped geometry,
+current dependency choice. Static discovery/layout, rotated/cropped geometry,
 form-data handling, and the rest of the existing discovery corpus still need
 parity tests before PyMuPDF can be removed. See [Kreuzberg on PyPI](https://pypi.org/project/kreuzberg/),
 the [Kreuzberg LTS policy](https://docs.kreuzberg.dev/), and [Xberg](https://github.com/xberg-io/xberg).
+
+## CRA migration progress
+
+The candidate versions now selected in CRA's own `uv.lock` are pdfplumber
+0.11.11 (MIT), pdfminer.six 20260107 (MIT), Pillow 13.0.0 (MIT-CMU),
+pypdfium2 5.15.2 (Apache-2.0 OR BSD-3-Clause, plus PDFium notices), and
+ReportLab 5.1.2 (BSD). License declarations are published by
+[pdfplumber](https://pypi.org/project/pdfplumber/0.11.11/),
+[pdfminer.six](https://pypi.org/project/pdfminer.six/20260107/),
+[Pillow](https://pypi.org/project/Pillow/13.0.0/),
+[pypdfium2](https://pypi.org/project/pypdfium2/5.15.2/), and
+[ReportLab](https://pypi.org/project/reportlab/5.1.2/). PyMuPDF remains a
+required dependency because other production modules still import it; the
+audit result remains **FAIL** until those imports and the locked package are
+removed.
+
+Generic intake has been ported in the working tree: pdfplumber supplies
+positioned text and page geometry, PDFium renders pages for OCR, Tesseract TSV
+provides positioned OCR words, and pypdf reads AcroForm widget dictionaries and
+maps their rectangles into display coordinates. Its full test module passed
+88 tests with 2 real-OCR integration tests skipped; one new mocked TSV test
+also passed. No real bilingual Tesseract run was available in this environment.
+Layout order follows page reading order rather than PyMuPDF content-stream
+order, so source span indexes differ. On the T2SCH97 wrapped rule, wording is
+preserved and the combined bbox differs by at most 2.3 points; tests now check
+source wording and a 3-point geometry tolerance instead of engine-specific span
+indexes. See [migration evidence](evidence/generic-intake-pdf-backend-migration.json).
 
 ## Colony `../pdf` tool assessment
 
@@ -152,7 +184,10 @@ useful reference implementation, but is not currently a drop-in, fully
 cleared dependency for CRA: its source grant needs a canonical license file,
 and the Poppler-backed operations need to stay external or be replaced.
 
-The compatibility gate for closing this finding is: remove PyMuPDF from the
-required and optional dependency sets, remove all application/test imports,
+The remaining compatibility gate is: remove PyMuPDF from the required and
+optional dependency sets, remove all remaining application and test imports,
 regenerate the lock, pass fixture-based text/layout/OCR/fill/readback/render
-tests on representative CRA PDFs, and audit all selected engine binary notices.
+tests on representative CRA PDFs, run actual Tesseract OCR integration tests,
+and audit all selected engine binary notices. Generic intake is the first
+production path migrated; static discovery/layout and generic/static runtime
+paths still depend on PyMuPDF.

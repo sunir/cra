@@ -1,0 +1,40 @@
+{
+  "experiment": "P6",
+  "date": "2026-11-29",
+  "hypothesis": "Generic CRA PDF intake can replace PyMuPDF with pdfplumber, pypdfium2, and pypdf while retaining its tested text, OCR-contract, AcroForm, XFA, and rule extraction behavior.",
+  "versions": {
+    "pdfplumber": "0.11.11",
+    "pdfminer.six": "20260107",
+    "pypdfium2": "5.15.2",
+    "pypdf": "6.19.0",
+    "reportlab": "5.1.2",
+    "PyMuPDF": "1.28.2 (still installed for other application modules and test fixtures)"
+  },
+  "implementation": {
+    "positioned_text_and_page_geometry": "pdfplumber/pdfminer.six",
+    "page_rendering": "pypdfium2",
+    "acroform_widget_dictionaries_and_pdf_coordinates": "pypdf",
+    "sparse_page_ocr": "pypdfium2 rendered PNG -> Tesseract TSV -> positioned word spans in PDF points",
+    "production_import_removed": "cra_forms/generic_intake.py no longer imports PyMuPDF"
+  },
+  "verification": {
+    "command": "pytest -q tests/test_generic_intake.py",
+    "result": "88 passed, 2 skipped in 542.52s",
+    "skips": "The two real bilingual Tesseract integration tests require CRA_REAL_PDF_OCR=1 and were skipped.",
+    "additional_test": {
+      "name": "test_pdfium_tesseract_tsv_words_use_pdf_point_coordinates",
+      "result": "1 passed in 0.78s",
+      "scope": "Mocks Tesseract TSV output and verifies PDFium raster scale, bilingual CLI arguments, word extraction, and pixel-to-point bbox conversion."
+    }
+  },
+  "measured_tradeoffs": {
+    "text_order": "pdfplumber emits page reading order; PyMuPDF emitted some spans in PDF content-stream order. Source span indexes therefore changed, though the tested T2SCH97 rule wording remains intact.",
+    "t2sch97_rule_bbox": {
+      "pymupdf_points": [78.0009994506836, 621.2200317382812, 529.3529052734375, 641.2120361328125],
+      "candidate_points": [78.0, 623.48, 527.13, 640.48],
+      "max_coordinate_drift_points": 2.26
+    },
+    "real_ocr_quality": "Not measured in this environment; real Tesseract integration remains a deployment validation gate."
+  },
+  "conclusion": "The generic-intake test suite passes on the replacement implementation, and production intake no longer imports PyMuPDF. This validates only the generic-intake path; the package still depends on PyMuPDF for static discovery/layout and generic/static runtime paths."
+}
