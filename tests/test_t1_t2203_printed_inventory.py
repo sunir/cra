@@ -195,6 +195,7 @@ from cra_forms.static_layout import (
     extract_t2203_ns428_low_income_candidates,
     extract_t2203_ns428_low_income_rules,
     extract_t2203_ns428_page32_candidates,
+    extract_t2203_ns428mj_dividend_destination_candidate,
     extract_t2203_ns428_page32_rules,
     extract_t2203_nss2mj_page33_candidates,
     extract_t2203_nss11mj_page34_candidates,
@@ -660,6 +661,29 @@ def test_t2203_nb428mj_page45_dividend_credit_and_line13_transfer(language, suff
         for field in fields:
             contents = " ".join(document[44].get_textbox(pymupdf.Rect(*field["bbox"])).split())
             assert contents not in {"−", "–", "=", "+", "×"}
+
+
+@pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
+def test_t2203_ns428mj_dividend_destination_pdfplumber_ingest_fill_readback(tmp_path, language, suffix):
+    pdf = SOURCES / f"t2203-25{suffix}.pdf"
+    manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
+    extracted = extract_t2203_ns428mj_dividend_destination_candidate(
+        pdf.read_bytes(), manifest["edition"], language,
+    )
+    assert len(extracted) == 1
+    database = tmp_path / f"t2203-ns-dividend-destination-{language}.sqlite"
+    ingest_pdf(pdf, manifest, database)
+    contract = describe_form(database, "T2203", language, manifest["edition"])
+    fields = [field for field in contract["artifacts"][0]["static_field_candidates"]
+              if field["extraction_method"] == "t2203-ns428mj-dividend-destination-page30-v1"]
+    assert [field["field_id"] for field in fields] == [extracted[0]["field_id"]]
+    values = {fields[0]["field_id"]: "789.25"}
+    output = tmp_path / f"t2203-ns-dividend-destination-{language}-filled.pdf"
+    fill_static_form(pdf, values, output, database, "T2203", manifest["edition"], language)
+    readback = read_static_form(
+        output, database, "T2203", manifest["edition"], language, list(values),
+    )
+    assert {item["field_id"]: item["value"] for item in readback["fields"]} == values
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])

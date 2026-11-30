@@ -3736,3 +3736,60 @@ def _extract_t2203_nl428_dividend_pdfplumber(
         if len(out) != 6:
             raise ValueError("T2203 dividend worksheet must yield six writable cells")
         return out
+
+
+def _extract_t2203_ns428mj_dividend_destination_pdfplumber(
+    pdf_bytes: bytes, edition_id: str, language: str,
+) -> list[dict[str, Any]]:
+    """Map NS428MJ line 13, the destination of the NS dividend worksheet."""
+    if language not in {"en", "fr"}:
+        raise ValueError("T2203 NS428MJ dividend destination requires an official language")
+    heading = ("Nova Scotia dividend tax credit (use Worksheet NS428MJ)" if language == "en"
+               else "Crédit d'impôt de la Nouvelle-Écosse pour dividendes")
+    page_index = 29
+    top, bottom, marker_y = (342., 366., 357.) if language == "fr" else (327., 351., 342.)
+    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
+        if len(doc.pages) <= page_index:
+            raise ValueError("T2203 NS428MJ Part 4 page 30 is missing")
+        page = doc.pages[page_index]
+        words = page.extract_words(x_tolerance=1.5,y_tolerance=3)
+        text = " ".join(word["text"] for word in words)
+        if not _localized_label_tokens_present([heading], text):
+            raise ValueError("T2203 NS428MJ line-13 localized heading does not match")
+        markers = [word for word in words if word["text"] == "13" and abs(word["x0"] - 468.) < .8
+                   and abs(word["top"] - marker_y) < .8]
+        horizontal: list[tuple[float, float, float]] = []
+        vertical: list[tuple[float, float, float]] = []
+        for edge in page.edges:
+            ex0,ex1=float(edge["x0"]),float(edge["x1"]); ey0,ey1=float(edge["top"]),float(edge["bottom"])
+            if abs(ey0-ey1)<.1: horizontal.append((ey0,*sorted((ex0,ex1))))
+            elif abs(ex0-ex1)<.1: vertical.append((ex0,*sorted((ey0,ey1))))
+        x0, x1, divider = 392.8, 462.5, 444.
+        markers = [word for word in words if word["text"] == "13" and abs(word["x0"] - 468.) < .8
+                   and abs(word["top"] - marker_y) < .8]
+        covered = x0
+        for left, right in sorted((left, right) for y, left, right in horizontal
+                                  if abs(y - bottom) < .2 and right >= x0 - .7 and left <= x1 + .7):
+            if left > covered + .8:
+                break
+            covered = max(covered, right)
+        if (len(markers) != 1 or covered < x1 - .7
+                or not any(abs(x - divider) < .2 and y0 - .2 <= top and y1 + 1.2 >= bottom
+                           for x, y0, y1 in vertical)):
+            raise ValueError("T2203 NS428MJ line-13 amount-cell geometry is missing")
+        description = ("NS428MJ line 13: Nova Scotia dividend tax credit from the NS428MJ worksheet."
+                       if language == "en" else
+                       "NS428MJ ligne 13 : Crédit d'impôt de la Nouvelle-Écosse pour dividendes selon la feuille de travail NS428MJ.")
+        return [{
+            "field_id": f"T2203:{edition_id}:ns428mj:line:13:0:decimal",
+            "identifier_kind": "line", "printed_identifier": "13", "section_id": "NS428MJ",
+            "occurrence": 0, "value_type": "decimal", "description": description,
+            "page_index": page_index, "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
+            "label_bbox": [float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
+            "coordinate_space": "pymupdf_page_top_left_points",
+            "extraction_method": "t2203-ns428mj-dividend-destination-page30-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+            "evidence": {"form_section": "NS428MJ Part 4", "printed_line": "13",
+                         "localized_heading": heading, "cell_rule_y": bottom,
+                         "cell_x": [x0, x1], "decimal_divider_x": divider},
+        }]
