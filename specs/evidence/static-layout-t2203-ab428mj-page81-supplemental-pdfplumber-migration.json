@@ -1,0 +1,17 @@
+{
+  "experiment": "cra P6",
+  "hypothesis": "The AB428MJ page 81 supplemental-credit worksheet can move to PDFPlumber without changing bilingual field mapping, geometry, rules, or fill/readback behavior.",
+  "result": {
+    "languages": ["en", "fr"],
+    "field_count": 64,
+    "field_ids_exact": true,
+    "descriptions_exact": true,
+    "maximum_bbox_or_label_bbox_drift_points": 0.152,
+    "bilingual_package_ingest_fill_and_readback_tests": "2 passed",
+    "written_rules_per_language": 33,
+    "values_read_back_per_language": 32,
+    "language_specific_layout_preserved": true
+  },
+  "tradeoff": "No field mapping, geometry, or rule changes observed; maximum bbox drift is 0.152 points.",
+  "date": "2026-11-30"
+}

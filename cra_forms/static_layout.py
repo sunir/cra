@@ -71,6 +71,7 @@ from .static_layout_pdfplumber import _extract_t2203_nt428mj_page94_dividend_pdf
 from .static_layout_pdfplumber import _extract_t2203_bc428mj_page83_political_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_nu428mj_page100_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_ab428mj_page80_medical_pdfplumber
+from .static_layout_pdfplumber import _extract_t2203_ab428mj_page81_supplemental_pdfplumber
 
 
 def extract_t2203_part1_candidates(
@@ -3965,89 +3966,7 @@ def extract_t2203_ab428mj_page81_supplemental_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
 ) -> list[dict[str, Any]]:
     """Extract Alberta line-61545 supplemental-credit worksheet cells (page 81)."""
-    if language not in {"en", "fr"}:
-        raise ValueError("T2203 Alberta page-81 extraction requires en or fr")
-    en=language=="en"
-    with pymupdf.open(stream=pdf_bytes,filetype="pdf") as doc:
-        if len(doc)<81: raise ValueError("T2203 Alberta page 81 is missing")
-        page=doc[80]; text=" ".join(page.get_text("text").split())
-        title="Alberta supplemental tax credit" if en else "Crédit d'impôt supplémentaire de l'Alberta"
-        if title.casefold() not in text.casefold() or "61545" not in text:
-            raise ValueError("T2203 Alberta page 81 source text mismatch")
-        # line, occurrence, type, x0, x1, divider, top, bottom, printed marker x/y
-        specs=[]
-        for line in range(1,20):
-            top=45.+12.*(line-1)
-            specs.append((str(line),0,"decimal",500.75,570.25,552.,top,top+12.,576.,top+3.))
-        specs += [("20",0,"percentage",500.75,560.5,None,273.,285.,576.,276.),
-                  ("21",0,"decimal",500.75,570.25,552.,285.,297.,576.,288.)]
-        for line,top in (("22",330.),("23",342.),("24",354.)):
-            specs.append((line,0,"decimal",401.75,471.25,453.,top,top+12.,477.,top+3.))
-        # French form shortens the left label and shifts this percentage block 18 pt left.
-        shift=0. if en else -18.
-        for line,top in (("26",378.),("27",390.)):
-            marker_x=(378. if en else 360.) if line=="26" else -1.
-            marker_y=top+3. if line=="26" else -1.
-            specs.append((line,0,"percentage",302.75+shift,362.5+shift,None,
-                          top,top+12.,marker_x,marker_y))
-        specs.append(("27",1,"percentage",401.75,460.5, None,390.,402.,477.,393.))
-        for line,top in (("28",402.),("29",414.),("31",438.),("33",462.)):
-            specs.append((line,0,"decimal",500.75,570.25,552.,top,top+12.,576.,top+3.))
-        specs.append(("35",0,"decimal",500.75,570.25,552.,486.,510.,576.,501.))
-        verticals=[]; horizontals=[]
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0]=="l":
-                    a,b=item[1:3]
-                    if abs(a.x-b.x)<.1: verticals.append((float(a.x),min(float(a.y),float(b.y)),max(float(a.y),float(b.y))))
-                    if abs(a.y-b.y)<.1: horizontals.append((float(a.y),min(float(a.x),float(b.x)),max(float(a.x),float(b.x))))
-                elif item[0]=="re":
-                    r=item[1]
-                    verticals.extend(((float(r.x0),float(r.y0),float(r.y1)),(float(r.x1),float(r.y0),float(r.y1))))
-                    horizontals.extend(((float(r.y0),float(r.x0),float(r.x1)),(float(r.y1),float(r.x0),float(r.x1))))
-        words=page.get_text("words"); out=[]
-        for line,occ,value_type,x0,x1,divider,top,bottom,mx,my in specs:
-            if divider is not None:
-                if not any(abs(x-divider)<.4 and y0<=top+.7 and y1>=bottom-.7 for x,y0,y1 in verticals):
-                    raise ValueError(f"T2203 Alberta page-81 divider missing at line {line}/{occ}")
-            else:
-                boundary_y=bottom if line=="27" and occ==1 else top
-                if not any(abs(y-boundary_y)<.7 and xa<=x0+.7 and xb>=x1-.7 for y,xa,xb in horizontals):
-                    raise ValueError(f"T2203 Alberta page-81 percentage cell missing at line {line}/{occ}")
-            if line=="27" and occ==0:
-                anchor="Line 25 minus line 26" if en else "Ligne 25 moins ligne 26"
-                markers=[list(map(float,r)) for r in page.search_for(anchor)]
-            else:
-                markers=[w for w in words if w[4]==line and abs(w[0]-mx)<1.3 and abs(w[1]-my)<1.3]
-            if len(markers)!=1:
-                raise ValueError(f"T2203 Alberta page-81 marker {line}/{occ} is not unique")
-            # Printed percentage glyphs are outside their writable text region.
-            if value_type=="percentage":
-                pct_y=top+3. if my<0 else my
-                pct=[w for w in words if w[4]=="%" and abs(w[1]-pct_y)<2.0 and w[0]>=x1-1.]
-                if not pct: raise ValueError(f"T2203 Alberta page-81 percent sign missing at line {line}/{occ}")
-            source=(f"Alberta supplemental-credit worksheet line {line}" if en else
-                    f"Feuille de travail du crédit supplémentaire de l'Alberta, ligne {line}")
-            out.append({"field_id":f"T2203:{edition_id}:ab428mj-page81:61545:{line}:{occ}:{value_type}",
-                "identifier_kind":"worksheet_step","printed_identifier":line,"section_id":"61545",
-                "occurrence":occ,"value_type":value_type,
-                "description":source+(f", occurrence {occ+1}." if en else f", occurrence {occ+1}."),
-                "page_index":80,"bbox":[x0+.4,top+.35,x1-.4,bottom-.35],
-                "label_bbox":list(map(float,markers[0][:4])),
-                "coordinate_space":"pymupdf_page_top_left_points","decimal_divider_x":divider,
-                "extraction_method":"t2203-ab428mj-page81-v1","status":"geometry_candidate_review_required",
-                "evidence":{"localized_source_text":title,
-                    "cell_bounds":[489.,top,570.,bottom] if line=="35" else [x0,top,x1,bottom],
-                    "decimal_divider_x":divider,"printed_identifier_bbox":list(map(float,markers[0][:4])),
-                    "runtime_anchor_text":(("Line 25 minus line 26" if en else "Ligne 25 moins ligne 26")
-                        if line=="27" and occ==0 else line),
-                    "printed_percent_excluded":value_type=="percentage",
-                    "printed_operators_excluded":True,
-                    "fixed_constants_excluded":["100%","8%","$4,800","25%" if en else "25 %"],
-                    "duplicate_line_occurrence":occ==1}})
-        if len(out)!=32: raise ValueError(f"T2203 Alberta page-81 expected 32 cells, found {len(out)}")
-        return out
-
+    return _extract_t2203_ab428mj_page81_supplemental_pdfplumber(pdf_bytes, edition_id, language)
 
 def extract_t2203_bc428mj_page82_tax_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,

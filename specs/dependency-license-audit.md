@@ -477,3 +477,8 @@ All 20 bilingual field IDs and descriptions match exactly; maximum bbox drift
 is 0.152 points after a small French header-anchor calibration. The package
 ingest/fill/readback test passed 2/2, preserving 11 written rules per language
 and all 10 filled values. See [Alberta page 80 migration evidence](evidence/static-layout-t2203-ab428mj-page80-medical-pdfplumber-migration.json).
+The adjacent AB428MJ page 81 supplemental-credit worksheet is also on
+PDFPlumber. All 64 bilingual field IDs and descriptions match the baseline;
+maximum bbox drift is 0.152 points. The package ingest/fill/readback test
+passed 2/2, preserving 33 written rules per language and all 32 filled values.
+See [Alberta page 81 migration evidence](evidence/static-layout-t2203-ab428mj-page81-supplemental-pdfplumber-migration.json).
