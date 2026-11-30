@@ -236,14 +236,15 @@ Their bilingual fill/readback roundtrips passed; maximum geometry drift was
 0.000061, 0.000031, and 0.1511 points respectively. The NL428MJ progressive-tax
 table also matches all 32 English and 32 French fields with 0.0-point bbox drift
 and exact IDs, descriptions, and dividers; its localized rule test passes 2/2.
-That table migration has no fill/readback evidence yet. The NL428MJ continuation-page extractor now also uses PDFPlumber: all 21 English and 21 French fields match the PyMuPDF baseline with 0.0-point bbox drift and exact IDs/descriptions; the bilingual continuation-page rule assertions pass. It has no fill/readback evidence yet. The NL428MJ low-income continuation page now also matches all 27 English and 27 French fields with exact IDs, descriptions, and 0.0-point bbox drift; the focused bilingual catalogue/rule test passes 2/2. PDFPlumber interleaves the page columns, so this extractor validates localized heading, row-marker positions, and vector-cell geometry instead of requiring full-page label substrings. The bilingual fixture test still checks printed wording with PyMuPDF; replacement-only text validation remains open. Schedule NL(S2)MJ has now also been ported: 12/12 English and French fields match with 0.0-point bbox drift and exact IDs/descriptions; the focused bilingual rule test passes 2/2. Its full-page label-substring check was relaxed to heading, marker-position, and vector-cell validation due to PDFPlumber’s interleaved French columns. Replacement-only wording verification and fill/readback remain open. The full 106-page catalogue test remains red later at a separate line 59200 label_bbox assertion (0.1679-point y shift). See the
+That table migration has no fill/readback evidence yet. The NL428MJ continuation-page extractor now also uses PDFPlumber: all 21 English and 21 French fields match the PyMuPDF baseline with 0.0-point bbox drift and exact IDs/descriptions; the bilingual continuation-page rule assertions pass. It has no fill/readback evidence yet. The NL428MJ low-income page and Schedules NL(S2)MJ and NL(S11)MJ now use PDFPlumber. They match the PyMuPDF baseline for 27, 12, and 19 fields per language respectively, all with 0.0-point bbox drift and exact IDs/descriptions. The focused bilingual catalogue/rule test passes 2/2. Since PDFPlumber interleaves these multi-column pages, their text check validates localized label words without requiring page-wide order, then uses row-marker coordinates and vector geometry to locate fields. This is weaker than phrase-order validation; existing rule-text fixture assertions still use PyMuPDF. Fill/readback tests for these latest pages remain open. The full 106-page catalogue test remains red later at a separate line 59200 label_bbox assertion (0.1679-point y shift). See the
 [Part 1](evidence/static-layout-t2203-part1-pdfplumber-migration.json),
-[Part 2](evidence/static-layout-t2203-part2-pdfplumber-migration.json), and
-[NL428MJ summary](evidence/static-layout-t2203-nl428-summary-pdfplumber-migration.json), and
-[NL428MJ tax table](evidence/static-layout-t2203-nl428-tax-table-pdfplumber-migration.json), and
-[NL428MJ continuation page](evidence/static-layout-t2203-nl428-second-page-pdfplumber-migration.json), and
-[NL428MJ low-income page](evidence/static-layout-t2203-nl428-third-page-pdfplumber-migration.json), and
-[NL(S2)MJ schedule](evidence/static-layout-t2203-nls2mj-pdfplumber-migration.json) evidence.
+[Part 2](evidence/static-layout-t2203-part2-pdfplumber-migration.json),
+[NL428MJ summary](evidence/static-layout-t2203-nl428-summary-pdfplumber-migration.json),
+[NL428MJ tax table](evidence/static-layout-t2203-nl428-tax-table-pdfplumber-migration.json),
+[NL428MJ continuation page](evidence/static-layout-t2203-nl428-second-page-pdfplumber-migration.json),
+[NL428MJ low-income page](evidence/static-layout-t2203-nl428-third-page-pdfplumber-migration.json),
+[NL(S2)MJ](evidence/static-layout-t2203-nls2mj-pdfplumber-migration.json), and
+[NL(S11)MJ](evidence/static-layout-t2203-nls11mj-pdfplumber-migration.json).
 Generic intake retains a legacy duck-typed PyMuPDF OCR seam; the locked
 dependency and many test imports remain. See [static discovery migration
 evidence](evidence/static-discovery-pdfium-migration.json).

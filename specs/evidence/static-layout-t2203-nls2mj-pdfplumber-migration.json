@@ -21,7 +21,7 @@
     "focused_bilingual_catalogue_rule_test": "2 passed"
   },
   "tradeoffs_and_limits": [
-    "Full-page label-substring validation was removed because PDFPlumber interleaves the multi-column French page. The localized schedule heading, row-marker locations, and cell vector geometry remain checked. The focused rule test verifies localized rule wording with PyMuPDF, so replacement-only text validation is outstanding.",
+    "PDFPlumber checks that the localized label words occur on the page without requiring exact page-wide order; row-marker positions and vector geometry bind mapped fields. Some token boundaries fuse during extraction, so this does not verify label word order or independently bind every phrase to its row. The bilingual fixture test still validates printed rules with PyMuPDF.",
     "No fill/readback roundtrip was run for these fields."
   ]
 }

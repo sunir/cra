@@ -21,7 +21,7 @@
     "focused_bilingual_catalogue_rule_test": "2 passed"
   },
   "tradeoffs_and_limits": [
-    "PDFPlumber page text interleaves the two printed columns; strict full-page label substring validation was removed for this extractor. The replacement checks the localized page heading, row-marker positions, and cell vector geometry. The existing bilingual fixture test verifies printed rule wording using PyMuPDF, so text validation entirely with the replacement backend remains open.",
+    "PDFPlumber checks that the localized label words occur on the page without requiring exact page-wide order; row-marker positions and vector geometry bind mapped fields. Some token boundaries fuse during extraction, so this does not verify label word order or independently bind every phrase to its row. The bilingual fixture test still validates printed rules with PyMuPDF.",
     "No fill/readback roundtrip was run for these cells.",
     "The broader catalogue test has an existing unrelated 0.1679-point bbox failure at the line 59200 label assertion (tests/test_t1_t2203_printed_inventory.py:7213)."
   ]

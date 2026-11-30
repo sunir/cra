@@ -1,0 +1,27 @@
+{
+  "category": "P6",
+  "experiment": "Migrate T2203 Schedule NL(S11)MJ candidate extraction to PDFPlumber",
+  "fixtures": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "results": {
+    "english": {
+      "fields_old": 19,
+      "fields_new": 19,
+      "maximum_bbox_drift_points": 0.0,
+      "field_ids_and_descriptions_match": true
+    },
+    "french": {
+      "fields_old": 19,
+      "fields_new": 19,
+      "maximum_bbox_drift_points": 0.0,
+      "field_ids_and_descriptions_match": true
+    },
+    "focused_bilingual_catalogue_rule_test": "2 passed"
+  },
+  "tradeoffs_and_limits": [
+    "The multi-column page text is checked for all localized label words without requiring exact page-wide order. Row-marker positions and cell vector geometry bind the mapped fields. The test verifies printed wording and rules with PyMuPDF; replacement-only wording assertions remain open.",
+    "No fill/readback roundtrip was run for these fields."
+  ]
+}
