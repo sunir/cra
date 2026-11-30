@@ -151,5 +151,17 @@
     "max_alias_bbox_drift_points": 0.16786218261711383,
     "roundtrip_result": "2 passed, 327 deselected in 87.76s",
     "coverage": "Bilingual full-package ingest, fill, and embedded-text readback of territorial optional rows."
+  },
+  "central_line_58600": {
+    "languages": [
+      "en",
+      "fr"
+    ],
+    "candidate_fields_per_language": 2,
+    "field_ids_equal_to_pymupdf_baseline": true,
+    "descriptions_equal_to_pymupdf_baseline": true,
+    "max_bbox_or_label_bbox_drift_points": 0.16781640624998317,
+    "roundtrip_result": "2 passed, 327 deselected in 92.85s",
+    "coverage": "Bilingual full-package ingest, fill, and embedded-text readback of central Part 3 rows."
   }
 }

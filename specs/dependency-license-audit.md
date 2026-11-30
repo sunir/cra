@@ -318,3 +318,7 @@ also moved to PDFPlumber. Both languages preserve the NT/NU aliases 56760
 and 56770 across 13 candidate fields per language; maximum alias-bbox drift
 is 0.168 points. The bilingual optional-row package roundtrip passed 2/2
 after the alias-check port.
+The separate central line-58600 extractor now uses PDFPlumber as well. Its
+four bilingual candidate fields preserve IDs and descriptions exactly, with
+0.168-point maximum cell/label bbox drift; central package fill/readback
+passed 2/2.

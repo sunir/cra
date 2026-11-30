@@ -43,6 +43,7 @@ from .static_layout_pdfplumber import _extract_t2203_ns428mj_dividend_destinatio
 from .static_layout_pdfplumber import _extract_t2203_bc428mj_donations_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_three_column_table_pdfplumber
 from .static_layout_pdfplumber import _attach_t2203_territorial_optional_aliases_pdfplumber
+from .static_layout_pdfplumber import _extract_t2203_central_58600_pdfplumber
 
 
 def extract_t2203_part1_candidates(
@@ -16149,57 +16150,8 @@ def extract_t2203_central_58185_candidate(
 def extract_t2203_central_58600_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
 ) -> list[dict[str, Any]]:
-    """Map the NB and MB line-58600 cells on the central Part 3 page."""
-    if language not in {"en", "fr"}:
-        raise ValueError("T2203 central line 58600 extraction requires an official language")
-    jurisdictions = ((7,"NB","New Brunswick" if language=="en" else "Nouveau-Brunswick",326.75,396.5,378.),
-                    (9,"MB","Manitoba",518.75,588.5,570.))
-    label = ("NB and MB: Total provincial amounts designated to you by a student"
-             if language=="en" else
-             "NB et MB : Total des montants provinciaux désignés à vous par un étudiant")
-    with pymupdf.open(stream=pdf_bytes,filetype="pdf") as doc:
-        if len(doc)<=6: raise ValueError("T2203 central Part 3 page is missing")
-        page=doc[6]; text=" ".join(page.get_text("text").split())
-        if label.casefold() not in text.casefold(): raise ValueError("T2203 line 58600 localized description is missing")
-        anchors=[w for w in page.get_text("words") if w[4]=="58600" and 250<w[0]<300]
-        if len(anchors)!=1: raise ValueError("T2203 central line 58600 marker is not unique")
-        marker=anchors[0]; center=(marker[1]+marker[3])/2
-        top,bottom=(438.,462.) if language=="en" else (474.,498.)
-        if abs(center-456.)<2 and language=="en": top,bottom=438.,462.
-        if abs(center-492.)<2 and language=="fr": top,bottom=474.,498.
-        horizontal=[]; vertical=[]
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0]=="l":
-                    a,b=item[1],item[2]
-                    if abs(a.y-b.y)<.1: horizontal.append((float(a.y),*sorted((float(a.x),float(b.x)))))
-                    elif abs(a.x-b.x)<.1: vertical.append((float(a.x),*sorted((float(a.y),float(b.y)))))
-                elif item[0]=="re":
-                    r=item[1]
-                    horizontal.extend(((float(r.y0),float(r.x0),float(r.x1)),(float(r.y1),float(r.x0),float(r.x1))))
-                    vertical.extend(((float(r.x0),float(r.y0),float(r.y1)),(float(r.x1),float(r.y0),float(r.y1))))
-        fields=[]
-        for column,code,name,left,right,divider in jurisdictions:
-            cell_left,cell_right=left+12.,right
-            if not any(abs(x-divider)<.6 and y0<=center<=y1 for x,y0,y1 in vertical):
-                raise ValueError(f"T2203 line 58600 {code} cents divider is missing")
-            if not any(abs(y-bottom)<.6 and x0<=cell_left+.5 and x1>=cell_right-.5
-                       for y,x0,x1 in horizontal):
-                raise ValueError(f"T2203 line 58600 {code} lower rule is missing")
-            fields.append({"field_id":f"T2203:{edition_id}:line_column:58600.{column}:0:decimal",
-                "identifier_kind":"line_column","printed_identifier":"58600","occurrence":0,
-                "value_type":"decimal","description":(
-                    f"Part 3, line 58600: {label}. Jurisdiction: {name} ({code})." if language=="en" else
-                    f"Partie 3, ligne 58600 : {label}. Administration : {name} ({code})."),
-                "page_index":6,"bbox":[cell_left+.5,top+.5,cell_right-.5,bottom-.5],
-                "label_bbox":list(map(float,marker[:4])),"coordinate_space":"pymupdf_page_top_left_points",
-                "extraction_method":"t2203-part3-central-58600-v1","status":"geometry_candidate_review_required",
-                "decimal_divider_x":divider,"evidence":{"source_row_label":label,"jurisdiction_code":code,
-                    "jurisdiction":name,"row_top_rule_y":top,"row_bottom_rule_y":bottom,
-                    "cell_border_x":[cell_left,cell_right],"decimal_divider_x":divider,"source_page_index":6,
-                    "printed_box_number":"59350" if code=="NB" else "56900"}})
-        return fields
-
+    """Use PDFPlumber to map the two central Part 3 line-58600 cells."""
+    return _extract_t2203_central_58600_pdfplumber(pdf_bytes, edition_id, language)
 
 def extract_t2203_central_58200_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
