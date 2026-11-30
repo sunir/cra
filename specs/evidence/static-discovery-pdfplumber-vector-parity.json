@@ -1,0 +1,37 @@
+{
+  "experiment_id": "static-discovery-pdfplumber-vector-parity-20261130",
+  "project": "cra",
+  "category": "P6",
+  "hypothesis": "PDFPlumber page.rects/page.lines can replace PyMuPDF drawing paths for the vector-cell stage of generic static discovery without changing T2203 box geometry.",
+  "implementation": "Static discovery's vector-cell algorithm now accepts PDFPlumber pages and normalizes rect/line items into top-left point geometry. The production discovery entry point still uses PyMuPDF pending text/raster/image path migration.",
+  "comparison": "For every page of each bilingual 2025 T2203, compare PyMuPDF branch cells to PDFPlumber branch cells with the same boundary status and maximum absolute coordinate error <= 0.5 pt.",
+  "environment": {
+    "pdfplumber": "0.11.10",
+    "pymupdf": "1.28.2",
+    "pages_per_pdf": 106
+  },
+  "result": {
+    "english": {
+      "baseline_cells": 641,
+      "candidate_cells": 641,
+      "matched_within_0_5pt": 641,
+      "unmatched_baseline": 0,
+      "unmatched_candidate": 0,
+      "max_drift_points": 0.01
+    },
+    "french": {
+      "baseline_cells": 653,
+      "candidate_cells": 653,
+      "matched_within_0_5pt": 653,
+      "unmatched_baseline": 0,
+      "unmatched_candidate": 0,
+      "max_drift_points": 0.01
+    }
+  },
+  "limitations": [
+    "Comparison is against PyMuPDF output, not independent ground truth.",
+    "Only vector-cell geometry was compared; labels, exact identifier boxes, raster image placement, raster-cell detection, and fingerprint stability were not tested.",
+    "The production discover_static_layout entry point still uses PyMuPDF."
+  ],
+  "next_step": "Migrate static discovery page text, image rectangles, identifier localization, raster rendering, and structure fingerprint to PDFPlumber/PDFium, then rerun its focused unit and bilingual CRA suites."
+}
