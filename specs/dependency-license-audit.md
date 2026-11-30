@@ -336,3 +336,11 @@ full-package ingest, fill, and embedded-text readback passed 2/2. The table
 path also validates plus markers, cell height, cents dividers, and lower
 rules. See [western table migration
 evidence](evidence/static-layout-t2203-western-table-pdfplumber-migration.json).
+The western Part 3 calculation block on page 10 now uses PDFPlumber. Across
+the two languages, all 34 field IDs/descriptions and all 18 written rules
+match the PyMuPDF baseline; maximum cell/label bbox drift is 0.168 points.
+Both end-to-end package fill/readback cases passed. PDFPlumber exposes
+coincident overlapping strokes for a BC total border, so the extractor
+collapses matching rule coordinates while retaining row, divider, and
+printed-rate checks. See [western credit-block
+evidence](evidence/static-layout-t2203-western-credit-pdfplumber-migration.json).
