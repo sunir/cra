@@ -1,0 +1,28 @@
+{
+  "category": "P6",
+  "experiment": "Migrate T2203 NL428MJ continuation-page candidate extraction to PDFPlumber",
+  "fixtures": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "results": {
+    "english": {
+      "fields_old": 21,
+      "fields_new": 21,
+      "maximum_bbox_drift_points": 0.0,
+      "field_ids_and_descriptions_match": true
+    },
+    "french": {
+      "fields_old": 21,
+      "fields_new": 21,
+      "maximum_bbox_drift_points": 0.0,
+      "field_ids_and_descriptions_match": true
+    },
+    "bilingual_nl428_source_rule_test": "2 passed, including continuation-page field/rule assertions"
+  },
+  "limitations": [
+    "No fill/readback roundtrip was run for these 21 continuation-page fields.",
+    "The broader 106-page catalogue test remains red at an unrelated line 59200 label_bbox assertion: PDFium/PDFPlumber geometry gives y=76.9559..86.9559 while the stored reference expects y=76.788..86.788 (0.1679 pt shift).",
+    "This migration does not remove PyMuPDF from the rest of static_layout or the project dependency lock."
+  ]
+}
