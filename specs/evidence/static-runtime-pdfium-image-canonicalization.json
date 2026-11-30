@@ -1,0 +1,34 @@
+{
+  "experiment_id": "static-runtime-pdfium-image-canonicalization-20261130",
+  "project": "cra",
+  "category": "P6",
+  "hypothesis": "PDFium can replace PyMuPDF for static OCR source image placement detection and canonical page construction without changing page transforms or OCR read results on the bilingual T2203 scan cases.",
+  "implementation": {
+    "image_geometry": "PDFium page image objects, get_bounds(), and get_matrix(), converted from bottom-left PDF coordinates to the CRA top-left point space",
+    "image_pixels": "PDFium PdfImage.get_bitmap(render=False), normalized to RGB",
+    "canonical_page": "ReportLab single-page image canvas at catalog page dimensions, reopened by PDFium for OCR",
+    "static_runtime_pymupdf_import": false
+  },
+  "measured_transform_parity": {
+    "full_page_raster": "Old and new both scale 1.0 x 1.0, offset 0 x 0, identity matrix",
+    "translated_scaled_raster": "Old and new both scale approximately 0.97 x 0.95 and offset 10 x 12 pt",
+    "quarter_turned_raster": "Old and new both emit matrix [0, 0.772727, 0, -1.294118, 0, 792] and scales approximately 1.294118 x 0.772727"
+  },
+  "regression_command": "UV_PROJECT_ENVIRONMENT=/tmp/cra-pdf-audit-311 uv run --project . --locked --extra test pytest -q tests/test_t1_t2203_printed_inventory.py::test_t2203_ocr_reads_a_rasterized_mapped_page tests/test_t1_t2203_printed_inventory.py::test_t2203_ocr_registers_shifted_page_content",
+  "result": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 295.37,
+    "languages": ["en", "fr"],
+    "values": ["1234.24", "24", "12.50"],
+    "shift_registration": "Injected +6/+4 pt shift recovered within 2 pt; larger-than-bound shift was rejected"
+  },
+  "tradeoffs_and_limits": [
+    "Evidence covers one T2203 edition and its full-page image fixtures, not a corpus of CRA scans.",
+    "PDFium get_bitmap(render=False) can omit separately stored alpha masks; no alpha-mask fixture was tested.",
+    "Static discovery and specialized static layout still import PyMuPDF; generic intake still has a duck-typed legacy PyMuPDF OCR path.",
+    "PyMuPDF remains in project dependencies and test imports."
+  ],
+  "next_step": "Migrate static discovery and specialized static layout with extractor-specific parity suites; remove the generic legacy OCR seam, then remove PyMuPDF from project dependencies/tests and rerun repository-wide checks."
+}
