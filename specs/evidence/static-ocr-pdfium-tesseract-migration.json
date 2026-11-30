@@ -1,0 +1,41 @@
+{
+  "experiment_id": "static-ocr-pdfium-tesseract-migration-20261130",
+  "project": "cra",
+  "category": "P6",
+  "hypothesis": "PDFium rendering with Tesseract TSV and high-resolution mapped-region crops can replace PyMuPDF's built-in OCR for static field reads while preserving bilingual T2203 values and scan registration.",
+  "command": "UV_PROJECT_ENVIRONMENT=/tmp/cra-pdf-audit-311 uv run --project . --locked --extra test pytest -q tests/test_t1_t2203_printed_inventory.py::test_t2203_ocr_reads_a_rasterized_mapped_page",
+  "environment": {
+    "tesseract": "5.3.4",
+    "languages": ["eng", "fra"],
+    "pypdfium2": "5.13.0",
+    "pymupdf": "1.28.2"
+  },
+  "implementation": {
+    "full_page_ocr": "PDFium render at 300 DPI with Tesseract TSV word boxes",
+    "anchor_fallback": "PDFium render at 600 DPI, crop exact mapped label plus 2 pt padding, Tesseract PSM 7",
+    "value_read": "PDFium render at 600 DPI, crop mapped cell (split decimal cells at their reviewed divider), Tesseract PSM 7; PSM 6 for text values",
+    "pymupdf_remaining": "Still opens source pages, identifies/extracts placed images, and builds canonical OCR pages; no PyMuPDF OCR API remains in the static OCR read path."
+  },
+  "result": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 168.45,
+    "languages": ["en", "fr"],
+    "raster_value_results_per_language": ["1234.24", "24", "12.50"],
+    "translated_scaled_scan": "selected values preserved; scale 0.97 x 0.95 and offset 10 x 12 pt recovered",
+    "quarter_turned_scan": "selected values preserved and mapped coordinate evidence passed",
+    "french_small_anchor": "mapped 59200 recovered by high-resolution crop after full-page OCR missed it"
+  },
+  "quality_comparison": {
+    "previous_engine_baseline": "1/2 languages passed; French page-4 anchor was not found by full-page OCR",
+    "replacement_path": "2/2 languages passed with all tested values and transform assertions",
+    "limitations": [
+      "One T2203 integration fixture only; this does not establish OCR accuracy across CRA forms.",
+      "OCR confidence remains null in the public result evidence.",
+      "Text OCR at 600 DPI/PSM 6 or 7 has not been validated for multi-line free-text boxes.",
+      "PyMuPDF remains for source image geometry and canonical page construction, and elsewhere in static discovery/layout."
+    ]
+  },
+  "next_step": "Migrate source image extraction/canonical OCR page construction to a permissive PDFium/pypdf implementation, then run the same test and remove the remaining static_runtime PyMuPDF import only after geometry parity is demonstrated."
+}
