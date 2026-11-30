@@ -1,0 +1,28 @@
+{
+  "category": "P6",
+  "experiment": "Migrate the T2203 NL428MJ progressive-tax table extractor from PyMuPDF to PDFPlumber",
+  "fixtures": [
+    "data/sources/t1-inputs/t2203/en/t2203-fill-25e.pdf",
+    "data/sources/t1-inputs/t2203/fr/t2203-fill-25f.pdf"
+  ],
+  "results": {
+    "english": {
+      "fields_old": 32,
+      "fields_new": 32,
+      "maximum_bbox_drift_points": 0.0,
+      "field_ids_descriptions_and_dividers_match": true
+    },
+    "french": {
+      "fields_old": 32,
+      "fields_new": 32,
+      "maximum_bbox_drift_points": 0.0,
+      "field_ids_descriptions_and_dividers_match": true
+    },
+    "localized_rule_test": "2 passed; exact source-language rule text preserved"
+  },
+  "limitations": [
+    "This extractor-specific comparison does not establish whole-catalogue parity.",
+    "No fill/readback roundtrip was run specifically for these 32 tax-table cells.",
+    "Other specialized extractors and the required PyMuPDF dependency remain."
+  ]
+}
