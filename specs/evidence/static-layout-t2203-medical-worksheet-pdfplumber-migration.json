@@ -1,0 +1,25 @@
+{
+  "experiment": "P6",
+  "title": "PDFPlumber migration for shared T2203 medical-expense worksheets",
+  "date": "2026-11-30",
+  "coverage": {
+    "jurisdictions": ["NL", "PE", "NS", "NB", "ON", "MB", "BC"],
+    "languages": ["en", "fr"],
+    "field_comparisons": 176,
+    "fields_per_case": {"ON": 10, "other_jurisdictions": 13}
+  },
+  "baseline": "Committed PyMuPDF extractor from git HEAD",
+  "replacement": "PDFPlumber 0.11.11; positioned words and vector edges",
+  "parity": {
+    "all_field_ids_equal": true,
+    "all_descriptions_equal": true,
+    "max_bbox_drift_points": 0.0
+  },
+  "roundtrip": {
+    "command": "UV_PROJECT_ENVIRONMENT=/tmp/cra-pdf-audit-311 uv run --project . --locked --extra test pytest -q tests/test_t1_t2203_printed_inventory.py -k nb428mj_page45_medical_pdfplumber_ingest_fill_readback",
+    "result": "2 passed, 323 deselected in 122.49s",
+    "coverage": "New Brunswick English/French full-package SQLite ingest, all 13 mapped fields and 15 written rules, fill, and embedded-text readback."
+  },
+  "label_validation_tradeoff": "Localized section headings are checked as unordered token coverage; positioned amount markers and vector cell geometry locate each field. This enforces less phrase order than the old PyMuPDF substring check.",
+  "compatibility": "The shared medical worksheet extractor no longer calls PyMuPDF for any of its seven jurisdictions. Other T2203 extractors remain PyMuPDF-backed."
+}

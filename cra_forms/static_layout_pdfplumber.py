@@ -3487,3 +3487,91 @@ def _extract_t2203_nl428_disability_transfer_pdfplumber(
                     "cell_x":[x0,x1],"decimal_divider_x":divider}})
         if len(out)!=9: raise ValueError("T2203 line 58480 must yield nine writable cells")
         return out
+
+
+def _extract_t2203_nl428_medical_pdfplumber(
+    pdf_bytes: bytes, edition_id: str, language: str, *, jurisdiction: str = "NL",
+) -> list[dict[str, Any]]:
+    """Extract ME/FM and line-58729 worksheet cells for NL, PE, or NS."""
+    if language not in {"en","fr"}: raise ValueError("T2203 medical worksheet requires an official language")
+    if jurisdiction not in {"NL", "PE", "NS", "NB", "ON", "MB", "BC"}: raise ValueError("T2203 medical worksheet jurisdiction is unsupported")
+    page_index = {"NL": 20, "PE": 28, "NS": 36, "NB": 44, "ON": 53, "MB": 64, "BC": 86}[jurisdiction]
+    me_heading=(("Line ME – Allowable amount of medical expenses" if jurisdiction == "NL" else "Line ME – Allowable amount of medical expenses for self, spouse or common-law partner, and your dependent children born in 2008 or later") if language=="en" else
+                ("Ligne FM – Montant admissible des frais médicaux" if jurisdiction == "NL" else "Ligne FM – Montant admissible des frais médicaux pour vous-même, votre époux ou conjoint de fait et vos enfants à charge nés en 2008 ou après"))
+    dep_heading=("Line 58729 – Allowable amount of medical expenses for other dependants" if language=="en" else
+                 "Ligne 58729 – Montant admissible des frais médicaux pour d'autres personnes à charge")
+    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
+        if len(doc.pages)<=page_index: raise ValueError("T2203 medical worksheet page is missing")
+        page=doc.pages[page_index]; words=page.extract_words(x_tolerance=1.5,y_tolerance=3); text=" ".join(w["text"] for w in words)
+        if not _localized_label_tokens_present(([me_heading] if jurisdiction != "ON" else [])+[dep_heading],text):
+            raise ValueError("T2203 medical worksheet localized headings do not match")
+        h=[];v=[]
+        for edge in page.edges:
+            x0,x1=float(edge["x0"]),float(edge["x1"]); y0,y1=float(edge["top"]),float(edge["bottom"])
+            if abs(y0-y1)<.1:h.append((y0,*sorted((x0,x1))))
+            elif abs(x0-x1)<.1:v.append((x0,*sorted((y0,y1))))
+        # section, printed step, repeated column, x0/x1/divider, top/bottom, marker position.
+        specs=[]
+        if jurisdiction == "BC":
+            me_rows = (("1",522.,534.),("2",534.,546.),("3",546.,570.)) if language == "en" else (("1",558.,570.),("2",570.,582.),("3",582.,606.))
+        else:
+            me_rows = () if jurisdiction == "ON" else (("1",54.,66.),("2",66.,78.),("3",78.,102.)) if jurisdiction == "MB" and language == "en" else (("1",66.,78.),("2",78.,90.),("3",90.,114.)) if jurisdiction == "MB" else (("1",66.,78.),("2",78.,90.),("3",90.,114.)) if jurisdiction in {"NL", "NB"} and language == "en" else (("1",69.,81.),("2",81.,93.),("3",93.,117.)) if jurisdiction == "NB" else (("1",66.,78.),("2",78.,90.),("3",90.,114.)) if jurisdiction == "NL" else (("1",60.,72.),("2",72.,84.),("3",84.,108.)) if jurisdiction == "NS" and language == "fr" else (("1",63.,75.),("2",75.,87.),("3",87.,111.))
+        for step,top,bottom in me_rows:
+            specs.append(("ME",step,0,500.8,570.5,552.,top,bottom,576.))
+        col_specs=(((302.8,372.3,354.),(401.8,471.3,453.),(500.8,570.5,552.)) if jurisdiction == "NL" else
+                   ((290.8,372.5,354.),(389.8,471.5,453.),(488.8,570.5,552.)) if jurisdiction in {"NS", "ON"} else
+                   ((290.8,372.5,354.),(389.8,471.5,453.),(488.8,570.5,552.)) if jurisdiction in {"NB", "BC"} else
+                   ((290.8,372.5,354.),(389.8,471.5,453.),(488.8,570.5,552.)) if jurisdiction == "MB" else
+                   ((290.8,372.5,354.),(389.8,471.5,456. if language == "fr" else 453.),(488.8,570.5,552.)))
+        shift=0. if jurisdiction in {"ON", "MB", "BC"} else 12. if language=="fr" and jurisdiction == "NB" else 9. if language=="fr" and jurisdiction != "NS" else 0.
+        if jurisdiction == "BC":
+            dep_rows = (("1",642.,654.),("2",654.,678.),("3",678.,690.)) if language == "en" else (("1",678.,690.),("2",690.,714.),("3",714.,726.))
+        else:
+            dep_rows = (("1",165.,177.),("2",177.,201.),("3",201.,213.)) if jurisdiction == "MB" and language == "en" else (("1",183.,195.),("2",195.,228.),("3",228.,240.)) if jurisdiction == "MB" else (("1",81.,93.),("2",93.,117.),("3",117.,141.)) if jurisdiction == "ON" and language == "en" else (("1",93.,105.),("2",105.,138.),("3",138.,162.)) if jurisdiction == "ON" else (("1",177.,189.),("2",189.,213.),("3",213.,225.)) if jurisdiction == "NS" else (("1",186.,198.),("2",198.,222.),("3",222.,234.)) if jurisdiction in {"NL", "NB"} else (("1",180.,192.),("2",192.,216.),("3",216.,228.))
+        if jurisdiction == "NS" and language == "fr": dep_rows = (("1",174.,186.),("2",198.,222.),("3",222.,234.))
+        for occ,(x0,x1,divider) in enumerate(col_specs):
+            for step,top,bottom in dep_rows:
+                row_shift=(3. if language == "fr" and jurisdiction == "NB" and step == "1" else
+                           shift if step in {"2","3"} else 0.)
+                cell_x0 = x0 + (12. if jurisdiction in {"PE", "NS", "NB", "ON", "MB", "BC"} and step in {"2", "3"} else 0.)
+                specs.append(("58729",step,occ,cell_x0,x1,divider,top+row_shift,bottom+row_shift,576.))
+        if jurisdiction == "BC":
+            total_top,total_bottom = (690.,714.) if language == "en" else (726.,750.)
+        else:
+            total_top,total_bottom = ((165.,189.) if language == "fr" else (144.,168.)) if jurisdiction == "ON" else ((237.,261.) if language == "fr" else (228.,252.)) if jurisdiction == "NS" else ((246.,270.) if language == "fr" else (234.,258.)) if jurisdiction == "NB" else ((237.,261.) if jurisdiction == "NL" else ((243.,267.) if language == "fr" else (216.,240.)) if jurisdiction == "MB" else ((228.,252.) if language == "en" else (237.,261.)))
+        if jurisdiction in {"NL"} and language == "fr": total_top += 9.; total_bottom += 9.
+        total_x0=488.75 if jurisdiction=="MB" else 500.8
+        specs.append(("58729","4",0,total_x0,570.5,552.,total_top,total_bottom,576.))
+        out=[]
+        for section,step,occ,x0,x1,divider,top,bottom,base_marker_x in specs:
+            marker_x=579.5 if language=="fr" and jurisdiction=="NL" else base_marker_x
+            if language=="fr" and jurisdiction=="NL" and section=="ME": marker_x=579.5
+            marker_y=bottom-9
+            if jurisdiction == "PE":
+                    if section == "ME":
+                        marker_y = top + (15. if step == "3" and language == "fr" else 12. if step == "3" else 3.)
+                    else:
+                        marker_y = top + (3. if step in {"1", "3"} else 15. if step == "2" else 12. if language == "en" else 15.)
+            markers=[w for w in words if w["text"]==step and abs(w["x0"]-marker_x)<.8 and abs(w["top"]-marker_y)<.8]
+            if len(markers)!=1: raise ValueError(f"T2203 medical line {section} step {step} column {occ+1} marker is not unique")
+            covered=x0
+            for left,right in sorted((l,r) for y,l,r in h if abs(y-bottom)<.2 and r>=x0-.7 and l<=x1+.7):
+                if left>covered+.8:break
+                covered=max(covered,right)
+            if covered<x1-.7 or not any(abs(x-divider)<.2 and y0-.2<=top and y1+1.2>=bottom for x,y0,y1 in v):
+                raise ValueError(f"T2203 medical line {section} step {step} column {occ+1} geometry is missing")
+            text_desc=("Allowable Ontario medical expenses" if language=="en" and jurisdiction=="ON" else
+                       "Frais médicaux admissibles de l'Ontario" if language=="fr" and jurisdiction=="ON" else
+                       "Allowable medical expenses" if language=="en" else "Frais médicaux admissibles")
+            printed="ME/FM" if section=="ME" else "58729"
+            out.append({"field_id":f"T2203:{edition_id}:{jurisdiction.lower()}428mj-medical:{section}:step:{step}:{occ}:decimal",
+                "identifier_kind":"worksheet_step","printed_identifier":step,"section_id":section,
+                "occurrence":occ,"value_type":"decimal","description":f"{jurisdiction}428MJ medical worksheet line {printed}, step {step}, column {occ+1}: {text_desc}.",
+                "page_index":page_index,"bbox":[x0+.5,top+.5,x1-.5,bottom-.5],"label_bbox":[float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
+                "coordinate_space":"pymupdf_page_top_left_points","extraction_method":f"t2203-{jurisdiction.lower()}428mj-medical-page{page_index+1}-v1",
+                "status":"geometry_candidate_review_required","decimal_divider_x":divider,
+                "evidence":{"section_line":printed,"worksheet_step":step,"occurrence":occ,
+                    "localized_heading":me_heading if section=="ME" else dep_heading,
+                    "cell_rule_y":bottom,"cell_x":[x0,x1],"decimal_divider_x":divider}})
+        if len(out)!=(10 if jurisdiction=="ON" else 13): raise ValueError("T2203 medical worksheets yielded an unexpected cell count")
+        return out
