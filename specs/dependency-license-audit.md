@@ -447,3 +447,8 @@ well. Both bilingual field IDs and descriptions are unchanged, with maximum
 bbox drift of 0.152 points; the page 73 package ingest/fill/readback test
 passed 2/2 with this destination in the rule graph. See [page 66 migration
 evidence](evidence/static-layout-t2203-sk428mj-page66-dividend-pdfplumber-migration.json).
+The Alberta Part 4 carry-forward inputs on page 74 also moved to PDFPlumber.
+All six bilingual field IDs and descriptions are exact; maximum bbox drift is
+0.152 points. The page 75 bilingual package ingest/fill/readback test passed
+2/2 with all 17 written rules per language preserved. See [Alberta carry-forward
+migration evidence](evidence/static-layout-t2203-ab428mj-prior-page-pdfplumber-migration.json).

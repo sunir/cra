@@ -6817,3 +6817,87 @@ def _extract_t2203_sk428mj_page66_dividend_pdfplumber(
             "evidence": {"form_section": "SK428MJ Part 4", "printed_line": "15",
                 "localized_instruction": heading, "cell_bounds": [x0, top, x1, bottom],
                 "decimal_divider_x": divider}}]
+
+
+def _extract_t2203_ab428mj_prior_page_pdfplumber(
+    pdf_bytes: bytes, edition_id: str, language: str,
+) -> list[dict[str, Any]]:
+    """Map Alberta dividend, allocation, and carry-forward cells on page 74."""
+    if language not in {"en", "fr"}:
+        raise ValueError("T2203 Alberta carry-forward extraction requires an official language")
+    en = language == "en"
+    labels = (
+        "Residents of Alberta only: Alberta dividend tax credit (use Worksheet AB428MJ)"
+        if en else "Résidents de l'Alberta seulement : Crédit d'impôt de l'Alberta pour dividendes (utilisez la feuille de travail AB428MJ)",
+        "Percentage of income allocated to AB in Part 1 of your Form T2203"
+        if en else "Pourcentage du revenu alloué à AB dans la partie 1 de votre formulaire T2203",
+        "Line 25 multiplied by the percentage from line 26"
+        if en else "Ligne 25 multipliée par le pourcentage de la ligne 26",
+    )
+    specs = (
+        ("20", "decimal", 392.8, 462.5, 444., 522., 534., 468., 525.1, labels[0]),
+        ("26", "percentage", 500.8, 559., None, 618., 630., 576., 621., labels[1]),
+        ("27", "decimal", 500.8, 570.5, None, 630., 642., 576., 633., labels[2]),
+    )
+    shift = 0. if en else 12.
+    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
+        if len(doc.pages) <= 73:
+            raise ValueError("T2203 Alberta Part 4 page 74 is missing")
+        page = doc.pages[73]
+        words = page.extract_words(x_tolerance=1.5, y_tolerance=3)
+        text = " ".join(word["text"] for word in words)
+        if not _localized_label_tokens_present(list(labels), text):
+            raise ValueError("T2203 Alberta carry-forward labels do not match the selected language")
+        horizontal: list[tuple[float, float, float]] = []
+        vertical: list[tuple[float, float, float]] = []
+
+        def add_segment(x0: float, y0: float, x1: float, y1: float) -> None:
+            if abs(y0 - y1) < .1:
+                horizontal.append((float(y0), *sorted((float(x0), float(x1)))))
+            elif abs(x0 - x1) < .1:
+                vertical.append((float(x0), *sorted((float(y0), float(y1)))))
+
+        for line in page.lines:
+            add_segment(line["x0"], line["top"], line["x1"], line["bottom"])
+        for rect in page.rects:
+            x0, y0, x1, y1 = (float(rect[key]) for key in ("x0", "top", "x1", "bottom"))
+            for segment in ((x0, y0, x1, y0), (x1, y0, x1, y1),
+                            (x1, y1, x0, y1), (x0, y1, x0, y0)):
+                add_segment(*segment)
+        for curve in page.curves:
+            points = [(float(x), float(y)) for x, y in curve.get("pts", [])]
+            for (x0, y0), (x1, y1) in zip(points, points[1:]):
+                add_segment(x0, y0, x1, y1)
+        candidates = []
+        for line, value_type, x0, x1, divider, base_top, base_bottom, marker_x, base_marker_y, label in specs:
+            top, bottom, marker_y = base_top + shift, base_bottom + shift, base_marker_y + shift
+            markers = [word for word in words if word["text"] == line
+                       and abs(word["x0"] - marker_x) < .8 and abs(word["top"] - marker_y) < .8]
+            if len(markers) != 1:
+                raise ValueError(f"T2203 Alberta carry-forward line {line} marker is not unique")
+            covered = x0
+            for left, right in sorted((left, right) for y, left, right in horizontal
+                                      if abs(y - bottom) < .25 and right >= x0 - .8 and left <= x1 + .8):
+                if left > covered + .9:
+                    break
+                covered = max(covered, right)
+            if covered < x1 - .8:
+                raise ValueError(f"T2203 Alberta carry-forward line {line} cell boundary is missing")
+            if divider is not None and not any(abs(x - divider) < .3 and y0 - .3 <= top and y1 + .3 >= bottom
+                                               for x, y0, y1 in vertical):
+                raise ValueError(f"T2203 Alberta carry-forward line {line} cents divider is missing")
+            candidates.append({
+                "field_id": f"T2203:{edition_id}:ab428mj:part4:line:{line}:0:{value_type}",
+                "identifier_kind": "line", "printed_identifier": line,
+                "section_id": f"AB428MJ-line{line}", "occurrence": 0,
+                "value_type": value_type, "description": label, "page_index": 73,
+                "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
+                "label_bbox": [float(markers[0][key]) for key in ("x0", "top", "x1", "bottom")],
+                "coordinate_space": "pymupdf_page_top_left_points", "decimal_divider_x": divider,
+                "extraction_method": "t2203-ab428mj-carryforward-v1",
+                "status": "geometry_candidate_review_required",
+                "evidence": {"form_section": "AB428MJ Part 4", "printed_line_or_step": line,
+                    "localized_source_text": label, "cell_bounds": [x0, top, x1, bottom],
+                    "decimal_divider_x": divider, "printed_operators_excluded": True},
+            })
+        return candidates

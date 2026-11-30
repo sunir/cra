@@ -65,6 +65,7 @@ from .static_layout_pdfplumber import _extract_t2203_sk428mj_page72_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_sk428mj_page73_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_sks11mj_page69_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_sk428mj_page66_dividend_pdfplumber
+from .static_layout_pdfplumber import _extract_t2203_ab428mj_prior_page_pdfplumber
 
 
 def extract_t2203_part1_candidates(
@@ -2801,85 +2802,7 @@ def extract_t2203_ab428mj_prior_page_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
 ) -> list[dict[str, Any]]:
     """Map the three Alberta carry-forward cells consumed by page 75."""
-    if language not in {"en", "fr"}:
-        raise ValueError("T2203 Alberta carry-forward extraction requires an official language")
-    en = language == "en"
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        if len(document) <= 73:
-            raise ValueError("T2203 Alberta Part 4 page 74 is missing")
-        page = document[73]
-        text = " ".join(page.get_text("text").split())
-        labels = (
-            "Residents of Alberta only: Alberta dividend tax credit (use Worksheet AB428MJ)"
-            if en else "Résidents de l'Alberta seulement : Crédit d'impôt de l'Alberta pour dividendes (utilisez la feuille de travail AB428MJ)",
-            "Percentage of income allocated to AB in Part 1 of your Form T2203"
-            if en else "Pourcentage du revenu alloué à AB dans la partie 1 de votre formulaire T2203",
-            "Line 25 multiplied by the percentage from line 26"
-            if en else "Ligne 25 multipliée par le pourcentage de la ligne 26",
-        )
-        if not all(label.casefold() in text.casefold() for label in labels):
-            raise ValueError("T2203 Alberta carry-forward labels do not match the selected language")
-        specs = (
-            ("20", 0, "decimal", 392.8, 462.5, 444., 522., 534., 468., 525.1, labels[0]),
-            # The printed percent sign is at x≈562; keep it outside the writable value region.
-            ("26", 0, "percentage", 500.8, 559., None, 618., 630., 576., 621., labels[1]),
-            ("27", 0, "decimal", 500.8, 570.5, None, 630., 642., 576., 633., labels[2]),
-        )
-        shift = 0. if en else 12.
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "re":
-                    rect = item[1]
-                    horizontal.extend(((float(rect.y0), float(rect.x0), float(rect.x1)),
-                                       (float(rect.y1), float(rect.x0), float(rect.x1))))
-                    vertical.extend(((float(rect.x0), float(rect.y0), float(rect.y1)),
-                                     (float(rect.x1), float(rect.y0), float(rect.y1))))
-                elif item[0] == "l":
-                    a, b = item[1:3]
-                    if abs(a.y - b.y) < .1:
-                        horizontal.append((float(a.y), *sorted((float(a.x), float(b.x)))))
-                    elif abs(a.x - b.x) < .1:
-                        vertical.append((float(a.x), *sorted((float(a.y), float(b.y)))))
-        words = page.get_text("words")
-        candidates = []
-        for line, occurrence, value_type, x0, x1, divider, base_top, base_bottom, marker_x, base_marker_y, label in specs:
-            top, bottom, marker_y = base_top + shift, base_bottom + shift, base_marker_y + shift
-            matches = [word for word in words if word[4] == line
-                       and abs(word[0] - marker_x) < .8 and abs(word[1] - marker_y) < .8]
-            if len(matches) != 1:
-                raise ValueError(f"T2203 Alberta carry-forward line {line} marker is not unique")
-            marker = matches[0]
-            covered = x0
-            for left, right in sorted((left, right) for y, left, right in horizontal
-                                      if abs(y - bottom) < .25 and right >= x0 - .8 and left <= x1 + .8):
-                if left > covered + .9:
-                    break
-                covered = max(covered, right)
-            if covered < x1 - .8:
-                raise ValueError(f"T2203 Alberta carry-forward line {line} cell boundary is missing")
-            if divider is not None and not any(abs(x - divider) < .3 and y0 - .3 <= top and y1 + .3 >= bottom
-                                               for x, y0, y1 in vertical):
-                raise ValueError(f"T2203 Alberta carry-forward line {line} cents divider is missing")
-            candidates.append({
-                "field_id": f"T2203:{edition_id}:ab428mj:part4:line:{line}:{occurrence}:{value_type}",
-                "identifier_kind": "line", "printed_identifier": line,
-                "section_id": f"AB428MJ-line{line}", "occurrence": occurrence,
-                "value_type": value_type, "description": label,
-                "page_index": 73,
-                "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
-                "label_bbox": list(map(float, marker[:4])),
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "decimal_divider_x": divider,
-                "extraction_method": "t2203-ab428mj-carryforward-v1",
-                "status": "geometry_candidate_review_required",
-                "evidence": {"form_section": "AB428MJ Part 4", "printed_line_or_step": line,
-                             "localized_source_text": label, "cell_bounds": [x0, top, x1, bottom],
-                             "decimal_divider_x": divider, "printed_operators_excluded": True},
-            })
-        return candidates
-
+    return _extract_t2203_ab428mj_prior_page_pdfplumber(pdf_bytes, edition_id, language)
 
 def extract_t2203_ab428mj_page75_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,

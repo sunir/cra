@@ -1,0 +1,15 @@
+{
+  "experiment": "cra P6",
+  "hypothesis": "The Alberta Part 4 carry-forward cells on page 74 can use PDFPlumber without changing field mapping, geometry, or page 75 fill behavior.",
+  "result": {
+    "languages": ["en", "fr"],
+    "field_count": 6,
+    "field_ids_exact": true,
+    "descriptions_exact": true,
+    "maximum_bbox_or_label_bbox_drift_points": 0.152,
+    "bilingual_page75_package_ingest_fill_and_readback_tests": "2 passed",
+    "written_rules_per_language": 17
+  },
+  "tradeoff": "No mapping or rules change observed. Maximum bbox drift is 0.152 points.",
+  "date": "2026-11-30"
+}
