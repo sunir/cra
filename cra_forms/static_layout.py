@@ -41,6 +41,7 @@ from .static_layout_pdfplumber import _extract_t2203_nl428_medical_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_nl428_dividend_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_ns428mj_dividend_destination_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_bc428mj_donations_pdfplumber
+from .static_layout_pdfplumber import _extract_t2203_three_column_table_pdfplumber
 
 
 def extract_t2203_part1_candidates(
@@ -15938,110 +15939,13 @@ def _extract_t2203_three_column_table_candidates(
     require_plus_markers: bool = False,
     anchor_aliases: Mapping[str, str] | None = None,
 ) -> list[dict[str, Any]]:
-    """Extract a verified three-column amount grid from a printed Part 3 page."""
-    if language not in {"en", "fr"}:
-        raise ValueError("T2203 Part 3 table extraction requires an official language")
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        if len(document) <= page_index:
-            raise ValueError(f"T2203 {table_name} Part 3 page is missing")
-        page = document[page_index]
-        normalized = " ".join(page.get_text("text").split())
-        if section_marker not in normalized:
-            raise ValueError(f"T2203 {table_name} Part 3 heading does not match the selected language")
-        words = page.get_text("words")
-        vertical: list[tuple[float, float, float]] = []
-        horizontal: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] != "l":
-                    continue
-                start, end = item[1], item[2]
-                if abs(start.y - end.y) < 0.1:
-                    horizontal.append((float(start.y), *sorted((float(start.x), float(end.x)))))
-                elif abs(start.x - end.x) < 0.1:
-                    vertical.append((float(start.x), *sorted((float(start.y), float(end.y)))))
-
-        candidates: list[dict[str, Any]] = []
-        for code, expected_label in rows.items():
-            printed_code = (anchor_aliases or {}).get(code, code)
-            anchors = [word for word in words if word[4] == printed_code and word[0] > 250]
-            if len(anchors) != 1:
-                raise ValueError(f"T2203 {table_name} row code {code} is not unique")
-            label_bbox = [float(value) for value in anchors[0][:4]]
-            center_y = (label_bbox[1] + label_bbox[3]) / 2
-            first_divider = jurisdictions[0][5]
-            row_segments = [(y0, y1) for x, y0, y1 in vertical
-                            if abs(x - first_divider) < 0.6
-                            and y0 - 0.5 <= center_y <= y1 + 0.5]
-            if len(row_segments) != 1:
-                raise ValueError(f"T2203 {table_name} row {code} has no unique cell-height evidence")
-            top, bottom = row_segments[0]
-            max_height = 48.5 if table_name == "territorial" and code == "58360" else 36.5
-            if not 11.5 <= bottom - top <= max_height:
-                raise ValueError(f"T2203 {table_name} row {code} has unexpected height")
-            label_top = min(top, label_bbox[1] - 1)
-            label_bottom = max(bottom, label_bbox[3] + 1)
-            label = " ".join(page.get_textbox(pymupdf.Rect(24, label_top, 326.75, label_bottom)).split())
-            if expected_label.casefold() not in label.casefold():
-                raise ValueError(f"T2203 {table_name} row {code} description is not verified")
-            for column, jurisdiction_code, jurisdiction, left, right, divider in jurisdictions:
-                header_box = pymupdf.Rect(left - 20, 50, right, 78)
-                header = " ".join(page.get_textbox(header_box).split())
-                expected_jurisdiction = re.sub(r"-\s+", "-", jurisdiction).casefold()
-                actual_header = re.sub(r"-\s+", "-", header).casefold()
-                if expected_jurisdiction not in actual_header or f"({jurisdiction_code})" not in header:
-                    raise ValueError(f"T2203 {table_name} column {jurisdiction_code} heading is not verified")
-                cell_left = left + 12.0
-                dividers = [(y0, y1) for x, y0, y1 in vertical
-                            if abs(x - divider) < 0.6 and abs(y0 - top) < 0.6
-                            and abs(y1 - bottom) < 0.6]
-                if len(dividers) != 1:
-                    raise ValueError(f"T2203 {table_name} row {code} column {jurisdiction_code} lacks a cents divider")
-                if require_plus_markers:
-                    plus_markers = [word for word in words
-                                    if word[4] == "+" and left < word[0] < left + 13
-                                    and word[1] < bottom and word[3] > top]
-                    if len(plus_markers) != 1:
-                        raise ValueError(f"T2203 {table_name} row {code} column {jurisdiction_code} lacks a unique input marker")
-                if not any(abs(y - bottom) < 0.6 and x0 <= cell_left + 0.5
-                           and x1 >= right - 0.5 for y, x0, x1 in horizontal):
-                    raise ValueError(f"T2203 {table_name} row {code} column {jurisdiction_code} lacks a lower rule")
-                field_id = f"T2203:{edition_id}:line_column:{code}.{column}:0:decimal"
-                candidates.append({
-                    "field_id": field_id, "identifier_kind": "line_column",
-                    "printed_identifier": printed_code, "occurrence": 0, "value_type": "decimal",
-                    "description": (
-                        f"Part 3, line {code}: {label}. Jurisdiction: {jurisdiction} ({jurisdiction_code})."
-                        if language == "en" else
-                        f"Partie 3, ligne {code} : {label}. Administration : {jurisdiction} ({jurisdiction_code})."
-                    ),
-                    "page_index": page_index,
-                    "bbox": [cell_left + 0.5, top + 0.5, right - 0.5, bottom - 0.5],
-                    "label_bbox": label_bbox,
-                    "coordinate_space": "pymupdf_page_top_left_points",
-                    "extraction_method": extraction_method,
-                    "status": "geometry_candidate_review_required",
-                    "decimal_divider_x": divider,
-                    "evidence": {
-                        "source_row_label": label,
-                        "source_row_bbox": [24, top, 326.75, bottom],
-                        "row_code_bbox": label_bbox,
-                        "jurisdiction_code": jurisdiction_code,
-                        "jurisdiction": jurisdiction,
-                        "jurisdiction_heading": header,
-                        "jurisdiction_heading_bbox": list(header_box),
-                        "row_top_rule_y": top, "row_bottom_rule_y": bottom,
-                        "cell_border_x": [cell_left, right],
-                        "decimal_divider_x": divider, "source_page_index": page_index,
-                    },
-                })
-        expected_count = len(rows) * len(jurisdictions)
-        if len(candidates) != expected_count:
-            raise ValueError(
-                f"T2203 {table_name} extraction produced {len(candidates)} of {expected_count} expected cells"
-            )
-        return candidates
-
+    """Extract a verified three-column amount grid using PDFPlumber."""
+    return _extract_t2203_three_column_table_pdfplumber(
+        pdf_bytes, edition_id, language, page_index=page_index, table_name=table_name,
+        section_marker=section_marker, rows=rows, jurisdictions=jurisdictions,
+        extraction_method=extraction_method, require_plus_markers=require_plus_markers,
+        anchor_aliases=anchor_aliases,
+    )
 
 def extract_t2203_nb428mj_page43_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,

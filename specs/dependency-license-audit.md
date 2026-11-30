@@ -301,3 +301,15 @@ also failed to preserve geometry. See [raw-image raster evidence](evidence/stati
 and [matrix deskew evidence](evidence/pdfium-matrix-deskew-prototype.json). See [static OCR replacement
 evidence](evidence/static-ocr-pdfium-tesseract-transform-regression.json) and
 [PDFium image canonicalization evidence](evidence/static-runtime-pdfium-image-canonicalization.json).
+
+The shared T2203 central and territorial Part 3 table helper now uses
+PDFPlumber instead of PyMuPDF. Across English and French central rows,
+territorial rows, and optional rows, all 194 field IDs match the saved
+PyMuPDF baseline. Maximum combined cell/label bbox drift is 0.168 points;
+cell destinations remain within this bound. Six bilingual package ingest,
+fill, and embedded-text readback cases passed. Twelve line-58160 destination
+descriptions differ only in the ordering of a neighboring printed 56120
+marker; the field IDs and cell geometry are unchanged. The localized text
+checks use unordered token coverage, with vector boundaries and row markers
+binding the cells. See [central and territorial migration
+evidence](evidence/static-layout-t2203-central-territorial-pdfplumber-migration.json).

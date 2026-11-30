@@ -1,0 +1,142 @@
+{
+  "experiment": "P6",
+  "title": "PDFPlumber migration for shared T2203 central and territorial Part 3 tables",
+  "date": "2026-11-30",
+  "coverage": {
+    "languages": [
+      "en",
+      "fr"
+    ],
+    "extractors": [
+      "central Part 3",
+      "territorial Part 3",
+      "territorial optional rows"
+    ],
+    "candidate_comparisons": 194
+  },
+  "baseline": "Committed PyMuPDF extractors from git HEAD",
+  "replacement": "PDFPlumber 0.11.11 positioned words and vector edges",
+  "parity": {
+    "all_field_ids_equal": true,
+    "max_bbox_or_label_bbox_drift_points": 0.16787744140629002,
+    "groups": [
+      {
+        "language": "en",
+        "extractor": "central",
+        "fields": 39,
+        "ids_equal": true,
+        "description_differences": 3,
+        "max_bbox_drift_points": 0.16786218261711383
+      },
+      {
+        "language": "en",
+        "extractor": "territorial",
+        "fields": 45,
+        "ids_equal": true,
+        "description_differences": 3,
+        "max_bbox_drift_points": 0.16787744140629002
+      },
+      {
+        "language": "en",
+        "extractor": "territorial_optional",
+        "fields": 13,
+        "ids_equal": true,
+        "description_differences": 0,
+        "max_bbox_drift_points": 0.16786218261711383
+      },
+      {
+        "language": "fr",
+        "extractor": "central",
+        "fields": 39,
+        "ids_equal": true,
+        "description_differences": 3,
+        "max_bbox_drift_points": 0.16786218261711383
+      },
+      {
+        "language": "fr",
+        "extractor": "territorial",
+        "fields": 45,
+        "ids_equal": true,
+        "description_differences": 3,
+        "max_bbox_drift_points": 0.16787744140629002
+      },
+      {
+        "language": "fr",
+        "extractor": "territorial_optional",
+        "fields": 13,
+        "ids_equal": true,
+        "description_differences": 0,
+        "max_bbox_drift_points": 0.16786218261711383
+      }
+    ],
+    "description_differences": [
+      [
+        "en",
+        "central",
+        "T2203:T2203-2025-printed:line_column:58160.8:0:decimal"
+      ],
+      [
+        "en",
+        "central",
+        "T2203:T2203-2025-printed:line_column:58160.9:0:decimal"
+      ],
+      [
+        "en",
+        "central",
+        "T2203:T2203-2025-printed:line_column:58160.7:0:decimal"
+      ],
+      [
+        "en",
+        "territorial",
+        "T2203:T2203-2025-printed:line_column:58160.11:0:decimal"
+      ],
+      [
+        "en",
+        "territorial",
+        "T2203:T2203-2025-printed:line_column:58160.12:0:decimal"
+      ],
+      [
+        "en",
+        "territorial",
+        "T2203:T2203-2025-printed:line_column:58160.10:0:decimal"
+      ],
+      [
+        "fr",
+        "central",
+        "T2203:T2203-2025-printed:line_column:58160.8:0:decimal"
+      ],
+      [
+        "fr",
+        "central",
+        "T2203:T2203-2025-printed:line_column:58160.9:0:decimal"
+      ],
+      [
+        "fr",
+        "central",
+        "T2203:T2203-2025-printed:line_column:58160.7:0:decimal"
+      ],
+      [
+        "fr",
+        "territorial",
+        "T2203:T2203-2025-printed:line_column:58160.11:0:decimal"
+      ],
+      [
+        "fr",
+        "territorial",
+        "T2203:T2203-2025-printed:line_column:58160.12:0:decimal"
+      ],
+      [
+        "fr",
+        "territorial",
+        "T2203:T2203-2025-printed:line_column:58160.10:0:decimal"
+      ]
+    ]
+  },
+  "roundtrip": {
+    "command": "UV_PROJECT_ENVIRONMENT=/tmp/cra-pdf-audit-311 uv run --project . --locked --extra test pytest -q -x tests/test_t1_t2203_printed_inventory.py -k \"central_worksheet_rows_roundtrip or territorial_worksheet_rows_roundtrip or territorial_optional_rows_roundtrip\"",
+    "result": "6 passed, 323 deselected in 265.59s",
+    "coverage": "Bilingual full T2203 package SQLite ingest, central/territorial worksheets including all optional rows, fill, and embedded-text readback."
+  },
+  "label_validation_tradeoff": "Localized headings and row instructions are checked as unordered tokens; positioned row markers, cell dividers, and lower rules verify destinations. For line 58160 the source-description ordering differs in three destination descriptions per language because the previous-row box 56120 is encountered in PDFPlumber reading order. Maximum bbox drift is 0.168 pt, largely label geometry; no writable-cell drift exceeded this.",
+  "compatibility": "The shared helper now avoids PyMuPDF. Other specialized static-layout paths still import PyMuPDF."
+}
