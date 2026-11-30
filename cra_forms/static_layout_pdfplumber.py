@@ -373,6 +373,114 @@ def _extract_t2203_bc428mj_page83_political_pdfplumber(
         return out
 
 
+def _extract_t2203_nu428mj_page100_pdfplumber(
+    pdf_bytes: bytes, edition_id: str, language: str,
+) -> list[dict[str, Any]]:
+    """Map the Nunavut progressive-tax columns and line-9 result on page 100."""
+    if language not in {"en", "fr"}:
+        raise ValueError("T2203 NU428MJ page 100 requires en or fr")
+    en = language == "en"
+    heading = ("Part 4 – Nunavut Tax (multiple jurisdictions)" if en else
+               "Partie 4 – Impôt du Nunavut (administrations multiples)")
+    branches = (
+        ["Line 1 is $54,707 or less", "Line 1 is more than $54,707 but not more than $109,413",
+         "Line 1 is more than $109,413 but not more than $177,881", "Line 1 is more than $177,881"]
+        if en else
+        ["La ligne 1 est de 54 707 $ ou moins", "La ligne 1 est plus de 54 707 $ mais pas plus que 109 413 $",
+         "La ligne 1 est plus de 109 413 $ mais pas plus que 177 881 $", "La ligne 1 est plus de 177 881 $"])
+    line9_text = ("Nunavut tax on taxable income from line 8." if en else
+                  "Impôt du Nunavut sur le revenu imposable selon la ligne 8.")
+    columns = (
+        [(209.75, 291.51, 273.), (302.75, 384.51, 366.), (395.75, 477.51, 459.), (488.75, 570.51, 552.)]
+        if en else
+        [(218.75, 300.51, 282.), (308.75, 390.51, 372.), (398.75, 480.51, 462.), (488.75, 570.51, 552.)])
+    rows = {"2": (147., 159., 150.), "4": (171., 183., 174.),
+            "6": (195., 207., 198.), "8": (219., 231., 222.)}
+    descriptions = {
+        "2": "Amount from line 1" if en else "Montant de la ligne 1",
+        "4": "Line 2 minus line 3 (cannot be negative)" if en else "Ligne 2 moins ligne 3 (ne peut pas être négatif)",
+        "6": "Line 4 multiplied by the percentage from line 5" if en else "Ligne 4 multipliée par le pourcentage de la ligne 5",
+        "8": "Line 6 plus line 7" if en else "Ligne 6 plus ligne 7",
+    }
+    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
+        if len(document.pages) <= 99:
+            raise ValueError("T2203 NU428MJ page 100 is missing")
+        page = document.pages[99]
+        words = page.extract_words(x_tolerance=1.5, y_tolerance=3)
+        text = " ".join(word["text"] for word in words)
+        if (not _localized_label_tokens_present([heading, "NU428MJ", *branches, line9_text], text)):
+            raise ValueError("T2203 NU428MJ page-100 localized tax-table labels do not match")
+        horizontal: list[tuple[float, float, float]] = []
+        vertical: list[tuple[float, float, float]] = []
+
+        def add_segment(x0: float, y0: float, x1: float, y1: float) -> None:
+            if abs(y0 - y1) < .1:
+                horizontal.append((float(y0), *sorted((float(x0), float(x1)))))
+            elif abs(x0 - x1) < .1:
+                vertical.append((float(x0), *sorted((float(y0), float(y1)))))
+
+        for line in page.lines:
+            add_segment(line["x0"], line["top"], line["x1"], line["bottom"])
+        for rect in page.rects:
+            x0, y0, x1, y1 = (float(rect[key]) for key in ("x0", "top", "x1", "bottom"))
+            for segment in ((x0, y0, x1, y0), (x1, y0, x1, y1),
+                            (x1, y1, x0, y1), (x0, y1, x0, y0)):
+                add_segment(*segment)
+        for curve in page.curves:
+            points = [(float(x), float(y)) for x, y in curve.get("pts", [])]
+            for (x0, y0), (x1, y1) in zip(points, points[1:]):
+                add_segment(x0, y0, x1, y1)
+        out = []
+        for step, (top, bottom, marker_y) in rows.items():
+            for occurrence, (left, right, divider) in enumerate(columns):
+                x0 = left if step == "2" else left + 12.
+                markers = [word for word in words if word["text"] == step
+                           and abs(word["x0"] - 576.) < 1. and abs(word["top"] - marker_y) < 1.]
+                lower = any(abs(y - bottom) < .3 and start <= x0 + .8 and end >= right - .8
+                            for y, start, end in horizontal)
+                divided = any(abs(x - divider) < .3 and y0 <= top + .5 and y1 >= bottom - .5
+                              for x, y0, y1 in vertical)
+                if len(markers) != 1 or not lower or not divided:
+                    raise ValueError(f"T2203 NU428MJ line {step}, bracket {occurrence + 1} geometry is incomplete")
+                out.append({"field_id": f"T2203:{edition_id}:nu428mj-page100:tax-table:line:{step}:{occurrence}:decimal",
+                    "identifier_kind": "worksheet_step", "printed_identifier": step,
+                    "section_id": "NU428MJ-tax-table", "occurrence": occurrence, "value_type": "decimal",
+                    "description": f"NU428MJ Nunavut tax table, bracket {occurrence + 1}: {descriptions[step]}. {branches[occurrence]}.",
+                    "page_index": 99, "bbox": [x0 + .5, top + .5, right - .5, bottom - .5],
+                    "label_bbox": [float(markers[0][key]) for key in ("x0", "top", "x1", "bottom")],
+                    "coordinate_space": "pymupdf_page_top_left_points",
+                    "extraction_method": "t2203-nu428mj-page100-v1", "status": "geometry_candidate_review_required",
+                    "decimal_divider_x": divider, "evidence": {"localized_heading": heading,
+                        "localized_branch_heading": branches[occurrence], "localized_row_description": descriptions[step],
+                        "printed_step": step, "cell_x": [x0, right], "cell_y": [top, bottom],
+                        "decimal_divider_x": divider, "preprinted_constants_excluded": True,
+                        "printed_operators_excluded": True}})
+        line9 = (488.75, 570.51, 552., 237., 249.)
+        x0, right, divider, top, bottom = line9
+        marker = [word for word in words if word["text"] == "9"
+                  and abs(word["x0"] - 576.) < 1. and abs(word["top"] - 240.) < 1.]
+        lower = any(abs(y - bottom) < .3 and start <= x0 + .8 and end >= right - .8
+                    for y, start, end in horizontal)
+        divided = any(abs(x - divider) < .3 and y0 <= top + .5 and y1 >= bottom - .5
+                      for x, y0, y1 in vertical)
+        if len(marker) != 1 or not lower or not divided:
+            raise ValueError("T2203 NU428MJ line-9 result geometry is incomplete")
+        out.append({"field_id": f"T2203:{edition_id}:nu428mj-page100:line:9:0:decimal",
+            "identifier_kind": "line", "printed_identifier": "9", "section_id": "NU428MJ-Part4",
+            "occurrence": 0, "value_type": "decimal", "description": line9_text,
+            "page_index": 99, "bbox": [x0 + .5, top + .5, right - .5, bottom - .5],
+            "label_bbox": [float(marker[0][key]) for key in ("x0", "top", "x1", "bottom")],
+            "coordinate_space": "pymupdf_page_top_left_points",
+            "extraction_method": "t2203-nu428mj-page100-v1", "status": "geometry_candidate_review_required",
+            "decimal_divider_x": divider, "evidence": {"localized_heading": heading,
+                "localized_source_text": line9_text, "cell_x": [x0, right], "cell_y": [top, bottom],
+                "decimal_divider_x": divider, "preprinted_constants_excluded": True,
+                "printed_operators_excluded": True}})
+        if len(out) != 17 or len({item["field_id"] for item in out}) != 17:
+            raise ValueError(f"T2203 NU428MJ page 100 expected 17 writable cells, found {len(out)}")
+        return out
+
+
 def _attach_t2203_territorial_optional_aliases_pdfplumber(
     pdf_bytes: bytes, candidates: list[dict[str, Any]],
 ) -> list[dict[str, Any]]:

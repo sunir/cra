@@ -467,3 +467,8 @@ PDFPlumber. All six bilingual field IDs and descriptions match; maximum cell
 or label bbox drift is 0.152 points. The page 87–88 package roundtrip passed
 2/2 with both linked political rules preserved. See [BC political-summary
 migration evidence](evidence/static-layout-t2203-bc428mj-page83-political-pdfplumber-migration.json).
+The NU428MJ page 100 progressive-tax table also uses PDFPlumber now. All 34
+bilingual field IDs and descriptions match the PyMuPDF baseline with maximum
+bbox drift of 0.152 points. The page 100 bilingual package ingest/fill/
+readback test passed 2/2, preserving all 21 written rules per language. See
+[Nunavut page 100 migration evidence](evidence/static-layout-t2203-nu428mj-page100-pdfplumber-migration.json).
