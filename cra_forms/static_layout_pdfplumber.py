@@ -283,6 +283,113 @@ def _extract_t2203_nb428_low_income_pdfplumber(
         return found
 
 
+def _extract_t2203_nb428_tax_payable_pdfplumber(
+    pdf_bytes: bytes, edition_id: str, language: str,
+) -> list[dict[str, Any]]:
+    """Map NB428MJ Part 4 tax payable and spouse carryover cells."""
+    if language not in {"en", "fr"}:
+        raise ValueError("T2203 NB428MJ tax-payable extraction requires an official language")
+    labels = {
+        "en": {
+            "heading": "Unused low-income tax reduction that your spouse or common-law partner can claim",
+            "52": "Amount from line 51 of the previous page (line 20 if you were not a resident of New Brunswick)",
+            "53": "Amount from line 50 of the previous page", "54": "Amount from line 40 of the previous page",
+            "55": 'Unused amount Line 53 minus line 54 (if negative, enter "0")',
+            "56": "New Brunswick political contributions made in 2025",
+            "57": "New Brunswick political contribution tax credit (use Worksheet NB428MJ) (maximum $500)",
+            "58": 'Line 52 minus line 57 (if negative, enter "0")',
+            "59": "Labour-sponsored venture capital fund tax credit from NB-LSVC-1 certificate(s) (maximum $2,000)",
+            "60": 'Line 58 minus line 59 (if negative, enter "0")',
+            "61": "Small business investor tax credit (complete Form T1258) (maximum $125,000)",
+            "62": 'New Brunswick tax Line 60 minus line 61 (if negative, enter "0") Enter this amount on line 4 in Part 5 of your Form T2203.',
+        },
+        "fr": {
+            "heading": "Réduction d'impôt pour les personnes à faible revenu inutilisée que votre époux ou conjoint de fait peut demander",
+            "52": "Montant de la ligne 51 de la page précédente (ligne 20 si vous n'êtes pas résident du Nouveau-Brunswick).",
+            "53": "Montant de la ligne 50 de la page précédente", "54": "Montant de la ligne 40 de la page précédente",
+            "55": 'Montant inutilisé Ligne 53 moins ligne 54 (si négatif, inscrivez « 0 »)',
+            "56": "Contributions politiques du Nouveau-Brunswick versées en 2025",
+            "57": "Crédit d'impôt du Nouveau-Brunswick pour contributions politiques (utilisez la feuille de travail NB428MJ) (maximum 500 $)",
+            "58": 'Ligne 52 moins ligne 57 (si négatif, inscrivez « 0 »)',
+            "59": "Crédit d'impôt pour capital de risque de travailleurs selon le ou les certificats NB-LSVC-1 (maximum 2 000 $)",
+            "60": 'Ligne 58 moins ligne 59 (si négatif, inscrivez « 0 »)',
+            "61": "Crédit d'impôt pour les investisseurs dans les petites entreprises (remplissez le formulaire T1258) (maximum 125 000 $)",
+            "62": 'Impôt du Nouveau-Brunswick Ligne 60 moins ligne 61 (si négatif, inscrivez « 0 ») Inscrivez ce montant à la ligne 4 de la partie 5 de votre formulaire T2203.',
+        },
+    }[language]
+    rows = [
+        ("52",488.75,570.51,(39.,51.),(42.,54.),576.,(41.96,44.96),552.,False),
+        ("53",380.75,462.51,(84.,96.),(93.,105.),468.,(86.96,95.96),444.,False),
+        ("54",380.75,462.51,(96.,108.),(105.,117.),468.,(98.96,107.96),444.,True),
+        ("55",380.75,462.51,(108.,120.),(117.,129.),468.,(110.96,119.96),444.,True),
+        ("56",380.75,462.51,(135.,147.),(144.,156.),468.,(137.96,146.96),444.,False),
+        ("57",488.75,570.51,(147.,159.),(168.,180.),576.,(149.96,170.96),552.,True),
+        ("58",488.75,570.51,(159.,171.),(180.,192.),576.,(161.96,182.96),552.,True),
+        ("59",488.75,570.51,(171.,183.),(192.,204.),576.,(173.96,194.96),552.,True),
+        ("60",488.75,570.51,(183.,195.),(204.,216.),576.,(185.96,206.96),552.,True),
+        ("61",488.75,570.51,(195.,207.),(216.,240.),576.,(197.96,230.96),552.,True),
+        ("62",488.75,570.51,(207.,231.),(240.,264.),576.,(221.96,254.96),552.,True),
+    ]
+    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
+        if len(document.pages) <= 39:
+            raise ValueError("T2203 NB428MJ page 40 is missing")
+        page = document.pages[39]
+        words = page.extract_words(x_tolerance=1.5, y_tolerance=3)
+        text = " ".join(word["text"] for word in words)
+        if not _localized_label_tokens_present(list(labels.values()), text):
+            raise ValueError("T2203 NB428MJ tax-payable localized labels do not match")
+        horizontal: list[tuple[float,float,float]] = []
+        vertical: list[tuple[float,float,float]] = []
+
+        def add_segment(x0: float, top: float, x1: float, bottom: float) -> None:
+            if abs(top-bottom) < .1:
+                horizontal.append((float(top),min(float(x0),float(x1)),max(float(x0),float(x1))))
+            elif abs(x0-x1) < .1:
+                vertical.append((float(x0),min(float(top),float(bottom)),max(float(top),float(bottom))))
+
+        for line in page.lines:
+            add_segment(line["x0"],line["top"],line["x1"],line["bottom"])
+        for rect in page.rects:
+            x0,top,x1,bottom=(rect[key] for key in ("x0","top","x1","bottom"))
+            add_segment(x0,top,x1,top); add_segment(x1,top,x1,bottom)
+            add_segment(x1,bottom,x0,bottom); add_segment(x0,bottom,x0,top)
+        for curve in page.curves:
+            points=[item[1] for item in curve.get("path",[]) if item[0] in {"m","l"}]
+            for (x0,y0),(x1,y1) in zip(points,points[1:]): add_segment(x0,y0,x1,y1)
+        found=[]
+        for line,left,right,en_y,fr_y,marker_x,marker_ys,divider,exclude in rows:
+            top,bottom=fr_y if language=="fr" else en_y
+            marker_y=marker_ys[1] if language=="fr" else marker_ys[0]
+            x0=left+(12. if exclude else 0.)
+            markers=[word for word in words if word["text"]==line
+                     and abs(word["x0"]-marker_x)<1 and abs(word["top"]-marker_y)<1]
+            covered=max((r for y,l,r in horizontal if abs(y-bottom)<.2
+                         and l<=right+.7 and r>=x0-.7),default=0.)
+            if len(markers)!=1 or covered<right-.7 or not any(
+                abs(x-divider)<.35 and y0-.2<=top and y1+.2>=bottom
+                for x,y0,y1 in vertical
+            ):
+                raise ValueError(f"T2203 NB428MJ line {line} cell geometry is missing")
+            found.append({
+                "field_id":f"T2203:{edition_id}:nb428mj:line:{line}:0:decimal",
+                "identifier_kind":"line","printed_identifier":line,"section_id":"NB428MJ-tax-payable",
+                "occurrence":0,"value_type":"decimal","description":labels[line],"page_index":39,
+                "bbox":[x0+.5,top+.5,right-.5,bottom-.5],
+                "label_bbox":[float(markers[0]["x0"]),float(markers[0]["top"]),
+                              float(markers[0]["x1"]),float(markers[0]["bottom"])],
+                "coordinate_space":"pymupdf_page_top_left_points",
+                "extraction_method":"t2203-nb428mj-tax-payable-page40-v1",
+                "status":"geometry_candidate_review_required","decimal_divider_x":divider,
+                "evidence":{"form_section":"NB428MJ Part 4 tax payable","printed_line":line,
+                    "localized_source_text":labels[line],"cell_x":[x0,right],"cell_y":[top,bottom],
+                    "decimal_divider_x":divider,"operator_excluded":exclude,
+                    "fixed_constants":{"57":"$500 maximum","59":"$2,000 maximum",
+                        "61":"$125,000 maximum"}.get(line)},
+            })
+        if len(found)!=11: raise ValueError("T2203 NB428MJ tax-payable extraction must yield 11 cells")
+        return found
+
+
 def _f32(value: float) -> float:
     return struct.unpack("f", struct.pack("f", float(value)))[0]
 

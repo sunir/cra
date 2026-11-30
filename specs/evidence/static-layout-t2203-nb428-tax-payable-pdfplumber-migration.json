@@ -1,0 +1,29 @@
+{
+  "experiment": "P6",
+  "hypothesis": "PDFPlumber can replace PyMuPDF for NB428MJ page 40 tax-payable fields with identical bilingual geometry and fill/readback behavior, preserving the line 62 transfer to Part 5.",
+  "result": {
+    "pdfs": ["T2203 2025 English", "T2203 2025 French"],
+    "tax_payable_fields_per_language": 11,
+    "combined_pages_39_40_fields_per_language": 35,
+    "field_ids_exact": true,
+    "descriptions_exact": true,
+    "maximum_bbox_drift_points": 0.0,
+    "focused_tests": "8 passed, 295 deselected in 116.38 seconds",
+    "coverage": [
+      "bilingual localized rules and source text",
+      "Part 5 line 4 transfer rule from line 62",
+      "full-package SQLite ingest",
+      "combined bilingual fill and readback for all page 39 and 40 fields"
+    ],
+    "validation_tradeoff": "Localized labels use unordered token coverage with exact printed line positions and vector geometry, weaker than ordered phrase-to-row validation. Existing source/rule tests still use PyMuPDF for localized wording checks."
+  },
+  "implementation": {
+    "backend": "pdfplumber 0.11.11",
+    "files": [
+      "cra_forms/static_layout.py",
+      "cra_forms/static_layout_pdfplumber.py",
+      "tests/test_t1_t2203_printed_inventory.py"
+    ]
+  },
+  "command": "UV_PROJECT_ENVIRONMENT=/tmp/cra-pdf-audit-311 uv run --project . --locked --extra test pytest -q tests/test_t1_t2203_printed_inventory.py -k 'nb428_family_income_bilingual or nb428_page39_and_tax_payable_roundtrip or nb428_low_income_page39 or nb428_tax_payable_page40' --disable-warnings --maxfail=1"
+}

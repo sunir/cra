@@ -6048,7 +6048,7 @@ def test_t2203_nb428_family_income_bilingual_fields_and_written_rules(language, 
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
-def test_t2203_nb428_family_income_roundtrip_bilingually(tmp_path, language, suffix):
+def test_t2203_nb428_page39_and_tax_payable_roundtrip_bilingually(tmp_path, language, suffix):
     pdf = SOURCES / f"t2203-25{suffix}.pdf"
     manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
     fields = extract_t2203_nb428_family_income_candidates(
@@ -6057,8 +6057,11 @@ def test_t2203_nb428_family_income_roundtrip_bilingually(tmp_path, language, suf
     low_income_fields = extract_t2203_nb428_low_income_candidates(
         pdf.read_bytes(), manifest["edition"], language,
     )
-    fields = [*fields, *low_income_fields]
-    database = tmp_path / f"nb-family-{language}.sqlite"
+    tax_payable_fields = extract_t2203_nb428_tax_payable_candidates(
+        pdf.read_bytes(), manifest["edition"], language,
+    )
+    fields = [*fields, *low_income_fields, *tax_payable_fields]
+    database = tmp_path / f"nb-sections-{language}.sqlite"
     ingest_pdf(pdf, manifest, database)
     contract = describe_form(database, "T2203", language, manifest["edition"])
     expected_ids = {field["field_id"] for field in fields}
@@ -6067,7 +6070,7 @@ def test_t2203_nb428_family_income_roundtrip_bilingually(tmp_path, language, suf
               if field["field_id"] in expected_ids]
     assert {field["field_id"] for field in stored} == {field["field_id"] for field in fields}
     values = {field["field_id"]: f"{index + 1}.25" for index, field in enumerate(fields)}
-    output = tmp_path / f"nb-family-{language}-filled.pdf"
+    output = tmp_path / f"nb-sections-{language}-filled.pdf"
     fill_static_form(pdf, values, output, database, "T2203", manifest["edition"], language)
     readback = read_static_form(
         output, database, "T2203", manifest["edition"], language, list(values),
