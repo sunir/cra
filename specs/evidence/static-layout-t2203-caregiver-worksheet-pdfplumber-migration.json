@@ -1,0 +1,25 @@
+{
+  "experiment": "P6",
+  "title": "PDFPlumber migration for shared T2203 caregiver worksheet extractors",
+  "date": "2026-11-30",
+  "coverage": {
+    "jurisdictions": ["NL", "PE", "NS", "NB", "MB", "NU"],
+    "languages": ["en", "fr"],
+    "field_comparisons": 156,
+    "fields_per_case": 13
+  },
+  "baseline": "Committed PyMuPDF extractor from git HEAD",
+  "replacement": "PDFPlumber 0.11.11; positioned words and vector edges",
+  "parity": {
+    "all_field_ids_equal": true,
+    "all_descriptions_equal": true,
+    "max_bbox_drift_points": 0.0
+  },
+  "roundtrip": {
+    "command": "UV_PROJECT_ENVIRONMENT=/tmp/cra-pdf-audit-311 uv run --project . --locked --extra test pytest -q tests/test_t1_t2203_printed_inventory.py -k nb428mj_page44_caregiver_pdfplumber_ingest_fill_readback",
+    "result": "2 passed, 317 deselected in 128.55s",
+    "coverage": "New Brunswick English and French full-package SQLite ingest, all 13 caregiver fields and 14 written rules, fill and embedded-text readback."
+  },
+  "label_validation_tradeoff": "Localized heading, row wording and section number are checked as an unordered token set, with positioned amount markers and cell vector geometry binding candidate boxes. This does not enforce exact phrase order.",
+  "compatibility": "The shared caregiver candidate extractor no longer calls PyMuPDF for any of its six jurisdictions. Other worksheet extractors remain PyMuPDF-backed."
+}

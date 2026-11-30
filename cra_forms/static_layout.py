@@ -34,6 +34,7 @@ from .static_layout_pdfplumber import _extract_t2203_nss2mj_page33_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_nss11mj_page34_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_ns428mj_page35_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_nb428mj_page43_pdfplumber
+from .static_layout_pdfplumber import _extract_t2203_nl428_caregiver_pdfplumber
 
 
 def extract_t2203_part1_candidates(
@@ -653,79 +654,9 @@ def extract_t2203_nl428_worksheet_page19_rules(
 def extract_t2203_nl428_caregiver_candidates(
     pdf_bytes: bytes, edition_id: str, language: str, *, jurisdiction: str = "NL",
 ) -> list[dict[str, Any]]:
-    """Extract the repeated dependant cells for the NL or PE line-58400 worksheet."""
-    if language not in {"en", "fr"}:
-        raise ValueError("T2203 caregiver worksheet extraction requires an official language")
-    if jurisdiction not in {"NL", "PE", "NS", "NB", "MB", "NU"}:
-        raise ValueError("T2203 caregiver worksheet supports NL, PE, NS, NB, MB, and NU jurisdictions")
-    heading="Line 58400 – Caregiver amount" if language=="en" else "Ligne 58400 – Montant pour aidants naturels"
-    row_text=("Dependant's net income from line 23600 of their return" if language=="en" else
-              "Revenu net de la personne à charge de la ligne 23600 de sa déclaration" if jurisdiction=="NB" else
-              "Revenu net de la personne à charge selon la ligne 23600 de sa déclaration")
-    with pymupdf.open(stream=pdf_bytes,filetype="pdf") as doc:
-        page_index={"NL":19,"PE":27,"NS":35,"NB":43,"MB":63,"NU":104}[jurisdiction]
-        if len(doc)<=page_index: raise ValueError("T2203 caregiver worksheet page is missing")
-        page=doc[page_index]; text=" ".join(page.get_text("text").split())
-        if heading not in text or row_text not in text or "58400" not in text:
-            raise ValueError("T2203 caregiver worksheet localized text does not match")
-        shift=(12. if jurisdiction in {"NL","NB","MB","NU"} else 15.) if language=="fr" else 0.
-        columns=(((302.75,372.25,354.),(401.75,471.25,453.),(500.75,570.25,552.))
-                 if jurisdiction=="MB" else
-                 ((302.8,372.3,354.),(401.8,471.3,453.),(500.8,570.5,552.)))
-        # The printed base amount (step 1) is fixed; steps 2–5 are writable.
-        specs=[]
-        row_bottoms=((2,105.),(3,129.),(4,153.),(5,177.)) if jurisdiction=="MB" else (
-            ((2,108.),(3,132.),(4,156.),(5,180.)) if jurisdiction=="NU" else
-            ( (2,111.),(3,135.),(4,159.),(5,183.) )
-        )
-        for occ,(x0,x1,divider) in enumerate(columns):
-            for step,bottom in row_bottoms:
-                if jurisdiction=="PE": bottom-=3.
-                elif jurisdiction=="NS": bottom-=6.
-                row_shift=shift
-                specs.append((step,occ,x0,x1,divider,bottom+row_shift))
-        total_bottom=(204. if jurisdiction=="MB" else 207. if jurisdiction in {"NB","NU"} else 210.)-(6. if jurisdiction in {"PE","NS"} else 0.)
-        total_x0,total_x1,total_divider=columns[2]
-        total_shift=(12. if language=="fr" else 0.) if jurisdiction=="NU" else shift
-        specs.append((6,0,total_x0,total_x1,total_divider,total_bottom+total_shift))
-        horizontal=[]; vertical=[]; words=page.get_text("words")
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0]=="re":
-                    r=item[1]
-                    horizontal.extend(((float(r.y0),float(r.x0),float(r.x1)),(float(r.y1),float(r.x0),float(r.x1))))
-                    vertical.extend(((float(r.x0),float(r.y0),float(r.y1)),(float(r.x1),float(r.y0),float(r.y1))))
-                elif item[0]=="l":
-                    a,b=item[1],item[2]
-                    if abs(a.y-b.y)<.1: horizontal.append((float(a.y),*sorted((float(a.x),float(b.x)))))
-                    elif abs(a.x-b.x)<.1: vertical.append((float(a.x),*sorted((float(a.y),float(b.y)))))
-        out=[]
-        for step,occ,x0,x1,divider,bottom in specs:
-            marker_x=(579.5 if language=="fr" else 576.) if jurisdiction=="NL" else 576.
-            if step==6 and jurisdiction=="NL":
-                marker_x=579.5 if language=="fr" else 576.
-            markers=[w for w in words if w[4]==str(step) and abs(w[0]-marker_x)<.8 and abs(w[1]-(bottom-9))<5.]
-            if len(markers)!=1: raise ValueError(f"T2203 caregiver line 58400 step {step}, column {occ+1} marker is not unique")
-            top=bottom-12.
-            covered=x0
-            for left,right in sorted((l,r) for y,l,r in horizontal if abs(y-bottom)<.2 and r>=x0-.7 and l<=x1+.7):
-                if left>covered+.8: break
-                covered=max(covered,right)
-            if covered<x1-.7 or not any(abs(x-divider)<.2 and y0-.2<=top and y1+1.2>=bottom for x,y0,y1 in vertical):
-                raise ValueError(f"T2203 caregiver line 58400 step {step}, column {occ+1} geometry is missing")
-            out.append({"field_id":f"T2203:{edition_id}:{jurisdiction.lower()}428mj-worksheet:58400:step:{step}:{occ}:decimal",
-                "identifier_kind":"worksheet_step","printed_identifier":str(step),"section_id":"58400",
-                "occurrence":occ,"value_type":"decimal",
-                "description":f"{jurisdiction}428MJ caregiver worksheet, line 58400, step {step}, dependant {occ+1}.",
-                "page_index":page_index,"bbox":[x0+.5,top+.5,x1-.5,bottom-.5],
-                "label_bbox":list(map(float,markers[0][:4])),"coordinate_space":"pymupdf_page_top_left_points",
-                "extraction_method":f"t2203-{jurisdiction.lower()}428mj-caregiver-v1",
-                "status":"geometry_candidate_review_required","decimal_divider_x":divider,
-                "evidence":{"section_line":"58400","worksheet_step":str(step),"occurrence":occ,
-                    "localized_row_text":row_text,"cell_rule_y":bottom,"cell_x":[x0,x1],
-                    "decimal_divider_x":divider,"fixed_base_amount_excluded":step==1}})
-        if len(out)!=13: raise ValueError("T2203 caregiver worksheet must yield 13 reviewed cells")
-        return out
+    """Use PDFPlumber for caregiver worksheet cells across supported provinces."""
+    return _extract_t2203_nl428_caregiver_pdfplumber(pdf_bytes, edition_id, language, jurisdiction=jurisdiction)
+
 
 
 def extract_t2203_nl428_caregiver_rules(
