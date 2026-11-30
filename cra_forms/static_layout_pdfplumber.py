@@ -3279,3 +3279,99 @@ def _extract_t2203_nl428_caregiver_pdfplumber(
                     "decimal_divider_x":divider,"fixed_base_amount_excluded":step==1}})
         if len(out)!=13: raise ValueError("T2203 caregiver worksheet must yield 13 reviewed cells")
         return out
+
+
+def _extract_t2203_nl428_disability_self_pdfplumber(
+    pdf_bytes: bytes, edition_id: str, language: str, *, jurisdiction: str = "NL",
+) -> list[dict[str, Any]]:
+    """Extract the writable disability-for-self calculation cells for line 58440."""
+    if language not in {"en","fr"}: raise ValueError("T2203 disability worksheet requires an official language")
+    if jurisdiction not in {"NL","PE","NS","NB","ON","BC","NU"}: raise ValueError("T2203 disability worksheet supports NL, PE, NS, NB, ON, BC, and NU")
+    heading=("Line 58440 – Disability amount for self" if language=="en" else
+             "Ligne 58440 – Montant pour personnes handicapées pour soi-même")
+    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
+        page_index={"NL":19,"PE":27,"NS":35,"NB":43,"ON":52,"BC":86,"NU":104}[jurisdiction]
+        if len(doc.pages)<=page_index: raise ValueError("T2203 disability worksheet page is missing")
+        page=doc.pages[page_index]; words=page.extract_words(x_tolerance=1.5,y_tolerance=3); text=" ".join(w["text"] for w in words)
+        if not _localized_label_tokens_present([heading, "December 31, 2025" if language=="en" else "31 décembre 2025"], text):
+            raise ValueError("T2203 disability-for-self localized text does not match")
+        shift=18. if language=="fr" else 0.
+        specs=([
+            ("3",0,290.8,372.3,354.,282.,306.,378.),
+            ("5",0,302.8,372.3,354.,318.,330.,477.),
+            ("6",0,401.8,471.3,453.,330.,342.,576.),
+            ("7",0,500.8,570.5,552.,342.,366.,576.),
+        ] if jurisdiction=="NU" else [
+            ("3",0,290.8,372.3,354.,108.,120.,378.),
+            ("5",0,302.8,372.3,354.,132.,144.,477.),
+            ("6",0,401.8,471.3,453.,144.,156.,576.),
+            ("7",0,500.8,570.5,552.,156.,180.,576.),
+        ] if jurisdiction=="BC" else [
+            ("3",0,290.8,372.3,354.,90.,114.,378.),
+            ("5",0,401.8,471.3,453.,126.,138.,477.),
+            ("6",0,500.8,570.5,552.,138.,150.,576.),
+            ("7",0,500.8,570.5,552.,150.,174.,576.),
+        ] if jurisdiction=="ON" else [
+            ("3",0,290.8,372.3,354.,285.,309.,378.),
+            ("5",0,302.8,372.3,354.,321.,333.,477.),
+            ("6",0,401.8,471.3,453.,333.,345.,576.),
+            ("7",0,500.8,570.5,552.,345.,369.,576.),
+        ] if jurisdiction=="NB" else [
+            ("3",0,290.8,372.3,354.,273.,297.,378.),
+            ("5",0,302.8,372.3,354.,309.,321.,477.),
+            ("6",0,401.8,471.3,453.,321.,333.,576.),
+            ("7",0,500.8,570.5,552.,333.,357.,576.),
+        ] if jurisdiction=="NS" else [
+            ("3",0,290.8,372.3,354.,282.,306.,381.5),
+            ("5",0,302.8,372.3,354.,318.,330.,480.5),
+            ("6",0,401.8,471.3,453.,330.,342.,579.5),
+            ("7",0,500.8,570.5,552.,342.,366.,579.5),
+        ])
+        horizontal=[];vertical=[]
+        for edge in page.edges:
+            x0,x1=float(edge["x0"]),float(edge["x1"]); y0,y1=float(edge["top"]),float(edge["bottom"])
+            if abs(y0-y1)<.1: horizontal.append((y0,*sorted((x0,x1))))
+            elif abs(x0-x1)<.1: vertical.append((x0,*sorted((y0,y1))))
+        out=[]
+        for step,occ,x0,x1,divider,base_top,base_bottom,marker_x in specs:
+            if language != "fr":
+                row_shift=0.
+            elif jurisdiction == "ON":
+                row_shift=12. if step!="3" else 0.
+            elif jurisdiction == "BC":
+                row_shift={"3":-6., "5":6., "6":6., "7":6.}[step]
+            elif jurisdiction == "NB":
+                row_shift=12. if step=="3" else 24.
+            elif jurisdiction in {"NL","NS"}:
+                row_shift=18. if step=="3" else 30.
+            else:
+                row_shift=12. if step=="3" else 24.
+            top,bottom=base_top+row_shift,base_bottom+row_shift
+            if jurisdiction in {"PE","NS","NB","ON"}:
+                marker_x={"3":378.,"5":477.,"6":576.,"7":576.}[step]
+            if jurisdiction=="ON":
+                marker_y={"3":105.,"5":129.,"6":141.,"7":165.}[step]
+                if language=="fr" and step!="3": marker_y+=12.
+            else:
+                marker_y=bottom-9.
+            markers=[w for w in words if w["text"]==step and abs(w["x0"]-marker_x)<.8 and abs(w["top"]-marker_y)<6.]
+            if len(markers)!=1: raise ValueError(f"T2203 line 58440 step {step} marker is not unique")
+            covered=x0
+            for left,right in sorted((l,r) for y,l,r in horizontal if abs(y-bottom)<.2 and r>=x0-.7 and l<=x1+.7):
+                if left>covered+.8: break
+                covered=max(covered,right)
+            if covered<x1-.7 or not any(abs(x-divider)<.2 and y0-.2<=top and y1+1.2>=bottom for x,y0,y1 in vertical):
+                raise ValueError(f"T2203 line 58440 step {step} cell geometry is missing")
+            description=("Disability amount for self" if language=="en" else "Montant pour personnes handicapées pour soi-même")
+            out.append({"field_id":f"T2203:{edition_id}:{jurisdiction.lower()}428mj-worksheet:58440:step:{step}:0:decimal",
+                "identifier_kind":"worksheet_step","printed_identifier":step,"section_id":"58440",
+                "occurrence":0,"value_type":"decimal","description":(
+                f"{jurisdiction}428MJ disability worksheet, line 58440, step {step}: {description}." if language=="en" else
+                    f"Feuille de travail d'invalidité {jurisdiction}428MJ, ligne 58440, étape {step} : {description}."),
+                "page_index":page_index,"bbox":[x0+.5,top+.5,x1-.5,bottom-.5],"label_bbox":[float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
+                "coordinate_space":"pymupdf_page_top_left_points","extraction_method":f"t2203-{jurisdiction.lower()}428mj-disability-self-v1",
+                "status":"geometry_candidate_review_required","decimal_divider_x":divider,
+                "evidence":{"section_line":"58440","worksheet_step":step,"localized_heading":heading,
+                    "cell_rule_y":bottom,"cell_x":[x0,x1],"decimal_divider_x":divider}})
+        if len(out)!=4: raise ValueError("T2203 line 58440 must yield four writable cells")
+        return out
