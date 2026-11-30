@@ -357,3 +357,10 @@ rules per language match the PyMuPDF baseline. Maximum bbox drift is
 0.221 points. The existing bilingual package fill/readback test passed 2/2,
 including all rate-base and lettered destinations. See [credit rate-base
 evidence](evidence/static-layout-t2203-credit-rate-bases-pdfplumber-migration.json).
+The shared central Part 3 S11 subtotal extractor for NL/PE/NS, NB/ON/MB,
+and YT/NT/NU is PDFPlumber-backed now. Across English and French, all 18
+field IDs, descriptions, and written calculation rules match the PyMuPDF
+baseline; maximum cell/label bbox drift is 0.221 points. The focused
+downstream tests passed 6/6, including package fill and PDF text readback.
+See [central S11 subtotal migration
+evidence](evidence/static-layout-t2203-central-s11-subtotals-pdfplumber-migration.json).
