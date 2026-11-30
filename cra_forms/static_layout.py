@@ -64,6 +64,7 @@ from .static_layout_pdfplumber import _extract_t2203_sk428mj_page71_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_sk428mj_page72_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_sk428mj_page73_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_sks11mj_page69_pdfplumber
+from .static_layout_pdfplumber import _extract_t2203_sk428mj_page66_dividend_pdfplumber
 
 
 def extract_t2203_part1_candidates(
@@ -2447,61 +2448,7 @@ def extract_t2203_sk428mj_page66_dividend_destination(
     pdf_bytes: bytes, edition_id: str, language: str,
 ) -> list[dict[str, Any]]:
     """Map the Saskatchewan Part 4 line-15 dividend credit on PDF page 66."""
-    if language not in {"en", "fr"}:
-        raise ValueError("T2203 SK428MJ line 15 requires an official language")
-    en = language == "en"
-    top, bottom, marker_y = (378., 390., 381.) if en else (396., 408., 399.)
-    heading = ("Residents of Saskatchewan only: Saskatchewan dividend tax credit (use Worksheet SK428MJ)"
-               if en else "Résidents de la Saskatchewan seulement : Crédit d'impôt de la Saskatchewan pour dividendes (utilisez la feuille de travail SK428MJ)")
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as doc:
-        page = doc[65]
-        text = " ".join(page.get_text("text").split())
-        if heading not in text:
-            raise ValueError("T2203 SK428MJ line-15 localized instruction is missing")
-        words = page.get_text("words")
-        markers = [w for w in words if w[4] == "15" and abs(w[0] - 468.) < .8
-                   and abs(w[1] - marker_y) < .8]
-        h: list[tuple[float, float, float]] = []
-        v: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "re":
-                    rect = item[1]
-                    h.extend(((float(rect.y0), float(rect.x0), float(rect.x1)),
-                              (float(rect.y1), float(rect.x0), float(rect.x1))))
-                    v.extend(((float(rect.x0), float(rect.y0), float(rect.y1)),
-                              (float(rect.x1), float(rect.y0), float(rect.y1))))
-                elif item[0] == "l":
-                    a, b = item[1], item[2]
-                    if abs(a.y - b.y) < .1:
-                        h.append((float(a.y), *sorted((float(a.x), float(b.x)))))
-                    elif abs(a.x - b.x) < .1:
-                        v.append((float(a.x), *sorted((float(a.y), float(b.y)))))
-        x0, x1, divider = 392.75, 462.51, 444.
-        covered = x0
-        for left, right in sorted((left, right) for y, left, right in h
-                                  if abs(y - bottom) < .2 and right >= x0 - .7 and left <= x1 + .7):
-            if left > covered + .8:
-                break
-            covered = max(covered, right)
-        if (len(markers) != 1 or covered < x1 - .7
-                or not any(abs(x - divider) < .2 and y0 - .2 <= top and y1 + 1.2 >= bottom
-                           for x, y0, y1 in v)):
-            raise ValueError("T2203 SK428MJ line-15 amount cell geometry is missing")
-        description = ("SK428MJ Part 4 line 15: Saskatchewan dividend tax credit from the SK428MJ worksheet."
-                       if en else "SK428MJ partie 4, ligne 15 : crédit d'impôt de la Saskatchewan pour dividendes selon la feuille de travail SK428MJ.")
-        return [{"field_id": f"T2203:{edition_id}:sk428mj:part4:line:15:0:decimal",
-            "identifier_kind": "line", "printed_identifier": "15", "section_id": "SK428MJ-Part4",
-            "occurrence": 0, "value_type": "decimal", "description": description,
-            "page_index": 65, "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
-            "label_bbox": list(map(float, markers[0][:4])),
-            "coordinate_space": "pymupdf_page_top_left_points",
-            "extraction_method": "t2203-sk428mj-dividend-destination-page66-v1",
-            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-            "evidence": {"form_section": "SK428MJ Part 4", "printed_line": "15",
-                "localized_instruction": heading, "cell_bounds": [x0, top, x1, bottom],
-                "decimal_divider_x": divider}}]
-
+    return _extract_t2203_sk428mj_page66_dividend_pdfplumber(pdf_bytes, edition_id, language)
 
 def extract_t2203_sk428mj_page73_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
