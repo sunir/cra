@@ -1,0 +1,16 @@
+{
+  "experiment_id": "static-discovery-raw-image-raster-test-20261130",
+  "project": "cra",
+  "category": "P6",
+  "hypothesis": "Reading the original one-bit scan image embedded in PDFPlumber pages will reduce raster-cell differences caused by PDFium antialiasing.",
+  "implementation": "For page 1 of each archived T1CSB-93 PDF, decoded the PDFPlumber FlateDecode DeviceGray 1-bit image stream into a Pillow L image and passed its original 2544x3300 pixels to the existing raster-cell detector.",
+  "result": {
+    "english": {"baseline_expected_cells": 118, "raw_embedded_image_cells": 116, "absolute_difference": 2},
+    "french": {"baseline_expected_cells": 103, "raw_embedded_image_cells_before_deskew": 72, "absolute_difference": 31}
+  },
+  "limitations": [
+    "This only measured the first scanned page of the bilingual fixture; it did not apply inverse deskew geometry or test broader image encodings.",
+    "The embedded-image path improves English but does not preserve the French raster candidate count without deskew handling."
+  ],
+  "next_step": "Keep PDFium/PDFPlumber migration unaccepted until raster geometry can be validated across both languages and the wider discovery corpus."
+}
