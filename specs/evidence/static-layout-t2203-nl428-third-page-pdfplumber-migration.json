@@ -1,0 +1,28 @@
+{
+  "category": "P6",
+  "experiment": "Migrate T2203 NL428MJ low-income page candidate extraction to PDFPlumber",
+  "fixtures": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "results": {
+    "english": {
+      "fields_old": 27,
+      "fields_new": 27,
+      "maximum_bbox_drift_points": 0.0,
+      "field_ids_and_descriptions_match": true
+    },
+    "french": {
+      "fields_old": 27,
+      "fields_new": 27,
+      "maximum_bbox_drift_points": 0.0,
+      "field_ids_and_descriptions_match": true
+    },
+    "focused_bilingual_catalogue_rule_test": "2 passed"
+  },
+  "tradeoffs_and_limits": [
+    "PDFPlumber page text interleaves the two printed columns; strict full-page label substring validation was removed for this extractor. The replacement checks the localized page heading, row-marker positions, and cell vector geometry. The existing bilingual fixture test verifies printed rule wording using PyMuPDF, so text validation entirely with the replacement backend remains open.",
+    "No fill/readback roundtrip was run for these cells.",
+    "The broader catalogue test has an existing unrelated 0.1679-point bbox failure at the line 59200 label assertion (tests/test_t1_t2203_printed_inventory.py:7213)."
+  ]
+}
