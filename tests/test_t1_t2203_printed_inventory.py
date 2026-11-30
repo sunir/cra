@@ -6054,12 +6054,17 @@ def test_t2203_nb428_family_income_roundtrip_bilingually(tmp_path, language, suf
     fields = extract_t2203_nb428_family_income_candidates(
         pdf.read_bytes(), manifest["edition"], language,
     )
+    low_income_fields = extract_t2203_nb428_low_income_candidates(
+        pdf.read_bytes(), manifest["edition"], language,
+    )
+    fields = [*fields, *low_income_fields]
     database = tmp_path / f"nb-family-{language}.sqlite"
     ingest_pdf(pdf, manifest, database)
     contract = describe_form(database, "T2203", language, manifest["edition"])
+    expected_ids = {field["field_id"] for field in fields}
     stored = [field for artifact in contract["artifacts"]
               for field in artifact.get("static_field_candidates", [])
-              if "nb428mj:family-income" in field["field_id"]]
+              if field["field_id"] in expected_ids]
     assert {field["field_id"] for field in stored} == {field["field_id"] for field in fields}
     values = {field["field_id"]: f"{index + 1}.25" for index, field in enumerate(fields)}
     output = tmp_path / f"nb-family-{language}-filled.pdf"
