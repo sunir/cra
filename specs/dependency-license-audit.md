@@ -351,3 +351,9 @@ copy/sum rules match the PyMuPDF baseline; maximum cell/label bbox drift is
 localized instruction tokens and confirms each row's operator, marker,
 divider, and vector cell bounds. See [lettered-credit migration
 evidence](evidence/static-layout-t2203-lettered-credit-pdfplumber-migration.json).
+The six NL/PE/NS rate-base inputs and their formulas on Part 3 page 5 now
+use PDFPlumber. All bilingual field IDs, descriptions, rates, and six written
+rules per language match the PyMuPDF baseline. Maximum bbox drift is
+0.221 points. The existing bilingual package fill/readback test passed 2/2,
+including all rate-base and lettered destinations. See [credit rate-base
+evidence](evidence/static-layout-t2203-credit-rate-bases-pdfplumber-migration.json).

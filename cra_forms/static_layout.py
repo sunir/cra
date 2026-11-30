@@ -47,6 +47,7 @@ from .static_layout_pdfplumber import _extract_t2203_central_58600_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_western_special_rows_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_western_credit_block_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_lettered_credit_fields_pdfplumber
+from .static_layout_pdfplumber import _extract_t2203_credit_rate_bases_pdfplumber
 
 
 def extract_t2203_part1_candidates(
@@ -15334,135 +15335,8 @@ def extract_t2203_lettered_credit_fields(
 def extract_t2203_credit_rate_bases(
     pdf_bytes: bytes, edition_id: str, language: str,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """Extract the subtotal and Schedule 9 amounts multiplied to produce A and B."""
-    if language not in {"en", "fr"}:
-        raise ValueError("T2203 rate-base extraction requires an official language")
-    jurisdictions = (
-        (1, "NL", 300.0, 396.0, 378.0, "Newfoundland and Labrador" if language == "en" else "Terre-Neuve-et-Labrador",
-         "8.7%" if language == "en" else "8,7 %", "21.8%" if language == "en" else "21,8 %"),
-        (2, "PE", 396.0, 492.0, 474.0, "Prince Edward Island" if language == "en" else "Île-du-Prince-Édouard",
-         "9.5%" if language == "en" else "9,5 %", "19%" if language == "en" else "19 %"),
-        (3, "NS", 492.0, 588.0, 570.0, "Nova Scotia" if language == "en" else "Nouvelle-Écosse",
-         "8.79%" if language == "en" else "8,79 %", "21%" if language == "en" else "21 %"),
-    )
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        if len(document) < 5:
-            raise ValueError("T2203 Part 3 page is missing")
-        page = document[4]
-        words = page.get_text("words")
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] != "l":
-                    continue
-                start, end = item[1], item[2]
-                if abs(start.y - end.y) < 0.1:
-                    left, right = sorted((float(start.x), float(end.x)))
-                    horizontal.append((float(start.y), left, right))
-                elif abs(start.x - end.x) < 0.1:
-                    top, bottom = sorted((float(start.y), float(end.y)))
-                    vertical.append((float(start.x), top, bottom))
-
-        subtotal_label = "Subtotal" if language == "en" else "Total partiel"
-        line14_label = (
-            "Amount from line 14 of Schedule 9" if language == "en"
-            else "Montant de la ligne 14 de l'annexe 9"
-        )
-        subtotal_labels = [rect for rect in page.search_for(subtotal_label) if rect.y0 > 550]
-        line14_labels = page.search_for(line14_label)
-        if len(subtotal_labels) != 1 or len(line14_labels) != 1:
-            raise ValueError("T2203 subtotal or Schedule 9 line 14 label is not unique")
-
-        candidates: list[dict[str, Any]] = []
-        rules: list[dict[str, Any]] = []
-        for column, jurisdiction_code, col_left, col_right, divider, jurisdiction, rate_a, rate_b in jurisdictions:
-            cell_left, cell_right = col_left + 38.75, col_right
-            letter_outputs = {}
-            for letter in ("A", "B"):
-                anchors = [word for word in words if word[4] == letter
-                           and 275 <= word[0] < 300 and word[1] > 500]
-                if len(anchors) != 1:
-                    raise ValueError(f"T2203 calculation output {letter} is not unique")
-                letter_outputs[letter] = anchors[0]
-            for letter, label_bbox, localized_label, field_name in (
-                ("A", subtotal_labels[0], subtotal_label, "subtotal"),
-                ("B", line14_labels[0], line14_label, "schedule9-line14"),
-            ):
-                output_anchor = letter_outputs[letter]
-                cell_bottom = float(output_anchor[3]) - 24.0
-                cell_top = float(output_anchor[1]) - 27.0
-                if cell_bottom <= cell_top:
-                    raise ValueError(f"T2203 rate-base cell for {letter} has invalid vertical bounds")
-                top_rules = {round(y, 2) for y, left, right in horizontal
-                             if abs(y - cell_top) < 0.6 and abs(left - cell_left) < 0.7
-                             and abs(right - cell_right) < 0.7}
-                bottom_rules = {round(y, 2) for y, left, right in horizontal
-                                if abs(y - cell_bottom) < 0.6 and left <= cell_left + 0.7
-                                and abs(right - cell_right) < 0.7}
-                divider_matches = [(top, end) for x, top, end in vertical
-                                    if abs(x - divider) < 0.6
-                                    and top <= (cell_top + cell_bottom) / 2 <= end]
-                if (len(bottom_rules) != 1 or len(divider_matches) != 1
-                        or abs(divider_matches[0][0] - cell_top) >= 0.6
-                        or abs(divider_matches[0][1] - cell_bottom) >= 0.6):
-                    raise ValueError(f"T2203 rate-base {field_name} cell for {jurisdiction_code} has incomplete bounds")
-                printed_rate = rate_a if letter == "A" else rate_b
-                rate_spans = page.search_for(printed_rate)
-                if len(rate_spans) != 1 or not (
-                    col_left <= rate_spans[0].x0 < rate_spans[0].x1 <= col_right
-                ):
-                    raise ValueError(f"T2203 printed {letter} rate for {jurisdiction_code} is not verified")
-                field_id = f"T2203:{edition_id}:calculation_input:{field_name}.{column}:0:decimal"
-                output_id = f"T2203:{edition_id}:letter_column:{letter}.{column}:0:decimal"
-                part_label = "Part 3" if language == "en" else "Partie 3"
-                jurisdiction_label = "Jurisdiction" if language == "en" else "Administration"
-                description = (
-                    ("Subtotal used to calculate amount A." if language == "en"
-                     else "Total partiel utilisé pour calculer le montant A.")
-                    if letter == "A" else
-                    ("Amount from line 14 of Schedule 9 used to calculate amount B." if language == "en"
-                     else "Montant de la ligne 14 de l'annexe 9 utilisé pour calculer le montant B.")
-                )
-                candidates.append({
-                    "field_id": field_id, "identifier_kind": "calculation_input",
-                    "printed_identifier": localized_label, "occurrence": 0,
-                    "value_type": "decimal",
-                    "description": f"{part_label}, {description} {jurisdiction_label}: "
-                        f"{jurisdiction} ({jurisdiction_code}).",
-                    "page_index": 4,
-                    "bbox": [cell_left + 0.5, cell_top + 0.5, cell_right - 0.5, cell_bottom - 0.5],
-                    "label_bbox": [float(label_bbox.x0) - 0.5, float(label_bbox.y0) - 0.5,
-                                   float(label_bbox.x1) + 0.5, float(label_bbox.y1) + 0.5],
-                    "coordinate_space": "pymupdf_page_top_left_points",
-                    "extraction_method": "t2203-part3-credit-rate-base-v1",
-                    "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                    "evidence": {"source_label": localized_label,
-                                 "source_label_bbox": [float(v) for v in label_bbox],
-                                 "jurisdiction_code": jurisdiction_code,
-                                 "jurisdiction": jurisdiction,
-                                 "output_letter": letter, "printed_rate": printed_rate,
-                                 "printed_rate_bbox": [float(v) for v in rate_spans[0]],
-                                 "top_rule_y": next(iter(top_rules), cell_top),
-                                 "bottom_rule_y": next(iter(bottom_rules)),
-                                 "decimal_divider_x": divider},
-                })
-                formula = (
-                    f"Subtotal × {printed_rate} = A" if language == "en" and letter == "A" else
-                    f"Total partiel × {printed_rate} = A" if letter == "A" else
-                    f"Amount from line 14 of Schedule 9 × {printed_rate} = B" if language == "en" else
-                    f"Montant de la ligne 14 de l'annexe 9 × {printed_rate} = B"
-                )
-                rules.append({
-                    "rule_id": f"T2203:{edition_id}:part3:line-{letter.lower()}-rate:{jurisdiction_code}",
-                    "rule_kind": "calculation", "rule_text": formula,
-                    "logic_status": "written_only", "extraction_method": "t2203-part3-credit-rate-base-v1",
-                    "source_page_index": 4, "input_field_ids": [field_id],
-                    "output_field_ids": [output_id],
-                })
-        if len(candidates) != 6 or len(rules) != 6:
-            raise ValueError("T2203 credit-rate extraction did not produce all six amount bases")
-        return candidates, rules
+    """Use PDFPlumber to extract the six inputs used for amounts A and B."""
+    return _extract_t2203_credit_rate_bases_pdfplumber(pdf_bytes, edition_id, language)
 
 def extract_t2203_western_credit_block(
     pdf_bytes: bytes, edition_id: str, language: str,
