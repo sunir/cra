@@ -1,0 +1,22 @@
+{
+  "experiment_id": "pdfium-matrix-deskew-prototype-20261130",
+  "project": "cra",
+  "category": "P6",
+  "hypothesis": "Rendering deskewed CRA scan pages through PDFium's native arbitrary-matrix API can reduce the raster-cell variance caused by rotating an already-rendered bitmap with Pillow.",
+  "implementation": "Rendered page 1 of T1CSB-93 French at 144 DPI with FPDF_RenderPageBitmapWithMatrix and compared raster-cell counts at candidate rotations against the current PDFium render plus Pillow post-render rotation path.",
+  "result": {
+    "at_positive_0_2_degrees": {
+      "pdfium_matrix_render_cell_count": 42,
+      "pdfium_then_pillow_rotation_cell_count": 105,
+      "expected_baseline_cell_count": 103
+    },
+    "sampled_matrix_angles_degrees": [-0.4, -0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3, 0.4],
+    "counts_for_sampled_matrix_angles": [6, 15, 44, 69, 86, 99, 42, 47, 45]
+  },
+  "decision": "Do not use the current raw matrix transformation. It fails to preserve the pixel-space raster cell geometry, and no coordinate-mapping correction has been verified.",
+  "limitations": [
+    "Only one French page was evaluated; the matrix implementation's coordinate mapping may be incorrect rather than PDFium matrix rendering being unsuitable.",
+    "This is a parity comparison against current pinned outputs, not ground-truth cell annotation."
+  ],
+  "next_step": "If native matrix rendering is revisited, first prove its zero-degree output is pixel-equivalent to PdfPage.render before testing rotated cell geometry."
+}
