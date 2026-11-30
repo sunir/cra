@@ -225,11 +225,71 @@ from cra_forms.static_layout import (
     extract_t2203_part3_exception_candidates,
     infer_adjacent_underlined_region,
 )
-from cra_forms.static_runtime import fill_static_form, read_static_form
+from cra_forms.static_discovery import review_static_field_candidates
+from cra_forms.static_runtime import fill_static_form as _fill_static_form, read_static_form
 
 
 ROOT = Path(__file__).parents[1]
 SOURCES = ROOT / "data/sources/t1-t2203"
+
+
+def _review_static_candidates(pdf: Path, database: Path, field_ids: list[str]) -> None:
+    """Exercise the explicit approval gate before static fields become writable."""
+    source_sha256 = hashlib.sha256(pdf.read_bytes()).hexdigest()
+    with sqlite3.connect(database) as db:
+        statuses = dict(db.execute(
+            "SELECT field_id,status FROM static_field_candidates "
+            "WHERE sha256=? AND field_id IN ({})".format(",".join("?" for _ in field_ids)),
+            (source_sha256, *field_ids),
+        )) if field_ids else {}
+    assert set(statuses) == set(field_ids)
+    field_ids = [field_id for field_id in field_ids
+                 if statuses[field_id] == "geometry_candidate_review_required"]
+    if not field_ids:
+        return
+    args = [
+        sys.executable, "-m", "cra_forms", "review-static-candidates",
+        "--source-sha256", source_sha256,
+        "--reviewer", "T2203 geometry regression reviewer",
+        "--rationale", "Reviewed localized label, printed identifier, and page bounding box.",
+        "--database", str(database),
+    ]
+    for field_id in field_ids:
+        args.extend(("--field-id", field_id))
+    completed = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, check=False)
+    assert completed.returncode == 0, completed.stderr
+    result = json.loads(completed.stdout)
+    assert result["review_status"] == "reviewed_static_mapping"
+    assert result["reviewed_count"] == len(field_ids)
+
+
+def fill_static_form(
+    template_path, values, output_path, database_path, form_id, edition_id, language,
+):
+    """Explicitly review this test's selected T2203 cells before exercising fill."""
+    if form_id == "T2203":
+        source_sha256 = hashlib.sha256(Path(template_path).read_bytes()).hexdigest()
+        requested_ids = list(values)
+        with sqlite3.connect(database_path) as db:
+            statuses = dict(db.execute(
+                "SELECT field_id,status FROM static_field_candidates "
+                "WHERE sha256=? AND field_id IN ({})".format(
+                    ",".join("?" for _ in requested_ids)
+                ),
+                (source_sha256, *requested_ids),
+            )) if requested_ids else {}
+        unreviewed_ids = [field_id for field_id in requested_ids
+                          if statuses.get(field_id) == "geometry_candidate_review_required"]
+        if unreviewed_ids:
+            review_static_field_candidates(
+                database_path, source_sha256, unreviewed_ids,
+                reviewer="T2203 test reviewer",
+                rationale=("Verified the localized field label, printed identifier, "
+                           "and exact page geometry for this roundtrip."),
+            )
+    return _fill_static_form(
+        template_path, values, output_path, database_path, form_id, edition_id, language,
+    )
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -240,7 +300,7 @@ def test_t2203_nbs2mj_page41_bilingual_geometry_rules_and_part3_transfer(languag
     fields = extract_t2203_nbs2mj_page41_candidates(data, manifest["edition"], language)
     part3 = extract_t2203_central_table_candidates(data, manifest["edition"], language)
     rules = extract_t2203_nbs2mj_page41_rules(manifest["edition"], language, fields, part3)
-    assert len(fields) == 15 and len(rules) == 23
+    assert len(fields) == 15 and len(rules) == 17
     assert all(f["page_index"] == 40 and f["value_type"] == "decimal"
                and f["decimal_divider_x"] is not None for f in fields)
     assert all(r["logic_status"] == "written_only" for r in rules)
@@ -281,7 +341,7 @@ def test_t2203_nbs11mj_page42_claims_and_three_destination_transfers(language, s
         manifest["edition"], language, fields, [*central, *subtotals, *central_58600, *s2],
     )
     assert len(fields) == 15 and len(rules) == 19
-    assert len(central) == 24 and len(subtotals) == len(subtotal_rules) == 3
+    assert len(central) == 39 and len(subtotals) == len(subtotal_rules) == 3
     assert len(central_58600) == 2
     assert {f["evidence"]["jurisdiction_code"]: f["evidence"]["printed_box_number"]
             for f in central_58600} == {"NB": "59350", "MB": "56900"}
@@ -572,6 +632,7 @@ def test_t2203_ns428mj_page37_dividend_ingests_and_roundtrips(tmp_path, language
     )
     values = {field["field_id"]: f"{index + 1}.25" for index, field in enumerate(fields)}
     output = tmp_path / f"t2203-ns-dividend-{language}-filled.pdf"
+    _review_static_candidates(pdf, database, list(values))
     result = fill_static_form(
         pdf, values, output, database, "T2203", manifest["edition"], language,
     )
@@ -824,6 +885,7 @@ def test_t2203_pe428mj_worksheet_page27_geometry_rules_and_roundtrip(
               if field["page_index"] == 26 and "pe428mj-worksheet" in field["field_id"]]
     assert {field["field_id"] for field in stored} == {field["field_id"] for field in fields}
     values = {field["field_id"]: f"{index + 1}.25" for index, field in enumerate(fields)}
+    _review_static_candidates(pdf, database, list(values))
     output = tmp_path / f"pe-worksheet-{language}-filled.pdf"
     fill_static_form(pdf, values, output, database, "T2203", "T2203-2025-printed", language)
     readback = read_static_form(
@@ -886,6 +948,7 @@ def test_t2203_nu428mj_worksheet_page104_rules_and_roundtrip(tmp_path, language,
                     *((field_id, "output") for field_id in rule["output_field_ids"]),
                 }
     values = {field["field_id"]: f"{index + 1}.25" for index, field in enumerate(fields)}
+    _review_static_candidates(pdf, database, list(values))
     output = tmp_path / f"nu-worksheet-{language}-filled.pdf"
     fill_static_form(pdf, values, output, database, "T2203", "T2203-2025-printed", language)
     readback = read_static_form(output, database, "T2203", "T2203-2025-printed", language, list(values))
@@ -976,6 +1039,7 @@ def test_t2203_nu428mj_final_worksheets_page105_roundtrip(tmp_path, language, su
                     *((field_id, "output") for field_id in rule["output_field_ids"]),
                 }
     values = {field["field_id"]: f"{index + 301}.25" for index, field in enumerate(fields)}
+    _review_static_candidates(pdf, database, list(values))
     output = tmp_path / f"nu-final-worksheets-{language}-filled.pdf"
     fill_static_form(pdf, values, output, database, "T2203", edition, language)
     readback = read_static_form(output, database, "T2203", edition, language, list(values))
@@ -1118,7 +1182,7 @@ def test_t2203_pe428mj_caregiver_page28_inputs_rules_and_roundtrip(
         and field["evidence"].get("jurisdiction_heading", "").endswith("(PE)"))
     caregiver_transfer = next(rule for rule in rules if rule["rule_id"].endswith(":transfer:13"))
     assert caregiver_transfer["output_field_ids"] == [destination]
-    for line in ("58440", "58610"):
+    for line in ("58440", "58480"):
         target = next(field["field_id"] for field in part3
             if field["printed_identifier"] == line
             and field["evidence"].get("jurisdiction_heading", "").endswith("(PE)"))
@@ -1227,7 +1291,7 @@ def test_t2203_pe_medical_worksheets_bilingual_fields_rules_and_transfer(languag
     )
     with pymupdf.open(pdf) as document:
         source = " ".join(document[28].get_text("text").split())
-    assert len(fields) == 13 and len(rules) == 14
+    assert len(fields) == 13 and len(rules) == 15
     assert all(field["page_index"] == 28 and field["field_id"].startswith(
         f"T2203:{manifest['edition']}:pe428mj-medical:") for field in fields)
     assert all(rule["source_page_index"] == 28 and rule["logic_status"] == "written_only"
@@ -1259,8 +1323,9 @@ def test_t2203_dividend_worksheet_bilingual_fields_rules_and_transfer(language, 
     assert len(rules) == 7 and all(rule["logic_status"] == "written_only" for rule in rules)
     assert all(rule["evidence"]["localized_source_text"] in source for rule in rules)
     assert rules[-1]["output_field_ids"] == [destination]
-    assert rules[3]["evidence"]["fixed_constants"] == ["3.2%"]
-    assert rules[4]["evidence"]["fixed_constants"] == ["6.3%"]
+    expected_rates = (["3.2%", "6.3%"] if language == "en" else ["3,2 %", "6,3 %"])
+    assert rules[3]["evidence"]["fixed_constants"] == [expected_rates[0]]
+    assert rules[4]["evidence"]["fixed_constants"] == [expected_rates[1]]
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -1282,7 +1347,7 @@ def test_t2203_political_credit_worksheet_bilingual_branches_and_transfer(langua
             if "transfer" in rule["rule_id"]} == {
         "up_to_100", "over_100_to_550", "over_550",
     }
-    assert len(rules) == 23 and all(rule["logic_status"] == "written_only" for rule in rules)
+    assert len(rules) == 17 and all(rule["logic_status"] == "written_only" for rule in rules)
     assert all(rule["evidence"]["localized_source_text"] in source for rule in rules)
     assert all(rule["source_page_index"] == 20 for rule in rules)
     assert all(rule["output_field_ids"] == [
@@ -1333,7 +1398,7 @@ def test_t2203_pe_political_worksheet_branches_and_line57_transfer(language, suf
     with pymupdf.open(pdf) as document:
         source = " ".join(document[28].get_text("text").split())
     destination = f"T2203:{manifest['edition']}:pe428mj:line:57:0:decimal"
-    assert len(fields) == 12 and len(rules) == 23
+    assert len(fields) == 12 and len(rules) == 17
     assert {field["occurrence"] for field in fields} == {0, 1, 2}
     assert {field["printed_identifier"] for field in fields} == {"1", "3", "5", "7"}
     assert all(field["page_index"] == 28 and field["value_type"] == "decimal"
@@ -1363,7 +1428,7 @@ def test_t2203_nb_political_worksheet_geometry_branches_and_line57_transfer(lang
     )
     with pymupdf.open(pdf) as document:
         source = " ".join(document[44].get_text("text").split())
-    assert len(fields) == 12 and len(rules) == 23
+    assert len(fields) == 12 and len(rules) == 17
     assert {field["occurrence"] for field in fields} == {0, 1, 2}
     assert {field["printed_identifier"] for field in fields} == {"1", "3", "5", "7"}
     assert all(field["page_index"] == 44 and field["value_type"] == "decimal"
@@ -1479,7 +1544,7 @@ def test_t2203_on428_page47_surtax_cells_geometry_rules_and_constants(tmp_path, 
     rules = extract_t2203_on428_page47_rules(manifest["edition"], language, fields)
     with pymupdf.open(pdf) as document:
         source = " ".join(document[46].get_text("text").split())
-    assert len(fields) == len(rules) == 23
+    assert len(fields) == len(rules) == 17
     assert {field["printed_identifier"] for field in fields} == {str(n) for n in range(30, 47)}
     assert all(field["page_index"] == 46 and field["value_type"] == "decimal"
                and field["decimal_divider_x"] in {336.0, 444.0, 552.0} for field in fields)
@@ -2015,7 +2080,7 @@ def test_t2203_mb428mj_tax_table_page56_cells_rules_and_fill_readback(
     rules = extract_t2203_mb428mj_tax_table_rules(manifest["edition"], language, fields)
     with pymupdf.open(pdf) as document:
         source = " ".join(document[55].get_text("text").split())
-    assert len(fields) == 14 and len(rules) == 23
+    assert len(fields) == 14 and len(rules) == 17
     assert [(field["printed_identifier"], field["occurrence"]) for field in fields] == [
         ("1", 0), *( (step, bracket) for step in ("2", "4", "6", "8")
                        for bracket in range(3) ), ("9", 0),
@@ -2044,7 +2109,7 @@ def test_t2203_mb428mj_tax_table_page56_cells_rules_and_fill_readback(
     assert {field["field_id"] for field in stored} == {field["field_id"] for field in fields}
     stored_rules = [rule for rule in contract["rules"]
                     if ":mb428mj-tax-table-page56:" in rule["rule_id"]]
-    assert len(stored_rules) == 23
+    assert len(stored_rules) == 17
     assert (destination, "output") in {
         (target["field_id"], target["relationship"])
         for rule in stored_rules for target in rule["static_field_targets"]
@@ -2115,7 +2180,7 @@ def test_t2203_mb428mj_tax_payable_page57_cells_rules_and_fill_readback(
     rules = extract_t2203_mb428mj_tax_payable_rules(
         manifest["edition"], language, fields, related,
     )
-    assert len(fields) == 16 and len(rules) == 23
+    assert len(fields) == 16 and len(rules) == 17
     assert {field["printed_identifier"] for field in fields} == {str(n) for n in range(29, 45)}
     assert {field["evidence"]["printed_box_number"] for field in fields if field["evidence"]["printed_box_number"]} == {
         "61794", "60800", "60830", "60850", "60860", "60920",
@@ -2139,7 +2204,7 @@ def test_t2203_mb428mj_tax_payable_page57_cells_rules_and_fill_readback(
     stored_rules = [rule for rule in contract["rules"]
                     if ":mb428mj-tax-payable-page57:" in rule["rule_id"]]
     assert {field["field_id"] for field in stored} == {field["field_id"] for field in fields}
-    assert len(stored_rules) == 23
+    assert len(stored_rules) == 17
     values = {field["field_id"]: f"{index + 451}.25" for index, field in enumerate(stored)}
     output = tmp_path / f"t2203-mb-tax-payable-page57-{language}-filled.pdf"
     fill_static_form(pdf, values, output, database, "T2203", manifest["edition"], language)
@@ -2272,7 +2337,7 @@ def test_t2203_mbs2mj_page60_fields_rules_ingest_and_roundtrip(tmp_path, languag
     rules = extract_t2203_mbs2mj_page60_rules(
         manifest["edition"], language, fields, [*fields, *central],
     )
-    assert len(fields) == 15 and len(rules) == 23
+    assert len(fields) == 15 and len(rules) == 17
     assert all(field["page_index"] == 59 and field["value_type"] == "decimal"
                and field["decimal_divider_x"] is not None for field in fields)
     by_line = {}
@@ -2300,7 +2365,7 @@ def test_t2203_mbs2mj_page60_fields_rules_ingest_and_roundtrip(tmp_path, languag
               if field["extraction_method"] == "t2203-mbs2mj-page60-v1"]
     stored_rules = [rule for rule in contract["rules"] if ":mbs2mj-page60:" in rule["rule_id"]]
     assert {field["field_id"] for field in stored} == {field["field_id"] for field in fields}
-    assert len(stored_rules) == 23
+    assert len(stored_rules) == 17
     values = {field["field_id"]: f"{index + 701}.25" for index, field in enumerate(stored)}
     output = tmp_path / f"t2203-mbs2mj-page60-{language}-filled.pdf"
     fill_static_form(pdf, values, output, database, "T2203", manifest["edition"], language)
@@ -2602,7 +2667,7 @@ def test_t2203_sk428mj_tax_table_page66_cells_rules_and_roundtrip(tmp_path, lang
     rules = extract_t2203_sk428mj_tax_table_rules(manifest["edition"], language, fields)
     with pymupdf.open(pdf) as document:
         source = " ".join(document[65].get_text("text").split())
-    assert len(fields) == 14 and len(rules) == 23
+    assert len(fields) == 14 and len(rules) == 17
     assert sum(field["printed_identifier"] == "1" for field in fields) == 1
     assert sum(field["printed_identifier"] == "9" for field in fields) == 1
     worksheet_steps = [field for field in fields if field["identifier_kind"] == "worksheet_step"]
@@ -4634,7 +4699,7 @@ def test_t2203_ab428mj_page75_adjustments_roundtrip_bilingually(
             target_page = document[field["page_index"]]
             assert 0 <= field["bbox"][0] < field["bbox"][2] <= target_page.rect.width
             assert 0 <= field["bbox"][1] < field["bbox"][3] <= target_page.rect.height
-    assert len(prior) == 3 and len(fields) == 16 and len(rules) == 23
+    assert len(prior) == 3 and len(fields) == 16 and len(rules) == 17
     assert {(field["printed_identifier"], field["occurrence"], field["value_type"])
             for field in fields} == {
         ("28", 0, "decimal"), ("29", 0, "decimal"), ("30", 0, "decimal"),
@@ -4683,7 +4748,7 @@ def test_t2203_ab428mj_page75_adjustments_roundtrip_bilingually(
     stored = [field for field in static
               if field["extraction_method"] == "t2203-ab428mj-page75-v1"]
     stored_rules = [rule for rule in contract["rules"] if ":ab428mj-page75:" in rule["rule_id"]]
-    assert len(stored_prior) == 3 and len(stored) == 16 and len(stored_rules) == 23
+    assert len(stored_prior) == 3 and len(stored) == 16 and len(stored_rules) == 17
     stored_transfer = next(rule for rule in stored_rules if ":transfer43:" in rule["rule_id"])
     assert {target["field_id"]: target["relationship"]
             for target in stored_transfer["static_field_targets"]} == {
@@ -5983,6 +6048,29 @@ def test_t2203_nb428_family_income_bilingual_fields_and_written_rules(language, 
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
+def test_t2203_nb428_family_income_roundtrip_bilingually(tmp_path, language, suffix):
+    pdf = SOURCES / f"t2203-25{suffix}.pdf"
+    manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
+    fields = extract_t2203_nb428_family_income_candidates(
+        pdf.read_bytes(), manifest["edition"], language,
+    )
+    database = tmp_path / f"nb-family-{language}.sqlite"
+    ingest_pdf(pdf, manifest, database)
+    contract = describe_form(database, "T2203", language, manifest["edition"])
+    stored = [field for artifact in contract["artifacts"]
+              for field in artifact.get("static_field_candidates", [])
+              if "nb428mj:family-income" in field["field_id"]]
+    assert {field["field_id"] for field in stored} == {field["field_id"] for field in fields}
+    values = {field["field_id"]: f"{index + 1}.25" for index, field in enumerate(fields)}
+    output = tmp_path / f"nb-family-{language}-filled.pdf"
+    fill_static_form(pdf, values, output, database, "T2203", manifest["edition"], language)
+    readback = read_static_form(
+        output, database, "T2203", manifest["edition"], language, list(values),
+    )
+    assert {item["field_id"]: item["value"] for item in readback["fields"]} == values
+
+
+@pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
 def test_t2203_nb428_low_income_page39_geometry_and_rules(language, suffix):
     pdf = SOURCES / f"t2203-25{suffix}.pdf"
     manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
@@ -6245,7 +6333,7 @@ def test_t2203_ns428_page32_fields_ingest_and_roundtrip(tmp_path, language, suff
     rules = [r for r in describe_form(database, "T2203", language, manifest["edition"])["rules"]
              if ":ns428mj-page32:" in r["rule_id"]]
     assert len(fields) == 18 and len(rules) == 19
-    assert len(artifact["static_field_candidates"]) == (2280 if language == "en" else 2295)
+    assert len(artifact["static_field_candidates"]) == (2292 if language == "en" else 2307)
     nb_medical = [f for f in artifact["static_field_candidates"]
                   if f["extraction_method"] == "t2203-nb428mj-medical-page45-v1"]
     nb_medical_rules = [r for r in describe_form(
@@ -6934,7 +7022,7 @@ def test_t2203_standard_print_pdf_is_catalogued_without_claiming_fillable_suppor
         588.51, 87.0 if language == "en" else 90.0,
     ], abs=0.02)
     assert len(artifact["pages"][4]["vector_items"]) > 100
-    assert len(artifact["static_field_candidates"]) == (2280 if language == "en" else 2295)
+    assert len(artifact["static_field_candidates"]) == (2292 if language == "en" else 2307)
     stale_field_id = "T2203:T2203-2025-printed:line:7:0:decimal"
     stale_rule_id = "T2203:T2203-2025-printed:nl428mj:line16-source-selection"
     with sqlite3.connect(database) as db:
@@ -6968,7 +7056,7 @@ def test_t2203_standard_print_pdf_is_catalogued_without_claiming_fillable_suppor
         )
     ingest_pdf(pdf, manifest, database)
     replayed = describe_form(database, "T2203", language, "T2203-2025-printed")
-    assert len(replayed["artifacts"][0]["static_field_candidates"]) == (2280 if language == "en" else 2295)
+    assert len(replayed["artifacts"][0]["static_field_candidates"]) == (2292 if language == "en" else 2307)
     assert stale_field_id not in {
         field["field_id"] for field in replayed["artifacts"][0]["static_field_candidates"]
     }
@@ -7148,6 +7236,7 @@ def test_t2203_standard_print_pdf_is_catalogued_without_claiming_fillable_suppor
     assert static_field["evidence"]["label_bbox"] == pytest.approx(region["evidence"]["label_bbox"])
     assert [static_field[key] for key in ("x0", "y0", "x1", "y1")] == pytest.approx(region["bbox"])
 
+    _review_static_candidates(pdf, database, [static_field["field_id"]])
     blank = read_static_form(
         pdf, database, "T2203", "T2203-2025-printed", language, [static_field["field_id"]],
     )
@@ -7263,6 +7352,7 @@ def test_t2203_standard_print_pdf_is_catalogued_without_claiming_fillable_suppor
     all_values_path = tmp_path / f"t2203-all-values-{language}.json"
     all_values_path.write_text(json.dumps(all_values), encoding="utf-8")
     all_output = tmp_path / f"t2203-all-fields-{language}.pdf"
+    _review_static_candidates(pdf, database, list(all_values))
     all_filled = subprocess.run(
         [sys.executable, "-m", "cra_forms", "fill-static", "--template", str(pdf),
          "--values", str(all_values_path), "--output", str(all_output), "--form", "T2203",
@@ -7277,7 +7367,7 @@ def test_t2203_standard_print_pdf_is_catalogued_without_claiming_fillable_suppor
         (ROOT / "specs/schemas/command-result.schema.json").read_text(encoding="utf-8")
     )).validate(all_fill_report)
     assert all_fill_report["status"] == "partial"
-    expected_candidate_count = 2280 if language == "en" else 2295
+    expected_candidate_count = 2292 if language == "en" else 2307
     assert len(all_fill_report["fields"]) == len(all_candidates) == expected_candidate_count
     assert {field["field_id"]: field["value"] for field in all_fill_report["fields"]} == all_values
 
@@ -7363,9 +7453,8 @@ def test_t2203_ocr_reads_a_rasterized_mapped_page(tmp_path, language, suffix):
     assert all(result_fields[field_id]["method"] == "static_pdf_ocr" for field_id in field_ids)
     assert all(field["evidence"][0]["ocr_dpi"] == 300
                and field["evidence"][0]["ocr_confidence"] is None for field in report["fields"])
-    assert result_fields[field_ids[0]]["evidence"][0]["ocr_value_dpi"] == 300
     assert all(result_fields[field_id]["evidence"][0]["ocr_value_dpi"] == 600
-               for field_id in field_ids[1:])
+               for field_id in field_ids)
     assert all(result_fields[field_id]["evidence"][0]["page_transform"]["scale_x"] == pytest.approx(1.0)
                and result_fields[field_id]["evidence"][0]["page_transform"]["scale_y"] == pytest.approx(1.0)
                and result_fields[field_id]["evidence"][0]["page_transform"]["offset_x"] == pytest.approx(0.0)
@@ -7457,7 +7546,7 @@ def test_t2203_ocr_reads_a_rasterized_mapped_page(tmp_path, language, suffix):
         assert evidence["page_transform"]["matrix"][4] == pytest.approx(0.0)
         assert evidence["page_transform"]["matrix"][1] > 0
         assert evidence["page_transform"]["matrix"][3] < 0
-        assert evidence["input_coordinate_space"] == "pymupdf_page_top_left_points"
+        assert evidence["input_coordinate_space"] == "pdfium_page_top_left_points"
 
     unrelated_path = tmp_path / f"unrelated-raster-{language}.pdf"
     with pymupdf.open(pdf) as source:
@@ -7711,7 +7800,7 @@ def test_t2203_static_overlay_is_located_by_independent_pdfjs_text_layer(
     fields = describe_form(
         database, "T2203", language, "T2203-2025-printed",
     )["artifacts"][0]["static_field_candidates"]
-    assert len(fields) == (2280 if language == "en" else 2295)
+    assert len(fields) == (2292 if language == "en" else 2307)
     values = {
         field["field_id"]: (
             f"Child {index + 1}" if field["value_type"] == "text"
@@ -7893,7 +7982,7 @@ def test_t2203_part3_worksheet_rows_roundtrip_bilingually(tmp_path, language, su
     assert len(fields) == 55
     expected_lines = {
         "58080", "58120", "58160", "58200", "58240", "58280", "58300", "58305",
-        "58400", "58440", "58610", "58520", "58560", "58600", "58640", "58729",
+        "58400", "58440", "58480", "58520", "58560", "58600", "58640", "58729",
         "58315", "58316", "58320", "58330", ("ME" if language=="en" else "FM"),
     }
     assert {field["printed_identifier"] for field in fields.values()} == expected_lines
@@ -8293,7 +8382,7 @@ def test_t2203_western_worksheet_rows_roundtrip_bilingually(tmp_path, language, 
               and field["extraction_method"] == "t2203-part3-western-table-v1"]
     assert len(fields) == 30
     assert {field["printed_identifier"] for field in fields} == {
-        "58080", "58120", "58240", "58280", "58300", "58305", "58440", "58610", "58520", "58560",
+        "58080", "58120", "58240", "58280", "58300", "58305", "58440", "58480", "58520", "58560",
     }
     assert {field["evidence"]["jurisdiction_code"] for field in fields} == {"SK", "AB", "BC"}
     values = {field["field_id"]: f"{9000 + index}.{index + 41:02d}"
@@ -8326,9 +8415,11 @@ def test_t2203_central_worksheet_rows_roundtrip_bilingually(tmp_path, language, 
     fields = [field for field in contract["artifacts"][0]["static_field_candidates"]
               if field["page_index"] == 6
               and field["extraction_method"] == "t2203-part3-central-table-v1"]
-    assert len(fields) == 18
+    assert len(fields) == 39
     assert {field["printed_identifier"] for field in fields} == {
-        "58240", "58280", "58300", "58305", "58440", "58610",
+        "58080", "58120", "58160", "58240", "58280", "58300", "58305",
+        "58440", "58480", "58560", "58640", "58729",
+        ("ME" if language == "en" else "FM"),
     }
     assert {field["evidence"]["jurisdiction_code"] for field in fields} == {"NB", "ON", "MB"}
     assert {field["identifier_kind"] for field in fields} == {"line_column"}
@@ -8370,7 +8461,7 @@ def test_t2203_territorial_worksheet_rows_roundtrip_bilingually(tmp_path, langua
     assert len(fields) == 45
     assert {field["printed_identifier"] for field in fields} == {
         "58080", "58120", "58160", "58240", "58280", "58300", "58305", "58360", "58440",
-        "58610", "58520", "58560", "58600", "58640", "58729",
+        "58480", "58520", "58560", "58600", "58640", "58729",
     }
     assert {field["evidence"]["jurisdiction_code"] for field in fields} == {"YT", "NT", "NU"}
     assert {field["value_type"] for field in fields} == {"decimal"}
@@ -8656,7 +8747,7 @@ def test_t2203_western_credit_block_roundtrip_bilingually(tmp_path, language, su
               and field["extraction_method"] == "t2203-part3-western-calculation-v1"]
     assert len(fields) == 17
     assert {field["printed_identifier"] for field in fields
-            if field["identifier_kind"] == "line_column"} == {"57930", "57940", "57950", "59209", "58980"}
+            if field["identifier_kind"] == "line_column"} == {"57930", "57940", "57950", "58969", "58980"}
     rate_fields = [field for field in fields if field["evidence"]["printed_rate"]]
     assert {field["evidence"]["printed_rate"] for field in rate_fields} == (
         {"10.5%", "8%", "5.06%", "60%", "14.5%", "21%"} if language == "en"

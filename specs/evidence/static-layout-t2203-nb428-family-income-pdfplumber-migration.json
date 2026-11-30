@@ -1,0 +1,28 @@
+{
+  "experiment": "P6",
+  "hypothesis": "PDFPlumber can replace PyMuPDF for the NB428MJ adjusted-family-income worksheet without changing field identity, descriptions, or bounding boxes, while preserving bilingual fill/readback.",
+  "result": {
+    "pdfs": ["T2203 2025 English", "T2203 2025 French"],
+    "fields_per_language": 11,
+    "field_ids_exact": true,
+    "descriptions_exact": true,
+    "maximum_bbox_drift_points": 0.0,
+    "focused_tests": "4 passed, 299 deselected in 118.73 seconds",
+    "coverage": [
+      "bilingual localized rules and source text",
+      "full-package ingest to SQLite",
+      "bilingual static PDF fill",
+      "bilingual PDF readback of all 11 fields"
+    ],
+    "validation_tradeoff": "Localized label presence is checked as unordered page tokens, with exact source descriptions retained and row positions plus vector cell geometry binding the writable cells. This is weaker than exact phrase-to-row validation; rule text and source wording are still asserted against the PyMuPDF fixture in the current tests."
+  },
+  "implementation": {
+    "backend": "pdfplumber 0.11.11",
+    "files": [
+      "cra_forms/static_layout.py",
+      "cra_forms/static_layout_pdfplumber.py",
+      "tests/test_t1_t2203_printed_inventory.py"
+    ]
+  },
+  "command": "UV_PROJECT_ENVIRONMENT=/tmp/cra-pdf-audit-311 uv run --project . --locked --extra test pytest -q tests/test_t1_t2203_printed_inventory.py -k 'nb428_family_income' --disable-warnings --maxfail=1"
+}

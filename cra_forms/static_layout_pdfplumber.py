@@ -1,0 +1,2110 @@
+"""PDFPlumber implementation of selected specialized static-layout extractors."""
+
+from __future__ import annotations
+
+import re
+import struct
+from io import BytesIO
+from typing import Any
+
+import pdfplumber
+
+
+ROWS = (
+    ("52100", "NL"), ("52110", "PE"), ("52120", "NS"), ("52130", "NB"),
+    ("52140", "QC"), ("52150", "ON"), ("52160", "MB"), ("52170", "SK"),
+    ("52180", "AB"), ("52190", "BC"), ("52210", "YT"), ("52200", "NT"),
+    ("52230", "NU"), ("52220", "OTHER"),
+)
+
+
+def _localized_label_tokens_present(labels: list[str], page_text: str) -> bool:
+    """Check localized wording despite interleaved columns and fused word boundaries."""
+    page_tokens = set(re.findall(r"[^\W_]+", page_text.casefold()))
+    for label in labels:
+        for token in re.findall(r"[^\W_]+", label.casefold()):
+            if token not in page_tokens and not (
+                len(token) >= 6 and any(word.startswith(token) for word in page_tokens)
+            ):
+                return False
+    return True
+
+
+def _extract_t2203_nb428_family_income_pdfplumber(
+    pdf_bytes: bytes, edition_id: str, language: str,
+) -> list[dict[str, Any]]:
+    """Map NB428MJ's bilingual two-column family-income worksheet."""
+    if language not in {"en", "fr"}:
+        raise ValueError("T2203 NB428MJ family-income extraction requires an official language")
+    labels = {
+        "en": {
+            "heading": "Adjusted family income calculation for the New Brunswick low-income tax reduction",
+            "34": 'Net income from line 23600 of the return (or the amount you would have entered if the instructions on line 23600 said "if negative, show in brackets")',
+            "35": "Total of the universal child care benefit (UCCB) repayment (line 21300 of the return) and the registered disability savings plan (RDSP) income repayment (included on line 23200 of the return)",
+            "36": "Line 34 plus line 35", "37": "Total of the UCCB income (line 11700 of the return) and the RDSP income (line 12500 of the return)",
+            "38": 'Line 36 minus line 37 (if negative, enter "0")', "39": "Add the amounts from line 38 of columns 1 and 2, if any. Enter this amount on line 45.",
+        },
+        "fr": {
+            "heading": "Calcul du revenu familial rajusté pour la réduction d'impôt du Nouveau-Brunswick",
+            "34": 'Revenu net de la ligne 23600 de la déclaration (ou le montant que vous auriez inscrit si les instructions à la ligne 23600 avaient été « si négatif, indiquez le montant entre parenthèses »)',
+            "35": "Total du remboursement de la prestation universelle pour la garde d'enfants (PUGE) (ligne 21300 de la déclaration) et du remboursement d'un régime enregistré d'épargne-invalidité (REEI) (inclus à la ligne 23200 de la déclaration)",
+            "36": "Ligne 34 plus ligne 35", "37": "Total du revenu de la PUGE (ligne 11700 de la déclaration) et du REEI (ligne 12500 de la déclaration)",
+            "38": 'Ligne 36 moins ligne 37 (si négatif, inscrivez « 0 »)', "39": "Additionnez les montants de la ligne 38 des colonnes 1 et 2, s'il y en a. Inscrivez ce montant à la ligne 45.",
+        },
+    }[language]
+    page_index = 38
+    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
+        if len(document.pages) <= page_index:
+            raise ValueError("T2203 NB428MJ page 39 is missing")
+        page = document.pages[page_index]
+        words = page.extract_words(x_tolerance=1.5, y_tolerance=3)
+        text = " ".join(word["text"] for word in words)
+        if not _localized_label_tokens_present(list(labels.values()), text):
+            raise ValueError("T2203 NB428MJ localized family-income labels do not match")
+        horizontal: list[tuple[float, float, float]] = []
+        vertical: list[tuple[float, float, float]] = []
+
+        def add_segment(x0: float, top: float, x1: float, bottom: float) -> None:
+            if abs(top - bottom) < .1:
+                horizontal.append((float(top), min(float(x0), float(x1)), max(float(x0), float(x1))))
+            elif abs(x0 - x1) < .1:
+                vertical.append((float(x0), min(float(top), float(bottom)), max(float(top), float(bottom))))
+
+        for line in page.lines:
+            add_segment(line["x0"], line["top"], line["x1"], line["bottom"])
+        for rect in page.rects:
+            x0, top, x1, bottom = (rect[key] for key in ("x0", "top", "x1", "bottom"))
+            add_segment(x0, top, x1, top); add_segment(x1, top, x1, bottom)
+            add_segment(x1, bottom, x0, bottom); add_segment(x0, bottom, x0, top)
+        for curve in page.curves:
+            points = [item[1] for item in curve.get("path", []) if item[0] in {"m", "l"}]
+            for (x0, y0), (x1, y1) in zip(points, points[1:]):
+                add_segment(x0, y0, x1, y1)
+
+        row_geometry = {
+            "34": ((333., 357.), (363., 396.), False),
+            "35": ((357., 390.), (396., 429.), True),
+            "36": ((390., 402.), (429., 441.), True),
+            "37": ((402., 426.), (441., 465.), True),
+            "38": ((426., 438.), (465., 477.), True),
+        }
+        columns = ((380.75, 462.25, 444.), (488.75, 570.25, 552.))
+        candidates: list[dict[str, Any]] = []
+        marker_y = {"34": 347.96, "35": 380.96, "36": 392.96,
+                    "37": 416.96, "38": 428.96}
+        for line, (en_geometry, fr_geometry, after_operator) in row_geometry.items():
+            top, bottom = fr_geometry if language == "fr" else en_geometry
+            expected_y = marker_y[line] + (39. if language == "fr" else 0.)
+            markers = [word for word in words if word["text"] == line
+                       and word["x0"] > 570 and abs(word["top"] - expected_y) < 1.]
+            if len(markers) != 1:
+                raise ValueError(f"T2203 NB428MJ line {line} marker is not unique")
+            for occurrence, (left, right, divider) in enumerate(columns):
+                x0 = left + (12. if after_operator else 0.)
+                covered = x0
+                for seg_left, seg_right in sorted((l, r) for y, l, r in horizontal
+                                                  if abs(y - bottom) < .2 and r >= x0 - .7 and l <= right + .7):
+                    if seg_left > covered + .8:
+                        break
+                    covered = max(covered, seg_right)
+                if covered < right - .7 or not any(
+                    abs(x - divider) < .35 and y0 - .2 <= top and y1 + .2 >= bottom
+                    for x, y0, y1 in vertical
+                ):
+                    raise ValueError(f"T2203 NB428MJ line {line} column {occurrence + 1} geometry is missing")
+                candidates.append({
+                    "field_id": f"T2203:{edition_id}:nb428mj:family-income:line:{line}:{occurrence}:decimal",
+                    "identifier_kind": "line", "printed_identifier": line,
+                    "section_id": "NB428MJ-adjusted-family-income", "occurrence": occurrence,
+                    "value_type": "decimal", "description": labels[line], "page_index": page_index,
+                    "bbox": [x0 + .5, top + .5, right - .5, bottom - .5],
+                    "label_bbox": [float(markers[0]["x0"]), float(markers[0]["top"]),
+                                   float(markers[0]["x1"]), float(markers[0]["bottom"])],
+                    "coordinate_space": "pymupdf_page_top_left_points",
+                    "extraction_method": "t2203-nb428mj-family-income-page39-v1",
+                    "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+                    "evidence": {"form_section": "NB428MJ low-income tax reduction",
+                                 "printed_line": line, "column": occurrence + 1,
+                                 "localized_source_text": labels[line], "cell_rule_y": bottom,
+                                 "cell_x": [x0, right], "decimal_divider_x": divider},
+                })
+        line = "39"
+        top, bottom = (438., 462.) if language == "en" else (477., 501.)
+        expected_y = 452.96 + (39. if language == "fr" else 0.)
+        markers = [word for word in words if word["text"] == line and word["x0"] > 570
+                   and abs(word["top"] - expected_y) < 1.]
+        left, right, divider = columns[1]
+        covered = max((r for y, l, r in horizontal if abs(y - bottom) < .2
+                       and l <= right + .7 and r >= left - .7), default=0.)
+        if len(markers) != 1 or covered < right - .7 or not any(
+            abs(x - divider) < .35 and y0 - .2 <= top and y1 + .2 >= bottom
+            for x, y0, y1 in vertical
+        ):
+            raise ValueError("T2203 NB428MJ line 39 geometry is missing")
+        candidates.append({
+            "field_id": f"T2203:{edition_id}:nb428mj:family-income:line:39:0:decimal",
+            "identifier_kind": "line", "printed_identifier": "39",
+            "section_id": "NB428MJ-adjusted-family-income", "occurrence": 0,
+            "value_type": "decimal", "description": labels["39"], "page_index": page_index,
+            "bbox": [left + .5, top + .5, right - .5, bottom - .5],
+            "label_bbox": [float(markers[0]["x0"]), float(markers[0]["top"]),
+                           float(markers[0]["x1"]), float(markers[0]["bottom"])],
+            "coordinate_space": "pymupdf_page_top_left_points",
+            "extraction_method": "t2203-nb428mj-family-income-page39-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+            "evidence": {"form_section": "NB428MJ adjusted-family-income calculation",
+                         "printed_line": line, "localized_source_text": labels[line],
+                         "cell_rule_y": bottom, "cell_x": [left, right],
+                         "decimal_divider_x": divider},
+        })
+        if len(candidates) != 11:
+            raise ValueError("T2203 NB428MJ family-income worksheet must yield 11 cells")
+        return candidates
+
+
+def _f32(value: float) -> float:
+    return struct.unpack("f", struct.pack("f", float(value)))[0]
+
+
+def extract_t2203_part1_candidates(
+    pdf_bytes: bytes, edition_id: str, language: str,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Extract the two allocation columns, requiring all bilingual source cues."""
+    if language not in {"en", "fr"}:
+        raise ValueError("T2203 Part 1 extraction requires an official language")
+    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
+        if len(document.pages) < 3:
+            raise ValueError("T2203 Part 1 page is missing")
+        page = document.pages[2]
+        text = " ".join((page.extract_text() or "").split())
+        if language == "en":
+            section = "Part 1 – Allocating income to multiple jurisdictions"
+            headings = ("Column 2", "Column 3")
+            header_cues = ("Allocation of business income earned in the year", "Excess income")
+            jurisdictions = dict(zip((code for _, code in ROWS), (
+                "Newfoundland and Labrador", "Prince Edward Island", "Nova Scotia", "New Brunswick",
+                "Quebec", "Ontario", "Manitoba", "Saskatchewan", "Alberta", "British Columbia",
+                "Yukon", "Northwest Territories", "Nunavut", "Other (Outside Canada)",
+            )))
+            rules_rx = (r"Column 2\s*:.*?(?=Column 3\s*:)", r"Column 3\s*:.*?(?=Column 4\s*:)")
+            part, column, admin = "Part 1", "Column", "Jurisdiction"
+        else:
+            section = "Partie 1 – Allocation du revenu aux administrations multiples"
+            headings = ("Colonne 2", "Colonne 3")
+            header_cues = ("Allocation du revenu d'entreprise gagné", "Excédent de revenu")
+            jurisdictions = dict(zip((code for _, code in ROWS), (
+                "Terre-Neuve-et-Labrador", "Île-du-Prince-Édouard", "Nouvelle-Écosse", "Nouveau-Brunswick",
+                "Québec", "Ontario", "Manitoba", "Saskatchewan", "Alberta", "Colombie-Britannique",
+                "Yukon", "Territoires du Nord-Ouest", "Nunavut", "Autres (extérieur du Canada)",
+            )))
+            rules_rx = (r"Colonne 2\s*:.*?(?=Colonne 3\s*:)", r"Colonne 3\s*:.*?(?=Colonne 4\s*:)")
+            part, column, admin = "Partie 1", "Colonne", "Administration"
+        if section not in text:
+            raise ValueError("T2203 Part 1 heading does not match the selected language")
+
+        words = [{**w, "x0": _f32(w["x0"]), "x1": _f32(w["x1"]),
+                  "top": _f32(w["top"]), "bottom": _f32(w["bottom"])}
+                 for w in page.extract_words(x_tolerance=1.5, y_tolerance=3)]
+        row_words: dict[str, tuple[float, float, float, float]] = {}
+        for code, _ in ROWS:
+            matches = [w for w in words if w["text"] == code and w["x0"] > 350 and w["top"] > 400]
+            if len(matches) != 1:
+                raise ValueError(f"T2203 Part 1 row code {code} is not unique")
+            w = matches[0]
+            row_words[code] = tuple(w[key] for key in ("x0", "top", "x1", "bottom"))
+
+        horizontal: list[tuple[float, float, float]] = []
+        vertical: list[tuple[float, float, float]] = []
+        def segment(a: tuple[float, float], b: tuple[float, float]) -> None:
+            x0, y0 = map(_f32, a); x1, y1 = map(_f32, b)
+            if abs(y0-y1) < .1: horizontal.append((y0, min(x0,x1), max(x0,x1)))
+            elif abs(x0-x1) < .1: vertical.append((x0, min(y0,y1), max(y0,y1)))
+        for line in page.lines:
+            segment((line["x0"], line["top"]), (line["x1"], line["bottom"]))
+        for rect in page.rects:
+            x0,y0,x1,y1=(rect[key] for key in ("x0","top","x1","bottom"))
+            segment((x0,y0),(x1,y0)); segment((x1,y0),(x1,y1))
+            segment((x1,y1),(x0,y1)); segment((x0,y1),(x0,y0))
+        for curve in page.curves:
+            path = curve.get("path", [])
+            pts = [item[1] for item in path if item[0] in {"m", "l"}]
+            for a,b in zip(pts, pts[1:]): segment(a,b)
+            if pts and any(item[0] == "h" for item in path): segment(pts[-1],pts[0])
+
+        def text_box(box: tuple[float,float,float,float]) -> str:
+            x0,y0,x1,y1=box
+            selected=[w for w in words if w["x0"]>=x0-.2 and w["x1"]<=x1+.2
+                      and w["top"]>=y0-.2 and w["bottom"]<=y1+.2]
+            selected.sort(key=lambda w:(w["top"],w["x0"]))
+            return " ".join(w["text"] for w in selected)
+
+        candidates=[]; headers={}
+        for code, region in ROWS:
+            label_box=row_words[code]; cy=(label_box[1]+label_box[3])/2
+            ys=sorted({y for y,x0,x1 in horizontal if 100<=x0<=370 and 90<=x1-x0<=120 and abs(y-cy)<=8})
+            above=[y for y in ys if y<cy]; below=[y for y in ys if y>cy]
+            if not above or not below: raise ValueError(f"T2203 Part 1 row {code} has no vector boundaries")
+            top,bottom=max(above),min(below)
+            if not 11.5<=bottom-top<=12.5: raise ValueError(f"T2203 Part 1 row {code} has unexpected height")
+            cell_lines=[(x0,x1) for y,x0,x1 in horizontal if abs(y-top)<.1 and 90<=x1-x0<=120
+                        and any(abs(y2-bottom)<.1 and abs(a-x0)<.1 and abs(b-x1)<.1
+                                for y2,a,b in horizontal)]
+            cell_lines=sorted(set(c for c in cell_lines if c[0]<361 and c[1]<361))
+            groups=[]
+            for c in cell_lines:
+                if groups and abs(groups[-1][0][0]-c[0])<=.5 and abs(groups[-1][0][1]-c[1])<=.5: groups[-1].append(c)
+                else: groups.append([c])
+            cell_lines=[(min(c[0] for c in g),max(c[1] for c in g)) for g in groups]
+            if len(cell_lines)!=2 or abs(cell_lines[0][1]-cell_lines[1][0])>1:
+                raise ValueError(f"T2203 Part 1 row {code} does not have two adjacent amount cells")
+            row_box=(24,top,cell_lines[0][0]-.5,bottom); row_label=text_box(row_box)
+            if jurisdictions[region].casefold() not in row_label.casefold():
+                raise ValueError(f"T2203 Part 1 row label for {code} does not match the expected jurisdiction")
+            for col,(left,right) in zip((2,3),cell_lines):
+                dividers=sorted({round(x,2) for x,y0,y1 in vertical if left+.5<x<right-.5 and abs(y0-top)<=.5 and abs(y1-bottom)<=.5})
+                if len(dividers)!=1: raise ValueError(f"T2203 Part 1 row {code} column {col} has no unique cents divider")
+                if col not in headers:
+                    hb=(left,top-42,right,top); ht=text_box(hb)
+                    if headings[col-2] not in ht or header_cues[col-2].casefold() not in ht.casefold():
+                        raise ValueError(f"T2203 Part 1 column {col} heading is not verified")
+                    headers[col]=(ht,hb)
+                ht,hb=headers[col]; fid=f"T2203:{edition_id}:line_column:{code}.{col}:0:decimal"
+                candidates.append({"field_id":fid,"identifier_kind":"line_column","printed_identifier":code,
+                    "occurrence":0,"value_type":"decimal","description":f"{part}. {column} {col}: {ht}. {admin}: {row_label}.",
+                    "page_index":2,"bbox":[left+.5,top+.5,right-.5,bottom-.5],"label_bbox":list(label_box),
+                    "coordinate_space":"pymupdf_page_top_left_points","extraction_method":"t2203-part1-row-grid-v1",
+                    "status":"geometry_candidate_review_required","decimal_divider_x":dividers[0],
+                    "evidence":{"row_code_bbox":list(label_box),"jurisdiction_label":row_label,
+                    "jurisdiction_label_bbox":list(row_box),"column_header":ht,"column_header_bbox":list(hb),
+                    "row_top_rule_y":top,"row_bottom_rule_y":bottom,"cell_border_x":[left,right],
+                    "decimal_divider_x":dividers[0],"source_page_index":2}})
+        if len(candidates)!=28: raise ValueError("T2203 Part 1 extraction did not produce all 28 amount cells")
+        rules=[]
+        for col,pattern in zip((2,3),rules_rx):
+            match=re.search(pattern,text,re.IGNORECASE)
+            if not match: raise ValueError(f"T2203 Part 1 column {col} instruction is missing")
+            inputs=[c["field_id"] for c in candidates if c["field_id"].split(":")[-3].endswith(f".{col}")]
+            rules.append({"rule_id":f"T2203:{edition_id}:part1:column{col}-allocation","rule_kind":"allocation_instruction",
+                "rule_text":match.group(0),"logic_status":"written_only","extraction_method":"t2203-part1-instruction-text-v1",
+                "source_page_index":2,"input_field_ids":inputs,"output_field_ids":[]})
+        return candidates,rules
+
+
+def extract_t2203_nl428_first_page_candidates(
+    pdf_bytes: bytes, edition_id: str, language: str,
+) -> list[dict[str, Any]]:
+    """Extract NL428MJ summary cells using permissive PDFPlumber geometry."""
+    if language not in {"en", "fr"}:
+        raise ValueError("T2203 NL428MJ extraction requires an official language")
+    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
+        if len(document.pages) <= 13:
+            raise ValueError("T2203 NL428MJ first page is missing")
+        page = document.pages[13]
+        words_raw = page.extract_words(x_tolerance=1.5, y_tolerance=3)
+        text = " ".join(w["text"] for w in words_raw)
+        title = "Part 4 – Newfoundland and Labrador Tax" if language == "en" else "Partie 4 – Impôt de Terre-Neuve-et-Labrador"
+        subtitle = "(multiple jurisdictions)" if language == "en" else "(administrations multiples)"
+        form_name = "Form NL428MJ" if language == "en" else "Formulaire NL428MJ"
+        if title not in text or subtitle not in text or form_name not in text:
+            raise ValueError("T2203 NL428MJ page heading does not match the selected language")
+        specs = [
+            ("1", "Enter your taxable income from line 26000 of your return." if language=="en" else "Inscrivez votre revenu imposable selon la ligne 26000 de votre déclaration.", "decimal",488.8,570.5,552.,-3.,0.),
+            ("16", "Newfoundland and Labrador tax on taxable income from line 8 or 15" if language=="en" else "Impôt de Terre-Neuve-et-Labrador sur le revenu imposable selon la ligne 8 ou 15", "decimal",488.8,570.5,552.,-3.,0.),
+            ("17", "Newfoundland and Labrador unallocated tax on split income" if language=="en" else "Impôt non-attribué de Terre-Neuve-et-Labrador sur le revenu fractionné", "decimal",488.8,570.5,552.,-3.,0.),
+            ("18", "Line 16 plus line 17" if language=="en" else "Ligne 16 plus ligne 17", "decimal",488.8,570.5,552.,-3.,0.),
+            ("19", "Newfoundland and Labrador non-refundable tax credits" if language=="en" else "Crédits d'impôt non remboursables de Terre-Neuve-et-Labrador", "decimal",380.8,462.5,444.,-15.,0.),
+            ("20", "Newfoundland and Labrador dividend tax credit" if language=="en" else "Crédit d'impôt de Terre-Neuve-et-Labrador pour dividendes", "decimal",380.8,462.5,444.,-15.,0.),
+            ("21", "Amount from line 40427 of your return" if language=="en" else "Montant de la ligne 40427 de votre déclaration", "decimal",215.8,297.5,279.,-3.,0.),
+            ("21", "Amount from line 40427 of your return" if language=="en" else "Montant de la ligne 40427 de votre déclaration", "decimal",380.8,462.5,444.,-15.,0.),
+            ("22", "Add lines 19 to 21." if language=="en" else "Additionnez les lignes 19 à 21.", "decimal",380.8,462.5,444.,-3.,0.),
+            ("23", "Line 18 minus line 22" if language=="en" else "Ligne 18 moins ligne 22", "decimal",488.8,570.5,552.,-3.,0.),
+            ("24", "Amount from line 14 of Part 7 of Form T691" if language=="en" else "Montant de la ligne 14 de la partie 7 du formulaire T691", "decimal",326.8,405.5,387.,-3.,0.),
+            ("24", "Amount from line 14 of Part 7 of Form T691" if language=="en" else "Montant de la ligne 14 de la partie 7 du formulaire T691", "decimal",488.8,570.5,552.,-15.,0.),
+            ("25", "Line 23 plus line 24" if language=="en" else "Ligne 23 plus ligne 24", "decimal",488.8,570.5,552.,-3.,0.),
+            ("26", "Percentage of income allocated to NL in Part 1" if language=="en" else "Pourcentage du revenu alloué à NL de la partie 1", "percentage",488.8,559.,None,-3.,0.),
+            ("27", "Line 25 multiplied by the percentage from line 26" if language=="en" else "Ligne 25 multipliée par le pourcentage de la ligne 26", "decimal",488.8,570.5,552.,-3.,0.),
+        ]
+        expected = ({"1":102.,"16":489.,"17":501.,"18":513.,"19":537.,"20":561.,"21":585.,"22":597.,"23":609.,"24":633.,"25":645.,"26":657.,"27":669.} if language=="en" else {"1":102.,"16":492.,"17":504.,"18":516.,"19":540.,"20":573.,"21":597.,"22":609.,"23":621.,"24":645.,"25":657.,"26":669.,"27":681.})
+        words=[{**w,"x0":_f32(w["x0"]),"x1":_f32(w["x1"]),"top":_f32(w["top"]),"bottom":_f32(w["bottom"])} for w in words_raw]
+        horizontal=[];vertical=[]
+        def segment(a,b):
+            x0,y0=map(_f32,a);x1,y1=map(_f32,b)
+            if abs(y0-y1)<.1:horizontal.append((y0,min(x0,x1),max(x0,x1)))
+            elif abs(x0-x1)<.1:vertical.append((x0,min(y0,y1),max(y0,y1)))
+        for item in page.lines:segment((item["x0"],item["top"]),(item["x1"],item["bottom"]))
+        for item in page.rects:
+            x0,y0,x1,y1=(item[k] for k in ("x0","top","x1","bottom"))
+            for a,b in (((x0,y0),(x1,y0)),((x1,y0),(x1,y1)),((x1,y1),(x0,y1)),((x0,y1),(x0,y0))):segment(a,b)
+        for item in page.curves:
+            path=item.get("path",[]);pts=[p[1] for p in path if p[0] in {"m","l"}]
+            for a,b in zip(pts,pts[1:]):segment(a,b)
+            if pts and any(p[0]=="h" for p in path):segment(pts[-1],pts[0])
+        candidates=[];occurrences={"1":1}
+        for line_id,label,value_type,x0,x1,divider,top_offset,bottom_offset in specs:
+            if label.casefold() not in text.casefold():raise ValueError(f"T2203 NL428MJ line {line_id} localized label is missing")
+            y=expected[line_id];matches=[w for w in words if w["text"]==line_id and w["x0"]>=460 and abs(w["top"]-y)<=1.]
+            if len(matches)!=1:raise ValueError(f"T2203 NL428MJ line {line_id} number is not unique")
+            word=matches[0];label_bbox=tuple(word[k] for k in ("x0","top","x1","bottom"))
+            if language=="fr" and line_id=="20":top_offset=-24.
+            y0=word["top"]+top_offset;y1=word["bottom"]+bottom_offset
+            occurrence=occurrences.get(line_id,0);occurrences[line_id]=occurrence+1
+            cell_x0,cell_x1,cell_divider=x0,x1,divider
+            if language=="fr" and line_id=="21" and occurrence==0:cell_x0,cell_x1,cell_divider=212.8,294.5,276.
+            elif language=="fr" and line_id=="24" and occurrence==0:cell_x0,cell_x1,cell_divider=320.8,402.5,384.
+            if line_id in {"17","18"}:cell_x0=500.8
+            elif line_id in {"20","22"} or (line_id=="21" and occurrence==1):cell_x0=392.8
+            elif line_id in {"23","25","26","27"} or (line_id=="24" and occurrence==1):cell_x0=500.8
+            segments=sorted((left,right) for yy,left,right in horizontal if abs(yy-y1)<=.2 and right>=cell_x0-.7 and left<=cell_x1+.7)
+            covered=cell_x0
+            for left,right in segments:
+                if left>covered+.8:break
+                covered=max(covered,right)
+            if covered<cell_x1-.7:raise ValueError(f"T2203 NL428MJ line {line_id} cell boundary is missing")
+            if cell_divider is not None and not any(abs(x-cell_divider)<=.2 and top-.2<=y0 and bottom+.2>=y1 for x,top,bottom in vertical):
+                raise ValueError(f"T2203 NL428MJ line {line_id} decimal divider is missing")
+            field_id=f"T2203:{edition_id}:line:{line_id}:{occurrence}:{value_type}"
+            candidates.append({"field_id":field_id,"identifier_kind":"line","printed_identifier":line_id,"occurrence":occurrence,
+                "value_type":value_type,"description":f"Form NL428MJ, line {line_id}: {label}.","page_index":13,
+                "bbox":[cell_x0+.5,y0+.5,cell_x1-.5,y1-.5],"label_bbox":list(label_bbox),
+                "coordinate_space":"pymupdf_page_top_left_points","extraction_method":"t2203-nl428mj-summary-v1",
+                "status":"geometry_candidate_review_required","decimal_divider_x":cell_divider,
+                "evidence":{"localized_label":label,"line_number_bbox":list(label_bbox),"cell_rule_y":y1,"cell_x":[cell_x0,cell_x1],"decimal_divider_x":cell_divider}})
+        if len(candidates)!=15:raise ValueError("T2203 NL428MJ extraction did not produce all 15 fields")
+        return candidates
+
+
+def extract_t2203_nl428_tax_table_candidates(
+    pdf_bytes: bytes, edition_id: str, language: str,
+) -> list[dict[str, Any]]:
+    """Extract NL428MJ's 32 progressive-tax amount cells."""
+    if language not in {"en", "fr"}:
+        raise ValueError("T2203 NL428MJ extraction requires an official language")
+    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
+        page=document.pages[13]
+        words_raw=page.extract_words(x_tolerance=1.5,y_tolerance=3)
+        text=" ".join(w["text"] for w in words_raw)
+        title="Part 4 – Newfoundland and Labrador Tax" if language=="en" else "Partie 4 – Impôt de Terre-Neuve-et-Labrador"
+        if title not in text or "NL428MJ" not in text:raise ValueError("T2203 NL428MJ tax table heading is missing")
+        headers=(
+            ("Line 1 is $44,192 or less","Line 1 is more than $44,192 but not more than $88,382","Line 1 is more than $88,382 but not more than $157,792","Line 1 is more than $157,792 but not more than $220,910","Line 1 is more than $220,910 but not more than $282,214","Line 1 is more than $282,214 but not more than $564,429","Line 1 is more than $564,429 but not more than $1,128,858","Line 1 is more than $1,128,858") if language=="en" else
+            ("La ligne 1 est de 44 192 $ ou moins","La ligne 1 est plus de 44 192 $ mais pas plus que 88 382 $","La ligne 1 est plus de 88 382 $ mais pas plus que 157 792 $","La ligne 1 est plus de 157 792 $ mais pas plus que 220 910 $","La ligne 1 est plus de 220 910 $ mais pas plus que 282 214 $","La ligne 1 est plus de 282 214 $ mais pas plus que 564 429 $","La ligne 1 est plus de 564 429 $ mais pas plus que 1 128 858 $","La ligne 1 est plus de 1 128 858 $"))
+        heading_cues=("Line 1 is more than","but not","more than") if language=="en" else ("La ligne 1 est plus de","mais pas","plus que")
+        if not all(cue.casefold() in text.casefold() for cue in heading_cues):
+            raise ValueError("T2203 NL428MJ localized bracket-heading cues do not match")
+        all_digits="".join(re.findall(r"\d",text))
+        for header in headers:
+            for amount in re.findall(r"\d[\d, ]*",header):
+                digits="".join(re.findall(r"\d",amount))
+                if digits and digits not in all_digits:
+                    raise ValueError("T2203 NL428MJ printed bracket threshold is missing")
+        descriptions={"2":"Amount from line 1" if language=="en" else "Montant de la ligne 1",
+            "4":"Line 2 minus line 3 (cannot be negative)" if language=="en" else "Ligne 2 moins ligne 3 (ne peut pas être négatif)",
+            "6":"Line 4 multiplied by the percentage from line 5" if language=="en" else "Ligne 4 multipliée par le pourcentage de la ligne 5",
+            "8":"Line 6 plus line 7" if language=="en" else "Ligne 6 plus ligne 7",
+            "9":"Amount from line 1" if language=="en" else "Montant de la ligne 1",
+            "11":"Line 9 minus line 10 (cannot be negative)" if language=="en" else "Ligne 9 moins ligne 10 (ne peut pas être négatif)",
+            "13":"Line 11 multiplied by the percentage from line 12" if language=="en" else "Ligne 11 multipliée par le pourcentage de la ligne 12",
+            "15":"Line 13 plus line 14" if language=="en" else "Ligne 13 plus ligne 14"}
+        columns=((218.75,300.51,282.),(308.75,390.51,372.),(398.75,480.51,462.),(488.75,570.51,552.))
+        rows=(("2",168.,180.),("4",198.,210.),("6",228.,240.),("8",258.,282.),("9",348.,360.),("11",378.,390.),("13",408.,420.),("15",438.,462.))
+        shift=3. if language=="fr" else 0.
+        words=[{**w,"x0":_f32(w["x0"]),"x1":_f32(w["x1"]),"top":_f32(w["top"]),"bottom":_f32(w["bottom"])} for w in words_raw]
+        horizontal=[];vertical=[]
+        def segment(a,b):
+            x0,y0=map(_f32,a);x1,y1=map(_f32,b)
+            if abs(y0-y1)<.1:horizontal.append((y0,min(x0,x1),max(x0,x1)))
+            elif abs(x0-x1)<.1:vertical.append((x0,min(y0,y1),max(y0,y1)))
+        for item in page.lines:segment((item["x0"],item["top"]),(item["x1"],item["bottom"]))
+        for item in page.rects:
+            x0,y0,x1,y1=(item[k] for k in ("x0","top","x1","bottom"))
+            for a,b in (((x0,y0),(x1,y0)),((x1,y0),(x1,y1)),((x1,y1),(x0,y1)),((x0,y1),(x0,y0))):segment(a,b)
+        for item in page.curves:
+            path=item.get("path",[]);pts=[p[1] for p in path if p[0] in {"m","l"}]
+            for a,b in zip(pts,pts[1:]):segment(a,b)
+            if pts and any(p[0]=="h" for p in path):segment(pts[-1],pts[0])
+        candidates=[]
+        for line_id,base_top,base_bottom in rows:
+            expected=base_top+(14.96 if line_id in {"8","15"} else 2.96)+shift
+            markers=[w for w in words if w["text"]==line_id and w["x0"]>570 and abs(w["top"]-expected)<.7]
+            if len(markers)!=1:raise ValueError(f"NL428MJ tax-table line {line_id} marker is not unique")
+            marker=markers[0]
+            for occurrence,(x0,x1,divider) in enumerate(columns):
+                vx0=x0+(12. if line_id not in {"2","9"} else 0.)
+                top=base_top+shift;bottom=base_bottom+shift
+                segments=sorted((left,right) for y,left,right in horizontal if abs(y-bottom)<.2 and right>=vx0-.7 and left<=x1+.7)
+                covered=vx0
+                for left,right in segments:
+                    if left>covered+.8:break
+                    covered=max(covered,right)
+                if covered<x1-.7 or not any(abs(x-divider)<.2 and y0-.2<=top and y1+.2>=bottom for x,y0,y1 in vertical):
+                    raise ValueError(f"NL428MJ line {line_id} column {occurrence} cell geometry is incomplete")
+                header=headers[occurrence+(4 if line_id in {"9","11","13","15"} else 0)]
+                field_id=f"T2203:{edition_id}:nl428mj:line:{line_id}:{occurrence}:decimal"
+                candidates.append({"field_id":field_id,"identifier_kind":"line","printed_identifier":line_id,"occurrence":occurrence,"value_type":"decimal",
+                    "description":f"{descriptions[line_id]}; {header}.","page_index":13,"bbox":[vx0+.5,top+.5,x1-.5,bottom-.5],
+                    "label_bbox":[marker["x0"],marker["top"],marker["x1"],marker["bottom"]],"coordinate_space":"pymupdf_page_top_left_points",
+                    "extraction_method":"t2203-nl428mj-tax-table-v1","status":"geometry_candidate_review_required","decimal_divider_x":divider,
+                    "evidence":{"localized_line_marker":line_id,"cell_rule_y":bottom,"cell_x":[vx0,x1],"decimal_divider_x":divider,
+                    "bracket_column":occurrence+1,"bracket_header":header,"localized_row_description":descriptions[line_id]}})
+        if len(candidates)!=32:raise ValueError("NL428MJ tax table must yield 32 writable cells")
+        return candidates
+
+
+def extract_t2203_part2_candidates(
+    pdf_bytes: bytes, edition_id: str, language: str,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Extract the entered amount and percentage cells on T2203 Part 2."""
+    if language not in {"en", "fr"}:
+        raise ValueError("T2203 Part 2 extraction requires an official language")
+    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
+        if len(document.pages) < 4:
+            raise ValueError("T2203 Part 2 page is missing")
+        page = document.pages[3]
+        extracted_words = page.extract_words(x_tolerance=1.5, y_tolerance=3)
+        normalized = " ".join(word["text"] for word in extracted_words)
+        marker = ("Part 2 – Federal surtax and refundable Quebec abatement" if language == "en"
+                  else "Partie 2 – Surtaxe fédérale et abattement du Québec remboursable")
+        if marker not in normalized:
+            raise ValueError("T2203 Part 2 heading does not match the selected language")
+        layouts = {
+            4:(488.75,570.25,552.0,"decimal"), 5:(488.75,570.25,552.0,"decimal"),
+            6:(488.75,570.25,552.0,"decimal"), 7:(500.75,570.25,None,"percentage"),
+            8:(500.75,570.25,552.0,"decimal"), 10:(500.75,570.5,552.0,"decimal"),
+            11:(488.75,570.25,552.0,"decimal"), 12:(500.75,570.25,None,"percentage"),
+            13:(500.75,570.25,552.0,"decimal"), 15:(500.75,570.5,552.0,"decimal"),
+        }
+        lines = {
+            4:("Basic federal tax from line 42900 of your return" if language=="en" else "Impôt fédéral de base de la ligne 42900 de votre déclaration"),
+            5:("amount from line 22 of your Form T1206" if language=="en" else "montant de la ligne 22 de votre formulaire T1206"),
+            6:("Enter whichever is more: amount from line 4 or line 5." if language=="en" else "Inscrivez le montant le plus élevé : ligne 4 ou ligne 5."),
+            7:("percentage of income" if language=="en" else "pourcentage du revenu"),
+            8:("Line 6 multiplied by the percentage from line 7" if language=="en" else "Ligne 6 multipliée par le pourcentage de la ligne 7"),
+            10:("Federal surtax on income allocated" if language=="en" else "Surtaxe fédérale sur le revenu alloué"),
+            11:("Enter whichever is more: amount from line 4 or line 5." if language=="en" else "Inscrivez le montant le plus élevé : ligne 4 ou ligne 5."),
+            12:("percentage of income" if language=="en" else "pourcentage du revenu"),
+            13:("Line 11 multiplied by the percentage from line 12" if language=="en" else "Ligne 11 multipliée par le pourcentage de la ligne 12"),
+            15:("Refundable Quebec abatement" if language=="en" else "Abattement du Québec remboursable"),
+        }
+        words=[{**w,"x0":_f32(w["x0"]),"x1":_f32(w["x1"]),"top":_f32(w["top"]),"bottom":_f32(w["bottom"])}
+               for w in extracted_words]
+        horizontal=[];vertical=[]
+        def segment(a,b):
+            x0,y0=map(_f32,a);x1,y1=map(_f32,b)
+            if abs(y0-y1)<.1:horizontal.append((y0,min(x0,x1),max(x0,x1)))
+            elif abs(x0-x1)<.1:vertical.append((x0,min(y0,y1),max(y0,y1)))
+        for item in page.lines:segment((item["x0"],item["top"]),(item["x1"],item["bottom"]))
+        for item in page.rects:
+            x0,y0,x1,y1=(item[k] for k in ("x0","top","x1","bottom"))
+            for a,b in (((x0,y0),(x1,y0)),((x1,y0),(x1,y1)),((x1,y1),(x0,y1)),((x0,y1),(x0,y0))):segment(a,b)
+        for curve in page.curves:
+            path=curve.get("path",[]);pts=[item[1] for item in path if item[0] in {"m","l"}]
+            for a,b in zip(pts,pts[1:]):segment(a,b)
+            if pts and any(item[0]=="h" for item in path):segment(pts[-1],pts[0])
+        candidates=[]
+        for number,(x0,x1,divider,value_type) in layouts.items():
+            labels=[w for w in words if w["text"]==str(number) and w["x0"]>570]
+            if len(labels)!=1:raise ValueError(f"T2203 Part 2 line {number} is not uniquely identified")
+            label=labels[0];label_bbox=tuple(label[k] for k in ("x0","top","x1","bottom"));cy=(label_bbox[1]+label_bbox[3])/2
+            if divider is not None:
+                found=[(x,y0,y1) for x,y0,y1 in vertical if abs(x-divider)<.6 and y0-.6<=cy<=y1+.6]
+                if len(found)!=1:raise ValueError(f"T2203 Part 2 line {number} has no unique cents divider")
+                _,top,bottom=found[0]
+                if not any(abs(y-bottom)<.6 and left<=x0+.5 and right>=x1-.5 for y,left,right in horizontal):
+                    raise ValueError(f"T2203 Part 2 line {number} has no verified lower cell boundary")
+            else:
+                edges=[y for y,left,right in horizontal if left<=x0+.5 and right>=x1-.5 and abs(y-cy)<=30]
+                upper=[y for y in edges if y<=cy];lower=[y for y in edges if y>=cy]
+                if not upper or not lower:raise ValueError(f"T2203 Part 2 line {number} percentage cell is not bounded")
+                top,bottom=max(upper),min(lower)
+                marks=[w for w in words if w["text"]=="%" and w["x0"]>560 and top<=w["top"]<=bottom]
+                if len(marks)!=1:raise ValueError(f"T2203 Part 2 line {number} percent symbol is not verified")
+            bbox=[x0+.5,top+.5,x1-(11.0 if value_type=="percentage" else .5),bottom-.5]
+            source=lines[number]
+            if source.casefold() not in normalized.casefold():raise ValueError(f"T2203 Part 2 line {number} source description is missing")
+            fid=f"T2203:{edition_id}:line:{number}:0:{value_type}";line_label="line" if language=="en" else "ligne"
+            candidates.append({"field_id":fid,"identifier_kind":"line","printed_identifier":str(number),"occurrence":0,
+                "value_type":value_type,"description":f"{'Part' if language=='en' else 'Partie'} 2 {line_label} {number}: {source}.",
+                "page_index":3,"bbox":bbox,"label_bbox":list(label_bbox),"coordinate_space":"pymupdf_page_top_left_points",
+                "extraction_method":"t2203-part2-line-cell-v1","status":"geometry_candidate_review_required",
+                "decimal_divider_x":divider,"evidence":{"source_text":source,"source_page_index":3,
+                "row_top_rule_y":top,"row_bottom_rule_y":bottom,"cell_border_x":[x0,x1],"decimal_divider_x":divider}})
+        if len(candidates)!=10:raise ValueError("T2203 Part 2 extraction did not produce all 10 entered fields")
+        by_line={c["printed_identifier"]:c["field_id"] for c in candidates}
+        select11=("Enter whichever is more: amount from line 4 or line 5. (If you are subject to minimum tax, enter the amount from line 7 of Part 6 of your Form T691 instead.)" if language=="en" else
+            "Inscrivez le montant le plus élevé : ligne 4 ou ligne 5. (Si vous êtes assujetti à l'impôt minimum, inscrivez le montant de la ligne 7 de la partie 6 de votre formulaire T691.)")
+        rule_texts={"select-line11":select11,"calculation-line8":lines[8],
+            "calculation-line10":("Line 8 multiplied by the percentage from line 9 (1)" if language=="en" else "Ligne 8 multipliée par le pourcentage de la ligne 9 (1)"),
+            "calculation-line13":lines[13],
+            "calculation-line15":("Line 13 multiplied by the percentage from line 14" if language=="en" else "Ligne 13 multipliée par le pourcentage de la ligne 14")}
+        rules=[]
+        for suffix,source,inputs,output in (("select-line6",lines[6],["4","5"],"6"),
+            ("calculation-line8",rule_texts["calculation-line8"],["6","7"],"8"),
+            ("calculation-line10",rule_texts["calculation-line10"],["8"],"10"),
+            ("select-line11",rule_texts["select-line11"],["4","5"],"11"),
+            ("calculation-line13",rule_texts["calculation-line13"],["11","12"],"13"),
+            ("calculation-line15",rule_texts["calculation-line15"],["13"],"15")):
+            if source.casefold() not in normalized.casefold():raise ValueError(f"T2203 Part 2 instruction {suffix} is missing")
+            rules.append({"rule_id":f"T2203:{edition_id}:part2:{suffix}","rule_kind":"calculation_instruction","rule_text":source,
+                "logic_status":"written_only","extraction_method":"t2203-part2-instruction-text-v1","source_page_index":3,
+                "input_field_ids":[by_line[n] for n in inputs],"output_field_ids":[by_line[output]]})
+        return candidates,rules
+
+
+def _extract_t2203_nl428_second_page_pdfplumber(
+    pdf_bytes: bytes, edition_id: str, language: str,
+) -> list[dict[str, Any]]:
+    """Extract evidenced writable cells on the second NL428MJ page (lines 28–49)."""
+    if language not in {"en", "fr"}:
+        raise ValueError("T2203 NL428MJ extraction requires an official language")
+    labels = {
+        "28": "Amount from line 27 of the previous page" if language == "en" else "Montant de la ligne 27 de la page précédente",
+        "29": ("Total of amounts from lines 58315, 58316, 58320, 58330, and 58360 in the NL column in Part 3 of your Form T2203" if language == "en" else "Total des montants selon les lignes 58315, 58316, 58320, 58330 et 58360 de la colonne NL de la partie 3 de votre formulaire T2203"),
+        "30": "Newfoundland and Labrador dividend tax credit from line 20 above" if language == "en" else "Crédit d'impôt de Terre-Neuve-et-Labrador pour dividendes selon la ligne 20 ci-dessus",
+        "31": "Line 29 plus line 30" if language == "en" else "Ligne 29 plus ligne 30",
+        "33": "Percentage from line 26" if language == "en" else "Pourcentage de la ligne 26",
+        "34": "Line 32 minus line 33" if language == "en" else "Ligne 32 moins ligne 33",
+        "35": "Line 31 multiplied by the percentage from line 34" if language == "en" else "Ligne 31 multipliée par le pourcentage de la ligne 34",
+        "36": 'Line 28 minus line 35 (if negative, enter "0")' if language == "en" else 'Ligne 28 moins ligne 35 (si négatif, inscrivez « 0 »)',
+        "37": "Provincial foreign tax credit (complete Form T2036)" if language == "en" else "Crédit provincial pour impôt étranger (remplissez le formulaire T2036)",
+        "38": 'Line 36 minus line 37 (if negative, enter "0")' if language == "en" else 'Ligne 36 moins ligne 37 (si négatif, inscrivez « 0 »)',
+        "40": ("Newfoundland and Labrador political contribution tax credit (use Worksheet NL428MJ)" if language == "en" else "Crédit d'impôt de Terre-Neuve-et-Labrador pour contributions politiques (utilisez la feuille de travail NL428MJ)"),
+        "41": 'Line 38 minus line 40 (if negative, enter "0")' if language == "en" else 'Ligne 38 moins ligne 40 (si négatif, inscrivez « 0 »)',
+        "42": "Direct equity tax credit (complete Form T1272)" if language == "en" else "Crédit d'impôt pour placements directs en capital de risque (remplissez le formulaire T1272)",
+        "43": 'Line 41 minus line 42 (if negative, enter "0")' if language == "en" else 'Ligne 41 moins ligne 42 (si négatif, inscrivez « 0 »)',
+        "44": "Resort property investment tax credit (complete Form T1297)" if language == "en" else "Crédit d'impôt pour investissement dans un centre de villégiature (remplissez le formulaire T1297)",
+        "45": 'Line 43 minus line 44 (if negative, enter "0")' if language == "en" else 'Ligne 43 moins ligne 44 (si négatif, inscrivez « 0 »)',
+        "47": ("Unused Newfoundland and Labrador venture capital tax credit from your most recent notice of assessment or reassessment" if language == "en" else "Crédit d'impôt pour capital de risque de Terre-Neuve-et-Labrador inutilisé selon votre dernier avis de cotisation ou de nouvelle cotisation"),
+        "48": "Line 46 plus line 47" if language == "en" else "Ligne 46 plus ligne 47",
+        "49": 'Line 45 minus line 48 (if negative, enter "0")' if language == "en" else 'Ligne 45 moins ligne 48 (si négatif, inscrivez « 0 »)',
+    }
+    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
+        if len(document.pages) <= 14:
+            raise ValueError("T2203 NL428MJ second page is missing")
+        page = document.pages[14]
+        text = " ".join((page.extract_text() or "").split())
+        protected = "Protected B" if language == "en" else "Protégé B"
+        if "NL428MJ" not in text or protected not in text:
+            raise ValueError("T2203 NL428MJ continuation page heading is missing")
+        if not all(label.casefold() in text.casefold() for label in labels.values()):
+            raise ValueError("T2203 NL428MJ continuation row text does not match the selected language")
+        # Printed 61750/61820 codes obscure the apparent lines 39/46 value
+        # cells. Keep those rows out of the writable set pending review.
+        specs = [
+            ("28", 0, "decimal", 488.75, 570.51, 552.0, 39.0, 51.0, 576.0, 41.96),
+            ("29", 0, "decimal", 215.8, 297.5, 279.0, 96.0, 108.0, 468.0, 98.96),
+            ("29", 1, "decimal", 380.8, 462.5, 444.0, 84.0, 108.0, 468.0, 98.96),
+            ("30", 0, "decimal", 392.8, 462.5, 444.0, 108.0, 120.0, 468.0, 110.96),
+            ("31", 0, "decimal", 392.8, 462.5, 444.0, 120.0, 132.0, 468.0, 122.96),
+            ("33", 0, "percentage", 284.7, 344.3, None, 144.0, 156.0, 360.0, 146.96),
+            ("34", 0, "percentage", 284.7, 344.3, None, 156.0, 168.0, 468.0, 158.96),
+            ("34", 1, "percentage", 392.8, 452.3, None, 156.0, 168.0, 468.0, 158.96),
+            ("35", 0, "decimal", 500.8, 570.51, 552.0, 168.0, 180.0, 576.0, 170.96),
+            ("36", 0, "decimal", 500.8, 570.51, 552.0, 180.0, 192.0, 576.0, 182.96),
+            ("37", 0, "decimal", 500.8, 570.51, 552.0, 192.0, 204.0, 576.0, 194.96),
+            ("38", 0, "decimal", 500.8, 570.51, 552.0, 204.0, 216.0, 576.0, 206.96),
+            ("40", 0, "decimal", 500.8, 570.51, 552.0, 231.0, 243.0, 576.0, 233.96),
+            ("41", 0, "decimal", 500.8, 570.51, 552.0, 243.0, 255.0, 576.0, 245.96),
+            ("42", 0, "decimal", 500.8, 570.51, 552.0, 264.0, 276.0, 576.0, 266.96),
+            ("43", 0, "decimal", 500.8, 570.51, 552.0, 276.0, 288.0, 576.0, 278.96),
+            ("44", 0, "decimal", 500.8, 570.51, 552.0, 297.0, 309.0, 576.0, 299.96),
+            ("45", 0, "decimal", 500.8, 570.51, 552.0, 309.0, 321.0, 576.0, 311.96),
+            ("47", 0, "decimal", 392.8, 462.5, 444.0, 342.0, 366.0, 468.0, 356.96),
+            ("48", 0, "decimal", 500.8, 570.51, 552.0, 366.0, 378.0, 576.0, 368.96),
+            ("49", 0, "decimal", 500.8, 570.51, 552.0, 378.0, 390.0, 576.0, 380.96),
+        ]
+        default_shift = 12.0 if language == "fr" else 0.0
+        shift_by_line = ({"28": 0.0, "29": 0.0, "36": 24.0, "37": 24.0, "38": 24.0, "40": 36.0,
+                          "41": 36.0, "42": 36.0, "43": 36.0, "44": 36.0,
+                          "45": 36.0, "47": 36.0, "48": 36.0, "49": 36.0}
+                         if language == "fr" else {})
+        words = page.extract_words(x_tolerance=1.5, y_tolerance=3)
+        horizontal: list[tuple[float, float, float]] = []
+        vertical: list[tuple[float, float, float]] = []
+        for edge in page.edges:
+            x0, x1 = float(edge["x0"]), float(edge["x1"])
+            y0, y1 = float(edge["top"]), float(edge["bottom"])
+            if abs(y0-y1) < 0.1:
+                horizontal.append((y0, *sorted((x0, x1))))
+            elif abs(x0-x1) < 0.1:
+                vertical.append((x0, *sorted((y0, y1))))
+        candidates = []
+        for line_id, occurrence, value_type, x0, x1, divider, base_top, base_bottom, marker_x, marker_y in specs:
+            shift = shift_by_line.get(line_id, default_shift)
+            top, bottom, marker_y = base_top+shift, base_bottom+shift, marker_y+shift
+            markers = [w for w in words if w["text"] == line_id and abs(w["x0"]-marker_x) < 0.8
+                       and abs(w["top"]-marker_y) < 0.8]
+            if len(markers) != 1:
+                raise ValueError(f"T2203 NL428MJ continuation line {line_id} marker is not unique")
+            marker = markers[0]
+            segments = sorted((left, right) for y, left, right in horizontal
+                              if abs(y-bottom) < 0.2 and right >= x0-0.7 and left <= x1+0.7)
+            covered = x0
+            for left, right in segments:
+                if left > covered+0.8:
+                    break
+                covered = max(covered, right)
+            if covered < x1-0.7:
+                raise ValueError(f"T2203 NL428MJ continuation line {line_id} cell boundary is missing")
+            if divider is not None and not any(
+                abs(x-divider) < 0.2 and y0-0.2 <= top and y1+0.2 >= bottom
+                for x, y0, y1 in vertical
+            ):
+                raise ValueError(f"T2203 NL428MJ continuation line {line_id} decimal divider is missing")
+            field_id = f"T2203:{edition_id}:nl428mj-page15:line:{line_id}:{occurrence}:{value_type}"
+            candidates.append({
+                "field_id": field_id, "identifier_kind": "line", "printed_identifier": line_id,
+                "occurrence": occurrence, "value_type": value_type,
+                "description": f"NL428MJ line {line_id}: {labels[line_id]}.",
+                "page_index": 14, "bbox": [x0+0.5, top+0.5, x1-0.5, bottom-0.5],
+                "label_bbox": [float(marker["x0"]), float(marker["top"]), float(marker["x1"]), float(marker["bottom"])],
+                "coordinate_space": "pymupdf_page_top_left_points",
+                "extraction_method": "t2203-nl428mj-page15-v1",
+                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+                "evidence": {"localized_line_marker": line_id, "localized_row_description": labels[line_id],
+                             "cell_rule_y": bottom, "cell_x": [x0, x1],
+                             "decimal_divider_x": divider},
+            })
+        if len(candidates) != 21:
+            raise ValueError("T2203 NL428MJ continuation page must yield 21 reviewed cells")
+        return candidates
+
+
+
+def _extract_t2203_nl428_third_page_pdfplumber(
+    pdf_bytes: bytes, edition_id: str, language: str,
+) -> list[dict[str, Any]]:
+    """Extract the reviewed low-income-reduction cells on NL428MJ page 16."""
+    if language not in {"en", "fr"}:
+        raise ValueError("T2203 NL428MJ extraction requires an official language")
+    labels = {
+        "50": "Unused low-income tax reduction from your spouse or common-law partner" if language == "en" else "Réduction d'impôt pour les personnes à faible revenu inutilisée de votre époux ou conjoint de fait",
+        "51": 'Line 49 minus line 50 (if negative, enter "0")' if language == "en" else 'Ligne 49 moins ligne 50 (si négatif, inscrivez « 0 »)',
+        "52": "Net income from line 23600 of the return" if language == "en" else "Revenu net de la ligne 23600 de votre déclaration",
+        "53": "Total of the universal child care benefit (UCCB) repayment" if language == "en" else "Total du remboursement de la prestation universelle pour la garde d'enfants",
+        "54": "Line 52 plus line 53" if language == "en" else "Ligne 52 plus ligne 53",
+        "55": "Total of the UCCB income (line 11700 of the return)" if language == "en" else "Total du revenu de la PUGE (ligne 11700 de la déclaration)",
+        "56": 'Line 54 minus line 55 (if negative, enter "0")' if language == "en" else 'Ligne 54 moins ligne 55 (si négatif, inscrivez « 0 »)',
+        "57": "Adjusted family income" if language == "en" else "Revenu familial rajusté",
+        "58": "Amount from line 51 above" if language == "en" else "Montant de la ligne 51 ci-dessus",
+        "59": "Basic reduction" if language == "en" else "Réduction de base",
+        "60": "Reduction for spouse or common-law partner" if language == "en" else "Réduction pour époux ou conjoint de fait",
+        "61": "Reduction for an eligible dependant claimed on line 58160" if language == "en" else "Réduction pour une personne à charge admissible",
+        "62": "Add lines 59 to 61." if language == "en" else "Additionnez les lignes 59 à 61.",
+        "63": "Amount from line 57 above" if language == "en" else "Montant de la ligne 57 ci-dessus.",
+        "64": "If you claimed an amount on line 60 or line 61" if language == "en" else "Si vous avez demandé un montant à la ligne 60 ou",
+        "65": 'Line 63 minus line 64 (if negative, enter "0")' if language == "en" else 'Ligne 63 moins ligne 64 (si négatif, inscrivez « 0 »)',
+        "67": "Line 65 multiplied by the percentage from line 66" if language == "en" else "Ligne 65 multipliée par le pourcentage de la ligne 66",
+        "68": 'Line 62 minus line 67 (if negative, enter "0")' if language == "en" else 'Ligne 62 moins ligne 67 (si négatif, inscrivez « 0 »)',
+        "69": 'Line 58 minus line 68 (if negative, enter "0")' if language == "en" else 'Ligne 58 moins ligne 68 (si négatif, inscrivez « 0 »)',
+        "70": "Amount from line 68 above" if language == "en" else "Montant de la ligne 68 ci-dessus",
+        "71": "Amount from line 49 of the previous page" if language == "en" else "Montant de la ligne 49 à la page précédente",
+        "72": "Line 70 minus line 71 (if negative, enter \"0\")" if language == "en" else 'Ligne 70 moins ligne 71 (si négatif, inscrivez « 0 »)',
+    }
+    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
+        if len(document.pages) <= 15:
+            raise ValueError("T2203 NL428MJ low-income page is missing")
+        page = document.pages[15]
+        text = " ".join((page.extract_text() or "").split())
+        protected = "Protected B" if language == "en" else "Protégé B"
+        heading = "Newfoundland and Labrador low-income tax reduction" if language == "en" else "Réduction de l'impôt pour les personnes à faible revenu"
+        if protected not in text or heading not in text:
+            raise ValueError("T2203 NL428MJ low-income page heading is missing")
+        # PDFPlumber may interleave adjacent columns. Check all localized label
+        # words without relying on their page-wide order; exact marker positions
+        # and vector-cell geometry below bind the candidates to the intended rows.
+        if not _localized_label_tokens_present(list(labels.values()), text):
+            raise ValueError("T2203 NL428MJ low-income page localized words do not match")
+        # line, occurrence, x0, x1, divider, top, bottom, right-edge marker x
+        specs = []
+        for line, top, bottom, x0, x1, divider, marker_x, occurrences in [
+            ("50", 135, 147, 500.75, 570.51, 552.0, 576.0, 1),
+            ("51", 147, 159, 500.75, 570.51, 552.0, 576.0, 1),
+            ("52", 243, 255, 380.75, 462.51, 444.0, 573.0, 2),
+            ("53", 276, 288, 392.75, 462.51, 444.0, 573.0, 2),
+            ("54", 288, 300, 392.75, 462.51, 444.0, 573.0, 2),
+            ("55", 312, 324, 392.75, 462.51, 444.0, 573.0, 2),
+            ("56", 324, 336, 392.75, 462.51, 444.0, 573.0, 2),
+            ("57", 348, 360, 488.75, 570.51, 552.0, 573.0, 1),
+            ("58", 381, 393, 500.75, 570.51, 552.0, 576.0, 1),
+            ("59", 393, 405, 392.75, 462.51, 444.0, 468.0, 1),
+            ("60", 405, 417, 392.75, 462.51, 444.0, 468.0, 1),
+            ("61", 417, 429, 392.75, 462.51, 444.0, 468.0, 1),
+            ("62", 429, 441, 392.75, 462.51, 444.0, 468.0, 1),
+            ("63", 462, 474, 272.75, 354.51, 336.0, 360.0, 1),
+            ("64", 486, 498, 284.75, 354.51, 336.0, 360.0, 1),
+            ("65", 498, 510, 284.75, 354.51, 336.0, 360.0, 1),
+            ("67", 522, 534, 392.75, 462.51, 444.0, 468.0, 1),
+            ("68", 546, 558, 500.75, 570.51, 552.0, 576.0, 1),
+            ("69", 558, 582, 500.75, 570.51, 552.0, 576.0, 1),
+            ("70", 612, 624, 488.75, 570.51, 552.0, 574.0, 1),
+            ("71", 624, 636, 500.75, 570.51, 552.0, 574.0, 1),
+            ("72", 636, 648, 500.75, 570.51, 552.0, 574.0, 1),
+        ]:
+            for occurrence in range(occurrences):
+                column_shift = 108.0 if occurrences == 2 and occurrence == 1 else 0.0
+                specs.append((line, occurrence, x0+column_shift, x1+column_shift,
+                              divider+column_shift, top, bottom, marker_x))
+        french_offsets = {"52": 9, "53": 9, "54": 9, "55": 9, "56": 9, "57": 9,
+                          "58": 12, "59": 12, "60": 12, "61": 24, "62": 24,
+                          "63": 24, "64": 24, "65": 24, "67": 24, "68": 24,
+                          "69": 24, "70": 30, "71": 30, "72": 30}
+        words = page.extract_words(x_tolerance=1.5, y_tolerance=3)
+        horizontal: list[tuple[float, float, float]] = []
+        vertical: list[tuple[float, float, float]] = []
+        for edge in page.edges:
+            x0, x1 = float(edge["x0"]), float(edge["x1"])
+            y0, y1 = float(edge["top"]), float(edge["bottom"])
+            if abs(y0-y1) < 0.1:
+                horizontal.append((y0, *sorted((x0, x1))))
+            elif abs(x0-x1) < 0.1:
+                vertical.append((x0, *sorted((y0, y1))))
+        candidates = []
+        for line, occurrence, x0, x1, divider, base_top, base_bottom, marker_x in specs:
+            shift = french_offsets.get(line, 0) if language == "fr" else 0
+            top, bottom = base_top + shift, base_bottom + shift
+            markers = [w for w in words if w["text"] == line and abs(w["x0"]-marker_x) < 0.8
+                       and abs(w["top"]-(bottom-9)) < 0.8]
+            if len(markers) != 1:
+                raise ValueError(f"T2203 NL428MJ low-income line {line} marker is not unique")
+            marker = markers[0]
+            segments = sorted((left, right) for y, left, right in horizontal
+                              if abs(y-bottom) < 0.2 and right >= x0-0.7 and left <= x1+0.7)
+            covered = x0
+            for left, right in segments:
+                if left > covered+0.8:
+                    break
+                covered = max(covered, right)
+            if covered < x1-0.7:
+                raise ValueError(f"T2203 NL428MJ low-income line {line} cell boundary is missing")
+            if not any(abs(x-divider) < 0.2 and y0-0.2 <= top and y1+0.2 >= bottom
+                       for x, y0, y1 in vertical):
+                raise ValueError(f"T2203 NL428MJ low-income line {line} cents divider is missing")
+            field_id = f"T2203:{edition_id}:nl428mj-page16:line:{line}:{occurrence}:decimal"
+            candidates.append({
+                "field_id": field_id, "identifier_kind": "line", "printed_identifier": line,
+                "occurrence": occurrence, "value_type": "decimal",
+                "description": f"NL428MJ line {line}: {labels[line]}.", "page_index": 15,
+                "bbox": [x0+0.5, top+0.5, x1-0.5, bottom-0.5],
+                "label_bbox": [float(marker["x0"]), float(marker["top"]), float(marker["x1"]), float(marker["bottom"])],
+                "coordinate_space": "pymupdf_page_top_left_points",
+                "extraction_method": "t2203-nl428mj-page16-v1",
+                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+                "evidence": {"localized_line_marker": line, "localized_row_description": labels[line],
+                             "cell_rule_y": bottom, "cell_x": [x0, x1],
+                             "decimal_divider_x": divider},
+            })
+        if len(candidates) != 27:
+            raise ValueError("T2203 NL428MJ low-income page must yield 27 reviewed cells")
+        return candidates
+
+
+def _extract_t2203_nls2mj_pdfplumber(
+    pdf_bytes: bytes, edition_id: str, language: str,
+) -> list[dict[str, Any]]:
+    """Extract the 12 reviewed amount cells on Schedule NL(S2)MJ."""
+    if language not in {"en", "fr"}:
+        raise ValueError("T2203 NL(S2)MJ extraction requires an official language")
+    labels = {
+        "1": "Age amount" if language == "en" else "Montant en raison de l'âge",
+        "2": "Pension income amount" if language == "en" else "Montant pour revenu de pension",
+        "3": "Disability amount" if language == "en" else "Montant pour personnes handicapées",
+        "4": "Tuition and education amounts" if language == "en" else "Frais de scolarité et montant relatif aux études",
+        "5": "Add lines 1 to 4." if language == "en" else "Additionnez les lignes 1 à 4.",
+        "6": "Spouse's or common-law partner's taxable income" if language == "en" else "Revenu imposable de votre époux ou conjoint de fait",
+        "7": "Amount from line 58040 of their Form NL428" if language == "en" else "Montant de la ligne 58040 de son formulaire NL428",
+        "8": "Amount from line 35 of their Form NL428" if language == "en" else "Montant de la ligne 35 de son formulaire NL428",
+        "9": "Amount from line 58560 of their Form NL428" if language == "en" else "Montant de la ligne 58560 de son formulaire NL428",
+        "10": "Add lines 7 to 9." if language == "en" else "Additionnez les lignes 7 à 9.",
+        "11": "Spouse's or common-law partner's adjusted taxable income" if language == "en" else "Revenu imposable rajusté de votre époux ou conjoint de fait",
+        "12": "Newfoundland and Labrador amounts transferred" if language == "en" else "Montants de Terre-Neuve-et-Labrador transférés",
+    }
+    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
+        if len(document.pages) <= 16:
+            raise ValueError("T2203 Schedule NL(S2)MJ page is missing")
+        page = document.pages[16]
+        text = " ".join((page.extract_text() or "").split())
+        if ("Schedule NL(S2)MJ" if language == "en" else "Annexe NL(S2)MJ") not in text:
+            raise ValueError("T2203 Schedule NL(S2)MJ heading is missing")
+        protected = "Protected B" if language == "en" else "Protégé B"
+        if protected not in text:
+            raise ValueError("T2203 Schedule NL(S2)MJ localized heading does not match")
+        # Column reading order can vary, so check localized wording as an
+        # unordered token set; marker coordinates and cell geometry below bind rows.
+        if not _localized_label_tokens_present(list(labels.values()), text):
+            raise ValueError("T2203 Schedule NL(S2)MJ localized words do not match")
+        specs = [
+            ("1", 228, 240, 500.75, 570.51, 552.0, 576.0),
+            ("2", 252, 264, 500.75, 570.51, 552.0, 576.0),
+            ("3", 276, 288, 500.75, 570.51, 552.0, 576.0),
+            ("4", 321, 333, 500.75, 570.51, 552.0, 576.0),
+            ("5", 333, 345, 500.75, 570.51, 552.0, 576.0),
+            ("6", 396, 408, 389.75, 471.26, 453.0, 477.0),
+            ("7", 408, 420, 290.75, 372.26, 354.0, 378.0),
+            ("8", 420, 432, 302.75, 372.26, 354.0, 378.0),
+            ("9", 432, 444, 302.75, 372.26, 354.0, 378.0),
+            ("10", 444, 456, 401.75, 471.26, 453.0, 477.0),
+            ("11", 468, 480, 500.75, 570.51, 552.0, 576.0),
+            ("12", 489, 513, 500.75, 570.51, 552.0, 576.0),
+        ]
+        horizontal, vertical = [], []
+        for edge in page.edges:
+            x0, x1 = float(edge["x0"]), float(edge["x1"])
+            y0, y1 = float(edge["top"]), float(edge["bottom"])
+            if abs(y0-y1) < 0.1:
+                horizontal.append((y0, *sorted((x0, x1))))
+            elif abs(x0-x1) < 0.1:
+                vertical.append((x0, *sorted((y0, y1))))
+        words, candidates = page.extract_words(x_tolerance=1.5, y_tolerance=3), []
+        for line, base_top, base_bottom, x0, x1, divider, marker_x in specs:
+            shift = -6.0 if language == "fr" else 0.0
+            top, bottom = base_top+shift, base_bottom+shift
+            if line == "12" and language == "fr":
+                top, bottom = 475.0, 507.0
+            markers = [w for w in words if w["text"] == line and abs(w["x0"]-marker_x) < 0.8
+                       and abs(w["top"]-(bottom-9)) < 0.8]
+            if len(markers) != 1:
+                raise ValueError(f"T2203 Schedule NL(S2)MJ line {line} marker is not unique")
+            covered = x0
+            for left, right in sorted((left, right) for y, left, right in horizontal
+                                      if abs(y-bottom) < 0.2 and right >= x0-0.7 and left <= x1+0.7):
+                if left > covered+0.8:
+                    break
+                covered = max(covered, right)
+            if covered < x1-0.7 or not any(
+                abs(x-divider) < 0.2 and y0-0.2 <= top and y1+1.2 >= bottom
+                for x, y0, y1 in vertical
+            ):
+                raise ValueError(f"T2203 Schedule NL(S2)MJ line {line} cell geometry is missing")
+            candidates.append({
+                "field_id": f"T2203:{edition_id}:nls2mj:line:{line}:0:decimal",
+                "identifier_kind": "line", "printed_identifier": line, "occurrence": 0,
+                "value_type": "decimal", "description": f"Schedule NL(S2)MJ, line {line}: {labels[line]}.",
+                "page_index": 16, "bbox": [x0+0.5, top+0.5, x1-0.5, bottom-0.5],
+                "label_bbox": [float(markers[0]["x0"]), float(markers[0]["top"]), float(markers[0]["x1"]), float(markers[0]["bottom"])],
+                "coordinate_space": "pymupdf_page_top_left_points",
+                "extraction_method": "t2203-nls2mj-page17-v1",
+                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+                "evidence": {"localized_line_marker": line, "localized_row_description": labels[line],
+                             "cell_rule_y": bottom, "cell_x": [x0, x1], "decimal_divider_x": divider},
+            })
+        if len(candidates) != 12:
+            raise ValueError("T2203 Schedule NL(S2)MJ must yield 12 reviewed cells")
+        return candidates
+
+
+def _extract_t2203_nls11mj_pdfplumber(
+    pdf_bytes: bytes, edition_id: str, language: str,
+) -> list[dict[str, Any]]:
+    """Extract the writable inputs and amounts on Schedule NL(S11)MJ."""
+    if language not in {"en", "fr"}:
+        raise ValueError("T2203 NL(S11)MJ extraction requires an official language")
+    heading = "Schedule NL(S11)MJ" if language == "en" else "Annexe NL(S11)MJ"
+    if language == "en":
+        labels = {"1":"Unused tuition and education amounts","2":"federal Schedule 11",
+          "3":"Number of months from line 32010","4":"Number of months from line 32020",
+          "5":"Total 2025 tuition and education amounts","6":"Total available tuition and education amounts",
+          "7":"As the student, enter the amount from line 26000","8":"Subtotal (S11)MJ",
+          "9":"Line 7 minus line 8","10":"Unused tuition and education amounts claimed for 2025",
+          "11":"Line 9 minus line 10","12":"2025 tuition and education amounts",
+          "13":"Newfoundland and Labrador tuition and education amounts claimed by the student",
+          "14":"Amount from line 5 above","15":"Amount from line 12 above",
+          "16":"Unused provincial tuition and education amounts available to transfer",
+          "17":"Newfoundland and Labrador tuition and education amounts transferred"}
+    else:
+        labels = {"1":"Montants inutilisés des frais de scolarité","2":"annexe 11 fédérale",
+          "3":"Nombre de mois selon la ligne 32010","4":"Nombre de mois selon la ligne 32020",
+          "5":"Total des frais de scolarité et du montant relatif aux études pour 2025",
+          "6":"Total disponible des frais de scolarité et du montant relatif aux études",
+          "7":"En tant qu'étudiant, inscrivez le montant de la ligne 26000","8":"total partiel (S11)MJ",
+          "9":"Ligne 7 moins ligne 8","10":"Montants inutilisés des frais de scolarité",
+          "11":"Ligne 9 moins ligne 10","12":"Frais de scolarité et montant relatif aux études de 2025",
+          "13":"Frais de scolarité et montant relatif aux études de Terre-Neuve-et-Labrador demandés par l'étudiant",
+          "14":"Montant de la ligne 5 ci-dessus","15":"Montant de la ligne 12 ci-dessus",
+          "16":"Frais de scolarité et montant relatif aux études provinciaux inutilisés disponibles à transférer",
+          "17":"Frais de scolarité et montant relatif aux études de Terre-Neuve-et-Labrador transférés"}
+    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
+        if len(document.pages) <= 17:
+            raise ValueError("T2203 Schedule NL(S11)MJ page is missing")
+        page=document.pages[17]; text=" ".join((page.extract_text() or "").split())
+        protected="Protected B" if language=="en" else "Protégé B"
+        if heading not in text or protected not in text:
+            raise ValueError("T2203 Schedule NL(S11)MJ localized heading does not match")
+        # Column reading order can vary, so check localized wording as an
+        # unordered token set; marker coordinates and cell geometry below bind rows.
+        if not _localized_label_tokens_present(list(labels.values()), text):
+            raise ValueError("T2203 Schedule NL(S11)MJ localized words do not match")
+        specs=[
+          ("1",0,"decimal",500.75,570.51,552.,234,246,576.),
+          ("2",0,"decimal",401.75,471.26,453.,246,258,477.),
+          ("3",0,"integer",284.75,312.26,None,306,318,477.),
+          ("3",1,"decimal",401.75,471.26,453.,306,318,477.),
+          ("4",0,"integer",284.75,312.26,None,318,330,477.),
+          ("4",1,"decimal",401.75,471.26,453.,318,330,477.),
+          ("5",0,"decimal",500.75,570.51,552.,330,342,576.),
+          ("6",0,"decimal",500.75,570.51,552.,342,354,576.),
+          ("7",0,"decimal",401.75,471.26,453.,393,405,477.),
+          ("8",0,"decimal",401.75,471.26,453.,405,417,477.),
+          ("9",0,"decimal",401.75,471.26,453.,417,429,477.),
+          ("10",0,"decimal",500.75,570.51,552.,441,453,576.),
+          ("11",0,"decimal",401.75,471.26,453.,453,465,477.),
+          ("12",0,"decimal",500.75,570.51,552.,477,489,576.),
+          ("13",0,"decimal",500.75,570.51,552.,489,513,576.),
+          ("14",0,"decimal",500.75,570.51,552.,558,570,576.),
+          ("15",0,"decimal",500.75,570.51,552.,570,582,576.),
+          ("16",0,"decimal",500.75,570.51,552.,582,606,576.),
+          ("17",0,"decimal",500.75,570.51,552.,612,642,576.)]
+        fr_offsets={"3":12,"4":12,"5":24,"6":24,"7":33,"8":45,"9":45,"10":45,"11":45,"12":45,"13":45,"14":48,"15":48,"16":48,"17":57}
+        hs,vs=[],[]
+        for edge in page.edges:
+            x0,x1=float(edge["x0"]),float(edge["x1"])
+            y0,y1=float(edge["top"]),float(edge["bottom"])
+            if abs(y0-y1)<.1: hs.append((y0,*sorted((x0,x1))))
+            elif abs(x0-x1)<.1: vs.append((x0,*sorted((y0,y1))))
+        words=page.extract_words(x_tolerance=1.5,y_tolerance=3); out=[]
+        for line,occ,typ,x0,x1,div,base_top,base_bot,mx in specs:
+            shift=fr_offsets.get(line,0) if language=="fr" else 0
+            top,bot=base_top+shift,base_bot+shift
+            if line=="17" and language=="fr": top,bot=657.,699.
+            marks=[w for w in words if w["text"]==line and abs(w["x0"]-mx)<.8 and abs(w["top"]-(bot-9))<.8]
+            if len(marks)!=1: raise ValueError(f"T2203 Schedule NL(S11)MJ line {line} marker is not unique")
+            covered=x0
+            for left,right in sorted((l,r) for y,l,r in hs if abs(y-bot)<.2 and r>=x0-.7 and l<=x1+.7):
+                if left>covered+.8: break
+                covered=max(covered,right)
+            if covered<x1-.7: raise ValueError(f"T2203 Schedule NL(S11)MJ line {line} lower cell rule is missing")
+            if div is not None and not any(abs(x-div)<.2 and y0-.2<=top and y1+1.2>=bot for x,y0,y1 in vs):
+                raise ValueError(f"T2203 Schedule NL(S11)MJ line {line} cents divider is missing")
+            desc=labels[line]; fixed_factor=None
+            if line in {"3","4"} and occ==1:
+                fixed_factor=("$60" if language=="en" else "60 $") if line=="3" else ("$200" if language=="en" else "200 $")
+                desc="Calculated amount from the month count." if language=="en" else "Montant calculé selon le nombre de mois."
+            out.append({"field_id":f"T2203:{edition_id}:nls11mj:line:{line}:{occ}:{typ}",
+              "identifier_kind":"line","printed_identifier":line,"occurrence":occ,"value_type":typ,
+              "description":f"Schedule NL(S11)MJ, line {line}: {desc}.","page_index":17,
+              "bbox":[x0+.5,top+.5,x1-.5,bot-.5],"label_bbox":[float(marks[0]["x0"]),float(marks[0]["top"]),float(marks[0]["x1"]),float(marks[0]["bottom"])],
+              "coordinate_space":"pymupdf_page_top_left_points","extraction_method":"t2203-nls11mj-page18-v1",
+              "status":"geometry_candidate_review_required","decimal_divider_x":div,
+              "evidence":{"localized_line_marker":line,"localized_row_description":labels[line],
+                "cell_rule_y":bot,"cell_x":[x0,x1],"decimal_divider_x":div,
+                "printed_fixed_factor":fixed_factor}})
+        if len(out)!=19: raise ValueError("T2203 Schedule NL(S11)MJ must yield 19 reviewed cells")
+        return out
+
+
+def _extract_t2203_nl428_worksheet_page19_pdfplumber(
+    pdf_bytes: bytes, edition_id: str, language: str, *, jurisdiction: str = "NL",
+) -> list[dict[str, Any]]:
+    """Extract bounded age/dependant worksheet cells for NL, PE, or NU428MJ."""
+    if language not in {"en", "fr"}:
+        raise ValueError("T2203 NL428MJ worksheet extraction requires an official language")
+    if jurisdiction not in {"NL", "PE", "NU"}:
+        raise ValueError("T2203 worksheet extraction supports NL, PE, and NU jurisdictions")
+    sections = ([("58080", "Age amount"), ("58120", "Spouse or common-law partner amount"),
+                 ("58160", "Amount for an eligible dependant"),
+                 ("58200", "Amount for infirm dependants age 18 or older")]
+                if language == "en" else
+                [("58080", "Montant en raison de l'âge"),
+                 ("58120", "Montant pour époux ou conjoint de fait"),
+                 ("58160", "Montant pour une personne à charge admissible"),
+                 ("58200", "Montant pour personnes à charge âgées de 18 ans ou plus ayant une déficience")])
+    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
+        page_index = {"NL": 18, "PE": 26, "NU": 103}[jurisdiction]
+        if len(doc.pages) <= page_index:
+            raise ValueError(f"T2203 {jurisdiction}428MJ worksheet page is missing")
+        page = doc.pages[page_index]
+        text = " ".join((page.extract_text() or "").split())
+        heading_name = f"{jurisdiction}428MJ"
+        heading = f"Worksheet {heading_name}" if language == "en" else f"Feuille de travail {heading_name}"
+        if heading not in text or "2025" not in text or not _localized_label_tokens_present([title for _, title in sections], text):
+            raise ValueError("T2203 NL428MJ worksheet localized page text does not match")
+        # Each tuple is (section, worksheet step, occurrence, type, x0, x1, divider, top, bottom, marker x).
+        specs = []
+        def add(section, step, occ, typ, x0, x1, div, top, bottom, marker):
+            specs.append((section, str(step), occ, typ, x0, x1, div, top, bottom, marker))
+        # Age amount, worksheet lines 1–7.
+        age_rows = ([(2,389.8,471.3,453.,198.,210.,477.),
+                     (4,401.8,471.3,453.,222.,234.,477.),
+                     (6,500.8,570.5,552.,246.,258.,576.),
+                     (7,500.8,570.5,552.,258.,282.,576.)] if jurisdiction == "NU" else
+                    [(2,389.8,471.3,453.,201.,213.,477.),
+                     (4,401.8,471.3,453.,225.,237.,477.),
+                     (6,500.8,570.5,552.,249.,261.,576.),
+                     (7,500.8,570.5,552.,273.,285.,576.)])
+        for step, x0, x1, div, top, bot, marker in age_rows:
+            add("58080",step,0,"decimal",x0,x1,div,top,bot,marker)
+        # Spouse and eligible-dependant calculations, three amount cells each.
+        section_ys = {
+            "NL": (("58120", ((2,348.),(3,372.))), ("58160", ((2,435.),(3,459.)))),
+            "PE": (("58120", ((2,348.),(3,372.))), ("58160", ((2,435.),(3,459.)))),
+            "NU": (("58120", ((2,339.),(3,363.))), ("58160", ((2,420.),(3,444.)))),
+        }
+        for section, ys in section_ys[jurisdiction]:
+            if jurisdiction == "PE":
+                ys = tuple((step, bot-(3. if section == "58120" else 6.)) for step, bot in ys)
+            for step, bot in ys:
+                x0,x1,div,marker=(500.8,570.5,552.,576.)
+                add(section,step,0,"decimal",x0,x1,div,bot-12,bot,marker)
+        # Infirm-dependant table: 3 dependants × 4 steps, then total step 6.
+        table_rows = ((552.,576.,600.,624.) if jurisdiction == "NL" else
+                      (549.,573.,597.,621.) if jurisdiction == "PE" else
+                      (534.,558.,582.,606.))
+        for col,(x0,x1,div,marker) in enumerate(((302.8,372.3,354.,576.),
+                                                  (401.8,471.3,453.,576.),
+                                                  (500.8,570.5,552.,576.)),1):
+            for step,bot in enumerate(table_rows,2):
+                add("58200",step,col-1,"decimal",x0,x1,div,bot-12,bot,marker)
+        total_top, total_bottom = ((621.,645.) if jurisdiction == "PE" else
+                                   (609.,633.) if jurisdiction == "NU" else (627.,651.))
+        add("58200",6,0,"decimal",500.8,570.5,552.,total_top,total_bottom,576.)
+        words=page.extract_words(x_tolerance=1.5,y_tolerance=3); hlines=[]; vlines=[]
+        for edge in page.edges:
+            x0,x1=float(edge["x0"]),float(edge["x1"])
+            y0,y1=float(edge["top"]),float(edge["bottom"])
+            if abs(y0-y1)<.1: hlines.append((y0,*sorted((x0,x1))))
+            elif abs(x0-x1)<.1: vlines.append((x0,*sorted((y0,y1))))
+        out=[]
+        for section,step,occ,typ,x0,x1,divider,top,bottom,marker_x in specs:
+            # French worksheet cells use a measured language-specific vertical offset.
+            shift = 0.
+            if language == "fr":
+                if jurisdiction == "NL" and section == "58200": shift = 15.
+                elif jurisdiction == "PE" and section == "58200": shift = 9.
+                elif jurisdiction == "NU" and section in {"58080", "58120", "58160"}: shift = 3.
+                elif jurisdiction == "NU" and section in {"58200", "58200-total"}: shift = 15.
+            top+=shift; bottom+=shift
+            if section=="58080" and step in {"2","4"}:
+                marker_x=(480.5 if language=="fr" else 477.) if jurisdiction == "NL" else 477.
+            else:
+                marker_x=(579.5 if language=="fr" else 576.) if jurisdiction == "NL" else 576.
+            markers=[w for w in words if w["text"]==step and abs(w["x0"]-marker_x)<.8
+                     and abs(w["top"]-(bottom-9))<5.]
+            if len(markers)!=1:
+                raise ValueError(f"T2203 worksheet {section} step {step} marker is not unique")
+            covered=x0
+            for left,right in sorted((l,r) for y,l,r in hlines if abs(y-bottom)<.2 and r>=x0-.7 and l<=x1+.7):
+                if left>covered+.8: break
+                covered=max(covered,right)
+            if covered<x1-.7 or (divider is not None and not any(
+                abs(x-divider)<.2 and y0-.2<=top and y1+1.2>=bottom for x,y0,y1 in vlines
+            )):
+                raise ValueError(f"T2203 worksheet {section} step {step} cell geometry is missing")
+            title=dict(sections)[section]
+            out.append({"field_id":f"T2203:{edition_id}:{jurisdiction.lower()}428mj-worksheet:{section}:step:{step}:{occ}:{typ}",
+                "identifier_kind":"worksheet_step","printed_identifier":step,"section_id":section,
+                "occurrence":occ,"value_type":typ,
+                "description":(f"{heading_name} worksheet, line {section}, step {step}, occurrence {occ+1}: {title}."
+                    if language == "en" else
+                    f"Feuille de travail {heading_name}, ligne {section}, étape {step}, occurrence {occ+1} : {title}."),
+                "page_index":page_index,"bbox":[x0+.5,top+.5,x1-.5,bottom-.5],
+                "label_bbox":[float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
+                "coordinate_space":"pymupdf_page_top_left_points",
+                "extraction_method":"t2203-nl428mj-worksheet-page19-v1",
+                "status":"geometry_candidate_review_required","decimal_divider_x":divider,
+                "evidence":{"section_line":section,"worksheet_step":step,"occurrence":occ,
+                    "localized_section_title":title,"cell_rule_y":bottom,"cell_x":[x0,x1],
+                    "decimal_divider_x":divider}})
+        if len(out)!=21: raise ValueError(f"T2203 {jurisdiction}428MJ worksheet must yield 21 reviewed cells")
+        return out
+
+
+
+
+def _extract_t2203_on428mj_worksheet_page52_pdfplumber(
+    pdf_bytes: bytes, edition_id: str, language: str,
+) -> list[dict[str, Any]]:
+    """Extract writable ON428MJ worksheet amounts from PDF page 52."""
+    if language not in {"en", "fr"}:
+        raise ValueError("T2203 ON428MJ worksheet extraction requires an official language")
+    en = language == "en"
+    section_titles = ({
+        "58080": "Age amount", "58120": "Spouse or common-law partner amount",
+        "58160": "Amount for an eligible dependant", "58185": "Ontario caregiver amount",
+    } if en else {
+        "58080": "Montant en raison de l'âge", "58120": "Montant pour époux ou conjoint de fait",
+        "58160": "Montant pour une personne à charge admissible",
+        "58185": "Montant pour aidants naturels de l'Ontario",
+    })
+    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
+        if len(doc.pages) <= 51:
+            raise ValueError("T2203 ON428MJ worksheet page 52 is missing")
+        page = doc.pages[51]
+        source = " ".join((page.extract_text() or "").split())
+        heading = "Worksheet ON428MJ" if en else "Feuille de travail ON428MJ"
+        if heading not in source or not _localized_label_tokens_present(list(section_titles.values()), source):
+            raise ValueError("T2203 ON428MJ worksheet localized page text does not match")
+        # section, printed step, occurrence, bbox x0/x1/divider, top/bottom, marker x
+        specs: list[tuple[str, str, int, float, float, float, float, float, float]] = []
+        for step, x0, top, bottom, marker_x in (
+            ("2", 389.8, 207., 219., 477.),
+            ("4", 401.8, 231., 243., 477.),
+        ):
+            shift = -6. if not en else 0.
+            specs.append(("58080", step, 0, x0, 471.3, 453., top + shift, bottom + shift, marker_x))
+        specs.append(("58080", "6", 0, 500.8, 570.3, 552., 255. if en else 249.,
+                      267. if en else 261., 576.))
+        specs.append(("58080", "7", 0, 500.8, 570.3, 552., 267. if en else 261.,
+                      291. if en else 285., 576.))
+        for section, top, bottom in (("58120", 336., 348.), ("58120", 348., 372.),
+                                     ("58160", 417., 429.), ("58160", 429., 453.)):
+            if section == "58120": step = "2" if top == 336. else "3"
+            else: step = "2" if top == 417. else "3"
+            shift = -6. if not en else 0.
+            specs.append((section, step, 0, 500.8, 570.3, 552., top + shift, bottom + shift, 576.))
+        caregiver_rows = (("2", 531., 543.), ("3", 543., 567.),
+                          ("4", 567., 591.), ("5", 591., 615.))
+        caregiver_columns = ((302.8, 372.3, 354.), (401.8, 471.3, 453.), (500.8, 570.3, 552.))
+        for step, top, bottom in caregiver_rows:
+            if not en:
+                if step == "2": top, bottom = 522., 546.
+                else: top, bottom = top + 3., bottom + 3.
+            for occurrence, (x0, x1, divider) in enumerate(caregiver_columns):
+                specs.append(("58185", step, occurrence, x0, x1, divider, top, bottom, 576.))
+        specs.append(("58185", "6", 0, 500.8, 570.3, 552., 618. if en else 621.,
+                      642. if en else 645., 576.))
+
+        horizontal: list[tuple[float, float, float]] = []
+        vertical: list[tuple[float, float, float]] = []
+        for edge in page.edges:
+            x0,x1=float(edge["x0"]),float(edge["x1"])
+            y0,y1=float(edge["top"]),float(edge["bottom"])
+            if abs(y0-y1)<.1: horizontal.append((y0,*sorted((x0,x1))))
+            elif abs(x0-x1)<.1: vertical.append((x0,*sorted((y0,y1))))
+        words = page.extract_words(x_tolerance=1.5,y_tolerance=3)
+        result = []
+        for section, step, occurrence, x0, x1, divider, top, bottom, marker_x in specs:
+            markers = [word for word in words if word["text"] == step
+                       and abs(word["x0"] - marker_x) < .8 and abs(word["top"] - (bottom - 9.)) < 1.2]
+            if len(markers) != 1:
+                raise ValueError(f"T2203 ON428MJ worksheet line {section} step {step} marker is not unique")
+            # CRA leaves the lower rule open on the final caregiver transfer
+            # cell. Its shared row rule sits 3pt above the amount region.
+            open_transfer_cell = section == "58185" and step == "6"
+            edge_y = top - 3. if open_transfer_cell else bottom
+            covered = x0
+            for left, right in sorted((left, right) for y, left, right in horizontal
+                                      if abs(y - edge_y) < (3.2 if open_transfer_cell else .2)
+                                      and right >= x0 - .7 and left <= x1 + .7):
+                if left > covered + .8:
+                    break
+                covered = max(covered, right)
+            if covered < x1 - .7 or not any(
+                abs(x - divider) < .2
+                and y0 - (3.2 if open_transfer_cell else .2) <= top
+                and y1 + 1.2 >= bottom
+                for x, y0, y1 in vertical
+            ):
+                raise ValueError(f"T2203 ON428MJ worksheet line {section} step {step} cell geometry is missing")
+            result.append({
+                "field_id": f"T2203:{edition_id}:on428mj-worksheet:{section}:step:{step}:{occurrence}:decimal",
+                "identifier_kind": "worksheet_step", "printed_identifier": step,
+                "section_id": section, "occurrence": occurrence, "value_type": "decimal",
+                "description": (
+                    f"ON428MJ worksheet, line {section}, step {step}, occurrence {occurrence + 1}: {section_titles[section]}."
+                    if en else
+                    f"Feuille de travail ON428MJ, ligne {section}, étape {step}, occurrence {occurrence + 1} : {section_titles[section]}."
+                ),
+                "page_index": 51, "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
+                "label_bbox": [float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
+                "coordinate_space": "pymupdf_page_top_left_points",
+                "extraction_method": "t2203-on428mj-worksheet-page52-v1",
+                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+                "evidence": {"section_line": section, "worksheet_step": step,
+                    "occurrence": occurrence, "localized_section_title": section_titles[section],
+                    "cell_rule_y": edge_y, "cell_x": [x0, x1], "decimal_divider_x": divider,
+                    **({"open_cell_boundary": "lower"} if open_transfer_cell else {}),
+                    "operator_gutter_excluded": x0 in {401.8, 500.8, 302.8}},
+            })
+        if len(result) != 21:
+            raise ValueError("T2203 ON428MJ worksheet page 52 must yield 21 writable cells")
+        return result
+
+
+def _extract_t2203_pe428_tax_table_pdfplumber(
+    pdf_bytes: bytes, edition_id: str, language: str,
+) -> list[dict[str, Any]]:
+    """Map the writable cells in PE428MJ's five-bracket tax calculation table."""
+    if language not in {"en", "fr"}:
+        raise ValueError("T2203 PE428MJ extraction requires an official language")
+    title = ("Part 4 – Prince Edward Island Tax (multiple jurisdictions)" if language == "en"
+             else "Partie 4 – Impôt de l'Île-du-Prince-Édouard (administrations multiples)")
+    branches = (
+        ["Line 1 is $33,328 or less",
+         "Line 1 is more than $33,328 but not more than $64,656",
+         "Line 1 is more than $64,656 but not more than $105,000",
+         "Line 1 is more than $105,000 but not more than $140,000",
+         "Line 1 is more than $140,000"] if language == "en" else
+        ["La ligne 1 est de 33 328 $ ou moins",
+         "La ligne 1 est plus de 33 328 $ mais pas plus que 64 656 $",
+         "La ligne 1 est plus de 64 656 $ mais pas plus que 105 000 $",
+         "La ligne 1 est plus de 105 000 $ mais pas plus que 140 000 $",
+         "La ligne 1 est plus de 140 000 $"]
+    )
+    thresholds = (["0.00", "33,328.00", "64,656.00", "105,000.00", "140,000.00"]
+                  if language == "en" else
+                  ["0,00", "33 328,00", "64 656,00", "105 000,00", "140 000,00"])
+    rates = (["9.5%", "13.47%", "16.6%", "17.62%", "19%"] if language == "en" else
+             ["9,5 %", "13,47 %", "16,6 %", "17,62 %", "19 %"])
+    base_taxes = (["0.00", "3,166.16", "7,386.04", "14,083.15", "20,250.15"]
+                  if language == "en" else
+                  ["0,00", "3 166,16", "7 386,04", "14 083,15", "20 250,15"])
+    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
+        if len(doc.pages) <= 21:
+            raise ValueError("T2203 PE428MJ page 22 is missing")
+        page = doc.pages[21]
+        text = " ".join((page.extract_text() or "").split())
+        if not _localized_label_tokens_present([title, *branches], text):
+            raise ValueError("T2203 PE428MJ tax table localized labels do not match")
+        horizontal, vertical, words = [], [], page.extract_words(x_tolerance=1.5, y_tolerance=3)
+        for edge in page.edges:
+            x0,x1=float(edge["x0"]),float(edge["x1"])
+            y0,y1=float(edge["top"]),float(edge["bottom"])
+            if abs(y0-y1)<.1: horizontal.append((y0,*sorted((x0,x1))))
+            elif abs(x0-x1)<.1: vertical.append((x0,*sorted((y0,y1))))
+        lefts = [140.75, 227.75, 314.75, 401.75, 488.75]
+        rights = [222.51, 309.51, 396.51, 483.51, 570.51]
+        dividers = [204., 291., 378., 465., 552.]
+        row_specs = {
+            "2": (168., 180., 171., False),
+            "4": (192., 204., 195., True),
+            "6": (216., 228., 219., True),
+            "8": (240., 261., 252., True),
+        }
+        out = []
+        for step, (base_top, base_bottom, base_marker_y, after_operator) in row_specs.items():
+            for col, (x_left, x_right, divider) in enumerate(zip(lefts, rights, dividers)):
+                y_shift = 6. if language == "fr" else 0.
+                top = base_top + y_shift
+                bottom = base_bottom + y_shift + (3. if language == "fr" and step == "8" else 0.)
+                marker_y = base_marker_y + y_shift + (3. if language == "fr" and step == "8" else 0.)
+                x0 = x_left + (12. if after_operator else 0.)
+                marker_x = 576.
+                markers = [w for w in words if w["text"] == step and abs(w["x0"] - marker_x) < 1.
+                           and abs(w["top"] - marker_y) < 1.]
+                if len(markers) != 1:
+                    raise ValueError(f"T2203 PE428MJ step {step} marker is not unique")
+                covered = x0
+                for left, right in sorted((l, r) for y, l, r in horizontal
+                                          if abs(y - bottom) < .2 and r >= x0 - .7 and l <= x_right + .7):
+                    if left > covered + .8:
+                        break
+                    covered = max(covered, right)
+                if (covered < x_right - .7 or not any(abs(x - divider) < .2
+                        and y0 - .2 <= top and y1 + 1.2 >= bottom
+                        for x, y0, y1 in vertical)):
+                    raise ValueError(f"T2203 PE428MJ step {step} column {col + 1} geometry is missing")
+                descriptions = {
+                    "2": ("Amount from line 1" if language == "en" else "Montant de la ligne 1"),
+                    "4": ("Line 2 minus line 3" if language == "en" else "Ligne 2 moins ligne 3"),
+                    "6": ("Line 4 multiplied by the percentage from line 5" if language == "en"
+                          else "Ligne 4 multipliée par le pourcentage de la ligne 5"),
+                    "8": ("Line 6 plus line 7" if language == "en" else "Ligne 6 plus ligne 7"),
+                }
+                out.append({
+                    "field_id": f"T2203:{edition_id}:pe428mj:table:line:{step}:column:{col + 1}:decimal",
+                    "identifier_kind": "worksheet_step", "printed_identifier": step,
+                    "section_id": f"PE428MJ-tax-table-bracket-{col + 1}", "occurrence": col,
+                    "value_type": "decimal",
+                    "description": f"PE428MJ taxable-income tax table, bracket {col + 1}, step {step}: {descriptions[step]}.",
+                    "page_index": 21, "bbox": [x0 + .5, top + .5, x_right - .5, bottom - .5],
+                    "label_bbox": [float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
+                    "coordinate_space": "pymupdf_page_top_left_points",
+                    "extraction_method": "t2203-pe428mj-tax-table-page22-v1",
+                    "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+                    "evidence": {"form_section": "PE428MJ Part 4", "worksheet_step": step,
+                                 "bracket_occurrence": col, "localized_branch_heading": branches[col],
+                                 "fixed_threshold": thresholds[col], "fixed_rate": rates[col],
+                                 "fixed_base_tax": base_taxes[col], "cell_rule_y": bottom,
+                                 "cell_x": [x0, x_right], "decimal_divider_x": divider},
+                })
+        line1_marker_x = 576.
+        line1_marker = [w for w in words if w["text"] == "1" and abs(w["x0"] - line1_marker_x) < 1.
+                        and abs(w["top"] - 102.) < 1.]
+        if len(line1_marker) != 1 or not any(abs(y - 111.) < .2 and l <= 488.8 and r >= 570.
+                                             for y, l, r in horizontal) \
+                or not any(abs(x - 552.) < .2 and y0 <= 99.2 and y1 >= 110.8
+                           for x, y0, y1 in vertical):
+            raise ValueError("T2203 PE428MJ taxable-income line 1 geometry is missing")
+        out.append({
+            "field_id": f"T2203:{edition_id}:pe428mj:line:1:0:decimal",
+            "identifier_kind": "line", "printed_identifier": "1", "section_id": "PE428MJ",
+            "occurrence": 0, "value_type": "decimal",
+            "description": ("PE428MJ line 1: Enter your taxable income from line 26000 of your return."
+                           if language == "en" else
+                           "PE428MJ ligne 1 : Inscrivez votre revenu imposable selon la ligne 26000 de votre déclaration."),
+            "page_index": 21, "bbox": [489.3, 99.5, 570., 110.5],
+            "label_bbox": [float(line1_marker[0]["x0"]),float(line1_marker[0]["top"]),float(line1_marker[0]["x1"]),float(line1_marker[0]["bottom"])],
+            "coordinate_space": "pymupdf_page_top_left_points",
+            "extraction_method": "t2203-pe428mj-tax-table-page22-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": 552.,
+            "evidence": {"form_section": "PE428MJ Part 4", "printed_line": "1",
+                         "localized_source_text": ("Enter your taxable income from line 26000 of your return."
+                                                    if language == "en" else
+                                                    "Inscrivez votre revenu imposable selon la ligne 26000 de votre déclaration."),
+                         "cell_rule_y": 111., "cell_x": [488.8, 570.5],
+                         "decimal_divider_x": 552.},
+        })
+        # PE428MJ line 13 receives the result of the page-29 dividend worksheet.
+        line13_y = 375. if language == "fr" else 354.
+        line13_top, line13_bottom = ((360., 384.) if language == "fr" else (339., 363.))
+        line13_marker = [w for w in words if w["text"] == "13" and 468. <= w["x0"] <= 480.
+                         and abs(w["top"] - line13_y) < 1.]
+        covered = 392.8
+        for left, right in sorted((l, r) for y, l, r in horizontal
+                                  if abs(y - line13_bottom) < .2 and r >= 392.1 and l <= 463.2):
+            if left > covered + .8:
+                break
+            covered = max(covered, right)
+        if len(line13_marker) != 1 or covered < 462.0 \
+                or not any(abs(x - 444.) < .2 and y0 <= line13_top + .2 and y1 >= line13_bottom - .2
+                           for x, y0, y1 in vertical):
+            raise ValueError("T2203 PE428MJ dividend-credit line 13 geometry is missing")
+        out.append({
+            "field_id": f"T2203:{edition_id}:pe428mj:line:13:0:decimal",
+            "identifier_kind": "line", "printed_identifier": "13", "section_id": "PE428MJ",
+            "occurrence": 0, "value_type": "decimal",
+            "description": ("PE428MJ line 13: Prince Edward Island dividend tax credit from Worksheet PE428MJ."
+                            if language == "en" else
+                            "PE428MJ ligne 13 : Crédit d'impôt de l'Île-du-Prince-Édouard pour dividendes selon la feuille de travail PE428MJ."),
+            "page_index": 21, "bbox": [393.3, line13_top + .5, 462.0, line13_bottom - .5],
+            "label_bbox": [float(line13_marker[0]["x0"]),float(line13_marker[0]["top"]),float(line13_marker[0]["x1"]),float(line13_marker[0]["bottom"])],
+            "coordinate_space": "pymupdf_page_top_left_points",
+            "extraction_method": "t2203-pe428mj-tax-table-page22-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": 444.,
+            "evidence": {"form_section": "PE428MJ Part 4", "printed_line": "13",
+                         "localized_source_text": ("Prince Edward Island dividend tax credit (use Worksheet PE428MJ)"
+                                                    if language == "en" else
+                                                    "Crédit d'impôt de l'Île-du-Prince-Édouard pour dividendes (utilisez la feuille de travail PE428MJ)"),
+                         "cell_rule_y": line13_bottom, "cell_x": [392.8, 462.5],
+                         "decimal_divider_x": 444.},
+        })
+        if len(out) != 22:
+            raise ValueError("T2203 PE428MJ Part 4 must yield 22 writable cells")
+        return out
+
+
+def _extract_t2203_ns428_tax_table_pdfplumber(
+    pdf_bytes: bytes, edition_id: str, language: str,
+) -> list[dict[str, Any]]:
+    """Map NS428MJ's taxable-income input and five bracket calculation columns."""
+    if language not in {"en", "fr"}:
+        raise ValueError("T2203 NS428MJ extraction requires an official language")
+    title = ("Part 4 – Nova Scotia Tax" if language == "en"
+             else "Partie 4 – Impôt de la Nouvelle-Écosse")
+    branches = (
+        ["Line 1 is $30,507 or less",
+         "Line 1 is more than $30,507 but not more than $61,015",
+         "Line 1 is more than $61,015 but not more than $95,883",
+         "Line 1 is more than $95,883 but not more than $154,650",
+         "Line 1 is more than $154,650"] if language == "en" else
+        ["La ligne 1 est de 30 507 $ ou moins",
+         "La ligne 1 est plus de 30 507 $ mais pas plus que 61 015 $",
+         "La ligne 1 est plus de 61 015 $ mais pas plus que 95 883 $",
+         "La ligne 1 est plus de 95 883 $ mais pas plus que 154 650 $",
+         "La ligne 1 est plus de 154 650 $"]
+    )
+    thresholds = (["0.00", "30,507.00", "61,015.00", "95,883.00", "154,650.00"]
+                  if language == "en" else
+                  ["0,00", "30 507,00", "61 015,00", "95 883,00", "154 650,00"])
+    rates = (["8.79%", "14.95%", "16.67%", "17.5%", "21%"] if language == "en" else
+             ["8,79 %", "14,95 %", "16,67 %", "17,5 %", "21 %"])
+    base_taxes = (["0.00", "2,681.57", "7,242.51", "13,055.01", "23,339.23"]
+                  if language == "en" else
+                  ["0,00", "2 681,57", "7 242,51", "13 055,01", "23 339,23"])
+    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
+        if len(doc.pages) <= 29:
+            raise ValueError("T2203 NS428MJ page 30 is missing")
+        page = doc.pages[29]
+        text = " ".join((page.extract_text() or "").split())
+        if not _localized_label_tokens_present([title, *branches], text):
+            raise ValueError("T2203 NS428MJ tax table localized labels do not match")
+        horizontal: list[tuple[float, float, float]] = []
+        vertical: list[tuple[float, float, float]] = []
+        for edge in page.edges:
+            x0,x1=float(edge["x0"]),float(edge["x1"])
+            y0,y1=float(edge["top"]),float(edge["bottom"])
+            if abs(y0-y1)<.1: horizontal.append((y0,*sorted((x0,x1))))
+            elif abs(x0-x1)<.1: vertical.append((x0,*sorted((y0,y1))))
+        words = page.extract_words(x_tolerance=1.5,y_tolerance=3)
+        columns = ((140.75, 222.51, 204.), (227.75, 309.51, 291.),
+                   (314.75, 396.51, 378.), (401.75, 483.51, 465.),
+                   (488.75, 570.51, 552.))
+        rows = {"2": (165., 177., 168., False), "4": (189., 201., 192., True),
+                "6": (213., 225., 216., True), "8": (237., 258., 249., True)}
+        descriptions = {
+            "2": "Amount from line 1" if language == "en" else "Montant de la ligne 1",
+            "4": "Line 2 minus line 3 (cannot be negative)" if language == "en" else
+                 "Ligne 2 moins ligne 3 (ne peut pas être négatif)",
+            "6": "Line 4 multiplied by the percentage from line 5" if language == "en" else
+                 "Ligne 4 multipliée par le pourcentage de la ligne 5",
+            "8": "Line 6 plus line 7" if language == "en" else "Ligne 6 plus ligne 7",
+        }
+        candidates: list[dict[str, Any]] = []
+        for step, (top, bottom, marker_y, after_operator) in rows.items():
+            top += 6. if language == "fr" else 0.
+            bottom += 6. if language == "fr" else 0.
+            marker_y += 6. if language == "fr" else 0.
+            for col, (left, right, divider) in enumerate(columns):
+                x0 = left + (12. if after_operator else 0.)
+                markers = [w for w in words if w["text"] == step and abs(w["x0"]-576.) < 1.
+                           and abs(w["top"]-marker_y) < 1.]
+                covered = x0
+                for seg_left, seg_right in sorted((l, r) for y, l, r in horizontal
+                        if abs(y-bottom) < .2 and r >= x0-.7 and l <= right+.7):
+                    if seg_left > covered+.8:
+                        break
+                    covered = max(covered, seg_right)
+                if (len(markers) != 1 or covered < right-.7
+                        or not any(abs(x-divider)<.2 and y0-.2<=top and y1+1.2>=bottom
+                                   for x,y0,y1 in vertical)):
+                    raise ValueError(f"T2203 NS428MJ step {step} column {col+1} geometry is missing")
+                candidates.append({
+                    "field_id": f"T2203:{edition_id}:ns428mj:table:line:{step}:column:{col+1}:decimal",
+                    "identifier_kind": "worksheet_step", "printed_identifier": step,
+                    "section_id": f"NS428MJ-tax-table-bracket-{col+1}", "occurrence": col,
+                    "value_type": "decimal",
+                    "description": f"NS428MJ taxable-income tax table, bracket {col+1}, step {step}: {descriptions[step]}.",
+                    "page_index": 29, "bbox": [x0+.5, top+.5, right-.5, bottom-.5],
+                    "label_bbox": [float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
+                    "coordinate_space": "pymupdf_page_top_left_points",
+                    "extraction_method": "t2203-ns428mj-tax-table-page30-v1",
+                    "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+                    "evidence": {"form_section": "NS428MJ Part 4", "worksheet_step": step,
+                                 "bracket_occurrence": col, "localized_branch_heading": branches[col],
+                                 "fixed_threshold": thresholds[col], "fixed_rate": rates[col],
+                                 "fixed_base_tax": base_taxes[col], "cell_rule_y": bottom,
+                                 "cell_x": [x0, right], "decimal_divider_x": divider},
+                })
+        marker = [w for w in words if w["text"] == "1" and abs(w["x0"]-576.)<1 and abs(w["top"]-102.)<1]
+        if len(marker)!=1 or not any(abs(y-111.)<.2 and l<=488.8 and r>=570.
+                                     for y,l,r in horizontal) \
+                or not any(abs(x-552.)<.2 and y0<=99.2 and y1>=110.8 for x,y0,y1 in vertical):
+            raise ValueError("T2203 NS428MJ taxable-income line 1 geometry is missing")
+        candidates.append({
+            "field_id": f"T2203:{edition_id}:ns428mj:line:1:0:decimal",
+            "identifier_kind": "line", "printed_identifier": "1", "section_id": "NS428MJ",
+            "occurrence": 0, "value_type": "decimal",
+            "description": ("NS428MJ line 1: Enter your taxable income from line 26000 of your return."
+                            if language == "en" else
+                            "NS428MJ ligne 1 : Inscrivez votre revenu imposable selon la ligne 26000 de votre déclaration."),
+            "page_index": 29, "bbox": [489.3, 99.5, 570., 110.5],
+            "label_bbox": [float(marker[0]["x0"]),float(marker[0]["top"]),float(marker[0]["x1"]),float(marker[0]["bottom"])],
+            "coordinate_space": "pymupdf_page_top_left_points",
+            "extraction_method": "t2203-ns428mj-tax-table-page30-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": 552.,
+            "evidence": {"form_section": "NS428MJ Part 4", "printed_line": "1",
+                         "localized_source_text": ("Enter your taxable income from line 26000 of your return."
+                                                    if language == "en" else
+                                                    "Inscrivez votre revenu imposable selon la ligne 26000 de votre déclaration."),
+                         "cell_rule_y": 111., "cell_x": [488.8, 570.5], "decimal_divider_x": 552.},
+        })
+        if len(candidates) != 21:
+            raise ValueError("T2203 NS428MJ tax table must yield 21 writable cells")
+        return candidates
+
+
+def _extract_t2203_on428_tax_table_pdfplumber(
+    pdf_bytes: bytes, edition_id: str, language: str,
+) -> list[dict[str, Any]]:
+    """Map ON428MJ's taxable-income input and five bracket calculation columns."""
+    if language not in {"en", "fr"}:
+        raise ValueError("T2203 ON428MJ extraction requires an official language")
+    branches = (
+        ["Line 1 is $52,886 or less", "Line 1 is more than $52,886 but not more than $105,775",
+         "Line 1 is more than $105,775 but not more than $150,000",
+         "Line 1 is more than $150,000 but not more than $220,000", "Line 1 is more than $220,000"]
+        if language == "en" else
+        ["La ligne 1 est de 52 886 $ ou moins", "La ligne 1 est plus de 52 886 $ mais pas plus que 105 775 $",
+         "La ligne 1 est plus de 105 775 $ mais pas plus que 150 000 $",
+         "La ligne 1 est plus de 150 000 $ mais pas plus que 220 000 $", "La ligne 1 est plus de 220 000 $"]
+    )
+    thresholds = (["0.00", "52,886.00", "105,775.00", "150,000.00", "220,000.00"] if language == "en"
+                  else ["0,00", "52 886,00", "105 775,00", "150 000,00", "220 000,00"])
+    rates = (["5.05%", "9.15%", "11.16%", "12.16%", "13.16%"] if language == "en"
+             else ["5,05 %", "9,15 %", "11,16 %", "12,16 %", "13,16 %"])
+    base = (["0.00", "2,670.74", "7,510.09", "12,445.60", "20,957.60"] if language == "en"
+            else ["0,00", "2 670,74", "7 510,09", "12 445,60", "20 957,60"])
+    title = ("Part 4 – Ontario Tax (multiple jurisdictions)" if language == "en"
+             else "Partie 4 – Impôt de l'Ontario (administrations multiples)")
+    step_text = {
+        "2": ("Amount from line 1" if language == "en" else "Montant de la ligne 1"),
+        "4": ("Line 2 minus line 3 (cannot be negative)" if language == "en"
+              else "Ligne 2 moins ligne 3 (ne peut pas être négatif)"),
+        "6": ("Line 4 multiplied by the percentage from line 5" if language == "en"
+              else "Ligne 4 multipliée par le pourcentage de la ligne 5"),
+        "8": ("Line 6 plus line 7" if language == "en" else "Ligne 6 plus ligne 7"),
+    }
+    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
+        if len(doc.pages) <= 45:
+            raise ValueError("T2203 ON428MJ page 46 is missing")
+        page = doc.pages[45]
+        text = " ".join((page.extract_text() or "").split())
+        if not _localized_label_tokens_present([title, *branches], text):
+            raise ValueError("T2203 ON428MJ tax table localized labels do not match")
+        horizontal, vertical, words = [], [], page.extract_words(x_tolerance=1.5,y_tolerance=3)
+        for edge in page.edges:
+            x0,x1=float(edge["x0"]),float(edge["x1"])
+            y0,y1=float(edge["top"]),float(edge["bottom"])
+            if abs(y0-y1)<.1: horizontal.append((y0,*sorted((x0,x1))))
+            elif abs(x0-x1)<.1: vertical.append((x0,*sorted((y0,y1))))
+        columns = ((140.75, 222.51, 204.), (227.75, 309.51, 291.),
+                   (314.75, 396.51, 378.), (401.75, 483.51, 465.),
+                   (488.75, 570.51, 552.))
+        rows = {"2": (171., 183., 174., False), "4": (195., 207., 198., True),
+                "6": (219., 231., 222., True), "8": (243., 267., 258., True)}
+        out = []
+        for step, (top, bottom, marker_y, after_operator) in rows.items():
+            for col, (left, right, divider) in enumerate(columns):
+                x0 = left + (12. if after_operator else 0.)
+                markers = [w for w in words if w["text"] == step and abs(w["x0"] - 576.) < 1.
+                           and abs(w["top"] - marker_y) < 1.]
+                covered = x0
+                for l, r in sorted((l, r) for y, l, r in horizontal
+                                   if abs(y - bottom) < .2 and r >= x0 - .7 and l <= right + .7):
+                    if l > covered + .8:
+                        break
+                    covered = max(covered, r)
+                if (len(markers) != 1 or covered < right - .7
+                        or not any(abs(x - divider) < .2 and y0 - .2 <= top and y1 + 1.2 >= bottom
+                                   for x, y0, y1 in vertical)):
+                    raise ValueError(f"T2203 ON428MJ step {step} column {col + 1} geometry is missing")
+                out.append({
+                    "field_id": f"T2203:{edition_id}:on428mj:table:line:{step}:column:{col + 1}:decimal",
+                    "identifier_kind": "worksheet_step", "printed_identifier": step,
+                    "section_id": f"ON428MJ-tax-table-bracket-{col + 1}", "occurrence": col,
+                    "value_type": "decimal",
+                    "description": f"ON428MJ taxable-income tax table, bracket {col + 1}, step {step}: {step_text[step]}.",
+                    "page_index": 45, "bbox": [x0 + .5, top + .5, right - .5, bottom - .5],
+                    "label_bbox": [float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
+                    "coordinate_space": "pymupdf_page_top_left_points",
+                    "extraction_method": "t2203-on428mj-tax-table-page46-v1",
+                    "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+                    "evidence": {"form_section": "ON428MJ Part 4", "worksheet_step": step,
+                                 "bracket_occurrence": col, "localized_branch_heading": branches[col],
+                                 "fixed_threshold": thresholds[col], "fixed_rate": rates[col],
+                                 "fixed_base_tax": base[col], "cell_rule_y": bottom,
+                                 "cell_x": [x0, right], "decimal_divider_x": divider},
+                })
+        source = ("Enter your taxable income from line 26000 of your return." if language == "en"
+                  else "Inscrivez votre revenu imposable de la ligne 26000 de votre déclaration.")
+        marker = [w for w in words if w["text"] == "1" and abs(w["x0"] - 576.) < 1. and abs(w["top"] - 102.) < 1.]
+        if (len(marker) != 1 or not any(abs(y - 111.) < .2 and l <= 488.8 and r >= 570.
+                                         for y, l, r in horizontal)
+                or not any(abs(x - 552.) < .2 and y0 <= 99.2 and y1 >= 110.8
+                           for x, y0, y1 in vertical)):
+            raise ValueError("T2203 ON428MJ taxable-income line 1 geometry is missing")
+        out.append({
+            "field_id": f"T2203:{edition_id}:on428mj:line:1:0:decimal",
+            "identifier_kind": "line", "printed_identifier": "1", "section_id": "ON428MJ",
+            "occurrence": 0, "value_type": "decimal",
+            "description": f"ON428MJ line 1: {source}", "page_index": 45,
+            "bbox": [489.3, 99.5, 570., 110.5], "label_bbox": [float(marker[0]["x0"]),float(marker[0]["top"]),float(marker[0]["x1"]),float(marker[0]["bottom"])],
+            "coordinate_space": "pymupdf_page_top_left_points",
+            "extraction_method": "t2203-on428mj-tax-table-page46-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": 552.,
+            "evidence": {"form_section": "ON428MJ Part 4", "printed_line": "1",
+                         "localized_source_text": source, "cell_rule_y": 111.,
+                         "cell_x": [488.8, 570.5], "decimal_divider_x": 552.},
+        })
+        if len(out) != 21:
+            raise ValueError("T2203 ON428MJ tax table must yield 21 writable cells")
+        return out
+
+
+def _extract_t2203_mb428mj_tax_table_pdfplumber(
+    pdf_bytes: bytes, edition_id: str, language: str,
+) -> list[dict[str, Any]]:
+    """Extract the Manitoba three-bracket taxable-income calculation on PDF page 56."""
+    if language not in {"en", "fr"}:
+        raise ValueError("T2203 MB428MJ tax table requires an official language")
+    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
+        if len(doc.pages) <= 55:
+            raise ValueError("T2203 MB428MJ page 56 is missing")
+        page=doc.pages[55]; text=" ".join((page.extract_text() or "").split()); words=page.extract_words(x_tolerance=1.5,y_tolerance=3)
+        heading=("Part 4 – Manitoba Tax (multiple jurisdictions)" if language=="en" else
+                 "Partie 4 – Impôt du Manitoba (administrations multiples)")
+        line1_source=("Enter your taxable income from line 26000 of your return." if language=="en" else
+                      "Inscrivez votre revenu imposable selon la ligne 26000 de votre déclaration.")
+        if not _localized_label_tokens_present([heading,line1_source,"MB428MJ"], text):
+            raise ValueError("T2203 MB428MJ tax-table localized source is missing")
+        branches=(
+            ["Line 1 is $47,000 or less",
+             "Line 1 is more than $47,000 but not more than $100,000",
+             "Line 1 is more than $100,000"] if language=="en" else
+            ["La ligne 1 est de 47 000 $ ou moins",
+             "La ligne 1 est plus de 47 000 $ mais pas plus que 100 000 $",
+             "La ligne 1 est plus de 100 000 $"])
+        if not _localized_label_tokens_present(branches, text):
+            raise ValueError("T2203 MB428MJ tax-table branch headings do not match")
+        horizontals=[];verticals=[]
+        for edge in page.edges:
+            x0,x1=float(edge["x0"]),float(edge["x1"])
+            y0,y1=float(edge["top"]),float(edge["bottom"])
+            if abs(y0-y1)<.1: horizontals.append((y0,*sorted((x0,x1))))
+            elif abs(x0-x1)<.1: verticals.append((x0,*sorted((y0,y1))))
+        def horizontal_cell(y: float, x0: float, x1: float) -> bool:
+            covered=x0
+            for left,right in sorted((l,r) for yy,l,r in horizontals
+                                     if abs(yy-y)<.2 and r>=x0-.7 and l<=x1+.7):
+                if left>covered+.8: break
+                covered=max(covered,right)
+            return covered>=x1-.7
+        def divider_cell(x: float, top: float, bottom: float) -> bool:
+            return any(abs(xx-x)<.2 and y0<=top+.2 and y1>=bottom-.2
+                       for xx,y0,y1 in verticals)
+        # The top taxable-income amount and line 9 destination are cents-split
+        # underlines; the bracket cells share the same three measured columns.
+        top_line=(488.75,99.,570.51,111.,552.)
+        y_offset=6. if language=="fr" else 0.
+        destination_line=(488.75,270.+y_offset,570.51,282.+y_offset,552.)
+        for x0,top,x1,bottom,divider in (top_line,destination_line):
+            marker_number="1" if top==99. else "9"
+            marker_y=102. if top==99. else 273.+y_offset
+            if not horizontal_cell(bottom,x0,x1) or not divider_cell(divider,top,bottom) or len([
+                w for w in words if w["text"]==marker_number and abs(w["x0"]-576.)<1.5
+                and abs(w["top"]-marker_y)<2
+            ])!=1:
+                raise ValueError(f"T2203 MB428MJ line {marker_number} geometry is missing")
+        columns=[(284.75,354.51,336.),(392.75,462.51,444.),(500.75,570.51,552.)]
+        steps=(("2",165.,177.,168.),("4",189.,201.,192.),
+               ("6",213.,225.,216.),("8",237.,261.,252.))
+        out=[]
+        top_marker=[w for w in words if w["text"]=="1" and abs(w["x0"]-576.)<1.5 and abs(w["top"]-102.)<2]
+        out.append({"field_id":f"T2203:{edition_id}:mb428mj:tax-table:line:1:0:decimal",
+            "identifier_kind":"worksheet_step","printed_identifier":"1","section_id":"MB428MJ-tax-table",
+            "occurrence":0,"value_type":"decimal","description":line1_source,
+            "page_index":55,"bbox":[top_line[0]+.5,top_line[1]+.5,top_line[2]-.5,top_line[3]-.5],
+            "label_bbox":[float(top_marker[0]["x0"]),float(top_marker[0]["top"]),float(top_marker[0]["x1"]),float(top_marker[0]["bottom"])],"coordinate_space":"pymupdf_page_top_left_points",
+            "extraction_method":"t2203-mb428mj-tax-table-page56-v1",
+            "status":"geometry_candidate_review_required","decimal_divider_x":top_line[4],
+            "evidence":{"form_section":"MB428MJ Manitoba tax on taxable income","printed_line":"1",
+                "worksheet_role":"taxable_income","localized_heading":heading,
+                "localized_source_text":line1_source,"cell_rule_y":top_line[3],
+                "cell_x":[top_line[0],top_line[2]],"decimal_divider_x":top_line[4]}})
+        descriptions=(
+            {"2":"Amount from line 1","4":"Line 2 minus line 3 (cannot be negative)",
+             "6":"Line 4 multiplied by the percentage from line 5","8":"Line 6 plus line 7"}
+            if language=="en" else
+            {"2":"Montant de la ligne 1","4":"Ligne 2 moins ligne 3 (ne peut pas être négatif)",
+             "6":"Ligne 4 multipliée par le pourcentage de la ligne 5","8":"Ligne 6 plus ligne 7"})
+        for step,base_top,base_bottom,base_marker in steps:
+            top=base_top+y_offset; bottom=base_bottom+y_offset; marker_y=base_marker+y_offset
+            for occurrence,(x0,x1,divider) in enumerate(columns):
+                markers=[w for w in words if w["text"]==step and abs(w["x0"]-576.)<1.5
+                         and abs(w["top"]-marker_y)<2]
+                if len(markers)!=1 or not horizontal_cell(bottom,x0-.25,x1) \
+                        or not divider_cell(divider,top,bottom):
+                    raise ValueError(f"T2203 MB428MJ step {step}, bracket {occurrence+1} geometry is missing")
+                out.append({"field_id":f"T2203:{edition_id}:mb428mj:tax-table:line:{step}:{occurrence}:decimal",
+                    "identifier_kind":"worksheet_step","printed_identifier":step,"section_id":"MB428MJ-tax-table",
+                    "occurrence":occurrence,"value_type":"decimal",
+                    "description":f"MB428MJ line {step}, {branches[occurrence]}: {descriptions[step]}.",
+                    "page_index":55,"bbox":[x0,top+.5,x1-.5,bottom-.5],
+                    "label_bbox":[float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
+                    "coordinate_space":"pymupdf_page_top_left_points",
+                    "extraction_method":"t2203-mb428mj-tax-table-page56-v1",
+                    "status":"geometry_candidate_review_required","decimal_divider_x":divider,
+                    "evidence":{"form_section":"MB428MJ Manitoba tax on taxable income",
+                        "printed_line":step,"worksheet_role":f"bracket{occurrence+1}-line{step}",
+                        "localized_heading":heading,"localized_branch_heading":branches[occurrence],
+                        "localized_source_text":descriptions[step],"cell_rule_y":bottom,
+                        "cell_x":[x0,x1],"decimal_divider_x":divider}})
+        destination_marker=[w for w in words if w["text"]=="9" and abs(w["x0"]-576.)<1.5
+                            and abs(w["top"]-(273.+y_offset))<2]
+        if len(destination_marker)!=1:
+            raise ValueError("T2203 MB428MJ line-9 marker is missing")
+        out.append({"field_id":f"T2203:{edition_id}:mb428mj:tax-table:line:9:0:decimal",
+            "identifier_kind":"line","printed_identifier":"9","section_id":"MB428MJ-tax-table",
+            "occurrence":0,"value_type":"decimal",
+            "description":("Manitoba tax on taxable income from line 8" if language=="en" else
+                           "Impôt du Manitoba sur le revenu imposable selon la ligne 8"),
+            "page_index":55,"bbox":[destination_line[0]+.5,destination_line[1]+.5,
+                                      destination_line[2]-.5,destination_line[3]-.5],
+            "label_bbox":[float(destination_marker[0]["x0"]),float(destination_marker[0]["top"]),float(destination_marker[0]["x1"]),float(destination_marker[0]["bottom"])],
+            "coordinate_space":"pymupdf_page_top_left_points",
+            "extraction_method":"t2203-mb428mj-tax-table-page56-v1",
+            "status":"geometry_candidate_review_required","decimal_divider_x":destination_line[4],
+            "evidence":{"form_section":"MB428MJ Manitoba tax on taxable income",
+                "printed_line":"9","worksheet_role":"selected_bracket_tax",
+                "localized_heading":heading,"anchor_text":"9","cell_rule_y":destination_line[3],
+                "cell_x":[destination_line[0],destination_line[2]],
+                "decimal_divider_x":destination_line[4]}})
+        if len(out)!=14: raise ValueError("T2203 MB428MJ tax table must yield 14 cells")
+        return out
+
+
+def _extract_t2203_sk428mj_tax_table_pdfplumber(
+    pdf_bytes: bytes, edition_id: str, language: str,
+) -> list[dict[str, Any]]:
+    """Extract the Saskatchewan three-bracket tax calculation on PDF page 66."""
+    if language not in {"en", "fr"}:
+        raise ValueError("T2203 SK428MJ tax table requires an official language")
+    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
+        if len(doc.pages) <= 65:
+            raise ValueError("T2203 SK428MJ page 66 is missing")
+        page = doc.pages[65]
+        text = " ".join((page.extract_text() or "").split())
+        words = page.extract_words(x_tolerance=1.5,y_tolerance=3)
+        en = language == "en"
+        heading = ("Part 4 – Saskatchewan Tax (multiple jurisdictions)" if en else
+                   "Partie 4 – Impôt de la Saskatchewan (administrations multiples)")
+        line1_source = ("Enter your taxable income from line 26000 of your return." if en else
+                        "Inscrivez votre revenu imposable selon la ligne 26000 de votre déclaration.")
+        if not _localized_label_tokens_present([heading,line1_source,"SK428MJ"], text):
+            raise ValueError("T2203 SK428MJ tax-table localized source is missing")
+        branches = (
+            ["Line 1 is $53,463 or less",
+             "Line 1 is more than $53,463 but not more than $152,750",
+             "Line 1 is more than $152,750"] if en else
+            ["La ligne 1 est de 53 463 $ ou moins",
+             "La ligne 1 est plus de 53 463 $ mais pas plus que 152 750 $",
+             "La ligne 1 est plus de 152 750 $"]
+        )
+        if not _localized_label_tokens_present(branches, text):
+            raise ValueError("T2203 SK428MJ tax-table branch headings do not match")
+
+        horizontals: list[tuple[float, float, float]] = []
+        verticals: list[tuple[float, float, float]] = []
+        for edge in page.edges:
+            x0,x1=float(edge["x0"]),float(edge["x1"])
+            y0,y1=float(edge["top"]),float(edge["bottom"])
+            if abs(y0-y1)<.1: horizontals.append((y0,*sorted((x0,x1))))
+            elif abs(x0-x1)<.1: verticals.append((x0,*sorted((y0,y1))))
+        def horizontal_cell(y: float, x0: float, x1: float) -> bool:
+            covered = x0
+            for left, right in sorted((left, right) for yy, left, right in horizontals
+                                      if abs(yy - y) < .2 and right >= x0 - .7 and left <= x1 + .7):
+                if left > covered + .8:
+                    break
+                covered = max(covered, right)
+            return covered >= x1 - .7
+
+        def divider_cell(x: float, top: float, bottom: float) -> bool:
+            return any(abs(xx - x) < .2 and y0 <= top + .2 and y1 >= bottom - .2
+                       for xx, y0, y1 in verticals)
+
+        top_line = (488.75, 99., 570.51, 111., 552.)
+        destination_line = (488.75, 270., 570.51, 282., 552.)
+        for marker, marker_y, cell in (("1", 102., top_line), ("9", 273., destination_line)):
+            x0, top, x1, bottom, divider = cell
+            if (not horizontal_cell(bottom, x0, x1) or not divider_cell(divider, top, bottom)
+                    or len([w for w in words if w["text"] == marker and abs(w["x0"] - 576.) < 1.5
+                            and abs(w["top"] - marker_y) < 2]) != 1):
+                raise ValueError(f"T2203 SK428MJ line {marker} geometry is missing")
+
+        columns = [(284.75, 354.51, 336.), (392.75, 462.51, 444.),
+                   (500.75, 570.51, 552.)]
+        steps = (("2", 165., 177., 168.), ("4", 189., 201., 192.),
+                 ("6", 213., 225., 216.), ("8", 237., 261., 252.))
+        descriptions = (
+            {"2": "Amount from line 1", "4": "Line 2 minus line 3 (cannot be negative)",
+             "6": "Line 4 multiplied by the percentage from line 5", "8": "Line 6 plus line 7"}
+            if en else
+            {"2": "Montant de la ligne 1", "4": "Ligne 2 moins ligne 3 (ne peut pas être négatif)",
+             "6": "Ligne 4 multipliée par le pourcentage de la ligne 5", "8": "Ligne 6 plus ligne 7"}
+        )
+        out: list[dict[str, Any]] = []
+        line1_marker = next(w for w in words if w["text"] == "1" and abs(w["x0"] - 576.) < 1.5
+                            and abs(w["top"] - 102.) < 2)
+        out.append({
+            "field_id": f"T2203:{edition_id}:sk428mj:tax-table:line:1:0:decimal",
+            "identifier_kind": "worksheet_step", "printed_identifier": "1",
+            "section_id": "SK428MJ-tax-table", "occurrence": 0, "value_type": "decimal",
+            "description": line1_source, "page_index": 65,
+            "bbox": [top_line[0] + .5, top_line[1] + .5, top_line[2] - .5, top_line[3] - .5],
+            "label_bbox": [float(line1_marker["x0"]),float(line1_marker["top"]),float(line1_marker["x1"]),float(line1_marker["bottom"])],
+            "coordinate_space": "pymupdf_page_top_left_points",
+            "extraction_method": "t2203-sk428mj-tax-table-page66-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": top_line[4],
+            "evidence": {"form_section": "SK428MJ Saskatchewan tax on taxable income",
+                         "printed_line": "1", "worksheet_role": "taxable_income",
+                         "localized_heading": heading, "localized_source_text": line1_source,
+                         "cell_rule_y": top_line[3], "cell_x": [top_line[0], top_line[2]],
+                         "decimal_divider_x": top_line[4]},
+        })
+        for step, base_top, base_bottom, marker_y in steps:
+            for occurrence, (x0, x1, divider) in enumerate(columns):
+                marker = [w for w in words if w["text"] == step and abs(w["x0"] - 576.) < 1.5
+                          and abs(w["top"] - marker_y) < 2]
+                if (len(marker) != 1 or not horizontal_cell(base_bottom, x0 - .25, x1)
+                        or not divider_cell(divider, base_top, base_bottom)):
+                    raise ValueError(
+                        f"T2203 SK428MJ step {step}, bracket {occurrence + 1} geometry is missing"
+                    )
+                out.append({
+                    "field_id": f"T2203:{edition_id}:sk428mj:tax-table:line:{step}:{occurrence}:decimal",
+                    "identifier_kind": "worksheet_step", "printed_identifier": step,
+                    "section_id": "SK428MJ-tax-table", "occurrence": occurrence,
+                    "value_type": "decimal",
+                    "description": f"SK428MJ line {step}, {branches[occurrence]}: {descriptions[step]}.",
+                    "page_index": 65,
+                    "bbox": [x0, base_top + .5, x1 - .5, base_bottom - .5],
+                    "label_bbox": [float(marker[0]["x0"]),float(marker[0]["top"]),float(marker[0]["x1"]),float(marker[0]["bottom"])],
+                    "coordinate_space": "pymupdf_page_top_left_points",
+                    "extraction_method": "t2203-sk428mj-tax-table-page66-v1",
+                    "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+                    "evidence": {"form_section": "SK428MJ Saskatchewan tax on taxable income",
+                                 "printed_line": step, "worksheet_role": f"bracket{occurrence + 1}-line{step}",
+                                 "localized_heading": heading,
+                                 "localized_branch_heading": branches[occurrence],
+                                 "localized_source_text": descriptions[step],
+                                 "cell_rule_y": base_bottom, "cell_x": [x0, x1],
+                                 "decimal_divider_x": divider},
+                })
+        line9_marker = next(w for w in words if w["text"] == "9" and abs(w["x0"] - 576.) < 1.5
+                            and abs(w["top"] - 273.) < 2)
+        out.append({
+            "field_id": f"T2203:{edition_id}:sk428mj:tax-table:line:9:0:decimal",
+            "identifier_kind": "line", "printed_identifier": "9", "section_id": "SK428MJ-tax-table",
+            "occurrence": 0, "value_type": "decimal",
+            "description": ("Saskatchewan tax on taxable income from line 8" if en else
+                            "Impôt de la Saskatchewan sur le revenu imposable selon la ligne 8"),
+            "page_index": 65,
+            "bbox": [destination_line[0] + .5, destination_line[1] + .5,
+                     destination_line[2] - .5, destination_line[3] - .5],
+            "label_bbox": [float(line9_marker["x0"]),float(line9_marker["top"]),float(line9_marker["x1"]),float(line9_marker["bottom"])],
+            "coordinate_space": "pymupdf_page_top_left_points",
+            "extraction_method": "t2203-sk428mj-tax-table-page66-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": destination_line[4],
+            "evidence": {"form_section": "SK428MJ Saskatchewan tax on taxable income",
+                         "printed_line": "9", "worksheet_role": "selected_bracket_tax",
+                         "localized_heading": heading, "anchor_text": "9",
+                         "cell_rule_y": destination_line[3],
+                         "cell_x": [destination_line[0], destination_line[2]],
+                         "decimal_divider_x": destination_line[4]},
+        })
+        if len(out) != 14:
+            raise ValueError("T2203 SK428MJ tax table must yield 14 cells")
+        return out
+
+
+def _extract_t2203_nb428_tax_table_pdfplumber(
+    pdf_bytes: bytes, edition_id: str, language: str,
+) -> list[dict[str, Any]]:
+    """Map NB428MJ's taxable-income input and four bracket calculation columns."""
+    if language not in {"en", "fr"}:
+        raise ValueError("T2203 NB428MJ extraction requires an official language")
+    title = ("Part 4 – New Brunswick Tax (multiple jurisdictions)" if language == "en"
+             else "Partie 4 – Impôt du Nouveau-Brunswick (administrations multiples)")
+    branches = (
+        ["Line 1 is $51,306 or less",
+         "Line 1 is more than $51,306 but not more than $102,614",
+         "Line 1 is more than $102,614 but not more than $190,060",
+         "Line 1 is more than $190,060"] if language == "en" else
+        ["La ligne 1 est de 51 306 $ ou moins",
+         "La ligne 1 est plus de 51 306 $ mais pas plus que 102 614 $",
+         "La ligne 1 est plus de 102 614 $ mais pas plus que 190 060 $",
+         "La ligne 1 est plus de 190 060 $"]
+    )
+    thresholds = (["0.00", "51,306.00", "102,614.00", "190,060.00"] if language == "en"
+                  else ["0,00", "51 306,00", "102 614,00", "190 060,00"])
+    rates = (["9.40%", "14%", "16%", "19.50%"] if language == "en"
+             else ["9,40 %", "14 %", "16 %", "19,50 %"])
+    base = (["0.00", "4,822.76", "12,005.88", "25,997.24"] if language == "en"
+            else ["0,00", "4 822,76", "12 005,88", "25 997,24"])
+    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
+        if len(doc.pages) <= 37:
+            raise ValueError("T2203 NB428MJ page 38 is missing")
+        page = doc.pages[37]
+        text = " ".join((page.extract_text() or "").split())
+        if not _localized_label_tokens_present([title, *branches], text):
+            raise ValueError("T2203 NB428MJ tax table localized labels do not match")
+        horizontal: list[tuple[float, float, float]] = []
+        vertical: list[tuple[float, float, float]] = []
+        for edge in page.edges:
+            x0,x1=float(edge["x0"]),float(edge["x1"])
+            y0,y1=float(edge["top"]),float(edge["bottom"])
+            if abs(y0-y1)<.1: horizontal.append((y0,*sorted((x0,x1))))
+            elif abs(x0-x1)<.1: vertical.append((x0,*sorted((y0,y1))))
+        words = page.extract_words(x_tolerance=1.5,y_tolerance=3)
+        columns = ((218.5, 300.5, 282.), (308.5, 390.5, 372.),
+                   (398.5, 480.5, 462.), (488.5, 570.5, 552.))
+        rows = {"2": (171., 183., 174., False), "4": (195., 207., 198., True),
+                "6": (219., 231., 222., True), "8": (243., 267., 258., True)}
+        descriptions = {
+            "2": "Amount from line 1" if language == "en" else "Montant de la ligne 1",
+            "4": "Line 2 minus line 3 (cannot be negative)" if language == "en" else
+                 "Ligne 2 moins ligne 3 (ne peut pas être négatif)",
+            "6": "Line 4 multiplied by the percentage from line 5" if language == "en" else
+                 "Ligne 4 multipliée par le pourcentage de la ligne 5",
+            "8": "Line 6 plus line 7" if language == "en" else "Ligne 6 plus ligne 7",
+        }
+        candidates: list[dict[str, Any]] = []
+        yshift = 3. if language == "fr" else 0.
+        for step, (top0, bottom0, marker0, after_operator) in rows.items():
+            top, bottom, marker_y = top0+yshift, bottom0+yshift, marker0+yshift
+            for col, (left, right, divider) in enumerate(columns):
+                x0 = left + (12. if after_operator else 0.)
+                markers = [w for w in words if w["text"] == step and abs(w["x0"]-576.) < 1.
+                           and abs(w["top"]-marker_y) < 1.]
+                covered = x0
+                for seg_left, seg_right in sorted((l, r) for y, l, r in horizontal
+                        if abs(y-bottom) < .2 and r >= x0-.7 and l <= right+.7):
+                    if seg_left > covered+.8:
+                        break
+                    covered = max(covered, seg_right)
+                if (len(markers) != 1 or covered < right-.7
+                        or not any(abs(x-divider)<.2 and y0-.2<=top and y1+1.2>=bottom
+                                   for x,y0,y1 in vertical)):
+                    raise ValueError(f"T2203 NB428MJ step {step} column {col+1} geometry is missing")
+                candidates.append({
+                    "field_id": f"T2203:{edition_id}:nb428mj:table:line:{step}:column:{col+1}:decimal",
+                    "identifier_kind": "worksheet_step", "printed_identifier": step,
+                    "section_id": f"NB428MJ-tax-table-bracket-{col+1}", "occurrence": col,
+                    "value_type": "decimal",
+                    "description": f"NB428MJ taxable-income tax table, bracket {col+1}, step {step}: {descriptions[step]}.",
+                    "page_index": 37, "bbox": [x0+.5, top+.5, right-.5, bottom-.5],
+                    "label_bbox": [float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
+                    "coordinate_space": "pymupdf_page_top_left_points",
+                    "extraction_method": "t2203-nb428mj-tax-table-page38-v1",
+                    "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+                    "evidence": {"form_section": "NB428MJ Part 4", "worksheet_step": step,
+                                 "bracket_occurrence": col, "localized_branch_heading": branches[col],
+                                 "fixed_threshold": thresholds[col], "fixed_rate": rates[col],
+                                 "fixed_base_tax": base[col], "cell_rule_y": bottom,
+                                 "cell_x": [x0, right], "decimal_divider_x": divider},
+                })
+        line1_marker = [w for w in words if w["text"] == "1" and abs(w["x0"]-576.)<1 and abs(w["top"]-102.)<1]
+        if (len(line1_marker) != 1 or not any(abs(y-111.)<.2 and l<=488.8 and r>=570.
+                                               for y,l,r in horizontal)
+                or not any(abs(x-552.)<.2 and y0<=99.2 and y1>=110.8
+                           for x,y0,y1 in vertical)):
+            raise ValueError("T2203 NB428MJ taxable-income line 1 geometry is missing")
+        candidates.append({
+            "field_id": f"T2203:{edition_id}:nb428mj:line:1:0:decimal",
+            "identifier_kind": "line", "printed_identifier": "1", "section_id": "NB428MJ",
+            "occurrence": 0, "value_type": "decimal",
+            "description": ("NB428MJ line 1: Enter your taxable income from line 26000 of your return."
+                            if language == "en" else "NB428MJ ligne 1 : Inscrivez votre revenu imposable selon la ligne 26000 de votre déclaration."),
+            "page_index": 37, "bbox": [489.3, 99.5, 570., 110.5],
+            "label_bbox": [float(line1_marker[0]["x0"]),float(line1_marker[0]["top"]),float(line1_marker[0]["x1"]),float(line1_marker[0]["bottom"])],
+            "coordinate_space": "pymupdf_page_top_left_points",
+            "extraction_method": "t2203-nb428mj-tax-table-page38-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": 552.,
+            "evidence": {"form_section": "NB428MJ Part 4", "printed_line": "1",
+                         "localized_source_text": ("Enter your taxable income from line 26000 of your return."
+                                                    if language == "en" else
+                                                    "Inscrivez votre revenu imposable selon la ligne 26000 de votre déclaration."),
+                         "cell_rule_y": 111.,
+                         "cell_x": [488.8, 570.5], "decimal_divider_x": 552.},
+        })
+        dividend_heading = ("New Brunswick dividend tax credit (use Worksheet NB428MJ)" if language == "en"
+                            else "Crédit d'impôt du Nouveau-Brunswick pour dividendes (utilisez la feuille de travail NB428MJ)")
+        if not _localized_label_tokens_present([dividend_heading], text):
+            raise ValueError("T2203 NB428MJ dividend-credit heading is missing")
+        line13_y = 363. if language == "fr" else 351.
+        line13_top, line13_bottom = (339., 372.) if language == "fr" else (336., 360.)
+        line13_marker = [w for w in words if w["text"] == "13" and abs(w["x0"] - 468.) < 1.
+                         and abs(w["top"] - line13_y) < 1.]
+        cell_left, cell_right, divider = 392.8, 462.5, 444.
+        covered = cell_left
+        for left, right in sorted((l, r) for y, l, r in horizontal
+                                  if abs(y - line13_bottom) < .2 and r >= cell_left - .7
+                                  and l <= cell_right + .7):
+            if left > covered + .8:
+                break
+            covered = max(covered, right)
+        if (len(line13_marker) != 1 or covered < cell_right - .7
+                or not any(abs(x - divider) < .2 and y0 - .2 <= line13_top
+                           and y1 + 1.2 >= line13_bottom for x, y0, y1 in vertical)):
+            raise ValueError("T2203 NB428MJ dividend-credit line 13 geometry is missing")
+        candidates.append({
+            "field_id": f"T2203:{edition_id}:nb428mj:line:13:0:decimal",
+            "identifier_kind": "line", "printed_identifier": "13", "section_id": "NB428MJ",
+            "occurrence": 0, "value_type": "decimal",
+            "description": ("NB428MJ line 13: New Brunswick dividend tax credit from Worksheet NB428MJ."
+                            if language == "en" else
+                            "NB428MJ ligne 13 : Crédit d'impôt du Nouveau-Brunswick pour dividendes selon la feuille de travail NB428MJ."),
+            "page_index": 37, "bbox": [cell_left + .5, line13_top + .5, cell_right - .5, line13_bottom - .5],
+            "label_bbox": [float(line13_marker[0]["x0"]),float(line13_marker[0]["top"]),float(line13_marker[0]["x1"]),float(line13_marker[0]["bottom"])],
+            "coordinate_space": "pymupdf_page_top_left_points",
+            "extraction_method": "t2203-nb428mj-tax-table-page38-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+            "evidence": {"form_section": "NB428MJ Part 4", "printed_line": "13",
+                         "localized_source_text": dividend_heading, "cell_rule_y": line13_bottom,
+                         "cell_x": [cell_left, cell_right], "decimal_divider_x": divider},
+        })
+        if len(candidates) != 18:
+            raise ValueError("T2203 NB428MJ tax table must yield 17 bracket cells, line 1, and line 13")
+        return candidates
+
+
+def _extract_t2203_yt428mj_tax_table_pdfplumber(
+    pdf_bytes: bytes, edition_id: str, language: str,
+) -> list[dict[str, Any]]:
+    """Map the four writable calculation rows across Yukon tax brackets (PDF page 89)."""
+    if language not in {"en", "fr"}:
+        raise ValueError("T2203 YT428MJ extraction requires an official language")
+    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
+        if len(document.pages) <= 88:
+            raise ValueError("T2203 YT428MJ page 89 is missing")
+        page = document.pages[88]
+        text = " ".join((page.extract_text() or "").split())
+        en = language == "en"
+        heading = ("Part 4 – Yukon Tax (multiple jurisdictions)" if en else
+                   "Partie 4 – Impôt du Yukon (administrations multiples)")
+        branches = (
+            ["Line 1 is $57,375 or less", "Line 1 is more than $57,375 but not more than $114,750",
+             "Line 1 is more than $114,750 but not more than $177,882",
+             "Line 1 is more than $177,882 but not more than $500,000",
+             "Line 1 is more than $500,000"] if en else
+            ["La ligne 1 est de 57 375 $ ou moins",
+             "La ligne 1 est plus de 57 375 $ mais pas plus que 114 750 $",
+             "La ligne 1 est plus de 114 750 $ mais pas plus que 177 882 $",
+             "La ligne 1 est plus de 177 882 $ mais pas plus que 500 000 $",
+             "La ligne 1 est plus de 500 000 $"])
+        if not _localized_label_tokens_present([heading,"YT428MJ",*branches], text):
+            raise ValueError("T2203 YT428MJ localized tax-table labels do not match")
+        columns = [(140.75, 222.51, 204.), (227.75, 309.51, 291.),
+                   (314.75, 396.51, 378.), (401.75, 483.51, 465.),
+                   (488.75, 570.51, 552.)]
+        rows = {"2": (171., 183., 174.), "4": (195., 207., 198.),
+                "6": (219., 231., 222.), "8": (243., 267., 258.)}
+        shift = -3. if language == "fr" else 0.
+        horizontal: list[tuple[float, float, float]] = []
+        vertical: list[tuple[float, float, float]] = []
+        for edge in page.edges:
+            x0,x1=float(edge["x0"]),float(edge["x1"])
+            y0,y1=float(edge["top"]),float(edge["bottom"])
+            if abs(y0-y1)<.1: horizontal.append((y0,*sorted((x0,x1))))
+            elif abs(x0-x1)<.1: vertical.append((x0,*sorted((y0,y1))))
+        words = page.extract_words(x_tolerance=1.5,y_tolerance=3)
+        out: list[dict[str, Any]] = []
+        descriptions = {
+            "2": "Amount from line 1" if en else "Montant de la ligne 1",
+            "4": "Line 2 minus line 3 (cannot be negative)" if en else "Ligne 2 moins ligne 3 (ne peut pas être négatif)",
+            "6": "Line 4 multiplied by the percentage from line 5" if en else "Ligne 4 multipliée par le pourcentage de la ligne 5",
+            "8": "Line 6 plus line 7" if en else "Ligne 6 plus ligne 7",
+        }
+        for step, (base_top, base_bottom, marker_y) in rows.items():
+            top, bottom = base_top+shift, base_bottom+shift
+            markers = [w for w in words if w["text"] == step and w["x0"] > 570 and abs(w["top"]-(marker_y+shift)) < 1]
+            if len(markers) != 1:
+                raise ValueError(f"T2203 YT428MJ line {step} marker is not unique")
+            for occurrence, (left, right, divider) in enumerate(columns):
+                x0 = left + (12. if step != "2" else 0.)
+                covered = x0
+                for a, b in sorted((a, b) for y, a, b in horizontal
+                                   if abs(y-bottom) < .2 and b >= x0-.7 and a <= right+.7):
+                    if a > covered+.8:
+                        break
+                    covered = max(covered, b)
+                if covered < right-.7 or not any(abs(x-divider)<.2 and y0-.2 <= top and y1+.2 >= bottom
+                                                for x, y0, y1 in vertical):
+                    raise ValueError(f"T2203 YT428MJ line {step} bracket {occurrence+1} cell geometry is missing")
+                out.append({
+                    "field_id": f"T2203:{edition_id}:yt428mj:tax-table:line:{step}:{occurrence}:decimal",
+                    "identifier_kind": "worksheet_step", "printed_identifier": step,
+                    "section_id": "YT428MJ-tax-table", "occurrence": occurrence, "value_type": "decimal",
+                    "description": f"YT428MJ taxable-income tax table, bracket {occurrence+1}: {descriptions[step]}. {branches[occurrence]}.",
+                    "page_index": 88, "bbox": [x0+.5, top+.5, right-.5, bottom-.5],
+                    "label_bbox": [float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
+                    "coordinate_space": "pymupdf_page_top_left_points",
+                    "extraction_method": "t2203-yt428mj-tax-table-page89-v1",
+                    "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+                    "evidence": {"localized_heading": heading, "localized_branch_heading": branches[occurrence],
+                                 "localized_row_description": descriptions[step], "printed_step": step,
+                                 "cell_rule_y": bottom, "cell_x": [x0, right], "decimal_divider_x": divider},
+                })
+        if len(out) != 20:
+            raise ValueError("T2203 YT428MJ tax table must yield 20 writable cells")
+        return out
