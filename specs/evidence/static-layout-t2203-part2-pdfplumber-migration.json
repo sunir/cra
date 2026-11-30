@@ -1,0 +1,17 @@
+{
+  "experiment_id": "static-layout-t2203-part2-pdfplumber-migration-20261130",
+  "project": "cra",
+  "category": "P6",
+  "hypothesis": "The T2203 Part 2 specialized extractor can use PDFPlumber without changing its bilingual input boxes, descriptions, written rules, or fill behavior.",
+  "implementation": "Ported positioned word, line, rectangle, and curve extraction to cra_forms/static_layout_pdfplumber.py. Retained the 10-line layout contract, bilingual source-description checks, percentage symbol checks, cents-divider checks, and six written calculation/selection rules. Removed the retired PyMuPDF Part 2 implementation from static_layout.py.",
+  "comparison": {
+    "english": {"fields": 10, "rules": 6, "max_bbox_drift_points": 0.000030517578125, "descriptions_equal": true, "rules_equal": true},
+    "french": {"fields": 10, "rules": 6, "max_bbox_drift_points": 0.000030517578125, "descriptions_equal": true, "rules_equal": true}
+  },
+  "integration_test": "2 bilingual T2203 Part 2 ingest/fill/readback/visible-glyph roundtrips passed in 109.55 seconds.",
+  "limitations": [
+    "Only T2203 Part 2 is migrated in this experiment; remaining specialized layout extractors still depend on PyMuPDF.",
+    "The baseline is the existing PyMuPDF extractor, not independent manual annotations."
+  ],
+  "next_step": "Select the next specialized extractor and repeat bilingual geometry, rule, and roundtrip parity checks."
+}

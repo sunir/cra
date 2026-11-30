@@ -229,10 +229,11 @@ bounded registration. The same selected values were read; the shifted content
 translation was recovered within 2 pt and an overbound shift was rejected.
 Static discovery is PyMuPDF-import-free in the working tree, but its
 bilingual raster-cell regression currently differs by 10 English and 2 French
-candidates on the pinned T1CSB-93 scans. Specialized static layout still
-still imports PyMuPDF for the other specialized extractors (T2203 Part 1
-is now routed through a PDFPlumber implementation with 2 bilingual fill/readback
-roundtrips passing and max geometry drift 0.00007 pt); generic intake retains
+candidates on the pinned T1CSB-93 scans. Specialized static layout still imports PyMuPDF for the remaining extractors.
+T2203 Parts 1 and 2 now use PDFPlumber; each passed two bilingual fill/readback
+roundtrips, with max geometry drift 0.000061 pt and 0.000031 pt respectively.
+See [Part 1 evidence](evidence/static-layout-t2203-part1-pdfplumber-migration.json)
+and [Part 2 evidence](evidence/static-layout-t2203-part2-pdfplumber-migration.json). generic intake retains
 a legacy duck-typed PyMuPDF OCR seam; the locked dependency and many test imports remain. See [static
 discovery migration evidence](evidence/static-discovery-pdfium-migration.json).
 Reading the original 1-bit T1CSB images directly measured 116/118 English
