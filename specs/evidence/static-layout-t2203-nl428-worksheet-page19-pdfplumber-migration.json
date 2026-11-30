@@ -1,0 +1,24 @@
+{
+  "category": "P6",
+  "experiment": "Migrate the NL/PE/NU worksheet candidate extractor on T2203 page 19 to PDFPlumber",
+  "fixtures": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "results": {
+    "jurisdictions": ["NL", "PE", "NU"],
+    "languages": ["en", "fr"],
+    "fields_per_jurisdiction_and_language": 21,
+    "total_bilingual_field_comparisons": 126,
+    "maximum_bbox_drift_points": 0.0,
+    "field_ids_and_descriptions_match": true,
+    "focused_tests": {
+      "result": "6 passed",
+      "coverage": "NL bilingual geometry; PE and NU bilingual worksheet rules and fill/readback roundtrips"
+    }
+  },
+  "tradeoffs_and_limits": [
+    "Localized section titles are checked as unordered page-token coverage because PDFPlumber interleaves columns; positioned line markers and cell-vector geometry bind the fields. Phrase order and per-row title association are not independently checked by that token set.",
+    "Other specialized layout extractors still use PyMuPDF; this does not clear the project license gate."
+  ]
+}
