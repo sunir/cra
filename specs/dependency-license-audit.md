@@ -411,3 +411,8 @@ bilingual field IDs and descriptions match the baseline, and the paired page
 67 package test passed 2/2. The optional SIN remains a text field. Maximum
 bbox drift is 0.328 points in French and 0.151 points in English. See
 [dependent-child migration evidence](evidence/static-layout-t2203-sk428-dependent-children-pdfplumber-migration.json).
+Schedule SK(S2)MJ spouse-transfer page 68 is PDFPlumber-backed. Its 28
+bilingual fields retain exact IDs and descriptions, including both line 7
+occurrences for source and calculated result. The package roundtrip passed
+2/2 with all linked rules preserved. Maximum bbox drift is 0.168 points in
+French and 0.151 points in English. See [SK(S2)MJ migration evidence](evidence/static-layout-t2203-sks2mj-page68-pdfplumber-migration.json).

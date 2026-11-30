@@ -1,0 +1,16 @@
+{
+  "experiment": "cra P6",
+  "hypothesis": "Schedule SK(S2)MJ page 68 can use PDFPlumber while preserving spouse-transfer fields, repeated line 7 inputs, and bilingual package behavior.",
+  "result": {
+    "languages": ["en", "fr"],
+    "field_count": 28,
+    "field_ids_exact": true,
+    "descriptions_exact": true,
+    "maximum_bbox_or_label_bbox_drift_points": 0.168,
+    "bilingual_package_ingest_fill_and_readback_tests": "2 passed",
+    "linked_written_rules": 38,
+    "duplicate_line_7_occurrences_preserved": true
+  },
+  "tradeoff": "French box geometry differs from baseline by up to 0.168 points; English drift is 0.151 points. Field identities, repeated line 7 source/result occurrences, and rule links are unchanged.",
+  "date": "2026-11-30"
+}
