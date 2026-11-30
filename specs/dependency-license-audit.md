@@ -1,6 +1,6 @@
 # Dependency license audit
 
-**Audited:** 2026-11-29
+**Audited:** 2026-11-30
 **Policy requested:** Apache-2.0-compatible or permissive licenses such as MIT.
 **Result:** **FAIL** for the current Python application dependency set. PyMuPDF is
 required at runtime and is offered under AGPL-3.0 or a commercial license.
@@ -16,15 +16,15 @@ separately because neither is pinned in those lockfiles.
 ## Finding
 
 `pymupdf==1.28.2` is a direct, required dependency in `pyproject.toml`, and the
-application imports it from core intake, static discovery, and static runtime
-modules. The project therefore cannot claim that its current runtime dependency
-set is Apache-2.0-compatible/permissively licensed. PyMuPDF's stated choices
+application still imports it from static discovery, specialized static layout,
+and static runtime modules. The project therefore cannot claim that its current
+runtime dependency set is Apache-2.0-compatible/permissively licensed. PyMuPDF's stated choices
 are AGPLv3 or Artifex commercial licensing; the lockfile does not establish a
 commercial grant. See [PyMuPDF licensing](https://pymupdf.io/licensing) and its
 [PyPI release metadata](https://pypi.org/project/PyMuPDF/1.28.2/).
 
-The code uses PyMuPDF for embedded text/layout extraction, vector and raster
-geometry, page rendering for OCR, and static-PDF text overlays/readback. Merely
+The remaining code uses PyMuPDF for static form discovery and specialized
+layout heuristics, OCR and rendered-PDF checks, and static-form filling. Merely
 moving it to a test extra or making the import optional would leave these
 supported paths dependent on the incompatible license.
 
@@ -150,6 +150,24 @@ preserved and the combined bbox differs by at most 2.3 points; tests now check
 source wording and a 3-point geometry tolerance instead of engine-specific span
 indexes. See [migration evidence](evidence/generic-intake-pdf-backend-migration.json).
 
+Manifest-based ingest no longer imports PyMuPDF in the working tree:
+pdfplumber provides positioned text spans and rectangle/line vectors while
+pypdf supplies the PDF structure and form data. Five focused CLI and bilingual
+T1 General/provincial integration cases passed. Differences include changed
+span grouping/order, unavailable PyMuPDF font-flag bits (stored as null), and
+vector item indexes that no longer preserve drawing groups. See
+[ingest migration evidence](evidence/ingest-pdfplumber-migration.json).
+
+The generic runtime also no longer imports PyMuPDF in the working tree.
+ReportLab+pypdf writes static-cell overlays, pdfplumber verifies and reads them,
+and PDFium+Tesseract TSV supplies OCR words. A focused four-case static-cell
+suite passes, including crop-box translation and glyph bounds. A full
+131-case runtime run reported 126 passed and 5 failed; follow-up fixes made all
+five affected cases pass individually, but the full suite has not been rerun.
+Current limitations are one-line static values, rejection of rotated static
+pages, and no real OCR integration run. See
+[generic-runtime migration evidence](evidence/generic-runtime-pdf-backend-migration.json).
+
 ## Colony `../pdf` tool assessment
 
 The sibling tool's locked Python dependency tree (`uv tree --locked`, 22
@@ -190,6 +208,7 @@ The remaining compatibility gate is: remove PyMuPDF from the required and
 optional dependency sets, remove all remaining application and test imports,
 regenerate the lock, pass fixture-based text/layout/OCR/fill/readback/render
 tests on representative CRA PDFs, run actual Tesseract OCR integration tests,
-and audit all selected engine binary notices. Generic intake is the first
-production path migrated; static discovery/layout and generic/static runtime
-paths still depend on PyMuPDF.
+and audit all selected engine binary notices. Generic intake, manifest-based
+ingest, and generic runtime are migrated in the worktree. Static discovery,
+specialized static layout, and static runtime still depend on PyMuPDF; the
+locked dependency and many test imports also remain.

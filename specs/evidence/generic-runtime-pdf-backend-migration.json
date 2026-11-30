@@ -1,0 +1,43 @@
+{
+  "experiment": "[P6] Replace PyMuPDF in generic runtime",
+  "hypothesis": "pypdf and ReportLab can replace generic static-cell PDF writing, pdfplumber can verify and read field regions, and PDFium plus Tesseract TSV can replace the generic runtime's PyMuPDF OCR path without changing XFA or AcroForm behavior.",
+  "change": {
+    "fill": "ReportLab writes a page overlay; pypdf merges it into the source document. The runtime retains the SHA-256 pin and unsigned-PDF policy, rejects forms with widgets, checks one-line fit, requires exact text readback, and verifies the written glyph boxes stay inside each candidate cell.",
+    "read": "pdfplumber reads page anchors and field-region text. PDFium renders requested OCR pages, while Tesseract TSV supplies word text and bounding boxes.",
+    "geometry": "Crop-box offsets are applied when building overlays and when reading back text. Rotated pages are rejected because the current static discovery output does not consistently use rotation-canonical coordinates."
+  },
+  "verification": {
+    "full_suite_initial_run": {
+      "command": "pytest -q --tb=short tests/test_generic_runtime.py",
+      "result": "126 passed, 5 failed in 1785.45 seconds",
+      "diagnosis": [
+        "One assertion expected two copies of a schema to match; the application schema contained a newer pre-existing geometry definition. The specs copy was synchronized and the test passed on focused rerun.",
+        "French T1259 intake failed on CRA widgets with reversed rectangle corners. The pypdf widget reader now normalizes corner order; the French case passed on focused rerun.",
+        "T2SCH19 split its two-line printed header at a 3-point vertical gap. The header-clustering limit was increased to 4.5 points; the English case passed on focused rerun.",
+        "T2202 tests asserted PyMuPDF-specific span indexes. The tests now assert exact source-span wording and retain the rule text, language, bbox, and review-status checks; English and French cases passed on focused rerun."
+      ]
+    },
+    "focused_static_runtime": {
+      "command": "pytest -q --tb=short tests/test_generic_runtime.py -k 'generic_static_cell_fill_maps_cropped_page_coordinates or generic_static_cell_cli_fill_readback_without_semantic_mapping or generic_static_cell_fill_rejects_hash_mismatch_before_output or generic_static_cell_ocr_reads_candidate_box_and_reports_unavailable'",
+      "result": "4 passed, 128 deselected in 52.66 seconds",
+      "coverage": "Simple static-cell fill/readback, hash rejection, crop-box translation, in-cell glyph geometry, and mocked OCR word-box extraction/unavailable behavior."
+    },
+    "focused_regressions_after_full_run": {
+      "command": "pytest -q --tb=short [schema-copy, French T1259, English T2SCH19, English/French T2202 cases]",
+      "result": "3 passed, 2 failed on first rerun; after updating the span-index-specific assertions, English and French T2202 both passed (2 passed in 21.77 seconds).",
+      "limitation": "The entire 131-case generic-runtime suite has not been rerun after the five follow-up corrections."
+    }
+  },
+  "result": {
+    "status": "partial_pass",
+    "generic_runtime_production_imports_pymupdf": false,
+    "application_dependency_still_contains_pymupdf": true
+  },
+  "tradeoffs_and_limits": [
+    "Static-cell writing accepts only one-line values that fit horizontally; values previously accepted through PyMuPDF textbox wrapping may now be rejected rather than wrapped.",
+    "Rotated pages are rejected until static-layout candidate coordinates are rotation-canonical. Cropped, unrotated pages are supported and tested.",
+    "OCR readback joins positioned word spans selected by bbox overlap; this differs from PyMuPDF's full-page OCR text-page behavior. The OCR test uses mocked TSV output because a real bilingual Tesseract integration run is not available in this environment.",
+    "The broad run took nearly 30 minutes. Its 126 passing cases cover the unchanged XFA and AcroForm paths under the new runtime module; a final full rerun remains outstanding."
+  ],
+  "source": "CRA tests on 2026-11-30"
+}
