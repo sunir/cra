@@ -344,3 +344,10 @@ coincident overlapping strokes for a BC total border, so the extractor
 collapses matching rule coordinates while retaining row, divider, and
 printed-rate checks. See [western credit-block
 evidence](evidence/static-layout-t2203-western-credit-pdfplumber-migration.json).
+The NL/PE/NS lettered A/B/C credit extractor on Part 3 page 5 is PDFPlumber
+now. Across English and French, all 18 field IDs/descriptions and all 12
+copy/sum rules match the PyMuPDF baseline; maximum cell/label bbox drift is
+0.151 points. Both package fill/readback cases passed. This extractor checks
+localized instruction tokens and confirms each row's operator, marker,
+divider, and vector cell bounds. See [lettered-credit migration
+evidence](evidence/static-layout-t2203-lettered-credit-pdfplumber-migration.json).

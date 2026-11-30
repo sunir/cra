@@ -46,6 +46,7 @@ from .static_layout_pdfplumber import _attach_t2203_territorial_optional_aliases
 from .static_layout_pdfplumber import _extract_t2203_central_58600_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_western_special_rows_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_western_credit_block_pdfplumber
+from .static_layout_pdfplumber import _extract_t2203_lettered_credit_fields_pdfplumber
 
 
 def extract_t2203_part1_candidates(
@@ -15327,137 +15328,8 @@ def extract_t2203_final_credit_totals(
 def extract_t2203_lettered_credit_fields(
     pdf_bytes: bytes, edition_id: str, language: str,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """Extract the lettered A/B/C calculation values and copy/sum directions."""
-    if language not in {"en", "fr"}:
-        raise ValueError("T2203 lettered credit extraction requires an official language")
-    jurisdictions = (
-        (1, "NL", 300.0, 396.0, 378.0, "Newfoundland and Labrador" if language == "en" else "Terre-Neuve-et-Labrador"),
-        (2, "PE", 396.0, 492.0, 474.0, "Prince Edward Island" if language == "en" else "Île-du-Prince-Édouard"),
-        (3, "NS", 492.0, 588.0, 570.0, "Nova Scotia" if language == "en" else "Nouvelle-Écosse"),
-    )
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        if len(document) < 5:
-            raise ValueError("T2203 Part 3 page is missing")
-        page = document[4]
-        page_text = " ".join(page.get_text("text").split())
-        markers = (
-            ("Amount from line 14 of Schedule 9", "Amount from line A above", "Line B plus line C")
-            if language == "en" else
-            ("Montant de la ligne 14 de l'annexe 9", "Montant de la ligne A ci-dessus",
-             "Ligne B plus ligne C")
-        )
-        if any(marker.casefold() not in page_text.casefold() for marker in markers):
-            raise ValueError("T2203 lettered credit descriptions do not match the selected language")
-        words = page.get_text("words")
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] != "l":
-                    continue
-                start, end = item[1], item[2]
-                if abs(start.y - end.y) < 0.1:
-                    left, right = sorted((float(start.x), float(end.x)))
-                    horizontal.append((float(start.y), left, right))
-                elif abs(start.x - end.x) < 0.1:
-                    top, bottom = sorted((float(start.y), float(end.y)))
-                    vertical.append((float(start.x), top, bottom))
-        row_descriptions = {
-            "A": ("Amount A: subtotal multiplied by the printed jurisdiction rate." if language == "en"
-                  else "Montant A : sous-total multiplié par le taux d'administration imprimé."),
-            "B": ("Amount B: line 14 of Schedule 9 multiplied by the printed jurisdiction rate." if language == "en"
-                  else "Montant B : montant de la ligne 14 de l'annexe 9 multiplié par le taux imprimé."),
-            "C": ("Amount C: amount from line A above." if language == "en"
-                  else "Montant C : montant de la ligne A ci-dessus."),
-        }
-        candidates: list[dict[str, Any]] = []
-        by_letter: dict[str, dict[str, str]] = {letter: {} for letter in "ABC"}
-        for letter in "ABC":
-            anchors = [word for word in words if word[4] == letter and 275 <= word[0] < 300
-                       and word[1] > 500]
-            if len(anchors) != 1:
-                raise ValueError(f"T2203 lettered credit row {letter} is not unique")
-            anchor = anchors[0]
-            center_y = (float(anchor[1]) + float(anchor[3])) / 2
-            expected_operator = "+" if letter == "C" else "="
-            input_desc = (
-                "Amount from line A above" if language == "en" else "Montant de la ligne A ci-dessus"
-            ) if letter == "C" else (
-                "Amount from line 14 of Schedule 9" if language == "en"
-                else "Montant de la ligne 14 de l'annexe 9"
-            ) if letter == "B" else (
-                "Subtotal (S11)MJ" if language == "en" else "Total partiel (S11)MJ"
-            )
-            for column, jurisdiction_code, col_left, col_right, divider, jurisdiction in jurisdictions:
-                cell_left, cell_right = col_left + 38.75, col_right
-                operators = [word for word in words if word[4] == expected_operator
-                             and abs((word[0] + word[2]) / 2 - (col_left + 33.0)) < 3
-                             and word[1] <= center_y <= word[3]]
-                if len(operators) != 1:
-                    raise ValueError(f"T2203 credit row {letter} {jurisdiction_code} operator is not unique")
-                operator = operators[0]
-                bottom = float(anchor[3])
-                lower_rules = {round(y, 2) for y, left, right in horizontal
-                               if abs(y - bottom) < 0.6 and abs(left - cell_left) < 0.7
-                               and abs(right - cell_right) < 0.7}
-                upper_rules = {round(y, 2) for y, left, right in horizontal
-                               if y < center_y and abs(left - cell_left) < 0.7
-                               and abs(right - cell_right) < 0.7}
-                dividers = [1 for x, top, end in vertical
-                            if abs(x - divider) < 0.6 and top <= center_y <= end]
-                if len(lower_rules) != 1 or not upper_rules or not dividers:
-                    raise ValueError(f"T2203 credit row {letter} {jurisdiction_code} cell bounds are incomplete")
-                top = max(upper_rules)
-                if top >= center_y:
-                    raise ValueError(f"T2203 credit row {letter} {jurisdiction_code} upper rule is invalid")
-                field_id = f"T2203:{edition_id}:letter_column:{letter}.{column}:0:decimal"
-                by_letter[letter][jurisdiction_code] = field_id
-                part_label = "Part 3" if language == "en" else "Partie 3"
-                jurisdiction_label = "Jurisdiction" if language == "en" else "Administration"
-                candidates.append({
-                    "field_id": field_id, "identifier_kind": "letter_column",
-                    "printed_identifier": letter, "occurrence": 0, "value_type": "decimal",
-                    "description": f"{part_label}, {row_descriptions[letter]} "
-                        f"Source instruction: {input_desc}. {jurisdiction_label}: {jurisdiction} ({jurisdiction_code}).",
-                    "page_index": 4,
-                    "bbox": [max(cell_left, float(operator[2]) + 0.5), top + 0.5,
-                             cell_right - 0.5, bottom - 0.5],
-                    "label_bbox": [float(anchor[0]) - 1, float(anchor[1]) - 1,
-                                   float(anchor[2]) + 1, float(anchor[3]) + 1],
-                    "coordinate_space": "pymupdf_page_top_left_points",
-                    "extraction_method": "t2203-part3-lettered-credit-v1",
-                    "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                    "evidence": {"letter_anchor_bbox": list(anchor[:4]),
-                                 "source_instruction": input_desc,
-                                 "operator_bbox": list(operator[:4]),
-                                 "jurisdiction_code": jurisdiction_code,
-                                 "top_rule_y": top, "bottom_rule_y": bottom,
-                                 "decimal_divider_x": divider},
-                })
-
-        rules = []
-        for _column, jurisdiction_code, _left, _right, _divider, _jurisdiction in jurisdictions:
-            c_rule_text = ("Amount from line A above" if language == "en"
-                           else "Montant de la ligne A ci-dessus")
-            rules.append({
-                "rule_id": f"T2203:{edition_id}:part3:line-c-copy:{jurisdiction_code}",
-                "rule_kind": "copy", "rule_text": c_rule_text, "logic_status": "written_only",
-                "extraction_method": "t2203-part3-lettered-credit-v1", "source_page_index": 4,
-                "input_field_ids": [by_letter["A"][jurisdiction_code]],
-                "output_field_ids": [by_letter["C"][jurisdiction_code]],
-            })
-            d_code = {"NL": "57890", "PE": "57900", "NS": "57910"}[jurisdiction_code]
-            d_field_id = f"T2203:{edition_id}:line_column:{d_code}.{_column}:0:decimal"
-            d_rule_text = "Line B plus line C" if language == "en" else "Ligne B plus ligne C"
-            rules.append({
-                "rule_id": f"T2203:{edition_id}:part3:line-d-sum:{jurisdiction_code}",
-                "rule_kind": "calculation", "rule_text": d_rule_text, "logic_status": "written_only",
-                "extraction_method": "t2203-part3-lettered-credit-v1", "source_page_index": 4,
-                "input_field_ids": [by_letter["B"][jurisdiction_code], by_letter["C"][jurisdiction_code]],
-                "output_field_ids": [d_field_id],
-            })
-        return candidates, rules
-
+    """Use PDFPlumber for NL/PE/NS lettered A/B/C values and rules."""
+    return _extract_t2203_lettered_credit_fields_pdfplumber(pdf_bytes, edition_id, language)
 
 def extract_t2203_credit_rate_bases(
     pdf_bytes: bytes, edition_id: str, language: str,
