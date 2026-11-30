@@ -61,6 +61,7 @@ from .static_layout_pdfplumber import _extract_t2203_sk428mj_dependent_children_
 from .static_layout_pdfplumber import _extract_t2203_sks2mj_page68_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_sks12mj_page70_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_sk428mj_page71_pdfplumber
+from .static_layout_pdfplumber import _extract_t2203_sk428mj_page72_pdfplumber
 
 
 def extract_t2203_part1_candidates(
@@ -2436,141 +2437,7 @@ def extract_t2203_sk428mj_page72_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
 ) -> list[dict[str, Any]]:
     """Map Saskatchewan caregiver and disability worksheet cells on PDF page 72."""
-    if language not in {"en", "fr"}:
-        raise ValueError("T2203 SK428MJ page 72 requires an official language")
-    en = language == "en"
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as doc:
-        if len(doc) <= 71:
-            raise ValueError("T2203 SK428MJ worksheet page 72 is missing")
-        page = doc[71]
-        text = " ".join(page.get_text("text").split())
-        headings = (
-            ("Line 58400 – Caregiver amount", "Line 58440 – Disability amount for self",
-             "Line 58480 – Disability amount transferred from a dependant") if en else
-            ("Ligne 58400 – Montant pour aidants naturels",
-             "Ligne 58440 – Montant pour personnes handicapées pour soi-même",
-             "Ligne 58480 – Montant pour personnes handicapées transféré d'une personne à charge")
-        )
-        if any(heading not in text for heading in headings):
-            raise ValueError("T2203 SK428MJ page 72 localized worksheet text does not match")
-
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "re":
-                    rect = item[1]
-                    horizontal.extend(((float(rect.y0), float(rect.x0), float(rect.x1)),
-                                       (float(rect.y1), float(rect.x0), float(rect.x1))))
-                    vertical.extend(((float(rect.x0), float(rect.y0), float(rect.y1)),
-                                     (float(rect.x1), float(rect.y0), float(rect.y1))))
-                elif item[0] == "l":
-                    a, b = item[1], item[2]
-                    if abs(a.y - b.y) < .1:
-                        horizontal.append((float(a.y), *sorted((float(a.x), float(b.x)))))
-                    elif abs(a.x - b.x) < .1:
-                        vertical.append((float(a.x), *sorted((float(a.y), float(b.y)))))
-
-        words = page.get_text("words")
-        specs: list[tuple[str, int, float, float, float, float, float, float]] = []
-        # The French caregiver grid is 12 points lower. The three dependant
-        # columns repeat steps 2–5; line 6 is the single total cell.
-        columns = ((302.8, 372.3, 354.), (401.8, 471.3, 453.), (500.8, 570.5, 552.))
-        caregiver_shift = 12. if not en else 0.
-        for occurrence, (x0, x1, divider) in enumerate(columns):
-            for step, bottom in zip(("2", "3", "4", "5"), (114., 138., 162., 186.)):
-                specs.append(("58400", occurrence, x0, x1, divider,
-                              bottom - 12. + caregiver_shift, bottom + caregiver_shift,
-                              bottom - 9. + caregiver_shift))
-        specs.append(("58400", 0, *columns[2], 198. + caregiver_shift,
-                      210. + caregiver_shift, 198. if en else 213.))
-
-        # Row 3 is 24 points tall in English and 33 in French because its
-        # localized instruction wraps. Later rows are 12 points tall.
-        self_rows = {
-            "en": {"3": (290.8, 372.3, 354., 300., 312., 303.),
-                   "5": (302.8, 372.3, 354., 324., 336., 327.),
-                   "6": (401.8, 471.3, 453., 336., 348., 339.),
-                   "7": (500.8, 570.5, 552., 360., 372., 363.)},
-            "fr": {"3": (290.8, 372.3, 354., 312., 324., 315.),
-                   "5": (302.8, 372.3, 354., 348., 360., 351.),
-                   "6": (401.8, 471.3, 453., 360., 372., 363.),
-                   "7": (500.8, 570.5, 552., 384., 396., 387.)},
-        }[language]
-        for step, (x0, x1, divider, top, bottom, marker_y) in self_rows.items():
-            specs.append(("58440", 0, x0, x1, divider, top, bottom, marker_y))
-
-        transfer_rows = {
-            "en": {"3": (290.8, 372.3, 354., 504., 528., 519.),
-                   "5": (302.8, 372.3, 354., 540., 552., 543.),
-                   "6": (401.8, 471.3, 453., 552., 564., 555.),
-                   "7": (500.8, 570.5, 552., 564., 576., 567.),
-                   "8": (500.8, 570.5, 552., 576., 588., 579.),
-                   "9": (500.8, 570.5, 552., 588., 600., 591.),
-                   "10": (500.8, 570.5, 552., 600., 612., 603.),
-                   "11": (500.8, 570.5, 552., 612., 624., 615.),
-                   "12": (500.8, 570.5, 552., 624., 648., 639.)},
-            "fr": {"3": (290.8, 372.3, 354., 546., 570., 561.),
-                   "5": (302.8, 372.3, 354., 594., 606., 597.),
-                   "6": (401.8, 471.3, 453., 606., 618., 609.),
-                   "7": (500.8, 570.5, 552., 618., 630., 621.),
-                   "8": (500.8, 570.5, 552., 630., 642., 633.),
-                   "9": (500.8, 570.5, 552., 642., 654., 645.),
-                   "10": (500.8, 570.5, 552., 654., 666., 657.),
-                   "11": (500.8, 570.5, 552., 666., 678., 669.),
-                   "12": (500.8, 570.5, 552., 678., 702., 693.)},
-        }[language]
-        for step, (x0, x1, divider, top, bottom, marker_y) in transfer_rows.items():
-            specs.append(("58480", 0, x0, x1, divider, top, bottom, marker_y))
-
-        out: list[dict[str, Any]] = []
-        for section, occurrence, x0, x1, divider, top, bottom, marker_y in specs:
-            # Recover the printed step from the localized step-marker geometry.
-            marker_x = 576. if section == "58400" else (
-                378. if section == "58440" and x0 < 300 else
-                477. if section == "58440" and x0 < 400 else
-                576. if section == "58440" else
-                378. if x0 < 300 else 477. if x0 < 400 else 576.
-            )
-            marker = [word for word in words if word[4] in {str(i) for i in range(1, 13)}
-                      and abs(word[0] - marker_x) < 1.1 and abs(word[1] - marker_y) < 1.1]
-            if len(marker) != 1:
-                raise ValueError(f"T2203 SK428MJ page 72 {section} step marker is not unique at {marker_y}")
-            step = str(marker[0][4])
-            covered = x0
-            for left, right in sorted((left, right) for y, left, right in horizontal
-                                      if abs(y - bottom) < .2 and right >= x0 - .7 and left <= x1 + .7):
-                if left > covered + .8:
-                    break
-                covered = max(covered, right)
-            if covered < x1 - .7 or not any(abs(x - divider) < .25 and y0 - .2 <= top
-                                            and y1 + 1.2 >= bottom for x, y0, y1 in vertical):
-                raise ValueError(f"T2203 SK428MJ page 72 {section} step {step} cell geometry is missing")
-            localized_section = {"58400": headings[0], "58440": headings[1], "58480": headings[2]}[section]
-            title = {"58400": "caregiver amount", "58440": "disability amount for self",
-                     "58480": "disability amount transferred from a dependant"}[section]
-            if not en:
-                title = {"58400": "montant pour aidants naturels",
-                         "58440": "montant pour personnes handicapées pour soi-même",
-                         "58480": "montant pour personnes handicapées transféré d'une personne à charge"}[section]
-            out.append({
-                "field_id": f"T2203:{edition_id}:sk428mj-page72:{section}:step:{step}:{occurrence}:decimal",
-                "identifier_kind": "worksheet_step", "printed_identifier": step,
-                "section_id": section, "occurrence": occurrence, "value_type": "decimal",
-                "description": f"SK428MJ {title}, line {section}, step {step}"
-                              + (f", dependant {occurrence + 1}." if section == "58400" else "."),
-                "page_index": 71, "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
-                "label_bbox": list(map(float, marker[0][:4])),
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "decimal_divider_x": divider, "extraction_method": "t2203-sk428mj-page72-v1",
-                "status": "geometry_candidate_review_required",
-                "evidence": {"form_section": localized_section, "worksheet_step": step,
-                    "occurrence": occurrence, "cell_bounds": [x0, top, x1, bottom],
-                    "decimal_divider_x": divider, "fixed_amount_rows_excluded": True},
-            })
-        if len(out) != 26:
-            raise ValueError(f"T2203 SK428MJ page 72 expected 26 writable values, found {len(out)}")
-        return out
+    return _extract_t2203_sk428mj_page72_pdfplumber(pdf_bytes, edition_id, language)
 
 
 def extract_t2203_sk428mj_page72_rules(
