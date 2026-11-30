@@ -1,0 +1,28 @@
+{
+  "experiment": "P6",
+  "hypothesis": "PDFPlumber can replace PyMuPDF for the 18 NS428MJ page 32 fields while preserving localized inputs, exact geometry, rules, and the full package fill path.",
+  "result": {
+    "pdfs": ["T2203 2025 English", "T2203 2025 French"],
+    "fields_per_language": 18,
+    "field_ids_exact": true,
+    "descriptions_exact": true,
+    "maximum_bbox_drift_points": 0.0,
+    "focused_tests": "4 passed, 305 deselected in 124.64 seconds",
+    "coverage": [
+      "bilingual source labels and written rules",
+      "printed box numbers and tax credit constants",
+      "line 68 transfer to T2203 Part 5",
+      "full-package SQLite ingest, fill, and readback in both languages"
+    ],
+    "validation_tradeoff": "Localized text presence is checked as unordered tokens plus exact printed line markers and vector cell geometry, weaker than ordered phrase-to-row validation. Existing source wording tests still use PyMuPDF."
+  },
+  "implementation": {
+    "backend": "pdfplumber 0.11.11",
+    "files": [
+      "cra_forms/static_layout.py",
+      "cra_forms/static_layout_pdfplumber.py",
+      "tests/test_t1_t2203_printed_inventory.py"
+    ]
+  },
+  "command": "UV_PROJECT_ENVIRONMENT=/tmp/cra-pdf-audit-311 uv run --project . --locked --extra test pytest -q tests/test_t1_t2203_printed_inventory.py -k 'ns428_page32_credit_rows_and_written_rules or ns428_page32_fields_ingest_and_roundtrip' --disable-warnings --maxfail=1"
+}

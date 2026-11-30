@@ -672,6 +672,145 @@ def _extract_t2203_ns428_low_income_pdfplumber(
         return found
 
 
+def _extract_t2203_ns428_page32_pdfplumber(
+    pdf_bytes: bytes, edition_id: str, language: str,
+) -> list[dict[str, Any]]:
+    """Map NS428MJ Part 4 credit inputs and results on page 32."""
+    if language not in {"en", "fr"}:
+        raise ValueError("T2203 NS428MJ page-32 extraction requires an official language")
+    labels = {
+        "en": {
+            "heading":"Nova Scotia political contribution tax credit",
+            "54":"Amount from line 53 of the previous page",
+            "55_input":"Total political contributions made in 2025",
+            "55":"Nova Scotia political contribution tax credit",
+            "56":'Line 54 minus line 55 (if negative, enter "0")',
+            "57_input":"Enter the amount of qualifying donations that have also been claimed as charitable donations",
+            "57":"Food bank tax credit for farmers",
+            "58":'Line 56 minus line 57 (if negative, enter "0")',
+            "59_input":"Cost of shares from Form NSLSV",
+            "59":"Labour-sponsored venture-capital tax credit",
+            "60":'Line 58 minus line 59 (if negative, enter "0")',
+            "61":"Equity tax credit (complete Form T1285)",
+            "62":'Line 60 minus line 61 (if negative, enter "0")',
+            "63":"Innovation equity tax credit (complete Form T225)",
+            "64":'Line 62 minus line 63 (if negative, enter "0")',
+            "65":"Venture capital tax credit (complete Form T224)",
+            "66":'Line 64 minus line 65 (if negative, enter "0")',
+            "67":"Age tax credit (if born in 1960 or earlier and your taxable income is less than $24,000)",
+            "68":'Line 66 minus line 67 (if negative, enter "0")',
+            "resident":"Residents of Nova Scotia only",
+            "transfer":"Enter this amount on line 3 in Part 5 of your Form T2203",
+        },
+        "fr": {
+            "heading":"Crédit d'impôt de la Nouvelle-Écosse pour contributions politiques",
+            "54":"Montant de la ligne 53 de la page précédente",
+            "55_input":"Total des contributions politiques versées en 2025",
+            "55":"Crédit d'impôt de la Nouvelle-Écosse pour contributions politiques",
+            "56":'Ligne 54 moins ligne 55 (si négatif, inscrivez « 0 »)',
+            "57_input":"Inscrivez le montant des dons admissibles qui ont aussi été demandés comme dons de bienfaisance",
+            "57":"Crédit d'impôt aux agriculteurs pour dons alimentaires",
+            "58":'Ligne 56 moins ligne 57 (si négatif, inscrivez « 0 »)',
+            "59_input":"Coût des actions acquises selon le formulaire NSLSV",
+            "59":"Crédit d'impôt pour capital de risque de travailleurs",
+            "60":'Ligne 58 moins ligne 59 (si négatif, inscrivez « 0 »)',
+            "61":"Crédit d'impôt pour placement en capital de risque (remplissez le formulaire T1285)",
+            "62":'Ligne 60 moins ligne 61 (si négatif, inscrivez « 0 »)',
+            "63":"Crédit d'impôt pour capital de risque lié à l'innovation (remplissez le formulaire T225)",
+            "64":'Ligne 62 moins ligne 63 (si négatif, inscrivez « 0 »)',
+            "65":"Crédit d'impôt pour le capital de risque (remplissez le formulaire T224)",
+            "66":'Ligne 64 moins ligne 65 (si négatif, inscrivez « 0 »)',
+            "67":"Crédit d'impôt en raison de l'âge (si vous êtes né en 1960 ou avant et que votre revenu imposable est moins de 24 000 $)",
+            "68":'Ligne 66 moins ligne 67 (si négatif, inscrivez « 0 »)',
+            "resident":"Résidents de la Nouvelle-Écosse seulement",
+            "transfer":"Inscrivez ce montant à la ligne 3 de la partie 5 de votre formulaire T2203",
+        },
+    }[language]
+    rows = [
+        ("54",0,488.75,570.51,39.,51.,39.,51.,552.,41.96,41.96,False),
+        ("55",0,254.75,336.51,63.,75.,63.,75.,318.,65.96,65.96,False),
+        ("55",1,488.75,570.51,51.,75.,51.,75.,552.,65.96,65.96,True),
+        ("56",0,488.75,570.51,75.,87.,75.,87.,552.,77.96,77.96,True),
+        ("57",0,323.75,405.51,120.,132.,120.,132.,387.,122.96,122.96,False),
+        ("57",1,488.75,570.51,108.,132.,108.,132.,552.,122.96,122.96,True),
+        ("58",0,488.75,570.51,132.,144.,132.,144.,552.,134.96,134.96,True),
+        ("59",0,245.75,327.51,156.,168.,156.,168.,309.,158.96,158.96,False),
+        ("59",1,488.75,570.51,144.,168.,144.,168.,552.,158.96,158.96,True),
+        ("60",0,488.75,570.51,168.,180.,168.,180.,552.,170.96,170.96,True),
+        ("61",0,488.75,570.51,180.,192.,180.,192.,552.,182.96,182.96,True),
+        ("62",0,488.75,570.51,192.,204.,192.,204.,552.,194.96,194.96,True),
+        ("63",0,488.75,570.51,204.,216.,204.,216.,552.,206.96,206.96,True),
+        ("64",0,488.75,570.51,216.,228.,216.,228.,552.,218.96,218.96,True),
+        ("65",0,488.75,570.51,228.,240.,228.,240.,552.,230.96,230.96,True),
+        ("66",0,488.75,570.51,240.,252.,240.,252.,552.,242.96,242.96,True),
+        ("67",0,488.75,570.51,252.,276.,261.,285.,552.,266.96,275.96,True),
+        ("68",0,488.75,570.51,276.,300.,285.,309.,552.,290.96,299.96,True),
+    ]
+    required = [labels[key] for key in ("heading","54","55_input","56","57_input","58",
+        "59_input","60","61","62","63","64","65","66","67","68","resident","transfer")]
+    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
+        if len(document.pages)<=31: raise ValueError("T2203 NS428MJ page 32 is missing")
+        page=document.pages[31]
+        words=page.extract_words(x_tolerance=1.5,y_tolerance=3)
+        text=" ".join(word["text"] for word in words)
+        if not _localized_label_tokens_present(required,text):
+            raise ValueError("T2203 NS428MJ page-32 localized labels do not match")
+        horizontal=[];vertical=[]
+        def add_segment(x0,top,x1,bottom):
+            if abs(top-bottom)<.1: horizontal.append((float(top),min(float(x0),float(x1)),max(float(x0),float(x1))))
+            elif abs(x0-x1)<.1: vertical.append((float(x0),min(float(top),float(bottom)),max(float(top),float(bottom))))
+        for line in page.lines: add_segment(line["x0"],line["top"],line["x1"],line["bottom"])
+        for rect in page.rects:
+            x0,top,x1,bottom=(rect[key] for key in ("x0","top","x1","bottom"))
+            add_segment(x0,top,x1,top);add_segment(x1,top,x1,bottom)
+            add_segment(x1,bottom,x0,bottom);add_segment(x0,bottom,x0,top)
+        for curve in page.curves:
+            pts=[item[1] for item in curve.get("path",[]) if item[0] in {"m","l"}]
+            for (x0,y0),(x1,y1) in zip(pts,pts[1:]): add_segment(x0,y0,x1,y1)
+        found=[]
+        for line,occ,left,right,en_top,en_bottom,fr_top,fr_bottom,divider,en_marker,fr_marker,operator in rows:
+            top,bottom=(fr_top,fr_bottom) if language=="fr" else (en_top,en_bottom)
+            marker_y=fr_marker if language=="fr" else en_marker
+            if language=="fr" and line in {"55","57","59"} and occ==0:
+                left+=3.;right+=3.;divider+=3.
+            markers=[word for word in words if word["text"]==line and abs(word["x0"]-576.)<1.
+                     and abs(word["top"]-marker_y)<1.]
+            if len(markers)!=1: raise ValueError(f"T2203 NS428MJ page-32 line {line} marker is not unique")
+            x0=left+(12. if operator else 0.)
+            covered=max((r for y,l,r in horizontal if abs(y-bottom)<.2 and l<=right+.7 and r>=x0-.7),default=0.)
+            if covered<right-.7 or not any(abs(x-divider)<.35 and y0-.2<=top and y1+.2>=bottom for x,y0,y1 in vertical):
+                raise ValueError(f"T2203 NS428MJ page-32 line {line} cell geometry is missing")
+            if line in {"55","57","59"} and occ==0:
+                cell_top=63. if line=="55" else (120. if line=="57" else 156.)
+                cell_bottom=75. if line=="55" else (132. if line=="57" else 168.)
+                description={"55":labels["55_input"],"57":labels["57_input"],"59":labels["59_input"]}[line]
+                bbox=[left+.5,cell_top+.5,right-.5,cell_bottom-.5]
+                box_number={"55":"62100","57":"62150","59":None}[line]
+                fixed_constant=None
+            else:
+                description=labels[line]
+                bbox=[x0+.5,top+.5,right-.5,bottom-.5]
+                box_number={"55":"62100","57":"62150","59":"62180"}.get(line)
+                fixed_constant={"55":"75% and $750 maximum","57":"25%",
+                    "59":"20% and $2,000 maximum","67":"$1,000"}.get(line)
+            field_id=f"T2203:{edition_id}:ns428mj:line:{line}:{occ}:decimal"
+            found.append({
+                "field_id":field_id,"identifier_kind":"line","printed_identifier":line,
+                "section_id":"NS428MJ","occurrence":occ,"value_type":"decimal",
+                "description":description,"page_index":31,"bbox":bbox,
+                "label_bbox":[float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
+                "coordinate_space":"pymupdf_page_top_left_points",
+                "extraction_method":"t2203-ns428mj-page32-v1",
+                "status":"geometry_candidate_review_required","decimal_divider_x":divider,
+                "evidence":{"form_section":"NS428MJ Part 4","printed_line":line,
+                    "localized_source_text":description,"cell_x":[left,right],"cell_y":[top,bottom],
+                    "decimal_divider_x":divider,"printed_box_number":box_number,
+                    "fixed_constants":fixed_constant,"operator_excluded":operator},
+            })
+        if len(found)!=18: raise ValueError("T2203 NS428MJ page 32 must yield 18 fields")
+        return found
+
+
 def _f32(value: float) -> float:
     return struct.unpack("f", struct.pack("f", float(value)))[0]
 
