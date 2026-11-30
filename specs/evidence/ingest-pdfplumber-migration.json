@@ -1,0 +1,35 @@
+{
+  "experiment": "[P6] Replace PyMuPDF in manifest-based ingest",
+  "hypothesis": "pdfplumber positioned characters and vector rectangles/lines can replace the manifest ingest path's PyMuPDF span and drawing extraction while preserving downstream CRA discovery and fill behavior.",
+  "change": "Manifest-based ingest now extracts text spans from pdfplumber text lines and chars and vector items from pdfplumber rects and lines. AcroForm/XFA, metadata, signatures, and page-level embedded text remain read with pypdf.",
+  "verification": [
+    {
+      "command": "pytest -q --tb=short tests/test_cli_runtime.py -k ingest",
+      "passed": 2,
+      "deselected": 14,
+      "duration_seconds": 31.41
+    },
+    {
+      "command": "pytest -q --tb=short tests/test_package_fill.py -k t1_package_generates_ontario_return_and_provincial_schedule",
+      "passed": 2,
+      "deselected": 18,
+      "duration_seconds": 23.83
+    },
+    {
+      "command": "pytest -q --tb=short tests/test_static_cra_5000r.py::test_5000r_standard_print_generic_discovery_review_fill_read_bilingual",
+      "passed": 1,
+      "duration_seconds": 169.33
+    }
+  ],
+  "result": {
+    "status": "passed",
+    "total_relevant_cases_passed": 5,
+    "pymupdf_import_remaining_in_cra_forms_ingest_py": false
+  },
+  "tradeoffs_and_limits": [
+    "pdfplumber emits line/character reading order rather than PyMuPDF content-stream span order, so span indexes and grouping can differ.",
+    "pdfplumber does not provide PyMuPDF font flag bits through these APIs; font_flags is now null for these spans.",
+    "Vector item IDs reflect pdfplumber rect/line enumeration and do not preserve PyMuPDF drawing grouping. Geometry and downstream behavior passed the T1 General bilingual integration, but this is not a corpus-wide differential geometry comparison."
+  ],
+  "source": "CRA test runs on 2026-11-30"
+}
