@@ -1,0 +1,29 @@
+{
+  "experiment_id": "static-ocr-bilingual-baseline-20261130",
+  "project": "cra",
+  "category": "P6",
+  "hypothesis": "The existing optional static OCR integration provides a passing bilingual baseline on the 2025 printed T2203 before replacing its PyMuPDF OCR backend.",
+  "command": "UV_PROJECT_ENVIRONMENT=/tmp/cra-pdf-audit-311 uv run --project . --locked --extra test pytest -q tests/test_t1_t2203_printed_inventory.py::test_t2203_ocr_reads_a_rasterized_mapped_page",
+  "environment": {
+    "tesseract": "5.3.4",
+    "languages": ["eng", "fra"],
+    "pdfium": "5.13.0",
+    "pymupdf": "1.28.2"
+  },
+  "result": {
+    "passed": 1,
+    "failed": 1,
+    "skipped": 0,
+    "duration_seconds": 156.41,
+    "english": "passed",
+    "french": "failed",
+    "failure": "French raster page 4 failed static form anchor validation (0/3 mapped-page anchors matched).",
+    "direct_ocr_observation": "PyMuPDF OCR and PDFium-rendered Tesseract both recognized the French page's 59200 instruction text, but PyMuPDF located the identifier at x=376.56..400.53 pt while the curated static mapping's label anchor is x=494.10..516.91 pt."
+  },
+  "interpretation": "This is a previously skipped baseline failure exposed after installing Tesseract and French language data, not evidence of a regression from the replacement backend. The mismatch is in the French page-4 static anchor geometry or OCR registration. Establish and fix the current-engine baseline before claiming parity for the PDFium/Tesseract port.",
+  "next_step": "Trace the French T2203 line-59200 anchor mapping against source PDF geometry; then run the same raster/scaled/rotated integration through the replacement OCR implementation.",
+  "limitations": [
+    "The replacement backend was not exercised in this experiment.",
+    "The test verifies selected mapped values and transforms, not OCR quality across all CRA static forms."
+  ]
+}
