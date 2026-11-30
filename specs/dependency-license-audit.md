@@ -375,3 +375,10 @@ English and French field IDs and descriptions match the old extractor, with
 passed 2/2. The evidence row places the 58040 marker at the end rather than
 the beginning of extracted row text. See [line 58040 migration
 evidence](evidence/static-layout-t2203-central-58040-pdfplumber-migration.json).
+The NL/PE/NB/BC political-contribution worksheets now share a PDFPlumber
+extractor. Across all four jurisdictions and both languages, all 96 field
+IDs and descriptions match the PyMuPDF baseline; maximum cell/marker bbox
+drift is 0.151 points. The existing NL/PE/NB rule and geometry tests passed
+6/6, and direct baseline checks passed for BC in both languages. BC still
+lacks an equivalent focused repository test. See [political worksheet
+migration evidence](evidence/static-layout-t2203-political-worksheets-pdfplumber-migration.json).

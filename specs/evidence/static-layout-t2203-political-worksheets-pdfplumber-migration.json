@@ -1,0 +1,16 @@
+{
+  "experiment": "cra P6",
+  "hypothesis": "The shared political-contribution worksheet extractor can move to PDFPlumber for NL, PE, NB, and BC while preserving bilingual field identities, descriptions, and geometry.",
+  "result": {
+    "languages": ["en", "fr"],
+    "jurisdictions": ["NL", "PE", "NB", "BC"],
+    "field_count": 96,
+    "field_ids_exact": true,
+    "descriptions_exact": true,
+    "maximum_bbox_or_label_bbox_drift_points": 0.151,
+    "existing_bilingual_NL_PE_NB_rule_and_geometry_tests": "6 passed",
+    "BC_direct_baseline_comparisons": "2 languages passed"
+  },
+  "tradeoff": "No mapping changes observed. The existing full rule and geometry tests cover NL, PE, and NB; BC was compared directly against the prior extractor in both languages but lacks an equivalent focused test in this suite.",
+  "date": "2026-11-30"
+}

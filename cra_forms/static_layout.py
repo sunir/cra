@@ -51,6 +51,7 @@ from .static_layout_pdfplumber import _extract_t2203_credit_rate_bases_pdfplumbe
 from .static_layout_pdfplumber import _extract_t2203_central_s11mj_subtotals_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_western_subtotals_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_central_58040_pdfplumber
+from .static_layout_pdfplumber import _extract_t2203_political_candidates_pdfplumber
 
 
 def extract_t2203_part1_candidates(
@@ -1223,167 +1224,9 @@ def extract_t2203_nl428_political_candidates(
     pdf_bytes: bytes, edition_id: str, language: str, *, jurisdiction: str = "NL",
 ) -> list[dict[str, Any]]:
     """Extract political-contribution worksheet cells for NL, PE, NB, or BC."""
-    if language not in {"en", "fr"}:
-        raise ValueError("T2203 political-contribution worksheet requires an official language")
-    if jurisdiction not in {"NL", "PE", "NB", "BC"}:
-        raise ValueError("T2203 political worksheet jurisdiction is unsupported")
-    page_index = {"NL": 20, "PE": 28, "NB": 44, "BC": 87}[jurisdiction]
-    line = 40 if jurisdiction == "NL" else 52 if jurisdiction == "BC" else 57
-    printed_box = {"NL": "61750", "PE": "63420", "NB": "61550", "BC": "60400"}[jurisdiction]
-    heading = (("Line 40 – Newfoundland and Labrador political contribution tax credit" if jurisdiction == "NL"
-                else "Line 57 – Prince Edward Island political contribution tax credit" if jurisdiction == "PE"
-                else "Line 57 – New Brunswick political contribution tax credit" if jurisdiction == "NB"
-                else "Line 52 – British Columbia political contribution tax credit") if language == "en" else
-               ("Ligne 40 – Crédit d'impôt de Terre-Neuve-et-Labrador pour contributions politiques" if jurisdiction == "NL"
-                else "Ligne 57 – Crédit d'impôt de l'Île-du-Prince-Édouard pour contributions politiques" if jurisdiction == "PE"
-                else "Ligne 57 – Crédit d'impôt du Nouveau-Brunswick pour contributions politiques" if jurisdiction == "NB"
-                else "Ligne 52 – Crédit d'impôt de la Colombie-Britannique pour contributions politiques"))
-    branch_headings = (
-        (f"Line {printed_box} is $100 or less", f"Line {printed_box} is more than $100 but not more than $550",
-         f"Line {printed_box} is more than $550") if language == "en" else
-        (f"La ligne {printed_box} est de 100 $ ou moins",
-         f"La ligne {printed_box} est plus de 100 $ mais pas plus que 550 $",
-         f"La ligne {printed_box} est plus de 550 $")
-    ) if jurisdiction in {"NL", "BC"} else (
-        ("Line 63420 is $100 or less", "Line 63420 is more than $100 but not more than $550",
-         "Line 63420 is more than $550") if language == "en" else
-        ("La ligne 63420 est de 100 $ ou moins",
-         "La ligne 63420 est plus de 100 $ mais pas plus que 550 $",
-         "La ligne 63420 est plus que 550 $")
-    ) if jurisdiction == "PE" else (
-        ("Line 61550 is $200 or less", "Line 61550 is more than $200 but not more than $550",
-         "Line 61550 is more than $550") if language == "en" else
-        ("La ligne 61550 est de 200 $ ou moins",
-         "La ligne 61550 est plus de 200 $ mais pas plus que 550 $",
-         "La ligne 61550 est plus de 550 $")
+    return _extract_t2203_political_candidates_pdfplumber(
+        pdf_bytes, edition_id, language, jurisdiction=jurisdiction,
     )
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as doc:
-        if len(doc) <= page_index:
-            raise ValueError("T2203 political-contribution worksheet page is missing")
-        page = doc[page_index]
-        text = " ".join(page.get_text("text").split())
-        if heading not in text or any(label not in text for label in branch_headings):
-            raise ValueError("T2203 political-contribution worksheet localized labels do not match")
-        horizontal, vertical, words = [], [], page.get_text("words")
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "re":
-                    r = item[1]
-                    horizontal.extend(((float(r.y0), float(r.x0), float(r.x1)),
-                                      (float(r.y1), float(r.x0), float(r.x1))))
-                    vertical.extend(((float(r.x0), float(r.y0), float(r.y1)),
-                                    (float(r.x1), float(r.y0), float(r.y1))))
-                elif item[0] == "l":
-                    a, b = item[1], item[2]
-                    if abs(a.y - b.y) < .1:
-                        horizontal.append((float(a.y), *sorted((float(a.x), float(b.x)))))
-                    elif abs(a.x - b.x) < .1:
-                        vertical.append((float(a.x), *sorted((float(a.y), float(b.y)))))
-
-        columns = ((
-            ("up_to_100", 290.75, 372.51, 354.,
-             branch_headings[0],
-             ["0.00", "75%", "0.00"] if language == "en" else ["0,00", "75 %", "0,00"]),
-            ("over_100_to_550", 389.75, 471.51, 453.,
-             branch_headings[1],
-             ["100.00", "50%", "75.00"] if language == "en" else ["100,00", "50 %", "75,00"]),
-            ("over_550", 488.75, 570.51, 552.,
-             branch_headings[2],
-             ["550.00", "33.33%", "300.00"] if language == "en" else ["550,00", "33,33 %", "300,00"]),
-        ) if jurisdiction in {"NL", "BC"} else (
-            ("up_to_100", 290.75, 372.51, 354., branch_headings[0],
-             ["0.00", "75%", "0.00"] if language == "en" else ["0,00", "75 %", "0,00"]),
-            ("over_100_to_550", 389.75, 471.51, 453., branch_headings[1],
-             ["100.00", "50%", "75.00"] if language == "en" else ["100,00", "50 %", "75,00"]),
-            ("over_550", 488.75, 570.51, 552., branch_headings[2],
-             ["550.00", "33.33%", "300.00"] if language == "en" else ["550,00", "33,33 %", "300,00"]),
-        ) if jurisdiction == "PE" else (
-            ("up_to_200", 290.75, 372.51, 354., branch_headings[0],
-             ["0.00", "75%", "0.00"] if language == "en" else ["0,00", "75 %", "0,00"]),
-            ("over_200_to_550", 389.75, 471.51, 453., branch_headings[1],
-             ["200.00", "50%", "75.00"] if language == "en" else ["200,00", "50 %", "75,00"]),
-            ("over_550", 488.75, 570.51, 552., branch_headings[2],
-             ["550.00", "33.33%", "300.00"] if language == "en" else ["550,00", "33,33 %", "300,00"]),
-        ))
-        # Step 2 (base amount), step 4 (rate), and step 6 (base credit) are
-        # printed constants, so only 1, 3, 5, and 7 are writable per column.
-        rows = ({
-            "1": (453., 477., 468.),
-            "3": (489., 501., 492.),
-            "5": (513., 525., 516.),
-            "7": (537., 561., 552.),
-        } if jurisdiction == "NL" else {
-            "1": (453., 465., 456.), "3": (477., 489., 480.),
-            "5": (501., 513., 504.), "7": (537., 549., 540.),
-        } if jurisdiction == "PE" else {
-            "1": (456., 480., 471.), "3": (492., 504., 495.),
-            "5": (516., 528., 519.), "7": (540., 564., 555.),
-        } if jurisdiction == "NB" else {
-            "1": (411., 435., 426.), "3": (447., 459., 450.),
-            "5": (471., 483., 474.), "7": (495., 519., 510.),
-        })
-        if jurisdiction == "NB" and language == "fr":
-            rows = {"1": (468., 489., 480.), "3": (501., 513., 504.),
-                    "5": (525., 537., 528.), "7": (549., 582., 573.)}
-        if jurisdiction == "BC" and language == "fr":
-            rows = {"1": (426., 447., 438.), "3": (459., 471., 462.),
-                    "5": (483., 495., 486.), "7": (507., 540., 531.)}
-        out = []
-        for occurrence, (branch, base_x0, x1, divider, label, constants) in enumerate(columns):
-            for step in ("1", "3", "5", "7"):
-                top, bottom, marker_y = rows[step]
-                if jurisdiction not in {"NB", "BC"}:
-                    shift = 12. if language == "fr" and jurisdiction == "NL" else 9. if language == "fr" else 0.
-                    top += shift + (6. if language == "fr" and jurisdiction == "PE" and step == "7" else 0.)
-                    bottom += shift + (6. if language == "fr" and step == "7" else 0.)
-                    marker_y += (18. if language == "fr" and jurisdiction == "NL" and step == "7" else
-                                 15. if language == "fr" and jurisdiction == "PE" and step == "7" else shift)
-                # Minus/equal/plus operators occupy the left gutter of steps 3,
-                # 5, and 7; begin the write box at the actual amount underline.
-                x0 = base_x0 if step == "1" else base_x0 + 12.
-                marker_x = 579.5 if language == "fr" and jurisdiction == "NL" else 576.
-                markers = [w for w in words if w[4] == step and abs(w[0] - marker_x) < 1.
-                           and abs(w[1] - marker_y) < 1.]
-                if len(markers) != 1:
-                    raise ValueError(f"T2203 political worksheet step {step} marker is not unique")
-                covered = x0
-                for left, right in sorted((l, r) for y, l, r in horizontal
-                                          if abs(y - bottom) < .2 and r >= x0 - .7 and l <= x1 + .7):
-                    if left > covered + .8:
-                        break
-                    covered = max(covered, right)
-                if (covered < x1 - .7 or not any(abs(x - divider) < .2
-                        and y0 - .2 <= top and y1 + 1.2 >= bottom
-                        for x, y0, y1 in vertical)):
-                    raise ValueError(f"T2203 political worksheet step {step} column {occurrence + 1} geometry is missing")
-                step_text = {
-                    "1": (f"Total political contributions from line {printed_box}" if language == "en"
-                          else f"Total des contributions politiques selon la ligne {printed_box}"),
-                    "3": ("Line 1 minus line 2" if language == "en" else "Ligne 1 moins ligne 2"),
-                    "5": ("Line 3 multiplied by the percentage from line 4" if language == "en"
-                          else "Ligne 3 multipliée par le pourcentage de la ligne 4"),
-                    "7": ("Line 5 plus line 6" if language == "en" else "Ligne 5 plus ligne 6"),
-                }[step]
-                out.append({
-                    "field_id": f"T2203:{edition_id}:{jurisdiction.lower()}428mj-political:line{line}:{branch}:step:{step}:decimal",
-                    "identifier_kind": "worksheet_step", "printed_identifier": step,
-                    "section_id": f"{jurisdiction}428MJ-line{line}-{branch}", "occurrence": occurrence,
-                    "value_type": "decimal",
-                    "description": f"{jurisdiction}428MJ political-contribution worksheet ({label}), step {step}: {step_text}.",
-                    "page_index": page_index, "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
-                    "label_bbox": list(map(float, markers[0][:4])),
-                    "coordinate_space": "pymupdf_page_top_left_points",
-                    "extraction_method": f"t2203-{jurisdiction.lower()}428mj-political-page{page_index + 1}-v1",
-                    "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                    "evidence": {"printed_line": str(line), "worksheet_step": step,
-                                 "branch_id": branch, "localized_branch_heading": label,
-                                 "localized_heading": heading, "cell_rule_y": bottom,
-                                 "cell_x": [x0, x1], "decimal_divider_x": divider,
-                                 "branch_fixed_constants": constants},
-                })
-        if len(out) != 12:
-            raise ValueError("T2203 political-contribution worksheet must yield twelve writable cells")
-        return out
 
 
 def extract_t2203_nl428_political_rules(
