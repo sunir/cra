@@ -322,3 +322,10 @@ The separate central line-58600 extractor now uses PDFPlumber as well. Its
 four bilingual candidate fields preserve IDs and descriptions exactly, with
 0.168-point maximum cell/label bbox drift; central package fill/readback
 passed 2/2.
+The shared SK/AB/BC western Part 3 special-row extractor is PDFPlumber-backed
+now. Across English and French, all 34 field IDs and descriptions match the
+PyMuPDF baseline; maximum cell/row-label bbox drift is 0.168 points. The
+bilingual full-package fill/readback check passed 2/2. Labels use unordered
+token coverage plus exact printed row markers and vector cell boundaries.
+See [western special-row migration
+evidence](evidence/static-layout-t2203-western-special-rows-pdfplumber-migration.json).
