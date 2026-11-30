@@ -196,6 +196,8 @@ from cra_forms.static_layout import (
     extract_t2203_ns428_low_income_rules,
     extract_t2203_ns428_page32_candidates,
     extract_t2203_ns428_page32_rules,
+    extract_t2203_nss2mj_page33_candidates,
+    extract_t2203_nss2mj_page33_rules,
     extract_t2203_part3_candidates,
     extract_t2203_pe428_family_income_candidates,
     extract_t2203_pe428_family_income_rules,
@@ -6812,6 +6814,38 @@ def test_t2203_nl428_rules_preserve_exact_localized_source_text(language, suffix
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
+def test_t2203_nss2mj_page33_ingest_rules_and_roundtrip(tmp_path, language, suffix):
+    pdf = SOURCES / f"t2203-25{suffix}.pdf"
+    manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
+    data = pdf.read_bytes()
+    extracted = extract_t2203_nss2mj_page33_candidates(
+        data, manifest["edition"], language,
+    )
+    assert len(extracted) == 15
+    database = tmp_path / f"t2203-nss2mj-{language}.sqlite"
+    ingest_pdf(pdf, manifest, database)
+    contract = describe_form(database, "T2203", language, manifest["edition"])
+    artifact = contract["artifacts"][0]
+    fields = [field for field in artifact["static_field_candidates"]
+              if field["extraction_method"] == "t2203-nss2mj-page33-v1"]
+    rules = [rule for rule in contract["rules"] if ":nss2mj-page33:" in rule["rule_id"]]
+    assert {field["field_id"] for field in fields} == {field["field_id"] for field in extracted}
+    assert len(rules) == 17
+    line6 = next(rule for rule in rules if rule["rule_id"].endswith("line6-divide-by-rate"))
+    assert line6["logic_status"] == "written_only" and len(line6["static_field_targets"]) == 2
+    transfer = next(rule for rule in rules if rule["rule_id"].endswith("line12-part3-transfer"))
+    assert any(target["relationship"] == "input"
+               and target["field_id"] == f"T2203:{manifest['edition']}:nss2mj:line:12:0:decimal"
+               for target in transfer["static_field_targets"])
+    values = {field["field_id"]: f"{index + 1}.25" for index, field in enumerate(fields)}
+    output = tmp_path / f"t2203-nss2mj-{language}-filled.pdf"
+    fill_static_form(pdf, values, output, database, "T2203", manifest["edition"], language)
+    readback = read_static_form(
+        output, database, "T2203", manifest["edition"], language, list(values),
+    )
+    assert {item["field_id"]: item["value"] for item in readback["fields"]} == values
+
+
 def test_t2203_standard_print_pdf_is_catalogued_without_claiming_fillable_support(
     tmp_path, language, suffix,
 ):

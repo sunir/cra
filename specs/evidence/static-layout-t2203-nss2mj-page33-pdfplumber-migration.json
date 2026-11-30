@@ -1,0 +1,29 @@
+{
+  "experiment": "P6",
+  "hypothesis": "PDFPlumber can replace PyMuPDF for Schedule NS(S2)MJ page 33 while preserving exact bilingual field mapping, spouse-transfer rules, and writable geometry.",
+  "result": {
+    "pdfs": ["T2203 2025 English", "T2203 2025 French"],
+    "fields_per_language": 15,
+    "written_rules": 17,
+    "field_ids_exact": true,
+    "descriptions_exact": true,
+    "maximum_bbox_drift_points": 0.0,
+    "focused_tests": "2 passed, 308 deselected in 116.61 seconds",
+    "coverage": [
+      "full 106-page SQLite ingest in both languages",
+      "all 15 fields per language filled and read back",
+      "line 6 threshold and 8.79% division rule with field targets",
+      "line 12 transfer to Part 3 line 58640"
+    ],
+    "validation_tradeoff": "Localized source labels are checked by unordered token coverage, plus exact printed-line marker positions and vector cell geometry. This is weaker than phrase-to-row validation; it is recorded explicitly in the audit."
+  },
+  "implementation": {
+    "backend": "pdfplumber 0.11.11",
+    "files": [
+      "cra_forms/static_layout.py",
+      "cra_forms/static_layout_pdfplumber.py",
+      "tests/test_t1_t2203_printed_inventory.py"
+    ]
+  },
+  "command": "UV_PROJECT_ENVIRONMENT=/tmp/cra-pdf-audit-311 uv run --project . --locked --extra test pytest -q tests/test_t1_t2203_printed_inventory.py -k 'nss2mj_page33_ingest_rules_and_roundtrip' --disable-warnings --maxfail=1"
+}

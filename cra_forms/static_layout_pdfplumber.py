@@ -811,6 +811,123 @@ def _extract_t2203_ns428_page32_pdfplumber(
         return found
 
 
+def _extract_t2203_nss2mj_page33_pdfplumber(
+    pdf_bytes: bytes, edition_id: str, language: str,
+) -> list[dict[str, Any]]:
+    """Map Nova Scotia spouse-transfer Schedule NS(S2)MJ on page 33."""
+    if language not in {"en", "fr"}:
+        raise ValueError("T2203 NS(S2)MJ extraction requires an official language")
+    labels = {
+        "en": {
+            "title":"Schedule NS(S2)MJ",
+            "1":"Age amount from line 58080 of spouse's Form NS428",
+            "2":"Pension income amount from line 58360 of spouse's Form NS428",
+            "3":"Disability amount from line 58440 of spouse's Form NS428",
+            "4":"Provincial tuition and education amounts designated from forms T2202, TL11A, or TL11C",
+            "5":"Add lines 1 to 4",
+            "6_source":"Amount from line 8 of spouse's Form NS428",
+            "6":"Spouse's or common-law partner's taxable income",
+            "7":"Amount from line 58040 of spouse's Form NS428",
+            "8":"Amount from line 20 of spouse's Form NS428",
+            "9":"Amount from line 58560 of spouse's Form NS428",
+            "10":"Add lines 7 to 9",
+            "11":"Spouse's or common-law partner's adjusted taxable income: Line 6 minus line 10",
+            "12":"Nova Scotia amounts transferred from your spouse or common-law partner: Line 5 minus line 11",
+        },
+        "fr": {
+            "title":"Annexe NS(S2)MJ",
+            "1":"Montant en raison de l'âge de la ligne 58080 du formulaire NS428 de l'époux",
+            "2":"Montant pour revenu de pension de la ligne 58360 du formulaire NS428 de l'époux",
+            "3":"Montant pour personnes handicapées de la ligne 58440 du formulaire NS428 de l'époux",
+            "4":"Montant provincial pour frais de scolarité et études désigné selon les formulaires T2202, TL11A ou TL11C",
+            "5":"Additionnez les lignes 1 à 4",
+            "6_source":"Montant de la ligne 8 du formulaire NS428 de l'époux",
+            "6":"Revenu imposable de l'époux ou conjoint de fait",
+            "7":"Montant de la ligne 58040 de son formulaire NS428",
+            "8":"Montant de la ligne 20 de son formulaire NS428",
+            "9":"Montant de la ligne 58560 de son formulaire NS428",
+            "10":"Additionnez les lignes 7 à 9",
+            "11":"Revenu imposable rajusté de l'époux ou conjoint de fait : Ligne 6 moins ligne 10",
+            "12":"Montants de la Nouvelle-Écosse transférés de votre époux ou conjoint de fait : Ligne 5 moins ligne 11",
+        },
+    }[language]
+    specs = [
+        ("1",0,488.75,570.30,213.,237.,213.,237.,552.,576.,228.,False,"1"),
+        ("2",0,488.75,570.30,237.,261.,237.,261.,552.,576.,252.,True,"2"),
+        ("3",0,488.75,570.30,261.,285.,261.,285.,552.,576.,276.,True,"3"),
+        ("4",0,488.75,570.30,306.,330.,306.,330.,552.,576.,321.,True,"4"),
+        ("5",0,488.75,570.30,330.,342.,330.,342.,552.,576.,333.,True,"5"),
+        ("6",0,230.75,312.25,384.,396.,381.,393.,294.,477.,386.96,False,"6_source"),
+        ("6",1,389.75,471.25,384.,396.,381.,393.,453.,477.,386.96,False,"6"),
+        ("7",0,290.75,372.25,396.,408.,393.,405.,354.,378.,398.96,False,"7"),
+        ("8",0,290.75,372.25,408.,420.,405.,417.,354.,378.,410.96,True,"8"),
+        ("9",0,290.75,372.25,420.,432.,417.,429.,354.,378.,422.96,True,"9"),
+        ("10",0,290.75,372.25,432.,444.,429.,441.,354.,477.,434.96,True,"10"),
+        ("10",1,389.75,471.25,432.,444.,429.,441.,453.,477.,434.96,True,"10"),
+        ("11",0,389.75,471.25,444.,468.,441.,465.,453.,576.,458.96,True,"11"),
+        ("11",1,488.75,570.25,456.,468.,453.,465.,552.,576.,458.96,True,"11"),
+        ("12",0,488.75,570.50,468.,501.,465.,498.,552.,576.,491.96,True,"12"),
+    ]
+    required = [labels[key] for key in ("title","1","2","3","4","5","6_source","6",
+        "7","8","9","10","11","12")]
+    required.extend(["30,507" if language=="en" else "30 507",
+                     "8.79%" if language=="en" else "8,79 %", "58640"])
+    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
+        if len(document.pages)<=32: raise ValueError("T2203 NS(S2)MJ page 33 is missing")
+        page=document.pages[32]
+        words=page.extract_words(x_tolerance=1.5,y_tolerance=3)
+        text=" ".join(word["text"] for word in words)
+        if not _localized_label_tokens_present(required,text):
+            raise ValueError("T2203 NS(S2)MJ page-33 localized content does not match")
+        horizontal=[];vertical=[]
+        def add_segment(x0,top,x1,bottom):
+            if abs(top-bottom)<.1: horizontal.append((float(top),min(float(x0),float(x1)),max(float(x0),float(x1))))
+            elif abs(x0-x1)<.1: vertical.append((float(x0),min(float(top),float(bottom)),max(float(top),float(bottom))))
+        for line in page.lines: add_segment(line["x0"],line["top"],line["x1"],line["bottom"])
+        for rect in page.rects:
+            x0,top,x1,bottom=(rect[key] for key in ("x0","top","x1","bottom"))
+            add_segment(x0,top,x1,top);add_segment(x1,top,x1,bottom)
+            add_segment(x1,bottom,x0,bottom);add_segment(x0,bottom,x0,top)
+        for curve in page.curves:
+            pts=[item[1] for item in curve.get("path",[]) if item[0] in {"m","l"}]
+            for (x0,y0),(x1,y1) in zip(pts,pts[1:]): add_segment(x0,y0,x1,y1)
+        candidates=[]
+        for line,occ,left,right,en_top,en_bottom,fr_top,fr_bottom,divider,marker_x,en_marker,operator,label_key in specs:
+            top,bottom=(fr_top,fr_bottom) if language=="fr" else (en_top,en_bottom)
+            marker_y=en_marker-(3. if language=="fr" and line not in {"1","2","3","4","5"} else 0.)
+            markers=[word for word in words if word["text"]==line and abs(word["x0"]-marker_x)<1.
+                     and abs(word["top"]-marker_y)<1.5]
+            if len(markers)!=1: raise ValueError(f"T2203 NS(S2)MJ line {line} marker is not unique")
+            if language=="fr" and line=="6" and occ==0: left,right,divider=221.75,303.25,288.
+            x0=left+(12. if operator else 0.)
+            covered=max((r for y,l,r in horizontal if abs(y-bottom)<.25 and l<=right+.7 and r>=x0-.7),default=0.)
+            has_divider=any(abs(x-divider)<.4 and y0-.25<=top and y1+.25>=bottom for x,y0,y1 in vertical)
+            if covered<right-.7 or not has_divider:
+                raise ValueError(f"T2203 NS(S2)MJ line {line} occurrence {occ} cell geometry is missing")
+            description=labels[label_key]
+            if line=="10" and occ==1:
+                description="Line 10 amount carried to the line-11 calculation" if language=="en" else "Montant de la ligne 10 reporté au calcul de la ligne 11"
+            if line=="11" and occ==1:
+                description="Line 11 amount carried to the line-12 calculation" if language=="en" else "Montant de la ligne 11 reporté au calcul de la ligne 12"
+            field_id=f"T2203:{edition_id}:nss2mj:line:{line}:{occ}:decimal"
+            candidates.append({
+                "field_id":field_id,"identifier_kind":"line","printed_identifier":line,
+                "section_id":"NS(S2)MJ","occurrence":occ,"value_type":"decimal","description":description,
+                "page_index":32,"bbox":[x0+.5,top+.5,right-.5,bottom-.5],
+                "label_bbox":[float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
+                "coordinate_space":"pymupdf_page_top_left_points","extraction_method":"t2203-nss2mj-page33-v1",
+                "status":"geometry_candidate_review_required","decimal_divider_x":divider,
+                "evidence":{"form_section":"Schedule NS(S2)MJ","printed_line":line,"occurrence":occ,
+                    "localized_source_text":description,"cell_x":[left,right],"cell_y":[top,bottom],
+                    "decimal_divider_x":divider,
+                    "source_line_reference":{"1":"58080","2":"58360","3":"58440","7":"58040","8":"20","9":"58560"}.get(line) if occ==0 else None,
+                    "fixed_constants":{"2":"$1,173 maximum","6":"$30,507 threshold and 8.79% divisor"}.get(line),
+                    "operator_excluded":operator},
+            })
+        if len(candidates)!=15: raise ValueError("T2203 NS(S2)MJ page 33 must yield 15 fields")
+        return candidates
+
+
 def _f32(value: float) -> float:
     return struct.unpack("f", struct.pack("f", float(value)))[0]
 
