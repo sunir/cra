@@ -1,0 +1,25 @@
+{
+  "experiment": "P6",
+  "title": "PDFPlumber migration for shared T2203 dividend-credit worksheets",
+  "date": "2026-11-30",
+  "coverage": {
+    "jurisdictions": ["NL", "PE", "NS", "NB", "ON", "MB", "BC"],
+    "languages": ["en", "fr"],
+    "field_comparisons": 84,
+    "fields_per_case": 6
+  },
+  "baseline": "Committed PyMuPDF extractor from git HEAD",
+  "replacement": "PDFPlumber 0.11.11; positioned words and vector edges",
+  "parity": {
+    "all_field_ids_equal": true,
+    "all_descriptions_equal": true,
+    "max_bbox_drift_points": 0.0
+  },
+  "roundtrip": {
+    "command": "UV_PROJECT_ENVIRONMENT=/tmp/cra-pdf-audit-311 uv run --project . --locked --extra test pytest -q tests/test_t1_t2203_printed_inventory.py -k nb428mj_page45_dividend_pdfplumber_ingest_fill_readback",
+    "result": "2 passed, 325 deselected in 122.07s",
+    "coverage": "New Brunswick English/French full-package SQLite ingest, all six cells and seven written rules, fill, and embedded-text readback."
+  },
+  "label_validation_tradeoff": "Localized worksheet headings are checked as unordered token coverage, with positioned cell markers and vector geometry locating each writable amount. Exact phrase order is not enforced as strictly as by the old full-text substring check.",
+  "compatibility": "The shared dividend-credit candidate extractor no longer calls PyMuPDF for any of its seven jurisdictions. Other static-layout extractors remain PyMuPDF-backed."
+}
