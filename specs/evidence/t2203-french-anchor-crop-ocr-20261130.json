@@ -1,0 +1,28 @@
+{
+  "experiment_id": "t2203-french-anchor-crop-ocr-20261130",
+  "project": "cra",
+  "category": "P6",
+  "hypothesis": "The French static OCR anchor failure is caused by full-page low-resolution OCR missing a small printed identifier; high-resolution targeted OCR can recover the anchor.",
+  "source": "T2203 2025 French, page index 4, filled and rasterized integration fixture from pytest-381/test_t2203_ocr_reads_a_rasteri1/raster-fr.pdf",
+  "source_geometry": {
+    "page_points": [612, 792],
+    "mapped_anchor_bbox_points": [494.103, 79.955, 516.907, 89.955],
+    "instruction_occurrence_bbox_points": [376.162, 69.414, 401.182, 78.414],
+    "occurrence_count_in_source_pdf": 2
+  },
+  "method": "Render with PDFium at 600 DPI, crop the mapped anchor rectangle with padding, and call Tesseract in French with page segmentation modes 6, 7, 8, and 11.",
+  "result": {
+    "psm_6": "EU",
+    "psm_7": "59200",
+    "psm_8": "EE",
+    "psm_11": "",
+    "targeted_crop_exact_identifier_recovered": true,
+    "full_page_300dpi_psm3_exact_identifier_recovered_at_target_bbox": false
+  },
+  "interpretation": "Localized high-resolution crop OCR recovers the mapped anchor that full-page OCR misses. This provides a viable fallback for static OCR identity checks and should be included in the PDFium/Tesseract replacement, with confidence/ambiguity checks so nearby repeated IDs are not accepted.",
+  "limitations": [
+    "Measured on one French T2203 anchor only.",
+    "The current runtime has not yet been changed to use this crop fallback.",
+    "Other OCR transforms, value parsing, and rotated/scaled scans were not exercised by this experiment."
+  ]
+}
