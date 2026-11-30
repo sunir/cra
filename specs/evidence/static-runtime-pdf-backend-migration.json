@@ -1,0 +1,40 @@
+{
+  "experiment": "[P6] Replace PyMuPDF in static fill and embedded-text read",
+  "hypothesis": "ReportLab+pypdf can fill catalogued static CRA fields, while pdfplumber can validate labels, read values, and infer catalog identity at comparable semantic accuracy on English/French T1 and T2 static forms.",
+  "change": {
+    "fill": "Static form fill now builds per-page ReportLab overlays, merges them into the source with pypdf, and validates values with pdfplumber before atomically installing output.",
+    "read": "Non-OCR static reads, mapped-label checks, and content-fingerprint identity resolution use pdfplumber. OCR-enabled reads still use PyMuPDF.",
+    "geometry": "Fill validates standard static field geometry and requires unrotated pages with origin-aligned, full-page media/crop boxes. It preserves decimal-divider placement and wraps short text values with ReportLab simpleSplit."
+  },
+  "verification": [
+    {
+      "test": "tests/test_static_discovery.py::test_reviewed_generic_static_mapping_survives_ingest_and_fills_roundtrip",
+      "result": "2 passed in 19.93 seconds",
+      "coverage": "Closed and three-sided candidate cells; reviewed mapping; ReportLab/pypdf fill; pdfplumber read and re-read after re-ingest."
+    },
+    {
+      "test": "tests/test_static_cra_5000r.py::test_5000r_standard_print_generic_discovery_review_fill_read_bilingual",
+      "result": "1 passed in 168.20 seconds",
+      "coverage": "Bilingual 2025 T1 General standard-print candidate discovery, review, static fill, readback, and CLI behavior."
+    },
+    {
+      "test": "tests/test_t1_t2203_printed_inventory.py::test_t2203_read_static_infers_identity_for_completed_pdf_without_llm",
+      "result": "2 passed in 142.63 seconds",
+      "coverage": "English/French 106-page T2203 static fill, pdfplumber fingerprint identity inference, mapped field readback, and conflicting-language rejection."
+    }
+  ],
+  "result": {
+    "status": "passed_for_embedded_text_fill_and_read",
+    "relevant_cases_passed": 5,
+    "fill_static_form_uses_pymupdf": false,
+    "read_static_form_uses_pymupdf_when_ocr_is_false": false,
+    "read_static_form_uses_pymupdf_when_ocr_is_true": true
+  },
+  "tradeoffs_and_limits": [
+    "Rotated, cropped, or non-origin-aligned pages are rejected by static fill until discovery outputs canonical coordinates for those layouts.",
+    "The tests verify exact text readback and correct field values, not rendered pixel similarity against PyMuPDF for every static field.",
+    "PDF annotations, links, outlines, signatures, and unusual page resources were not separately differential-tested after pypdf merging.",
+    "PyMuPDF remains imported for the legacy OCR-enabled static read path and its coordinate-registration helpers; real Tesseract/PDFium parity is still outstanding."
+  ],
+  "source": "CRA tests on 2026-11-30"
+}

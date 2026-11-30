@@ -168,6 +168,17 @@ Current limitations are one-line static values, rejection of rotated static
 pages, and no real OCR integration run. See
 [generic-runtime migration evidence](evidence/generic-runtime-pdf-backend-migration.json).
 
+Static-form filling and embedded-text reads are also migrated in the worktree:
+ReportLab+pypdf handles the overlay, while pdfplumber handles label checks,
+value readback, and content-fingerprint identity. Five focused synthetic and
+CRA integration cases passed, including bilingual 5000-R and T2203 roundtrips.
+Static OCR reads still use PyMuPDF. Fill currently rejects rotated, cropped,
+or non-origin-aligned pages because the specialized static discovery geometry
+is not yet canonical for those layouts. Text readback passed; pixel-level
+render parity and preservation of unusual annotations/resources remain
+unverified. See
+[static runtime migration evidence](evidence/static-runtime-pdf-backend-migration.json).
+
 ## Colony `../pdf` tool assessment
 
 The sibling tool's locked Python dependency tree (`uv tree --locked`, 22
@@ -209,6 +220,7 @@ optional dependency sets, remove all remaining application and test imports,
 regenerate the lock, pass fixture-based text/layout/OCR/fill/readback/render
 tests on representative CRA PDFs, run actual Tesseract OCR integration tests,
 and audit all selected engine binary notices. Generic intake, manifest-based
-ingest, and generic runtime are migrated in the worktree. Static discovery,
-specialized static layout, and static runtime still depend on PyMuPDF; the
-locked dependency and many test imports also remain.
+ingest, generic runtime, and static-form fill/embedded-text read are migrated
+in the worktree. Static discovery, specialized static layout, and static OCR
+read still depend on PyMuPDF; the locked dependency and many test imports also
+remain.
