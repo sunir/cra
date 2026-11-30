@@ -1,0 +1,15 @@
+{
+  "experiment": "cra P6",
+  "hypothesis": "The ON428MJ line 68 progressive health-premium chart can move to PDFPlumber without changing its bilingual 20-cell mapping, band boundaries, or package fill behavior.",
+  "result": {
+    "languages": ["en", "fr"],
+    "field_count": 40,
+    "field_ids_exact": true,
+    "descriptions_exact": true,
+    "maximum_bbox_or_label_bbox_drift_points": 0.0,
+    "bilingual_package_ingest_fill_and_readback_tests": "2 passed",
+    "linked_written_rules": 64
+  },
+  "tradeoff": "No mapping or geometry drift observed. Calculations remain represented as written rules and are not executed.",
+  "date": "2026-11-30"
+}

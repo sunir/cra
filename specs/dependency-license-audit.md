@@ -395,3 +395,8 @@ languages, all 36 field IDs and descriptions match the PyMuPDF baseline; bbox
 drift is at most 0.151 points. The bilingual package ingest, fill, and
 readback tests passed 2/2, covering its linked written rules. See [minimum-tax
 migration evidence](evidence/static-layout-t2203-on428-minimum-tax-pdfplumber-migration.json).
+The ON428MJ line 68 progressive health-premium chart is PDFPlumber-backed.
+All 40 bilingual field mappings and their cell/label boxes match the PyMuPDF
+baseline exactly (0.000-point drift). The package ingest, fill, and readback
+tests passed 2/2, covering the 64 linked written rules. See [health-premium
+migration evidence](evidence/static-layout-t2203-on428-health-premium-pdfplumber-migration.json).

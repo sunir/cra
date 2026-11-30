@@ -5573,3 +5573,135 @@ def _extract_t2203_on428mj_minimum_tax_pdfplumber(
                     "cell_rule_y":bottom,"cell_x":[x0,x1],"decimal_divider_x":divider}})
         if len(out)!=18: raise ValueError("T2203 ON428MJ line-45 minimum-tax worksheet must yield 18 cells")
         return out
+
+
+def _extract_t2203_on428mj_health_premium_pdfplumber(
+    pdf_bytes: bytes, edition_id: str, language: str,
+) -> list[dict[str, Any]]:
+    """Extract the line-68 Ontario health-premium chart cells on PDF page 55."""
+    if language not in {"en", "fr"}:
+        raise ValueError("T2203 ON428MJ health-premium worksheet requires an official language")
+    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
+        if len(doc.pages) <= 54:
+            raise ValueError("T2203 ON428MJ health-premium worksheet page 55 is missing")
+        page=doc.pages[54]
+        raw_words=page.extract_words(x_tolerance=1.5,y_tolerance=3)
+        words=[(w["x0"],w["top"],w["x1"],w["bottom"],w["text"],0,0,0) for w in raw_words]
+        text=" ".join(w["text"] for w in raw_words)
+        heading=("Line 68 – Ontario health premium" if language=="en" else
+                 "Ligne 68 – Contribution-santé de l'Ontario")
+        intro=("Go to the line on the chart below that corresponds to your taxable income from line 1 to determine your Ontario health premium."
+               if language=="en" else
+               "Allez à la ligne de la grille de calcul ci-dessous qui correspond à votre revenu imposable selon la ligne 1 pour déterminer votre contribution-santé de l'Ontario.")
+        line1_source=("Enter your taxable income from line 26000 of your return."
+                      if language=="en" else
+                      "Inscrivez votre revenu imposable selon la ligne 26000 de votre déclaration.")
+        transfer=("Enter the result on line 68 of Form ON428MJ in Part 4."
+                  if language=="en" else
+                  "Inscrivez le résultat à la ligne 68 du formulaire ON428MJ de la partie 4.")
+        if not _localized_label_tokens_present([heading,intro,line1_source,transfer],text):
+            raise ValueError("T2203 ON428MJ health-premium localized source text does not match")
+        english_rows=[
+            ("20,000 or less", "0", None),
+            ("more than $20,000 but not more than $25,000", None, "20000"),
+            ("more than $25,000 but not more than $36,000", "300", None),
+            ("more than $36,000 but not more than $38,500", None, "36000"),
+            ("more than $38,500 but not more than $48,000", "450", None),
+            ("more than $48,000 but not more than $48,600", None, "48000"),
+            ("more than $48,600 but not more than $72,000", "600", None),
+            ("more than $72,000 but not more than $72,600", None, "72000"),
+            ("more than $72,600 but not more than $200,000", "750", None),
+            ("more than $200,000 but not more than $200,600", None, "200000"),
+            ("more than $200,600", "900", None),
+        ]
+        french_rows=[
+            ("de 20 000 $ ou moins", "0", None),
+            ("plus de 20 000 $ mais pas plus que 25 000 $", None, "20000"),
+            ("plus de 25 000 $ mais pas plus que 36 000 $", "300", None),
+            ("plus de 36 000 $ mais pas plus que 38 500 $", None, "36000"),
+            ("plus de 38 500 $ mais pas plus que 48 000 $", "450", None),
+            ("plus de 48 000 $ mais pas plus que 48 600 $", None, "48000"),
+            ("plus de 48 600 $ mais pas plus que 72 000 $", "600", None),
+            ("plus de 72 000 $ mais pas plus que 72 600 $", None, "72000"),
+            ("plus de 72 600 $ mais pas plus que 200 000 $", "750", None),
+            ("plus de 200 000 $ mais pas plus que 200 600 $", None, "200000"),
+            ("plus de 200 600 $", "900", None),
+        ]
+        row_source=french_rows if language=="fr" else english_rows
+        if any(not _localized_label_tokens_present([label],text) for label,_,_ in row_source):
+            raise ValueError("T2203 ON428MJ health-premium chart is missing a localized income band")
+        rectangles=[]; horizontals=[]; verticals=[]
+        for rect in page.rects:
+            x0,y0,x1,y1=(float(rect[key]) for key in ("x0","top","x1","bottom"))
+            if 59.5<=y0<=72.5 and 80<=x1-x0<=83:
+                rectangles.append((x0,y0,x1,y1))
+            elif 11.5<=y1-y0<=12.5 and 59.5<y0<470:
+                rectangles.append((x0,y0,x1,y1))
+            horizontals.extend(((y0,x0,x1),(y1,x0,x1)))
+            verticals.extend(((x0,y0,y1),(x1,y0,y1)))
+        for line_item in page.lines:
+            x0,y0,x1,y1=(float(line_item[key]) for key in ("x0","top","x1","bottom"))
+            if abs(y0-y1)<.1: horizontals.append((y0,*sorted((x0,x1))))
+            elif abs(x0-x1)<.1: verticals.append((x0,*sorted((y0,y1))))
+        for curve in page.curves:
+            points=[(float(x),float(y)) for x,y in curve.get("pts",[])]
+            for (x0,y0),(x1,y1) in zip(points,points[1:]):
+                if abs(y0-y1)<.1: horizontals.append((y0,*sorted((x0,x1))))
+                elif abs(x0-x1)<.1: verticals.append((x0,*sorted((y0,y1))))
+        # The top line-1 amount is underlined rather than drawn as a rectangle.
+        topbox=(488.75,60.,570.51,72.); divider=552.
+        top_line=any(abs(y-72.)<.2 and x0<=topbox[0]+.2 and x1>=topbox[2]-.2
+                     for y,x0,x1 in horizontals)
+        top_divider=any(abs(x-divider)<.2 and y0<=60.2 and y1>=71.8 for x,y0,y1 in verticals)
+        marker=[w for w in words if w[4]=="1" and abs(w[0]-576.)<1.5 and abs(w[1]-63.)<2]
+        if not top_line or not top_divider or len(marker)!=1:
+            raise ValueError("T2203 ON428MJ health-premium line-1 amount geometry is missing")
+        y_offset=9. if language=="fr" else 0.
+        expected=[(x,159.+y_offset+72.*i,x+60.,171.+y_offset+72.*i)
+                  for i in range(5) for x in (141.,282.,522.)]
+        expected.extend((399.,231.+y_offset+72.*i,459.,243.+y_offset+72.*i) for i in range(4))
+        if len(rectangles)!=19 or any(not any(all(abs(a-b)<.03 for a,b in zip(rect,seen))
+                                           for seen in rectangles) for rect in expected):
+            raise ValueError("T2203 ON428MJ health-premium chart cell rectangles do not match")
+        cell_specs=[]
+        # Row 0 calculates the first progressive band; four later bands also
+        # add the fixed premium carried from the preceding bracket.
+        row_roles=[("income_copy","Taxable income from line 1","Revenu imposable selon la ligne 1"),
+                   ("difference","Income minus the band threshold","Revenu moins le seuil de la tranche"),
+                   ("incremental_premium","Incremental health premium","Contribution-santé supplémentaire")]
+        for band in range(1,6):
+            roles=row_roles if band==1 else [*row_roles,("total_premium","Total health premium for the band","Contribution-santé totale pour la tranche")]
+            row_index=2*band-1; x_positions=(141.,282.,522.) if band==1 else (141.,282.,399.,522.)
+            y0=159.+y_offset+72.*(band-1); y1=y0+12.
+            branch=row_source[row_index][0]
+            for role,(key,desc_en,desc_fr),x in zip((r[0] for r in roles),roles,x_positions):
+                # role labels in the two aligned lists are intentionally independent of translation.
+                desc=desc_en if language=="en" else desc_fr
+                cell_specs.append((band,role,desc,x,y0,y1,branch))
+        out=[]
+        out.append({"field_id":f"T2203:{edition_id}:on428mj-health-premium:line1:0:decimal",
+            "identifier_kind":"worksheet_step","printed_identifier":"1","section_id":"ON428MJ-line68-health-premium",
+            "occurrence":0,"value_type":"decimal","description":line1_source,
+            "page_index":54,"bbox":[topbox[0]+.5,topbox[1]+.5,topbox[2]-.5,topbox[3]-.5],
+            "label_bbox":[575.5,62.5,581.5,72.5],"coordinate_space":"pymupdf_page_top_left_points",
+            "extraction_method":"t2203-on428mj-health-premium-page55-v1",
+            "status":"geometry_candidate_review_required","decimal_divider_x":divider,
+            "evidence":{"form_section":"ON428MJ line 68 Ontario health premium","printed_line":"68",
+                "worksheet_role":"taxable_income","localized_heading":heading,"anchor_text":line1_source,
+                "cell_rule_y":72.,"cell_x":[topbox[0],topbox[2]],"decimal_divider_x":divider}})
+        for occurrence,(band,role,description,x,y0,y1,branch) in enumerate(cell_specs):
+            x1=x+60.; label_y0=y0-5.; label_y1=y1+2.
+            out.append({"field_id":f"T2203:{edition_id}:on428mj-health-premium:band:{band}:{role}:0:decimal",
+                "identifier_kind":"worksheet_cell","printed_identifier":None,"section_id":"ON428MJ-line68-health-premium",
+                "occurrence":0,"value_type":"decimal","description":f"ON428MJ line 68, {branch}: {description}.",
+                "page_index":54,"bbox":[x+.5,y0+.5,x1-.5,y1-.5],
+                "label_bbox":[29.75,label_y0,130.,label_y1],"coordinate_space":"pymupdf_page_top_left_points",
+                "extraction_method":"t2203-on428mj-health-premium-page55-v1",
+                "status":"geometry_candidate_review_required","decimal_divider_x":None,
+                "evidence":{"form_section":"ON428MJ line 68 Ontario health premium","printed_line":"68",
+                    "worksheet_role":role,"band_index":band,"localized_heading":heading,
+                    "localized_income_band":branch,"anchor_text":branch,"cell_rule_y":y1,
+                    "cell_x":[x,x1],"box_occurrence":occurrence}})
+        if len(out)!=20:
+            raise ValueError("T2203 ON428MJ health-premium worksheet must yield 20 cells")
+        return out
