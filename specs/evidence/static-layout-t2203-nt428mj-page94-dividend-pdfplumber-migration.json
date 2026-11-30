@@ -1,0 +1,16 @@
+{
+  "experiment": "cra P6",
+  "hypothesis": "The Northwest Territories Part 4 page 94 dividend destination can move to PDFPlumber without changing its field mapping, writable cell, or page 99 fill behavior.",
+  "result": {
+    "languages": ["en", "fr"],
+    "field_count": 2,
+    "field_ids_exact": true,
+    "descriptions_exact": true,
+    "cell_bbox_exact": true,
+    "maximum_label_bbox_drift_points": 0.152,
+    "bilingual_page99_package_ingest_fill_and_readback_tests": "2 passed",
+    "preserved_written_rules_per_language": 29
+  },
+  "tradeoff": "Writable cells and field mappings are unchanged. Marker label boxes shift by at most 0.152 points.",
+  "date": "2026-11-30"
+}

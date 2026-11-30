@@ -457,3 +457,8 @@ bilingual field IDs, descriptions, and writable cell boxes match exactly; the
 label bbox moves by at most 0.152 points. The page 106 package ingest/fill/
 readback test passed 2/2 with its dividend-transfer rule intact. See [Nunavut
 destination migration evidence](evidence/static-layout-t2203-nu428mj-page100-dividend-pdfplumber-migration.json).
+The NT428MJ page 94 dividend destination also now uses PDFPlumber. Bilingual
+field IDs, descriptions, and writable cell boxes match exactly; marker-label
+drift is at most 0.152 points. The page 99 ingest/fill/readback test passed
+2/2 and preserved the dividend-transfer rule. See [Northwest Territories
+migration evidence](evidence/static-layout-t2203-nt428mj-page94-dividend-pdfplumber-migration.json).

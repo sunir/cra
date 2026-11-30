@@ -225,6 +225,66 @@ def _extract_t2203_nu428mj_page100_dividend_pdfplumber(
                 "decimal_divider_x": 444., "printed_operators_excluded": True}}
 
 
+def _extract_t2203_nt428mj_page94_dividend_pdfplumber(
+    pdf_bytes: bytes, edition_id: str, language: str,
+) -> list[dict[str, Any]]:
+    """Map the NT428MJ Part 4 line-13 dividend-credit destination on page 94."""
+    if language not in {"en", "fr"}:
+        raise ValueError("T2203 NT428MJ line-13 destination requires en or fr")
+    en = language == "en"
+    phrase = ("Northwest Territories dividend tax credit (use Worksheet NT428MJ)" if en else
+              "Crédit d'impôt des Territoires du Nord-Ouest pour dividendes (utilisez la feuille de travail NT428MJ)")
+    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
+        if len(document.pages) <= 93:
+            raise ValueError("T2203 NT428MJ page 94 is missing")
+        page = document.pages[93]
+        words = page.extract_words(x_tolerance=1.5, y_tolerance=3)
+        text = " ".join(word["text"] for word in words)
+        if not _localized_label_tokens_present([phrase], text):
+            raise ValueError("T2203 NT428MJ line-13 localized destination text is missing")
+        top, bottom, marker_y = (345., 369., 336.) if en else (366., 390., 357.)
+        markers = [word for word in words if word["text"] == "13"
+                   and abs(word["x0"] - 468.) < 1. and abs(word["top"] - marker_y) < 1.]
+        horizontal: list[tuple[float, float, float]] = []
+        vertical: list[tuple[float, float, float]] = []
+
+        def add_segment(x0: float, y0: float, x1: float, y1: float) -> None:
+            if abs(y0 - y1) < .1:
+                horizontal.append((float(y0), *sorted((float(x0), float(x1)))))
+            elif abs(x0 - x1) < .1:
+                vertical.append((float(x0), *sorted((float(y0), float(y1)))))
+
+        for line in page.lines:
+            add_segment(line["x0"], line["top"], line["x1"], line["bottom"])
+        for rect in page.rects:
+            x0, y0, x1, y1 = (float(rect[key]) for key in ("x0", "top", "x1", "bottom"))
+            for segment in ((x0, y0, x1, y0), (x1, y0, x1, y1),
+                            (x1, y1, x0, y1), (x0, y1, x0, y0)):
+                add_segment(*segment)
+        for curve in page.curves:
+            points = [(float(x), float(y)) for x, y in curve.get("pts", [])]
+            for (x0, y0), (x1, y1) in zip(points, points[1:]):
+                add_segment(x0, y0, x1, y1)
+        x0, x1, divider = 392.8, 462.5, 444.
+        lower = any(abs(y - bottom) < .3 and left <= x0 + .8 and right >= x1 - .8
+                    for y, left, right in horizontal)
+        has_divider = any(abs(x - divider) < .3 and y0 <= top + .8 and y1 >= bottom - .8
+                          for x, y0, y1 in vertical)
+        if len(markers) != 1 or not lower or not has_divider:
+            raise ValueError("T2203 NT428MJ line-13 destination geometry is incomplete")
+        return [{"field_id": f"T2203:{edition_id}:nt428mj-page94:line:13:0:decimal",
+            "identifier_kind": "line", "printed_identifier": "13", "section_id": "NT428MJ-Part4",
+            "occurrence": 0, "value_type": "decimal", "description": phrase + ".",
+            "page_index": 93, "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
+            "label_bbox": [float(markers[0][key]) for key in ("x0", "top", "x1", "bottom")],
+            "coordinate_space": "pymupdf_page_top_left_points",
+            "extraction_method": "t2203-nt428mj-page94-dividend-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+            "evidence": {"form_section": "NT428MJ Part 4", "printed_line": "13",
+                "localized_source_text": phrase, "cell_x": [x0, x1], "cell_y": [top, bottom],
+                "decimal_divider_x": divider}}]
+
+
 def _attach_t2203_territorial_optional_aliases_pdfplumber(
     pdf_bytes: bytes, candidates: list[dict[str, Any]],
 ) -> list[dict[str, Any]]:
