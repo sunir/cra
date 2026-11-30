@@ -1,0 +1,31 @@
+{
+  "experiment_id": "static-ocr-pdfium-tesseract-transform-regression-20261130",
+  "project": "cra",
+  "category": "P6",
+  "hypothesis": "PDFium/Tesseract static OCR preserves the earlier bilingual raster, scale, rotation, and bounded-shift behavior after adding positioned high-resolution crop OCR for anchors.",
+  "command": "UV_PROJECT_ENVIRONMENT=/tmp/cra-pdf-audit-311 uv run --project . --locked --extra test pytest -q tests/test_t1_t2203_printed_inventory.py::test_t2203_ocr_reads_a_rasterized_mapped_page tests/test_t1_t2203_printed_inventory.py::test_t2203_ocr_registers_shifted_page_content",
+  "environment": {
+    "tesseract": "5.3.4",
+    "languages": ["eng", "fra"],
+    "pypdfium2": "5.13.0"
+  },
+  "result": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 300.07,
+    "raster_scale_rotation_cases": "2/2 languages passed; values 1234.24, 24, and 12.50 preserved in the base raster, translated/scaled scan, and quarter-turned scan",
+    "shifted_content_cases": "2/2 languages passed; value 1234.24 preserved; detected x/y translation within 2 pt of the injected +6/+4 pt shift; overbound shift rejected",
+    "french_small_anchor": "numeric identifier crop uses English Tesseract model and positioned hOCR output; this recovered the French form's reversed black label"
+  },
+  "quality_and_tradeoffs": {
+    "parity": "All asserted values, read statuses, schema checks, coordinate evidence, and scan transforms passed on this fixture.",
+    "remaining_pymupdf_use": "Static OCR still uses PyMuPDF to inspect page/image geometry, extract embedded images, and construct canonical OCR pages. Static discovery and specialized static layout still use PyMuPDF too.",
+    "limitations": [
+      "Four focused test cases on one form edition do not establish parity across CRA forms.",
+      "Tesseract confidence is not yet returned in the public result.",
+      "Multi-line free-text OCR remains unmeasured."
+    ]
+  },
+  "next_step": "Replace source-page image inspection/extraction and canonical OCR page construction with PDFium/pypdf or another permissively licensed path; keep these four cases as the regression gate."
+}

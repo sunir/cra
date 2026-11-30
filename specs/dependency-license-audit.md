@@ -222,9 +222,11 @@ tests on representative CRA PDFs, run actual Tesseract OCR integration tests,
 and audit all selected engine binary notices. Generic intake, manifest-based
 ingest, generic runtime, and static-form fill/embedded-text read are migrated
 in the worktree. Static OCR now uses PDFium rendering and Tesseract TSV/crop
-recognition for mapped-page anchors and value reads; its OCR integration passed
-the bilingual raster/scale/rotation T2203 test (2/2) with the same selected
-values. PyMuPDF still opens source pages, identifies/ extracts placed images,
+recognition for mapped-page anchors and value reads. Four bilingual T2203 OCR
+cases passed after migration: raster/scaled/rotated pages and shifted content
+with bounded registration. The same selected values were read; the shifted
+content translation was recovered within 2 pt and an overbound shift was
+rejected. PyMuPDF still opens source pages, identifies/extracts placed images,
 and builds canonical OCR pages. Static discovery and specialized static layout
 also still depend on PyMuPDF; the locked dependency and many test imports
-remain. See [static OCR replacement evidence](evidence/static-ocr-pdfium-tesseract-migration.json).
+remain. See [static OCR replacement evidence](evidence/static-ocr-pdfium-tesseract-transform-regression.json).
