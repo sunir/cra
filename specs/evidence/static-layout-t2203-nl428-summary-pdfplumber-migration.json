@@ -1,0 +1,22 @@
+{
+  "experiment_id": "static-layout-t2203-nl428-summary-pdfplumber-migration-20261130",
+  "project": "cra",
+  "category": "P6",
+  "hypothesis": "The NL428MJ summary extractor can replace PyMuPDF with PDFPlumber while preserving its 15 bilingual field definitions, geometry, labels, and fill/readback behavior.",
+  "implementation": "Ported the page-14 summary extractor to PDFPlumber positioned words, lines, rectangles, and curves with float32 coordinate normalization. Kept the localized row-label, page-heading, border-coverage, and cents-divider checks. Removed the retired PyMuPDF extractor body from static_layout.py.",
+  "comparison": {
+    "english": {"fields": 15, "field_ids_and_descriptions_equal": true, "dividers_equal": true, "max_bbox_drift_points": 0.151092529296875},
+    "french": {"fields": 15, "field_ids_and_descriptions_equal": true, "dividers_equal": true, "max_bbox_drift_points": 0.15106201171875}
+  },
+  "verification": {
+    "localized_rule_test": "2 passed for exact localized NL428 source text and table rules.",
+    "reviewed_fill_readback": "Both English and French ingest/fill/readback checks passed for an amount field and a percentage field; the percentage normalized from 5.5 to 5.50.",
+    "full_catalogue_test": "Both language cases reached the NL428 summary assertions and later failed on a separate 59200 label_bbox comparison: stored [494.103, 79.955, ...] versus the inferred underlined-region y coordinates 79.787/89.787 (0.168 pt difference). This run does not pass the full catalogue test."
+  },
+  "limitations": [
+    "The geometry comparison is against the prior PyMuPDF extractor, not manually annotated ground truth.",
+    "Maximum bbox drift is 0.1511 points; field dimensions remain semantically equivalent in the inspected bilingual fixture, but stricter downstream coordinate tolerances should account for it.",
+    "The full 106-page catalogue test remains red on the unrelated 59200 label-bbox assertion."
+  ],
+  "next_step": "Continue extractor-by-extractor migration and keep the 59200 label-bbox mismatch as a separate backend-parity issue."
+}

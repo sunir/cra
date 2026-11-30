@@ -231,10 +231,13 @@ Static discovery is PyMuPDF-import-free in the working tree, but its
 bilingual raster-cell regression currently differs by 10 English and 2 French
 candidates on the pinned T1CSB-93 scans. Specialized static layout still
 imports PyMuPDF for the remaining extractors.
-T2203 Parts 1 and 2 now use PDFPlumber; each passed two bilingual fill/readback
-roundtrips, with max geometry drift 0.000061 pt and 0.000031 pt respectively.
-See [Part 1 evidence](evidence/static-layout-t2203-part1-pdfplumber-migration.json)
-and [Part 2 evidence](evidence/static-layout-t2203-part2-pdfplumber-migration.json).
+T2203 Parts 1 and 2 and the NL428MJ summary extractor now use PDFPlumber.
+Their bilingual fill/readback roundtrips passed; maximum geometry drift was
+0.000061, 0.000031, and 0.1511 points respectively. The full 106-page catalogue
+test still fails later on a separate 59200 label-bbox comparison. See the
+[Part 1](evidence/static-layout-t2203-part1-pdfplumber-migration.json),
+[Part 2](evidence/static-layout-t2203-part2-pdfplumber-migration.json), and
+[NL428MJ summary](evidence/static-layout-t2203-nl428-summary-pdfplumber-migration.json) evidence.
 Generic intake retains a legacy duck-typed PyMuPDF OCR seam; the locked
 dependency and many test imports remain. See [static discovery migration
 evidence](evidence/static-discovery-pdfium-migration.json).
