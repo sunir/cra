@@ -1,0 +1,29 @@
+{
+  "category": "P6",
+  "experiment": "Migrate Nova Scotia and Ontario provincial bracket tables to PDFPlumber",
+  "fixtures": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "results": {
+    "NS428MJ": {
+      "english_fields": 21,
+      "french_fields": 21,
+      "maximum_bbox_drift_points": 0.0,
+      "field_ids_and_descriptions_match": true
+    },
+    "ON428MJ": {
+      "english_fields": 21,
+      "french_fields": 21,
+      "maximum_bbox_drift_points": 0.0,
+      "field_ids_and_descriptions_match": true
+    },
+    "focused_localized_rule_tests": "4 passed"
+  },
+  "tradeoffs_and_limits": [
+    "Heading and bracket label words are checked without enforcing page-wide order, with vector geometry and positioned line markers used to identify fields. This is weaker than exact phrase-to-row validation.",
+    "The focused tests verify localized source wording with PyMuPDF; replacement-only phrase checks remain open.",
+    "No fill/readback roundtrip was run for these two tax tables.",
+    "Other static-layout extractors still use PyMuPDF; this does not clear the project license gate."
+  ]
+}

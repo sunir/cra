@@ -231,23 +231,47 @@ Static discovery is PyMuPDF-import-free in the working tree, but its
 bilingual raster-cell regression currently differs by 10 English and 2 French
 candidates on the pinned T1CSB-93 scans. Specialized static layout still
 imports PyMuPDF for the remaining extractors.
-T2203 Parts 1 and 2 and the NL428MJ summary extractor now use PDFPlumber.
-Their bilingual fill/readback roundtrips passed; maximum geometry drift was
-0.000061, 0.000031, and 0.1511 points respectively. The NL428MJ progressive-tax
-table also matches all 32 English and 32 French fields with 0.0-point bbox drift
-and exact IDs, descriptions, and dividers; its localized rule test passes 2/2.
-That table migration has no fill/readback evidence yet. The NL428MJ continuation-page extractor now also uses PDFPlumber: all 21 English and 21 French fields match the PyMuPDF baseline with 0.0-point bbox drift and exact IDs/descriptions; the bilingual continuation-page rule assertions pass. It has no fill/readback evidence yet. The NL428MJ low-income page and Schedules NL(S2)MJ and NL(S11)MJ now use PDFPlumber. They match the PyMuPDF baseline for 27, 12, and 19 fields per language respectively, all with 0.0-point bbox drift and exact IDs/descriptions. The focused bilingual catalogue/rule test passes 2/2. Since PDFPlumber interleaves these multi-column pages, their text check validates localized label words without requiring page-wide order, then uses row-marker coordinates and vector geometry to locate fields. This is weaker than phrase-order validation; existing rule-text fixture assertions still use PyMuPDF. Fill/readback tests for these latest pages remain open. The shared worksheet extractor for the NL, PE, and NU jurisdictions now also uses PDFPlumber: 21 fields per language/jurisdiction (126 comparisons) match exactly with 0.0-point bbox drift; 6 focused tests passed, including bilingual PE and NU fill/readback. It checks localized section-title tokens without enforcing phrase order, then uses marker positions and geometry; per-row label association remains less strict than the old exact text check. The Ontario ON428MJ worksheet on page 52 now uses the same adapter: all 21 fields in each language match exactly with 0.0-point bbox drift, and the bilingual fill/readback test passes 2/2. The PE428MJ five-bracket tax table is now ported as well: all 22 English and 22 French fields match with exact bboxes, IDs, and descriptions; its localized rule test passes 2/2. Label validation uses unordered page-token coverage and vector markers; no fill/readback test has been run for this table. The full 106-page catalogue test remains red later at a separate line 59200 label_bbox assertion (0.1679-point y shift). See the
-[Part 1](evidence/static-layout-t2203-part1-pdfplumber-migration.json),
+T2203 Parts 1 and 2 and the NL428MJ summary extractor use PDFPlumber. Their
+bilingual fill/readback roundtrips passed; maximum bbox drift was 0.000061,
+0.000031, and 0.1511 points respectively. The NL428MJ progressive-tax table
+matches 32 fields in each language with 0.0-point bbox drift and exact IDs,
+descriptions, and dividers; its localized rule test passed 2/2. It has no
+fill/readback evidence yet.
+
+The NL428MJ continuation page, low-income page, and Schedules NL(S2)MJ and
+NL(S11)MJ also use PDFPlumber. Each matches its PyMuPDF baseline exactly for
+21, 27, 12, and 19 fields per language, respectively, with 0.0-point bbox
+drift. The focused bilingual localized-source test passed 2/2. These pages
+check localized label vocabulary without imposing page-wide word order, then
+use positioned line markers and vector geometry to locate fields. This is
+weaker than exact phrase-to-row validation; current fixture assertions still
+use PyMuPDF for localized rule wording. No fill/readback tests cover these
+latest page extractors.
+
+The shared NL/PE/NU worksheet extractor matches all 21 fields in each
+jurisdiction and language (126 comparisons total), with 0.0-point bbox drift;
+six focused tests passed, including bilingual PE and NU fill/readback. The
+ON428MJ worksheet on page 52 also matches all 21 fields per language exactly,
+and its bilingual fill/readback test passed 2/2. The PE428MJ, NS428MJ, and
+ON428MJ bracket tables match 22, 21, and 21 fields per language respectively,
+with 0.0-point bbox drift and exact IDs/descriptions. Localized-rule tests
+passed 2/2 for PE and 4/4 combined for NS and ON. These tables use unordered
+label-token validation plus marker/vector geometry; text-to-row association
+is weaker than ordered phrase validation, and they lack fill/readback tests.
+
+The full 106-page catalogue test remains red at a separate line 59200
+label_bbox assertion (0.1679-point y shift). See the [Part 1](evidence/static-layout-t2203-part1-pdfplumber-migration.json),
 [Part 2](evidence/static-layout-t2203-part2-pdfplumber-migration.json),
 [NL428MJ summary](evidence/static-layout-t2203-nl428-summary-pdfplumber-migration.json),
 [NL428MJ tax table](evidence/static-layout-t2203-nl428-tax-table-pdfplumber-migration.json),
-[NL428MJ continuation page](evidence/static-layout-t2203-nl428-second-page-pdfplumber-migration.json),
+[NL428MJ continuation](evidence/static-layout-t2203-nl428-second-page-pdfplumber-migration.json),
 [NL428MJ low-income page](evidence/static-layout-t2203-nl428-third-page-pdfplumber-migration.json),
-[NL(S2)MJ](evidence/static-layout-t2203-nls2mj-pdfplumber-migration.json), and
-[NL(S11)MJ](evidence/static-layout-t2203-nls11mj-pdfplumber-migration.json), and
-[NL/PE/NU worksheet](evidence/static-layout-t2203-nl428-worksheet-page19-pdfplumber-migration.json), and
-[ON428MJ worksheet](evidence/static-layout-t2203-on428mj-worksheet-page52-pdfplumber-migration.json), and
-[PE428MJ tax table](evidence/static-layout-t2203-pe428mj-tax-table-pdfplumber-migration.json).
+[NL(S2)MJ](evidence/static-layout-t2203-nls2mj-pdfplumber-migration.json),
+[NL(S11)MJ](evidence/static-layout-t2203-nls11mj-pdfplumber-migration.json),
+[NL/PE/NU worksheet](evidence/static-layout-t2203-nl428-worksheet-page19-pdfplumber-migration.json),
+[ON428MJ worksheet](evidence/static-layout-t2203-on428mj-worksheet-page52-pdfplumber-migration.json),
+[PE428MJ tax table](evidence/static-layout-t2203-pe428mj-tax-table-pdfplumber-migration.json), and
+[NS/ON tax tables](evidence/static-layout-t2203-ns-on-tax-tables-pdfplumber-migration.json).
 Generic intake retains a legacy duck-typed PyMuPDF OCR seam; the locked
 dependency and many test imports remain. See [static discovery migration
 evidence](evidence/static-discovery-pdfium-migration.json).
