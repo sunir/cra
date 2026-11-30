@@ -406,3 +406,8 @@ bbox drift is 0.151 points. The bilingual package ingest, fill, and readback
 test passed 2/2 alongside the existing dependent-child mapping. The adjacent
 dependent-child table still uses PyMuPDF. See [SK tax-payable migration
 evidence](evidence/static-layout-t2203-sk428-tax-payable-pdfplumber-migration.json).
+The adjacent SK428MJ dependent-child table now also uses PDFPlumber. Its 24
+bilingual field IDs and descriptions match the baseline, and the paired page
+67 package test passed 2/2. The optional SIN remains a text field. Maximum
+bbox drift is 0.328 points in French and 0.151 points in English. See
+[dependent-child migration evidence](evidence/static-layout-t2203-sk428-dependent-children-pdfplumber-migration.json).

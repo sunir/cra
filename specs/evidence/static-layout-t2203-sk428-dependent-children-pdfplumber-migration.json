@@ -1,0 +1,15 @@
+{
+  "experiment": "cra P6",
+  "hypothesis": "The SK428MJ two-row dependent-child table can use PDFPlumber while retaining all text fields and optional SIN behavior.",
+  "result": {
+    "languages": ["en", "fr"],
+    "field_count": 24,
+    "field_ids_exact": true,
+    "descriptions_exact": true,
+    "maximum_bbox_or_label_bbox_drift_points": 0.328,
+    "bilingual_package_ingest_fill_and_readback_tests": "2 passed",
+    "optional_SIN_field_preserved_as_text": true
+  },
+  "tradeoff": "French field geometry differs from the PyMuPDF baseline by up to 0.328 points, compared with 0.151 points for English. Field identities, descriptions, row/column bounds, and optional text semantics are unchanged.",
+  "date": "2026-11-30"
+}

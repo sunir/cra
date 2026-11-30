@@ -57,6 +57,7 @@ from .static_layout_pdfplumber import _extract_t2203_on428_page47_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_on428mj_minimum_tax_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_on428mj_health_premium_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_sk428mj_tax_payable_pdfplumber
+from .static_layout_pdfplumber import _extract_t2203_sk428mj_dependent_children_pdfplumber
 
 
 def extract_t2203_part1_candidates(
@@ -1965,107 +1966,7 @@ def extract_t2203_sk428mj_dependent_children_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
 ) -> list[dict[str, Any]]:
     """Extract the two-row Saskatchewan dependent-child table on PDF page 67."""
-    if language not in {"en", "fr"}:
-        raise ValueError("T2203 SK428MJ dependent-child extraction requires an official language")
-    en = language == "en"
-    title = ("Details of dependent children born in 2007 or later" if en else
-             "Détails sur les enfants à votre charge nés en 2007 ou après")
-    labels = {
-        "name": (("Child's name" if en else "Nom de l'enfant"), "Child's" if en else "Nom"),
-        "relationship": (("Relationship to you" if en else "Lien de parenté avec vous"), "Relationship" if en else "Lien"),
-        "year": (("Year" if en else "Année"), "Year" if en else "Année"),
-        "month": (("Month" if en else "Mois"), "Month" if en else "Mois"),
-        "day": (("Day" if en else "Jour"), "Day" if en else "Jour"),
-        "sin": (("Social insurance number" if en else "Numéro d'assurance sociale"), "insurance" if en else "assurance"),
-    }
-    xs = ([30., 231., 342., 387., 432., 465., 582.] if en else
-          [30., 219., 333., 381., 423., 456., 582.])
-    row_edges = ([360., 372., 384.] if en else [405., 417., 429.])
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as doc:
-        if len(doc) <= 66:
-            raise ValueError("T2203 SK428MJ dependent-child page 67 is missing")
-        page = doc[66]
-        text = " ".join(page.get_text("text").split())
-        if title not in text or any(label.casefold() not in text.casefold()
-                                    for label, _ in labels.values()):
-            raise ValueError("T2203 SK428MJ localized dependent-child labels are incomplete")
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "l":
-                    a, b = item[1:3]
-                    if abs(a.y - b.y) < .1:
-                        horizontal.append((float(a.y), min(float(a.x), float(b.x)), max(float(a.x), float(b.x))))
-                    elif abs(a.x - b.x) < .1:
-                        vertical.append((float(a.x), min(float(a.y), float(b.y)), max(float(a.y), float(b.y))))
-                elif item[0] == "re":
-                    r = item[1]
-                    horizontal.extend(((float(r.y0), float(r.x0), float(r.x1)),
-                                       (float(r.y1), float(r.x0), float(r.x1))))
-                    vertical.extend(((float(r.x0), float(r.y0), float(r.y1)),
-                                     (float(r.x1), float(r.y0), float(r.y1))))
-
-        def covered(spans, target, lo, hi):
-            relevant = sorted((a, b) for pos, a, b in spans
-                              if abs(pos - target) < .35 and b >= lo - .6 and a <= hi + .6)
-            end = lo
-            for a, b in relevant:
-                if a > end + .8:
-                    break
-                end = max(end, b)
-            return end >= hi - .8
-
-        words = page.get_text("words")
-        anchors = {}
-        for col, (header, needle) in enumerate(labels.values()):
-            lo, hi = xs[col], xs[col + 1]
-            matches = [w for w in words if needle.casefold() in w[4].casefold()
-                       and w[1] < row_edges[0] - 5
-                       and lo - 1 <= (w[0] + w[2]) / 2 <= hi + 1]
-            if len(matches) != 1:
-                raise ValueError(f"T2203 SK428MJ child-table {header} anchor is not unique")
-            anchors[list(labels)[col]] = list(map(float, matches[0][:4]))
-        for edge in row_edges:
-            if not covered(horizontal, edge, xs[0], xs[-1]):
-                raise ValueError("T2203 SK428MJ dependent-child row boundary is incomplete")
-        for x in xs:
-            if not covered(vertical, x, row_edges[0], row_edges[-1]):
-                raise ValueError("T2203 SK428MJ dependent-child column boundary is incomplete")
-        localized = {
-            "name": "child's name" if en else "nom de l'enfant",
-            "relationship": "relationship to you" if en else "lien de parenté avec vous",
-            "year": "date of birth, year" if en else "date de naissance, année",
-            "month": "date of birth, month" if en else "date de naissance, mois",
-            "day": "date of birth, day" if en else "date de naissance, jour",
-            "sin": "social insurance number (if available)" if en else "numéro d'assurance sociale (s'il y a lieu)",
-        }
-        out = []
-        for row in range(2):
-            for col, key in enumerate(labels):
-                x0, x1 = xs[col], xs[col + 1]
-                top, bottom = row_edges[row:row + 2]
-                if not covered(horizontal, top, x0, x1) or not covered(horizontal, bottom, x0, x1):
-                    raise ValueError(f"T2203 SK428MJ dependent-child row {row + 1} {key} is not bounded")
-                out.append({
-                    "field_id": f"T2203:{edition_id}:sk428mj:dependent_child:{row + 1}:{key}:0:text",
-                    "identifier_kind": "table_cell", "printed_identifier": None,
-                    "section_id": "SK428MJ-dependent-children", "occurrence": row,
-                    "value_type": "text", "description": f"SK428MJ dependent child {row + 1}: {localized[key]}.",
-                    "page_index": 66, "bbox": [x0 + .7, top + .7, x1 - .7, bottom - .7],
-                    "label_bbox": anchors[key], "coordinate_space": "pymupdf_page_top_left_points",
-                    "extraction_method": "t2203-sk428mj-dependent-children-page67-v1",
-                    "status": "geometry_candidate_review_required",
-                    "evidence": {"form_section": "SK428MJ Saskatchewan tax payable",
-                                 "table_title": title, "table_row": row + 1,
-                                 "table_column": key, "localized_column_header": labels[key][0],
-                                 "anchor_text": labels[key][1],
-                                 "optional": key == "sin", "preserve_as_text": True,
-                                 "source_page_index": 66},
-                })
-        if len(out) != 12:
-            raise ValueError("T2203 SK428MJ dependent-child table must yield twelve cells")
-        return out
+    return _extract_t2203_sk428mj_dependent_children_pdfplumber(pdf_bytes, edition_id, language)
 
 
 def extract_t2203_sk428mj_dependent_children_rules(
