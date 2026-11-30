@@ -60,6 +60,7 @@ from .static_layout_pdfplumber import _extract_t2203_sk428mj_tax_payable_pdfplum
 from .static_layout_pdfplumber import _extract_t2203_sk428mj_dependent_children_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_sks2mj_page68_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_sks12mj_page70_pdfplumber
+from .static_layout_pdfplumber import _extract_t2203_sk428mj_page71_pdfplumber
 
 
 def extract_t2203_part1_candidates(
@@ -2359,117 +2360,7 @@ def extract_t2203_sk428mj_page71_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
 ) -> list[dict[str, Any]]:
     """Map writable age, spouse, dependant, and infirm-dependant cells on SK428MJ."""
-    if language not in {"en", "fr"}:
-        raise ValueError("T2203 SK428MJ page 71 requires an official language")
-    en = language == "en"
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as doc:
-        if len(doc) <= 70:
-            raise ValueError("T2203 SK428MJ worksheet page 71 is missing")
-        page = doc[70]
-        text = " ".join(page.get_text("text").split())
-        required = (("Worksheet SK428MJ", "Age amount", "Spouse or common-law partner amount",
-                     "Amount for an eligible dependant", "Amount for infirm dependants age 18 or older",
-                     "58080", "58120", "58160", "58200") if en else
-                    ("Feuille de travail SK428MJ", "Montant en raison de l'âge",
-                     "Montant pour époux ou conjoint de fait", "Montant pour une personne à charge admissible",
-                     "personnes à charge âgées de 18 ans ou plus ayant une déficience",
-                     "58080", "58120", "58160", "58200"))
-        if any(part.casefold() not in text.casefold() for part in required):
-            raise ValueError("T2203 SK428MJ page 71 localized worksheet text does not match")
-
-        # Each tuple is section, printed step, occurrence, box, cents divider,
-        # lower rule, and printed step marker. Fixed printed amounts/rates are
-        # deliberately excluded. French rows are measured independently.
-        rows: list[tuple[str, str, int, tuple[float,float,float,float], float, float, float]] = []
-        def add(section, step, occurrence, box, divider, bottom, marker_y):
-            rows.append((section, step, occurrence, box, divider, bottom, marker_y))
-        age = [
-            ("2", (389.75,198.,471.25,210.),453.),
-            ("4", (401.75,222.,471.25,234.),453.),
-            ("6", (500.75,246.,570.25,258.),552.),
-            ("7", (500.75,258.,570.5,282.),552.),
-        ]
-        for step, box, divider in age:
-            dy = -3. if not en else 0.
-            add("58080", step, 0, (box[0],box[1]+dy,box[2],box[3]+dy), divider, box[3]+dy,
-                {"2":205.5,"4":229.5,"6":253.5,"7":277.5}[step] + dy)
-        for section, top in (("58120",330.),("58160",414.)):
-            dy = -3. if not en else 0.
-            for step, box, divider in (
-                ("2",(500.75,top,570.25,top+12),552.),
-                ("3",(500.75,top+12,570.5,top+36),552.),
-            ):
-                add(section,step,0,(box[0],box[1]+dy,box[2],box[3]+dy),divider,box[3]+dy,
-                (top+7.5 if step=="2" else top+31.5)+dy)
-        dep_rows = (("2",525.,549.,544.5),("3",549.,573.,568.5),
-                    ("4",573.,597.,592.5),("5",597.,621.,616.5)) if not en else (
-                    ("2",531.,543.,538.5),("3",543.,564.,559.5),
-                    ("4",564.,585.,580.5),("5",585.,606.,601.5))
-        dep_boxes = [(290.75,372.25,354.),(389.75,471.25,453.),(488.75,570.25,552.)]
-        for occurrence,(x0,x1,divider) in enumerate(dep_boxes):
-            for step, y0, y1, marker_y in dep_rows:
-                add("58200",step,occurrence,(x0+12.,y0,x1,y1),divider,y1,marker_y)
-        total = (488.5,606. if en else 621.,570.5,630. if en else 645.)
-        add("58200","6",0,total,552.,total[3],625.5 if en else 640.5)
-
-        horizontal: list[tuple[float,float,float]] = []
-        vertical: list[tuple[float,float,float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "re":
-                    rect=item[1]
-                    horizontal.extend(((float(rect.y0),float(rect.x0),float(rect.x1)),
-                                       (float(rect.y1),float(rect.x0),float(rect.x1))))
-                    vertical.extend(((float(rect.x0),float(rect.y0),float(rect.y1)),
-                                     (float(rect.x1),float(rect.y0),float(rect.y1))))
-                elif item[0] == "l":
-                    a,b=item[1],item[2]
-                    if abs(a.y-b.y)<.1: horizontal.append((float(a.y),*sorted((float(a.x),float(b.x)))))
-                    elif abs(a.x-b.x)<.1: vertical.append((float(a.x),*sorted((float(a.y),float(b.y)))))
-        words=page.get_text("words")
-        out=[]
-        for section,step,occurrence,box,divider,bottom,marker_y in rows:
-            x0,y0,x1,y1=box
-            matching=sorted((left,right) for y,left,right in horizontal if abs(y-bottom)<.2)
-            covered=x0+.5
-            for left,right in matching:
-                if left<=covered+.2:
-                    covered=max(covered,right)
-            if covered < x1-.5:
-                raise ValueError(f"T2203 SK428MJ {section} step {step} occurrence {occurrence} lower edge is missing")
-            if not any(abs(x-divider)<.2 and a<=y1+.2 and b>=y1-.2 for x,a,b in vertical):
-                # The final result cells have a separate vertical decimal divider.
-                raise ValueError(f"T2203 SK428MJ {section} step {step} decimal divider is missing")
-            marker_x = (477. if section=="58080" and step in {"2","4"} else 576.)
-            marker = [w for w in words if w[4]==step and abs((w[1]+w[3])/2-marker_y)<4
-                      and (w[0]>=marker_x-3 if section != "58200" else abs(w[0]-marker_x)<12)]
-            # Repeated table rows share printed step numbers across columns;
-            # row identity and column occurrence are preserved independently.
-            if not marker and section == "58200":
-                marker = [w for w in words if w[4]==step and abs((w[1]+w[3])/2-marker_y)<4]
-            if not marker:
-                raise ValueError(f"T2203 SK428MJ {section} step {step} printed marker is missing")
-            label=list(map(float,marker[0][:4]))
-            descriptions = {
-                "58080": (f"SK428MJ age amount worksheet step {step}." if en else f"Étape {step} du calcul du montant en raison de l'âge du SK428MJ."),
-                "58120": (f"SK428MJ spouse amount worksheet step {step}." if en else f"Étape {step} du calcul du montant pour époux du SK428MJ."),
-                "58160": (f"SK428MJ eligible dependant worksheet step {step}." if en else f"Étape {step} du calcul du montant pour personne à charge admissible du SK428MJ."),
-                "58200": (f"SK428MJ infirm dependant {occurrence+1}, worksheet step {step}." if en else f"Personne à charge ayant une déficience {occurrence+1}, étape {step}, du SK428MJ."),
-            }
-            out.append({
-                "field_id":f"T2203:{edition_id}:sk428mj-page71:{section}:{step}:{occurrence}:decimal",
-                "identifier_kind":"worksheet_step","printed_identifier":step,"section_id":section,
-                "occurrence":occurrence,"value_type":"decimal","description":descriptions[section],
-                "page_index":70,"bbox":[x0+.5,y0+.5,x1-.5,y1-.5],"label_bbox":label,
-                "coordinate_space":"pymupdf_page_top_left_points","decimal_divider_x":divider,
-                "extraction_method":"t2203-sk428mj-page71-v1","status":"geometry_candidate_review_required",
-                "evidence":{"form_section":section,"worksheet_step":step,"localized_source_text":text,
-                    "cell_bounds":[x0,y0,x1,y1],"decimal_divider_x":divider,"fixed_values_excluded":True,
-                    "occurrence_context":f"dependant_{occurrence+1}" if section=="58200" else None},
-            })
-        if len(out)!=21:
-            raise ValueError(f"T2203 SK428MJ page 71 expected 21 writable values, found {len(out)}")
-        return out
+    return _extract_t2203_sk428mj_page71_pdfplumber(pdf_bytes, edition_id, language)
 
 
 def extract_t2203_sk428mj_page71_rules(

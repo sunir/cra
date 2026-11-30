@@ -420,3 +420,9 @@ The SK(S12)MJ receipt grid and summary cells also moved to PDFPlumber. All
 233 bilingual field IDs and descriptions match the baseline, with maximum
 cell/header bbox drift of 0.151 points. The package tests passed 2/2 after
 filling and reading back all 109 English or 124 French cells. See [receipt grid migration evidence](evidence/static-layout-t2203-sks12mj-receipts-pdfplumber-migration.json).
+The SK428MJ page 71 worksheets now use PDFPlumber for age, spouse,
+eligible-dependant, and infirm-dependant cells. All 42 bilingual field IDs
+and descriptions match the PyMuPDF baseline, with maximum bbox drift of
+0.151 points. Package ingest, fill, and readback passed 2/2; all three
+infirm-dependant occurrences and linked written rules remain. See [page 71
+migration evidence](evidence/static-layout-t2203-sk428-page71-pdfplumber-migration.json).

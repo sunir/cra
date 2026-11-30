@@ -1,0 +1,16 @@
+{
+  "experiment": "cra P6",
+  "hypothesis": "The SK428MJ page 71 age, spouse, eligible-dependant, and infirm-dependant cells can use PDFPlumber without changing bilingual fill mappings or rule links.",
+  "result": {
+    "languages": ["en", "fr"],
+    "field_count": 42,
+    "field_ids_exact": true,
+    "descriptions_exact": true,
+    "maximum_bbox_or_label_bbox_drift_points": 0.151,
+    "bilingual_package_ingest_fill_and_readback_tests": "2 passed",
+    "linked_written_rules": 50,
+    "infirm_dependant_occurrences_preserved": 3
+  },
+  "tradeoff": "No mapping or geometry changes observed; maximum cell/marker bbox drift is 0.151 points. Calculation rules remain written-only.",
+  "date": "2026-11-30"
+}
