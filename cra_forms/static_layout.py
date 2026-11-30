@@ -27,6 +27,7 @@ from .static_layout_pdfplumber import _extract_t2203_nb428_family_income_pdfplum
 from .static_layout_pdfplumber import _extract_t2203_nb428_low_income_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_nb428_tax_payable_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_ns428_family_income_pdfplumber
+from .static_layout_pdfplumber import _extract_t2203_ns428_adjustments_pdfplumber
 
 
 def extract_t2203_part1_candidates(
@@ -9355,91 +9356,7 @@ def extract_t2203_ns428_adjustment_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
 ) -> list[dict[str, Any]]:
     """Map NS428MJ lines 29–33 above its low-income worksheet on page 31."""
-    if language not in {"en", "fr"}:
-        raise ValueError("T2203 NS428MJ adjustment extraction requires an official language")
-    labels = {
-        "en": {
-            "29": "Amount from line 28 of the previous page",
-            "30": "Residents of Nova Scotia only: Provincial foreign tax credit (complete Form T2036)",
-            "31": 'Line 29 minus line 30 (if negative, enter "0")',
-            "32": "Nova Scotia research and development tax credit recapture",
-            "33": "Line 31 plus line 32",
-        },
-        "fr": {
-            "29": "Montant de la ligne 28 de la page précédente",
-            "30": "Résidents de la Nouvelle-Écosse seulement : Crédit provincial pour impôt étranger (remplissez le formulaire T2036)",
-            "31": 'Ligne 29 moins ligne 30 (si négatif, inscrivez « 0 »)',
-            "32": "Récupération du crédit d'impôt de la Nouvelle-Écosse pour la recherche et le développement",
-            "33": "Ligne 31 plus ligne 32",
-        },
-    }[language]
-    rows = {
-        "29": (39., 51., 42.), "30": (51., 75., 66.), "31": (75., 87., 78.),
-        "32": (87., 99., 90.), "33": (99., 111., 102.),
-    }
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as doc:
-        if len(doc) <= 30:
-            raise ValueError("T2203 NS428MJ page 31 is missing")
-        page = doc[30]
-        text = " ".join(page.get_text("text").split())
-        if any(label not in text for label in labels.values()):
-            raise ValueError("T2203 NS428MJ adjustment labels do not match")
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "re":
-                    rect = item[1]
-                    horizontal.extend(((float(rect.y0), float(rect.x0), float(rect.x1)),
-                                       (float(rect.y1), float(rect.x0), float(rect.x1))))
-                    vertical.extend(((float(rect.x0), float(rect.y0), float(rect.y1)),
-                                     (float(rect.x1), float(rect.y0), float(rect.y1))))
-                elif item[0] == "l":
-                    a, b = item[1], item[2]
-                    if abs(a.y-b.y) < .1:
-                        horizontal.append((float(a.y), *sorted((float(a.x), float(b.x)))))
-                    elif abs(a.x-b.x) < .1:
-                        vertical.append((float(a.x), *sorted((float(a.y), float(b.y)))))
-        words = page.get_text("words")
-        candidates = []
-        for line, (top, bottom, marker_y) in rows.items():
-            marker = [w for w in words if w[4] == line and abs(w[0]-576.) < 1.
-                      and abs(w[1]-marker_y) < 1.]
-            if len(marker) != 1:
-                raise ValueError(f"T2203 NS428MJ line {line} marker is not unique")
-            left, right, divider = 488.75, 570.51, 552.
-            x0 = left + (12. if line in {"30", "31", "32", "33"} else 0.)
-            covered = x0
-            for seg_left, seg_right in sorted((l, r) for y, l, r in horizontal
-                    if abs(y-bottom)<.2 and r>=x0-.7 and l<=right+.7):
-                if seg_left > covered+.8:
-                    break
-                covered = max(covered, seg_right)
-            if (covered < right-.7 or not any(
-                abs(x-divider)<.25 and y0-.2<=top and y1+.2>=bottom
-                for x,y0,y1 in vertical
-            )):
-                raise ValueError(f"T2203 NS428MJ line {line} amount-cell geometry is missing")
-            candidates.append({
-                "field_id": f"T2203:{edition_id}:ns428mj:line:{line}:0:decimal",
-                "identifier_kind": "line", "printed_identifier": line,
-                "section_id": "NS428MJ", "occurrence": 0, "value_type": "decimal",
-                "description": labels[line], "page_index": 30,
-                "bbox": [x0+.5, top+.5, right-.5, bottom-.5],
-                "label_bbox": list(map(float, marker[0][:4])),
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": "t2203-ns428mj-adjustments-page31-v1",
-                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                "evidence": {"form_section": "NS428MJ Part 4",
-                             "localized_source_text": labels[line], "printed_line": line,
-                             "cell_x": [x0, right], "cell_rule_y": bottom,
-                             "decimal_divider_x": divider,
-                             "printed_box_number": "52480" if line == "32" else None,
-                             "operator_excluded": line in {"30", "31", "32", "33"}},
-            })
-        if len(candidates) != 5:
-            raise ValueError("T2203 NS428MJ page-31 adjustments must yield five fields")
-        return candidates
+    return _extract_t2203_ns428_adjustments_pdfplumber(pdf_bytes, edition_id, language)
 
 
 def extract_t2203_ns428_adjustment_rules(

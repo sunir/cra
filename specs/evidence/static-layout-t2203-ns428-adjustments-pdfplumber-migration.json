@@ -1,0 +1,28 @@
+{
+  "experiment": "P6",
+  "hypothesis": "PDFPlumber can replace PyMuPDF for the five NS428MJ page 31 adjustment fields without changing bilingual mappings, geometry, rule links, or fill/readback behavior.",
+  "result": {
+    "pdfs": ["T2203 2025 English", "T2203 2025 French"],
+    "fields_per_language": 5,
+    "field_ids_exact": true,
+    "descriptions_exact": true,
+    "maximum_bbox_drift_points": 0.0,
+    "focused_tests": "4 passed, 303 deselected in 111.28 seconds",
+    "coverage": [
+      "bilingual localized rules and written conditions",
+      "foreign tax credit eligibility condition",
+      "full-package SQLite ingest",
+      "bilingual static PDF fill and readback of all five fields"
+    ],
+    "validation_tradeoff": "Localized label presence uses unordered token coverage with exact printed-line positions and vector cell geometry, weaker than ordered phrase-to-row validation. Existing rule/source tests still use PyMuPDF for wording assertions."
+  },
+  "implementation": {
+    "backend": "pdfplumber 0.11.11",
+    "files": [
+      "cra_forms/static_layout.py",
+      "cra_forms/static_layout_pdfplumber.py",
+      "tests/test_t1_t2203_printed_inventory.py"
+    ]
+  },
+  "command": "UV_PROJECT_ENVIRONMENT=/tmp/cra-pdf-audit-311 uv run --project . --locked --extra test pytest -q tests/test_t1_t2203_printed_inventory.py -k 'ns428_adjustments_lines29_to33 or ns428_adjustments_roundtrip_bilingually' --disable-warnings --maxfail=1"
+}

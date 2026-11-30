@@ -489,6 +489,80 @@ def _extract_t2203_ns428_family_income_pdfplumber(
         return found
 
 
+def _extract_t2203_ns428_adjustments_pdfplumber(
+    pdf_bytes: bytes, edition_id: str, language: str,
+) -> list[dict[str, Any]]:
+    """Map Nova Scotia lines 29–33 on page 31."""
+    if language not in {"en", "fr"}:
+        raise ValueError("T2203 NS428MJ adjustment extraction requires an official language")
+    labels = {
+        "en": {
+            "29": "Amount from line 28 of the previous page",
+            "30": "Residents of Nova Scotia only: Provincial foreign tax credit (complete Form T2036)",
+            "31": 'Line 29 minus line 30 (if negative, enter "0")',
+            "32": "Nova Scotia research and development tax credit recapture",
+            "33": "Line 31 plus line 32",
+        },
+        "fr": {
+            "29": "Montant de la ligne 28 de la page précédente",
+            "30": "Résidents de la Nouvelle-Écosse seulement : Crédit provincial pour impôt étranger (remplissez le formulaire T2036)",
+            "31": 'Ligne 29 moins ligne 30 (si négatif, inscrivez « 0 »)',
+            "32": "Récupération du crédit d'impôt de la Nouvelle-Écosse pour la recherche et le développement",
+            "33": "Ligne 31 plus ligne 32",
+        },
+    }[language]
+    rows = {"29":(39.,51.,42.),"30":(51.,75.,66.),"31":(75.,87.,78.),
+            "32":(87.,99.,90.),"33":(99.,111.,102.)}
+    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
+        if len(document.pages)<=30: raise ValueError("T2203 NS428MJ page 31 is missing")
+        page=document.pages[30]
+        words=page.extract_words(x_tolerance=1.5,y_tolerance=3)
+        text=" ".join(word["text"] for word in words)
+        if not _localized_label_tokens_present(list(labels.values()),text):
+            raise ValueError("T2203 NS428MJ adjustment labels do not match")
+        horizontal=[]; vertical=[]
+        def add_segment(x0,top,x1,bottom):
+            if abs(top-bottom)<.1: horizontal.append((float(top),min(float(x0),float(x1)),max(float(x0),float(x1))))
+            elif abs(x0-x1)<.1: vertical.append((float(x0),min(float(top),float(bottom)),max(float(top),float(bottom))))
+        for line in page.lines: add_segment(line["x0"],line["top"],line["x1"],line["bottom"])
+        for rect in page.rects:
+            x0,top,x1,bottom=(rect[key] for key in ("x0","top","x1","bottom"))
+            add_segment(x0,top,x1,top);add_segment(x1,top,x1,bottom)
+            add_segment(x1,bottom,x0,bottom);add_segment(x0,bottom,x0,top)
+        for curve in page.curves:
+            pts=[item[1] for item in curve.get("path",[]) if item[0] in {"m","l"}]
+            for (x0,y0),(x1,y1) in zip(pts,pts[1:]): add_segment(x0,y0,x1,y1)
+        found=[]
+        for line,(top,bottom,marker_y) in rows.items():
+            markers=[word for word in words if word["text"]==line and abs(word["x0"]-576.)<1.
+                     and abs(word["top"]-marker_y)<1.]
+            if len(markers)!=1: raise ValueError(f"T2203 NS428MJ line {line} marker is not unique")
+            left,right,divider=488.75,570.51,552.
+            x0=left+(12. if line in {"30","31","32","33"} else 0.)
+            covered=x0
+            for a,b in sorted((l,r) for y,l,r in horizontal if abs(y-bottom)<.2 and r>=x0-.7 and l<=right+.7):
+                if a>covered+.8: break
+                covered=max(covered,b)
+            if covered<right-.7 or not any(abs(x-divider)<.25 and y0-.2<=top and y1+.2>=bottom for x,y0,y1 in vertical):
+                raise ValueError(f"T2203 NS428MJ line {line} amount-cell geometry is missing")
+            found.append({
+                "field_id":f"T2203:{edition_id}:ns428mj:line:{line}:0:decimal",
+                "identifier_kind":"line","printed_identifier":line,"section_id":"NS428MJ",
+                "occurrence":0,"value_type":"decimal","description":labels[line],"page_index":30,
+                "bbox":[x0+.5,top+.5,right-.5,bottom-.5],
+                "label_bbox":[float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
+                "coordinate_space":"pymupdf_page_top_left_points",
+                "extraction_method":"t2203-ns428mj-adjustments-page31-v1",
+                "status":"geometry_candidate_review_required","decimal_divider_x":divider,
+                "evidence":{"form_section":"NS428MJ Part 4","localized_source_text":labels[line],
+                    "printed_line":line,"cell_x":[x0,right],"cell_rule_y":bottom,
+                    "decimal_divider_x":divider,"printed_box_number":"52480" if line=="32" else None,
+                    "operator_excluded":line in {"30","31","32","33"}},
+            })
+        if len(found)!=5: raise ValueError("T2203 NS428MJ page-31 adjustments must yield five fields")
+        return found
+
+
 def _f32(value: float) -> float:
     return struct.unpack("f", struct.pack("f", float(value)))[0]
 
