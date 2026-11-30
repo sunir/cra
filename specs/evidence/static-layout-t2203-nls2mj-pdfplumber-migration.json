@@ -1,0 +1,27 @@
+{
+  "category": "P6",
+  "experiment": "Migrate T2203 Schedule NL(S2)MJ candidate extraction to PDFPlumber",
+  "fixtures": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "results": {
+    "english": {
+      "fields_old": 12,
+      "fields_new": 12,
+      "maximum_bbox_drift_points": 0.0,
+      "field_ids_and_descriptions_match": true
+    },
+    "french": {
+      "fields_old": 12,
+      "fields_new": 12,
+      "maximum_bbox_drift_points": 0.0,
+      "field_ids_and_descriptions_match": true
+    },
+    "focused_bilingual_catalogue_rule_test": "2 passed"
+  },
+  "tradeoffs_and_limits": [
+    "Full-page label-substring validation was removed because PDFPlumber interleaves the multi-column French page. The localized schedule heading, row-marker locations, and cell vector geometry remain checked. The focused rule test verifies localized rule wording with PyMuPDF, so replacement-only text validation is outstanding.",
+    "No fill/readback roundtrip was run for these fields."
+  ]
+}
