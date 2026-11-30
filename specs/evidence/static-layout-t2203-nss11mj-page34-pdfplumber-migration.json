@@ -1,0 +1,27 @@
+{
+  "experiment": "P6",
+  "title": "PDFPlumber migration for T2203 Schedule NS(S11)MJ page 34",
+  "date": "2026-11-30",
+  "pdfs": {
+    "en": "data/sources/t1-t2203/t2203-25e.pdf",
+    "fr": "data/sources/t1-t2203/t2203-25f.pdf"
+  },
+  "baseline": "Committed PyMuPDF extractor from git HEAD",
+  "replacement": "PDFPlumber 0.11.11; vector edges and positioned words",
+  "parity": {
+    "en": {"fields": 21, "ids_and_descriptions_equal": true, "max_bbox_drift_points": 0.0},
+    "fr": {"fields": 21, "ids_and_descriptions_equal": true, "max_bbox_drift_points": 0.0}
+  },
+  "roundtrip": {
+    "command": "UV_PROJECT_ENVIRONMENT=/tmp/cra-pdf-audit-311 uv run --project . --locked --extra test pytest -q tests/test_t1_t2203_printed_inventory.py -k nss11mj_page34_pdfplumber_ingest_fill_readback",
+    "result": "2 passed, 311 deselected in 118.84s",
+    "coverage": "Bilingual full-package SQLite ingest, all 21 fields and 23 rules, fill all 21 mapped values, and embedded-text readback; the two integer month counts round-trip as integers."
+  },
+  "full_catalogue_check": {
+    "result": "Both language cases reached and passed the NS(S11)MJ 21-field/23-rule assertions, then failed later at the known page-59200 label_bbox assertion.",
+    "unrelated_measured_drift_points": 0.16781872558590294,
+    "note": "The existing full-catalogue bbox assertion uses PyMuPDF-era near-exact label geometry. No tolerance change was made in this migration."
+  },
+  "label_validation_tradeoff": "The source guard checks localized title and distinguishing cues as an unordered token set, then binds rows using exact line-marker coordinates and vector cell geometry. This is less strict about phrase order than the former full-text substring check.",
+  "compatibility": "No PyMuPDF code remains in this extractor; the module still imports PyMuPDF for other specialized extractors."
+}

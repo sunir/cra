@@ -205,7 +205,11 @@ redistribution or copying its source into CRA:
    Apache-only distribution without a separate packaging/license review. The
    [Poppler project](https://poppler.freedesktop.org/) and distribution
    manifests (for example [Fedora's Poppler license inventory](https://packages.fedoraproject.org/pkgs/poppler/poppler/))
-   describe the relevant GPL/LGPL components.
+   describe the relevant GPL/LGPL components. Poppler's [upstream README](https://gitlab.freedesktop.org/poppler/poppler/-/blob/master/README.md)
+   explicitly says Poppler is GPL, not LGPL, and says programs calling it must
+   also be GPL. Because `../pdf` invokes these utilities as external processes,
+   Apache redistribution remains uncleared; remove those calls or obtain a
+   qualified review of that process boundary before claiming compatibility.
 
 The practical reuse direction is to depend on or adapt the already-used
 permissive libraries (`pypdf`, `pdfplumber`, `pdfminer.six`, `pypdfium2`, and
@@ -262,6 +266,7 @@ The NS428MJ adjustments on page 31 now use PDFPlumber. All five English and Fren
 The NS428MJ low-income worksheet on page 31 now also uses PDFPlumber. Its 13 English and 13 French fields match the PyMuPDF baseline exactly for IDs, descriptions, and bboxes (0.0-point drift). Four focused tests passed, including rule-link checks and full-package bilingual fill/readback of all 29 mapped fields across the page 31 sections. Labels are checked as unordered page tokens with row markers and vector geometry, weaker than ordered phrase-to-row validation. See [NS428MJ low-income evidence](evidence/static-layout-t2203-ns428-low-income-pdfplumber-migration.json).
 NS428MJ Part 4 on page 32 now uses PDFPlumber. All 18 English and 18 French fields match the PyMuPDF baseline exactly for IDs, descriptions, and bboxes (0.0-point drift). Four focused tests passed, including the full package ingest/fill/readback path in both languages and the line 68 transfer to Part 5. Localized-text presence is checked as unordered tokens together with printed-line markers and cell vectors, weaker than ordered phrase-to-row validation; source wording tests still use PyMuPDF. See [NS428MJ page 32 evidence](evidence/static-layout-t2203-ns428-page32-pdfplumber-migration.json).
 Schedule NS(S2)MJ on page 33 now uses PDFPlumber. Its 15 English and 15 French fields match the PyMuPDF baseline exactly for IDs, descriptions, and bboxes (0.0-point drift). Two focused tests passed, including bilingual full-package ingest, fill/readback, the line 6 calculation, and the line 12 Part 3 transfer. Localized labels are checked as unordered tokens with exact line markers and vector geometry, weaker than phrase-to-row validation. See [NS(S2)MJ evidence](evidence/static-layout-t2203-nss2mj-page33-pdfplumber-migration.json).
+Schedule NS(S11)MJ on page 34 now also uses PDFPlumber. Its 21 English and 21 French fields preserve IDs and descriptions with 0.0-point bbox drift. Two focused tests passed for full-package bilingual SQLite ingest, all 21 fields and 23 written rules, fill, and readback; the two month-count fields remain integers. Localized source validation uses unordered cue tokens plus exact row markers and vector geometry, weaker than phrase-order matching. The broad 106-page catalogue test still stops later on a separate 0.1678-point label-bbox mismatch at line 59200. See [NS(S11)MJ evidence](evidence/static-layout-t2203-nss11mj-page34-pdfplumber-migration.json).
 The complete 106-page catalogue check remains independently red at a separate line 59200 label_bbox
 label_bbox assertion (0.1679-point y shift). See the [Part 1](evidence/static-layout-t2203-part1-pdfplumber-migration.json),
 [Part 2](evidence/static-layout-t2203-part2-pdfplumber-migration.json),

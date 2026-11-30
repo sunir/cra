@@ -2874,3 +2874,132 @@ def _extract_t2203_yt428mj_tax_table_pdfplumber(
         if len(out) != 20:
             raise ValueError("T2203 YT428MJ tax table must yield 20 writable cells")
         return out
+
+
+def _extract_t2203_nss11mj_page34_pdfplumber(
+    pdf_bytes: bytes, edition_id: str, language: str,
+) -> list[dict[str, Any]]:
+    """Map the Nova Scotia tuition and education schedule on PDF page 34."""
+    if language not in {"en", "fr"}:
+        raise ValueError("T2203 NS(S11)MJ extraction requires an official language")
+    labels = {
+        "en": {
+            "title": "Schedule NS(S11)MJ", "1": "Unused tuition and education amounts",
+            "2": "Enter the amount from line 8 of your federal Schedule 11",
+            "3in": "Number of months from line 32010 of your federal Schedule 11",
+            "3": "Education amount for 2025: line 32010 months multiplied by $60",
+            "4in": "Number of months from line 32020 of your federal Schedule 11",
+            "4": "Education amount for 2025: line 32020 months multiplied by $200",
+            "5a": "Add lines 2 to 4", "5b": "Total 2025 tuition and education amounts",
+            "6": "Total available tuition and education amounts: line 1 plus line 5",
+            "7in": "Amount from line 8 of Form NS428MJ in Part 4 of Form T2203",
+            "7": "Student taxable income amount for line 7",
+            "8": "Amount from subtotal (S11)MJ in the NS column in Part 3 of Form T2203",
+            "9": "Line 7 minus line 8", "10": "Unused tuition and education amounts claimed for 2025",
+            "11": "Line 9 minus line 10", "12": "2025 tuition and education amounts you are claiming",
+            "13": "Nova Scotia tuition and education amounts claimed by the student for 2025",
+            "14": "Amount from line 5 above (maximum $5,000)",
+            "15": "Amount from line 12 above",
+            "16": "Unused provincial tuition and education amounts available to transfer",
+            "17": "Nova Scotia tuition and education amounts transferred",
+        },
+        "fr": {
+            "title": "Annexe NS(S11)MJ", "1": "Montants inutilisés des frais de scolarité",
+            "2": "Inscrivez le montant de la ligne 8 de votre annexe 11 fédérale",
+            "3in": "Nombre de mois de la ligne 32010 de votre annexe 11 fédérale",
+            "3": "Montant relatif aux études de 2025 : mois de la ligne 32010 multipliés par 60 $",
+            "4in": "Nombre de mois de la ligne 32020 de votre annexe 11 fédérale",
+            "4": "Montant relatif aux études de 2025 : mois de la ligne 32020 multipliés par 200 $",
+            "5a": "Additionnez les lignes 2 à 4", "5b": "Total des frais de scolarité et du montant relatif aux études pour 2025",
+            "6": "Total disponible des frais de scolarité et du montant relatif aux études : ligne 1 plus ligne 5",
+            "7in": "Montant de la ligne 8 du formulaire NS428MJ de la partie 4 du formulaire T2203",
+            "7": "Montant du revenu imposable de l'étudiant pour la ligne 7",
+            "8": "Montant du total partiel (S11)MJ selon la colonne NS de la partie 3 du formulaire T2203",
+            "9": "Ligne 7 moins ligne 8", "10": "Montants inutilisés des frais de scolarité demandés en 2025",
+            "11": "Ligne 9 moins ligne 10", "12": "Frais de scolarité et montant relatif aux études de 2025 que vous demandez",
+            "13": "Frais de scolarité et montant relatif aux études de la Nouvelle-Écosse demandés par l'étudiant pour 2025",
+            "14": "Montant de la ligne 5 ci-dessus (maximum 5 000 $)",
+            "15": "Montant de la ligne 12 ci-dessus",
+            "16": "Frais de scolarité et montant relatif aux études provinciaux inutilisés disponibles à transférer",
+            "17": "Frais de scolarité et montant relatif aux études de la Nouvelle-Écosse transférés",
+        },
+    }[language]
+    # Printed line, occurrence, type, cell bounds EN / FR, divider, marker x/y,
+    # operator at left, and localized description key.
+    specs = [
+        ("1",0,"decimal",488.75,570.25,207,231,222,243,552,576,221.96,False,"1"),
+        ("2",0,"decimal",389.75,471.25,231,243,243,255,453,477,233.96,False,"2"),
+        ("3",0,"integer",284.75,312.25,291,303,315,327,None,477,293.96,False,"3in"),
+        ("3",1,"decimal",389.75,471.25,291,303,315,327,453,477,293.96,True,"3"),
+        ("4",0,"integer",284.75,312.25,303,315,327,339,None,477,305.96,False,"4in"),
+        ("4",1,"decimal",389.75,471.25,303,315,327,339,453,477,305.96,True,"4"),
+        ("5",0,"decimal",389.75,471.25,315,327,351,363,453,576,317.96,True,"5a"),
+        ("5",1,"decimal",488.75,570.25,315,327,351,363,552,576,317.96,True,"5b"),
+        ("6",0,"decimal",488.75,570.25,327,339,363,375,552,576,329.96,True,"6"),
+        ("7",0,"decimal",230.75,312.25,378,390,411,423,291,477,380.96,False,"7in"),
+        ("7",1,"decimal",389.75,471.25,378,390,411,423,453,477,380.96,False,"7"),
+        ("8",0,"decimal",389.75,471.25,390,402,435,447,453,477,392.96,True,"8"),
+        ("9",0,"decimal",389.75,471.25,402,414,447,459,453,477,404.96,True,"9"),
+        ("10",0,"decimal",488.75,570.25,426,438,480,492,552,576,428.96,True,"10"),
+        ("11",0,"decimal",389.75,471.25,438,450,492,504,453,477,440.96,True,"11"),
+        ("12",0,"decimal",488.75,570.25,450,474,504,528,552,576,464.96,True,"12"),
+        ("13",0,"decimal",488.75,570.50,474,498,528,552,552,576,488.96,True,"13"),
+        ("14",0,"decimal",488.75,570.25,537,549,594,606,552,576,539.96,False,"14"),
+        ("15",0,"decimal",488.75,570.25,549,561,606,618,552,576,551.96,True,"15"),
+        ("16",0,"decimal",488.75,570.25,561,585,618,642,552,576,575.96,True,"16"),
+        ("17",0,"decimal",488.75,570.25,600,624,657,681,552,576,614.96,False,"17"),
+    ]
+    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
+        if len(doc.pages) <= 33:
+            raise ValueError("T2203 NS(S11)MJ page 34 is missing")
+        page = doc.pages[33]
+        words = page.extract_words(x_tolerance=1.5, y_tolerance=3)
+        text = " ".join(word["text"] for word in words)
+        required = [labels["title"], labels["3in"], "58600", "58560",
+                    "30,507" if language == "en" else "30 507",
+                    "8.79%" if language == "en" else "8,79 %"]
+        if not _localized_label_tokens_present(required, text):
+            raise ValueError("T2203 NS(S11)MJ page-34 localized content does not match")
+        horizontal, vertical = [], []
+        for edge in page.edges:
+            x0, x1 = float(edge["x0"]), float(edge["x1"])
+            y0, y1 = float(edge["top"]), float(edge["bottom"])
+            if abs(y0-y1) < .1:
+                horizontal.append((y0, *sorted((x0,x1))))
+            elif abs(x0-x1) < .1:
+                vertical.append((x0, *sorted((y0,y1))))
+        candidates=[]
+        for line,occ,value_type,left,right,et,eb,ft,fb,divider,mx,my,operator,key in specs:
+            top,bottom=(ft,fb) if language=="fr" else (et,eb)
+            if language=="fr" and line=="7" and occ==0:
+                divider=294
+            marker_y=my+(12 if language=="fr" and line in {"1","2"} else
+                        24 if language=="fr" and line in {"3","4"} else
+                        36 if language=="fr" and line in {"5","6"} else
+                        33 if language=="fr" and line=="7" else
+                        45 if language=="fr" and line in {"8","9"} else
+                        54 if language=="fr" and line in {"10","11","12","13"} else
+                        57 if language=="fr" and line in {"14","15","16","17"} else 0)
+            marker=[w for w in words if w["text"]==line and abs(w["x0"]-mx)<1 and abs(w["top"]-marker_y)<1.5]
+            if len(marker)!=1:
+                raise ValueError(f"T2203 NS(S11)MJ line {line} marker is not unique")
+            x0=left+(12 if operator else 0)
+            covered=max((r for y,l,r in horizontal if abs(y-bottom)<.3 and l<=right+.8 and r>=x0-.8),default=0)
+            has_divider=(divider is None or any(abs(x-divider)<.4 and y0-.3<=top and y1+.3>=bottom for x,y0,y1 in vertical))
+            if covered<right-.8 or not has_divider:
+                raise ValueError(f"T2203 NS(S11)MJ line {line} occurrence {occ} cell geometry is missing")
+            fid=f"T2203:{edition_id}:nss11mj:line:{line}:{occ}:{value_type}"
+            candidates.append({"field_id":fid,"page_index":33,"identifier_kind":"line",
+                "printed_identifier":line,"occurrence":occ,"value_type":value_type,
+                "description":labels[key],"bbox":[x0+.5,top+.5,right-.5,bottom-.5],
+                "label_bbox":[float(marker[0]["x0"]),float(marker[0]["top"]),float(marker[0]["x1"]),float(marker[0]["bottom"])],
+                "decimal_divider_x":divider,
+                "coordinate_space":"pymupdf_page_top_left_points","extraction_method":"t2203-nss11mj-page34-v1",
+                "status":"geometry_candidate_review_required","evidence":{"form_section":"Schedule NS(S11)MJ",
+                "printed_line":line,"occurrence":occ,"localized_source_text":labels[key],
+                "cell_x":[left,right],"cell_y":[top,bottom],"decimal_divider_x":divider,
+                "fixed_constants":{"3":"$60 per month","4":"$200 per month","7":"$30,507 and 8.79%",
+                    "14":"$5,000 maximum"}.get(line),"operator_excluded":operator}})
+    if len(candidates)!=21:
+        raise ValueError("T2203 NS(S11)MJ page 34 must yield 21 fields")
+    return candidates
