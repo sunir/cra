@@ -452,3 +452,8 @@ All six bilingual field IDs and descriptions are exact; maximum bbox drift is
 0.152 points. The page 75 bilingual package ingest/fill/readback test passed
 2/2 with all 17 written rules per language preserved. See [Alberta carry-forward
 migration evidence](evidence/static-layout-t2203-ab428mj-prior-page-pdfplumber-migration.json).
+The NU428MJ page 100 Part 4 dividend destination now uses PDFPlumber. Both
+bilingual field IDs, descriptions, and writable cell boxes match exactly; the
+label bbox moves by at most 0.152 points. The page 106 package ingest/fill/
+readback test passed 2/2 with its dividend-transfer rule intact. See [Nunavut
+destination migration evidence](evidence/static-layout-t2203-nu428mj-page100-dividend-pdfplumber-migration.json).

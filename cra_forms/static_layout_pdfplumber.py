@@ -165,6 +165,66 @@ def _extract_t2203_three_column_table_pdfplumber(
         return candidates
 
 
+def _extract_t2203_nu428mj_page100_dividend_pdfplumber(
+    pdf_bytes: bytes, edition_id: str, language: str,
+) -> dict[str, Any]:
+    """Map the NU428MJ Part 4 line-13 dividend-credit destination on page 100."""
+    if language not in {"en", "fr"}:
+        raise ValueError("T2203 NU428MJ line 13 requires en or fr")
+    en = language == "en"
+    phrase = ("Residents of Nunavut only: Nunavut dividend tax credit (use Worksheet NU428MJ)" if en else
+              "Résidents du Nunavut seulement : Crédit d'impôt du Nunavut pour dividendes (utilisez la feuille de travail NU428MJ)")
+    part_heading = ("Part 4 – Nunavut Tax (multiple jurisdictions)" if en else
+                    "Partie 4 – Impôt du Nunavut (administrations multiples)")
+    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
+        if len(document.pages) <= 99:
+            raise ValueError("T2203 NU428MJ page 100 is missing")
+        page = document.pages[99]
+        words = page.extract_words(x_tolerance=1.5, y_tolerance=3)
+        text = " ".join(word["text"] for word in words)
+        if any(not _localized_label_tokens_present([label], text) for label in (part_heading, phrase)):
+            raise ValueError("T2203 NU428MJ line-13 localized destination text does not match")
+        horizontal: list[tuple[float, float, float]] = []
+        vertical: list[tuple[float, float, float]] = []
+
+        def add_segment(x0: float, y0: float, x1: float, y1: float) -> None:
+            if abs(y0 - y1) < .1:
+                horizontal.append((float(y0), *sorted((float(x0), float(x1)))))
+            elif abs(x0 - x1) < .1:
+                vertical.append((float(x0), *sorted((float(y0), float(y1)))))
+
+        for line in page.lines:
+            add_segment(line["x0"], line["top"], line["x1"], line["bottom"])
+        for rect in page.rects:
+            x0, y0, x1, y1 = (float(rect[key]) for key in ("x0", "top", "x1", "bottom"))
+            for segment in ((x0, y0, x1, y0), (x1, y0, x1, y1),
+                            (x1, y1, x0, y1), (x0, y1, x0, y0)):
+                add_segment(*segment)
+        for curve in page.curves:
+            points = [(float(x), float(y)) for x, y in curve.get("pts", [])]
+            for (x0, y0), (x1, y1) in zip(points, points[1:]):
+                add_segment(x0, y0, x1, y1)
+        markers = [word for word in words if word["text"] == "13"
+                   and abs(word["x0"] - 468.) < 1.2 and abs(word["top"] - 312.) < 1.2]
+        has_bottom = any(abs(y - 321.) < .3 and left <= 393.0 and right >= 461.5
+                         for y, left, right in horizontal)
+        has_divider = any(abs(x - 444.) < .3 and top <= 297.5 and bottom >= 320.5
+                          for x, top, bottom in vertical)
+        if len(markers) != 1 or not has_bottom or not has_divider:
+            raise ValueError("T2203 NU428MJ line-13 destination geometry is incomplete")
+        return {"field_id": f"T2203:{edition_id}:nu428mj-page100:line:13:0:decimal",
+            "identifier_kind": "line", "printed_identifier": "13", "section_id": "NU428MJ-Part4",
+            "occurrence": 0, "value_type": "decimal", "description": phrase,
+            "page_index": 99, "bbox": [393.25, 297.5, 462., 320.5],
+            "label_bbox": [float(markers[0][key]) for key in ("x0", "top", "x1", "bottom")],
+            "coordinate_space": "pymupdf_page_top_left_points",
+            "extraction_method": "t2203-nu428mj-page100-dividend-v1", "status": "geometry_candidate_review_required",
+            "decimal_divider_x": 444., "evidence": {"worksheet": "NU428MJ Part 4",
+                "localized_source_text": phrase, "printed_identifier": "13",
+                "cell_x": [392.75, 462.5], "cell_y": [297., 321.],
+                "decimal_divider_x": 444., "printed_operators_excluded": True}}
+
+
 def _attach_t2203_territorial_optional_aliases_pdfplumber(
     pdf_bytes: bytes, candidates: list[dict[str, Any]],
 ) -> list[dict[str, Any]]:

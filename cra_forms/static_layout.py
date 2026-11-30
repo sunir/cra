@@ -66,6 +66,7 @@ from .static_layout_pdfplumber import _extract_t2203_sk428mj_page73_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_sks11mj_page69_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_sk428mj_page66_dividend_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_ab428mj_prior_page_pdfplumber
+from .static_layout_pdfplumber import _extract_t2203_nu428mj_page100_dividend_pdfplumber
 
 
 def extract_t2203_part1_candidates(
@@ -8986,37 +8987,7 @@ def extract_t2203_nu428mj_page100_dividend_candidate(
     pdf_bytes: bytes, edition_id: str, language: str,
 ) -> dict[str, Any]:
     """Map the NU428MJ Part 4 line-13 dividend-credit destination (PDF page 100)."""
-    if language not in {"en", "fr"}:
-        raise ValueError("T2203 NU428MJ line 13 requires en or fr")
-    phrase = ("Residents of Nunavut only: Nunavut dividend tax credit (use Worksheet NU428MJ)" if language == "en" else
-              "Résidents du Nunavut seulement : Crédit d'impôt du Nunavut pour dividendes (utilisez la feuille de travail NU428MJ)")
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        page = document[99]
-        text = " ".join(page.get_text("text").split())
-        part_heading = ("Part 4 – Nunavut Tax (multiple jurisdictions)" if language == "en" else
-                        "Partie 4 – Impôt du Nunavut (administrations multiples)")
-        if part_heading not in text or phrase not in text:
-            raise ValueError("T2203 NU428MJ line-13 localized destination text does not match")
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] != "l": continue
-                a, b = item[1:3]
-                if abs(a.y-b.y) < .1: horizontal.append((float(a.y), *sorted((float(a.x), float(b.x)))))
-                elif abs(a.x-b.x) < .1: vertical.append((float(a.x), *sorted((float(a.y), float(b.y)))))
-        markers = [word for word in page.get_text("words") if word[4] == "13" and abs(word[0]-468.) < 1.2 and abs(word[1]-312.) < 1.2]
-        if len(markers) != 1 or not any(abs(y-321.) < .3 and a <= 393.0 and b >= 461.5 for y,a,b in horizontal) or not any(abs(x-444.) < .3 and y0 <= 297.5 and y1 >= 320.5 for x,y0,y1 in vertical):
-            raise ValueError("T2203 NU428MJ line-13 destination geometry is incomplete")
-        return {"field_id": f"T2203:{edition_id}:nu428mj-page100:line:13:0:decimal", "identifier_kind": "line",
-            "printed_identifier": "13", "section_id": "NU428MJ-Part4", "occurrence": 0, "value_type": "decimal",
-            "description": phrase, "page_index": 99, "bbox": [393.25, 297.5, 462., 320.5],
-            "label_bbox": list(map(float, markers[0][:4])), "coordinate_space": "pymupdf_page_top_left_points",
-            "extraction_method": "t2203-nu428mj-page100-dividend-v1", "status": "geometry_candidate_review_required",
-            "decimal_divider_x": 444., "evidence": {"worksheet": "NU428MJ Part 4", "localized_source_text": phrase,
-                "printed_identifier": "13", "cell_x": [392.75, 462.5], "cell_y": [297., 321.],
-                "decimal_divider_x": 444., "printed_operators_excluded": True}}
-
+    return _extract_t2203_nu428mj_page100_dividend_pdfplumber(pdf_bytes, edition_id, language)
 
 def extract_t2203_nu428mj_page106_rules(
     edition_id: str, language: str, candidates: Sequence[Mapping[str, Any]],
