@@ -1,0 +1,16 @@
+{
+  "experiment": "cra P6",
+  "hypothesis": "NT428MJ page 94 political-credit and tax-output rows can move to PDFPlumber without changing bilingual mapping, geometry, or page 99 transfer behavior.",
+  "result": {
+    "languages": ["en", "fr"],
+    "field_count": 6,
+    "field_ids_exact": true,
+    "descriptions_exact": true,
+    "maximum_bbox_or_label_bbox_drift_points": 0.152,
+    "bilingual_page99_package_ingest_fill_and_readback_tests": "2 passed",
+    "linked_credit_and_transfer_targets_preserved": true,
+    "written_rules_per_language": 29
+  },
+  "tradeoff": "No mapping or rule change observed; maximum bbox drift is 0.152 points.",
+  "date": "2026-11-30"
+}

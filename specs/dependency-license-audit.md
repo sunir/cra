@@ -482,3 +482,8 @@ PDFPlumber. All 64 bilingual field IDs and descriptions match the baseline;
 maximum bbox drift is 0.152 points. The package ingest/fill/readback test
 passed 2/2, preserving 33 written rules per language and all 32 filled values.
 See [Alberta page 81 migration evidence](evidence/static-layout-t2203-ab428mj-page81-supplemental-pdfplumber-migration.json).
+The adjacent NT428MJ page 94 political-credit and tax-output rows now use
+PDFPlumber. All six bilingual field IDs and descriptions match, with maximum
+bbox drift of 0.152 points. The page 99 package roundtrip passed 2/2 and kept
+the credit and transfer targets intact. See [NT political-row migration
+evidence](evidence/static-layout-t2203-nt428mj-page94-political-pdfplumber-migration.json).

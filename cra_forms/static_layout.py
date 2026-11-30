@@ -72,6 +72,7 @@ from .static_layout_pdfplumber import _extract_t2203_bc428mj_page83_political_pd
 from .static_layout_pdfplumber import _extract_t2203_nu428mj_page100_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_ab428mj_page80_medical_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_ab428mj_page81_supplemental_pdfplumber
+from .static_layout_pdfplumber import _extract_t2203_nt428mj_page94_political_pdfplumber
 
 
 def extract_t2203_part1_candidates(
@@ -9369,92 +9370,7 @@ def extract_t2203_nt428mj_page94_political_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
 ) -> list[dict[str, Any]]:
     """Map NT428MJ political contribution, credit, and tax-output rows on PDF page 94."""
-    if language not in {"en", "fr"}:
-        raise ValueError("T2203 NT428MJ page-94 extraction requires en or fr")
-    en = language == "en"
-    lines = (
-        [
-            "Northwest Territories political contributions made in 2025",
-            "Northwest Territories political contributions tax credit (use Worksheet NT428MJ) (maximum $500)",
-            'Line 30 minus 32 (if negative, enter "0")',
-            "Enter this amount on line 11 in Part 5 of your Form T2203.",
-        ] if en else [
-            "Contributions politiques des Territoires du Nord-Ouest versées en 2025",
-            "Crédit d'impôt des Territoires du Nord-Ouest pour contributions politiques (utilisez la feuille de travail NT428MJ) (maximum 500 $)",
-            'Ligne 30 moins ligne 32 (si négatif, inscrivez « 0 »)',
-            "Inscrivez ce montant à la ligne 11 de la partie 5 de votre formulaire T2203.",
-        ]
-    )
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        if len(document) <= 93:
-            raise ValueError("T2203 NT428MJ page 94 is missing")
-        page = document[93]
-        text = " ".join(page.get_text("text").split())
-        heading = "Form NT428MJ" if en else "Formulaire NT428MJ"
-        if heading not in text or "62550" not in text or any(line not in text for line in lines):
-            raise ValueError("T2203 NT428MJ page-94 localized political rows do not match")
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "l":
-                    start, end = item[1:3]
-                    if abs(start.y-end.y) < 0.1:
-                        horizontal.append((float(start.y), *sorted((float(start.x), float(end.x)))))
-                    elif abs(start.x-end.x) < 0.1:
-                        vertical.append((float(start.x), *sorted((float(start.y), float(end.y)))))
-                elif item[0] == "re":
-                    rect = item[1]
-                    horizontal.extend(((float(rect.y0), float(rect.x0), float(rect.x1)),
-                                       (float(rect.y1), float(rect.x0), float(rect.x1))))
-                    vertical.extend(((float(rect.x0), float(rect.y0), float(rect.y1)),
-                                     (float(rect.x1), float(rect.y0), float(rect.y1))))
-        # line, value rectangle, divider, row bounds, marker location
-        specs = (
-            ("31", 381.0, 444.0, None, 636.0, 648.0, 468.0, 638.96),
-            ("32", 500.75, 570.50, 552.0, 648.0, 660.0, 576.0, 650.96),
-            ("33", 500.75, 570.50, 552.0, 660.0, 684.0, 576.0, 674.96),
-        )
-        if not en:
-            specs = (
-                ("31", 381.0, 444.0, None, 657.0, 669.0, 468.0, 659.96),
-                ("32", 500.75, 570.50, 552.0, 669.0, 693.0, 576.0, 683.96),
-                ("33", 500.75, 570.50, 552.0, 693.0, 717.0, 576.0, 707.96),
-            )
-        words = page.get_text("words")
-        fields = []
-        for line, x0, x1, divider, top, bottom, marker_x, marker_y in specs:
-            marker = [word for word in words if word[4] == line and abs(word[0]-marker_x) < 1.2
-                      and abs(word[1]-marker_y) < 1.2]
-            lower = any(abs(y-bottom) < 0.25 and left <= x0 + 0.8 and right >= x1 - 0.8
-                        for y, left, right in horizontal)
-            decimal = (True if divider is None else
-                       any(abs(x-divider) < 0.25 and y0 <= top + 0.8 and y1 >= bottom - 0.8
-                           for x, y0, y1 in vertical))
-            right_edge = (True if line != "31" else
-                          any(abs(x-x1) < 0.25 and y0 <= top + 0.8 and y1 >= bottom - 0.8
-                              for x, y0, y1 in vertical))
-            left_border = line != "33" or any(abs(x-489.0) < 0.25 and y0 <= top + 0.8
-                                                and y1 >= bottom - 0.8 for x, y0, y1 in vertical)
-            if len(marker) != 1 or not lower or not decimal or not right_edge or not left_border:
-                raise ValueError(f"T2203 NT428MJ line {line} political cell geometry is incomplete")
-            fields.append({
-                "field_id": f"T2203:{edition_id}:nt428mj-page94:line:{line}:0:decimal",
-                "identifier_kind": "line", "printed_identifier": line, "occurrence": 0,
-                "section_id": "NT428MJ-political-contributions", "value_type": "decimal",
-                "description": lines[int(line) - 31] + ".", "page_index": 93,
-                "bbox": [x0 + 0.4, top + 0.4, x1 - 0.4, bottom - 0.4],
-                "label_bbox": list(map(float, marker[0][:4])),
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": "t2203-nt428mj-page94-political-v1",
-                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                "evidence": {"form_section": "NT428MJ political contributions and final tax",
-                    "localized_source_text": lines[int(line) - 31], "printed_line": line,
-                    "source_page_index": 93, "cell_x": [x0, x1], "cell_y": [top, bottom],
-                    "decimal_divider_x": divider, "printed_operators_excluded": line in {"32", "33"}},
-            })
-        return fields
-
+    return _extract_t2203_nt428mj_page94_political_pdfplumber(pdf_bytes, edition_id, language)
 
 def extract_t2203_nt428mj_page94_political_rules(
     edition_id: str, language: str, candidates: Sequence[Mapping[str, Any]],
