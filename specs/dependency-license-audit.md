@@ -16,17 +16,17 @@ separately because neither is pinned in those lockfiles.
 ## Finding
 
 `pymupdf==1.28.2` is a direct, required dependency in `pyproject.toml`, and the
-application still imports it from static discovery, specialized static layout,
-and static runtime modules. The project therefore cannot claim that its current
+application still imports it from specialized static layout. The project therefore cannot claim that its current
 runtime dependency set is Apache-2.0-compatible/permissively licensed. PyMuPDF's stated choices
 are AGPLv3 or Artifex commercial licensing; the lockfile does not establish a
 commercial grant. See [PyMuPDF licensing](https://pymupdf.io/licensing) and its
 [PyPI release metadata](https://pypi.org/project/PyMuPDF/1.28.2/).
 
-The remaining code uses PyMuPDF for static form discovery and specialized
-layout heuristics, OCR and rendered-PDF checks, and static-form filling. Merely
-moving it to a test extra or making the import optional would leave these
-supported paths dependent on the incompatible license.
+Specialized static layout still uses PyMuPDF. The static discovery, OCR,
+rendered-page, and fill paths have been migrated in the working tree, but
+layout extraction remains a supported production path and depends on the
+incompatible license. Moving PyMuPDF to a test extra or making its import
+optional would not clear that path.
 
 ## Locked Python dependency inventory
 
@@ -172,8 +172,9 @@ Static-form filling and embedded-text reads are also migrated in the worktree:
 ReportLab+pypdf handles the overlay, while pdfplumber handles label checks,
 value readback, and content-fingerprint identity. Five focused synthetic and
 CRA integration cases passed, including bilingual 5000-R and T2203 roundtrips.
-Static OCR reads still use PyMuPDF. Fill currently rejects rotated, cropped,
-or non-origin-aligned pages because the specialized static discovery geometry
+Static OCR reads now use PDFium and Tesseract; a focused four-case bilingual
+T2203 raster/scaled/rotated/shifted test passed. Fill currently rejects rotated,
+cropped, or non-origin-aligned pages because the specialized static discovery geometry
 is not yet canonical for those layouts. Text readback passed; pixel-level
 render parity and preservation of unusual annotations/resources remain
 unverified. See
@@ -229,8 +230,14 @@ translation was recovered within 2 pt and an overbound shift was rejected.
 Static discovery is PyMuPDF-import-free in the working tree, but its
 bilingual raster-cell regression currently differs by 10 English and 2 French
 candidates on the pinned T1CSB-93 scans. Specialized static layout still
-directly imports PyMuPDF; generic intake retains a legacy duck-typed PyMuPDF
-OCR seam; the locked dependency and many test imports remain. See [static
-discovery migration evidence](evidence/static-discovery-pdfium-migration.json). See [static OCR replacement
+still imports PyMuPDF for the other specialized extractors (T2203 Part 1
+is now routed through a PDFPlumber implementation with 2 bilingual fill/readback
+roundtrips passing and max geometry drift 0.00007 pt); generic intake retains
+a legacy duck-typed PyMuPDF OCR seam; the locked dependency and many test imports remain. See [static
+discovery migration evidence](evidence/static-discovery-pdfium-migration.json).
+Reading the original 1-bit T1CSB images directly measured 116/118 English
+and 72/103 French cells before deskew; the PDFium matrix deskew prototype
+also failed to preserve geometry. See [raw-image raster evidence](evidence/static-discovery-raw-image-raster-test.json)
+and [matrix deskew evidence](evidence/pdfium-matrix-deskew-prototype.json). See [static OCR replacement
 evidence](evidence/static-ocr-pdfium-tesseract-transform-regression.json) and
 [PDFium image canonicalization evidence](evidence/static-runtime-pdfium-image-canonicalization.json).

@@ -1,0 +1,18 @@
+{
+  "experiment_id": "static-layout-t2203-part1-pdfplumber-migration-20261130",
+  "project": "cra",
+  "category": "P6",
+  "hypothesis": "The T2203 Part 1 specialized extractor can use PDFPlumber text and vector data while preserving its bilingual field mapping and writable cell geometry.",
+  "implementation": "Added a PDFPlumber implementation that reads positioned words and page lines/rectangles/curves, normalizes coordinates to float32 to match the existing PyMuPDF layout values, and retains all bilingual row, header, divider, and rule completeness checks. Routed the public Part 1 extractor through it. Adjusted ReportLab static text baseline from 0.2555 to 0.275 font units after the existing strict glyph-in-cell assertion found glyph tops 0.03 pt outside the first mapped row.",
+  "comparison": {
+    "english": {"baseline_cells": 28, "candidate_cells": 28, "max_bbox_drift_points": 0.00006103515625, "divider_matches": true, "rules_equal": true, "labels_equal": true},
+    "french": {"baseline_cells": 28, "candidate_cells": 28, "max_bbox_drift_points": 0.00006103515625, "divider_matches": true, "rules_equal": true, "labels_equal": true}
+  },
+  "integration_test": "2 bilingual T2203 Part 1 ingest/fill/readback/render-geometry roundtrips passed in 109.41 seconds.",
+  "limitations": [
+    "Only the T2203 Part 1 extractor is migrated; cra_forms/static_layout.py still imports PyMuPDF for the other specialized extractors.",
+    "The ReportLab baseline change is a small global adjustment and was verified by these two Part 1 roundtrips; a broader overlay suite remains necessary.",
+    "The cross-engine comparison uses the existing PyMuPDF extractor as baseline rather than independent hand-annotated ground truth."
+  ],
+  "next_step": "Migrate and validate the next bounded specialized extractor group, then rerun the bilingual T2203 inventory incrementally."
+}
