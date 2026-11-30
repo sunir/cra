@@ -1,0 +1,17 @@
+{
+  "experiment_id": "5000r-10100-pymupdf-baseline-20261130",
+  "project": "cra",
+  "category": "P6",
+  "hypothesis": "The 5000-R bilingual crosswalk's ambiguous 10100 identifier was introduced by the PDFPlumber static-discovery migration.",
+  "method": "Loaded the committed PyMuPDF static_discovery.py implementation from HEAD and ran it against the pinned English and French 2025 T1 General PDFs, then counted candidates containing printed identifier 10100.",
+  "result": {
+    "english": {"baseline_candidate_count": 277, "candidates_with_10100": 4},
+    "french": {"baseline_candidate_count": 273, "candidates_with_10100": 4},
+    "interpretation": "The committed PyMuPDF baseline already produces four 10100 occurrences in each language. The 5000-R test's ambiguous crosswalk is not specific evidence of a PDFPlumber regression."
+  },
+  "limitations": [
+    "The comparison establishes identifier occurrence counts, not equivalence of every candidate label or bbox.",
+    "The existing 5000-R test remains failing and needs a separate crosswalk-policy correction or updated expected behavior."
+  ],
+  "next_step": "Keep the static-discovery raster parity issue separate and continue the per-extractor PyMuPDF migration."
+}
