@@ -6500,3 +6500,140 @@ def _extract_t2203_sk428mj_page72_pdfplumber(
         if len(out) != 26:
             raise ValueError(f"T2203 SK428MJ page 72 expected 26 writable values, found {len(out)}")
         return out
+
+
+def _extract_t2203_sk428mj_page73_pdfplumber(
+    pdf_bytes: bytes, edition_id: str, language: str,
+) -> list[dict[str, Any]]:
+    """Map the Saskatchewan medical, dividend, and political worksheets on page 73."""
+    if language not in {"en", "fr"}:
+        raise ValueError("T2203 SK428MJ page 73 requires an official language")
+    en = language == "en"
+    headings = (("Line ME – Allowable amount of medical expenses for self, spouse or common-law partner, and your dependent children born in 2008 or later",
+                 "Line 15 – Saskatchewan dividend tax credit", "Line 35 – Saskatchewan political contribution tax credit") if en else
+                ("Ligne FM – Montant admissible des frais médicaux pour vous-même, votre époux ou conjoint de fait et vos enfants à charge nés en 2008 ou après",
+                 "Ligne 15 – Crédit d'impôt de la Saskatchewan pour dividendes", "Ligne 35 – Crédit d'impôt de la Saskatchewan pour contributions politiques"))
+    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
+        if len(doc.pages) <= 72:
+            raise ValueError("T2203 SK428MJ page 73 is missing")
+        page = doc.pages[72]
+        raw_words=page.extract_words(x_tolerance=1.5,y_tolerance=3)
+        text=" ".join(word["text"] for word in raw_words)
+        if any(not _localized_label_tokens_present([heading],text) for heading in headings):
+            raise ValueError("T2203 SK428MJ page-73 localized headings do not match")
+        horizontal: list[tuple[float, float, float]] = []
+        vertical: list[tuple[float, float, float]] = []
+        words=[(w["x0"],w["top"],w["x1"],w["bottom"],w["text"],0,0,0) for w in raw_words]
+        def add_segment(x0,y0,x1,y1):
+            if abs(y0-y1)<.1: horizontal.append((float(y0),*sorted((float(x0),float(x1)))))
+            elif abs(x0-x1)<.1: vertical.append((float(x0),*sorted((float(y0),float(y1)))))
+        for line_item in page.lines:
+            add_segment(line_item["x0"],line_item["top"],line_item["x1"],line_item["bottom"])
+        for rect in page.rects:
+            x0,y0,x1,y1=(rect[key] for key in ("x0","top","x1","bottom"))
+            add_segment(x0,y0,x1,y0); add_segment(x1,y0,x1,y1)
+            add_segment(x1,y1,x0,y1); add_segment(x0,y1,x0,y0)
+        for curve in page.curves:
+            points=[(float(x),float(y)) for x,y in curve.get("pts",[])]
+            for (x0,y0),(x1,y1) in zip(points,points[1:]): add_segment(x0,y0,x1,y1)
+
+        # section, printed step, occurrence/branch, left/right/divider, top/bottom,
+        # printed marker x/y, identifier kind, branch key.
+        specs: list[tuple[str, str, int, float, float, float, float, float, float, float, str, str]] = []
+        for step, top, bottom, marker_y in (
+            ("1", 69., 81., 72.), ("2", 81., 93., 84.),
+            ("3", 93., 114. if en else 117., 105. if en else 108.),
+        ):
+            specs.append(("ME", step, 0, 500.8, 570.5, 552., top, bottom, 576., marker_y,
+                          "worksheet_step", "medical"))
+        dividend_rows = {
+            "en": {"A": (290.8, 372.5, 354., 153., 165., 378., 156.),
+                   "B": (302.8, 372.5, 354., 165., 177., 378., 168.),
+                   "C": (302.8, 372.5, 354., 177., 189., 378., 180.),
+                   "1": (500.8, 570.5, 552., 165., 177., 576., 168.),
+                   "2": (500.8, 570.5, 552., 177., 189., 576., 180.),
+                   "3": (500.8, 570.5, 552., 189., 210., 576., 201.)},
+            "fr": {"A": (290.8, 372.5, 354., 153., 165., 378., 156.),
+                   "B": (302.8, 372.5, 354., 165., 177., 378., 168.),
+                   "C": (302.8, 372.5, 354., 177., 189., 378., 180.),
+                   "1": (500.8, 570.5, 552., 165., 177., 576., 168.),
+                   "2": (500.8, 570.5, 552., 177., 189., 576., 180.),
+                   "3": (500.8, 570.5, 552., 189., 213., 576., 204.)},
+        }[language]
+        for identifier, (x0, x1, divider, top, bottom, marker_x, marker_y) in dividend_rows.items():
+            specs.append(("DIV", identifier, 0, x0, x1, divider, top, bottom, marker_x, marker_y,
+                          "source_amount" if identifier in {"A", "B"} else "worksheet_step", "dividend"))
+        political_rows = {"en": {"1": (318., 330., 321.), "3": (342., 354., 345.),
+                                 "5": (366., 378., 369.), "7": (390., 414., 405.)},
+                          "fr": {"1": (318., 330., 321.), "3": (342., 354., 345.),
+                                 "5": (366., 378., 369.), "7": (390., 420., 411.)}}[language]
+        political_columns = (("up_to_400", 290.8, 372.5, 354.),
+                             ("over_400_to_750", 389.8, 471.5, 453.),
+                             ("over_750", 488.8, 570.5, 552.))
+        for occurrence, (branch, x0, x1, divider) in enumerate(political_columns):
+            for step, (top, bottom, marker_y) in political_rows.items():
+                write_x = x0 if step == "1" else x0 + 12.
+                specs.append(("POL", step, occurrence, write_x, x1, divider, top, bottom,
+                              576., marker_y, "worksheet_step", branch))
+
+        out: list[dict[str, Any]] = []
+        for section, step, occurrence, x0, x1, divider, top, bottom, marker_x, marker_y, kind, branch in specs:
+            markers = [word for word in words if word[4] == step and abs(word[0] - marker_x) < 1.1
+                       and abs(word[1] - marker_y) < 1.1]
+            if len(markers) != 1:
+                raise ValueError(f"T2203 SK428MJ page 73 {section} step {step} marker is not unique")
+            covered = x0
+            for left, right in sorted((left, right) for y, left, right in horizontal
+                                      if abs(y - bottom) < .2 and right >= x0 - .7 and left <= x1 + .7):
+                if left > covered + .8:
+                    break
+                covered = max(covered, right)
+            if (covered < x1 - .7 or not any(abs(x - divider) < .25 and y0 - .2 <= top
+                                             and y1 + 1.2 >= bottom for x, y0, y1 in vertical)):
+                raise ValueError(f"T2203 SK428MJ page 73 {section} step {step} cell geometry is missing")
+            if section == "ME":
+                section_id = "ME"
+                identifier = step
+                description = {"1": "Medical expenses from line 33099 of your return",
+                               "2": "Allowable medical-expense threshold amount",
+                               "3": "Line 1 minus line 2, to the zero floor"}[step] if en else {
+                               "1": "Frais médicaux selon la ligne 33099 de votre déclaration",
+                               "2": "Montant du seuil des frais médicaux admissibles",
+                               "3": "Ligne 1 moins ligne 2, sans montant négatif"}[step]
+                field_id = f"T2203:{edition_id}:sk428mj-page73:medical:step:{step}:0:decimal"
+            elif section == "DIV":
+                section_id = "SK428MJ-line15"
+                identifier = step
+                description = {"A": "Amount from line 12000 of your return", "B": "Amount from line 12010 of your return",
+                               "C": "Amount A minus amount B", "1": "Dividend credit at 2.519%",
+                               "2": "Dividend credit at 11%", "3": "Line 1 plus line 2"}[step] if en else {
+                               "A": "Montant de la ligne 12000 de votre déclaration", "B": "Montant de la ligne 12010 de votre déclaration",
+                               "C": "Montant A moins montant B", "1": "Crédit d'impôt pour dividendes à 2,519 %",
+                               "2": "Crédit d'impôt pour dividendes à 11 %", "3": "Ligne 1 plus ligne 2"}[step]
+                field_id = f"T2203:{edition_id}:sk428mj-page73:dividend:step:{step}:0:decimal"
+            else:
+                section_id = f"SK428MJ-line35-{branch}"
+                identifier = step
+                description = {"1": "Political contributions from line 63554 of Form SK428MJ",
+                               "3": "Line 1 minus line 2, not below zero",
+                               "5": "Line 3 multiplied by the percentage from line 4",
+                               "7": "Line 5 plus line 6"}[step] if en else {
+                               "1": "Contributions politiques selon la ligne 63554 du formulaire SK428MJ",
+                               "3": "Ligne 1 moins ligne 2, sans montant négatif",
+                               "5": "Ligne 3 multipliée par le pourcentage de la ligne 4",
+                               "7": "Ligne 5 plus ligne 6"}[step]
+                field_id = f"T2203:{edition_id}:sk428mj-page73:political:{branch}:step:{step}:decimal"
+            out.append({"field_id": field_id, "identifier_kind": kind, "printed_identifier": identifier,
+                "section_id": section_id, "occurrence": occurrence, "value_type": "decimal",
+                "description": description, "page_index": 72,
+                "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
+                "label_bbox": list(map(float, markers[0][:4])),
+                "coordinate_space": "pymupdf_page_top_left_points", "decimal_divider_x": divider,
+                "extraction_method": "t2203-sk428mj-page73-v1", "status": "geometry_candidate_review_required",
+                "evidence": {"form_section": headings[0] if section == "ME" else headings[1] if section == "DIV" else headings[2],
+                    "worksheet_step": step, "branch_id": branch if section == "POL" else None,
+                    "cell_bounds": [x0, top, x1, bottom], "decimal_divider_x": divider,
+                    "printed_operators_excluded": True}})
+        if len(out) != 21:
+            raise ValueError(f"T2203 SK428MJ page 73 expected 21 writable fields, found {len(out)}")
+        return out

@@ -431,3 +431,9 @@ PDFPlumber. All 52 bilingual field IDs and descriptions match the baseline,
 with maximum bbox drift of 0.151 points. The package ingest, fill, and
 readback tests passed 2/2, preserving 33 written rules across lines 58400,
 58440, and 58480. See [page 72 migration evidence](evidence/static-layout-t2203-sk428-page72-pdfplumber-migration.json).
+The SK428MJ page 73 medical, dividend, and political worksheet cells now use
+PDFPlumber. All 42 bilingual field IDs and descriptions match the baseline,
+with maximum bbox drift of 0.151 points. The package ingest, fill, and
+readback tests passed 2/2; the three sections and 28 written rules per
+language remain. The separate page 66 dividend destination is not part of
+this migration. See [page 73 migration evidence](evidence/static-layout-t2203-sk428-page73-pdfplumber-migration.json).

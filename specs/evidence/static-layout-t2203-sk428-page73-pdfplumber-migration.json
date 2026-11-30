@@ -1,0 +1,16 @@
+{
+  "experiment": "cra P6",
+  "hypothesis": "The SK428MJ page 73 medical, dividend, and political worksheet fields can use PDFPlumber while preserving bilingual field identities, rules, and package fill behavior.",
+  "result": {
+    "languages": ["en", "fr"],
+    "field_count": 42,
+    "field_ids_exact": true,
+    "descriptions_exact": true,
+    "maximum_bbox_or_label_bbox_drift_points": 0.151,
+    "bilingual_package_ingest_fill_and_readback_tests": "2 passed",
+    "linked_written_rules": 56,
+    "sections": ["ME", "SK428MJ-line15", "SK428MJ-line35"]
+  },
+  "tradeoff": "No mapping or geometry changes observed; maximum box drift is 0.151 points. The neighboring page 66 dividend destination is outside this extractor and remains a separate migration item.",
+  "date": "2026-11-30"
+}
