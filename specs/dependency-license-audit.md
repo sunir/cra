@@ -390,3 +390,8 @@ The ON428MJ page 47 Ontario surtax grid now uses PDFPlumber. Its 34 bilingual
 field IDs and descriptions match the prior extractor, with maximum cell or
 label bbox drift of 0.151 points. The existing bilingual rule and geometry
 tests passed 2/2. See [page 47 migration evidence](evidence/static-layout-t2203-on428-page47-pdfplumber-migration.json).
+The ON428MJ line 45 minimum-tax worksheet now uses PDFPlumber. Across both
+languages, all 36 field IDs and descriptions match the PyMuPDF baseline; bbox
+drift is at most 0.151 points. The bilingual package ingest, fill, and
+readback tests passed 2/2, covering its linked written rules. See [minimum-tax
+migration evidence](evidence/static-layout-t2203-on428-minimum-tax-pdfplumber-migration.json).

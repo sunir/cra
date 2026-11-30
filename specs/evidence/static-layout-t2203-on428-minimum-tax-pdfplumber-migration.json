@@ -1,0 +1,15 @@
+{
+  "experiment": "cra P6",
+  "hypothesis": "The ON428MJ line 45 minimum-tax worksheet can be read with PDFPlumber while preserving its bilingual 18-cell layout and package fill behavior.",
+  "result": {
+    "languages": ["en", "fr"],
+    "field_count": 36,
+    "field_ids_exact": true,
+    "descriptions_exact": true,
+    "maximum_bbox_or_label_bbox_drift_points": 0.151,
+    "bilingual_package_ingest_fill_and_readback_tests": "2 passed",
+    "linked_written_rules": 42
+  },
+  "tradeoff": "No mapped-field changes observed; maximum cell or marker bbox drift is 0.151 points. Calculation logic remains written-only and is not executed.",
+  "date": "2026-11-30"
+}
