@@ -364,3 +364,8 @@ baseline; maximum cell/label bbox drift is 0.221 points. The focused
 downstream tests passed 6/6, including package fill and PDF text readback.
 See [central S11 subtotal migration
 evidence](evidence/static-layout-t2203-central-s11-subtotals-pdfplumber-migration.json).
+The western Part 3 grid's two subtotal rows now use PDFPlumber too. Across
+English and French, all 12 field IDs, descriptions, and rules match the
+PyMuPDF baseline; maximum cell/label bbox drift is 0.151 points. The bilingual
+package fill and PDF readback test passed 2/2. See [western subtotal migration
+evidence](evidence/static-layout-t2203-western-subtotals-pdfplumber-migration.json).

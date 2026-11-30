@@ -1,0 +1,16 @@
+{
+  "experiment": "cra P6",
+  "hypothesis": "The T2203 western Part 3 subtotal extractor can use PDFPlumber while preserving the six mapped outputs, six linked written rules, bilingual behavior, and fill destinations.",
+  "result": {
+    "languages": ["en", "fr"],
+    "field_count": 12,
+    "rule_count": 12,
+    "field_ids_exact": true,
+    "descriptions_exact": true,
+    "rules_exact": true,
+    "maximum_bbox_or_label_bbox_drift_points": 0.151,
+    "bilingual_package_fill_and_pdf_readback_tests": "2 passed"
+  },
+  "tradeoff": "Cell and label boxes differ from the PyMuPDF baseline by at most 0.151 points; mapped IDs, descriptions, calculation rules, and fill/readback results are unchanged.",
+  "date": "2026-11-30"
+}

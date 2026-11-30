@@ -1009,6 +1009,195 @@ def _extract_t2203_central_s11mj_subtotals_pdfplumber(
         return fields, rules
 
 
+def _extract_t2203_western_subtotals_pdfplumber(
+    pdf_bytes: bytes,
+    edition_id: str,
+    language: str,
+    preceding_candidates: Sequence[Mapping[str, Any]],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Map both printed western-grid subtotal outputs and their written directions."""
+    if language not in {"en", "fr"}:
+        raise ValueError("T2203 western subtotal extraction requires an official language")
+    columns = (
+        (4, "SK", "Saskatchewan", 326.75, 396.5, 378.0),
+        (5, "AB", "Alberta", 422.75, 492.5, 474.0),
+        (6, "BC", "British Columbia" if language == "en" else "Colombie-Britannique",
+         518.75, 588.5, 570.0),
+    )
+    s11_label = "Subtotal (S11)MJ" if language == "en" else "Total partiel (S11)MJ"
+    final_label = "Subtotal" if language == "en" else "Total partiel"
+    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
+        if len(document.pages) < 9:
+            raise ValueError("T2203 western Part 3 worksheet page is missing")
+        page = document.pages[8]
+        words = page.extract_words(x_tolerance=1.5, y_tolerance=3)
+        horizontal: list[tuple[float, float, float]] = []
+        vertical: list[tuple[float, float, float]] = []
+
+        def add_segment(x0: float, top: float, x1: float, bottom: float) -> None:
+            if abs(top - bottom) < 0.1:
+                horizontal.append((float(top), *sorted((float(x0), float(x1)))))
+            elif abs(x0 - x1) < 0.1:
+                vertical.append((float(x0), *sorted((float(top), float(bottom)))))
+
+        for line in page.lines:
+            add_segment(line["x0"], line["top"], line["x1"], line["bottom"])
+        for rect in page.rects:
+            x0, top, x1, bottom = (rect[key] for key in ("x0", "top", "x1", "bottom"))
+            add_segment(x0, top, x1, top)
+            add_segment(x1, top, x1, bottom)
+            add_segment(x1, bottom, x0, bottom)
+            add_segment(x0, bottom, x0, top)
+        for curve in page.curves:
+            points = [(float(x), float(y)) for x, y in curve.get("pts", [])]
+            for (x0, y0), (x1, y1) in zip(points, points[1:]):
+                add_segment(x0, y0, x1, y1)
+
+        candidates: list[dict[str, Any]] = []
+        rules: list[dict[str, Any]] = []
+        first_subtotal_bottom: float | None = None
+        column_by_jurisdiction = {column[1]: column[0] for column in columns}
+        equals = [word for word in words if word["text"] == "=" and word["x0"] > 320 and word["top"] > 470]
+        if len(equals) != 6:
+            raise ValueError("T2203 western grid does not have exactly six subtotal output markers")
+
+        for row_index, label in enumerate((s11_label, final_label)):
+            if row_index == 0:
+                pattern = r"\s*".join(re.escape(part) for part in label.split())
+            else:
+                pattern = r"\b" + re.escape(final_label) + r"\b"
+            phrase_rects = [[float(match[key]) for key in ("x0", "top", "x1", "bottom")]
+                           for match in page.search(pattern, regex=True, case=False, return_chars=False)]
+            if row_index == 0:
+                if len(phrase_rects) != 1:
+                    raise ValueError("T2203 western S11 subtotal label is not unique")
+            else:
+                if not phrase_rects:
+                    raise ValueError("T2203 western final subtotal label is missing")
+                phrase_rects = [max(phrase_rects, key=lambda rect: rect[1])]
+            centers = []
+            for word in equals:
+                center_y = (word["top"] + word["bottom"]) / 2
+                if any(abs(rect[1] + rect[3] - 2 * center_y) < 2.0 for rect in phrase_rects):
+                    centers.append(center_y)
+            if len(centers) != 3:
+                raise ValueError(f"T2203 western subtotal label {label!r} does not align with three outputs")
+            row_center = sum(centers) / len(centers)
+            row_equals = [word for word in equals
+                          if abs((word["top"] + word["bottom"]) / 2 - row_center) < 1.0]
+            if len(row_equals) != 3:
+                raise ValueError(f"T2203 western subtotal row {label!r} is not unique")
+
+            row_candidates: dict[str, dict[str, Any]] = {}
+            row_bounds: tuple[float, float] | None = None
+            localized_output_text = " ".join(label.split())
+            for column, jurisdiction_code, jurisdiction, col_left, col_right, divider in columns:
+                equals_word = [word for word in row_equals
+                               if col_left <= word["x0"] < col_left + 14]
+                if len(equals_word) != 1:
+                    raise ValueError(f"T2203 western subtotal {label!r} lacks one equals marker for {jurisdiction_code}")
+                equals_item = equals_word[0]
+                equals_bbox = [float(equals_item[key]) for key in ("x0", "top", "x1", "bottom")]
+                equals_center = (equals_item["top"] + equals_item["bottom"]) / 2
+                divider_spans = {(round(x, 2), round(y0, 2), round(y1, 2)) for x, y0, y1 in vertical
+                                 if abs(x - divider) < 1.0 and y0 - .6 <= equals_center <= y1 + .6}
+                if len(divider_spans) != 1:
+                    raise ValueError(f"T2203 western subtotal {label!r} lacks a unique cents divider for {jurisdiction_code}")
+                cell_left, cell_right = col_left + 12.0, col_right
+                row_rules = sorted({round(y, 2) for y, x0, x1 in horizontal
+                                    if x0 <= cell_left + .5 and x1 >= cell_right - .5})
+                above = [y for y in row_rules if y < equals_center]
+                below = [y for y in row_rules if y > equals_center]
+                if not above or not below:
+                    raise ValueError(f"T2203 western subtotal {label!r} lacks complete cell rules for {jurisdiction_code}")
+                top, bottom = max(above), min(below)
+                if equals_center - top > 20 or bottom - equals_center > 20:
+                    raise ValueError(f"T2203 western subtotal {label!r} has distant cell rules for {jurisdiction_code}")
+                label_rects = [rect for rect in phrase_rects if abs((rect[1] + rect[3]) / 2 - equals_center) < 1.0]
+                if len(label_rects) != 1:
+                    raise ValueError(f"T2203 western subtotal label {label!r} is ambiguous for {jurisdiction_code}")
+                label_bbox = label_rects[0]
+                row_words = [word for word in words if word["x0"] >= 24 and word["x1"] <= 326
+                             and word["top"] >= top and word["bottom"] <= bottom]
+                label_region = " ".join(word["text"] for word in row_words)
+                if not _localized_label_tokens_present([label], label_region):
+                    raise ValueError(f"T2203 western subtotal label {label!r} is not verified")
+                field_suffix = "subtotal_s11mj" if row_index == 0 else "subtotal_final"
+                field_id = f"T2203:{edition_id}:worksheet_result:{field_suffix}.{column}:0:decimal"
+                candidate = {
+                    "field_id": field_id, "identifier_kind": "worksheet_result",
+                    "printed_identifier": label, "occurrence": 0, "value_type": "decimal",
+                    "description": (f"Part 3, {localized_output_text}: amount subtotal for {jurisdiction} ({jurisdiction_code})."
+                                    if language == "en" else
+                                    f"Partie 3, {localized_output_text} : montant partiel pour {jurisdiction} ({jurisdiction_code})."),
+                    "page_index": 8, "bbox": [cell_left + .5, top + .5, cell_right - .5, bottom - .5],
+                    "label_bbox": label_bbox, "coordinate_space": "pymupdf_page_top_left_points",
+                    "extraction_method": "t2203-part3-western-subtotal-v1",
+                    "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+                    "evidence": {"localized_output_label": label_region,
+                        "localized_output_label_bbox": label_bbox, "equals_marker_bbox": equals_bbox,
+                        "jurisdiction_code": jurisdiction_code, "jurisdiction": jurisdiction,
+                        "row_top_rule_y": top, "row_bottom_rule_y": bottom,
+                        "cell_border_x": [cell_left, cell_right], "decimal_divider_x": divider,
+                        "source_page_index": 8},
+                }
+                candidates.append(candidate)
+                row_candidates[jurisdiction_code] = candidate
+                if row_bounds is None:
+                    row_bounds = (top, bottom)
+
+            assert row_bounds is not None
+            if row_index == 0:
+                first_subtotal_bottom = row_bounds[1]
+            for _, jurisdiction_code, _, _, _, _ in columns:
+                output_field = row_candidates[jurisdiction_code]["field_id"]
+                output_top = row_candidates[jurisdiction_code]["bbox"][1]
+                if row_index == 0:
+                    input_candidates = [candidate for candidate in preceding_candidates
+                        if candidate.get("page_index") == 8 and candidate.get("value_type") == "decimal"
+                        and candidate.get("evidence", {}).get("jurisdiction_code") == jurisdiction_code
+                        and candidate["bbox"][3] <= output_top + .6]
+                    rule_suffix = f"subtotal-s11mj-{jurisdiction_code.lower()}"
+                    rule_text = ("Add the amount fields above to calculate Subtotal (S11)MJ." if language == "en"
+                                 else "Additionnez les montants ci-dessus pour calculer le total partiel (S11)MJ.")
+                    input_ids = [candidate["field_id"] for candidate in input_candidates]
+                    plus_top = min((candidate["bbox"][1] for candidate in input_candidates), default=output_top)
+                else:
+                    if first_subtotal_bottom is None:
+                        raise ValueError("T2203 western final subtotal has no preceding subtotal")
+                    first_id = f"T2203:{edition_id}:worksheet_result:subtotal_s11mj.{column_by_jurisdiction[jurisdiction_code]}:0:decimal"
+                    input_candidates = [candidate for candidate in preceding_candidates
+                        if candidate.get("page_index") == 8 and candidate.get("value_type") == "decimal"
+                        and candidate.get("evidence", {}).get("jurisdiction_code") == jurisdiction_code
+                        and candidate["bbox"][1] >= first_subtotal_bottom - .6
+                        and candidate["bbox"][3] <= output_top + .6]
+                    input_ids = [first_id, *[candidate["field_id"] for candidate in input_candidates]]
+                    rule_suffix = f"subtotal-final-{jurisdiction_code.lower()}"
+                    rule_text = ("Add the preceding subtotal and the following amounts to calculate the final subtotal."
+                                 if language == "en" else
+                                 "Additionnez le total partiel précédent et les montants suivants pour calculer le total partiel final.")
+                    plus_top = min((candidate["bbox"][1] for candidate in input_candidates), default=output_top)
+                plus_left, plus_right = {"SK": (320, 340), "AB": (416, 436), "BC": (512, 532)}[jurisdiction_code]
+                plus_sign_bboxes = [[float(word[key]) for key in ("x0", "top", "x1", "bottom")] for word in words
+                    if word["text"] == "+" and plus_left < word["x0"] < plus_right
+                    and word["top"] >= plus_top - .6 and word["bottom"] <= output_top + .6]
+                if not input_ids or (row_index == 1 and len(input_ids) < 2):
+                    raise ValueError(f"T2203 western subtotal {label!r} has no evidenced inputs for {jurisdiction_code}")
+                rules.append({
+                    "rule_id": f"T2203:{edition_id}:part3:western-{rule_suffix}",
+                    "rule_kind": "calculation", "rule_text": rule_text, "logic_status": "written_only",
+                    "extraction_method": "t2203-part3-western-subtotal-v1", "source_page_index": 8,
+                    "input_field_ids": input_ids, "output_field_ids": [output_field],
+                    "evidence": {"localized_output_label": label,
+                        "equals_marker_bbox": row_candidates[jurisdiction_code]["evidence"]["equals_marker_bbox"],
+                        "printed_plus_sign_bboxes": plus_sign_bboxes, "input_field_ids": input_ids,
+                        "interpretation": "layout-based written-only subtotal; arithmetic is not executed"},
+                })
+        if len(candidates) != 6 or len(rules) != 6:
+            raise ValueError("T2203 western subtotal extraction did not produce six outputs and rules")
+        return candidates, rules
+
+
 def _extract_t2203_nb428_family_income_pdfplumber(
     pdf_bytes: bytes, edition_id: str, language: str,
 ) -> list[dict[str, Any]]:
