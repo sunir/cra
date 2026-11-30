@@ -437,3 +437,8 @@ with maximum bbox drift of 0.151 points. The package ingest, fill, and
 readback tests passed 2/2; the three sections and 28 written rules per
 language remain. The separate page 66 dividend destination is not part of
 this migration. See [page 73 migration evidence](evidence/static-layout-t2203-sk428-page73-pdfplumber-migration.json).
+The SK(S11)MJ tuition worksheet on page 69 also now uses PDFPlumber. All 12
+bilingual field IDs and descriptions match the PyMuPDF baseline; maximum
+field or label bbox drift is 0.152 points. The bilingual package ingest,
+fill, and readback tests passed 2/2, retaining all 11 written rules in each
+language. See [page 69 migration evidence](evidence/static-layout-t2203-sks11mj-page69-pdfplumber-migration.json).

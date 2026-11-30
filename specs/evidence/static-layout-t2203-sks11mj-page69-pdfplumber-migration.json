@@ -1,0 +1,15 @@
+{
+  "experiment": "cra P6",
+  "hypothesis": "The SK(S11)MJ page 69 tuition worksheet extractor can move from PyMuPDF to PDFPlumber without changing bilingual fields, rules, or fill behavior.",
+  "result": {
+    "languages": ["en", "fr"],
+    "field_count": 12,
+    "field_ids_exact": true,
+    "descriptions_exact": true,
+    "maximum_bbox_or_label_bbox_drift_points": 0.152,
+    "bilingual_package_ingest_fill_and_readback_tests": "2 passed",
+    "written_rules_per_language": 11
+  },
+  "tradeoff": "No field mapping or rule change observed. Maximum box drift is 0.152 points.",
+  "date": "2026-11-30"
+}
