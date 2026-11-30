@@ -390,6 +390,105 @@ def _extract_t2203_nb428_tax_payable_pdfplumber(
         return found
 
 
+def _extract_t2203_ns428_family_income_pdfplumber(
+    pdf_bytes: bytes, edition_id: str, language: str,
+) -> list[dict[str, Any]]:
+    """Map Nova Scotia's two-column adjusted-family-income worksheet."""
+    if language not in {"en", "fr"}:
+        raise ValueError("T2203 NS428MJ family-income extraction requires an official language")
+    labels = {
+        "en": {
+            "heading": "Adjusted family income calculation for the Nova Scotia low-income tax reduction",
+            "34": 'Net income from line 23600 of the return (or the amount you would have entered if the instructions on line 23600 said "if negative, show in brackets")',
+            "35": "Total of the universal child care benefit (UCCB) repayment (line 21300 of the return) and the registered disability savings plan (RDSP) income repayment (included on line 23200 of the return)",
+            "36": "Line 34 plus line 35", "37": "Total of the UCCB income (line 11700 of the return) and the RDSP income (line 12500 of the return)",
+            "38": 'Line 36 minus line 37 (if negative, enter "0")',
+            "39": "Add the amounts from line 38 of columns 1 and 2, if any. Enter this amount on line 47 below.",
+        },
+        "fr": {
+            "heading": "Calcul du revenu familial rajusté pour la réduction d'impôt de la Nouvelle-Écosse pour les personnes à faible revenu",
+            "34": 'Revenu net de la ligne 23600 de la déclaration (ou le montant que vous auriez inscrit si les instructions à la ligne 23600 avaient été « si négatif, indiquez le montant entre parenthèses »)',
+            "35": "Total du remboursement de la prestation universelle pour la garde d'enfants (PUGE) (ligne 21300 de la déclaration) et du remboursement d'un régime enregistré d'épargne-invalidité (REEI) (inclus à la ligne 23200 de la déclaration)",
+            "36": "Ligne 34 plus ligne 35", "37": "Total du revenu de la PUGE (ligne 11700 de la déclaration) et du REEI (ligne 12500 de la déclaration)",
+            "38": 'Ligne 36 moins ligne 37 (si négatif, inscrivez « 0 »)',
+            "39": "Additionnez les montants de la ligne 38 des colonnes 1 et 2, s'il y a lieu. Inscrivez ce montant à la ligne 47 ci-dessous.",
+        },
+    }[language]
+    row_geometry = {
+        "34": ((231.,255.),(240.,273.),False), "35": ((255.,288.),(273.,306.),True),
+        "36": ((288.,300.),(306.,318.),True), "37": ((300.,324.),(318.,342.),True),
+        "38": ((324.,336.),(342.,354.),True),
+    }
+    columns = ((380.75,462.25,444.),(488.75,570.25,552.))
+    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
+        if len(document.pages)<=30: raise ValueError("T2203 NS428MJ page 31 is missing")
+        page=document.pages[30]
+        words=page.extract_words(x_tolerance=1.5,y_tolerance=3)
+        text=" ".join(word["text"] for word in words)
+        if not _localized_label_tokens_present(list(labels.values()),text):
+            raise ValueError("T2203 NS428MJ family-income localized labels do not match")
+        horizontal=[]; vertical=[]
+        def add_segment(x0,top,x1,bottom):
+            if abs(top-bottom)<.1: horizontal.append((float(top),min(float(x0),float(x1)),max(float(x0),float(x1))))
+            elif abs(x0-x1)<.1: vertical.append((float(x0),min(float(top),float(bottom)),max(float(top),float(bottom))))
+        for line in page.lines: add_segment(line["x0"],line["top"],line["x1"],line["bottom"])
+        for rect in page.rects:
+            x0,top,x1,bottom=(rect[key] for key in ("x0","top","x1","bottom"))
+            add_segment(x0,top,x1,top); add_segment(x1,top,x1,bottom)
+            add_segment(x1,bottom,x0,bottom); add_segment(x0,bottom,x0,top)
+        for curve in page.curves:
+            pts=[item[1] for item in curve.get("path",[]) if item[0] in {"m","l"}]
+            for (x0,y0),(x1,y1) in zip(pts,pts[1:]): add_segment(x0,y0,x1,y1)
+        found=[]
+        for line,(en_geometry,fr_geometry,after_operator) in row_geometry.items():
+            top,bottom=fr_geometry if language=="fr" else en_geometry
+            expected_y={"34":245.96,"35":278.96,"36":290.96,"37":314.96,"38":326.96}[line]
+            if language=="fr": expected_y+=18.
+            markers=[word for word in words if word["text"]==line and word["x0"]>570
+                     and abs(word["top"]-expected_y)<1.]
+            if len(markers)!=1: raise ValueError(f"T2203 NS428MJ line {line} marker is not unique")
+            for occurrence,(left,right,divider) in enumerate(columns):
+                x0=left+(12. if after_operator else 0.); covered=x0
+                for a,b in sorted((l,r) for y,l,r in horizontal if abs(y-bottom)<.2 and r>=x0-.7 and l<=right+.7):
+                    if a>covered+.8: break
+                    covered=max(covered,b)
+                if covered<right-.7 or not any(abs(x-divider)<.35 and y0-.2<=top and y1+.2>=bottom for x,y0,y1 in vertical):
+                    raise ValueError(f"T2203 NS428MJ line {line} column {occurrence+1} geometry is missing")
+                found.append({
+                    "field_id":f"T2203:{edition_id}:ns428mj:family-income:line:{line}:{occurrence}:decimal",
+                    "identifier_kind":"line","printed_identifier":line,"section_id":"NS428MJ-adjusted-family-income",
+                    "occurrence":occurrence,"value_type":"decimal","description":labels[line],
+                    "page_index":30,"bbox":[x0+.5,top+.5,right-.5,bottom-.5],
+                    "label_bbox":[float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
+                    "coordinate_space":"pymupdf_page_top_left_points",
+                    "extraction_method":"t2203-ns428mj-family-income-page31-v1",
+                    "status":"geometry_candidate_review_required","decimal_divider_x":divider,
+                    "evidence":{"form_section":"NS428MJ low-income tax reduction","printed_line":line,
+                        "column":occurrence+1,"localized_source_text":labels[line],"cell_rule_y":bottom,
+                        "cell_x":[x0,right],"decimal_divider_x":divider},
+                })
+        line="39"; top,bottom=(336.,360.) if language=="en" else (354.,378.)
+        expected_y=350.96+(18. if language=="fr" else 0.)
+        markers=[word for word in words if word["text"]==line and word["x0"]>570 and abs(word["top"]-expected_y)<1.]
+        left,right,divider=columns[1]
+        covered=max((r for y,l,r in horizontal if abs(y-bottom)<.2 and l<=right+.7 and r>=left-.7),default=0.)
+        if len(markers)!=1 or covered<right-.7 or not any(abs(x-divider)<.35 and y0-.2<=top and y1+.2>=bottom for x,y0,y1 in vertical):
+            raise ValueError("T2203 NS428MJ adjusted-family-income line 39 geometry is missing")
+        found.append({
+            "field_id":f"T2203:{edition_id}:ns428mj:family-income:line:39:0:decimal",
+            "identifier_kind":"line","printed_identifier":"39","section_id":"NS428MJ-adjusted-family-income",
+            "occurrence":0,"value_type":"decimal","description":labels["39"],"page_index":30,
+            "bbox":[left+.5,top+.5,right-.5,bottom-.5],
+            "label_bbox":[float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
+            "coordinate_space":"pymupdf_page_top_left_points","extraction_method":"t2203-ns428mj-family-income-page31-v1",
+            "status":"geometry_candidate_review_required","decimal_divider_x":divider,
+            "evidence":{"form_section":"NS428MJ adjusted-family-income calculation","printed_line":line,
+                "localized_source_text":labels[line],"cell_rule_y":bottom,"cell_x":[left,right],"decimal_divider_x":divider},
+        })
+        if len(found)!=11: raise ValueError("T2203 NS428MJ family-income worksheet must yield 11 cells")
+        return found
+
+
 def _f32(value: float) -> float:
     return struct.unpack("f", struct.pack("f", float(value)))[0]
 
