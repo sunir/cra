@@ -285,6 +285,94 @@ def _extract_t2203_nt428mj_page94_dividend_pdfplumber(
                 "decimal_divider_x": divider}}]
 
 
+def _extract_t2203_bc428mj_page83_political_pdfplumber(
+    pdf_bytes: bytes, edition_id: str, language: str,
+) -> list[dict[str, Any]]:
+    """Map British Columbia political-contribution summary lines 51–53."""
+    if language not in {"en", "fr"}:
+        raise ValueError("T2203 BC political summary requires en or fr")
+    en = language == "en"
+    anchors = (("British Columbia political contributions made in 2025",
+                "British Columbia political contribution tax credit (use Worksheet BC428MJ)",
+                'Line 50 minus line 52 (if negative, enter "0")') if en else
+               ("Contributions politiques de la Colombie-Britannique versées en 2025",
+                "Crédit d'impôt de la Colombie-Britannique pour contributions politiques (utilisez la feuille de travail BC428MJ)",
+                'Ligne 50 moins ligne 52 (si négatif, inscrivez « 0 »)'))
+    specs = [
+        ("51", 380.8, 462.5, 444., 420. if en else 444., 432. if en else 456., 468., 423. if en else 447.),
+        ("52", 488.8, 570.5, 552., 432. if en else 456., 444. if en else 480., 576., 435. if en else 471.),
+        ("53", 500.8, 570.5, 552., 444. if en else 480., 456. if en else 492., 576., 447. if en else 483.),
+    ]
+    descriptions = ({
+        "51": "British Columbia political contributions made in 2025 (box 60400)",
+        "52": "British Columbia political contribution tax credit from Worksheet BC428MJ (maximum $500)",
+        "53": "Line 50 minus line 52, floored at zero",
+    } if en else {
+        "51": "Contributions politiques de la Colombie-Britannique versées en 2025 (case 60400)",
+        "52": "Crédit d'impôt de la Colombie-Britannique pour contributions politiques selon la feuille de travail BC428MJ (maximum 500 $)",
+        "53": "Ligne 50 moins ligne 52, avec un minimum de zéro",
+    })
+    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
+        if len(doc.pages) <= 82:
+            raise ValueError("T2203 BC page 83 is missing")
+        page = doc.pages[82]
+        words = page.extract_words(x_tolerance=1.5, y_tolerance=3)
+        text = " ".join(word["text"] for word in words)
+        if any(not _localized_label_tokens_present([anchor], text) for anchor in anchors):
+            raise ValueError("T2203 BC political summary localized text does not match")
+        horizontal: list[tuple[float, float, float]] = []
+        vertical: list[tuple[float, float, float]] = []
+
+        def add_segment(x0: float, y0: float, x1: float, y1: float) -> None:
+            if abs(y0 - y1) < .1:
+                horizontal.append((float(y0), *sorted((float(x0), float(x1)))))
+            elif abs(x0 - x1) < .1:
+                vertical.append((float(x0), *sorted((float(y0), float(y1)))))
+
+        for line in page.lines:
+            add_segment(line["x0"], line["top"], line["x1"], line["bottom"])
+        for rect in page.rects:
+            x0, y0, x1, y1 = (float(rect[key]) for key in ("x0", "top", "x1", "bottom"))
+            for segment in ((x0, y0, x1, y0), (x1, y0, x1, y1),
+                            (x1, y1, x0, y1), (x0, y1, x0, y0)):
+                add_segment(*segment)
+        for curve in page.curves:
+            points = [(float(x), float(y)) for x, y in curve.get("pts", [])]
+            for (x0, y0), (x1, y1) in zip(points, points[1:]):
+                add_segment(x0, y0, x1, y1)
+        out = []
+        french = not en
+        for line, x0, x1, divider, top, bottom, marker_x, marker_y in specs:
+            markers = [word for word in words if word["text"] == line
+                       and abs(float(word["x0"]) - marker_x) < 1.2
+                       and abs(float(word["top"]) - marker_y) < 1.2]
+            if len(markers) != 1:
+                raise ValueError(f"T2203 BC political line {line} marker is not unique")
+            covered = x0
+            for left, right in sorted((left, right) for y, left, right in horizontal
+                                      if abs(y - bottom) < .25 and right >= x0 - .7 and left <= x1 + .7):
+                if left > covered + .8:
+                    break
+                covered = max(covered, right)
+            if covered < x1 - .7 or not any(abs(x - divider) < .25 and y0 - .3 <= top and y1 + .8 >= bottom
+                                            for x, y0, y1 in vertical):
+                raise ValueError(f"T2203 BC political line {line} cell boundary is missing")
+            write_x0 = x0 + 12. if line in {"52", "53"} else x0
+            out.append({"field_id": f"T2203:{edition_id}:bc428mj-page83:bc-political:{line}:0:decimal",
+                "identifier_kind": "worksheet_step", "printed_identifier": line,
+                "section_id": "BC428MJ-political-credit", "occurrence": 0, "value_type": "decimal",
+                "description": descriptions[line] + ".", "page_index": 82,
+                "bbox": [write_x0 + .4, top + .4, x1 - .4, bottom - .4],
+                "label_bbox": [float(markers[0][key]) for key in ("x0", "top", "x1", "bottom")],
+                "coordinate_space": "pymupdf_page_top_left_points", "decimal_divider_x": divider,
+                "extraction_method": "t2203-bc428mj-page83-political-v1", "status": "geometry_candidate_review_required",
+                "evidence": {"localized_source_text": anchors[int(line) - 51], "printed_line": line,
+                    "cell_bounds": [write_x0, top, x1, bottom], "decimal_divider_x": divider,
+                    "printed_operators_excluded": line in {"52", "53"},
+                    "fixed_maximum_excluded": line == "52", "language_specific_wrapping": french}})
+        return out
+
+
 def _attach_t2203_territorial_optional_aliases_pdfplumber(
     pdf_bytes: bytes, candidates: list[dict[str, Any]],
 ) -> list[dict[str, Any]]:

@@ -462,3 +462,8 @@ field IDs, descriptions, and writable cell boxes match exactly; marker-label
 drift is at most 0.152 points. The page 99 ingest/fill/readback test passed
 2/2 and preserved the dividend-transfer rule. See [Northwest Territories
 migration evidence](evidence/static-layout-t2203-nt428mj-page94-dividend-pdfplumber-migration.json).
+The BC428MJ page 83 political-contribution summary is now extracted with
+PDFPlumber. All six bilingual field IDs and descriptions match; maximum cell
+or label bbox drift is 0.152 points. The page 87–88 package roundtrip passed
+2/2 with both linked political rules preserved. See [BC political-summary
+migration evidence](evidence/static-layout-t2203-bc428mj-page83-political-pdfplumber-migration.json).
