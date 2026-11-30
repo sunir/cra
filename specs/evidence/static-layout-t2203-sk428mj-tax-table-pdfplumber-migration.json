@@ -1,0 +1,19 @@
+{
+  "category": "P6",
+  "experiment": "Migrate the SK428MJ taxable-income table to PDFPlumber",
+  "fixtures": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "results": {
+    "english_fields": 14,
+    "french_fields": 14,
+    "maximum_bbox_drift_points": 0.0,
+    "field_ids_and_descriptions_match": true,
+    "bilingual_fill_readback_tests": "2 passed"
+  },
+  "tradeoffs_and_limits": [
+    "Heading, line 1 source, and branch wording are checked as unordered page-token coverage; row markers and cell-vector geometry locate fields. This is weaker than exact phrase-to-row validation.",
+    "Other static-layout extractors still use PyMuPDF; this does not clear the project license gate."
+  ]
+}
