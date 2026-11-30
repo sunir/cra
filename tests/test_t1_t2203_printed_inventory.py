@@ -397,6 +397,35 @@ def test_t2203_nb428mj_page43_age_dependants_and_infirm_dependants(language, suf
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
+def test_t2203_nb428mj_page43_pdfplumber_ingest_fill_readback(tmp_path, language, suffix):
+    pdf = SOURCES / f"t2203-25{suffix}.pdf"
+    manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
+    extracted = extract_t2203_nb428mj_page43_candidates(
+        pdf.read_bytes(), manifest["edition"], language,
+    )
+    assert len(extracted) == 21
+    database = tmp_path / f"t2203-nb428-page43-{language}.sqlite"
+    ingest_pdf(pdf, manifest, database)
+    contract = describe_form(database, "T2203", language, manifest["edition"])
+    artifact = contract["artifacts"][0]
+    fields = [field for field in artifact["static_field_candidates"]
+              if field["extraction_method"] == "t2203-nb428mj-page43-v1"]
+    rules = [rule for rule in contract["rules"] if ":nb428mj-page43:" in rule["rule_id"]]
+    assert {field["field_id"] for field in fields} == {field["field_id"] for field in extracted}
+    assert len(rules) == 25
+    assert {field["evidence"]["worksheet_group"] for field in fields} == {
+        "age", "spouse", "eligible", "infirm1", "infirm2", "infirm3", "infirm-total",
+    }
+    values = {field["field_id"]: f"{index + 1}.25" for index, field in enumerate(fields)}
+    output = tmp_path / f"t2203-nb428-page43-{language}-filled.pdf"
+    fill_static_form(pdf, values, output, database, "T2203", manifest["edition"], language)
+    readback = read_static_form(
+        output, database, "T2203", manifest["edition"], language, list(values),
+    )
+    assert {item["field_id"]: item["value"] for item in readback["fields"]} == values
+
+
+@pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
 def test_t2203_nb428mj_page44_caregiver_and_disability_worksheets(language, suffix):
     pdf = SOURCES / f"t2203-25{suffix}.pdf"
     manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))

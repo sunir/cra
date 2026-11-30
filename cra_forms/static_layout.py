@@ -33,6 +33,7 @@ from .static_layout_pdfplumber import _extract_t2203_ns428_page32_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_nss2mj_page33_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_nss11mj_page34_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_ns428mj_page35_pdfplumber
+from .static_layout_pdfplumber import _extract_t2203_nb428mj_page43_pdfplumber
 
 
 def extract_t2203_part1_candidates(
@@ -16724,102 +16725,9 @@ def _extract_t2203_three_column_table_candidates(
 def extract_t2203_nb428mj_page43_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
 ) -> list[dict[str, Any]]:
-    """Map the NB428MJ age, dependant, and infirm-dependant worksheet on page 43."""
-    if language not in {"en", "fr"}:
-        raise ValueError("T2203 NB428MJ page-43 extraction requires an official language")
-    labels = ({
-        "title": "Worksheet NB428MJ", "age2": "Amount from line 23600 of your return",
-        "age4": 'Line 2 minus line 3 (if negative, enter "0")',
-        "age6": "Line 4 multiplied by the percentage from line 5",
-        "age7": 'Line 1 minus line 6 (if negative, enter "0")',
-        "spouse2": "Your spouse's or common-law partner's net income from line 23600 of their return",
-        "eligible2": "Your eligible dependant's net income from line 23600 of their return",
-        "line3": 'Line 1 minus line 2 (if negative, enter "0")',
-        "infirm2": "Dependant's net income from line 23600 of their return",
-        "infirm4": "Amount claimed for this dependant on line 58160",
-        "infirm5": 'Allowable amount for this dependant: line 3 minus line 4 (if negative, enter "0")',
-        "total6": "Add the amounts from line 5 of columns 1, 2, and 3",
-    } if language == "en" else {
-        "title": "Feuille de travail NB428MJ", "age2": "Montant de la ligne 23600 de votre déclaration",
-        "age4": 'Ligne 2 moins ligne 3 (si négatif, inscrivez « 0 »)',
-        "age6": "Ligne 4 multipliée par le pourcentage de la ligne 5",
-        "age7": 'Ligne 1 moins ligne 6 (si négatif, inscrivez « 0 »)',
-        "spouse2": "Revenu net de votre époux ou conjoint de fait selon la ligne 23600 de sa déclaration",
-        "eligible2": "Revenu net de la personne à charge admissible selon la ligne 23600 de sa déclaration",
-        "line3": 'Ligne 1 moins ligne 2 (si négatif, inscrivez « 0 »)',
-        "infirm2": "Revenu net de la personne à charge de la ligne 23600 de sa déclaration",
-        "infirm4": "Montant demandé pour cette personne à charge à la ligne 58160",
-        "infirm5": 'Montant admissible pour cette personne à charge : ligne 3 moins ligne 4 (si négatif, inscrivez « 0 »)',
-        "total6": "Additionnez les montants de la ligne 5 des colonnes 1, 2 et 3",
-    })
-    # (line, occurrence, description, box, EN top/bottom, FR top/bottom,
-    # cents divider, printed marker x/y, printed operator to exclude)
-    specs = [
-        ("2",0,"age2",389.75,471.25,201,213,201,213,453,477,203.96,False,"age"),
-        ("4",0,"age4",401.75,471.25,225,237,225,237,453,477,227.96,True,"age"),
-        ("6",0,"age6",401.75,471.25,249,261,249,261,453,576,251.96,True,"age"),
-        ("7",0,"age7",500.75,570.25,261,285,261,285,552,576,275.96,True,"age"),
-        ("2",0,"spouse2",488.75,570.25,336,348,336,348,552,576,338.96,True,"spouse"),
-        ("3",0,"line3",500.75,570.25,348,372,348,372,552,576,362.96,True,"spouse"),
-        ("2",0,"eligible2",488.75,570.25,423,435,423,435,552,576,425.96,True,"eligible"),
-        ("3",0,"line3",500.75,570.25,435,459,435,459,552,576,449.96,True,"eligible"),
-    ]
-    for occurrence, (left,right,divider) in enumerate(((290.75,372.25,354.),(389.75,471.25,453.),(488.75,570.25,552.)), 1):
-        for line,key,ey0,ey1,fy0,fy1,mark_y,operator in (
-            ("2","infirm2",543,555,555,567,545.96,True),
-            ("3","line3",555,579,567,591,569.96,True),
-            ("4","infirm4",579,603,591,615,593.96,True),
-            ("5","infirm5",603,627,615,639,617.96,True),
-        ):
-            specs.append((line,occurrence,key,left,right,ey0,ey1,fy0,fy1,divider,576,mark_y,operator,f"infirm{occurrence}"))
-    specs.append(("6",0,"total6",488.75,570.25,627,651,639,663,552,576,641.96,True,"infirm-total"))
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as doc:
-        if len(doc) <= 42:
-            raise ValueError("T2203 NB428MJ worksheet page 43 is missing")
-        page = doc[42]
-        text = " ".join(page.get_text("text").split())
-        required = (labels["title"], labels["age2"], labels["spouse2"], labels["eligible2"],
-                    labels["infirm4"], "58080", "58120", "58160", "58200")
-        if any(term not in text for term in required):
-            raise ValueError("T2203 NB428MJ page-43 localized content does not match")
-        horizontal: list[tuple[float,float,float]] = []
-        vertical: list[tuple[float,float,float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "re":
-                    r=item[1]
-                    horizontal.extend(((float(r.y0),float(r.x0),float(r.x1)),(float(r.y1),float(r.x0),float(r.x1))))
-                    vertical.extend(((float(r.x0),float(r.y0),float(r.y1)),(float(r.x1),float(r.y0),float(r.y1))))
-                elif item[0] == "l":
-                    a,b=item[1],item[2]
-                    if abs(a.y-b.y)<.1: horizontal.append((float(a.y),*sorted((float(a.x),float(b.x)))))
-                    elif abs(a.x-b.x)<.1: vertical.append((float(a.x),*sorted((float(a.y),float(b.y)))))
-        words=page.get_text("words"); fields=[]
-        for line,occ,key,left,right,et,eb,ft,fb,divider,mx,my,operator,group in specs:
-            top,bottom=(ft,fb) if language=="fr" else (et,eb)
-            expected_y=my+(12 if language=="fr" and group.startswith("infirm") else 0)
-            markers=[w for w in words if w[4]==line and abs(w[0]-mx)<1 and abs(w[1]-expected_y)<1.5]
-            if len(markers)!=1:
-                raise ValueError(f"T2203 NB428MJ page-43 line {line} occurrence {occ} marker is not unique")
-            x0=left+(12 if operator else 0)
-            covered=max((r for y,l,r in horizontal if abs(y-bottom)<.4 and l<=right+.8 and r>=x0-.8),default=0.)
-            if covered<right-.8 or not any(abs(x-divider)<.6 and y0-.4<=top and y1+.5>=bottom for x,y0,y1 in vertical):
-                raise ValueError(f"T2203 NB428MJ page-43 line {line} occurrence {occ} cell geometry is missing")
-            semantic_occ=(4 if group=="spouse" else 5 if group=="eligible" else occ)
-            fid=f"T2203:{edition_id}:nb428mj-page43:{group}:line:{line}:{semantic_occ}:decimal"
-            description=labels[key]
-            fields.append({"field_id":fid,"identifier_kind":"line","printed_identifier":line,
-                "section_id":group,"occurrence":semantic_occ,"value_type":"decimal","description":description,
-                "page_index":42,"bbox":[x0+.5,top+.5,right-.5,bottom-.5],"label_bbox":list(map(float,markers[0][:4])),
-                "coordinate_space":"pymupdf_page_top_left_points","extraction_method":"t2203-nb428mj-page43-v1",
-                "status":"geometry_candidate_review_required","decimal_divider_x":divider,
-                "evidence":{"form_section":"Worksheet NB428MJ","printed_line":line,"occurrence":occ,
-                    "localized_source_text":description,"cell_x":[left,right],"cell_y":[top,bottom],
-                    "decimal_divider_x":divider,"operator_excluded":operator,"worksheet_group":group,
-                    "jurisdiction_heading":"New Brunswick (NB)" if language=="en" else "Nouveau-Brunswick (NB)"}})
-    if len(fields)!=21:
-        raise ValueError("T2203 NB428MJ page 43 must yield 21 writable fields")
-    return fields
+    """Use PDFPlumber for the New Brunswick worksheet on page 43."""
+    return _extract_t2203_nb428mj_page43_pdfplumber(pdf_bytes, edition_id, language)
+
 
 
 def extract_t2203_nb428mj_page43_rules(
