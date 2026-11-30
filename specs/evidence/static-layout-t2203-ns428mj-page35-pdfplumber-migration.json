@@ -1,0 +1,22 @@
+{
+  "experiment": "P6",
+  "title": "PDFPlumber migration for T2203 NS428MJ worksheet page 35",
+  "date": "2026-11-30",
+  "pdfs": {
+    "en": "data/sources/t1-t2203/t2203-25e.pdf",
+    "fr": "data/sources/t1-t2203/t2203-25f.pdf"
+  },
+  "baseline": "Committed PyMuPDF extractor from git HEAD",
+  "replacement": "PDFPlumber 0.11.11; positioned words and vector edges",
+  "parity": {
+    "en": {"fields": 21, "ids_equal": true, "descriptions_equal": true, "max_bbox_drift_points": 0.0},
+    "fr": {"fields": 21, "ids_equal": true, "descriptions_equal": true, "max_bbox_drift_points": 0.0}
+  },
+  "roundtrip": {
+    "command": "UV_PROJECT_ENVIRONMENT=/tmp/cra-pdf-audit-311 uv run --project . --locked --extra test pytest -q tests/test_t1_t2203_printed_inventory.py -k ns428mj_page35_pdfplumber_ingest_fill_readback",
+    "result": "2 passed, 313 deselected in 115.68s",
+    "coverage": "Bilingual full-package SQLite ingest, all 21 fields and 25 written rules, seven worksheet groups, fill all mapped values, and embedded-text readback."
+  },
+  "label_validation_tradeoff": "The source guard checks the localized title and selected worksheet wording/box references as an unordered token set, then binds rows using line-marker coordinates and vector cell geometry. Phrase order is less strictly validated than by the old full-text substring check.",
+  "compatibility": "This extractor no longer calls PyMuPDF; other specialized extractors still use PyMuPDF."
+}

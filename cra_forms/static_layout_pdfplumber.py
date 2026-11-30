@@ -3003,3 +3003,112 @@ def _extract_t2203_nss11mj_page34_pdfplumber(
     if len(candidates)!=21:
         raise ValueError("T2203 NS(S11)MJ page 34 must yield 21 fields")
     return candidates
+
+
+def _extract_t2203_ns428mj_page35_pdfplumber(
+    pdf_bytes: bytes, edition_id: str, language: str,
+) -> list[dict[str, Any]]:
+    """Map writable inputs and results in the NS428MJ worksheet on PDF page 35."""
+    if language not in {"en", "fr"}:
+        raise ValueError("T2203 NS428MJ page-35 extraction requires an official language")
+    labels = {
+        "en": {
+            "title": "Worksheet NS428MJ",
+            "age2": "Amount from line 23600 of your return",
+            "age4": 'Line 2 minus line 3 (if negative, enter "0")',
+            "age6": "Line 4 multiplied by the percentage from line 5",
+            "age7": 'Line 1 minus line 6 (if negative, enter "0")',
+            "spouse2": "Enter whichever is more: $874 or your spouse's or common-law partner's net income from line 23600 of their return",
+            "dep2": "Enter whichever is more: $874 or your dependant's net income from line 23600 of their return",
+            "dep3": 'Line 1 minus line 2 (if negative, enter "0")',
+            "dep4": "Amount claimed for this dependant on line 58160",
+            "dep5": 'Allowable amount for this dependant: line 3 minus line 4 (if negative, enter "0")',
+            "total6": "Add the amounts from line 5 of columns 1, 2, and 3",
+        },
+        "fr": {
+            "title": "Feuille de travail NS428MJ",
+            "age2": "Montant de la ligne 23600 de votre déclaration",
+            "age4": 'Ligne 2 moins ligne 3 (si négatif, inscrivez « 0 »)',
+            "age6": "Ligne 4 multipliée par le pourcentage de la ligne 5",
+            "age7": 'Ligne 1 moins ligne 6 (si négatif, inscrivez « 0 »)',
+            "spouse2": "Inscrivez le montant le plus élevé : 874 $ ou le revenu net de votre époux ou conjoint de fait de la ligne 23600 de sa déclaration",
+            "dep2": "Inscrivez le montant le plus élevé : 874 $ ou le revenu net de la personne à charge de la ligne 23600 de sa déclaration",
+            "dep3": 'Ligne 1 moins ligne 2 (si négatif, inscrivez « 0 »)',
+            "dep4": "Montant demandé pour cette personne à charge à la ligne 58160",
+            "dep5": 'Montant admissible pour cette personne à charge : ligne 3 moins ligne 4 (si négatif, inscrivez « 0 »)',
+            "total6": "Additionnez les montants de la ligne 5 des colonnes 1, 2 et 3",
+        },
+    }[language]
+    # line, occurrence, description key, x bounds, EN y bounds, FR y bounds,
+    # cents divider, printed marker x/y, and whether a left-side operator is excluded.
+    specs: list[tuple[str, int, str, float, float, float, float, float, float, float | None, float, float, bool]] = [
+        ("2",0,"age2",389.75,471.25,213,225,216,228,453,477,215.959 if language=="en" else 218.961,False),
+        ("4",0,"age4",401.75,471.25,237,249,240,252,453,477,239.960 if language=="en" else 242.959,True),
+        ("6",0,"age6",401.75,471.25,261,273,264,276,453,576,263.961 if language=="en" else 266.960,True),
+        ("7",0,"age7",500.75,570.25,273,297,276,300,552,576,287.959 if language=="en" else 290.958,True),
+        ("2",0,"spouse2",389.75,471.25,342,366,345,369,453,477,356.960 if language=="en" else 359.959,True),
+        ("3",0,"dep3",401.75,471.50,366,390,369,393,453,477,380.961 if language=="en" else 383.960,True),
+        ("2",0,"dep2",389.75,471.25,435,459,438,462,453,477,449.959 if language=="en" else 452.958,True),
+        ("3",0,"dep3",401.75,471.50,459,483,462,486,453,477,473.960 if language=="en" else 476.959,True),
+    ]
+    # The three repeated dependant columns each carry lines 2–5.
+    col_specs = ((290.75,372.25,354,1),(389.75,471.25,453,2),(488.75,570.25,552,3))
+    for col,(left,right,divider,occ) in enumerate(col_specs):
+        for line,key,ey0,ey1,fy0,fy1,my,op in (
+            ("2","dep2",561,573,564,588,563.958 if language=="en" else 578.966,True),
+            ("3","dep3",573,597,588,612,587.961 if language=="en" else 602.960,True),
+            ("4","dep4",597,621,612,636,611.964 if language=="en" else 626.963,True),
+            ("5","dep5",621,645,636,660,635.958 if language=="en" else 650.966,True),
+        ):
+            # Line markers are printed once at the far right of the three-column grid.
+            specs.append((line,occ,key,left,right,ey0,ey1,fy0,fy1,divider,576,my,op))
+    specs.append(("6",0,"total6",500.75,570.25,648,672,663,687,552,576,
+                  662.958 if language=="en" else 677.966,True))
+    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
+        if len(doc.pages) <= 34:
+            raise ValueError("T2203 NS428MJ worksheet page 35 is missing")
+        page = doc.pages[34]
+        words = page.extract_words(x_tolerance=1.5, y_tolerance=3)
+        text = " ".join(word["text"] for word in words)
+        required = [labels[key] for key in ("title", "age2", "spouse2", "dep4")]
+        required.extend(["58080", "58120", "58160", "58200"])
+        if not _localized_label_tokens_present(required, text):
+            raise ValueError("T2203 NS428MJ page-35 localized content does not match")
+        horizontal: list[tuple[float,float,float]] = []
+        vertical: list[tuple[float,float,float]] = []
+        for edge in page.edges:
+            x0, x1 = float(edge["x0"]), float(edge["x1"])
+            y0, y1 = float(edge["top"]), float(edge["bottom"])
+            if abs(y0-y1) < .1:
+                horizontal.append((y0,*sorted((x0,x1))))
+            elif abs(x0-x1) < .1:
+                vertical.append((x0,*sorted((y0,y1))))
+        candidates=[]
+        for spec_index,(line,occ,key,left,right,et,eb,ft,fb,divider,mx,my,operator) in enumerate(specs):
+            group=("age" if spec_index<4 else "spouse" if spec_index<6 else
+                   "eligible" if spec_index<8 else f"dependant{occ}" if spec_index<20 else "dependant-total")
+            top,bottom=(ft,fb) if language=="fr" else (et,eb)
+            marker=[w for w in words if w["text"]==line and abs(w["x0"]-mx)<1 and abs(w["top"]-my)<1.5]
+            if len(marker)!=1:
+                raise ValueError(f"T2203 NS428MJ line {line} occurrence {occ} marker is not unique")
+            x0=left+(12 if operator else 0)
+            covered=max((r for y,l,r in horizontal if abs(y-bottom)<.35 and l<=right+.8 and r>=x0-.8),default=0)
+            has_divider=any(abs(x-divider)<.5 and y0-.4<=top and y1+.4>=bottom for x,y0,y1 in vertical)
+            if covered<right-.8 or not has_divider:
+                raise ValueError(f"T2203 NS428MJ line {line} occurrence {occ} cell geometry is missing")
+            semantic_occ=(4 if group=="spouse" else 5 if group=="eligible" else
+                          1 if group=="dependant-total" else occ)
+            fid=f"T2203:{edition_id}:ns428mj-page35:{group}:line:{line}:{semantic_occ}:decimal"
+            description=labels[key]
+            candidates.append({"field_id":fid,"page_index":34,"identifier_kind":"line",
+                "printed_identifier":line,"occurrence":semantic_occ,"value_type":"decimal","description":description,
+                "bbox":[x0+.5,top+.5,right-.5,bottom-.5],"label_bbox":[float(marker[0]["x0"]),float(marker[0]["top"]),float(marker[0]["x1"]),float(marker[0]["bottom"])],
+                "decimal_divider_x":divider,"coordinate_space":"pymupdf_page_top_left_points",
+                "extraction_method":"t2203-ns428mj-page35-v1","status":"geometry_candidate_review_required",
+                "evidence":{"form_section":"Worksheet NS428MJ","printed_line":line,"occurrence":occ,
+                    "localized_source_text":description,"cell_x":[left,right],"cell_y":[top,bottom],
+                    "decimal_divider_x":divider,"operator_excluded":operator,"worksheet_group":group,
+                    "jurisdiction_heading":"Nova Scotia (NS)" if language=="en" else "Nouvelle-Écosse (NS)"}})
+    if len(candidates)!=21:
+        raise ValueError("T2203 NS428MJ page 35 must yield 21 writable fields")
+    return candidates
