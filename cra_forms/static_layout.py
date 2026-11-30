@@ -52,6 +52,7 @@ from .static_layout_pdfplumber import _extract_t2203_central_s11mj_subtotals_pdf
 from .static_layout_pdfplumber import _extract_t2203_western_subtotals_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_central_58040_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_political_candidates_pdfplumber
+from .static_layout_pdfplumber import _extract_t2203_on428_line23_destination_pdfplumber
 
 
 def extract_t2203_part1_candidates(
@@ -7581,45 +7582,7 @@ def extract_t2203_on428_line23_destination_candidate(
     pdf_bytes: bytes, edition_id: str, language: str,
 ) -> list[dict[str, Any]]:
     """Map ON428MJ Part 4 line 23, the Ontario dividend worksheet destination."""
-    if language not in {"en", "fr"}:
-        raise ValueError("T2203 ON428MJ line 23 requires an official language")
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as doc:
-        if len(doc) <= 45:
-            raise ValueError("T2203 ON428MJ page 46 is missing")
-        page=doc[45]; text=" ".join(page.get_text("text").split()); words=page.get_text("words")
-        heading=("Ontario dividend tax credit (use Worksheet ON428MJ)" if language=="en" else
-                 "Crédit d'impôt de l'Ontario pour dividendes (utilisez la feuille de travail ON428MJ)")
-        if heading not in text: raise ValueError("T2203 ON428MJ line-23 localized label is missing")
-        top,bottom,marker_y=(555.,579.,570.) if language=="en" else (552.,576.,567.)
-        x0,x1,divider=392.8,462.5,444.
-        markers=[w for w in words if w[4]=="23" and abs(w[0]-468.)<.8 and abs(w[1]-marker_y)<.8]
-        horizontal=[];vertical=[]
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0]=="re":
-                    r=item[1]
-                    horizontal.extend(((float(r.y0),float(r.x0),float(r.x1)),(float(r.y1),float(r.x0),float(r.x1))))
-                    vertical.extend(((float(r.x0),float(r.y0),float(r.y1)),(float(r.x1),float(r.y0),float(r.y1))))
-                elif item[0]=="l":
-                    a,b=item[1],item[2]
-                    if abs(a.y-b.y)<.1: horizontal.append((float(a.y),*sorted((float(a.x),float(b.x)))))
-                    elif abs(a.x-b.x)<.1: vertical.append((float(a.x),*sorted((float(a.y),float(b.y)))))
-        covered=x0
-        for left,right in sorted((l,r) for y,l,r in horizontal if abs(y-bottom)<.2 and r>=x0-.7 and l<=x1+.7):
-            if left>covered+.8: break
-            covered=max(covered,right)
-        if (len(markers)!=1 or covered<x1-.7 or not any(abs(x-divider)<.2 and y0-.2<=top and y1+1.2>=bottom for x,y0,y1 in vertical)):
-            raise ValueError("T2203 ON428MJ line-23 amount geometry is missing")
-        description=("ON428MJ line 23: Ontario dividend tax credit from Worksheet ON428MJ." if language=="en" else
-                     "ON428MJ ligne 23 : Crédit d'impôt de l'Ontario pour dividendes selon la feuille de travail ON428MJ.")
-        return [{"field_id":f"T2203:{edition_id}:on428mj:line:23:0:decimal",
-            "identifier_kind":"line","printed_identifier":"23","section_id":"ON428MJ",
-            "occurrence":0,"value_type":"decimal","description":description,"page_index":45,
-            "bbox":[x0+.5,top+.5,x1-.5,bottom-.5],"label_bbox":list(map(float,markers[0][:4])),
-            "coordinate_space":"pymupdf_page_top_left_points","extraction_method":"t2203-on428mj-line23-destination-page46-v1",
-            "status":"geometry_candidate_review_required","decimal_divider_x":divider,
-            "evidence":{"form_section":"ON428MJ Part 4","printed_line":"23","localized_heading":heading,
-                "cell_rule_y":bottom,"cell_x":[x0,x1],"decimal_divider_x":divider}}]
+    return _extract_t2203_on428_line23_destination_pdfplumber(pdf_bytes, edition_id, language)
 
 
 def extract_t2203_on428_page47_candidates(
