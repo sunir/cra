@@ -3793,3 +3793,106 @@ def _extract_t2203_ns428mj_dividend_destination_pdfplumber(
                          "localized_heading": heading, "cell_rule_y": bottom,
                          "cell_x": [x0, x1], "decimal_divider_x": divider},
         }]
+
+
+def _extract_t2203_bc428mj_donations_pdfplumber(
+    pdf_bytes: bytes, edition_id: str, language: str,
+) -> list[dict[str, Any]]:
+    """Map the writable BC donations worksheet cells on T2203 PDF page 88."""
+    if language not in {"en", "fr"}:
+        raise ValueError("T2203 BC donations worksheet requires an official language")
+    en = language == "en"
+    title = "Line 58969 – Donations and gifts" if en else "Ligne 58969 – Dons"
+    source_phrases = (
+        ("Enter the amount from line 12 of your federal Schedule 9.",
+         "Enter your taxable income from line 26000 of your return.",
+         "Income threshold", "Enter this amount on line 58969 in the BC column in Part 3.") if en else
+        ("Inscrivez le montant de la ligne 12 de votre annexe 9 fédérale.",
+         "Inscrivez votre revenu imposable selon la ligne 26000 de votre déclaration.",
+         "Seuil du revenu", "Inscrivez ce montant à la ligne 58969 de la colonne BC de la partie 3.")
+    )
+    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
+        if len(doc.pages) <= 87:
+            raise ValueError("T2203 BC donations worksheet page 88 is missing")
+        page = doc.pages[87]
+        words = page.extract_words(x_tolerance=1.5,y_tolerance=3)
+        text = " ".join(word["text"] for word in words)
+        if not _localized_label_tokens_present([title,*source_phrases],text):
+            raise ValueError("T2203 BC donations worksheet localized text does not match")
+        horizontal: list[tuple[float, float, float]] = []
+        vertical: list[tuple[float, float, float]] = []
+        for edge in page.edges:
+            ex0,ex1=float(edge["x0"]),float(edge["x1"]); ey0,ey1=float(edge["top"]),float(edge["bottom"])
+            if abs(ey0-ey1)<.1: horizontal.append((ey0,*sorted((ex0,ex1))))
+            elif abs(ex0-ex1)<.1: vertical.append((ex0,*sorted((ey0,ey1))))
+        # (step, kind, printed marker, x0, x1, divider, top, bottom, marker x, y)
+        french_shift = 9. if not en else 0.
+        specs = [
+            ("1", "worksheet_step", "1", 488.75, 570.51, 552., 57. + ( -3. if not en else 0.), 69. + (-3. if not en else 0.), 576., 60. + (-3. if not en else 0.)),
+            ("2", "worksheet_step", "2", 500.75, 570.51, 552., 69. + (-3. if not en else 0.), 81. + (-3. if not en else 0.), 576., 72. + (-3. if not en else 0.)),
+            ("3", "worksheet_step", "3", 500.75, 570.51, 552., 81. + (-3. if not en else 0.), 93. + (-3. if not en else 0.), 576., 84. + (-3. if not en else 0.)),
+            ("4", "worksheet_step", "4", 290.75, 372.51, 354., 102. + french_shift, 114. + french_shift, 378., 105. + french_shift),
+            ("6", "worksheet_step", "6", 302.75, 372.51, 354., 126. + french_shift, 138. + french_shift, 378., 129. + french_shift),
+            ("A", "source_amount", "A", 290.75, 372.51, 354., 144. + french_shift, 156. + french_shift, 378., 147. + french_shift),
+            ("B", "source_amount", "B", 302.75, 372.51, 354., 156. + french_shift, 168. + french_shift, 378., 159. + french_shift),
+            ("C", "worksheet_step", "C", 302.75, 372.51, 354., 168. + french_shift, 180. + french_shift, 378., 171. + french_shift),
+            ("D", "source_amount", "D", 290.75, 372.51, 354., 180. + french_shift, 192. + french_shift, 378., 183. + french_shift),
+            ("7", "worksheet_step", "7", 500.75, 570.51, 552., 156. + french_shift, 168. + french_shift, 576., 159. + french_shift),
+            ("8", "worksheet_step", "8", 500.75, 570.51, 552., 168. + french_shift, 180. + french_shift, 576., 171. + french_shift),
+            ("9", "worksheet_step", "9", 500.75, 570.51, 552., 180. + french_shift, 192. + french_shift, 576., 183. + french_shift),
+            ("10", "worksheet_step", "10", 500.75, 570.51, 552., 192. + french_shift, 216. + french_shift, 576., 207. + french_shift),
+        ]
+        # French text wrapping shifts the first amount rows slightly upward;
+        # the numbered lines 4–10 are nine points lower than English.
+        out: list[dict[str, Any]] = []
+        descriptions = ({
+            "1": "Amount from line 12 of federal Schedule 9", "2": "Lesser of line 1 or $200",
+            "3": "Line 1 minus line 2", "4": "Taxable income from line 26000",
+            "6": "Line 4 minus line 5, floored at zero", "A": "Amount from line 3",
+            "B": "Lesser of amount A or line 6", "C": "Amount A minus amount B",
+            "D": "Amount from line 2", "7": "Amount B multiplied by 20.5%",
+            "8": "Amount C multiplied by 16.8%", "9": "Amount D multiplied by 5.06%",
+            "10": "Sum of lines 7 to 9, transferred to line 58969 in BC Part 3",
+        } if en else {
+            "1": "Montant de la ligne 12 de l'annexe 9 fédérale", "2": "Moins élevé de la ligne 1 ou 200 $",
+            "3": "Ligne 1 moins ligne 2", "4": "Revenu imposable selon la ligne 26000",
+            "6": "Ligne 4 moins ligne 5, avec un minimum de zéro", "A": "Montant de la ligne 3",
+            "B": "Moins élevé du montant A ou de la ligne 6", "C": "Montant A moins montant B",
+            "D": "Montant de la ligne 2", "7": "Montant B multiplié par 20,5 %",
+            "8": "Montant C multiplié par 16,8 %", "9": "Montant D multiplié par 5,06 %",
+            "10": "Somme des lignes 7 à 9, transférée à la ligne 58969 de la partie 3 de la colonne BC",
+        })
+        for step, kind, marker, x0, x1, divider, top, bottom, mx, my in specs:
+            markers = [w for w in words if w["text"] == marker and abs(float(w["x0"])-mx) < 1.2 and abs(float(w["top"])-my) < 1.2]
+            if len(markers) != 1:
+                raise ValueError(f"T2203 BC donations step {step} marker is not unique")
+            covered = x0
+            for left, right in sorted((l, r) for y, l, r in horizontal
+                                      if abs(y-bottom) < .25 and r >= x0-.7 and l <= x1+.7):
+                if left > covered + .8:
+                    break
+                covered = max(covered, right)
+            if covered < x1-.7 or not any(abs(x-divider)<.25 and y0-.3 <= top and y1+.8 >= bottom
+                                          for x,y0,y1 in vertical):
+                raise ValueError(f"T2203 BC donations step {step} cell boundary is missing")
+            # The printed minus/equal sign in these rows is outside the amount box.
+            if step in {"2", "3", "6", "B", "C", "7", "8", "9", "10"}:
+                x0 += 12.
+            out.append({
+                "field_id": f"T2203:{edition_id}:bc428mj-donations:line58969:{step}:0:decimal",
+                "identifier_kind": kind, "printed_identifier": step,
+                "section_id": "BC428MJ-line58969-donations", "occurrence": 0, "value_type": "decimal",
+                "description": f"BC donations worksheet {step}: {descriptions[step]}.",
+                "page_index": 87, "bbox": [x0+.5, top+.5, x1-.5, bottom-.5],
+                "label_bbox": [float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
+                "coordinate_space": "pymupdf_page_top_left_points", "decimal_divider_x": divider,
+                "extraction_method": "t2203-bc428mj-donations-page88-v1",
+                "status": "geometry_candidate_review_required",
+                "evidence": {"localized_heading": title, "worksheet_step": step,
+                    "localized_description": descriptions[step], "cell_bounds": [x0- (12. if step in {"2","3","6","B","C","7","8","9","10"} else 0.),top,x1,bottom],
+                    "decimal_divider_x": divider, "printed_operators_excluded": True,
+                    "printed_threshold_259829_excluded": True},
+            })
+        if len(out) != 13:
+            raise ValueError(f"T2203 BC donations worksheet expected 13 cells, found {len(out)}")
+        return out
