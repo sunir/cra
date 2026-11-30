@@ -233,11 +233,15 @@ candidates on the pinned T1CSB-93 scans. Specialized static layout still
 imports PyMuPDF for the remaining extractors.
 T2203 Parts 1 and 2 and the NL428MJ summary extractor now use PDFPlumber.
 Their bilingual fill/readback roundtrips passed; maximum geometry drift was
-0.000061, 0.000031, and 0.1511 points respectively. The full 106-page catalogue
+0.000061, 0.000031, and 0.1511 points respectively. The NL428MJ progressive-tax
+table also matches all 32 English and 32 French fields with 0.0-point bbox drift
+and exact IDs, descriptions, and dividers; its localized rule test passes 2/2.
+That table migration has no fill/readback evidence yet. The full 106-page catalogue
 test still fails later on a separate 59200 label-bbox comparison. See the
 [Part 1](evidence/static-layout-t2203-part1-pdfplumber-migration.json),
 [Part 2](evidence/static-layout-t2203-part2-pdfplumber-migration.json), and
-[NL428MJ summary](evidence/static-layout-t2203-nl428-summary-pdfplumber-migration.json) evidence.
+[NL428MJ summary](evidence/static-layout-t2203-nl428-summary-pdfplumber-migration.json), and
+[NL428MJ tax table](evidence/static-layout-t2203-nl428-tax-table-pdfplumber-migration.json) evidence.
 Generic intake retains a legacy duck-typed PyMuPDF OCR seam; the locked
 dependency and many test imports remain. See [static discovery migration
 evidence](evidence/static-discovery-pdfium-migration.json).
