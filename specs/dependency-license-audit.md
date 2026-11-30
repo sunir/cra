@@ -313,3 +313,8 @@ marker; the field IDs and cell geometry are unchanged. The localized text
 checks use unordered token coverage, with vector boundaries and row markers
 binding the cells. See [central and territorial migration
 evidence](evidence/static-layout-t2203-central-territorial-pdfplumber-migration.json).
+The territorial optional-row secondary-identifier check for line 58200 has
+also moved to PDFPlumber. Both languages preserve the NT/NU aliases 56760
+and 56770 across 13 candidate fields per language; maximum alias-bbox drift
+is 0.168 points. The bilingual optional-row package roundtrip passed 2/2
+after the alias-check port.

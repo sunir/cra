@@ -138,5 +138,18 @@
     "coverage": "Bilingual full T2203 package SQLite ingest, central/territorial worksheets including all optional rows, fill, and embedded-text readback."
   },
   "label_validation_tradeoff": "Localized headings and row instructions are checked as unordered tokens; positioned row markers, cell dividers, and lower rules verify destinations. For line 58160 the source-description ordering differs in three destination descriptions per language because the previous-row box 56120 is encountered in PDFPlumber reading order. Maximum bbox drift is 0.168 pt, largely label geometry; no writable-cell drift exceeded this.",
-  "compatibility": "The shared helper now avoids PyMuPDF. Other specialized static-layout paths still import PyMuPDF."
+  "compatibility": "The shared helper now avoids PyMuPDF. Other specialized static-layout paths still import PyMuPDF.",
+  "optional_alias_validation": {
+    "replacement": "PDFPlumber positioned-word checks for the secondary 56760/56770 identifiers on line 58200",
+    "languages": [
+      "en",
+      "fr"
+    ],
+    "candidate_fields_per_language": 13,
+    "field_ids_equal_to_pymupdf_baseline": true,
+    "alias_identifiers_equal_to_pymupdf_baseline": true,
+    "max_alias_bbox_drift_points": 0.16786218261711383,
+    "roundtrip_result": "2 passed, 327 deselected in 87.76s",
+    "coverage": "Bilingual full-package ingest, fill, and embedded-text readback of territorial optional rows."
+  }
 }

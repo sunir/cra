@@ -165,6 +165,39 @@ def _extract_t2203_three_column_table_pdfplumber(
         return candidates
 
 
+def _attach_t2203_territorial_optional_aliases_pdfplumber(
+    pdf_bytes: bytes, candidates: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Validate the secondary printed identifiers sharing two optional cells."""
+    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
+        if len(document.pages) <= 10:
+            raise ValueError("T2203 territorial Part 3 page is missing")
+        words = document.pages[10].extract_words(x_tolerance=1.5, y_tolerance=3)
+    aliases = {"NT": "56760", "NU": "56770"}
+    for candidate in candidates:
+        if candidate["printed_identifier"] != "58200":
+            continue
+        jurisdiction = candidate["evidence"]["jurisdiction_code"]
+        alias = aliases[jurisdiction]
+        box = candidate["bbox"]
+        code_matches = [word for word in words if word["text"] == alias]
+        plus_matches = [word for word in words if word["text"] == "+"
+                        and box[0] - 12 <= word["x0"] < box[0]
+                        and abs((word["top"] + word["bottom"]) / 2 - (box[1] + box[3]) / 2) < 1.5]
+        if (len(code_matches) != 1 or len(plus_matches) != 1
+                or code_matches[0]["x0"] >= plus_matches[0]["x0"]
+                or code_matches[0]["x1"] > plus_matches[0]["x0"]
+                or abs((code_matches[0]["top"] + code_matches[0]["bottom"]) / 2
+                       - (box[1] + box[3]) / 2) > 1.5):
+            raise ValueError(f"T2203 line 58200 {jurisdiction} secondary identifier is not verified")
+        candidate["evidence"]["printed_identifier_aliases"] = [{
+            "printed_identifier": alias,
+            "bbox": [float(code_matches[0][key]) for key in ("x0", "top", "x1", "bottom")],
+            "relationship": "same_value_cell_identifier",
+        }]
+    return candidates
+
+
 def _extract_t2203_nb428_family_income_pdfplumber(
     pdf_bytes: bytes, edition_id: str, language: str,
 ) -> list[dict[str, Any]]:

@@ -42,6 +42,7 @@ from .static_layout_pdfplumber import _extract_t2203_nl428_dividend_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_ns428mj_dividend_destination_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_bc428mj_donations_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_three_column_table_pdfplumber
+from .static_layout_pdfplumber import _attach_t2203_territorial_optional_aliases_pdfplumber
 
 
 def extract_t2203_part1_candidates(
@@ -16369,32 +16370,8 @@ def extract_t2203_territorial_optional_rows(
         require_plus_markers=True,
         anchor_aliases={"ME": "FM" if language == "fr" else "ME"},
     )
-    # The line 58200 cells also print compact internal line identifiers before
-    # each plus marker. Preserve those box IDs on the canonical amount field;
-    # they share the exact same value cells and must not become duplicate writes.
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        words = document[10].get_text("words")
-    aliases = {"NT": "56760", "NU": "56770"}
-    for candidate in northwest_and_nunavut:
-        if candidate["printed_identifier"] != "58200":
-            continue
-        jurisdiction = candidate["evidence"]["jurisdiction_code"]
-        alias = aliases[jurisdiction]
-        box = candidate["bbox"]
-        code_matches = [word for word in words if word[4] == alias]
-        plus_matches = [word for word in words if word[4] == "+"
-                        and box[0] - 12 <= word[0] < box[0]
-                        and abs((word[1]+word[3])/2 - (box[1]+box[3])/2) < 1.5]
-        if (len(code_matches) != 1 or len(plus_matches) != 1
-                or code_matches[0][0] >= plus_matches[0][0]
-                or code_matches[0][2] > plus_matches[0][0]
-                or abs((code_matches[0][1]+code_matches[0][3])/2
-                       - (box[1]+box[3])/2) > 1.5):
-            raise ValueError(f"T2203 line 58200 {jurisdiction} secondary identifier is not verified")
-        candidate["evidence"]["printed_identifier_aliases"] = [{
-            "printed_identifier": alias, "bbox": list(map(float, code_matches[0][:4])),
-            "relationship": "same_value_cell_identifier",
-        }]
+    # Preserve secondary box IDs without creating duplicate value destinations.
+    _attach_t2203_territorial_optional_aliases_pdfplumber(pdf_bytes, northwest_and_nunavut)
     return [*yukon, *northwest_and_nunavut]
 
 
