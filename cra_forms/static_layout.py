@@ -73,6 +73,7 @@ from .static_layout_pdfplumber import _extract_t2203_nu428mj_page100_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_ab428mj_page80_medical_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_ab428mj_page81_supplemental_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_nt428mj_page94_political_pdfplumber
+from .static_layout_pdfplumber import _extract_t2203_yt428mj_page93_medical_pdfplumber
 
 
 def extract_t2203_part1_candidates(
@@ -9238,91 +9239,7 @@ def extract_t2203_yt428mj_page93_medical_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
 ) -> list[dict[str, Any]]:
     """Map the three Yukon medical-expense worksheet cells on printed page 93."""
-    if language not in {"en", "fr"}:
-        raise ValueError("T2203 YT428MJ page-93 extraction requires en or fr")
-    en = language == "en"
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        if len(document) <= 92:
-            raise ValueError("T2203 YT428MJ medical worksheet page 93 is missing")
-        page = document[92]
-        text = " ".join(page.get_text("text").split())
-        title = "Worksheet YT428MJ" if en else "Feuille de travail YT428MJ"
-        section = (
-            "Allowable amount of medical expenses for self" if en else
-            "Montant admissible des frais médicaux pour vous-même"
-        )
-        source_lines = (
-            [
-                "Medical expenses from line 33099 of your return",
-                "Enter whichever is less: $2,834 or 3% of the amount on line 23600 of your return.",
-                'Line 1 minus line 2 (if negative, enter "0")',
-            ] if en else [
-                "Frais médicaux selon la ligne 33099 de votre déclaration",
-                "Inscrivez le montant le moins élevé : 2 834 $ ou 3 % du montant de la ligne 23600 de votre déclaration.",
-                'Ligne 1 moins ligne 2 (si négatif, inscrivez « 0 »)',
-            ]
-        )
-        if title not in text or section not in text or any(line not in text for line in source_lines):
-            raise ValueError("T2203 YT428MJ page-93 localized medical text does not match")
-        if ("line 33099" if en else "ligne 33099") not in text or ("line 23600" if en else "ligne 23600") not in text:
-            raise ValueError("T2203 YT428MJ medical worksheet input lines are missing")
-
-        marker_x = 576.0
-        specs = (
-            ("1", 488.75, 570.25, 552.0, 153.0, 165.0, 155.96),
-            ("2", 500.75, 570.50, 552.0, 165.0, 177.0, 167.96),
-            ("3", 500.75, 570.50, 552.0, 177.0, 201.0, 191.96),
-        )
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "l":
-                    start, end = item[1:3]
-                    if abs(start.y - end.y) < 0.1:
-                        horizontal.append((float(start.y), *sorted((float(start.x), float(end.x)))))
-                    elif abs(start.x - end.x) < 0.1:
-                        vertical.append((float(start.x), *sorted((float(start.y), float(end.y)))))
-                elif item[0] == "re":
-                    rect = item[1]
-                    horizontal.extend(((float(rect.y0), float(rect.x0), float(rect.x1)),
-                                       (float(rect.y1), float(rect.x0), float(rect.x1))))
-                    vertical.extend(((float(rect.x0), float(rect.y0), float(rect.y1)),
-                                     (float(rect.x1), float(rect.y0), float(rect.y1))))
-        words = page.get_text("words")
-        fields = []
-        for line, x0, x1, divider, top, bottom, marker_y in specs:
-            markers = [word for word in words if word[4] == line
-                       and abs(word[0] - marker_x) < 1.2 and abs(word[1] - marker_y) < 1.2]
-            lower_rule = any(abs(y - bottom) < 0.2 and left <= x0 + 0.8 and right >= x1 - 0.8
-                             for y, left, right in horizontal)
-            divider_rule = any(abs(x - divider) < 0.2 and y0 <= top + 0.8 and y1 >= bottom - 0.8
-                               for x, y0, y1 in vertical)
-            if line == "3":
-                left_border = any(abs(x - 489.0) < 0.2 and y0 <= top + 0.8 and y1 >= bottom - 0.8
-                                  for x, y0, y1 in vertical)
-            else:
-                left_border = True
-            if len(markers) != 1 or not lower_rule or not divider_rule or not left_border:
-                raise ValueError(f"T2203 YT428MJ page-93 line {line} cell geometry is incomplete")
-            fields.append({
-                "field_id": f"T2203:{edition_id}:yt428mj-page93:medical:line:{line}:0:decimal",
-                "identifier_kind": "worksheet_step", "printed_identifier": line,
-                "occurrence": 0, "value_type": "decimal",
-                "description": source_lines[int(line) - 1] + ".",
-                "page_index": 92, "bbox": [x0 + 0.4, top + 0.4, x1 - 0.4, bottom - 0.4],
-                "label_bbox": list(map(float, markers[0][:4])),
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": "t2203-yt428mj-page93-medical-v1",
-                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                "evidence": {"localized_source_text": source_lines[int(line) - 1],
-                    "worksheet": "YT428MJ", "printed_line": line,
-                    "source_page_index": 92, "cell_x": [x0, x1],
-                    "cell_y": [top, bottom], "decimal_divider_x": divider,
-                    "printed_operators_excluded": line in {"2", "3"}},
-            })
-        return fields
-
+    return _extract_t2203_yt428mj_page93_medical_pdfplumber(pdf_bytes, edition_id, language)
 
 def extract_t2203_yt428mj_page93_medical_rules(
     edition_id: str, language: str, candidates: Sequence[Mapping[str, Any]],

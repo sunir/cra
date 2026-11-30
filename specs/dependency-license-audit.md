@@ -487,3 +487,8 @@ PDFPlumber. All six bilingual field IDs and descriptions match, with maximum
 bbox drift of 0.152 points. The page 99 package roundtrip passed 2/2 and kept
 the credit and transfer targets intact. See [NT political-row migration
 evidence](evidence/static-layout-t2203-nt428mj-page94-political-pdfplumber-migration.json).
+The YT428MJ page 93 medical worksheet now uses PDFPlumber. All six bilingual
+field IDs and descriptions match the baseline with maximum bbox drift of 0.152
+points. The page 93 package fill/readback test passed 2/2, preserving four
+written rules per language and the line ME transfer target. See [Yukon page
+93 migration evidence](evidence/static-layout-t2203-yt428mj-page93-medical-pdfplumber-migration.json).

@@ -1,0 +1,16 @@
+{
+  "experiment": "cra P6",
+  "hypothesis": "The YT428MJ page 93 medical worksheet can move to PDFPlumber without changing bilingual fields, geometry, rule links, or fill/readback behavior.",
+  "result": {
+    "languages": ["en", "fr"],
+    "field_count": 6,
+    "field_ids_exact": true,
+    "descriptions_exact": true,
+    "maximum_bbox_or_label_bbox_drift_points": 0.152,
+    "bilingual_package_ingest_fill_and_readback_tests": "2 passed",
+    "written_rules_per_language": 4,
+    "line_me_transfer_target_preserved": true
+  },
+  "tradeoff": "No field or rule change observed; maximum bbox drift is 0.152 points.",
+  "date": "2026-11-30"
+}
