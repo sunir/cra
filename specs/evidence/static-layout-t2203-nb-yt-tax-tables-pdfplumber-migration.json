@@ -1,0 +1,29 @@
+{
+  "category": "P6",
+  "experiment": "Migrate NB428MJ and YT428MJ bracket tables to PDFPlumber",
+  "fixtures": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "results": {
+    "NB428MJ": {
+      "english_fields": 18,
+      "french_fields": 18,
+      "maximum_bbox_drift_points": 0.0,
+      "field_ids_and_descriptions_match": true,
+      "focused_bilingual_rule_tests": "2 passed"
+    },
+    "YT428MJ": {
+      "english_fields": 20,
+      "french_fields": 20,
+      "maximum_bbox_drift_points": 0.0,
+      "field_ids_and_descriptions_match": true,
+      "bilingual_fill_readback_tests": "2 passed"
+    }
+  },
+  "tradeoffs_and_limits": [
+    "Heading and branch-label words are checked as unordered page-token coverage, with vector geometry and positioned line markers used to identify fields. This is weaker than exact phrase-to-row validation.",
+    "NB428MJ has no fill/readback test in this batch.",
+    "Other static-layout extractors still use PyMuPDF; this does not clear the project license gate."
+  ]
+}
