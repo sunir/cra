@@ -165,6 +165,104 @@ def _extract_t2203_three_column_table_pdfplumber(
         return candidates
 
 
+def _extract_t2203_ab428mj_page80_medical_pdfplumber(
+    pdf_bytes: bytes, edition_id: str, language: str,
+) -> list[dict[str, Any]]:
+    """Extract Alberta other-dependant medical-expense worksheet cells (page 80)."""
+    if language not in {"en", "fr"}:
+        raise ValueError("T2203 Alberta page-80 extraction requires en or fr")
+    en = language == "en"
+    title = ("Allowable amount of medical expenses for other dependants" if en else
+             "Montant admissible des frais médicaux pour d'autres personnes à charge")
+    columns = ((302.75, 372.25, 354., "Dependant" if en else "Personne"),
+               (401.75, 471.25, 453., "Dependant" if en else "Personne"),
+               (500.75, 570.25, 552., "Dependant" if en else "Personne"))
+    row_bounds = (("1", 78., 90., 81.),
+                  ("2", 90., 114. if en else 123., 105. if en else 114.),
+                  ("3", 114. if en else 123., 126. if en else 135., 117. if en else 126.))
+    total = (500.75, 570.25, 552., 132. if en else 138., 156. if en else 162., 147. if en else 153.)
+    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
+        if len(doc.pages) < 80:
+            raise ValueError("T2203 Alberta page 80 is missing")
+        page = doc.pages[79]
+        text = page.extract_text() or ""
+        if not _localized_label_tokens_present([title, "58729"], text):
+            raise ValueError("T2203 Alberta page 80 source text mismatch")
+        verticals: list[tuple[float, float, float]] = []
+
+        def add_vertical(x: float, y0: float, y1: float) -> None:
+            if abs(x - round(x, 4)) < .0001 and y1 >= y0:
+                verticals.append((float(x), float(y0), float(y1)))
+
+        for line in page.lines:
+            if abs(line["x0"] - line["x1"]) < .1:
+                add_vertical(line["x0"], min(line["top"], line["bottom"]), max(line["top"], line["bottom"]))
+        for rect in page.rects:
+            for xkey in ("x0", "x1"):
+                add_vertical(rect[xkey], rect["top"], rect["bottom"])
+        for curve in page.curves:
+            points = [(float(x), float(y)) for x, y in curve.get("pts", [])]
+            for (x0, y0), (x1, y1) in zip(points, points[1:]):
+                if abs(x0 - x1) < .1:
+                    add_vertical(x0, min(y0, y1), max(y0, y1))
+        words = page.extract_words(x_tolerance=1.5, y_tolerance=3)
+        out = []
+        for occ, (x0, x1, divider, header) in enumerate(columns):
+            header_text = f"{header} {occ + 1}" if en else f"Personne à charge {occ + 1}"
+            matches = [match for match in page.search(re.escape(header_text), regex=True, case=True, return_chars=False)
+                       if 55 < match["top"] < 78]
+            if len(matches) != 1:
+                raise ValueError(f"T2203 Alberta page-80 dependant header {occ + 1} is not unique")
+            header_box = [float(matches[0][key]) for key in ("x0", "top", "x1", "bottom")]
+            if not en:
+                # Match PyMuPDF's search_for text-quad height on the CRA French template.
+                header_box[1] += .418
+                header_box[3] += .074
+            for step, top, bottom, marker_y in row_bounds:
+                if not any(abs(x - divider) < .4 and y0 <= top + .7 and y1 >= bottom - .7
+                           for x, y0, y1 in verticals):
+                    raise ValueError(f"T2203 Alberta page-80 cents divider is missing for {step}/{occ}")
+                markers = [word for word in words if word["text"] == step
+                           and abs(word["x0"] - 576.) < 1.2 and abs(word["top"] - marker_y) < 1.2]
+                if len(markers) != 1:
+                    raise ValueError(f"T2203 Alberta page-80 line marker {step}/{occ} is not unique")
+                out.append({"field_id": f"T2203:{edition_id}:ab428mj-page80:58729:{step}:{occ}:decimal",
+                    "identifier_kind": "worksheet_step", "printed_identifier": step, "section_id": "58729",
+                    "occurrence": occ, "value_type": "decimal",
+                    "description": (f"Alberta other-dependant medical expenses, line {step}, dependant {occ + 1}." if en else
+                        f"Frais médicaux pour les autres personnes à charge, ligne {step}, personne à charge {occ + 1}."),
+                    "page_index": 79, "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
+                    "label_bbox": header_box,
+                    "coordinate_space": "pymupdf_page_top_left_points", "decimal_divider_x": divider,
+                    "extraction_method": "t2203-ab428mj-page80-v1", "status": "geometry_candidate_review_required",
+                    "evidence": {"localized_source_text": title, "cell_bounds": [x0, top, x1, bottom],
+                        "decimal_divider_x": divider, "runtime_anchor_text": header_text,
+                        "printed_operators_excluded": True}})
+        x0, x1, divider, top, bottom, _marker_y = total
+        if not any(abs(x - divider) < .4 and y0 <= top + .7 and y1 >= bottom - .7
+                   for x, y0, y1 in verticals):
+            raise ValueError("T2203 Alberta page-80 total cents divider is missing")
+        total_label = "on line 58729" if en else "à la ligne 58729"
+        matches = page.search(re.escape(total_label), regex=True, case=True, return_chars=False)
+        if len(matches) != 1:
+            raise ValueError("T2203 Alberta page-80 total instruction is not unique")
+        out.append({"field_id": f"T2203:{edition_id}:ab428mj-page80:58729:4:0:decimal",
+            "identifier_kind": "worksheet_step", "printed_identifier": "4", "section_id": "58729",
+            "occurrence": 0, "value_type": "decimal",
+            "description": ("Alberta other-dependant medical expenses total transferred to line 58729." if en else
+                "Total des frais médicaux admissibles pour les autres personnes à charge, transféré à la ligne 58729."),
+            "page_index": 79, "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
+            "label_bbox": [float(matches[0][key]) for key in ("x0", "top", "x1", "bottom")],
+            "coordinate_space": "pymupdf_page_top_left_points", "decimal_divider_x": divider,
+            "extraction_method": "t2203-ab428mj-page80-v1", "status": "geometry_candidate_review_required",
+            "evidence": {"localized_source_text": title, "cell_bounds": [x0, top, x1, bottom],
+                "decimal_divider_x": divider, "runtime_anchor_text": total_label,
+                "printed_operators_excluded": True}})
+        if len(out) != 10:
+            raise ValueError(f"T2203 Alberta page-80 expected 10 fields, found {len(out)}")
+        return out
+
+
 def _extract_t2203_nu428mj_page100_dividend_pdfplumber(
     pdf_bytes: bytes, edition_id: str, language: str,
 ) -> dict[str, Any]:

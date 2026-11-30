@@ -70,6 +70,7 @@ from .static_layout_pdfplumber import _extract_t2203_nu428mj_page100_dividend_pd
 from .static_layout_pdfplumber import _extract_t2203_nt428mj_page94_dividend_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_bc428mj_page83_political_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_nu428mj_page100_pdfplumber
+from .static_layout_pdfplumber import _extract_t2203_ab428mj_page80_medical_pdfplumber
 
 
 def extract_t2203_part1_candidates(
@@ -3932,79 +3933,7 @@ def extract_t2203_ab428mj_page80_medical_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
 ) -> list[dict[str, Any]]:
     """Extract Alberta other-dependant medical-expense worksheet cells (page 80)."""
-    if language not in {"en", "fr"}:
-        raise ValueError("T2203 Alberta page-80 extraction requires en or fr")
-    en = language == "en"
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as doc:
-        if len(doc) < 80:
-            raise ValueError("T2203 Alberta page 80 is missing")
-        page = doc[79]
-        text = " ".join(page.get_text("text").split())
-        title = "Allowable amount of medical expenses for other dependants" if en else "Montant admissible des frais médicaux pour d'autres personnes à charge"
-        if title.casefold() not in text.casefold() or "58729" not in text:
-            raise ValueError("T2203 Alberta page 80 source text mismatch")
-        # The three repeated dependant columns share x positions with page 79.
-        columns = ((302.75,372.25,354.,"Dependant" if en else "Personne"),
-                   (401.75,471.25,453.,"Dependant" if en else "Personne"),
-                   (500.75,570.25,552.,"Dependant" if en else "Personne"))
-        shifts = (0., 0., 0.)
-        row_bounds = (("1",78.,90.,81.), ("2",90.,114. if en else 123.,105. if en else 114.),
-                      ("3",114. if en else 123.,126. if en else 135.,117. if en else 126.))
-        total = (500.75,570.25,552.,132. if en else 138.,156. if en else 162.,147. if en else 153.)
-        verticals=[]
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "l":
-                    a,b=item[1:3]
-                    if abs(a.x-b.x)<.1:
-                        verticals.append((float(a.x),min(float(a.y),float(b.y)),max(float(a.y),float(b.y))))
-                elif item[0] == "re":
-                    r=item[1]
-                    verticals.extend(((float(r.x0),float(r.y0),float(r.y1)),(float(r.x1),float(r.y0),float(r.y1))))
-        out=[]
-        for occ,(x0,x1,divider,header) in enumerate(columns):
-            header_text=f"{header} {occ+1}" if en else f"Personne à charge {occ+1}"
-            matches=[r for r in page.search_for(header_text) if 55<r.y0<78]
-            if len(matches)!=1:
-                raise ValueError(f"T2203 Alberta page-80 dependant header {occ+1} is not unique")
-            dy=shifts[occ]
-            for step,top,bottom,marker_y in row_bounds:
-                top+=dy; bottom+=dy; marker_y+=dy
-                if not any(abs(x-divider)<.4 and y0<=top+.7 and y1>=bottom-.7 for x,y0,y1 in verticals):
-                    raise ValueError(f"T2203 Alberta page-80 cents divider is missing for {step}/{occ}")
-                markers=[w for w in page.get_text("words") if w[4]==step and abs(w[0]-576.)<1.2 and abs(w[1]-marker_y)<1.2]
-                if len(markers)!=1:
-                    raise ValueError(f"T2203 Alberta page-80 line marker {step}/{occ} is not unique")
-                out.append({"field_id":f"T2203:{edition_id}:ab428mj-page80:58729:{step}:{occ}:decimal",
-                    "identifier_kind":"worksheet_step","printed_identifier":step,"section_id":"58729",
-                    "occurrence":occ,"value_type":"decimal",
-                    "description":(f"Alberta other-dependant medical expenses, line {step}, dependant {occ+1}." if en else
-                        f"Frais médicaux pour les autres personnes à charge, ligne {step}, personne à charge {occ+1}."),
-                    "page_index":79,"bbox":[x0+.5,top+.5,x1-.5,bottom-.5],
-                    "label_bbox":list(map(float,matches[0])),"coordinate_space":"pymupdf_page_top_left_points",
-                    "decimal_divider_x":divider,"extraction_method":"t2203-ab428mj-page80-v1",
-                    "status":"geometry_candidate_review_required",
-                    "evidence":{"localized_source_text":title,"cell_bounds":[x0,top,x1,bottom],
-                        "decimal_divider_x":divider,"runtime_anchor_text":header_text,
-                        "printed_operators_excluded":True}})
-        x0,x1,divider,top,bottom,my=total
-        if not any(abs(x-divider)<.4 and y0<=top+.7 and y1>=bottom-.7 for x,y0,y1 in verticals):
-            raise ValueError("T2203 Alberta page-80 total cents divider is missing")
-        total_label="on line 58729" if en else "à la ligne 58729"
-        matches=page.search_for(total_label)
-        if len(matches)!=1: raise ValueError("T2203 Alberta page-80 total instruction is not unique")
-        out.append({"field_id":f"T2203:{edition_id}:ab428mj-page80:58729:4:0:decimal",
-            "identifier_kind":"worksheet_step","printed_identifier":"4","section_id":"58729",
-            "occurrence":0,"value_type":"decimal","description":("Alberta other-dependant medical expenses total transferred to line 58729." if en else
-                "Total des frais médicaux admissibles pour les autres personnes à charge, transféré à la ligne 58729."),
-            "page_index":79,"bbox":[x0+.5,top+.5,x1-.5,bottom-.5],"label_bbox":list(map(float,matches[0])),
-            "coordinate_space":"pymupdf_page_top_left_points","decimal_divider_x":divider,
-            "extraction_method":"t2203-ab428mj-page80-v1","status":"geometry_candidate_review_required",
-            "evidence":{"localized_source_text":title,"cell_bounds":[x0,top,x1,bottom],"decimal_divider_x":divider,
-                "runtime_anchor_text":total_label,"printed_operators_excluded":True}})
-        if len(out)!=10: raise ValueError(f"T2203 Alberta page-80 expected 10 fields, found {len(out)}")
-        return out
-
+    return _extract_t2203_ab428mj_page80_medical_pdfplumber(pdf_bytes, edition_id, language)
 
 def extract_t2203_ab428mj_page80_medical_rules(
     edition_id: str, language: str, candidates: Sequence[Mapping[str, Any]],

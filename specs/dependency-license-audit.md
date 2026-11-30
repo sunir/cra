@@ -472,3 +472,8 @@ bilingual field IDs and descriptions match the PyMuPDF baseline with maximum
 bbox drift of 0.152 points. The page 100 bilingual package ingest/fill/
 readback test passed 2/2, preserving all 21 written rules per language. See
 [Nunavut page 100 migration evidence](evidence/static-layout-t2203-nu428mj-page100-pdfplumber-migration.json).
+The AB428MJ page 80 other-dependant medical worksheet now uses PDFPlumber.
+All 20 bilingual field IDs and descriptions match exactly; maximum bbox drift
+is 0.152 points after a small French header-anchor calibration. The package
+ingest/fill/readback test passed 2/2, preserving 11 written rules per language
+and all 10 filled values. See [Alberta page 80 migration evidence](evidence/static-layout-t2203-ab428mj-page80-medical-pdfplumber-migration.json).

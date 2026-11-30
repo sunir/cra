@@ -1,0 +1,17 @@
+{
+  "experiment": "cra P6",
+  "hypothesis": "The AB428MJ page 80 other-dependant medical worksheet can move to PDFPlumber without changing bilingual field mapping, written rules, or fill/readback behavior.",
+  "result": {
+    "languages": ["en", "fr"],
+    "field_count": 20,
+    "field_ids_exact": true,
+    "descriptions_exact": true,
+    "maximum_bbox_or_label_bbox_drift_points": 0.152,
+    "bilingual_package_ingest_fill_and_readback_tests": "2 passed",
+    "written_rules_per_language": 11,
+    "values_read_back_per_language": 10,
+    "french_header_anchor_calibration_points": {"top": 0.418, "bottom": 0.074}
+  },
+  "tradeoff": "Small language-specific French header-label bbox correction reproduces the prior PyMuPDF text quad; writable cell boxes and rules are unchanged.",
+  "date": "2026-11-30"
+}
