@@ -369,3 +369,9 @@ English and French, all 12 field IDs, descriptions, and rules match the
 PyMuPDF baseline; maximum cell/label bbox drift is 0.151 points. The bilingual
 package fill and PDF readback test passed 2/2. See [western subtotal migration
 evidence](evidence/static-layout-t2203-western-subtotals-pdfplumber-migration.json).
+The Manitoba central line 58040 destination has moved to PDFPlumber. Its
+English and French field IDs and descriptions match the old extractor, with
+0.168-point maximum bbox drift; bilingual package ingest, fill, and readback
+passed 2/2. The evidence row places the 58040 marker at the end rather than
+the beginning of extracted row text. See [line 58040 migration
+evidence](evidence/static-layout-t2203-central-58040-pdfplumber-migration.json).

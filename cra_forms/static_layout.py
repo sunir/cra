@@ -50,6 +50,7 @@ from .static_layout_pdfplumber import _extract_t2203_lettered_credit_fields_pdfp
 from .static_layout_pdfplumber import _extract_t2203_credit_rate_bases_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_central_s11mj_subtotals_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_western_subtotals_pdfplumber
+from .static_layout_pdfplumber import _extract_t2203_central_58040_pdfplumber
 
 
 def extract_t2203_part1_candidates(
@@ -15372,52 +15373,7 @@ def extract_t2203_central_58040_candidate(
     pdf_bytes: bytes, edition_id: str, language: str,
 ) -> list[dict[str, Any]]:
     """Map Manitoba's single-jurisdiction Part 3 basic-personal-amount cell."""
-    if language not in {"en", "fr"}:
-        raise ValueError("T2203 central line 58040 requires an official language")
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        if len(document) <= 6:
-            raise ValueError("T2203 Part 3 page is missing")
-        page = document[6]
-        words = page.get_text("words")
-        markers = [w for w in words if w[4] == "58040" and w[0] > 250]
-        if len(markers) != 1:
-            raise ValueError("T2203 Part 3 line-58040 row marker is not unique")
-        marker = markers[0]
-        cy = (marker[1] + marker[3]) / 2
-        vertical = []
-        horizontal = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "l":
-                    a, b = item[1], item[2]
-                    if abs(a.x-b.x) < .1:
-                        vertical.append((float(a.x), min(float(a.y),float(b.y)), max(float(a.y),float(b.y))))
-                    elif abs(a.y-b.y) < .1:
-                        horizontal.append((float(a.y), min(float(a.x),float(b.x)), max(float(a.x),float(b.x))))
-        bounds = [(y0,y1) for x,y0,y1 in vertical if abs(x-570.) < .6 and y0-.5 <= cy <= y1+.5]
-        if len(bounds) != 1:
-            raise ValueError("T2203 Part 3 line-58040 Manitoba cell bounds are not unique")
-        top,bottom=bounds[0]
-        row_text=" ".join(page.get_textbox(pymupdf.Rect(24,top-2,326.75,bottom-.1)).split())
-        expected=("MB: Amount from line 58040 on Worksheet MB428MJ" if language=="en" else
-                  "MB : Montant de la feuille de travail MB428MJ pour la ligne 58040")
-        if expected.casefold() not in row_text.casefold():
-            raise ValueError("T2203 Part 3 line-58040 localized row description does not match")
-        if not any(abs(y-bottom)<.6 and left<=531.25 and right>=588.0
-                   for y,left,right in horizontal):
-            raise ValueError("T2203 Part 3 line-58040 Manitoba cell lower rule is missing")
-        return [{
-            "field_id":f"T2203:{edition_id}:line_column:58040.9:0:decimal",
-            "identifier_kind":"line_column","printed_identifier":"58040","occurrence":0,
-            "value_type":"decimal","description":expected,"page_index":6,
-            "bbox":[531.25,top+.5,588.0,bottom-.5],"label_bbox":list(map(float,marker[:4])),
-            "coordinate_space":"pymupdf_page_top_left_points",
-            "extraction_method":"t2203-part3-central-58040-v1",
-            "status":"geometry_candidate_review_required","decimal_divider_x":570.0,
-            "evidence":{"source_row_label":row_text,"jurisdiction_code":"MB",
-                "jurisdiction":"Manitoba","source_page_index":6,
-                "cell_x":[518.75,588.5],"cell_y":[top,bottom],"decimal_divider_x":570.0},
-        }]
+    return _extract_t2203_central_58040_pdfplumber(pdf_bytes, edition_id, language)
 
 
 def extract_t2203_central_table_candidates(
