@@ -6075,3 +6075,171 @@ def _extract_t2203_sks2mj_page68_pdfplumber(
         if len(out) != 14:
             raise ValueError("T2203 SK(S2)MJ page 68 must yield fourteen amount fields")
         return out
+
+
+def _extract_t2203_sks12mj_page70_pdfplumber(
+    pdf_bytes: bytes, edition_id: str, language: str,
+) -> list[dict[str, Any]]:
+    """Map the receipt grid and writable amounts on Saskatchewan Schedule SK(S12)MJ."""
+    if language not in {"en", "fr"}:
+        raise ValueError("T2203 SK(S12)MJ page-70 extraction requires an official language")
+    en = language == "en"
+    headers = ({
+        "date": "Date on sales slip or contract",
+        "supplier": "Supplier or contractor Name",
+        "gst_hst": "GST/HST No. (if applicable)",
+        "description": "Description",
+        "amount": "Amount paid (including all applicable taxes)",
+    } if en else {
+        "date": "Date sur la facture ou le contrat",
+        "supplier": "Fournisseur ou entrepreneur Nom",
+        "gst_hst": "Numéro de la TPS/TVH (s'il y a lieu)",
+        "description": "Description",
+        "amount": "Montant payé (toutes taxes comprises)",
+    })
+    labels = ({
+        "1": "Total eligible expenses", "3": "Line 1 minus line 2",
+        "4": "Amount of eligible expenses included in the amount on line 3 being claimed by other eligible family members",
+        "5": "Home renovation expenses",
+    } if en else {
+        "1": "Total des dépenses admissibles", "3": "Ligne 1 moins ligne 2",
+        "4": "Montant des dépenses admissibles inclus à la ligne 3 et demandé par d'autres membres admissibles de votre famille",
+        "5": "Dépenses pour la rénovation domiciliaire",
+    })
+    title = "Saskatchewan Home Renovation Tax Credit" if en else "Crédit d'impôt de la Saskatchewan pour la rénovation domiciliaire"
+    row_count = 21 if en else 24
+    table_top = 213. if en else 219.
+    table_bottom = table_top + 12. * row_count
+    calc_specs = ([
+        ("1", 468., 492., 483.), ("3", 504., 516., 507.),
+        ("4", 516., 540., 531.), ("5", 540., 564., 555.),
+    ] if en else [
+        ("1", 510., 534., 525.), ("3", 546., 558., 549.),
+        ("4", 558., 570., 561.), ("5", 570., 603., 594.),
+    ])
+    column_ranges = {
+        "date": (24., 96.), "supplier": (96., 225.), "gst_hst": (225., 303.),
+        "description": (303., 489.), "amount": (489., 570.),
+    }
+    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
+        if len(doc.pages) <= 69:
+            raise ValueError("T2203 SK(S12)MJ page 70 is missing")
+        page = doc.pages[69]
+        raw_words=page.extract_words(x_tolerance=1.5,y_tolerance=3)
+        words=[(w["x0"],w["top"],w["x1"],w["bottom"],w["text"],0,0,0) for w in raw_words]
+        text=" ".join(w["text"] for w in raw_words)
+        required=[title,headers["date"].split()[0],headers["description"],labels["1"],labels["3"],"58340","5,000" if en else "5 000"]
+        if not _localized_label_tokens_present(required,text):
+            raise ValueError("T2203 SK(S12)MJ page-70 localized text does not match")
+        horizontals: list[tuple[float,float,float]]=[]
+        verticals: list[tuple[float,float,float]]=[]
+        def add_segment(x0,y0,x1,y1):
+            if abs(y0-y1)<.1: horizontals.append((float(y0),*sorted((float(x0),float(x1)))))
+            elif abs(x0-x1)<.1: verticals.append((float(x0),*sorted((float(y0),float(y1)))))
+        for line_item in page.lines:
+            add_segment(line_item["x0"],line_item["top"],line_item["x1"],line_item["bottom"])
+        for rect in page.rects:
+            x0,y0,x1,y1=(rect[key] for key in ("x0","top","x1","bottom"))
+            add_segment(x0,y0,x1,y0); add_segment(x1,y0,x1,y1)
+            add_segment(x1,y1,x0,y1); add_segment(x0,y1,x0,y0)
+        for curve in page.curves:
+            points=[(float(x),float(y)) for x,y in curve.get("pts",[])]
+            for (x0,y0),(x1,y1) in zip(points,points[1:]): add_segment(x0,y0,x1,y1)
+
+        def header_bbox(key: str) -> list[float]:
+            left, right = column_ranges[key]
+            selected = [w for w in words if 165. <= w[1] < table_top and
+                        w[0] >= left - .1 and w[2] <= right + .1]
+            if not selected:
+                raise ValueError(f"T2203 SK(S12)MJ {key} column heading is missing")
+            return [min(w[0] for w in selected), min(w[1] for w in selected),
+                    max(w[2] for w in selected), max(w[3] for w in selected)]
+
+        label_boxes = {key: header_bbox(key) for key in headers}
+        anchor_labels = ({"date": "Date", "supplier": "Name", "gst_hst": "GST/HST",
+                          "description": "Description", "amount": "Amount paid"} if en else
+                         {"date": "Date", "supplier": "Nom", "gst_hst": "TPS/TVH",
+                          "description": "Description", "amount": "Montant payé"})
+        # Check each actual row rule and amount cents divider before emitting any cells.
+        for row in range(row_count + 1):
+            y = table_top + 12. * row
+            for left, right in ((24., 96.), (96., 225.), (225., 303.), (303., 489.), (489., 570.)):
+                covered = max((hi for yy, lo, hi in horizontals
+                               if abs(yy - y) < .35 and lo <= left + .5 and hi >= right - .5), default=0.)
+                if covered < right - .5:
+                    raise ValueError(f"T2203 SK(S12)MJ receipt row boundary {row} is missing")
+        plus_words = [w for w in words if w[4] == "+" and abs(w[0] - 491.8) < 1.]
+        if len(plus_words) != row_count - 1:
+            raise ValueError("T2203 SK(S12)MJ receipt-row count differs from the localized PDF")
+        fields: list[dict[str, Any]] = []
+        method = "t2203-sks12mj-page70-v1"
+        for row in range(row_count):
+            top = table_top + 12. * row
+            bottom = top + 12.
+            for key in ("date", "supplier", "gst_hst", "description", "amount"):
+                left, right = column_ranges[key]
+                if key == "amount" and row:
+                    left = 500.75
+                if key == "amount":
+                    divider_ok = any(abs(x - 552.) < .35 and y0 <= top + .5 and y1 >= bottom - .5
+                                     for x, y0, y1 in verticals)
+                    if not divider_ok:
+                        raise ValueError(f"T2203 SK(S12)MJ receipt amount row {row + 1} has no cents divider")
+                field_type = "decimal" if key == "amount" else "text"
+                row_no = row + 1
+                description = (f"Receipt row {row_no}: {headers[key]}." if en else
+                               f"Ligne de reçu {row_no} : {headers[key]}.")
+                fields.append({
+                    "field_id": f"T2203:{edition_id}:sks12mj:page70:receipt:row:{row_no:02d}:{key}:0:{field_type}",
+                    "identifier_kind": "table_cell", "printed_identifier": f"receipt-row-{row_no:02d}-{key}",
+                    "section_id": "SK(S12)MJ-receipts", "occurrence": 0,
+                    "value_type": field_type, "description": description,
+                    "page_index": 69, "bbox": [left + .5, top + .5, right - .5, bottom - .5],
+                    "label_bbox": label_boxes[key], "coordinate_space": "pymupdf_page_top_left_points",
+                    "extraction_method": method, "status": "geometry_candidate_review_required",
+                    "decimal_divider_x": 552. if key == "amount" else None,
+                    "evidence": {"form_section": "Schedule SK(S12)MJ eligible renovation receipts",
+                                 "localized_source_text": headers[key], "runtime_anchor_text": anchor_labels[key],
+                                 "row": row_no,
+                                 "row_count": row_count, "cell_x": [left, right],
+                                 "cell_y": [top, bottom], "decimal_divider_x": 552. if key == "amount" else None,
+                                 "operator_excluded": key == "amount" and row > 0},
+                })
+        line_labels = {
+            "1": "Total eligible expenses" if en else "Total des dépenses admissibles",
+            "3": "Line 1 minus line 2" if en else "Ligne 1 moins ligne 2",
+            "4": labels["4"],
+            "5": "Line 3 minus line 4 (if negative, enter \"0\")" if en else
+                 "Ligne 3 moins ligne 4 (si négatif, inscrivez « 0 »)",
+        }
+        for line, top, bottom, marker_y in calc_specs:
+            markers = [w for w in words if w[4] == line and abs(w[0] - 576.) < 1.
+                       and abs(w[1] - marker_y) < 1.5]
+            right = 570.25 if en else 570.5
+            left = 500.75
+            if len(markers) != 1 or not any(abs(y - bottom) < .35 and lo <= left + .1 and hi >= right - .5
+                                            for y, lo, hi in horizontals):
+                raise ValueError(f"T2203 SK(S12)MJ line {line} cell or marker is missing")
+            if not any(abs(x - 552.) < .35 and y0 <= top + .5 and y1 >= bottom - .5
+                       for x, y0, y1 in verticals):
+                raise ValueError(f"T2203 SK(S12)MJ line {line} cents divider is missing")
+            fields.append({
+                "field_id": f"T2203:{edition_id}:sks12mj:page70:line:{line}:0:decimal",
+                "identifier_kind": "line", "printed_identifier": line,
+                "section_id": "SK(S12)MJ-renovation-credit", "occurrence": 0,
+                "value_type": "decimal", "description": f"SK(S12)MJ line {line}: {line_labels[line]}.",
+                "page_index": 69, "bbox": [left + .5, top + .5, right - .5, bottom - .5],
+                "label_bbox": list(map(float, markers[0][:4])),
+                "coordinate_space": "pymupdf_page_top_left_points",
+                "extraction_method": method, "status": "geometry_candidate_review_required",
+                "decimal_divider_x": 552.,
+                "evidence": {"form_section": "Schedule SK(S12)MJ Saskatchewan home renovation tax credit",
+                             "printed_line": line, "localized_source_text": line_labels[line],
+                             "cell_x": [left, right], "cell_y": [top, bottom],
+                             "decimal_divider_x": 552., "operator_excluded": True,
+                             "fixed_constants": (["$5,000 standard maximum", "$6,000 if all eligible family members are age 65+", "$1,000 base amount"] if en else
+                                                 ["maximum standard de 5 000 $", "maximum de 6 000 $ si tous les membres admissibles ont 65 ans ou plus", "montant de base de 1 000 $"]) if line in {"1", "3", "5"} else []},
+            })
+        if len(fields) != row_count * 5 + 4:
+            raise ValueError("T2203 SK(S12)MJ page 70 candidate count is inconsistent")
+        return fields

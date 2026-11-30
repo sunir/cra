@@ -1,0 +1,15 @@
+{
+  "experiment": "cra P6",
+  "hypothesis": "The SK(S12)MJ receipt grid and summary amounts can move to PDFPlumber while preserving bilingual field identities, row count, value types, and PDF fill/readback.",
+  "result": {
+    "languages": ["en", "fr"],
+    "field_counts": {"en": 109, "fr": 124},
+    "field_ids_exact": true,
+    "descriptions_exact": true,
+    "maximum_bbox_or_label_bbox_drift_points": 0.151,
+    "bilingual_package_ingest_fill_and_readback_tests": "2 passed",
+    "receipt_value_types_preserved": ["date/text", "text", "decimal"]
+  },
+  "tradeoff": "No mapping, value-type, or geometry changes observed; maximum cell/header bbox drift is 0.151 points. The bilingual tests filled and read back every receipt and summary cell.",
+  "date": "2026-11-30"
+}

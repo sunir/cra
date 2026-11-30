@@ -403,8 +403,8 @@ migration evidence](evidence/static-layout-t2203-on428-health-premium-pdfplumber
 The SK428MJ page 67 tax-payable fields are PDFPlumber-backed now. All 28
 bilingual field IDs and descriptions match the baseline; maximum cell/marker
 bbox drift is 0.151 points. The bilingual package ingest, fill, and readback
-test passed 2/2 alongside the existing dependent-child mapping. The adjacent
-dependent-child table still uses PyMuPDF. See [SK tax-payable migration
+test passed 2/2 alongside the existing dependent-child mapping; the following
+migration also moved that table to PDFPlumber. See [SK tax-payable migration
 evidence](evidence/static-layout-t2203-sk428-tax-payable-pdfplumber-migration.json).
 The adjacent SK428MJ dependent-child table now also uses PDFPlumber. Its 24
 bilingual field IDs and descriptions match the baseline, and the paired page
@@ -416,3 +416,7 @@ bilingual fields retain exact IDs and descriptions, including both line 7
 occurrences for source and calculated result. The package roundtrip passed
 2/2 with all linked rules preserved. Maximum bbox drift is 0.168 points in
 French and 0.151 points in English. See [SK(S2)MJ migration evidence](evidence/static-layout-t2203-sks2mj-page68-pdfplumber-migration.json).
+The SK(S12)MJ receipt grid and summary cells also moved to PDFPlumber. All
+233 bilingual field IDs and descriptions match the baseline, with maximum
+cell/header bbox drift of 0.151 points. The package tests passed 2/2 after
+filling and reading back all 109 English or 124 French cells. See [receipt grid migration evidence](evidence/static-layout-t2203-sks12mj-receipts-pdfplumber-migration.json).
