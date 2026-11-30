@@ -1,0 +1,19 @@
+{
+  "category": "P6",
+  "experiment": "Migrate the ON428MJ worksheet page 52 extractor to PDFPlumber",
+  "fixtures": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "results": {
+    "english_fields": 21,
+    "french_fields": 21,
+    "maximum_bbox_drift_points": 0.0,
+    "field_ids_and_descriptions_match": true,
+    "fill_readback_test": "2 bilingual cases passed"
+  },
+  "tradeoffs_and_limits": [
+    "Localized section titles are checked as unordered page-token coverage due to column ordering; row markers and vector geometry bind fields. This is weaker than exact ordered phrase-to-row validation.",
+    "Other static-layout extractors still use PyMuPDF; this does not clear the project license gate."
+  ]
+}
