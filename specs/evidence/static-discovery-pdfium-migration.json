@@ -1,0 +1,36 @@
+{
+  "experiment_id": "static-discovery-pdfium-migration-20261130",
+  "project": "cra",
+  "category": "P6",
+  "hypothesis": "PDFPlumber text/vector/image extraction with PDFium raster rendering can replace static discovery's PyMuPDF backend while preserving its CRA fixture outputs.",
+  "implementation": "The working-tree static discovery path now opens PDFs with PDFPlumber, uses PDFPlumber curves/rectangles/lines and positioned word extraction, and renders raster pages with PDFium/Pillow. Raster box detection and deskew mapping use backend-neutral point rectangles. No PyMuPDF import remains in cra_forms/static_discovery.py.",
+  "environment": {
+    "pdfplumber": "0.11.11",
+    "pypdfium2": "5.15.2",
+    "Pillow": "13.0.0",
+    "tesseract": "5.3.4",
+    "fixtures": "synthetic static-layout fixtures, bilingual T1CSB-93, bilingual T2203"
+  },
+  "result": {
+    "focused_synthetic_suite": "35 passed, 5 deselected in 145.95 seconds",
+    "targeted_cra_suite": "3 passed, 2 failed in 25.92 seconds",
+    "remaining_failures": {
+      "english_t1csb_93_raster_cells": {"expected": 118, "observed": 108},
+      "french_t1csb_93_raster_cells": {"expected": 103, "observed": 105}
+    },
+    "t2203_real_cra_discovery": "passed",
+    "raster_base_counts": {
+      "english_t1csb_page_1_pdfium": 108,
+      "english_t1csb_page_1_pymupdf": 118,
+      "french_t1csb_page_1_pdfium": 86,
+      "french_t1csb_page_1_pymupdf": 82
+    }
+  },
+  "limitations": [
+    "The migration is not yet parity-complete: the bilingual T1CSB raster-cell count differs from the pinned output by -10 English and +2 French candidates.",
+    "The passing synthetic subset excludes the two archived bilingual raster tests, the real T2203 fixture and two end-to-end mapping cases; the T2203 fixture and mapping cases passed in the targeted run.",
+    "This is cross-engine output parity, not independent field-boundary ground truth.",
+    "Specialized static form layout still imports PyMuPDF; test code and the locked dependency still contain PyMuPDF."
+  ],
+  "next_step": "Compare PDFium and PyMuPDF raster pixel intensities and deskewed box geometries on T1CSB-93, then tune or document a deliberate backend-specific threshold before accepting the discovery migration."
+}

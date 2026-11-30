@@ -226,8 +226,11 @@ are now PyMuPDF-import-free in the worktree. Four bilingual T2203 OCR cases
 passed after migration: raster/scaled/rotated pages and shifted content with
 bounded registration. The same selected values were read; the shifted content
 translation was recovered within 2 pt and an overbound shift was rejected.
-Static discovery and specialized static layout still directly import PyMuPDF;
-generic intake retains a legacy duck-typed PyMuPDF OCR seam; the locked
-dependency and many test imports remain. See [static OCR replacement
+Static discovery is PyMuPDF-import-free in the working tree, but its
+bilingual raster-cell regression currently differs by 10 English and 2 French
+candidates on the pinned T1CSB-93 scans. Specialized static layout still
+directly imports PyMuPDF; generic intake retains a legacy duck-typed PyMuPDF
+OCR seam; the locked dependency and many test imports remain. See [static
+discovery migration evidence](evidence/static-discovery-pdfium-migration.json). See [static OCR replacement
 evidence](evidence/static-ocr-pdfium-tesseract-transform-regression.json) and
 [PDFium image canonicalization evidence](evidence/static-runtime-pdfium-image-canonicalization.json).
