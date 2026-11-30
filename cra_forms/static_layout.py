@@ -56,6 +56,7 @@ from .static_layout_pdfplumber import _extract_t2203_on428_line23_destination_pd
 from .static_layout_pdfplumber import _extract_t2203_on428_page47_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_on428mj_minimum_tax_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_on428mj_health_premium_pdfplumber
+from .static_layout_pdfplumber import _extract_t2203_sk428mj_tax_payable_pdfplumber
 
 
 def extract_t2203_part1_candidates(
@@ -1900,112 +1901,7 @@ def extract_t2203_sk428mj_tax_payable_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
 ) -> list[dict[str, Any]]:
     """Extract Saskatchewan Part 4 lines 33–46 from PDF page 67."""
-    if language not in {"en", "fr"}:
-        raise ValueError("T2203 SK428MJ tax-payable extraction requires an official language")
-    en = language == "en"
-    labels = {
-        "33": ("Amount from line 32 of the previous page" if en else "Montant de la ligne 32 de la page précédente"),
-        "34": ("Saskatchewan political contributions made in 2025" if en else "Contributions politiques de la Saskatchewan versées en 2025"),
-        "35": ("Saskatchewan political contribution tax credit (use Worksheet SK428MJ)" if en else "Crédit d'impôt de la Saskatchewan pour contributions politiques (utilisez la feuille de travail SK428MJ)"),
-        "36": ('Line 33 minus line 35 (if negative, enter "0")' if en else 'Ligne 33 moins ligne 35 (si négatif, inscrivez « 0 »)'),
-        "37": ("For investments in venture capital corporations registered in Saskatchewan" if en else "Pour les placements dans des sociétés de capital de risque de travailleurs enregistrées auprès du gouvernement de la Saskatchewan"),
-        "38": ("For investments in venture capital corporations registered federally" if en else "Pour les placements dans des sociétés de capital de risque de travailleurs enregistrées auprès du gouvernement fédéral"),
-        "39": ("Line 37 plus line 38 (maximum $875)" if en else "Ligne 37 plus ligne 38 (maximum 875 $)"),
-        "40": ('Line 36 minus line 39 (if negative, enter "0")' if en else 'Ligne 36 moins ligne 39 (si négatif, inscrivez « 0 »)'),
-        "41": ("Saskatchewan mineral exploration tax credit (complete Form T1279)" if en else "Crédit d'impôt de la Saskatchewan pour exploration minière (remplissez le formulaire T1279)"),
-        "42": ('Line 40 minus line 41 (if negative, enter "0")' if en else 'Ligne 40 moins ligne 41 (si négatif, inscrivez « 0 »)'),
-        "43": ("Saskatchewan graduate tuition tax credit (complete Form RC360)" if en else "Crédit d'impôt pour frais de scolarité des diplômés de la Saskatchewan (remplissez le formulaire RC360)"),
-        "44": ('Line 42 minus line 43 (if negative, enter "0")' if en else 'Ligne 42 moins ligne 43 (si négatif, inscrivez « 0 »)'),
-        "45": ("Enter your Saskatchewan qualifying environmental trust tax credit." if en else "Inscrivez votre crédit d'impôt de la Saskatchewan relatif à une fiducie pour l'environnement admissible."),
-        "46": ('Saskatchewan tax Line 44 minus line 45 (if negative, enter "0")' if en else 'Impôt de la Saskatchewan Ligne 44 moins ligne 45 (si négatif, inscrivez « 0 »)'),
-    }
-    en_rows = {
-        "33": (488.75, 39., 570.51, 51., 552.), "34": (380.75, 51., 462.51, 63., 444.),
-        "35": (500.75, 63., 570.51, 75., 552.), "36": (500.75, 75., 570.51, 87., 552.),
-        "37": (380.75, 108., 462.51, 120., 444.), "38": (392.75, 132., 462.51, 144., 444.),
-        "39": (500.75, 144., 570.51, 156., 552.), "40": (500.75, 156., 570.51, 168., 552.),
-        "41": (500.75, 168., 570.51, 180., 552.), "42": (500.75, 180., 570.51, 192., 552.),
-        "43": (500.75, 204., 570.51, 216., 552.), "44": (500.75, 216., 570.51, 228., 552.),
-        "45": (500.75, 228., 570.51, 240., 552.), "46": (500.75, 252., 570.51, 264., 552.),
-    }
-    fr_rows = {
-        "33": en_rows["33"], "34": en_rows["34"], "35": (500.75, 75., 570.51, 87., 552.),
-        "36": (500.75, 87., 570.51, 99., 552.), "37": (380.75, 132., 462.51, 144., 444.),
-        "38": (392.75, 165., 462.51, 177., 444.), "39": (500.75, 177., 570.51, 189., 552.),
-        "40": (500.75, 189., 570.51, 201., 552.), "41": (500.75, 201., 570.51, 213., 552.),
-        "42": (500.75, 213., 570.51, 225., 552.), "43": (500.75, 237., 570.51, 249., 552.),
-        "44": (500.75, 249., 570.51, 261., 552.), "45": (500.75, 261., 570.51, 273., 552.),
-        "46": (500.75, 285., 570.51, 297., 552.),
-    }
-    expected = {
-        "33": (576., 42.), "34": (468., 54.), "35": (576., 66. if en else 78.),
-        "36": (576., 78. if en else 90.), "37": (468., 111. if en else 135.),
-        "38": (468., 135. if en else 168.), "39": (576., 147. if en else 180.),
-        "40": (576., 159. if en else 192.), "41": (576., 171. if en else 204.),
-        "42": (576., 183. if en else 216.), "43": (576., 207. if en else 240.),
-        "44": (576., 219. if en else 252.), "45": (576., 231. if en else 264.),
-        "46": (576., 255. if en else 288.),
-    }
-    rows = en_rows if en else fr_rows
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as doc:
-        if len(doc) <= 66:
-            raise ValueError("T2203 SK428MJ page 67 is missing")
-        page = doc[66]
-        text = " ".join(page.get_text("text").split())
-        if "SK428MJ" not in text or any(label.casefold() not in text.casefold() for label in labels.values()):
-            raise ValueError("T2203 SK428MJ page-67 localized sources are incomplete")
-        words = page.get_text("words")
-        horizontals, verticals = [], []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "l":
-                    a, b = item[1:3]
-                    if abs(a.y - b.y) < .1:
-                        horizontals.append((float(a.y), *sorted((float(a.x), float(b.x)))))
-                    elif abs(a.x - b.x) < .1:
-                        verticals.append((float(a.x), *sorted((float(a.y), float(b.y)))))
-                elif item[0] == "re":
-                    r = item[1]
-                    horizontals.extend(((float(r.y0), float(r.x0), float(r.x1)), (float(r.y1), float(r.x0), float(r.x1))))
-                    verticals.extend(((float(r.x0), float(r.y0), float(r.y1)), (float(r.x1), float(r.y0), float(r.y1))))
-
-        def bottom_covers(y: float, x0: float, x1: float) -> bool:
-            spans = sorted((lo, hi) for yy, lo, hi in horizontals
-                           if abs(yy - y) < .3 and hi >= x0 - .6 and lo <= x1 + .6)
-            covered = x0
-            for lo, hi in spans:
-                if lo > covered + .8:
-                    break
-                covered = max(covered, hi)
-            return covered >= x1 - .8
-
-        out = []
-        for line, (x0, top, x1, bottom, divider) in rows.items():
-            ax, ay = expected[line]
-            markers = [w for w in words if w[4] == line and abs(w[0] - ax) < 1.5 and abs(w[1] - ay) < 1.5]
-            if len(markers) != 1 or not bottom_covers(bottom, x0, x1):
-                raise ValueError(f"T2203 SK428MJ line {line} anchor or cell boundary is missing")
-            if not any(abs(x - divider) < .3 and y0 <= top + .3 and y1 >= bottom - .3
-                       for x, y0, y1 in verticals):
-                raise ValueError(f"T2203 SK428MJ line {line} cents divider is missing")
-            out.append({
-                "field_id": f"T2203:{edition_id}:sk428mj:tax-payable:line:{line}:0:decimal",
-                "identifier_kind": "line", "printed_identifier": line,
-                "section_id": "SK428MJ-tax-payable", "occurrence": 0, "value_type": "decimal",
-                "description": labels[line] + ".", "page_index": 66,
-                "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
-                "label_bbox": list(map(float, markers[0][:4])),
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": "t2203-sk428mj-tax-payable-page67-v1",
-                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                "evidence": {"form_section": "SK428MJ Saskatchewan tax payable",
-                             "printed_line": line, "box_number": {"34":"63554","39":"63557","43":"63640"}.get(line),
-                             "localized_source_text": labels[line], "cell_rule_y": bottom,
-                             "cell_x": [x0, x1], "decimal_divider_x": divider},
-            })
-        if len(out) != 14:
-            raise ValueError("T2203 SK428MJ tax payable must yield fourteen fields")
-        return out
+    return _extract_t2203_sk428mj_tax_payable_pdfplumber(pdf_bytes, edition_id, language)
 
 
 def extract_t2203_sk428mj_tax_payable_rules(

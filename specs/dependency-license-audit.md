@@ -400,3 +400,9 @@ All 40 bilingual field mappings and their cell/label boxes match the PyMuPDF
 baseline exactly (0.000-point drift). The package ingest, fill, and readback
 tests passed 2/2, covering the 64 linked written rules. See [health-premium
 migration evidence](evidence/static-layout-t2203-on428-health-premium-pdfplumber-migration.json).
+The SK428MJ page 67 tax-payable fields are PDFPlumber-backed now. All 28
+bilingual field IDs and descriptions match the baseline; maximum cell/marker
+bbox drift is 0.151 points. The bilingual package ingest, fill, and readback
+test passed 2/2 alongside the existing dependent-child mapping. The adjacent
+dependent-child table still uses PyMuPDF. See [SK tax-payable migration
+evidence](evidence/static-layout-t2203-sk428-tax-payable-pdfplumber-migration.json).

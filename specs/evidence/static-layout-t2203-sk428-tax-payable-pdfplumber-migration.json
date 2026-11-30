@@ -1,0 +1,15 @@
+{
+  "experiment": "cra P6",
+  "hypothesis": "The SK428MJ page 67 tax-payable cells can move to PDFPlumber without changing bilingual mappings or package fill/readback behavior.",
+  "result": {
+    "languages": ["en", "fr"],
+    "field_count": 28,
+    "field_ids_exact": true,
+    "descriptions_exact": true,
+    "maximum_bbox_or_label_bbox_drift_points": 0.151,
+    "bilingual_package_ingest_fill_and_readback_tests": "2 passed",
+    "linked_written_rules": 30
+  },
+  "tradeoff": "No mapping changes observed; maximum cell or marker bbox drift is 0.151 points. The adjacent dependent-child table remains PyMuPDF-backed.",
+  "date": "2026-11-30"
+}
