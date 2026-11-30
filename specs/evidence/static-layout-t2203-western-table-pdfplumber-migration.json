@@ -1,0 +1,24 @@
+{
+  "experiment": "P6",
+  "title": "PDFPlumber migration for T2203 western Part 3 table",
+  "date": "2026-11-30",
+  "coverage": {
+    "jurisdictions": ["SK", "AB", "BC"],
+    "languages": ["en", "fr"],
+    "field_comparisons": 60
+  },
+  "baseline": "Committed PyMuPDF extractor from git HEAD",
+  "replacement": "PDFPlumber 0.11.11 shared three-column table helper",
+  "parity": {
+    "all_field_ids_equal": true,
+    "all_descriptions_equal": true,
+    "max_bbox_or_label_bbox_drift_points": 0.16786755371083473
+  },
+  "roundtrip": {
+    "command": "UV_PROJECT_ENVIRONMENT=/tmp/cra-pdf-audit-311 uv run --project . --locked --extra test pytest -q -x tests/test_t1_t2203_printed_inventory.py -k central_worksheet_rows_roundtrip",
+    "result": "2 passed, 327 deselected in 82.93s",
+    "coverage": "Bilingual full-package SQLite ingest, western SK/AB/BC Part 3 rows, fill, and embedded-text readback."
+  },
+  "label_validation_tradeoff": "Labels use unordered localized token coverage; the shared helper also verifies row-code uniqueness, cell-height evidence, plus markers, cents dividers, and lower rules.",
+  "compatibility": "This extractor no longer calls PyMuPDF. Other specialized static-layout paths still do."
+}

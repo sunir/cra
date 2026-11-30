@@ -329,3 +329,10 @@ bilingual full-package fill/readback check passed 2/2. Labels use unordered
 token coverage plus exact printed row markers and vector cell boundaries.
 See [western special-row migration
 evidence](evidence/static-layout-t2203-western-special-rows-pdfplumber-migration.json).
+The 10-row SK/AB/BC western Part 3 table now uses the shared PDFPlumber
+extractor too. Across English and French, all 60 field IDs and descriptions
+match the PyMuPDF baseline; maximum bbox drift is 0.168 points. Bilingual
+full-package ingest, fill, and embedded-text readback passed 2/2. The table
+path also validates plus markers, cell height, cents dividers, and lower
+rules. See [western table migration
+evidence](evidence/static-layout-t2203-western-table-pdfplumber-migration.json).

@@ -15812,30 +15812,20 @@ def extract_t2203_western_credit_block(
 def extract_t2203_western_table_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
 ) -> list[dict[str, Any]]:
-    """Extract straightforward SK/AB/BC amount rows from the preceding page."""
+    """Extract the shared SK/AB/BC Part 3 rows with PDFPlumber."""
     if language not in {"en", "fr"}:
         raise ValueError("T2203 western table extraction requires an official language")
     rows = {
-        "58080": ("Amount from line 58080 on worksheet" if language == "en"
-                  else "Montant de la feuille de travail pour la ligne 58080"),
-        "58120": ("Amount from line 58120 on worksheet" if language == "en"
-                  else "Montant de la feuille de travail pour la ligne 58120"),
-        "58240": ("Amount from line 30800 of your return" if language == "en"
-                  else "Montant de la ligne 30800 de votre déclaration"),
-        "58280": ("Amount from line 31000 of your return" if language == "en"
-                  else "Montant de la ligne 31000 de votre déclaration"),
-        "58300": ("Amount from line 31200 of your return" if language == "en"
-                  else "Montant de la ligne 31200 de votre déclaration"),
-        "58305": ("Amount from line 31217 of your return" if language == "en"
-                  else "Montant de la ligne 31217 de votre déclaration"),
-        "58440": ("Amount from line 58440 on worksheet" if language == "en"
-                  else "Montant de la feuille de travail pour la ligne 58440"),
-        "58480": ("Amount from line 58480 on worksheet" if language == "en"
-                  else "Montant de la feuille de travail pour la ligne 58480"),
-        "58520": ("Amount from line 31900 of your return" if language == "en"
-                  else "Montant de la ligne 31900 de votre déclaration"),
-        "58560": ("Amount from Schedule (S11) or (S11)MJ" if language == "en"
-                  else "Montant de l'annexe (S11) ou (S11)MJ"),
+        "58080": "Amount from line 58080 on worksheet" if language == "en" else "Montant de la feuille de travail pour la ligne 58080",
+        "58120": "Amount from line 58120 on worksheet" if language == "en" else "Montant de la feuille de travail pour la ligne 58120",
+        "58240": "Amount from line 30800 of your return" if language == "en" else "Montant de la ligne 30800 de votre déclaration",
+        "58280": "Amount from line 31000 of your return" if language == "en" else "Montant de la ligne 31000 de votre déclaration",
+        "58300": "Amount from line 31200 of your return" if language == "en" else "Montant de la ligne 31200 de votre déclaration",
+        "58305": "Amount from line 31217 of your return" if language == "en" else "Montant de la ligne 31217 de votre déclaration",
+        "58440": "Amount from line 58440 on worksheet" if language == "en" else "Montant de la feuille de travail pour la ligne 58440",
+        "58480": "Amount from line 58480 on worksheet" if language == "en" else "Montant de la feuille de travail pour la ligne 58480",
+        "58520": "Amount from line 31900 of your return" if language == "en" else "Montant de la ligne 31900 de votre déclaration",
+        "58560": "Amount from Schedule (S11) or (S11)MJ" if language == "en" else "Montant de l'annexe (S11) ou (S11)MJ",
     }
     jurisdictions = (
         (4, "SK", "Saskatchewan", 326.75, 396.5, 378.0),
@@ -15843,90 +15833,12 @@ def extract_t2203_western_table_candidates(
         (6, "BC", "British Columbia" if language == "en" else "Colombie-Britannique",
          518.75, 588.5, 570.0),
     )
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        if len(document) < 9:
-            raise ValueError("T2203 western Part 3 worksheet page is missing")
-        page = document[8]
-        words = page.get_text("words")
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] != "l":
-                    continue
-                a, b = item[1], item[2]
-                if abs(a.y - b.y) < 0.1:
-                    horizontal.append((float(a.y), *sorted((float(a.x), float(b.x)))))
-                elif abs(a.x - b.x) < 0.1:
-                    vertical.append((float(a.x), *sorted((float(a.y), float(b.y)))))
-        candidates: list[dict[str, Any]] = []
-        for code, expected_label in rows.items():
-            anchors = [word for word in words if word[4] == code and word[0] > 250]
-            if len(anchors) != 1:
-                raise ValueError(f"T2203 western row code {code} is not unique")
-            label_bbox = [float(value) for value in anchors[0][:4]]
-            center_y = (label_bbox[1] + label_bbox[3]) / 2
-            matching = []
-            for y, x0, x1 in horizontal:
-                if abs(y - center_y) > 18 or x0 > 340 or x1 < 395.5:
-                    continue
-                dividers = [(x, y0, y1) for x, y0, y1 in vertical
-                            if abs(x - 378.0) < 0.6 and y0 - 0.6 <= center_y <= y1 + 0.6]
-                if len(dividers) == 1:
-                    matching.append(dividers[0])
-            bounds = {(round(top, 2), round(bottom, 2)) for _, top, bottom in matching}
-            if len(bounds) != 1:
-                raise ValueError(f"T2203 western row {code} has ambiguous horizontal bounds")
-            top, bottom = next(iter(bounds))
-            row_text = " ".join(page.get_textbox(pymupdf.Rect(24, top, 326, bottom)).split())
-            if expected_label.casefold() not in row_text.casefold():
-                raise ValueError(f"T2203 western row {code} description is not verified")
-            for column, jurisdiction_code, jurisdiction, col_left, col_right, divider in jurisdictions:
-                header = " ".join(page.get_textbox(
-                    pymupdf.Rect(col_left - 20, 50, col_right, 78),
-                ).split())
-                normalized_header = re.sub(r"-\s+", "-", header).casefold()
-                normalized_jurisdiction = re.sub(r"-\s+", "-", jurisdiction).casefold()
-                if normalized_jurisdiction not in normalized_header or f"({jurisdiction_code})" not in header:
-                    raise ValueError(f"T2203 western column {jurisdiction_code} heading is not verified")
-                cell_left, cell_right = col_left + 12.0, col_right
-                divider_segments = [(y0, y1) for x, y0, y1 in vertical
-                                    if abs(x - divider) < 0.6 and abs(y0 - top) < 0.6
-                                    and abs(y1 - bottom) < 0.6]
-                if len(divider_segments) != 1:
-                    raise ValueError(f"T2203 western row {code} column {jurisdiction_code} lacks a unique cents divider")
-                if not any(abs(y - bottom) < 0.6 and x0 <= cell_left + 0.5
-                           and x1 >= cell_right - 0.5 for y, x0, x1 in horizontal):
-                    raise ValueError(f"T2203 western row {code} column {jurisdiction_code} lacks a lower rule")
-                field_id = f"T2203:{edition_id}:line_column:{code}.{column}:0:decimal"
-                candidates.append({
-                    "field_id": field_id, "identifier_kind": "line_column",
-                    "printed_identifier": code, "occurrence": 0, "value_type": "decimal",
-                    "description": (
-                        f"Part 3, line {code}: {row_text}. Jurisdiction: {jurisdiction} ({jurisdiction_code})."
-                        if language == "en" else
-                        f"Partie 3, ligne {code} : {row_text}. Administration : {jurisdiction} ({jurisdiction_code})."
-                    ),
-                    "page_index": 8,
-                    "bbox": [cell_left + 0.5, top + 0.5, cell_right - 0.5, bottom - 0.5],
-                    "label_bbox": label_bbox,
-                    "coordinate_space": "pymupdf_page_top_left_points",
-                    "extraction_method": "t2203-part3-western-table-v1",
-                    "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                    "evidence": {
-                        "source_row_label": row_text, "source_row_bbox": [24, top, 326, bottom],
-                        "row_code_bbox": label_bbox, "jurisdiction_code": jurisdiction_code,
-                        "jurisdiction": jurisdiction, "jurisdiction_heading": header,
-                        "jurisdiction_heading_bbox": [col_left - 20, 50, col_right, 78],
-                        "row_top_rule_y": top, "row_bottom_rule_y": bottom,
-                        "cell_border_x": [cell_left, cell_right], "decimal_divider_x": divider,
-                        "source_page_index": 8,
-                    },
-                })
-        if len(candidates) != 30:
-            raise ValueError("T2203 western table extraction did not produce all 30 expected cells")
-        return candidates
-
+    return _extract_t2203_three_column_table_candidates(
+        pdf_bytes, edition_id, language, page_index=8, table_name="western",
+        section_marker="Part 3" if language == "en" else "Partie 3",
+        rows=rows, jurisdictions=jurisdictions,
+        extraction_method="t2203-part3-western-table-v1", require_plus_markers=True,
+    )
 
 def _extract_t2203_three_column_table_candidates(
     pdf_bytes: bytes,
