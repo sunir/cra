@@ -1,0 +1,29 @@
+{
+  "experiment": "P6",
+  "hypothesis": "PDFPlumber can replace PyMuPDF for the 13 NS428MJ low-income fields while preserving bilingual mappings, geometry, rules, and integrated fill/readback.",
+  "result": {
+    "pdfs": ["T2203 2025 English", "T2203 2025 French"],
+    "low_income_fields_per_language": 13,
+    "combined_page31_fields_per_language": 29,
+    "field_ids_exact": true,
+    "descriptions_exact": true,
+    "maximum_bbox_drift_points": 0.0,
+    "focused_tests": "4 passed, 305 deselected in 114.52 seconds",
+    "coverage": [
+      "bilingual source/rule checks",
+      "eligible-dependant and family-income rule links",
+      "full-package SQLite ingest",
+      "bilingual fill/readback of all 29 fields across page 31 sections"
+    ],
+    "validation_tradeoff": "Localized label presence uses unordered token coverage with printed line markers and vector geometry, weaker than ordered phrase-to-row validation. Existing rule/source tests still inspect source text through PyMuPDF."
+  },
+  "implementation": {
+    "backend": "pdfplumber 0.11.11",
+    "files": [
+      "cra_forms/static_layout.py",
+      "cra_forms/static_layout_pdfplumber.py",
+      "tests/test_t1_t2203_printed_inventory.py"
+    ]
+  },
+  "command": "UV_PROJECT_ENVIRONMENT=/tmp/cra-pdf-audit-311 uv run --project . --locked --extra test pytest -q tests/test_t1_t2203_printed_inventory.py -k 'ns428_low_income_reduction_page31 or ns428_page31_roundtrip_bilingually' --disable-warnings --maxfail=1"
+}

@@ -6301,6 +6301,36 @@ def test_t2203_ns428_low_income_reduction_page31(language, suffix):
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
+def test_t2203_ns428_page31_roundtrip_bilingually(tmp_path, language, suffix):
+    pdf = SOURCES / f"t2203-25{suffix}.pdf"
+    manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
+    data = pdf.read_bytes()
+    fields = [
+        *extract_t2203_ns428_adjustment_candidates(data, manifest["edition"], language),
+        *extract_t2203_ns428_family_income_candidates(data, manifest["edition"], language),
+        *extract_t2203_ns428_low_income_candidates(data, manifest["edition"], language),
+    ]
+    assert len(fields) == len({field["field_id"] for field in fields}) == 29
+    database = tmp_path / f"ns-page31-{language}.sqlite"
+    ingest_pdf(pdf, manifest, database)
+    contract = describe_form(database, "T2203", language, manifest["edition"])
+    expected_ids = {field["field_id"] for field in fields}
+    stored = [field for artifact in contract["artifacts"]
+              for field in artifact.get("static_field_candidates", [])
+              if field["field_id"] in expected_ids]
+    assert {field["field_id"] for field in stored} == expected_ids
+    values = {field["field_id"]: (
+        str(index + 1) if field["value_type"] == "integer" else f"{index + 1}.25"
+    ) for index, field in enumerate(fields)}
+    output = tmp_path / f"ns-page31-{language}-filled.pdf"
+    fill_static_form(pdf, values, output, database, "T2203", manifest["edition"], language)
+    readback = read_static_form(
+        output, database, "T2203", manifest["edition"], language, list(values),
+    )
+    assert {item["field_id"]: item["value"] for item in readback["fields"]} == values
+
+
+@pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
 def test_t2203_ns428_eligible_dependant_rule_links_nova_scotia_line58160(
     tmp_path, language, suffix,
 ):

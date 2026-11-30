@@ -28,6 +28,7 @@ from .static_layout_pdfplumber import _extract_t2203_nb428_low_income_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_nb428_tax_payable_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_ns428_family_income_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_ns428_adjustments_pdfplumber
+from .static_layout_pdfplumber import _extract_t2203_ns428_low_income_pdfplumber
 
 
 def extract_t2203_part1_candidates(
@@ -9403,120 +9404,7 @@ def extract_t2203_ns428_low_income_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
 ) -> list[dict[str, Any]]:
     """Map NS428MJ low-income reduction inputs and results on page 31."""
-    if language not in {"en", "fr"}:
-        raise ValueError("T2203 NS428MJ low-income extraction requires an official language")
-    labels = {
-        "en": {
-            "heading": "Nova Scotia low-income tax reduction",
-            "40": "Amount from line 33 above", "41": "Basic reduction",
-            "42": "Reduction for spouse or common-law partner",
-            "43": "Reduction for an eligible dependant claimed on line 58160",
-            "44": "Add lines 41 to 43.",
-            "45": "Reduction for dependent children born in 2007 or later:",
-            "45_count": "Number of dependent children (do not include a child claimed on line 43)",
-            "46": "Line 44 plus line 45", "47": "Adjusted family income: Amount from line 39 above",
-            "49": 'Line 47 minus line 48 (if negative, enter "0")',
-            "51": "Line 49 multiplied by the percentage from line 50",
-            "52": 'Nova Scotia low-income tax reduction: Line 46 minus line 51 (if negative, enter "0")',
-            "53": 'Line 40 minus line 52 (if negative, enter "0")',
-            "nonresident": "If you were not a resident of Nova Scotia at the end of the year",
-        },
-        "fr": {
-            "heading": "Réduction d'impôt de la Nouvelle-Écosse pour les personnes à faible revenu",
-            "40": "Montant de la ligne 33 ci-dessus", "41": "Réduction de base",
-            "42": "Réduction pour époux ou conjoint de fait",
-            "43": "Réduction pour une personne à charge admissible selon la ligne 58160",
-            "44": "Additionnez les lignes 41 à 43.",
-            "45": "Réduction pour enfants à charge nés en 2007 ou après :",
-            "45_count": "Nombre d'enfants à charge (n'incluez pas un enfant demandé à la ligne 43)",
-            "46": "Ligne 44 plus ligne 45", "47": "Revenu familial rajusté : Montant de la ligne 39 ci-dessus",
-            "49": 'Ligne 47 moins ligne 48 (si négatif, inscrivez « 0 »)',
-            "51": "Ligne 49 multipliée par le pourcentage de la ligne 50",
-            "52": 'Réduction d\'impôt de la Nouvelle-Écosse pour les personnes à faible revenu : Ligne 46 moins ligne 51 (si négatif, inscrivez « 0 »)',
-            "53": 'Ligne 40 moins ligne 52 (si négatif, inscrivez « 0 »)',
-            "nonresident": "Si vous n'étiez pas résident de la Nouvelle-Écosse à la fin de l'année",
-        },
-    }[language]
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as doc:
-        if len(doc) <= 30:
-            raise ValueError("T2203 NS428MJ page 31 is missing")
-        page = doc[30]
-        source = " ".join(page.get_text("text").split())
-        if labels["heading"] not in source or labels["nonresident"] not in source:
-            raise ValueError("T2203 NS428MJ low-income worksheet labels do not match")
-        words = page.get_text("words")
-        # line, value type, left/right, top/bottom in EN/FR, marker x/y in EN/FR,
-        # decimal divider and operator exclusion. Coordinates follow the printed cells.
-        rows = [
-            ("40", "decimal", 488.75, 570.51, (381.,393.), (405.,417.), 576., (383.96,407.96),552.,False),
-            ("41", "decimal", 380.75,462.51, (393.,405.), (417.,429.),468.,(395.96,419.96),444.,False),
-            ("42", "decimal", 380.75,462.51, (405.,417.), (429.,441.),468.,(407.96,431.96),444.,True),
-            ("43", "decimal", 380.75,462.51, (417.,429.), (453.,465.),468.,(419.96,455.96),444.,True),
-            ("44", "decimal", 380.75,462.51, (429.,441.), (465.,477.),468.,(431.96,467.96),444.,True),
-            ("45", "integer", 272.75,303.25, (450.,474.), (486.,510.),468.,(464.96,500.96),None,False),
-            ("45", "decimal", 380.75,462.51, (450.,474.), (486.,510.),468.,(464.96,500.96),444.,True),
-            ("46", "decimal", 380.75,462.51, (474.,486.), (510.,522.),468.,(476.96,512.96),444.,True),
-            ("47", "decimal", 272.75,354.51, (486.,510.), (522.,546.),360.,(500.96,536.96),None,False),
-            ("49", "decimal", 272.75,354.51, (522.,534.), (558.,570.),360.,(524.96,560.96),None,True),
-            ("51", "decimal", 380.75,462.51, (546.,558.), (582.,594.),468.,(548.96,584.96),444.,True),
-            ("52", "decimal", 488.75,570.51, (570.,582.), (606.,618.),576.,(572.96,608.96),552.,True),
-            ("53", "decimal", 488.75,570.51, (582.,594.), (618.,630.),576.,(584.96,620.96),552.,True),
-        ]
-        found: list[dict[str, Any]] = []
-        for line, value_type, left, right, en_y, fr_y, marker_x, marker_ys, divider, exclude_operator in rows:
-            top, bottom = fr_y if language == "fr" else en_y
-            marker_y = marker_ys[1] if language == "fr" else marker_ys[0]
-            if line == "40" and language == "fr":
-                marker_x = 574.
-            if line == "45" and value_type == "integer" and language == "fr":
-                right = 300.51
-            marker = [w for w in words if w[4] == line and abs(w[0]-marker_x)<1.
-                      and abs(w[1]-marker_y)<1.]
-            if len(marker) != 1:
-                raise ValueError(f"T2203 NS428MJ low-income line {line} marker is not unique")
-            x0 = left + (12. if exclude_operator else 0.)
-            # Verify the bottom cell rule and, where present, the printed cents divider.
-            horizontal = []
-            vertical = []
-            for drawing in page.get_drawings():
-                for item in drawing["items"]:
-                    if item[0] == "re":
-                        rect = item[1]
-                        horizontal.extend(((float(rect.y0),float(rect.x0),float(rect.x1)),
-                                           (float(rect.y1),float(rect.x0),float(rect.x1))))
-                        vertical.extend(((float(rect.x0),float(rect.y0),float(rect.y1)),
-                                         (float(rect.x1),float(rect.y0),float(rect.y1))))
-                    elif item[0] == "l":
-                        a,b=item[1],item[2]
-                        if abs(a.y-b.y)<.1: horizontal.append((float(a.y),*sorted((float(a.x),float(b.x)))))
-                        elif abs(a.x-b.x)<.1: vertical.append((float(a.x),*sorted((float(a.y),float(b.y)))))
-            covered = max((r for y,l,r in horizontal if abs(y-bottom)<.2 and l<=right+.7 and r>=x0-.7),default=0.)
-            if covered < right-.7 or (divider is not None and not any(
-                abs(x-divider)<.35 and y0-.2<=top and y1+.2>=bottom for x,y0,y1 in vertical
-            )):
-                raise ValueError(f"T2203 NS428MJ low-income line {line} cell geometry is missing")
-            field_labels = labels["45_count"] if line == "45" and value_type == "integer" else labels[line]
-            occurrence = 0 if value_type == "integer" else (1 if line == "45" else 0)
-            found.append({
-                "field_id": f"T2203:{edition_id}:ns428mj:line:{line}:{occurrence}:{value_type}",
-                "identifier_kind": "line", "printed_identifier": line,
-                "section_id": "NS428MJ-low-income-tax-reduction", "occurrence": occurrence,
-                "value_type": value_type, "description": field_labels,
-                "page_index": 30, "bbox": [x0+.5,top+.5,right-.5,bottom-.5],
-                "label_bbox": list(map(float,marker[0][:4])),
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": "t2203-ns428mj-low-income-page31-v1",
-                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                "evidence": {"form_section": "NS428MJ low-income tax reduction", "printed_line": line,
-                             "localized_source_text": field_labels, "cell_x": [x0,right],
-                             "cell_y": [top,bottom], "decimal_divider_x": divider,
-                             "printed_box_number": {"41":"61950","42":"61970","43":"61990"}.get(line) if value_type=="decimal" else ("60999" if value_type=="integer" else None),
-                             "fixed_constants": ({"41":"$300","42":"$300","43":"$300","44":"$600","45":"$165","48":"$15,000.00","50":"5%"}.get(line)),
-                             "operator_excluded": exclude_operator},
-            })
-        if len(found) != 13:
-            raise ValueError("T2203 NS428MJ low-income worksheet must yield 13 fields")
-        return found
+    return _extract_t2203_ns428_low_income_pdfplumber(pdf_bytes, edition_id, language)
 
 
 def extract_t2203_ns428_low_income_rules(
