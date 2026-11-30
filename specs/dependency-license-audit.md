@@ -386,3 +386,7 @@ The ON428MJ page 46 line 23 dividend destination is PDFPlumber-backed now.
 Its bilingual field ID and description match the PyMuPDF baseline with
 0.151-point maximum bbox drift; the package ingest, fill, and readback test
 passed 2/2. See [Ontario line 23 migration evidence](evidence/static-layout-t2203-on428-line23-pdfplumber-migration.json).
+The ON428MJ page 47 Ontario surtax grid now uses PDFPlumber. Its 34 bilingual
+field IDs and descriptions match the prior extractor, with maximum cell or
+label bbox drift of 0.151 points. The existing bilingual rule and geometry
+tests passed 2/2. See [page 47 migration evidence](evidence/static-layout-t2203-on428-page47-pdfplumber-migration.json).

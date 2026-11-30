@@ -1,0 +1,14 @@
+{
+  "experiment": "cra P6",
+  "hypothesis": "Ontario's ON428MJ page 47 surtax amount cells can use PDFPlumber without changing bilingual field mappings or rule coverage.",
+  "result": {
+    "languages": ["en", "fr"],
+    "field_count": 34,
+    "field_ids_exact": true,
+    "descriptions_exact": true,
+    "maximum_bbox_or_label_bbox_drift_points": 0.151,
+    "bilingual_rule_and_geometry_tests": "2 passed"
+  },
+  "tradeoff": "No mapping changes observed; maximum cell or label bbox drift is 0.151 points.",
+  "date": "2026-11-30"
+}
