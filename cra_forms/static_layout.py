@@ -8754,87 +8754,87 @@ def extract_t2203_nus11mj_page103_candidates(
          "Frais de scolarité, montant relatif aux études et montant pour manuels du Nunavut transférés; ne dépassez pas la ligne 20.",
          488.8, 570.3, 552.0, 297.0 if en else 342.0, 321.0 if en else 366.0, None, (576.0, 312.0 if en else 357.0)),
     ]
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        if len(document) <= 102:
-            raise ValueError("T2203 NU(S11)MJ page 103 is missing")
-        page = document[102]
-        text = " ".join(page.get_text("text").split())
-        required = ("Protected B" if en else "Protégé B", "54,707" if en else "54 707",
-                    "line 58560" if en else "ligne 58560", "line 58600" if en else "ligne 58600")
-        if any(marker not in text for marker in required):
-            raise ValueError("T2203 NU(S11)MJ page-103 localized text does not match")
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        rectangles: list[tuple[float, float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "re":
-                    rect = item[1]
-                    rectangles.append(tuple(float(v) for v in rect))
-                    continue
-                if item[0] != "l":
-                    continue
-                a, b = item[1:3]
-                if abs(a.y - b.y) < .1:
-                    horizontal.append((float(a.y), *sorted((float(a.x), float(b.x)))))
-                elif abs(a.x - b.x) < .1:
-                    vertical.append((float(a.x), *sorted((float(a.y), float(b.y)))))
-        words = page.get_text("words")
-        source_rects = page.search_for(source_anchor)
-        equation_anchor = "4%" if en else "4 %"
-        equation_rects = page.search_for(equation_anchor)
-        out: list[dict[str, Any]] = []
-        def covers_bottom(left: float, right: float, y: float) -> bool:
-            intervals = sorted((x0, x1) for yy, x0, x1 in horizontal if abs(yy - y) < .35
-                               and x1 >= left and x0 <= right)
-            intervals.extend((x0, x1) for x0, y0, x1, y1 in rectangles
-                             if abs(y1 - y) < .35 and x1 >= left and x0 <= right)
-            intervals.sort()
-            cursor = left + .9
-            for x0, x1 in intervals:
-                if x0 > cursor + 6.0:
-                    return False
-                cursor = max(cursor, x1)
-            return cursor >= right - .9
+    from .pdf_geometry import read_pdf_geometry
 
-        for suffix, printed, description, left, right, divider, top, bottom, anchor_text, marker in specs:
-            if anchor_text:
-                rects = source_rects if anchor_text == source_anchor else equation_rects
-                if len(rects) != 1:
-                    raise ValueError(f"T2203 NU(S11)MJ page-103 anchor {anchor_text!r} is ambiguous")
-                label_bbox = list(map(float, rects[0]))
-            else:
-                marker_x, marker_y = marker
-                marker_text = printed
-                matches = [w for w in words if w[4] == marker_text and abs(w[0] - marker_x) < 1.2
-                           and abs(w[1] - marker_y) < 1.2]
-                if len(matches) != 1:
-                    raise ValueError(f"T2203 NU(S11)MJ page-103 line {printed} marker is ambiguous")
-                label_bbox = list(map(float, matches[0][:4]))
-            lower = covers_bottom(left, right, bottom)
-            divided = divider is None or any(abs(x - divider) < .35 and y0 <= top + .5 and y1 >= bottom - .5
-                                               for x, y0, y1 in vertical)
-            if not lower or not divided:
-                raise ValueError(f"T2203 NU(S11)MJ page-103 field {suffix} geometry is incomplete")
-            x0, x1 = left + .5, right - .5
-            y0, y1 = top + .5, bottom - .5
-            field_id = f"T2203:{edition_id}:nus11mj-page103:{suffix}:decimal"
-            is_source = printed is None
-            out.append({"field_id": field_id,
-                "identifier_kind": "calculation_input" if is_source else "line",
-                "printed_identifier": printed, "occurrence": 0, "section_id": "NU(S11)MJ-page2",
-                "value_type": "decimal", "description": f"NU(S11)MJ: {description}",
-                "page_index": 102, "bbox": [x0, y0, x1, y1], "label_bbox": label_bbox,
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": "t2203-nus11mj-page103-v1",
-                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                "evidence": {"localized_heading": title, "localized_source_text": description,
-                    "printed_identifier": printed, "cell_x": [left, right], "cell_y": [top, bottom],
-                    "decimal_divider_x": divider, "printed_operators_excluded": True,
-                    "runtime_anchor_text": anchor_text, "row_marker_bbox": label_bbox}})
-        if len(out) != 12 or len({c["field_id"] for c in out}) != 12:
-            raise ValueError(f"T2203 NU(S11)MJ page 103 expected 12 cells, found {len(out)}")
-        return out
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(102,))
+    if not pages:
+        raise ValueError("T2203 NU(S11)MJ page 103 is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    text_tokens = set(re.findall(r"[^\W_]+", text.casefold()))
+    required = ("Protected" if en else "Protégé", "54,707" if en else "54 707",
+                "line 58560" if en else "ligne 58560", "line 58600" if en else "ligne 58600")
+    if any(not set(re.findall(r"[^\W_]+", marker.casefold())) <= text_tokens
+           for marker in required):
+        raise ValueError("T2203 NU(S11)MJ page-103 localized text does not match")
+    horizontal, vertical = page.axis_aligned_segments()
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right,
+              word.bbox.bottom, word.text) for word in page.of_kind("word")]
+    equation_anchor = "4%" if en else "4 %"
+
+    def phrase_boxes(phrase: str) -> list[list[float]]:
+        wanted = phrase.casefold().split()
+        ordered = sorted(words, key=lambda word: (word[1], word[0]))
+        boxes = []
+        for index in range(len(ordered) - len(wanted) + 1):
+            window = ordered[index:index + len(wanted)]
+            if any(abs(word[1] - window[0][1]) > 1.5 for word in window):
+                continue
+            if [word[4].casefold() for word in window] == wanted:
+                boxes.append([min(word[0] for word in window), min(word[1] for word in window),
+                              max(word[2] for word in window), max(word[3] for word in window)])
+        return boxes
+
+    def covers_bottom(left: float, right: float, y: float) -> bool:
+        intervals = sorted((x0, x1) for yy, x0, x1 in horizontal if abs(yy - y) < .35
+                           and x1 >= left and x0 <= right)
+        cursor = left + .9
+        for x0, x1 in intervals:
+            if x0 > cursor + 6.0:
+                return False
+            cursor = max(cursor, x1)
+        return cursor >= right - .9
+
+    out: list[dict[str, Any]] = []
+    for suffix, printed, description, left, right, divider, top, bottom, anchor_text, marker in specs:
+        if anchor_text:
+            phrase = source_anchor if anchor_text == source_anchor else equation_anchor
+            rects = phrase_boxes(phrase)
+            if len(rects) != 1:
+                raise ValueError(f"T2203 NU(S11)MJ page-103 anchor {anchor_text!r} is ambiguous")
+            label_bbox = rects[0]
+        else:
+            marker_x, marker_y = marker
+            marker_text = printed
+            matches = [w for w in words if w[4] == marker_text and abs(w[0] - marker_x) < 1.2
+                       and abs(w[1] - marker_y) < 1.2]
+            if len(matches) != 1:
+                raise ValueError(f"T2203 NU(S11)MJ page-103 line {printed} marker is ambiguous")
+            label_bbox = list(map(float, matches[0][:4]))
+        lower = covers_bottom(left, right, bottom)
+        divided = divider is None or any(abs(x - divider) < .35 and y0 <= top + .5 and y1 >= bottom - .5
+                                           for x, y0, y1 in vertical)
+        if not lower or not divided:
+            raise ValueError(f"T2203 NU(S11)MJ page-103 field {suffix} geometry is incomplete")
+        x0, x1 = left + .5, right - .5
+        y0, y1 = top + .5, bottom - .5
+        field_id = f"T2203:{edition_id}:nus11mj-page103:{suffix}:decimal"
+        is_source = printed is None
+        out.append({"field_id": field_id,
+            "identifier_kind": "calculation_input" if is_source else "line",
+            "printed_identifier": printed, "occurrence": 0, "section_id": "NU(S11)MJ-page2",
+            "value_type": "decimal", "description": f"NU(S11)MJ: {description}",
+            "page_index": 102, "bbox": [x0, y0, x1, y1], "label_bbox": label_bbox,
+            "coordinate_space": page.coordinate_space,
+            "extraction_method": "t2203-nus11mj-page103-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+            "evidence": {"localized_heading": title, "localized_source_text": description,
+                "printed_identifier": printed, "cell_x": [left, right], "cell_y": [top, bottom],
+                "decimal_divider_x": divider, "printed_operators_excluded": True,
+                "runtime_anchor_text": anchor_text, "row_marker_bbox": label_bbox}})
+    if len(out) != 12 or len({c["field_id"] for c in out}) != 12:
+        raise ValueError(f"T2203 NU(S11)MJ page 103 expected 12 cells, found {len(out)}")
+    return out
 
 
 def extract_t2203_nus11mj_page103_rules(

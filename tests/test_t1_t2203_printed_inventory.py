@@ -3115,6 +3115,7 @@ def test_t2203_nus11mj_page103_transfer_schedule_roundtrip(tmp_path, language, s
     assert len([field for field in fields if field["printed_identifier"] is not None]) == 11
     assert sum(field["printed_identifier"] is None for field in fields) == 1
     assert all(field["page_index"] == 102 and field["value_type"] == "decimal"
+               and field["coordinate_space"] == "page_top_left_points"
                and field["decimal_divider_x"] is not None for field in fields)
     assert all(rule["logic_status"] == "written_only" and rule["rule_text"] in source for rule in rules)
     line11 = next(rule for rule in rules if rule["rule_id"].endswith("line11-branch"))

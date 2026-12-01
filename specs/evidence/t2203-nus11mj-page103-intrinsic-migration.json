@@ -1,0 +1,15 @@
+{
+  "experiment": "[P6] Does intrinsic geometry preserve NU(S11)MJ page 103 cell and source-anchor mappings?",
+  "date": "2026-12-01",
+  "form": "T2203-2025-printed",
+  "page_index": 102,
+  "measurement": {
+    "english": {"fields": 12, "IDs_and_writable_bboxes_equal_to_PyMuPDF": true, "maximum_label_bbox_drift_points": 0.151, "end_to_end_fill_readback": "pass"},
+    "french": {"fields": 12, "IDs_and_writable_bboxes_equal_to_PyMuPDF": true, "maximum_label_bbox_drift_points": 0.151, "end_to_end_fill_readback": "pass"},
+    "static_layout_PyMuPDF_open_calls_after_migration": 20
+  },
+  "method": "Migrated page text, word boxes, and line/rectangle geometry to PageGeometry; represented source and equation anchors as unions of intrinsic word boxes; compared IDs and writable boxes against the old extractor in both languages; ran bilingual ingest/fill/readback tests.",
+  "result": "All 12 field IDs and writable boxes match in each language. Source and equation anchor boxes drift at most 0.151 points. Both bilingual round trips pass.",
+  "decision": "Use intrinsic text and geometry for the open-ended source and rate anchors without relying on backend search rectangles.",
+  "scope_limit": "This verifies one T2203 page only and does not establish repository-wide Apache-2.0 compliance."
+}
