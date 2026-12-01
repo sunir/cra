@@ -398,6 +398,7 @@ def _extract_t2203_nt428mj_page94_political_pdfplumber(
 
 def _extract_t2203_yt428mj_page93_medical_pdfplumber(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Map the three Yukon medical-expense worksheet cells on printed page 93."""
     if language not in {"en", "fr"}:
@@ -418,61 +419,48 @@ def _extract_t2203_yt428mj_page93_medical_pdfplumber(
     specs = (("1", 488.75, 570.25, 552., 153., 165., 155.96),
              ("2", 500.75, 570.50, 552., 165., 177., 167.96),
              ("3", 500.75, 570.50, 552., 177., 201., 191.96))
-    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
-        if len(document.pages) <= 92:
-            raise ValueError("T2203 YT428MJ medical worksheet page 93 is missing")
-        page = document.pages[92]
-        words = page.extract_words(x_tolerance=1.5, y_tolerance=3)
-        text = " ".join(word["text"] for word in words)
-        if not _localized_label_tokens_present([title, section, *source_lines,
-                                                "line 33099" if en else "ligne 33099",
-                                                "line 23600" if en else "ligne 23600"], text):
-            raise ValueError("T2203 YT428MJ page-93 localized medical text does not match")
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-
-        def add_segment(x0: float, y0: float, x1: float, y1: float) -> None:
-            if abs(y0 - y1) < .1:
-                horizontal.append((float(y0), *sorted((float(x0), float(x1)))))
-            elif abs(x0 - x1) < .1:
-                vertical.append((float(x0), *sorted((float(y0), float(y1)))))
-
-        for line in page.lines:
-            add_segment(line["x0"], line["top"], line["x1"], line["bottom"])
-        for rect in page.rects:
-            x0, y0, x1, y1 = (float(rect[key]) for key in ("x0", "top", "x1", "bottom"))
-            for segment in ((x0, y0, x1, y0), (x1, y0, x1, y1),
-                            (x1, y1, x0, y1), (x0, y1, x0, y0)):
-                add_segment(*segment)
-        for curve in page.curves:
-            points = [(float(x), float(y)) for x, y in curve.get("pts", [])]
-            for (x0, y0), (x1, y1) in zip(points, points[1:]):
-                add_segment(x0, y0, x1, y1)
-        fields = []
-        for line, x0, x1, divider, top, bottom, marker_y in specs:
-            markers = [word for word in words if word["text"] == line
-                       and abs(word["x0"] - 576.) < 1.2 and abs(word["top"] - marker_y) < 1.2]
-            lower = any(abs(y - bottom) < .2 and left <= x0 + .8 and right >= x1 - .8
-                        for y, left, right in horizontal)
-            has_divider = any(abs(x - divider) < .2 and y0 <= top + .8 and y1 >= bottom - .8
-                              for x, y0, y1 in vertical)
-            left_border = (line != "3" or any(abs(x - 489.) < .2 and y0 <= top + .8 and y1 >= bottom - .8
-                                               for x, y0, y1 in vertical))
-            if len(markers) != 1 or not lower or not has_divider or not left_border:
-                raise ValueError(f"T2203 YT428MJ page-93 line {line} cell geometry is incomplete")
-            fields.append({"field_id": f"T2203:{edition_id}:yt428mj-page93:medical:line:{line}:0:decimal",
-                "identifier_kind": "worksheet_step", "printed_identifier": line, "occurrence": 0,
-                "value_type": "decimal", "description": source_lines[int(line) - 1] + ".",
-                "page_index": 92, "bbox": [x0 + .4, top + .4, x1 - .4, bottom - .4],
-                "label_bbox": [float(markers[0][key]) for key in ("x0", "top", "x1", "bottom")],
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": "t2203-yt428mj-page93-medical-v1",
-                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                "evidence": {"localized_source_text": source_lines[int(line) - 1],
-                    "worksheet": "YT428MJ", "printed_line": line, "source_page_index": 92,
-                    "cell_x": [x0, x1], "cell_y": [top, bottom], "decimal_divider_x": divider,
-                    "printed_operators_excluded": line in {"2", "3"}}})
-        return fields
+    pages = read_pdf_geometry(pdf_bytes, backend=backend, page_indices=(92,))
+    if not pages:
+        raise ValueError("T2203 YT428MJ medical worksheet page 93 is missing")
+    page = pages[0]
+    words = [
+        {"text": word.text or "", "x0": word.bbox.left, "top": word.bbox.top,
+         "x1": word.bbox.right, "bottom": word.bbox.bottom}
+        for word in sorted(page.of_kind("word"), key=lambda item: item.source_order)
+    ]
+    text = " ".join(word["text"] for word in words)
+    if not _localized_label_tokens_present([title, section, *source_lines,
+                                            "line 33099" if en else "ligne 33099",
+                                            "line 23600" if en else "ligne 23600"], text):
+        raise ValueError("T2203 YT428MJ page-93 localized medical text does not match")
+    raw_horizontal, raw_vertical = page.axis_aligned_segments()
+    horizontal = [(float(y), float(x0), float(x1)) for y, x0, x1 in raw_horizontal]
+    vertical = [(float(x), float(y0), float(y1)) for x, y0, y1 in raw_vertical]
+    fields = []
+    for line, x0, x1, divider, top, bottom, marker_y in specs:
+        markers = [word for word in words if word["text"] == line
+                   and abs(word["x0"] - 576.) < 1.2 and abs(word["top"] - marker_y) < 1.2]
+        lower = any(abs(y - bottom) < .2 and left <= x0 + .8 and right >= x1 - .8
+                    for y, left, right in horizontal)
+        has_divider = any(abs(x - divider) < .2 and y0 <= top + .8 and y1 >= bottom - .8
+                          for x, y0, y1 in vertical)
+        left_border = (line != "3" or any(abs(x - 489.) < .2 and y0 <= top + .8 and y1 >= bottom - .8
+                                           for x, y0, y1 in vertical))
+        if len(markers) != 1 or not lower or not has_divider or not left_border:
+            raise ValueError(f"T2203 YT428MJ page-93 line {line} cell geometry is incomplete")
+        fields.append({"field_id": f"T2203:{edition_id}:yt428mj-page93:medical:line:{line}:0:decimal",
+            "identifier_kind": "worksheet_step", "printed_identifier": line, "occurrence": 0,
+            "value_type": "decimal", "description": source_lines[int(line) - 1] + ".",
+            "page_index": 92, "bbox": [x0 + .4, top + .4, x1 - .4, bottom - .4],
+            "label_bbox": [float(markers[0][key]) for key in ("x0", "top", "x1", "bottom")],
+            "coordinate_space": page.coordinate_space,
+            "extraction_method": "t2203-yt428mj-page93-medical-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+            "evidence": {"localized_source_text": source_lines[int(line) - 1],
+                "worksheet": "YT428MJ", "printed_line": line, "source_page_index": 92,
+                "cell_x": [x0, x1], "cell_y": [top, bottom], "decimal_divider_x": divider,
+                "printed_operators_excluded": line in {"2", "3"}}})
+    return fields
 
 
 def _extract_t2203_nu428mj_page100_dividend_pdfplumber(

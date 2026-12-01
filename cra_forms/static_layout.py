@@ -9135,9 +9135,12 @@ def extract_t2203_nus11mj_page102_rules(
 
 def extract_t2203_yt428mj_page93_medical_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
-    """Map the three Yukon medical-expense worksheet cells on printed page 93."""
-    return _extract_t2203_yt428mj_page93_medical_pdfplumber(pdf_bytes, edition_id, language)
+    """Map the Yukon medical-expense worksheet through intrinsic geometry."""
+    return _extract_t2203_yt428mj_page93_medical_pdfplumber(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 def extract_t2203_yt428mj_page93_medical_rules(
     edition_id: str, language: str, candidates: Sequence[Mapping[str, Any]],
