@@ -40,7 +40,7 @@ from .static_layout_pdfplumber import _extract_t2203_nl428_medical_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_nl428_dividend_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_ns428mj_dividend_destination_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_bc428mj_donations_pdfplumber
-from .static_layout_pdfplumber import _extract_t2203_three_column_table_pdfplumber
+from .static_layout_pdfplumber import _extract_t2203_three_column_table_geometry
 from .static_layout_pdfplumber import _attach_t2203_territorial_optional_aliases_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_central_58600_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_western_special_rows_pdfplumber
@@ -12893,7 +12893,7 @@ def _extract_t2203_three_column_table_candidates(
     anchor_aliases: Mapping[str, str] | None = None,
 ) -> list[dict[str, Any]]:
     """Extract a verified three-column amount grid using PDFPlumber."""
-    return _extract_t2203_three_column_table_pdfplumber(
+    return _extract_t2203_three_column_table_geometry(
         pdf_bytes, edition_id, language, page_index=page_index, table_name=table_name,
         section_marker=section_marker, rows=rows, jurisdictions=jurisdictions,
         extraction_method=extraction_method, require_plus_markers=require_plus_markers,

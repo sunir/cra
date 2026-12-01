@@ -8842,7 +8842,7 @@ def test_t2203_territorial_worksheet_rows_roundtrip_bilingually(tmp_path, langua
     }
     assert {field["evidence"]["jurisdiction_code"] for field in fields} == {"YT", "NT", "NU"}
     assert {field["value_type"] for field in fields} == {"decimal"}
-    assert {field["coordinate_space"] for field in fields} == {"pymupdf_page_top_left_points"}
+    assert {field["coordinate_space"] for field in fields} == {"page_top_left_points"}
     line_58160 = [field for field in fields if field["printed_identifier"] == "58160"]
     assert {field["evidence"]["jurisdiction_code"] for field in line_58160} == {"YT", "NT", "NU"}
     assert all(field["y0"] == pytest.approx(162.5, abs=0.1) for field in line_58160)

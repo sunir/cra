@@ -1,0 +1,21 @@
+{
+  "experiment": "T2203 three-column table geometry backend parity",
+  "project": "P6",
+  "date": "2026-12-01",
+  "hypothesis": "The shared T2203 three-column table extractor can use backend-neutral page geometry while preserving bilingual field maps and PDF coordinates.",
+  "result": {
+    "table_wrappers": 6,
+    "fields_per_language": 119,
+    "languages": ["en", "fr"],
+    "descriptions_identical": true,
+    "writable_bbox_max_delta_points": 0.001,
+    "label_bbox_max_delta_points": 2.1,
+    "roundtrip_tests": "6 passed in 289.63s",
+    "parity_suite": "13 passed"
+  },
+  "implementation": "Read words and axis-aligned segments through read_pdf_geometry(), and store the canonical page_top_left_points coordinate space. Normalize PDFium token splits in printed row identifiers and apostrophes before validating localized labels.",
+  "commands": [
+    "uv run pytest -q tests/test_pdf_geometry.py",
+    "uv run pytest -q tests/test_t1_t2203_printed_inventory.py::test_t2203_central_worksheet_rows_roundtrip_bilingually tests/test_t1_t2203_printed_inventory.py::test_t2203_territorial_worksheet_rows_roundtrip_bilingually tests/test_t1_t2203_printed_inventory.py::test_t2203_western_worksheet_rows_roundtrip_bilingually"
+  ]
+}

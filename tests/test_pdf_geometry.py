@@ -28,6 +28,12 @@ from cra_forms.static_layout import (
     extract_t2203_pe428_young_children_candidates,
     extract_t2203_pe428_low_income_candidates,
     extract_t2203_western_additional_inputs,
+    extract_t2203_central_table_candidates,
+    extract_t2203_central_58185_candidate,
+    extract_t2203_central_58200_candidates,
+    extract_t2203_central_58400_candidates,
+    extract_t2203_territorial_table_candidates,
+    extract_t2203_western_table_candidates,
 )
 from cra_forms.static_layout_pdfplumber import extract_t2203_part1_candidates
 
@@ -138,6 +144,12 @@ def test_pdfium_preserves_recent_t2203_field_maps():
         extract_t2203_pe428_young_children_candidates,
         extract_t2203_pe428_low_income_candidates,
         extract_t2203_western_additional_inputs,
+        extract_t2203_central_table_candidates,
+        extract_t2203_central_58185_candidate,
+        extract_t2203_central_58200_candidates,
+        extract_t2203_central_58400_candidates,
+        extract_t2203_territorial_table_candidates,
+        extract_t2203_western_table_candidates,
     )
     pdfium_backend = PdfiumBackend()
     for language, filename in (("en", "t2203-25e.pdf"), ("fr", "t2203-25f.pdf")):
@@ -154,6 +166,7 @@ def test_pdfium_preserves_recent_t2203_field_maps():
                 field["field_id"] for field in baseline
             ]
             for expected, actual in zip(baseline, alternate, strict=True):
+                assert actual["description"] == expected["description"]
                 assert max(abs(a - b) for a, b in zip(
                     expected["bbox"], actual["bbox"], strict=True,
                 )) <= 0.001

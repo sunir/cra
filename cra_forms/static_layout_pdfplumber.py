@@ -31,7 +31,7 @@ def _localized_label_tokens_present(labels: list[str], page_text: str) -> bool:
     return True
 
 
-def _extract_t2203_three_column_table_pdfplumber(
+def _extract_t2203_three_column_table_geometry(
     pdf_bytes: bytes,
     edition_id: str,
     language: str,
@@ -45,125 +45,108 @@ def _extract_t2203_three_column_table_pdfplumber(
     require_plus_markers: bool = False,
     anchor_aliases: dict[str, str] | None = None,
 ) -> list[dict[str, Any]]:
-    """Extract three-column Part 3 amount grids using PDFPlumber geometry."""
+    """Extract three-column amount grids from backend-neutral page geometry."""
     if language not in {"en", "fr"}:
         raise ValueError("T2203 Part 3 table extraction requires an official language")
-    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
-        if len(document.pages) <= page_index:
-            raise ValueError(f"T2203 {table_name} Part 3 page is missing")
-        page = document.pages[page_index]
-        words = page.extract_words(x_tolerance=1.5, y_tolerance=3)
-        page_text = " ".join(word["text"] for word in words)
-        if not _localized_label_tokens_present([section_marker], page_text):
-            raise ValueError(f"T2203 {table_name} Part 3 heading does not match the selected language")
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(page_index,))
+    if not pages:
+        raise ValueError(f"T2203 {table_name} Part 3 page is missing")
+    page = pages[0]
+    words = [
+        {"text": word.text or "", "x0": word.bbox.left, "top": word.bbox.top,
+         "x1": word.bbox.right, "bottom": word.bbox.bottom, "source_order": word.source_order}
+        for row in page.word_rows(y_tolerance=3.0) for word in row
+    ]
+    page_text = " ".join(word["text"] for word in words)
+    if not _localized_label_tokens_present([section_marker], page_text):
+        raise ValueError(f"T2203 {table_name} Part 3 heading does not match the selected language")
+    horizontal, vertical = page.axis_aligned_segments()
 
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-
-        def add_segment(x0: float, top: float, x1: float, bottom: float) -> None:
-            if abs(top - bottom) < 0.1:
-                horizontal.append((float(top), *sorted((float(x0), float(x1)))))
-            elif abs(x0 - x1) < 0.1:
-                vertical.append((float(x0), *sorted((float(top), float(bottom)))))
-
-        for line in page.lines:
-            add_segment(line["x0"], line["top"], line["x1"], line["bottom"])
-        for rect in page.rects:
-            x0, top, x1, bottom = (rect[key] for key in ("x0", "top", "x1", "bottom"))
-            add_segment(x0, top, x1, top)
-            add_segment(x1, top, x1, bottom)
-            add_segment(x1, bottom, x0, bottom)
-            add_segment(x0, bottom, x0, top)
-        for curve in page.curves:
-            points = [(float(x), float(y)) for x, y in curve.get("pts", [])]
-            for (x0, y0), (x1, y1) in zip(points, points[1:]):
-                add_segment(x0, y0, x1, y1)
-
-        candidates: list[dict[str, Any]] = []
-        for code, expected_label in rows.items():
-            printed_code = (anchor_aliases or {}).get(code, code)
-            anchors = [word for word in words if word["text"] == printed_code and word["x0"] > 250]
-            if len(anchors) != 1:
-                raise ValueError(f"T2203 {table_name} row code {code} is not unique")
-            anchor = anchors[0]
-            label_bbox = [float(anchor[key]) for key in ("x0", "top", "x1", "bottom")]
-            center_y = (label_bbox[1] + label_bbox[3]) / 2
-            first_divider = jurisdictions[0][5]
-            row_segments = [(y0, y1) for x, y0, y1 in vertical
-                            if abs(x - first_divider) < 0.6
-                            and y0 - 0.5 <= center_y <= y1 + 0.5]
-            if len(row_segments) != 1:
-                raise ValueError(f"T2203 {table_name} row {code} has no unique cell-height evidence")
-            top, bottom = row_segments[0]
-            max_height = 48.5 if table_name == "territorial" and code == "58360" else 36.5
-            if not 11.5 <= bottom - top <= max_height:
-                raise ValueError(f"T2203 {table_name} row {code} has unexpected height")
-            label_top = min(top, label_bbox[1] - 1)
-            label_bottom = max(bottom, label_bbox[3] + 1)
-            label_words = [word for word in words if word is not anchor and word["x0"] >= 23.5
-                           and word["x1"] <= 327.25 and word["bottom"] >= label_top
-                           and word["top"] <= label_bottom]
-            # PyMuPDF's content-stream order put the row-code marker before the
-            # description in this family. Preserve that stable display order.
-            label = " ".join([printed_code, *(word["text"] for word in label_words)])
-            if not _localized_label_tokens_present([expected_label], label):
-                raise ValueError(f"T2203 {table_name} row {code} description is not verified")
-            for column, jurisdiction_code, jurisdiction, left, right, divider in jurisdictions:
-                header_words = [word for word in words
-                                if left - 20 <= (word["x0"] + word["x1"]) / 2 <= right
-                                and 50 <= (word["top"] + word["bottom"]) / 2 <= 78]
-                header = " ".join(word["text"] for word in header_words)
-                header_tokens = set(re.findall(r"[^\W_]+", header.casefold()))
-                if (not _localized_label_tokens_present([jurisdiction], header)
-                        or jurisdiction_code.casefold() not in header_tokens):
-                    raise ValueError(f"T2203 {table_name} column {jurisdiction_code} heading is not verified")
-                cell_left = left + 12.0
-                dividers = [(y0, y1) for x, y0, y1 in vertical
-                            if abs(x - divider) < 0.6 and abs(y0 - top) < 0.6
-                            and abs(y1 - bottom) < 0.6]
-                if len(dividers) != 1:
-                    raise ValueError(f"T2203 {table_name} row {code} column {jurisdiction_code} lacks a cents divider")
-                if require_plus_markers:
-                    plus_markers = [word for word in words if word["text"] == "+"
-                                    and left < word["x0"] < left + 13
-                                    and word["top"] < bottom and word["bottom"] > top]
-                    if len(plus_markers) != 1:
-                        raise ValueError(f"T2203 {table_name} row {code} column {jurisdiction_code} lacks a unique input marker")
-                if not any(abs(y - bottom) < 0.6 and x0 <= cell_left + 0.5
-                           and x1 >= right - 0.5 for y, x0, x1 in horizontal):
-                    raise ValueError(f"T2203 {table_name} row {code} column {jurisdiction_code} lacks a lower rule")
-                field_id = f"T2203:{edition_id}:line_column:{code}.{column}:0:decimal"
-                candidates.append({
-                    "field_id": field_id, "identifier_kind": "line_column",
-                    "printed_identifier": printed_code, "occurrence": 0, "value_type": "decimal",
-                    "description": (
-                        f"Part 3, line {code}: {label}. Jurisdiction: {jurisdiction} ({jurisdiction_code})."
-                        if language == "en" else
-                        f"Partie 3, ligne {code} : {label}. Administration : {jurisdiction} ({jurisdiction_code})."
-                    ),
-                    "page_index": page_index,
-                    "bbox": [cell_left + 0.5, top + 0.5, right - 0.5, bottom - 0.5],
-                    "label_bbox": label_bbox,
-                    "coordinate_space": "pymupdf_page_top_left_points",
-                    "extraction_method": extraction_method,
-                    "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                    "evidence": {
-                        "source_row_label": label,
-                        "source_row_bbox": [24, top, 326.75, bottom], "row_code_bbox": label_bbox,
-                        "jurisdiction_code": jurisdiction_code, "jurisdiction": jurisdiction,
-                        "jurisdiction_heading": header,
-                        "jurisdiction_heading_bbox": [left - 20, 50, right, 78],
-                        "row_top_rule_y": top, "row_bottom_rule_y": bottom,
-                        "cell_border_x": [cell_left, right], "decimal_divider_x": divider,
-                        "source_page_index": page_index,
-                    },
-                })
-        expected_count = len(rows) * len(jurisdictions)
-        if len(candidates) != expected_count:
-            raise ValueError(
-                f"T2203 {table_name} extraction produced {len(candidates)} of {expected_count} expected cells"
-            )
-        return candidates
+    candidates: list[dict[str, Any]] = []
+    for code, expected_label in rows.items():
+        printed_code = (anchor_aliases or {}).get(code, code)
+        anchors = [word for word in words if word["text"] == printed_code and word["x0"] > 250]
+        if len(anchors) != 1:
+            raise ValueError(f"T2203 {table_name} row code {code} is not unique")
+        anchor = anchors[0]
+        label_bbox = [float(anchor[key]) for key in ("x0", "top", "x1", "bottom")]
+        center_y = (label_bbox[1] + label_bbox[3]) / 2
+        first_divider = jurisdictions[0][5]
+        row_segments = [(y0, y1) for x, y0, y1 in vertical
+                        if abs(x - first_divider) < 0.6
+                        and y0 - 0.5 <= center_y <= y1 + 0.5]
+        if len(row_segments) != 1:
+            raise ValueError(f"T2203 {table_name} row {code} has no unique cell-height evidence")
+        top, bottom = row_segments[0]
+        max_height = 48.5 if table_name == "territorial" and code == "58360" else 36.5
+        if not 11.5 <= bottom - top <= max_height:
+            raise ValueError(f"T2203 {table_name} row {code} has unexpected height")
+        label_top = min(top, label_bbox[1] - 1)
+        label_bottom = max(bottom, label_bbox[3] + 1)
+        label_words = [word for word in words if word is not anchor and word["x0"] >= 23.5
+                       and word["x1"] <= 327.25 and word["bottom"] >= label_top
+                       and word["top"] <= label_bottom]
+        label = " ".join([printed_code, *(word["text"] for word in label_words)])
+        label = re.sub(r"\b([A-Z]{1,3}\d)\s+(\d)([A-Z]?)(?=\W|$)", r"\1\2\3", label)
+        label = re.sub(r"\s+(['’])\s*", r"\1", label)
+        if not _localized_label_tokens_present([expected_label], label):
+            raise ValueError(f"T2203 {table_name} row {code} description is not verified")
+        for column, jurisdiction_code, jurisdiction, left, right, divider in jurisdictions:
+            header_words = [word for word in words
+                            if left - 20 <= (word["x0"] + word["x1"]) / 2 <= right
+                            and 50 <= (word["top"] + word["bottom"]) / 2 <= 78]
+            header = " ".join(word["text"] for word in header_words)
+            header_tokens = set(re.findall(r"[^\W_]+", header.casefold()))
+            if (not _localized_label_tokens_present([jurisdiction], header)
+                    or jurisdiction_code.casefold() not in header_tokens):
+                raise ValueError(f"T2203 {table_name} column {jurisdiction_code} heading is not verified")
+            cell_left = left + 12.0
+            dividers = [(y0, y1) for x, y0, y1 in vertical
+                        if abs(x - divider) < 0.6 and abs(y0 - top) < 0.6
+                        and abs(y1 - bottom) < 0.6]
+            if len(dividers) != 1:
+                raise ValueError(f"T2203 {table_name} row {code} column {jurisdiction_code} lacks a cents divider")
+            if require_plus_markers:
+                plus_markers = [word for word in words if word["text"] == "+"
+                                and left < word["x0"] < left + 13
+                                and word["top"] < bottom and word["bottom"] > top]
+                if len(plus_markers) != 1:
+                    raise ValueError(f"T2203 {table_name} row {code} column {jurisdiction_code} lacks a unique input marker")
+            if not any(abs(y - bottom) < 0.6 and x0 <= cell_left + 0.5
+                       and x1 >= right - 0.5 for y, x0, x1 in horizontal):
+                raise ValueError(f"T2203 {table_name} row {code} column {jurisdiction_code} lacks a lower rule")
+            field_id = f"T2203:{edition_id}:line_column:{code}.{column}:0:decimal"
+            candidates.append({
+                "field_id": field_id, "identifier_kind": "line_column",
+                "printed_identifier": printed_code, "occurrence": 0, "value_type": "decimal",
+                "description": (
+                    f"Part 3, line {code}: {label}. Jurisdiction: {jurisdiction} ({jurisdiction_code})."
+                    if language == "en" else
+                    f"Partie 3, ligne {code} : {label}. Administration : {jurisdiction} ({jurisdiction_code})."
+                ),
+                "page_index": page_index,
+                "bbox": [cell_left + 0.5, top + 0.5, right - 0.5, bottom - 0.5],
+                "label_bbox": label_bbox,
+                "coordinate_space": page.coordinate_space,
+                "extraction_method": extraction_method,
+                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+                "evidence": {
+                    "source_row_label": label,
+                    "source_row_bbox": [24, top, 326.75, bottom], "row_code_bbox": label_bbox,
+                    "jurisdiction_code": jurisdiction_code, "jurisdiction": jurisdiction,
+                    "jurisdiction_heading": header,
+                    "jurisdiction_heading_bbox": [left - 20, 50, right, 78],
+                    "row_top_rule_y": top, "row_bottom_rule_y": bottom,
+                    "cell_border_x": [cell_left, right], "decimal_divider_x": divider,
+                    "source_page_index": page_index,
+                },
+            })
+    expected_count = len(rows) * len(jurisdictions)
+    if len(candidates) != expected_count:
+        raise ValueError(
+            f"T2203 {table_name} extraction produced {len(candidates)} of {expected_count} expected cells"
+        )
+    return candidates
 
 
 def _extract_t2203_ab428mj_page80_medical_pdfplumber(
