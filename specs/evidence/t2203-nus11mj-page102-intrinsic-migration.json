@@ -1,0 +1,15 @@
+{
+  "experiment": "[P6] Does intrinsic geometry preserve mixed-type NU(S11)MJ page 102 fields and source anchors?",
+  "date": "2026-12-01",
+  "form": "T2203-2025-printed",
+  "page_index": 101,
+  "measurement": {
+    "english": {"fields": 14, "integer_fields": 4, "IDs_and_writable_bboxes_equal_to_PyMuPDF": true, "maximum_label_bbox_drift_points": 0.151, "end_to_end_fill_readback": "pass"},
+    "french": {"fields": 14, "integer_fields": 4, "IDs_and_writable_bboxes_equal_to_PyMuPDF": true, "maximum_label_bbox_drift_points": 0.151, "end_to_end_fill_readback": "pass"},
+    "static_layout_PyMuPDF_open_calls_after_migration": 21
+  },
+  "method": "Migrated localized text, words, and line geometry to PageGeometry; replaced backend phrase search for integer source anchors with a same-line word-sequence bbox; compared all IDs and writable boxes to the old extractor in both languages; ran mixed integer/decimal bilingual fill/readback tests.",
+  "result": "All 14 IDs and writable boxes match in each language, including four integer month fields. Source phrase label boxes drift at most 0.151 points. Both bilingual round trips pass.",
+  "decision": "Keep both numeric cell and phrase-anchor geometry in the intrinsic model, avoiding backend-specific search objects.",
+  "scope_limit": "This verifies one T2203 page only and does not establish repository-wide Apache-2.0 compliance."
+}

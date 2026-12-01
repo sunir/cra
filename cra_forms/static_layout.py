@@ -8941,92 +8941,96 @@ def extract_t2203_nus11mj_page102_candidates(
         ("line:9", "9", "Add lines 2, 5, and 8." if en else "Additionnez les lignes 2, 5 et 8.", "decimal", 500.75, 570.25, 552.0, 483.0, 495.0, 576.0, 486.0),
         ("line:10", "10", "Line 1 plus line 9." if en else "Ligne 1 plus ligne 9.", "decimal", 500.75, 570.25, 552.0, 495.0, 507.0, 576.0, 498.0),
     ]
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        if len(document) <= 101:
-            raise ValueError("T2203 NU(S11)MJ page 102 is missing")
-        page = document[101]
-        text = " ".join(page.get_text("text").split())
-        required = (title, "Protected B" if en else "Protégé B",
-                    "If you ticked box 32005" if en else "Si vous avez coché la case 32005",
-                    "Continue on the next page." if en else "Continuez à la page suivante.")
-        if any(marker not in text for marker in required):
-            raise ValueError("T2203 NU(S11)MJ page-102 localized instructions do not match")
-        if en and not all(s in text for s in ("line 32010", "line 32020", "$120", "$20", "$400", "$65")):
-            raise ValueError("T2203 NU(S11)MJ page-102 English source labels are incomplete")
-        if not en and not all(s in text for s in ("ligne 32010", "ligne 32020", "120 $", "20 $", "400 $", "65 $")):
-            raise ValueError("T2203 NU(S11)MJ page-102 French source labels are incomplete")
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] != "l":
-                    continue
-                a, b = item[1:3]
-                if abs(a.y - b.y) < .1:
-                    horizontal.append((float(a.y), *sorted((float(a.x), float(b.x)))))
-                elif abs(a.x - b.x) < .1:
-                    vertical.append((float(a.x), *sorted((float(a.y), float(b.y)))))
-        words = page.get_text("words")
-        out: list[dict[str, Any]] = []
-        for suffix, printed, description, value_type, left, right, divider, top, bottom, marker_x, marker_y in specs:
-            if en:
-                top_shift = bottom_shift = marker_shift = 0.0
-            elif printed in {"1", "2"}:
-                top_shift = bottom_shift = marker_shift = 30.0
-            elif printed == "9":
-                top_shift = bottom_shift = marker_shift = 54.0
-            elif printed == "10":
-                top_shift, bottom_shift, marker_shift = 54.0, 66.0, 66.0
-            else:
-                top_shift = bottom_shift = marker_shift = 42.0
-            if not en and value_type == "integer":
-                left += 3.0
-                right += 3.0
-            top += top_shift
-            bottom += bottom_shift
-            marker_y += marker_shift
-            marker_text = printed.split("-", 1)[0] if printed.endswith("-months") else printed
-            markers = [w for w in words if w[4] == marker_text and abs(w[0] - marker_x) < 1.2
-                       and abs(w[1] - marker_y) < 1.2]
-            lower = any(abs(y - bottom) < .3 and a <= left + .8 and b >= right - .8
-                        for y, a, b in horizontal)
-            divided = divider is None or any(abs(x - divider) < .3 and y0 <= top + .5 and y1 >= bottom - .5
-                                               for x, y0, y1 in vertical)
-            if len(markers) != 1 or not lower or not divided:
-                raise ValueError(f"T2203 NU(S11)MJ page-102 field {suffix} geometry is incomplete")
-            anchor_box = pymupdf.Rect(markers[0][:4])
-            runtime_anchor = marker_text
-            if value_type == "integer":
-                runtime_anchor = "Number of months" if en else "Nombre de mois"
-                matches = [rect for rect in page.search_for(runtime_anchor)
-                           if abs(float(rect.y0) - (top + 4.0)) < 1.0]
-                if len(matches) != 1:
-                    raise ValueError(f"T2203 NU(S11)MJ page-102 field {suffix} source-label anchor is ambiguous")
-                anchor_box = matches[0]
-            # The open month-count cells are underlined and start after the source
-            # label; writable amount boxes are inset from their printed rules.
-            x0, x1 = (left + .5, right - .5) if value_type == "decimal" else (left, right)
-            y0, y1 = top + .5, bottom - .5
-            field_id = f"T2203:{edition_id}:nus11mj-page102:{suffix}:{value_type}"
-            out.append({"field_id": field_id,
-                "identifier_kind": "line" if suffix.startswith("line:") else "calculation_input",
-                "printed_identifier": None if value_type == "integer" else printed, "occurrence": 0,
-                "section_id": "NU(S11)MJ-page1", "value_type": value_type,
-                "description": f"NU(S11)MJ: {description}", "page_index": 101,
-                "bbox": [x0, y0, x1, y1], "label_bbox": list(map(float, anchor_box)),
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": "t2203-nus11mj-page102-v1",
-                "status": "geometry_candidate_review_required",
-                "decimal_divider_x": divider,
-                "evidence": {"localized_heading": title, "localized_source_text": description,
-                    "printed_identifier": printed, "cell_x": [left, right], "cell_y": [top, bottom],
-                    "decimal_divider_x": divider, "printed_operators_excluded": True,
-                    "preprinted_constants_excluded": True,
-                    "runtime_anchor_text": runtime_anchor,
-                    "row_marker_bbox": list(map(float, markers[0][:4]))}})
-        if len(out) != 14 or len({c["field_id"] for c in out}) != 14:
-            raise ValueError(f"T2203 NU(S11)MJ page 102 expected 14 writable cells, found {len(out)}")
-        return out
+    from .pdf_geometry import read_pdf_geometry
+
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(101,))
+    if not pages:
+        raise ValueError("T2203 NU(S11)MJ page 102 is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    text_tokens = set(re.findall(r"[^\W_]+", text.casefold()))
+    required = (title, "Protected" if en else "Protégé",
+                "If you ticked box 32005" if en else "Si vous avez coché la case 32005",
+                "Continue on the next page" if en else "Continuez à la page suivante")
+    if any(not set(re.findall(r"[^\W_]+", marker.casefold())) <= text_tokens for marker in required):
+        raise ValueError("T2203 NU(S11)MJ page-102 localized instructions do not match")
+    source_labels = ("line 32010", "line 32020", "$120", "$20", "$400", "$65") if en else (
+        "ligne 32010", "ligne 32020", "120 $", "20 $", "400 $", "65 $")
+    if any(not set(re.findall(r"[^\W_]+", marker.casefold())) <= text_tokens
+           for marker in source_labels):
+        raise ValueError("T2203 NU(S11)MJ page-102 source labels are incomplete")
+    horizontal, vertical = page.axis_aligned_segments()
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right,
+              word.bbox.bottom, word.text) for word in page.of_kind("word")]
+
+    def phrase_bbox(phrase: str, near_y: float) -> list[float] | None:
+        wanted = phrase.casefold().split()
+        line_words = sorted((word for word in words if abs(word[1] - near_y) < 1.5),
+                            key=lambda word: word[0])
+        for index in range(len(line_words) - len(wanted) + 1):
+            window = line_words[index:index + len(wanted)]
+            if [word[4].casefold() for word in window] == wanted:
+                return [min(word[0] for word in window), min(word[1] for word in window),
+                        max(word[2] for word in window), max(word[3] for word in window)]
+        return None
+    out: list[dict[str, Any]] = []
+    for suffix, printed, description, value_type, left, right, divider, top, bottom, marker_x, marker_y in specs:
+        if en:
+            top_shift = bottom_shift = marker_shift = 0.0
+        elif printed in {"1", "2"}:
+            top_shift = bottom_shift = marker_shift = 30.0
+        elif printed == "9":
+            top_shift = bottom_shift = marker_shift = 54.0
+        elif printed == "10":
+            top_shift, bottom_shift, marker_shift = 54.0, 66.0, 66.0
+        else:
+            top_shift = bottom_shift = marker_shift = 42.0
+        if not en and value_type == "integer":
+            left += 3.0
+            right += 3.0
+        top += top_shift
+        bottom += bottom_shift
+        marker_y += marker_shift
+        marker_text = printed.split("-", 1)[0] if printed.endswith("-months") else printed
+        markers = [w for w in words if w[4] == marker_text and abs(w[0] - marker_x) < 1.2
+                   and abs(w[1] - marker_y) < 1.2]
+        lower = any(abs(y - bottom) < .3 and a <= left + .8 and b >= right - .8
+                    for y, a, b in horizontal)
+        divided = divider is None or any(abs(x - divider) < .3 and y0 <= top + .5 and y1 >= bottom - .5
+                                           for x, y0, y1 in vertical)
+        if len(markers) != 1 or not lower or not divided:
+            raise ValueError(f"T2203 NU(S11)MJ page-102 field {suffix} geometry is incomplete")
+        anchor_box = list(map(float, markers[0][:4]))
+        runtime_anchor = marker_text
+        if value_type == "integer":
+            runtime_anchor = "Number of months" if en else "Nombre de mois"
+            anchor_box = phrase_bbox(runtime_anchor, top + 4.0)
+            if anchor_box is None:
+                raise ValueError(f"T2203 NU(S11)MJ page-102 field {suffix} source-label anchor is ambiguous")
+        # The open month-count cells are underlined and start after the source
+        # label; writable amount boxes are inset from their printed rules.
+        x0, x1 = (left + .5, right - .5) if value_type == "decimal" else (left, right)
+        y0, y1 = top + .5, bottom - .5
+        field_id = f"T2203:{edition_id}:nus11mj-page102:{suffix}:{value_type}"
+        out.append({"field_id": field_id,
+            "identifier_kind": "line" if suffix.startswith("line:") else "calculation_input",
+            "printed_identifier": None if value_type == "integer" else printed, "occurrence": 0,
+            "section_id": "NU(S11)MJ-page1", "value_type": value_type,
+            "description": f"NU(S11)MJ: {description}", "page_index": 101,
+            "bbox": [x0, y0, x1, y1], "label_bbox": anchor_box,
+            "coordinate_space": page.coordinate_space,
+            "extraction_method": "t2203-nus11mj-page102-v1",
+            "status": "geometry_candidate_review_required",
+            "decimal_divider_x": divider,
+            "evidence": {"localized_heading": title, "localized_source_text": description,
+                "printed_identifier": printed, "cell_x": [left, right], "cell_y": [top, bottom],
+                "decimal_divider_x": divider, "printed_operators_excluded": True,
+                "preprinted_constants_excluded": True,
+                "runtime_anchor_text": runtime_anchor,
+                "row_marker_bbox": list(map(float, markers[0][:4]))}})
+    if len(out) != 14 or len({c["field_id"] for c in out}) != 14:
+        raise ValueError(f"T2203 NU(S11)MJ page 102 expected 14 writable cells, found {len(out)}")
+    return out
 
 
 def extract_t2203_nus11mj_page102_rules(

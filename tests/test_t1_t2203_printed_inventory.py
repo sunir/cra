@@ -3073,7 +3073,7 @@ def test_t2203_nus11mj_page102_tuition_schedule_roundtrip(tmp_path, language, su
     }
     assert sum(field["printed_identifier"] is None for field in fields) == 4
     assert {field["value_type"] for field in fields} == {"decimal", "integer"}
-    assert all(field["page_index"] == 101 and field["coordinate_space"] == "pymupdf_page_top_left_points"
+    assert all(field["page_index"] == 101 and field["coordinate_space"] == "page_top_left_points"
                for field in fields)
     assert all(rule["rule_text"] in source and rule["logic_status"] == "written_only" for rule in rules)
     assert next(r for r in rules if r["rule_id"].endswith("line3-calculation"))["evidence"]["fixed_constants"] == (
