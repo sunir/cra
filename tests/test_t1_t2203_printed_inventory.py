@@ -1275,7 +1275,8 @@ def test_t2203_nu428mj_page106_medical_dividend_inputs_and_transfers(tmp_path, l
         form_text = " ".join(document[99].get_text("text").split())
     assert len(fields) == 9 and len(rules) == 10
     assert len({field["field_id"] for field in fields}) == 9
-    assert all(field["value_type"] == "decimal" and field["page_index"] == 105 for field in fields)
+    assert all(field["value_type"] == "decimal" and field["page_index"] == 105
+               and field["coordinate_space"] == "page_top_left_points" for field in fields)
     assert dividend_destination["page_index"] == 99 and dividend_destination["printed_identifier"] == "13"
     assert medical_destination["evidence"]["jurisdiction_code"] == "NU"
     assert all(rule["logic_status"] == "written_only" for rule in rules)

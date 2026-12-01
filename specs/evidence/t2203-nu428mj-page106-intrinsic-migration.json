@@ -1,0 +1,15 @@
+{
+  "experiment": "[P6] Does intrinsic page geometry preserve NU428MJ page 106 cells and transfers?",
+  "date": "2026-12-01",
+  "form": "T2203-2025-printed",
+  "page_index": 105,
+  "measurement": {
+    "english": {"fields": 9, "IDs_and_writable_bboxes_equal_to_PyMuPDF": true, "maximum_label_bbox_drift_points": 0.151, "end_to_end_fill_readback": "pass"},
+    "french": {"fields": 9, "IDs_and_writable_bboxes_equal_to_PyMuPDF": true, "maximum_label_bbox_drift_points": 0.151, "end_to_end_fill_readback": "pass"},
+    "static_layout_PyMuPDF_open_calls_after_migration": 23
+  },
+  "method": "Migrated page text, word boxes, and line/rectangle geometry to PageGeometry; retained medical and dividend sections, operator gutters, and transfer relationships; compared IDs and writable boxes against the committed extractor; ran bilingual ingest/fill/readback tests.",
+  "result": "All nine field IDs and writable boxes match in both languages. Label bbox drift is at most 0.151 points. Both end-to-end bilingual tests pass.",
+  "decision": "Use intrinsic geometry for NU428MJ page 106 without changing field identities, cell boxes, or transfer rules.",
+  "scope_limit": "This verifies one T2203 page only; Apache-2.0 compliance for the full project is still unverified."
+}

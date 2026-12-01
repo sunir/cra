@@ -8447,80 +8447,71 @@ def extract_t2203_nu428mj_page106_candidates(
         ("Ligne FM – Montant admissible des frais médicaux pour vous-même, votre époux ou conjoint de fait et vos enfants à charge nés en 2008 ou après",
          "Ligne 13 – Crédit d'impôt du Nunavut pour dividendes")
     )
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        if len(document) <= 105:
-            raise ValueError("T2203 NU428MJ page 106 is missing")
-        page = document[105]
-        text = " ".join(page.get_text("text").split())
-        if any(section not in text for section in sections):
-            raise ValueError("T2203 NU428MJ page-106 localized headings do not match")
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "re":
-                    rect = item[1]
-                    horizontal.extend(((float(rect.y0), float(rect.x0), float(rect.x1)),
-                                       (float(rect.y1), float(rect.x0), float(rect.x1))))
-                    vertical.extend(((float(rect.x0), float(rect.y0), float(rect.y1)),
-                                     (float(rect.x1), float(rect.y0), float(rect.y1))))
-                elif item[0] == "l":
-                    a, b = item[1:3]
-                    if abs(a.y-b.y) < .1:
-                        horizontal.append((float(a.y), *sorted((float(a.x), float(b.x)))))
-                    elif abs(a.x-b.x) < .1:
-                        vertical.append((float(a.x), *sorted((float(a.y), float(b.y)))))
-        words = page.get_text("words")
-        # section, printed step, occurrence, x0/x1, decimal divider, top/bottom,
-        # marker x/y, localized description. The open first medical cell is
-        # underlined; subsequent cells have a three-sided frame.
-        specs = [
-            ("medical", "1", 0, 488.75, 570.51, 552., 63., 75., 576., 66.,
-             "Medical expenses from line 33099 of your return" if en else "Frais médicaux selon la ligne 33099 de votre déclaration"),
-            ("medical", "2", 0, 488.75, 570.51, 552., 75., 87., 576., 78.,
-             "Enter whichever is less: $2,834 or 3% of the amount on line 23600 of your return" if en else "Inscrivez le montant le moins élevé : 2 834 $ ou 3 % du montant de la ligne 23600 de votre déclaration."),
-            ("medical", "3", 0, 488.75, 570.51, 552., 87., 111., 576., 102.,
-             'Line 1 minus line 2 (if negative, enter "0")' if en else 'Ligne 1 moins ligne 2 (si négatif, inscrivez « 0 »)'),
-            ("dividend", "A", 0, 290.75, 372.51, 354., 144., 156., 378., 147.,
-             "Amount from line 12000 of your return" if en else "Montant de la ligne 12000 de votre déclaration"),
-            ("dividend", "B", 0, 302.75, 372.51, 354., 156., 168., 378., 159.,
-             "Amount from line 12010 of your return" if en else "Montant de la ligne 12010 de votre déclaration"),
-            ("dividend", "C", 0, 302.75, 372.51, 354., 168., 180., 378., 171.,
-             "Amount A minus amount B" if en else "Montant A moins montant B"),
-            ("dividend", "1", 0, 488.75, 570.51, 552., 156., 168., 576., 159.,
-             "Amount from line 12010 multiplied by 2.61%" if en else "Montant de la ligne 12010 multiplié par 2,61 %"),
-            ("dividend", "2", 0, 500.75, 570.51, 552., 168., 180., 576., 171.,
-             "Amount A minus amount B multiplied by 5.51%" if en else "Montant A moins montant B multiplié par 5,51 %"),
-            ("dividend", "3", 0, 500.75, 570.51, 552., 180., 204., 576., 195.,
-             "Line 1 plus line 2" if en else "Ligne 1 plus ligne 2"),
-        ]
-        output: list[dict[str, Any]] = []
-        for group, step, occurrence, left, right, divider, top, bottom, marker_x, marker_y, description in specs:
-            # Printed minus/equal/plus operators sit in the dollar gutter.
-            x0 = left + (12. if (group == "medical" and step in {"2", "3"}) or
-                         (group == "dividend" and step in {"2", "3"}) else 0.)
-            marks = [word for word in words if word[4] == step and abs(word[0]-marker_x) < 1.2
-                     and abs(word[1]-marker_y) < 1.2]
-            lower = any(abs(y-bottom) < .3 and a <= x0+.8 and b >= right-.8
-                        for y, a, b in horizontal)
-            divided = any(abs(x-divider) < .3 and y0 <= top+.8 and y1 >= bottom-.3
-                          for x, y0, y1 in vertical)
-            if len(marks) != 1 or not lower or not divided:
-                raise ValueError(f"T2203 NU428MJ page-106 {group} line {step} cell geometry is incomplete")
-            field_id = f"T2203:{edition_id}:nu428mj-page106:{group}:{step}:{occurrence}:decimal"
-            output.append({"field_id": field_id, "identifier_kind": "source_amount" if step in {"A", "B"} else "worksheet_step",
-                "printed_identifier": step, "section_id": f"NU428MJ-page106-{group}", "occurrence": occurrence,
-                "value_type": "decimal", "description": f"NU428MJ page 106: {description}.", "page_index": 105,
-                "bbox": [x0+.5, top+.5, right-.5, bottom-.5], "label_bbox": list(map(float, marks[0][:4])),
-                "coordinate_space": "pymupdf_page_top_left_points", "extraction_method": "t2203-nu428mj-page106-v1",
-                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                "evidence": {"worksheet": "NU428MJ", "worksheet_group": group, "localized_heading": sections[0 if group == "medical" else 1],
-                    "localized_source_text": description, "printed_step": step, "cell_x": [x0, right],
-                    "cell_y": [top, bottom], "decimal_divider_x": divider,
-                    "preprinted_constants_excluded": True, "printed_operators_excluded": True}})
-        if len(output) != 9 or len({item["field_id"] for item in output}) != 9:
-            raise ValueError(f"T2203 NU428MJ page 106 expected 9 unique writable cells, found {len(output)}")
-        return output
+    from .pdf_geometry import read_pdf_geometry
+
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(105,))
+    if not pages:
+        raise ValueError("T2203 NU428MJ page 106 is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    text_tokens = set(re.findall(r"[^\W_]+", text.casefold()))
+    if any(not set(re.findall(r"[^\W_]+", section.casefold())) <= text_tokens
+           for section in sections):
+        raise ValueError("T2203 NU428MJ page-106 localized headings do not match")
+    horizontal, vertical = page.axis_aligned_segments()
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right,
+              word.bbox.bottom, word.text) for word in page.of_kind("word")]
+
+    # section, printed step, occurrence, x0/x1, decimal divider, top/bottom,
+    # marker x/y, localized description. The open first medical cell is
+    # underlined; subsequent cells have a three-sided frame.
+    specs = [
+        ("medical", "1", 0, 488.75, 570.51, 552., 63., 75., 576., 66.,
+         "Medical expenses from line 33099 of your return" if en else "Frais médicaux selon la ligne 33099 de votre déclaration"),
+        ("medical", "2", 0, 488.75, 570.51, 552., 75., 87., 576., 78.,
+         "Enter whichever is less: $2,834 or 3% of the amount on line 23600 of your return" if en else "Inscrivez le montant le moins élevé : 2 834 $ ou 3 % du montant de la ligne 23600 de votre déclaration."),
+        ("medical", "3", 0, 488.75, 570.51, 552., 87., 111., 576., 102.,
+         'Line 1 minus line 2 (if negative, enter "0")' if en else 'Ligne 1 moins ligne 2 (si négatif, inscrivez « 0 »)'),
+        ("dividend", "A", 0, 290.75, 372.51, 354., 144., 156., 378., 147.,
+         "Amount from line 12000 of your return" if en else "Montant de la ligne 12000 de votre déclaration"),
+        ("dividend", "B", 0, 302.75, 372.51, 354., 156., 168., 378., 159.,
+         "Amount from line 12010 of your return" if en else "Montant de la ligne 12010 de votre déclaration"),
+        ("dividend", "C", 0, 302.75, 372.51, 354., 168., 180., 378., 171.,
+         "Amount A minus amount B" if en else "Montant A moins montant B"),
+        ("dividend", "1", 0, 488.75, 570.51, 552., 156., 168., 576., 159.,
+         "Amount from line 12010 multiplied by 2.61%" if en else "Montant de la ligne 12010 multiplié par 2,61 %"),
+        ("dividend", "2", 0, 500.75, 570.51, 552., 168., 180., 576., 171.,
+         "Amount A minus amount B multiplied by 5.51%" if en else "Montant A moins montant B multiplié par 5,51 %"),
+        ("dividend", "3", 0, 500.75, 570.51, 552., 180., 204., 576., 195.,
+         "Line 1 plus line 2" if en else "Ligne 1 plus ligne 2"),
+    ]
+    output: list[dict[str, Any]] = []
+    for group, step, occurrence, left, right, divider, top, bottom, marker_x, marker_y, description in specs:
+        # Printed minus/equal/plus operators sit in the dollar gutter.
+        x0 = left + (12. if (group == "medical" and step in {"2", "3"}) or
+                     (group == "dividend" and step in {"2", "3"}) else 0.)
+        marks = [word for word in words if word[4] == step and abs(word[0]-marker_x) < 1.2
+                 and abs(word[1]-marker_y) < 1.2]
+        lower = any(abs(y-bottom) < .3 and a <= x0+.8 and b >= right-.8
+                    for y, a, b in horizontal)
+        divided = any(abs(x-divider) < .3 and y0 <= top+.8 and y1 >= bottom-.3
+                      for x, y0, y1 in vertical)
+        if len(marks) != 1 or not lower or not divided:
+            raise ValueError(f"T2203 NU428MJ page-106 {group} line {step} cell geometry is incomplete")
+        field_id = f"T2203:{edition_id}:nu428mj-page106:{group}:{step}:{occurrence}:decimal"
+        output.append({"field_id": field_id, "identifier_kind": "source_amount" if step in {"A", "B"} else "worksheet_step",
+            "printed_identifier": step, "section_id": f"NU428MJ-page106-{group}", "occurrence": occurrence,
+            "value_type": "decimal", "description": f"NU428MJ page 106: {description}.", "page_index": 105,
+            "bbox": [x0+.5, top+.5, right-.5, bottom-.5], "label_bbox": list(map(float, marks[0][:4])),
+            "coordinate_space": page.coordinate_space, "extraction_method": "t2203-nu428mj-page106-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+            "evidence": {"worksheet": "NU428MJ", "worksheet_group": group, "localized_heading": sections[0 if group == "medical" else 1],
+                "localized_source_text": description, "printed_step": step, "cell_x": [x0, right],
+                "cell_y": [top, bottom], "decimal_divider_x": divider,
+                "preprinted_constants_excluded": True, "printed_operators_excluded": True}})
+    if len(output) != 9 or len({item["field_id"] for item in output}) != 9:
+        raise ValueError(f"T2203 NU428MJ page 106 expected 9 unique writable cells, found {len(output)}")
+    return output
 
 
 def extract_t2203_nu428mj_page100_dividend_candidate(
