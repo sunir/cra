@@ -8235,87 +8235,77 @@ def extract_t2203_nt428mj_page99_candidates(
          "Ligne 13 – Crédit d'impôt des Territoires du Nord-Ouest pour dividendes",
          "Ligne 32 – Crédit d'impôt des Territoires du Nord-Ouest pour contributions politiques")
     )
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        if len(document) <= 98:
-            raise ValueError("T2203 NT428MJ page 99 is missing")
-        page = document[98]
-        text = " ".join(page.get_text("text").split())
-        if any(s not in text for s in sections):
-            raise ValueError("T2203 NT428MJ page-99 localized headings do not match")
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "re":
-                    r = item[1]
-                    horizontal.extend(((float(r.y0), float(r.x0), float(r.x1)),
-                                       (float(r.y1), float(r.x0), float(r.x1))))
-                    vertical.extend(((float(r.x0), float(r.y0), float(r.y1)),
-                                     (float(r.x1), float(r.y0), float(r.y1))))
-                elif item[0] == "l":
-                    a, b = item[1:3]
-                    if abs(a.y-b.y) < .1:
-                        horizontal.append((float(a.y), *sorted((float(a.x), float(b.x)))))
-                    elif abs(a.x-b.x) < .1:
-                        vertical.append((float(a.x), *sorted((float(a.y), float(b.y)))))
+    from .pdf_geometry import read_pdf_geometry
 
-        # (section, printed step, occurrence, x0, x1, divider, top, bottom,
-        # marker x, marker y EN, marker y FR). Rates and preprinted operands
-        # are intentionally absent from the writable cells.
-        specs: list[tuple[str, str, int, float, float, float, float, float, float, float, float]] = []
-        for step, top, bottom, marker_y in (("1",66.,78.,69.),("2",78.,90.,81.),("3",90.,111.,102.)):
-            x0 = 488.75 if step == "1" else 500.75
-            specs.append(("medical_me", step, 0, x0,570.51,552.,top,bottom,576.,marker_y,marker_y))
-        for occurrence, (x0,x1,divider) in enumerate(((290.75,372.51,354.),(389.75,471.51,453.),(488.75,570.51,552.))):
-            for step, base_top, base_bottom, base_marker_y in (("1",183.,195.,186.),("2",195.,219.,210.),("3",219.,243.,234.)):
-                shift = 9. if not en and step in {"2", "3"} else 0.
-                top, bottom, marker_y = base_top + shift, base_bottom + shift, base_marker_y + shift
-                cell_x0 = x0 if step == "1" else x0 + 12.
-                french_marker_y = 186. if step == "1" else 219. if step == "2" else 243.
-                specs.append(("medical_58729",step,occurrence,cell_x0,x1,divider,top,bottom,576.,base_marker_y,french_marker_y))
-        specs.append(("medical_58729","4",0,489.,570.,552.,243. if en else 252.,264. if en else 273.,576.,255. if en else 264.,255. if en else 264.))
-        for step, x0,x1,divider,top,bottom,marker_y in (
-            ("A",290.75,372.51,354.,309.,321.,312.),("B",302.75,372.51,354.,321.,333.,324.),
-            ("C",302.75,372.51,354.,333.,345.,336.),("1",488.75,570.51,552.,321.,333.,324.),
-            ("2",500.75,570.51,552.,333.,345.,336.),("3",500.75,570.51,552.,345.,366.,357.)):
-            shift = 0. if en else 6.
-            specs.append(("dividend",step,0,x0,x1,divider,top+shift,bottom+shift,378. if step in {"A","B","C"} else 576.,marker_y,marker_y+6.))
-        for step,top,bottom,marker_y in (("1",462.,474.,465.),("3",486.,498.,489.),
-                                         ("5",510.,522.,513.),("7",534.,555.,546.)):
-            shift = 0. if en else 9.
-            specs.append(("political",step,0,500.75,570.51,552.,top+shift,bottom+shift,576.,marker_y,marker_y+9.))
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(98,))
+    if not pages:
+        raise ValueError("T2203 NT428MJ page 99 is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    text_tokens = set(re.findall(r"[^\W_]+", text.casefold()))
+    if any(not set(re.findall(r"[^\W_]+", section.casefold())) <= text_tokens
+           for section in sections):
+        raise ValueError("T2203 NT428MJ page-99 localized headings do not match")
+    horizontal, vertical = page.axis_aligned_segments()
 
-        words = page.get_text("words")
-        candidates: list[dict[str, Any]] = []
-        for group, step, occurrence, x0,x1,divider,top,bottom,marker_x,marker_en,marker_fr in specs:
-            marker_y = marker_en if en else marker_fr
-            markers = [w for w in words if w[4] == step and abs(w[0]-marker_x)<1.2 and abs(w[1]-marker_y)<1.2]
-            lower = any(abs(y-bottom)<.3 and left<=x0+.8 and right>=x1-.8 for y,left,right in horizontal)
-            divider_ok = any(abs(x-divider)<.3 and y0<=top+.8 and y1>=bottom-.3 for x,y0,y1 in vertical)
-            if len(markers)!=1 or not lower or not divider_ok:
-                raise ValueError(f"T2203 NT428MJ page-99 {group} step {step} occurrence {occurrence} geometry is incomplete")
-            section = {"medical_me":"medical_ME", "medical_58729":"medical_58729",
-                       "dividend":"dividend_line13", "political":"political_line32"}[group]
-            descriptions = {
-                "medical_me": ("Allowable medical expenses for self, spouse, and dependent children", "Frais médicaux admissibles pour soi-même, son époux et ses enfants à charge"),
-                "medical_58729": ("Allowable medical expenses for other dependants", "Frais médicaux admissibles pour d'autres personnes à charge"),
-                "dividend": ("Northwest Territories dividend tax credit worksheet", "Feuille de travail du crédit d'impôt des Territoires du Nord-Ouest pour dividendes"),
-                "political": ("Northwest Territories political contribution tax credit worksheet", "Feuille de travail du crédit d'impôt des Territoires du Nord-Ouest pour contributions politiques"),
-            }
-            field_id = f"T2203:{edition_id}:nt428mj-page99:{group}:{step}:{occurrence}:decimal"
-            candidates.append({"field_id":field_id,"identifier_kind":"source_amount" if step in {"A","B"} else "worksheet_step",
-                "printed_identifier":step,"section_id":f"NT428MJ-{section}","occurrence":occurrence,
-                "value_type":"decimal","description":f"NT428MJ page 99, {descriptions[group][0 if en else 1]}, step {step}, occurrence {occurrence+1}.",
-                "page_index":98,"bbox":[x0+.5,top+.5,x1-.5,bottom-.5],"label_bbox":list(map(float,markers[0][:4])),
-                "coordinate_space":"pymupdf_page_top_left_points","extraction_method":"t2203-nt428mj-page99-v1",
-                "status":"geometry_candidate_review_required","decimal_divider_x":divider,
-                "evidence":{"worksheet":"NT428MJ","worksheet_group":group,"worksheet_step":step,
-                    "occurrence":occurrence,"localized_heading":sections[0 if group=="medical_me" else 1 if group=="medical_58729" else 2 if group=="dividend" else 3],
-                    "cell_x":[x0,x1],"cell_y":[top,bottom],"decimal_divider_x":divider,
-                    "preprinted_constants_excluded":True,"printed_operators_excluded":True}})
-        if len(candidates)!=23 or len({c["field_id"] for c in candidates})!=23:
-            raise ValueError(f"T2203 NT428MJ page 99 expected 23 unique writable cells, found {len(candidates)}")
-        return candidates
+    # (section, printed step, occurrence, x0, x1, divider, top, bottom,
+    # marker x, marker y EN, marker y FR). Rates and preprinted operands
+    # are intentionally absent from the writable cells.
+    specs: list[tuple[str, str, int, float, float, float, float, float, float, float, float]] = []
+    for step, top, bottom, marker_y in (("1",66.,78.,69.),("2",78.,90.,81.),("3",90.,111.,102.)):
+        x0 = 488.75 if step == "1" else 500.75
+        specs.append(("medical_me", step, 0, x0,570.51,552.,top,bottom,576.,marker_y,marker_y))
+    for occurrence, (x0,x1,divider) in enumerate(((290.75,372.51,354.),(389.75,471.51,453.),(488.75,570.51,552.))):
+        for step, base_top, base_bottom, base_marker_y in (("1",183.,195.,186.),("2",195.,219.,210.),("3",219.,243.,234.)):
+            shift = 9. if not en and step in {"2", "3"} else 0.
+            top, bottom, marker_y = base_top + shift, base_bottom + shift, base_marker_y + shift
+            cell_x0 = x0 if step == "1" else x0 + 12.
+            french_marker_y = 186. if step == "1" else 219. if step == "2" else 243.
+            specs.append(("medical_58729",step,occurrence,cell_x0,x1,divider,top,bottom,576.,base_marker_y,french_marker_y))
+    specs.append(("medical_58729","4",0,489.,570.,552.,243. if en else 252.,264. if en else 273.,576.,255. if en else 264.,255. if en else 264.))
+    for step, x0,x1,divider,top,bottom,marker_y in (
+        ("A",290.75,372.51,354.,309.,321.,312.),("B",302.75,372.51,354.,321.,333.,324.),
+        ("C",302.75,372.51,354.,333.,345.,336.),("1",488.75,570.51,552.,321.,333.,324.),
+        ("2",500.75,570.51,552.,333.,345.,336.),("3",500.75,570.51,552.,345.,366.,357.)):
+        shift = 0. if en else 6.
+        specs.append(("dividend",step,0,x0,x1,divider,top+shift,bottom+shift,378. if step in {"A","B","C"} else 576.,marker_y,marker_y+6.))
+    for step,top,bottom,marker_y in (("1",462.,474.,465.),("3",486.,498.,489.),
+                                     ("5",510.,522.,513.),("7",534.,555.,546.)):
+        shift = 0. if en else 9.
+        specs.append(("political",step,0,500.75,570.51,552.,top+shift,bottom+shift,576.,marker_y,marker_y+9.))
+
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right,
+              word.bbox.bottom, word.text) for word in page.of_kind("word")]
+    candidates: list[dict[str, Any]] = []
+    for group, step, occurrence, x0,x1,divider,top,bottom,marker_x,marker_en,marker_fr in specs:
+        marker_y = marker_en if en else marker_fr
+        markers = [w for w in words if w[4] == step and abs(w[0]-marker_x)<1.2 and abs(w[1]-marker_y)<1.2]
+        lower = any(abs(y-bottom)<.3 and left<=x0+.8 and right>=x1-.8 for y,left,right in horizontal)
+        divider_ok = any(abs(x-divider)<.3 and y0<=top+.8 and y1>=bottom-.3 for x,y0,y1 in vertical)
+        if len(markers)!=1 or not lower or not divider_ok:
+            raise ValueError(f"T2203 NT428MJ page-99 {group} step {step} occurrence {occurrence} geometry is incomplete")
+        section = {"medical_me":"medical_ME", "medical_58729":"medical_58729",
+                   "dividend":"dividend_line13", "political":"political_line32"}[group]
+        descriptions = {
+            "medical_me": ("Allowable medical expenses for self, spouse, and dependent children", "Frais médicaux admissibles pour soi-même, son époux et ses enfants à charge"),
+            "medical_58729": ("Allowable medical expenses for other dependants", "Frais médicaux admissibles pour d'autres personnes à charge"),
+            "dividend": ("Northwest Territories dividend tax credit worksheet", "Feuille de travail du crédit d'impôt des Territoires du Nord-Ouest pour dividendes"),
+            "political": ("Northwest Territories political contribution tax credit worksheet", "Feuille de travail du crédit d'impôt des Territoires du Nord-Ouest pour contributions politiques"),
+        }
+        field_id = f"T2203:{edition_id}:nt428mj-page99:{group}:{step}:{occurrence}:decimal"
+        candidates.append({"field_id":field_id,"identifier_kind":"source_amount" if step in {"A","B"} else "worksheet_step",
+            "printed_identifier":step,"section_id":f"NT428MJ-{section}","occurrence":occurrence,
+            "value_type":"decimal","description":f"NT428MJ page 99, {descriptions[group][0 if en else 1]}, step {step}, occurrence {occurrence+1}.",
+            "page_index":98,"bbox":[x0+.5,top+.5,x1-.5,bottom-.5],"label_bbox":list(map(float,markers[0][:4])),
+            "coordinate_space":page.coordinate_space,"extraction_method":"t2203-nt428mj-page99-v1",
+            "status":"geometry_candidate_review_required","decimal_divider_x":divider,
+            "evidence":{"worksheet":"NT428MJ","worksheet_group":group,"worksheet_step":step,
+                "occurrence":occurrence,"localized_heading":sections[0 if group=="medical_me" else 1 if group=="medical_58729" else 2 if group=="dividend" else 3],
+                "cell_x":[x0,x1],"cell_y":[top,bottom],"decimal_divider_x":divider,
+                "preprinted_constants_excluded":True,"printed_operators_excluded":True}})
+    if len(candidates)!=23 or len({c["field_id"] for c in candidates})!=23:
+        raise ValueError(f"T2203 NT428MJ page 99 expected 23 unique writable cells, found {len(candidates)}")
+    return candidates
 
 
 def extract_t2203_nt428mj_page99_rules(

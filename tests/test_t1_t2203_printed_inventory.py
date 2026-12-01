@@ -3434,7 +3434,8 @@ def test_t2203_nt428mj_page99_medical_dividend_political_roundtrip(tmp_path, lan
     assert sum(field["section_id"] == "NT428MJ-medical_58729" for field in fields) == 10
     assert sum(field["section_id"] == "NT428MJ-dividend_line13" for field in fields) == 6
     assert sum(field["section_id"] == "NT428MJ-political_line32" for field in fields) == 4
-    assert all(field["page_index"] == 98 and field["decimal_divider_x"] is not None
+    assert all(field["page_index"] == 98 and field["coordinate_space"] == "page_top_left_points"
+               and field["decimal_divider_x"] is not None
                and field["evidence"]["preprinted_constants_excluded"]
                and field["evidence"]["printed_operators_excluded"] for field in fields)
     by_rule = {rule["rule_id"].rsplit(":", 1)[-1]: rule for rule in rules}

@@ -1,0 +1,15 @@
+{
+  "experiment": "[P6] Does intrinsic page geometry preserve NT428MJ page 99 tax-output fields?",
+  "date": "2026-12-01",
+  "form": "T2203-2025-printed",
+  "page_index": 98,
+  "measurement": {
+    "english": {"fields": 23, "IDs_and_writable_bboxes_equal_to_PyMuPDF": true, "maximum_label_bbox_drift_points": 0.151, "end_to_end_fill_readback": "pass"},
+    "french": {"fields": 23, "IDs_and_writable_bboxes_equal_to_PyMuPDF": true, "maximum_label_bbox_drift_points": 0.151, "end_to_end_fill_readback": "pass"},
+    "static_layout_PyMuPDF_open_calls_after_migration": 24
+  },
+  "method": "Migrated localized heading text, word boxes, and vector lines/rectangles to PageGeometry; retained the four worksheet sections and all field identities; compared IDs and writable boxes to the committed extractor in both languages; ran focused bilingual fill/readback tests.",
+  "result": "All 23 field IDs and writable boxes match in each language. Label bbox drift is at most 0.151 points. Both bilingual round trips pass.",
+  "decision": "Use intrinsic geometry for the page-99 tax-output fields while preserving section and transfer mappings.",
+  "scope_limit": "This verifies one T2203 page only and does not establish repository-wide Apache-2.0 compliance."
+}
