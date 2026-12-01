@@ -1,0 +1,33 @@
+{
+  "experiment": "[P6] Replace PyMuPDF page reads in the T2203 BC428MJ page-86 extractor with the backend-neutral PageGeometry model",
+  "hypothesis": "PageGeometry preserves the worksheet's 21 bilingual fields, repeated caregiver headers, cell outlines, and decimal dividers.",
+  "source_pdf": "data/sources/t1-t2203/t2203-25{e,f}.pdf",
+  "page_index": 85,
+  "backend": "PdfPlumberBackend via read_pdf_geometry",
+  "results": {
+    "english": {
+      "fields": 21,
+      "field_ids_exact": true,
+      "descriptions_exact": true,
+      "cell_bboxes_exact": true,
+      "maximum_label_bbox_drift_points": 0.151083,
+      "bilingual_roundtrip_test": "passed"
+    },
+    "french": {
+      "fields": 21,
+      "field_ids_exact": true,
+      "descriptions_exact": true,
+      "cell_bboxes_exact": true,
+      "maximum_label_bbox_drift_points": 0.41813,
+      "bilingual_roundtrip_test": "passed"
+    },
+    "focused_tests": "2 passed, 327 deselected"
+  },
+  "method": "Compared candidates with the committed PyMuPDF implementation from HEAD and ran bilingual ingest, fill, and readback tests. Text requirements are validated by localized token coverage; headers are matched as positioned word sequences; divider and cell outline checks use PageGeometry vector segments.",
+  "tradeoffs": [
+    "The coordinate-space identifier is now backend-neutral (`page_top_left_points`).",
+    "Source validation is token-based because text extraction order differs.",
+    "Maximum label bbox drift is 0.419 points; writable cell bboxes are exact."
+  ],
+  "remaining_license_status": "PyMuPDF remains used by other static_layout extractors and remains in the dependency lock; this experiment does not establish project-wide Apache-2.0 compatibility."
+}
