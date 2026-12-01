@@ -1,0 +1,15 @@
+{
+  "experiment": "[P6] Does intrinsic page geometry preserve NT428MJ page 98 caregiver and disability fields?",
+  "date": "2026-12-01",
+  "form": "T2203-2025-printed",
+  "page_index": 97,
+  "measurement": {
+    "english": {"fields": 26, "IDs_and_writable_bboxes_equal_to_PyMuPDF": true, "maximum_label_bbox_drift_points": 0.151, "end_to_end_fill_readback": "pass"},
+    "french": {"fields": 26, "IDs_and_writable_bboxes_equal_to_PyMuPDF": true, "maximum_label_bbox_drift_points": 0.151, "end_to_end_fill_readback": "pass"},
+    "static_layout_PyMuPDF_open_calls_after_migration": 25
+  },
+  "method": "Migrated localized text, word boxes, and line/rectangle geometry to PageGeometry; retained the caregiver, disability-self, and disability-dependant groups and occurrence identities; compared IDs and writable boxes with the prior extractor; ran focused bilingual ingest/fill/readback tests.",
+  "result": "All 26 field IDs and writable boxes match in both languages. Label bbox drift is at most 0.151 points. Both bilingual round trips pass.",
+  "decision": "Use intrinsic page geometry without changing the three worksheet groups or transfer links.",
+  "scope_limit": "This verifies one T2203 page and does not establish repository-wide Apache-2.0 compliance."
+}

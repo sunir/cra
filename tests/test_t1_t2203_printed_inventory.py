@@ -3367,7 +3367,8 @@ def test_t2203_nt428mj_page98_caregiver_disability_roundtrip(tmp_path, language,
         manifest["edition"], language, fields, destinations,
     )
     assert len(fields) == 26 and len(rules) == 30
-    assert all(field["page_index"] == 97 and field["decimal_divider_x"] is not None
+    assert all(field["page_index"] == 97 and field["coordinate_space"] == "page_top_left_points"
+               and field["decimal_divider_x"] is not None
                and field["evidence"]["printed_operators_excluded"] for field in fields)
     assert all(rule["logic_status"] == "written_only" for rule in rules)
     by_rule = {rule["rule_id"].rsplit(":", 1)[-1]: rule for rule in rules}

@@ -8004,111 +8004,101 @@ def extract_t2203_nt428mj_page98_candidates(
     if language not in {"en", "fr"}:
         raise ValueError("T2203 NT428MJ page-98 extraction requires en or fr")
     en = language == "en"
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        if len(document) <= 97:
-            raise ValueError("T2203 NT428MJ page 98 is missing")
-        page = document[97]
-        text = " ".join(page.get_text("text").split())
-        required = (("Line 58400 – Caregiver amount", "Line 58440 – Disability amount for self",
-                     "Line 58480 – Disability amount transferred from a dependant",
-                     "line 23600", "line 26000", "Form NT428", "$5,914 per dependant") if en else
-                    ("Ligne 58400 – Montant pour aidants naturels",
-                     "Ligne 58440 – Montant pour personnes handicapées pour soi-même",
-                     "Ligne 58480 – Montant pour personnes handicapées transféré d'une personne à charge",
-                     "ligne 23600", "ligne 26000", "formulaire NT428", "5 914 $ par personne à charge"))
-        if any(item.casefold() not in text.casefold() for item in required):
-            raise ValueError("T2203 NT428MJ page-98 localized worksheet text does not match")
+    from .pdf_geometry import read_pdf_geometry
 
-        # group, step, occurrence, value-cell x0/x1, cents rail, EN top/bottom, FR top/bottom,
-        # marker x and EN/FR marker y. Fixed bases, thresholds, and rates are excluded.
-        specs: list[tuple[str, str, int, float, float, float, float, float, float, float, float, float]] = []
-        columns = ((302.8, 372.3, 354.), (401.8, 471.3, 453.), (500.8, 570.5, 552.))
-        for occurrence, (x0, x1, divider) in enumerate(columns):
-            for step, en_top, en_bottom, fr_top, fr_bottom, en_y, fr_y in (
-                ("2", 96., 108., 96., 120., 99., 111.),
-                ("3", 108., 132., 120., 144., 123., 135.),
-                ("4", 132., 156., 144., 168., 147., 159.),
-                ("5", 156., 180., 168., 192., 171., 183.),
-            ):
-                specs.append(("caregiver", step, occurrence, x0, x1, divider,
-                              en_top, en_bottom, fr_top, fr_bottom, 576., en_y, fr_y))
-        specs.append(("caregiver", "6", 0, 489., 570., 552., 183., 204., 195., 216., 576., 195., 207.))
-        specs.extend([
-            ("disability_self", "3", 0, 290.8, 372.3, 354., 285., 309., 297., 321., 378., 300., 312.),
-            ("disability_self", "5", 0, 401.8, 471.3, 453., 321., 333., 345., 357., 477., 324., 348.),
-            ("disability_self", "6", 0, 500.8, 570.5, 552., 333., 345., 357., 369., 576., 336., 360.),
-            ("disability_self", "7", 0, 500.8, 570.5, 552., 345., 366., 369., 390., 576., 357., 381.),
-            ("disability_dependant", "3", 0, 290.8, 372.3, 354., 507., 531., 537., 570., 378., 522., 561.),
-            ("disability_dependant", "5", 0, 401.8, 471.3, 453., 543., 555., 594., 606., 477., 546., 597.),
-            ("disability_dependant", "6", 0, 500.8, 570.5, 552., 555., 567., 606., 618., 576., 558., 609.),
-            ("disability_dependant", "7", 0, 500.8, 570.5, 552., 567., 579., 618., 630., 576., 570., 621.),
-            ("disability_dependant", "8", 0, 500.8, 570.5, 552., 579., 591., 630., 642., 576., 582., 633.),
-            ("disability_dependant", "9", 0, 500.8, 570.5, 552., 591., 603., 642., 654., 576., 594., 645.),
-            ("disability_dependant", "10", 0, 500.8, 570.5, 552., 603., 615., 654., 666., 576., 606., 657.),
-            ("disability_dependant", "11", 0, 500.8, 570.5, 552., 615., 627., 666., 678., 576., 618., 669.),
-            ("disability_dependant", "12", 0, 489., 570., 552., 630., 654., 681., 705., 576., 645., 696.),
-        ])
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(97,))
+    if not pages:
+        raise ValueError("T2203 NT428MJ page 98 is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    required = (("Line 58400 – Caregiver amount", "Line 58440 – Disability amount for self",
+                 "Line 58480 – Disability amount transferred from a dependant",
+                 "line 23600", "line 26000", "Form NT428", "$5,914 per dependant") if en else
+                ("Ligne 58400 – Montant pour aidants naturels",
+                 "Ligne 58440 – Montant pour personnes handicapées pour soi-même",
+                 "Ligne 58480 – Montant pour personnes handicapées transféré d'une personne à charge",
+                 "ligne 23600", "ligne 26000", "formulaire NT428", "5 914 $ par personne à charge"))
+    text_tokens = set(re.findall(r"[^\W_]+", text.casefold()))
+    if any(not set(re.findall(r"[^\W_]+", item.casefold())) <= text_tokens
+           for item in required):
+        raise ValueError("T2203 NT428MJ page-98 localized worksheet text does not match")
 
-        horizontals: list[tuple[float, float, float]] = []
-        verticals: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "l":
-                    a, b = item[1:3]
-                    if abs(a.y - b.y) < .1:
-                        horizontals.append((float(a.y), *sorted((float(a.x), float(b.x)))))
-                    elif abs(a.x - b.x) < .1:
-                        verticals.append((float(a.x), *sorted((float(a.y), float(b.y)))))
-                elif item[0] == "re":
-                    r = item[1]
-                    horizontals.extend(((float(r.y0), float(r.x0), float(r.x1)),
-                                        (float(r.y1), float(r.x0), float(r.x1))))
-                    verticals.extend(((float(r.x0), float(r.y0), float(r.y1)),
-                                      (float(r.x1), float(r.y0), float(r.y1))))
-        words = page.get_text("words")
-        candidates = []
-        for group, step, occurrence, x0, x1, divider, et, eb, ft, fb, marker_x, emy, fmy in specs:
-            top, bottom, marker_y = (et, eb, emy) if en else (ft, fb, fmy)
-            marker = [w for w in words if w[4] == step and abs(w[0] - marker_x) < 1.2
-                      and abs(w[1] - marker_y) < 1.2]
-            lower = any(abs(y - bottom) < .3 and left <= x0 + .8 and right >= x1 - .8
-                        for y, left, right in horizontals)
-            divider_ok = any(abs(x - divider) < .3 and y0 <= top + 4 and y1 >= bottom - .3
-                             for x, y0, y1 in verticals)
-            if len(marker) != 1 or not lower or not divider_ok:
-                raise ValueError(f"T2203 NT428MJ page-98 {group} step {step}, occurrence {occurrence} geometry is incomplete")
-            line = {"caregiver": "58400", "disability_self": "58440",
-                    "disability_dependant": "58480"}[group]
-            source = ({
-                "caregiver": "Caregiver amount worksheet",
-                "disability_self": "Disability amount for self worksheet",
-                "disability_dependant": "Disability amount transferred from a dependant worksheet",
-            } if en else {
-                "caregiver": "Feuille de travail relative au montant pour aidants naturels",
-                "disability_self": "Feuille de travail relative au montant pour personnes handicapées pour soi-même",
-                "disability_dependant": "Feuille de travail relative au montant pour personnes handicapées transféré d'une personne à charge",
-            })[group]
-            field_id = f"T2203:{edition_id}:nt428mj-page98:{group}:step:{step}:{occurrence}:decimal"
-            candidates.append({
-                "field_id": field_id, "identifier_kind": "worksheet_step",
-                "printed_identifier": step, "occurrence": occurrence,
-                "section_id": f"NT428MJ-{group}", "value_type": "decimal",
-                "description": f"NT428MJ {source}, line {line}, step {step}, occurrence {occurrence + 1}." if en else
-                    f"NT428MJ, {source.lower()}, ligne {line}, étape {step}, occurrence {occurrence + 1}.",
-                "page_index": 97, "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
-                "label_bbox": list(map(float, marker[0][:4])),
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": "t2203-nt428mj-page98-v1",
-                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                "evidence": {"worksheet": "NT428MJ", "printed_line": line,
-                    "worksheet_group": group, "worksheet_step": step, "occurrence": occurrence,
-                    "localized_source_text": source, "cell_x": [x0, x1], "cell_y": [top, bottom],
-                    "decimal_divider_x": divider, "preprinted_constants_excluded": True,
-                    "printed_operators_excluded": True},
-            })
-        if len(candidates) != 26 or len({c["field_id"] for c in candidates}) != 26:
-            raise ValueError(f"T2203 NT428MJ page 98 expected 26 unique cells, found {len(candidates)}")
-        return candidates
+    # group, step, occurrence, value-cell x0/x1, cents rail, EN top/bottom, FR top/bottom,
+    # marker x and EN/FR marker y. Fixed bases, thresholds, and rates are excluded.
+    specs: list[tuple[str, str, int, float, float, float, float, float, float, float, float, float]] = []
+    columns = ((302.8, 372.3, 354.), (401.8, 471.3, 453.), (500.8, 570.5, 552.))
+    for occurrence, (x0, x1, divider) in enumerate(columns):
+        for step, en_top, en_bottom, fr_top, fr_bottom, en_y, fr_y in (
+            ("2", 96., 108., 96., 120., 99., 111.),
+            ("3", 108., 132., 120., 144., 123., 135.),
+            ("4", 132., 156., 144., 168., 147., 159.),
+            ("5", 156., 180., 168., 192., 171., 183.),
+        ):
+            specs.append(("caregiver", step, occurrence, x0, x1, divider,
+                          en_top, en_bottom, fr_top, fr_bottom, 576., en_y, fr_y))
+    specs.append(("caregiver", "6", 0, 489., 570., 552., 183., 204., 195., 216., 576., 195., 207.))
+    specs.extend([
+        ("disability_self", "3", 0, 290.8, 372.3, 354., 285., 309., 297., 321., 378., 300., 312.),
+        ("disability_self", "5", 0, 401.8, 471.3, 453., 321., 333., 345., 357., 477., 324., 348.),
+        ("disability_self", "6", 0, 500.8, 570.5, 552., 333., 345., 357., 369., 576., 336., 360.),
+        ("disability_self", "7", 0, 500.8, 570.5, 552., 345., 366., 369., 390., 576., 357., 381.),
+        ("disability_dependant", "3", 0, 290.8, 372.3, 354., 507., 531., 537., 570., 378., 522., 561.),
+        ("disability_dependant", "5", 0, 401.8, 471.3, 453., 543., 555., 594., 606., 477., 546., 597.),
+        ("disability_dependant", "6", 0, 500.8, 570.5, 552., 555., 567., 606., 618., 576., 558., 609.),
+        ("disability_dependant", "7", 0, 500.8, 570.5, 552., 567., 579., 618., 630., 576., 570., 621.),
+        ("disability_dependant", "8", 0, 500.8, 570.5, 552., 579., 591., 630., 642., 576., 582., 633.),
+        ("disability_dependant", "9", 0, 500.8, 570.5, 552., 591., 603., 642., 654., 576., 594., 645.),
+        ("disability_dependant", "10", 0, 500.8, 570.5, 552., 603., 615., 654., 666., 576., 606., 657.),
+        ("disability_dependant", "11", 0, 500.8, 570.5, 552., 615., 627., 666., 678., 576., 618., 669.),
+        ("disability_dependant", "12", 0, 489., 570., 552., 630., 654., 681., 705., 576., 645., 696.),
+    ])
+
+    horizontals, verticals = page.axis_aligned_segments()
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right,
+              word.bbox.bottom, word.text) for word in page.of_kind("word")]
+    candidates = []
+    for group, step, occurrence, x0, x1, divider, et, eb, ft, fb, marker_x, emy, fmy in specs:
+        top, bottom, marker_y = (et, eb, emy) if en else (ft, fb, fmy)
+        marker = [w for w in words if w[4] == step and abs(w[0] - marker_x) < 1.2
+                  and abs(w[1] - marker_y) < 1.2]
+        lower = any(abs(y - bottom) < .3 and left <= x0 + .8 and right >= x1 - .8
+                    for y, left, right in horizontals)
+        divider_ok = any(abs(x - divider) < .3 and y0 <= top + 4 and y1 >= bottom - .3
+                         for x, y0, y1 in verticals)
+        if len(marker) != 1 or not lower or not divider_ok:
+            raise ValueError(f"T2203 NT428MJ page-98 {group} step {step}, occurrence {occurrence} geometry is incomplete")
+        line = {"caregiver": "58400", "disability_self": "58440",
+                "disability_dependant": "58480"}[group]
+        source = ({
+            "caregiver": "Caregiver amount worksheet",
+            "disability_self": "Disability amount for self worksheet",
+            "disability_dependant": "Disability amount transferred from a dependant worksheet",
+        } if en else {
+            "caregiver": "Feuille de travail relative au montant pour aidants naturels",
+            "disability_self": "Feuille de travail relative au montant pour personnes handicapées pour soi-même",
+            "disability_dependant": "Feuille de travail relative au montant pour personnes handicapées transféré d'une personne à charge",
+        })[group]
+        field_id = f"T2203:{edition_id}:nt428mj-page98:{group}:step:{step}:{occurrence}:decimal"
+        candidates.append({
+            "field_id": field_id, "identifier_kind": "worksheet_step",
+            "printed_identifier": step, "occurrence": occurrence,
+            "section_id": f"NT428MJ-{group}", "value_type": "decimal",
+            "description": f"NT428MJ {source}, line {line}, step {step}, occurrence {occurrence + 1}." if en else
+                f"NT428MJ, {source.lower()}, ligne {line}, étape {step}, occurrence {occurrence + 1}.",
+            "page_index": 97, "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
+            "label_bbox": list(map(float, marker[0][:4])),
+            "coordinate_space": page.coordinate_space,
+            "extraction_method": "t2203-nt428mj-page98-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+            "evidence": {"worksheet": "NT428MJ", "printed_line": line,
+                "worksheet_group": group, "worksheet_step": step, "occurrence": occurrence,
+                "localized_source_text": source, "cell_x": [x0, x1], "cell_y": [top, bottom],
+                "decimal_divider_x": divider, "preprinted_constants_excluded": True,
+                "printed_operators_excluded": True},
+        })
+    if len(candidates) != 26 or len({c["field_id"] for c in candidates}) != 26:
+        raise ValueError(f"T2203 NT428MJ page 98 expected 26 unique cells, found {len(candidates)}")
+    return candidates
 
 
 def extract_t2203_nt428mj_page98_rules(
