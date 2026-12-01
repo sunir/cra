@@ -12,6 +12,7 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass
 from io import BytesIO
+import re
 from typing import Any, Iterable, Iterator, Protocol
 
 
@@ -55,6 +56,40 @@ class PageGeometry:
     coordinate_space: str
     text: str
     objects: tuple[PageObject, ...]
+
+    def find_word_pattern(self, pattern: str, *, flags: int = 0, y_tolerance: float = 3.0) -> tuple[Rect, ...]:
+        """Find regex matches in visual word rows and return their union boxes.
+
+        Matching is performed on intrinsic positioned words, so callers do not
+        need a backend-specific page search API. Matches never span visual rows.
+        """
+        expression = re.compile(pattern, flags)
+        matches: list[Rect] = []
+        for row in self.word_rows(y_tolerance=y_tolerance):
+            text_parts: list[str] = []
+            spans: list[tuple[int, int, PageObject]] = []
+            offset = 0
+            for index, word in enumerate(row):
+                if index:
+                    text_parts.append(" ")
+                    offset += 1
+                value = word.text or ""
+                start = offset
+                text_parts.append(value)
+                offset += len(value)
+                spans.append((start, offset, word))
+            line = "".join(text_parts)
+            for match in expression.finditer(line):
+                selected = [word for start, end, word in spans
+                            if start < match.end() and end > match.start()]
+                if selected:
+                    matches.append(Rect(
+                        min(word.bbox.left for word in selected),
+                        min(word.bbox.top for word in selected),
+                        max(word.bbox.right for word in selected),
+                        max(word.bbox.bottom for word in selected),
+                    ))
+        return tuple(matches)
 
     def of_kind(self, kind: str) -> tuple[PageObject, ...]:
         return tuple(obj for obj in self.objects if obj.kind == kind)

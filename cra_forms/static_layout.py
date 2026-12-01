@@ -69,7 +69,7 @@ from .static_layout_pdfplumber import _extract_t2203_nu428mj_page100_dividend_pd
 from .static_layout_pdfplumber import _extract_t2203_nt428mj_page94_dividend_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_bc428mj_page83_political_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_nu428mj_page100_pdfplumber
-from .static_layout_pdfplumber import _extract_t2203_ab428mj_page80_medical_pdfplumber
+from .static_layout_pdfplumber import _extract_t2203_ab428mj_page80_medical_geometry
 from .static_layout_pdfplumber import _extract_t2203_ab428mj_page81_supplemental_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_nt428mj_page94_political_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_yt428mj_page93_medical_pdfplumber
@@ -3941,7 +3941,7 @@ def extract_t2203_ab428mj_page80_medical_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
 ) -> list[dict[str, Any]]:
     """Extract Alberta other-dependant medical-expense worksheet cells (page 80)."""
-    return _extract_t2203_ab428mj_page80_medical_pdfplumber(pdf_bytes, edition_id, language)
+    return _extract_t2203_ab428mj_page80_medical_geometry(pdf_bytes, edition_id, language)
 
 def extract_t2203_ab428mj_page80_medical_rules(
     edition_id: str, language: str, candidates: Sequence[Mapping[str, Any]],

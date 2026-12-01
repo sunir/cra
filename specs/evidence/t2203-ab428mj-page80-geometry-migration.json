@@ -1,0 +1,23 @@
+{
+  "experiment": "T2203 Alberta page 80 geometry backend parity",
+  "project": "P6",
+  "date": "2026-12-01",
+  "hypothesis": "The Alberta page 80 medical worksheet extractor can use backend-neutral words, regex matches, and vector segments without changing its bilingual field map or fill/read behavior.",
+  "result": {
+    "fields_per_language": 10,
+    "languages": ["en", "fr"],
+    "field_ids_identical": true,
+    "descriptions_identical": true,
+    "writable_bbox_max_delta_points": 0.001,
+    "label_bbox_max_delta_points": 2.1,
+    "bilingual_roundtrip_tests": "2 passed",
+    "focused_parity_and_roundtrip_tests": "3 passed in 118.70s",
+    "geometry_suite": "13 passed in 26.46s"
+  },
+  "implementation": "Added PageGeometry.find_word_pattern() over visual positioned-word rows. The Alberta page 80 extractor now obtains words and axis-aligned vector segments via read_pdf_geometry(), with canonical page_top_left_points coordinates.",
+  "tradeoff": "PDFium and PDFPlumber produce slightly different label text bounds; the tested maximum drift is within 2.1 points. Writable field boxes are unchanged within 0.001 points.",
+  "commands": [
+    "uv run pytest -q tests/test_pdf_geometry.py::test_pdfium_preserves_recent_t2203_field_maps tests/test_t1_t2203_printed_inventory.py::test_t2203_ab428mj_page80_other_dependant_medical_roundtrip",
+    "uv run pytest -q tests/test_pdf_geometry.py"
+  ]
+}
