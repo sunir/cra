@@ -1,0 +1,33 @@
+{
+  "experiment": "[P6] expose selectable intrinsic PDF backend through the public T2203 Part 1 facade",
+  "hypothesis": "The form extractor can accept alternate PDF geometry backends through the public API without changing its form-specific implementation or field data.",
+  "inputs": [
+    {
+      "language": "en",
+      "pdf": "data/sources/t1-t2203/t2203-25e.pdf"
+    },
+    {
+      "language": "fr",
+      "pdf": "data/sources/t1-t2203/t2203-25f.pdf"
+    }
+  ],
+  "backends": [
+    "pdfplumber",
+    "pypdfium2"
+  ],
+  "result": {
+    "test": "tests/test_pdf_backend_facade.py",
+    "outcome": "passed",
+    "field_count": 56,
+    "rule_set_count": 2,
+    "field_ids_equal": true,
+    "descriptions_equal": true,
+    "rule_sets_equal": true,
+    "maximum_writable_bbox_delta_points": 0.00006103515625,
+    "maximum_label_bbox_delta_points": 1.8900146484375,
+    "label_bbox_tolerance_points": 2.0,
+    "command": "uv run pytest -q tests/test_pdf_backend_facade.py",
+    "test_result": "1 passed in 1.33s"
+  },
+  "interpretation": "The public facade can select PDFium for this extractor while preserving all 56 bilingual field IDs, descriptions, and two instruction rule sets. Writable boxes differ by at most 0.000062 PDF points; label boxes remain within the existing 2-point parity tolerance."
+}

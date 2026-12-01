@@ -73,13 +73,17 @@ from .static_layout_pdfplumber import _extract_t2203_ab428mj_page80_medical_geom
 from .static_layout_pdfplumber import _extract_t2203_ab428mj_page81_supplemental_geometry
 from .static_layout_pdfplumber import _extract_t2203_nt428mj_page94_political_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_yt428mj_page93_medical_pdfplumber
+from .pdf_geometry import PdfGeometryBackend
 
 
 def extract_t2203_part1_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """Use the permissive PDFPlumber backend for the T2203 Part 1 grid."""
-    return _extract_t2203_part1_pdfplumber(pdf_bytes, edition_id, language)
+    """Extract T2203 Part 1 through the intrinsic geometry backend interface."""
+    return _extract_t2203_part1_pdfplumber(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 
 def extract_t2203_part2_candidates(

@@ -1,0 +1,28 @@
+from pathlib import Path
+
+from cra_forms.pdf_geometry import PdfiumBackend
+from cra_forms.static_layout import extract_t2203_part1_candidates
+
+
+def test_t2203_part1_public_facade_accepts_intrinsic_backend():
+    data_dir = Path(__file__).parents[1] / "data/sources/t1-t2203"
+    backend = PdfiumBackend()
+
+    for language, filename in (("en", "t2203-25e.pdf"), ("fr", "t2203-25f.pdf")):
+        pdf_bytes = (data_dir / filename).read_bytes()
+        expected = extract_t2203_part1_candidates(pdf_bytes, "t2203-2025", language)
+        actual = extract_t2203_part1_candidates(
+            pdf_bytes, "t2203-2025", language, backend=backend,
+        )
+
+        assert len(actual[0]) == len(expected[0]) == 28
+        assert actual[1] == expected[1]
+        for baseline, alternate in zip(expected[0], actual[0], strict=True):
+            assert alternate["field_id"] == baseline["field_id"]
+            assert alternate["description"] == baseline["description"]
+            assert max(abs(a - b) for a, b in zip(
+                baseline["bbox"], alternate["bbox"], strict=True,
+            )) <= 0.001
+            assert max(abs(a - b) for a, b in zip(
+                baseline["label_bbox"], alternate["label_bbox"], strict=True,
+            )) <= 2.0
