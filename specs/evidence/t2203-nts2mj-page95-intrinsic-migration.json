@@ -1,0 +1,29 @@
+{
+  "experiment": "[P6] Can backend-neutral page geometry preserve T2203 NT(S2)MJ page 95 mappings and improve writable-box readback?",
+  "date": "2026-12-01",
+  "form": "T2203-2025-printed",
+  "page_index": 94,
+  "measurement": {
+    "english": {
+      "fields": 13,
+      "field_ids_equal_to_previous_extractor": true,
+      "writable_boxes_unchanged_except_operator_clearance": 10,
+      "writable_boxes_refined_to_exclude_printed_plus": 3,
+      "end_to_end_fill_readback": "pass"
+    },
+    "french": {
+      "fields": 13,
+      "field_ids_equal_to_previous_extractor": true,
+      "writable_boxes_unchanged_except_operator_clearance": 10,
+      "writable_boxes_refined_to_exclude_printed_plus": 3,
+      "end_to_end_fill_readback": "pass"
+    },
+    "max_label_bbox_drift_points": 0.151,
+    "static_layout_PyMuPDF_open_calls_after_migration": 19,
+    "bbox_repo_head_matches_origin_main": "81b2e63f2c6e03c715a2ef566fc7aa5bcbf3366d"
+  },
+  "method": "Migrated page text, positioned words, and axis-aligned vectors to PageGeometry. Compared the new and committed extractors for IDs and write boxes, then ran bilingual database ingest, reviewed mapping, PDF fill, and exact readback tests. A baseline run with the previous extractor also failed on lines 2-4: printed addition operators were inside the amount boxes. Moved those three boxes' left edge 10.25 points right to exclude the plus signs.",
+  "result": "The intrinsic geometry migration preserved all 13 field IDs per language; 10 writable boxes were unchanged and 3 were refined to exclude printed operators. The English and French end-to-end round trips both pass.",
+  "decision": "Use the intrinsic PageGeometry model for this page and keep the operator-cleared whole-dollar regions.",
+  "scope_limit": "This verifies one T2203 page and does not establish repository-wide Apache-2.0 compliance. PyMuPDF remains a project dependency and 19 direct opens remain in static_layout.py."
+}

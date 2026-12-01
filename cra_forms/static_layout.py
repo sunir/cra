@@ -9205,6 +9205,8 @@ def extract_t2203_nts2mj_page95_candidates(
     if language not in {"en", "fr"}:
         raise ValueError("T2203 NT(S2)MJ extraction requires an official language")
     en = language == "en"
+    from .pdf_geometry import read_pdf_geometry
+
     labels = (
         {
             "1": "line 58080", "2": "line 58360", "3": "line 58440",
@@ -9224,76 +9226,72 @@ def extract_t2203_nts2mj_page95_candidates(
             "12": "Ligne 5 moins ligne 11",
         }
     )
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        if len(document) <= 94:
-            raise ValueError("T2203 NT(S2)MJ page 95 is missing")
-        page = document[94]
-        text = " ".join(page.get_text("text").split())
-        title = "Schedule NT(S2)MJ" if en else "Annexe NT(S2)MJ"
-        if title not in text or ("Protected B" if en else "Protégé B") not in text:
-            raise ValueError("T2203 NT(S2)MJ localized heading is missing")
-        required = (
-            ["maximum $1,000", "51,964", "5.9%", "Enter this amount on line 58640"] if en else
-            ["maximum 1 000 $", "51 964", "5,9 %", "Inscrivez ce montant à la ligne 58640"]
-        )
-        if any(item not in text for item in required) or any(v.casefold() not in text.casefold() for v in labels.values()):
-            raise ValueError("T2203 NT(S2)MJ localized instructions do not match")
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(94,))
+    if not pages:
+        raise ValueError("T2203 NT(S2)MJ page 95 is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    text_tokens = set(re.findall(r"[^\W_]+", text.casefold()))
+    title = "Schedule NT(S2)MJ" if en else "Annexe NT(S2)MJ"
+    required = (
+        [title, "Protected", "maximum $1,000", "51,964", "5.9%", "Enter this amount on line 58640"] if en else
+        [title, "Protégé", "maximum 1 000 $", "51 964", "5,9 %", "Inscrivez ce montant à la ligne 58640"]
+    )
+    if any(not set(re.findall(r"[^\W_]+", item.casefold())) <= text_tokens for item in required):
+        raise ValueError("T2203 NT(S2)MJ localized heading or instructions are missing")
+    if any(not set(re.findall(r"[^\W_]+", value.casefold())) <= text_tokens for value in labels.values()):
+        raise ValueError("T2203 NT(S2)MJ localized labels do not match")
 
-        # Printed line, writable-cell bounds/divider, row bounds, marker anchor and row-marker y.
-        specs = [
-            ("1",488.75,570.3,552.,213.,237.,576.,228.,"1",228.),
-            ("2",488.75,570.3,552.,237.,264.,576.,255.,"2",255.),
-            ("3",488.75,570.3,552.,264.,291.,576.,282.,"3",282.),
-            ("4",488.75,570.3,552.,291.,339.,576.,330.,"4",330.),
-            ("5",500.8,570.3,552.,339.,354.,576.,345.,"5",345.),
-            ("6-source",227.8,309.3,291.,396. if en else 393.,408. if en else 405.,None,397.,"Amount" if en else "Montant",397.6 if en else 394.6),
-            ("6",389.8,471.3,453.,396. if en else 393.,408. if en else 405.,477.,399. if en else 396.,"6",399. if en else 396.),
-            ("7",290.8,372.3,354.,411. if en else 408.,423. if en else 420.,378.,414. if en else 411.,"7",414. if en else 411.),
-            ("8",290.8,372.3,354.,426. if en else 423.,438. if en else 435.,378.,429. if en else 426.,"8",429. if en else 426.),
-            ("9",290.8,372.3,354.,441. if en else 438.,453. if en else 450.,378.,444. if en else 441.,"9",444. if en else 441.),
-            ("10",401.8,471.3,453.,456. if en else 453.,468. if en else 465.,477.,459. if en else 456.,"10",459. if en else 456.),
-            ("11",500.8,570.3,552.,483. if en else 486.,495. if en else 498.,576.,486. if en else 489.,"11",486. if en else 489.),
-            ("12",500.8,570.3,552.,498. if en else 501.,528. if en else 531.,576.,519. if en else 522.,"12",519. if en else 522.),
-        ]
-        horizontal: list[tuple[float,float,float]]=[]
-        vertical: list[tuple[float,float,float]]=[]
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "l":
-                    a,b=item[1],item[2]
-                    if abs(a.y-b.y)<.1: horizontal.append((float(a.y),*sorted((float(a.x),float(b.x)))))
-                    elif abs(a.x-b.x)<.1: vertical.append((float(a.x),*sorted((float(a.y),float(b.y)))))
-        words=page.get_text("words")
-        out=[]
-        for line,left,right,divider,top,bottom,marker_x,marker_y,anchor,anchor_y in specs:
-            marks=[w for w in words if w[4]==anchor and abs(w[1]-anchor_y)<1.2 and
-                   (marker_x is None or abs(w[0]-marker_x)<1.2)]
-            covered=left
-            for a,b in sorted((a,b) for y,a,b in horizontal if abs(y-bottom)<.25 and b>=left-.7 and a<=right+.7):
-                if a>covered+.8: break
-                covered=max(covered,b)
-            valid_divider=any(abs(x-divider)<.25 and y0<=top+4 and y1>=bottom-.2
-                              for x,y0,y1 in vertical)
-            if len(marks)!=1 or covered<right-.7 or not valid_divider:
-                raise ValueError(f"T2203 NT(S2)MJ line {line} cell geometry is incomplete")
-            field_key="6-source" if line=="6-source" else line
-            out.append({
-                "field_id":f"T2203:{edition_id}:nts2mj:source:nt428-line8:0:decimal" if line=="6-source" else f"T2203:{edition_id}:nts2mj:line:{line}:0:decimal",
-                "identifier_kind":"source_amount" if line=="6-source" else "line",
-                "printed_identifier":line,"occurrence":0,"section_id":"NT(S2)MJ-spouse-transfer",
-                "value_type":"decimal","description":f"NT(S2)MJ {labels[field_key]}.",
-                "page_index":94,"bbox":[left+.5,top+.5,right-.5,bottom-.5],
-                "label_bbox":list(map(float,marks[0][:4])),"coordinate_space":"pymupdf_page_top_left_points",
-                "extraction_method":"t2203-nts2mj-page95-v1","status":"geometry_candidate_review_required",
-                "decimal_divider_x":divider,"evidence":{"localized_source_text":labels[field_key],
-                    "printed_line":line,"source_page_index":94,"cell_x":[left,right],
-                    "cell_y":[top,bottom],"decimal_divider_x":divider,
-                    "runtime_anchor_text":anchor if line=="6-source" else None},
-            })
-        if len(out)!=13:
-            raise ValueError("T2203 NT(S2)MJ must yield 13 writable amount cells")
-        return out
-
+    # Printed line, writable-cell bounds/divider, row bounds, marker anchor and row-marker y.
+    specs = [
+        ("1",488.75,570.3,552.,213.,237.,576.,228.,"1",228.),
+        # The printed addition operators sit inside the left edge of these
+        # amount rows; exclude them from the writable whole-dollar region.
+        ("2",499.,570.3,552.,237.,264.,576.,255.,"2",255.),
+        ("3",499.,570.3,552.,264.,291.,576.,282.,"3",282.),
+        ("4",499.,570.3,552.,291.,339.,576.,330.,"4",330.),
+        ("5",500.8,570.3,552.,339.,354.,576.,345.,"5",345.),
+        ("6-source",227.8,309.3,291.,396. if en else 393.,408. if en else 405.,None,397.,"Amount" if en else "Montant",397.6 if en else 394.6),
+        ("6",389.8,471.3,453.,396. if en else 393.,408. if en else 405.,477.,399. if en else 396.,"6",399. if en else 396.),
+        ("7",290.8,372.3,354.,411. if en else 408.,423. if en else 420.,378.,414. if en else 411.,"7",414. if en else 411.),
+        ("8",290.8,372.3,354.,426. if en else 423.,438. if en else 435.,378.,429. if en else 426.,"8",429. if en else 426.),
+        ("9",290.8,372.3,354.,441. if en else 438.,453. if en else 450.,378.,444. if en else 441.,"9",444. if en else 441.),
+        ("10",401.8,471.3,453.,456. if en else 453.,468. if en else 465.,477.,459. if en else 456.,"10",459. if en else 456.),
+        ("11",500.8,570.3,552.,483. if en else 486.,495. if en else 498.,576.,486. if en else 489.,"11",486. if en else 489.),
+        ("12",500.8,570.3,552.,498. if en else 501.,528. if en else 531.,576.,519. if en else 522.,"12",519. if en else 522.),
+    ]
+    horizontal, vertical = page.axis_aligned_segments()
+    words = page.of_kind("word")
+    out=[]
+    for line,left,right,divider,top,bottom,marker_x,marker_y,anchor,anchor_y in specs:
+        marks=[w for w in words if w.text==anchor and abs(w.bbox.top-anchor_y)<1.2 and
+               (marker_x is None or abs(w.bbox.left-marker_x)<1.2)]
+        covered=left
+        for a,b in sorted((a,b) for y,a,b in horizontal if abs(y-bottom)<.25 and b>=left-.7 and a<=right+.7):
+            if a>covered+.8: break
+            covered=max(covered,b)
+        valid_divider=any(abs(x-divider)<.25 and y0<=top+4 and y1>=bottom-.2
+                          for x,y0,y1 in vertical)
+        if len(marks)!=1 or covered<right-.7 or not valid_divider:
+            raise ValueError(f"T2203 NT(S2)MJ line {line} cell geometry is incomplete")
+        field_key="6-source" if line=="6-source" else line
+        out.append({
+            "field_id":f"T2203:{edition_id}:nts2mj:source:nt428-line8:0:decimal" if line=="6-source" else f"T2203:{edition_id}:nts2mj:line:{line}:0:decimal",
+            "identifier_kind":"source_amount" if line=="6-source" else "line",
+            "printed_identifier":line,"occurrence":0,"section_id":"NT(S2)MJ-spouse-transfer",
+            "value_type":"decimal","description":f"NT(S2)MJ {labels[field_key]}.",
+            "page_index":94,"bbox":[left+.5,top+.5,right-.5,bottom-.5],
+            "label_bbox":[marks[0].bbox.left, marks[0].bbox.top, marks[0].bbox.right, marks[0].bbox.bottom],
+            "coordinate_space":page.coordinate_space,
+            "extraction_method":"t2203-nts2mj-page95-v1","status":"geometry_candidate_review_required",
+            "decimal_divider_x":divider,"evidence":{"localized_source_text":labels[field_key],
+                "printed_line":line,"source_page_index":94,"cell_x":[left,right],
+                "cell_y":[top,bottom],"decimal_divider_x":divider,
+                "runtime_anchor_text":anchor if line=="6-source" else None},
+        })
+    if len(out)!=13:
+        raise ValueError("T2203 NT(S2)MJ must yield 13 writable amount cells")
+    return out
 
 def extract_t2203_nts2mj_page95_rules(
     edition_id: str, language: str, candidates: Sequence[Mapping[str, Any]],
