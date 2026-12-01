@@ -1126,9 +1126,12 @@ def extract_t2203_nl428_dividend_candidates(
 
 def extract_t2203_ns428mj_dividend_destination_candidate(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
-    """Use PDFPlumber for the Nova Scotia dividend-credit destination cell."""
-    return _extract_t2203_ns428mj_dividend_destination_pdfplumber(pdf_bytes, edition_id, language)
+    """Extract the Nova Scotia dividend destination through intrinsic geometry."""
+    return _extract_t2203_ns428mj_dividend_destination_pdfplumber(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 
 

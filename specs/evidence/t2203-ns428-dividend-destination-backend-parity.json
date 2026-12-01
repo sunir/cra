@@ -1,0 +1,17 @@
+{
+  "experiment": "[P6] NS428MJ dividend destination uses intrinsic geometry with backend parity",
+  "inputs": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "backends": ["pdfplumber", "pdfium"],
+  "result": {
+    "languages": 2,
+    "fields_per_language": 1,
+    "field_ids_descriptions_types_equal": true,
+    "writable_bbox_delta_points": 0,
+    "label_bbox_max_delta_points": 1.701005372,
+    "parity_and_ingest_fill_readback_tests": "3 passed"
+  },
+  "tradeoff": "Writable destination boxes are identical. Label glyph bounds differ by at most 1.702 pt."
+}
