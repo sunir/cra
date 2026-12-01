@@ -234,7 +234,7 @@ def _extract_t2203_ab428mj_page80_medical_geometry(
     return out
 
 
-def _extract_t2203_ab428mj_page81_supplemental_pdfplumber(
+def _extract_t2203_ab428mj_page81_supplemental_geometry(
     pdf_bytes: bytes, edition_id: str, language: str,
 ) -> list[dict[str, Any]]:
     """Extract Alberta line-61545 supplemental-credit worksheet cells (page 81)."""
@@ -260,82 +260,66 @@ def _extract_t2203_ab428mj_page81_supplemental_pdfplumber(
     for line, top in (("28", 402.), ("29", 414.), ("31", 438.), ("33", 462.)):
         specs.append((line, 0, "decimal", 500.75, 570.25, 552., top, top + 12., 576., top + 3.))
     specs.append(("35", 0, "decimal", 500.75, 570.25, 552., 486., 510., 576., 501.))
-    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
-        if len(doc.pages) < 81:
-            raise ValueError("T2203 Alberta page 81 is missing")
-        page = doc.pages[80]
-        text = page.extract_text() or ""
-        if not _localized_label_tokens_present([title, "61545"], text):
-            raise ValueError("T2203 Alberta page 81 source text mismatch")
-        verticals: list[tuple[float, float, float]] = []
-        horizontals: list[tuple[float, float, float]] = []
-
-        def add_segment(x0: float, y0: float, x1: float, y1: float) -> None:
-            if abs(x0 - x1) < .1:
-                verticals.append((float(x0), *sorted((float(y0), float(y1)))))
-            if abs(y0 - y1) < .1:
-                horizontals.append((float(y0), *sorted((float(x0), float(x1)))))
-
-        for line in page.lines:
-            add_segment(line["x0"], line["top"], line["x1"], line["bottom"])
-        for rect in page.rects:
-            x0, y0, x1, y1 = (float(rect[key]) for key in ("x0", "top", "x1", "bottom"))
-            for segment in ((x0, y0, x1, y0), (x1, y0, x1, y1),
-                            (x1, y1, x0, y1), (x0, y1, x0, y0)):
-                add_segment(*segment)
-        for curve in page.curves:
-            points = [(float(x), float(y)) for x, y in curve.get("pts", [])]
-            for (x0, y0), (x1, y1) in zip(points, points[1:]):
-                add_segment(x0, y0, x1, y1)
-        words = page.extract_words(x_tolerance=1.5, y_tolerance=3)
-        out = []
-        for line, occ, value_type, x0, x1, divider, top, bottom, mx, my in specs:
-            if divider is not None:
-                if not any(abs(x - divider) < .4 and y0 <= top + .7 and y1 >= bottom - .7
-                           for x, y0, y1 in verticals):
-                    raise ValueError(f"T2203 Alberta page-81 divider missing at line {line}/{occ}")
-            else:
-                boundary_y = bottom if line == "27" and occ == 1 else top
-                if not any(abs(y - boundary_y) < .7 and left <= x0 + .7 and right >= x1 - .7
-                           for y, left, right in horizontals):
-                    raise ValueError(f"T2203 Alberta page-81 percentage cell missing at line {line}/{occ}")
-            if line == "27" and occ == 0:
-                anchor = "Line 25 minus line 26" if en else "Ligne 25 moins ligne 26"
-                markers = [[float(match[key]) for key in ("x0", "top", "x1", "bottom")]
-                           for match in page.search(re.escape(anchor), regex=True, case=True, return_chars=False)]
-            else:
-                markers = [[float(word[key]) for key in ("x0", "top", "x1", "bottom")]
-                           for word in words if word["text"] == line
-                           and abs(word["x0"] - mx) < 1.3 and abs(word["top"] - my) < 1.3]
-            if len(markers) != 1:
-                raise ValueError(f"T2203 Alberta page-81 marker {line}/{occ} is not unique")
-            if value_type == "percentage":
-                pct_y = top + 3. if my < 0 else my
-                pct = [word for word in words if word["text"] == "%" and abs(word["top"] - pct_y) < 2.
-                       and word["x0"] >= x1 - 1.]
-                if not pct:
-                    raise ValueError(f"T2203 Alberta page-81 percent sign missing at line {line}/{occ}")
-            source = (f"Alberta supplemental-credit worksheet line {line}" if en else
-                      f"Feuille de travail du crédit supplémentaire de l'Alberta, ligne {line}")
-            out.append({"field_id": f"T2203:{edition_id}:ab428mj-page81:61545:{line}:{occ}:{value_type}",
-                "identifier_kind": "worksheet_step", "printed_identifier": line, "section_id": "61545",
-                "occurrence": occ, "value_type": value_type,
-                "description": source + (f", occurrence {occ + 1}." if en else f", occurrence {occ + 1}."),
-                "page_index": 80, "bbox": [x0 + .4, top + .35, x1 - .4, bottom - .35],
-                "label_bbox": markers[0], "coordinate_space": "pymupdf_page_top_left_points",
-                "decimal_divider_x": divider, "extraction_method": "t2203-ab428mj-page81-v1",
-                "status": "geometry_candidate_review_required",
-                "evidence": {"localized_source_text": title,
-                    "cell_bounds": [489., top, 570., bottom] if line == "35" else [x0, top, x1, bottom],
-                    "decimal_divider_x": divider, "printed_identifier_bbox": markers[0],
-                    "runtime_anchor_text": (("Line 25 minus line 26" if en else "Ligne 25 moins ligne 26")
-                        if line == "27" and occ == 0 else line),
-                    "printed_percent_excluded": value_type == "percentage", "printed_operators_excluded": True,
-                    "fixed_constants_excluded": ["100%", "8%", "$4,800", "25%" if en else "25 %"],
-                    "duplicate_line_occurrence": occ == 1}})
-        if len(out) != 32:
-            raise ValueError(f"T2203 Alberta page-81 expected 32 cells, found {len(out)}")
-        return out
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(80,))
+    if not pages:
+        raise ValueError("T2203 Alberta page 81 is missing")
+    page = pages[0]
+    if not _localized_label_tokens_present([title, "61545"], page.text):
+        raise ValueError("T2203 Alberta page 81 source text mismatch")
+    horizontals, verticals = page.axis_aligned_segments()
+    words = [
+        {"text": word.text or "", "x0": word.bbox.left, "top": word.bbox.top,
+         "x1": word.bbox.right, "bottom": word.bbox.bottom}
+        for row in page.word_rows(y_tolerance=3.0) for word in row
+    ]
+    out = []
+    for line, occ, value_type, x0, x1, divider, top, bottom, mx, my in specs:
+        if divider is not None:
+            if not any(abs(x - divider) < .4 and y0 <= top + .7 and y1 >= bottom - .7
+                       for x, y0, y1 in verticals):
+                raise ValueError(f"T2203 Alberta page-81 divider missing at line {line}/{occ}")
+        else:
+            boundary_y = bottom if line == "27" and occ == 1 else top
+            if not any(abs(y - boundary_y) < .7 and left <= x0 + .7 and right >= x1 - .7
+                       for y, left, right in horizontals):
+                raise ValueError(f"T2203 Alberta page-81 percentage cell missing at line {line}/{occ}")
+        if line == "27" and occ == 0:
+            anchor = "Line 25 minus line 26" if en else "Ligne 25 moins ligne 26"
+            markers = [[match.left, match.top, match.right, match.bottom]
+                       for match in page.find_word_pattern(re.escape(anchor))]
+        else:
+            markers = [[float(word[key]) for key in ("x0", "top", "x1", "bottom")]
+                       for word in words if word["text"] == line
+                       and abs(word["x0"] - mx) < 1.3 and abs(word["top"] - my) < 1.3]
+        if len(markers) != 1:
+            raise ValueError(f"T2203 Alberta page-81 marker {line}/{occ} is not unique")
+        if value_type == "percentage":
+            pct_y = top + 3. if my < 0 else my
+            pct = [word for word in words if word["text"] == "%" and abs(word["top"] - pct_y) < 2.
+                   and word["x0"] >= x1 - 1.]
+            if not pct:
+                raise ValueError(f"T2203 Alberta page-81 percent sign missing at line {line}/{occ}")
+        source = (f"Alberta supplemental-credit worksheet line {line}" if en else
+                  f"Feuille de travail du crédit supplémentaire de l'Alberta, ligne {line}")
+        out.append({"field_id": f"T2203:{edition_id}:ab428mj-page81:61545:{line}:{occ}:{value_type}",
+            "identifier_kind": "worksheet_step", "printed_identifier": line, "section_id": "61545",
+            "occurrence": occ, "value_type": value_type,
+            "description": source + (f", occurrence {occ + 1}." if en else f", occurrence {occ + 1}."),
+            "page_index": 80, "bbox": [x0 + .4, top + .35, x1 - .4, bottom - .35],
+            "label_bbox": markers[0], "coordinate_space": page.coordinate_space,
+            "decimal_divider_x": divider, "extraction_method": "t2203-ab428mj-page81-v1",
+            "status": "geometry_candidate_review_required",
+            "evidence": {"localized_source_text": title,
+                "cell_bounds": [489., top, 570., bottom] if line == "35" else [x0, top, x1, bottom],
+                "decimal_divider_x": divider, "printed_identifier_bbox": markers[0],
+                "runtime_anchor_text": (("Line 25 minus line 26" if en else "Ligne 25 moins ligne 26")
+                    if line == "27" and occ == 0 else line),
+                "printed_percent_excluded": value_type == "percentage", "printed_operators_excluded": True,
+                "fixed_constants_excluded": ["100%", "8%", "$4,800", "25%" if en else "25 %"],
+                "duplicate_line_occurrence": occ == 1}})
+    if len(out) != 32:
+        raise ValueError(f"T2203 Alberta page-81 expected 32 cells, found {len(out)}")
+    return out
 
 
 def _extract_t2203_nt428mj_page94_political_pdfplumber(

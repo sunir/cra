@@ -70,7 +70,7 @@ from .static_layout_pdfplumber import _extract_t2203_nt428mj_page94_dividend_pdf
 from .static_layout_pdfplumber import _extract_t2203_bc428mj_page83_political_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_nu428mj_page100_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_ab428mj_page80_medical_geometry
-from .static_layout_pdfplumber import _extract_t2203_ab428mj_page81_supplemental_pdfplumber
+from .static_layout_pdfplumber import _extract_t2203_ab428mj_page81_supplemental_geometry
 from .static_layout_pdfplumber import _extract_t2203_nt428mj_page94_political_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_yt428mj_page93_medical_pdfplumber
 
@@ -3973,7 +3973,7 @@ def extract_t2203_ab428mj_page81_supplemental_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
 ) -> list[dict[str, Any]]:
     """Extract Alberta line-61545 supplemental-credit worksheet cells (page 81)."""
-    return _extract_t2203_ab428mj_page81_supplemental_pdfplumber(pdf_bytes, edition_id, language)
+    return _extract_t2203_ab428mj_page81_supplemental_geometry(pdf_bytes, edition_id, language)
 
 def extract_t2203_bc428mj_page82_tax_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
