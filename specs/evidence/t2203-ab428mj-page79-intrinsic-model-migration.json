@@ -1,0 +1,37 @@
+{
+  "experiment": "[P6] Replace PyMuPDF page reads in the T2203 AB428MJ page-79 extractor with the backend-neutral PageGeometry model",
+  "hypothesis": "PageGeometry can preserve the page-79 measured cells, dividers, marker validation, and repeated headers while improving the medical calculation label association.",
+  "source_pdf": "data/sources/t1-t2203/t2203-25{e,f}.pdf",
+  "page_index": 78,
+  "backend": "PdfPlumberBackend via read_pdf_geometry",
+  "results": {
+    "english": {
+      "fields": 29,
+      "field_ids_exact": true,
+      "descriptions_exact": true,
+      "cell_bboxes_exact": true,
+      "bilingual_roundtrip_test": "passed"
+    },
+    "french": {
+      "fields": 29,
+      "field_ids_exact": true,
+      "descriptions_exact": true,
+      "cell_bboxes_exact": true,
+      "bilingual_roundtrip_test": "passed"
+    },
+    "focused_tests": "2 passed, 327 deselected",
+    "medical_step_3_label_anchor": {
+      "english_baseline_bbox": [24.001, 105.566238, 99.034, 114.566238],
+      "english_new_bbox": [24.001, 732.4174, 99.034, 741.4174],
+      "french_baseline_bbox_y": 114.566238,
+      "french_new_bbox_y": 735.4174,
+      "interpretation": "The prior phrase search selected the first matching calculation elsewhere on the page. The new sequence match limits the search to the medical-expense section and anchors the intended instruction."
+    }
+  },
+  "method": "Compared the new extractor with the committed PyMuPDF implementation from HEAD, then ran bilingual end-to-end ingest, fill, and readback tests. Vector divider checks, candidate IDs/descriptions, and writable-cell bounds remained exact.",
+  "tradeoffs": [
+    "The coordinate-space identifier is now backend-neutral (`page_top_left_points`).",
+    "The step-3 medical label bbox intentionally moves to the medical section because the old first-match search returned a different calculation instruction."
+  ],
+  "remaining_license_status": "PyMuPDF remains used by other static_layout extractors and remains in the dependency lock; this experiment does not establish project-wide Apache-2.0 compatibility."
+}

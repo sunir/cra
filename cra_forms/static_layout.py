@@ -3709,101 +3709,119 @@ def extract_t2203_ab428mj_page79_candidates(
     if language not in {"en", "fr"}:
         raise ValueError("T2203 Alberta page-79 extraction requires en or fr")
     en = language == "en"
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as doc:
-        if len(doc) < 79:
-            raise ValueError("T2203 Alberta page 79 is missing")
-        page = doc[78]
-        text = " ".join(page.get_text("text").split())
-        required = (("Caregiver amount", "Disability amount for self",
-                     "Disability amount transferred from a dependant", "Allowable amount of medical expenses") if en else
-                    ("Montant pour aidants naturels", "Montant pour personnes handicapées pour soi-même",
-                     "Montant pour personnes handicapées transféré d'une personne à charge",
-                     "Montant admissible des frais médicaux"))
-        if any(part.casefold() not in text.casefold() for part in required):
-            raise ValueError("T2203 Alberta page 79 source text mismatch")
-        specs: list[tuple[str, str, int, float, float, float, float, float, float, float]] = []
-        # section, step, occurrence, cell x0/x1, decimal divider, y0/y1, marker x/y
-        rows = (("2",90.,102.,93.),("3",114.,126.,117.),("4",138.,150.,141.),("5",162.,174.,165.)) if en else (("2",99.,111.,102.),("3",123.,135.,126.),("4",147.,159.,150.),("5",171.,183.,174.))
-        for occ,(left,right,divider) in enumerate(((290.75,372.25,354.),(389.75,471.25,453.),(488.75,570.25,552.))):
-            for step,top,bottom,my in rows:
-                specs.append(("58400",step,occ,left+12.,right,divider,top,bottom,576.,my))
-        specs.append(("58400","6",0,500.75,570.5,552.,180. if en else 186.,204. if en else 210.,576.,195. if en else 201.))
-        self_data = (("3",290.75,372.25,354.,279.,303.,378.,294.),
-                     ("5",401.75,471.25,453.,315.,327.,477.,318.),
-                     ("6",500.75,570.25,552.,327.,339.,576.,330.),
-                     ("7",500.75,570.5,552.,339.,363.,576.,354.))
-        for step,x0,x1,div,top,bottom,mx,my in self_data:
-            dy = (0. if en else {"3":3.,"5":15.,"6":15.,"7":15.}[step])
-            specs.append(("58440",step,0,x0,x1,div,top+dy,bottom+dy,mx,my+dy))
-        dep_rows = (("3",290.75,372.25,354.,498.,522.,378.,513.),
-                    ("5",401.75,471.25,453.,534.,546.,477.,537.),
-                    ("6",500.75,570.25,552.,546.,558.,576.,549.),
-                    ("7",500.75,570.25,552.,558.,570.,576.,561.),
-                    ("8",500.75,570.25,552.,570.,582.,576.,573.),
-                    ("9",500.75,570.25,552.,582.,594.,576.,585.),
-                    ("10",500.75,570.25,552.,594.,606.,576.,597.),
-                    ("11",500.75,570.25,552.,606.,618.,576.,609.),
-                    ("12",500.75,570.5,552.,618.,642.,576.,633.))
-        for step,x0,x1,div,top,bottom,mx,my in dep_rows:
-            cell_dy = (0. if en else (9. if step=="3" else 21.))
-            marker_dy = (0. if en else (9. if step in {"3","12"} else 21.))
-            if not en and step=="12": bottom=630.
-            specs.append(("58480",step,0,x0,x1,div,top+cell_dy,bottom+cell_dy,mx,my+marker_dy))
-        medical_rows=(("1",705.,717.,708.),("2",717.,729.,720.),("3",729.,753.,732.))
-        for step,top,bottom,my in medical_rows:
-            shift=3. if not en else 0.
-            specs.append(("ME" if en else "FM",step,0,500.75,570.5,552.,top+shift,bottom+shift,576.,my+shift))
-        words=page.get_text("words")
-        verticals=[]
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0]=="l":
-                    a,b=item[1:3]
-                    if abs(a.x-b.x)<.1:
-                        verticals.append((float(a.x),min(float(a.y),float(b.y)),max(float(a.y),float(b.y))))
-                elif item[0]=="re":
-                    rect=item[1]
-                    verticals.extend(((float(rect.x0),float(rect.y0),float(rect.y1)),
-                                      (float(rect.x1),float(rect.y0),float(rect.y1))))
-        table_headers={}
-        header_term="Dependant" if en else "Personne à charge"
-        for occurrence in range(3):
-            found=[r for r in page.search_for(f"{header_term} {occurrence+1}") if 55<r.y0<80]
-            if len(found)!=1:
-                raise ValueError(f"T2203 Alberta caregiver column header {occurrence+1} is not unique")
-            table_headers[occurrence]=list(map(float,found[0]))
-        out=[]
-        for section,step,occ,x0,x1,divider,top,bottom,mx,my in specs:
-            if not any(abs(x-divider)<.4 and y0<=top+.7 and y1>=bottom-.7
-                       for x,y0,y1 in verticals):
-                raise ValueError(f"T2203 Alberta page79 cents divider is not verified for {section}/{step}/{occ}")
-            if step == "3" and section in {"ME","FM"}:
-                phrase = 'Line 1 minus line 2' if en else 'Ligne 1 moins ligne 2'
-                matches = page.search_for(phrase)
-                marker = matches[0] if matches else None
-            else:
-                matches=[w for w in words if w[4]==step and abs(w[0]-mx)<1.2 and abs(w[1]-my)<1.2]
-                marker = matches[0] if len(matches)==1 else None
-            if marker is None:
-                raise ValueError(f"T2203 Alberta page79 marker {section}/{step}/{occ} not unique")
-            label_bbox=(table_headers[occ] if section=="58400" and step!="6"
-                        else list(map(float,marker[:4])))
-            out.append({"field_id":f"T2203:{edition_id}:ab428mj-page79:{section}:{step}:{occ}:decimal",
-                "identifier_kind":"worksheet_step","printed_identifier":step,"section_id":section,
-                "occurrence":occ,"value_type":"decimal",
-                "description":f"Alberta worksheet {section}, line {step}, occurrence {occ+1}.",
-                "page_index":78,"bbox":[x0+.5,top+.5,x1-.5,bottom-.5],
-                "label_bbox":label_bbox,"coordinate_space":"pymupdf_page_top_left_points",
-                "decimal_divider_x":divider,"extraction_method":"t2203-ab428mj-page79-v1",
-                "status":"geometry_candidate_review_required",
-                "evidence":{"localized_source_text":required[0],"cell_bounds":[x0,top,x1,bottom],
-                    "decimal_divider_x":divider,"printed_operators_excluded":True,
-                    "fixed_values_excluded":True,"occurrence_context":f"dependant_{occ+1}" if section=="58400" and step!="6" else None,
-                    "runtime_anchor_text":((f"Dependant {occ+1}" if en else f"Personne à charge {occ+1}") if section=="58400" and step!="6" else
-                        ("Line 1 minus line 2" if en else "Ligne 1 moins ligne 2") if step=="3" and section in {"ME","FM"} else step)}})
-        if len(out)!=29:
-            raise ValueError(f"T2203 Alberta page79 expected 29 fields, found {len(out)}")
-        return out
+    from .pdf_geometry import read_pdf_geometry
+
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(78,))
+    if not pages:
+        raise ValueError("T2203 Alberta page 79 is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    required = (("Caregiver amount", "Disability amount for self",
+                 "Disability amount transferred from a dependant", "Allowable amount of medical expenses") if en else
+                ("Montant pour aidants naturels", "Montant pour personnes handicapées pour soi-même",
+                 "Montant pour personnes handicapées transféré d'une personne à charge",
+                 "Montant admissible des frais médicaux"))
+    if any(part.casefold() not in text.casefold() for part in required):
+        raise ValueError("T2203 Alberta page 79 source text mismatch")
+    specs: list[tuple[str, str, int, float, float, float, float, float, float, float]] = []
+    # section, step, occurrence, cell x0/x1, decimal divider, y0/y1, marker x/y
+    rows = (("2",90.,102.,93.),("3",114.,126.,117.),("4",138.,150.,141.),("5",162.,174.,165.)) if en else (("2",99.,111.,102.),("3",123.,135.,126.),("4",147.,159.,150.),("5",171.,183.,174.))
+    for occ,(left,right,divider) in enumerate(((290.75,372.25,354.),(389.75,471.25,453.),(488.75,570.25,552.))):
+        for step,top,bottom,my in rows:
+            specs.append(("58400",step,occ,left+12.,right,divider,top,bottom,576.,my))
+    specs.append(("58400","6",0,500.75,570.5,552.,180. if en else 186.,204. if en else 210.,576.,195. if en else 201.))
+    self_data = (("3",290.75,372.25,354.,279.,303.,378.,294.),
+                 ("5",401.75,471.25,453.,315.,327.,477.,318.),
+                 ("6",500.75,570.25,552.,327.,339.,576.,330.),
+                 ("7",500.75,570.5,552.,339.,363.,576.,354.))
+    for step,x0,x1,div,top,bottom,mx,my in self_data:
+        dy = (0. if en else {"3":3.,"5":15.,"6":15.,"7":15.}[step])
+        specs.append(("58440",step,0,x0,x1,div,top+dy,bottom+dy,mx,my+dy))
+    dep_rows = (("3",290.75,372.25,354.,498.,522.,378.,513.),
+                ("5",401.75,471.25,453.,534.,546.,477.,537.),
+                ("6",500.75,570.25,552.,546.,558.,576.,549.),
+                ("7",500.75,570.25,552.,558.,570.,576.,561.),
+                ("8",500.75,570.25,552.,570.,582.,576.,573.),
+                ("9",500.75,570.25,552.,582.,594.,576.,585.),
+                ("10",500.75,570.25,552.,594.,606.,576.,597.),
+                ("11",500.75,570.25,552.,606.,618.,576.,609.),
+                ("12",500.75,570.5,552.,618.,642.,576.,633.))
+    for step,x0,x1,div,top,bottom,mx,my in dep_rows:
+        cell_dy = (0. if en else (9. if step=="3" else 21.))
+        marker_dy = (0. if en else (9. if step in {"3","12"} else 21.))
+        if not en and step=="12": bottom=630.
+        specs.append(("58480",step,0,x0,x1,div,top+cell_dy,bottom+cell_dy,mx,my+marker_dy))
+    medical_rows=(("1",705.,717.,708.),("2",717.,729.,720.),("3",729.,753.,732.))
+    for step,top,bottom,my in medical_rows:
+        shift=3. if not en else 0.
+        specs.append(("ME" if en else "FM",step,0,500.75,570.5,552.,top+shift,bottom+shift,576.,my+shift))
+    words=[(word.bbox.left,word.bbox.top,word.bbox.right,word.bbox.bottom,word.text)
+           for word in page.of_kind("word")]
+    _, verticals=page.axis_aligned_segments()
+    table_headers={}
+    header_tokens=["Dependant"] if en else ["Personne","à","charge"]
+    for occurrence in range(3):
+        expected=[*header_tokens,str(occurrence+1)]
+        rows={}
+        for word in words:
+            if 55<word[1]<80:
+                rows.setdefault(round(word[1]),[]).append(word)
+        found=[]
+        for row in rows.values():
+            row.sort(key=lambda word:word[0])
+            for start in range(len(row)-len(expected)+1):
+                seq=row[start:start+len(expected)]
+                if [word[4] for word in seq]==expected:
+                    found.append(seq)
+        if len(found)!=1:
+            raise ValueError(f"T2203 Alberta caregiver column header {occurrence+1} is not unique")
+        seq=found[0]
+        table_headers[occurrence]=[min(word[0] for word in seq),min(word[1] for word in seq),
+                                   max(word[2] for word in seq),max(word[3] for word in seq)]
+    out=[]
+    for section,step,occ,x0,x1,divider,top,bottom,mx,my in specs:
+        if not any(abs(x-divider)<.4 and y0<=top+.7 and y1>=bottom-.7
+                   for x,y0,y1 in verticals):
+            raise ValueError(f"T2203 Alberta page79 cents divider is not verified for {section}/{step}/{occ}")
+        if step == "3" and section in {"ME","FM"}:
+            phrase = ["Line","1","minus","line","2"] if en else ["Ligne","1","moins","ligne","2"]
+            rows={}
+            for word in words:
+                if 700<word[1]<750:
+                    rows.setdefault(round(word[1]),[]).append(word)
+            matches=[]
+            for row in rows.values():
+                row.sort(key=lambda word:word[0])
+                for start in range(len(row)-len(phrase)+1):
+                    seq=row[start:start+len(phrase)]
+                    if [word[4] for word in seq]==phrase:
+                        matches.append(seq)
+            marker=([min(word[0] for word in matches[0]),min(word[1] for word in matches[0]),
+                     max(word[2] for word in matches[0]),max(word[3] for word in matches[0])]
+                    if len(matches)==1 else None)
+        else:
+            matches=[w for w in words if w[4]==step and abs(w[0]-mx)<1.2 and abs(w[1]-my)<1.2]
+            marker = matches[0] if len(matches)==1 else None
+        if marker is None:
+            raise ValueError(f"T2203 Alberta page79 marker {section}/{step}/{occ} not unique")
+        label_bbox=(table_headers[occ] if section=="58400" and step!="6"
+                    else list(map(float,marker[:4])))
+        out.append({"field_id":f"T2203:{edition_id}:ab428mj-page79:{section}:{step}:{occ}:decimal",
+            "identifier_kind":"worksheet_step","printed_identifier":step,"section_id":section,
+            "occurrence":occ,"value_type":"decimal",
+            "description":f"Alberta worksheet {section}, line {step}, occurrence {occ+1}.",
+            "page_index":78,"bbox":[x0+.5,top+.5,x1-.5,bottom-.5],
+        "label_bbox":label_bbox,"coordinate_space":page.coordinate_space,
+            "decimal_divider_x":divider,"extraction_method":"t2203-ab428mj-page79-v1",
+            "status":"geometry_candidate_review_required",
+            "evidence":{"localized_source_text":required[0],"cell_bounds":[x0,top,x1,bottom],
+                "decimal_divider_x":divider,"printed_operators_excluded":True,
+                "fixed_values_excluded":True,"occurrence_context":f"dependant_{occ+1}" if section=="58400" and step!="6" else None,
+                "runtime_anchor_text":((f"Dependant {occ+1}" if en else f"Personne à charge {occ+1}") if section=="58400" and step!="6" else
+                    ("Line 1 minus line 2" if en else "Ligne 1 moins ligne 2") if step=="3" and section in {"ME","FM"} else step)}})
+    if len(out)!=29:
+        raise ValueError(f"T2203 Alberta page79 expected 29 fields, found {len(out)}")
+    return out
 
 
 def extract_t2203_ab428mj_page79_rules(
