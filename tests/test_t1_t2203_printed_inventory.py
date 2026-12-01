@@ -3713,6 +3713,7 @@ def test_t2203_yts2mj_page91_spouse_transfer_roundtrip(tmp_path, language, suffi
         "1", "2", "3", "4", "5", "6", "7-source", "7", "8", "9", "10", "11", "12", "13",
     }
     assert all(field["page_index"] == 90 and field["value_type"] == "decimal"
+               and field["coordinate_space"] == "page_top_left_points"
                and field["decimal_divider_x"] is not None for field in fields)
     assert all(rule["logic_status"] == "written_only" and rule["source_page_index"] == 90
                and rule["rule_text"] in source for rule in rules)

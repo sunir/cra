@@ -7193,102 +7193,99 @@ def extract_t2203_yts2mj_candidates(
     if language not in {"en", "fr"}:
         raise ValueError("T2203 YT(S2)MJ extraction requires an official language")
     en = language == "en"
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        if len(document) <= 90:
-            raise ValueError("T2203 YT(S2)MJ page 91 is missing")
-        page = document[90]
-        text = " ".join(page.get_text("text").split())
-        title = "Schedule YT(S2)MJ" if en else "Annexe YT(S2)MJ"
-        if title not in text or ("Protected B" if en else "Protégé B") not in text:
-            raise ValueError("T2203 YT(S2)MJ localized heading is missing")
-        labels = {
-            "1": "line 58080" if en else "ligne 58080",
-            "2": "line 58189" if en else "ligne 58189",
-            "3": "line 58360" if en else "ligne 58360",
-            "4": "line 58440" if en else "ligne 58440",
-            "5": ("territorial amount designated to you from their forms T2202, TL11A, or TL11C" if en else
-                  "montant territorial qui vous est désigné selon ses formulaires T2202, TL11A ou TL11C"),
-            "6": "Add lines 1 to 5" if en else "Additionnez les lignes 1 à 5",
-            "7": "Spouse's or common-law partner's taxable income" if en else
-                 "Revenu imposable de votre époux ou conjoint de fait",
-            "8": "line 58040" if en else "ligne 58040",
-            "9": "line 24 of their Form YT428" if en else "ligne 24 de son formulaire YT428",
-            "10": "line 58560" if en else "ligne 58560",
-            "11": "Add lines 8 to 10" if en else "Additionnez les lignes 8 à 10",
-            "12": "Line 7 minus line 11" if en else "Ligne 7 moins ligne 11",
-            "13": "Line 6 minus line 12" if en else "Ligne 6 moins ligne 12",
-        }
-        if any(label.casefold() not in text.casefold() for label in labels.values()):
-            raise ValueError("T2203 YT(S2)MJ localized line text does not match")
-        # line id, cell x0/x1/divider, EN y0/y1, FR y0/y1, marker x/y EN/y FR, operator
-        specs = [
-            ("1",488.75,570.3,552.,213.,237.,213.,237.,576.,228.,228.,False),
-            ("2",488.75,570.3,552.,237.,261.,237.,261.,576.,252.,252.,True),
-            ("3",488.75,570.3,552.,261.,285.,261.,285.,576.,276.,276.,True),
-            ("4",488.75,570.3,552.,285.,309.,285.,309.,576.,300.,300.,True),
-            ("5",488.75,570.3,552.,309.,354.,309.,354.,576.,345.,345.,True),
-            ("6",488.75,570.3,552.,354.,366.,354.,366.,576.,357.,357.,True),
-            ("7-source",233.8,315.2,297.,405.,417.,408.,420.,None,405.,408.,False),
-            ("7",389.8,471.3,453.,405.,417.,408.,420.,477.,408.,411.,False),
-            ("8",290.8,372.3,354.,417.,429.,420.,432.,378.,420.,423.,False),
-            ("9",290.8,372.3,354.,429.,441.,432.,444.,378.,432.,435.,True),
-            ("10",290.8,372.3,354.,441.,453.,444.,456.,378.,444.,447.,True),
-            ("11",389.8,471.3,453.,453.,465.,456.,468.,477.,456.,459.,True),
-            ("12",488.75,570.3,552.,477.,489.,480.,492.,576.,480.,483.,True),
-            ("13",488.75,570.3,552.,489.,522.,492.,525.,576.,513.,516.,True),
-        ]
-        horizontal: list[tuple[float,float,float]]=[]
-        vertical: list[tuple[float,float,float]]=[]
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] != "l":
-                    continue
-                a,b=item[1],item[2]
-                if abs(a.y-b.y)<.1:
-                    horizontal.append((float(a.y),*sorted((float(a.x),float(b.x)))))
-                elif abs(a.x-b.x)<.1:
-                    vertical.append((float(a.x),*sorted((float(a.y),float(b.y)))))
-        words=page.get_text("words")
-        out=[]
-        for line,left,right,divider,en_top,en_bottom,fr_top,fr_bottom,marker_x,en_my,fr_my,after_op in specs:
-            top,bottom,marker_y=(en_top,en_bottom,en_my) if en else (fr_top,fr_bottom,fr_my)
-            if line=="7-source" and not en:
-                left,right,divider=227.8,309.3,291.
-            x0=left+(12. if after_op else 0.)
-            if marker_x is None:
-                candidates=[w for w in words if w[4]==("Amount" if en else "Montant") and abs(w[1]-marker_y)<2]
-            else:
-                printed=line.removesuffix("-source")
-                candidates=[w for w in words if w[4]==printed and abs(w[0]-marker_x)<1.2
-                            and abs(w[1]-marker_y)<1.2]
-            covered=x0
-            for a,b in sorted((a,b) for y,a,b in horizontal if abs(y-bottom)<.2 and b>=x0-.7 and a<=right+.7):
-                if a>covered+.8: break
-                covered=max(covered,b)
-            if len(candidates)!=1 or covered<right-.7 or not any(
-                abs(x-divider)<.2 and y0<=top+1.0 and y1+.2>=bottom for x,y0,y1 in vertical
-            ):
-                raise ValueError(f"T2203 YT(S2)MJ line {line} cell geometry is incomplete")
-            printed_id = "7-source" if line=="7-source" else line
-            field_id=(f"T2203:{edition_id}:yts2mj:source:yt428-line8:0:decimal" if line=="7-source" else
-                      f"T2203:{edition_id}:yts2mj:line:{line}:0:decimal")
-            out.append({
-                "field_id":field_id,"identifier_kind":"line" if line!="7-source" else "source_amount",
-                "printed_identifier":printed_id,"occurrence":0,"section_id":"YT(S2)MJ-spouse-transfer",
-                "value_type":"decimal","description":f"YT(S2)MJ {labels.get(line, 'Amount from line 8 of Form YT428' if en else 'Montant de la ligne 8 du formulaire YT428')}.",
-                "page_index":90,"bbox":[x0+.5,top+.5,right-.5,bottom-.5],
-                "label_bbox":list(map(float,candidates[0][:4])),
-                "coordinate_space":"pymupdf_page_top_left_points",
-                "extraction_method":"t2203-yts2mj-page91-v1",
-                "status":"geometry_candidate_review_required","decimal_divider_x":divider,
-                "evidence":{"localized_source_text":labels.get(line, "Amount from line 8 of Form YT428" if en else "Montant de la ligne 8 du formulaire YT428"),
-                            "printed_line":printed_id,"cell_rule_y":bottom,"cell_x":[x0,right],
-                            "decimal_divider_x":divider,
-                            "runtime_anchor_text":("Amount" if en else "Montant") if line=="7-source" else None},
-            })
-        if len(out)!=14:
-            raise ValueError("T2203 YT(S2)MJ must yield 14 writable amount cells")
-        return out
+    from .pdf_geometry import read_pdf_geometry
+
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(90,))
+    if not pages:
+        raise ValueError("T2203 YT(S2)MJ page 91 is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    title = "Schedule YT(S2)MJ" if en else "Annexe YT(S2)MJ"
+    if title not in text or ("Protected B" if en else "Protégé B") not in text:
+        raise ValueError("T2203 YT(S2)MJ localized heading is missing")
+    labels = {
+        "1": "line 58080" if en else "ligne 58080",
+        "2": "line 58189" if en else "ligne 58189",
+        "3": "line 58360" if en else "ligne 58360",
+        "4": "line 58440" if en else "ligne 58440",
+        "5": ("territorial amount designated to you from their forms T2202, TL11A, or TL11C" if en else
+              "montant territorial qui vous est désigné selon ses formulaires T2202, TL11A ou TL11C"),
+        "6": "Add lines 1 to 5" if en else "Additionnez les lignes 1 à 5",
+        "7": "Spouse's or common-law partner's taxable income" if en else
+             "Revenu imposable de votre époux ou conjoint de fait",
+        "8": "line 58040" if en else "ligne 58040",
+        "9": "line 24 of their Form YT428" if en else "ligne 24 de son formulaire YT428",
+        "10": "line 58560" if en else "ligne 58560",
+        "11": "Add lines 8 to 10" if en else "Additionnez les lignes 8 à 10",
+        "12": "Line 7 minus line 11" if en else "Ligne 7 moins ligne 11",
+        "13": "Line 6 minus line 12" if en else "Ligne 6 moins ligne 12",
+    }
+    text_tokens = set(re.findall(r"[^\W_]+", text.casefold()))
+    if any(not all(any(token == source_token if len(token) < 4 else token in source_token
+                       for source_token in text_tokens)
+                   for token in re.findall(r"[^\W_]+", label.casefold()))
+           for label in labels.values()):
+        raise ValueError("T2203 YT(S2)MJ localized line text does not match")
+    # line id, cell x0/x1/divider, EN y0/y1, FR y0/y1, marker x/y EN/y FR, operator
+    specs = [
+        ("1",488.75,570.3,552.,213.,237.,213.,237.,576.,228.,228.,False),
+        ("2",488.75,570.3,552.,237.,261.,237.,261.,576.,252.,252.,True),
+        ("3",488.75,570.3,552.,261.,285.,261.,285.,576.,276.,276.,True),
+        ("4",488.75,570.3,552.,285.,309.,285.,309.,576.,300.,300.,True),
+        ("5",488.75,570.3,552.,309.,354.,309.,354.,576.,345.,345.,True),
+        ("6",488.75,570.3,552.,354.,366.,354.,366.,576.,357.,357.,True),
+        ("7-source",233.8,315.2,297.,405.,417.,408.,420.,None,405.,408.,False),
+        ("7",389.8,471.3,453.,405.,417.,408.,420.,477.,408.,411.,False),
+        ("8",290.8,372.3,354.,417.,429.,420.,432.,378.,420.,423.,False),
+        ("9",290.8,372.3,354.,429.,441.,432.,444.,378.,432.,435.,True),
+        ("10",290.8,372.3,354.,441.,453.,444.,456.,378.,444.,447.,True),
+        ("11",389.8,471.3,453.,453.,465.,456.,468.,477.,456.,459.,True),
+        ("12",488.75,570.3,552.,477.,489.,480.,492.,576.,480.,483.,True),
+        ("13",488.75,570.3,552.,489.,522.,492.,525.,576.,513.,516.,True),
+    ]
+    horizontal, vertical = page.axis_aligned_segments()
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right,
+              word.bbox.bottom, word.text) for word in page.of_kind("word")]
+    out=[]
+    for line,left,right,divider,en_top,en_bottom,fr_top,fr_bottom,marker_x,en_my,fr_my,after_op in specs:
+        top,bottom,marker_y=(en_top,en_bottom,en_my) if en else (fr_top,fr_bottom,fr_my)
+        if line=="7-source" and not en:
+            left,right,divider=227.8,309.3,291.
+        x0=left+(12. if after_op else 0.)
+        if marker_x is None:
+            candidates=[w for w in words if w[4]==("Amount" if en else "Montant") and abs(w[1]-marker_y)<2]
+        else:
+            printed=line.removesuffix("-source")
+            candidates=[w for w in words if w[4]==printed and abs(w[0]-marker_x)<1.2
+                        and abs(w[1]-marker_y)<1.2]
+        covered=x0
+        for a,b in sorted((a,b) for y,a,b in horizontal if abs(y-bottom)<.2 and b>=x0-.7 and a<=right+.7):
+            if a>covered+.8: break
+            covered=max(covered,b)
+        if len(candidates)!=1 or covered<right-.7 or not any(
+            abs(x-divider)<.2 and y0<=top+1.0 and y1+.2>=bottom for x,y0,y1 in vertical
+        ):
+            raise ValueError(f"T2203 YT(S2)MJ line {line} cell geometry is incomplete")
+        printed_id = "7-source" if line=="7-source" else line
+        field_id=(f"T2203:{edition_id}:yts2mj:source:yt428-line8:0:decimal" if line=="7-source" else
+                  f"T2203:{edition_id}:yts2mj:line:{line}:0:decimal")
+        out.append({
+            "field_id":field_id,"identifier_kind":"line" if line!="7-source" else "source_amount",
+            "printed_identifier":printed_id,"occurrence":0,"section_id":"YT(S2)MJ-spouse-transfer",
+            "value_type":"decimal","description":f"YT(S2)MJ {labels.get(line, 'Amount from line 8 of Form YT428' if en else 'Montant de la ligne 8 du formulaire YT428')}.",
+            "page_index":90,"bbox":[x0+.5,top+.5,right-.5,bottom-.5],
+            "label_bbox":list(map(float,candidates[0][:4])),
+            "coordinate_space":page.coordinate_space,
+            "extraction_method":"t2203-yts2mj-page91-v1",
+            "status":"geometry_candidate_review_required","decimal_divider_x":divider,
+            "evidence":{"localized_source_text":labels.get(line, "Amount from line 8 of Form YT428" if en else "Montant de la ligne 8 du formulaire YT428"),
+                        "printed_line":printed_id,"cell_rule_y":bottom,"cell_x":[x0,right],
+                        "decimal_divider_x":divider,
+                        "runtime_anchor_text":("Amount" if en else "Montant") if line=="7-source" else None},
+        })
+    if len(out)!=14:
+        raise ValueError("T2203 YT(S2)MJ must yield 14 writable amount cells")
+    return out
 
 
 def extract_t2203_yts2mj_rules(

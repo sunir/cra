@@ -1,0 +1,15 @@
+{
+  "experiment": "[P6] Can T2203 Schedule YT(S2)MJ page 91 retain its candidate geometry on the intrinsic model?",
+  "date": "2026-12-01",
+  "form": "T2203-2025-printed",
+  "page_index": 90,
+  "measurement": {
+    "english": {"fields": 14, "IDs_and_writable_bboxes_equal_to_PyMuPDF": true, "maximum_label_bbox_drift_points": 0.151, "end_to_end_fill_readback": "pass"},
+    "french": {"fields": 14, "IDs_and_writable_bboxes_equal_to_PyMuPDF": true, "maximum_label_bbox_drift_points": 0.151, "end_to_end_fill_readback": "pass"},
+    "static_layout_PyMuPDF_open_calls_after_migration": 29
+  },
+  "method": "Migrated text, word boxes, and vector segments to PageGeometry; retained the distinct YT428 line-8 source amount field; compared IDs and writable boxes against the committed extractor in both languages; ran focused bilingual ingest/fill/readback tests.",
+  "result": "All 14 field IDs and writable boxes match the prior extractor in both languages, including the separate line-7 source amount. Label box drift is at most 0.151 points, and both bilingual round trips pass.",
+  "decision": "Use backend-neutral page geometry for this extractor without changing its field identity or writable regions.",
+  "scope_limit": "This verifies one T2203 page only; it does not establish full-form migration or repository-wide Apache-2.0 compliance."
+}
