@@ -1,0 +1,18 @@
+{
+  "experiment": "[P6] NT428MJ page 94 political fields use intrinsic geometry with backend parity",
+  "inputs": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "backends": ["pdfplumber", "pdfium"],
+  "result": {
+    "languages": 2,
+    "fields_per_language": 3,
+    "field_ids_descriptions_value_types_equal": true,
+    "writable_bbox_delta_points": 0,
+    "label_bbox_max_delta_points": 1.701,
+    "tests": "tests/test_pdf_backend_facade.py and test_t1_t2203_printed_inventory.py -k nt428mj_page94_political_roundtrip",
+    "tests_result": "7 passed"
+  },
+  "tradeoff": "Writable geometry is unchanged. Backend glyph boxes for line labels differ by at most 1.701 pt."
+}
