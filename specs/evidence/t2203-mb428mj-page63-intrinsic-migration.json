@@ -1,0 +1,26 @@
+{
+  "experiment": "[P6] Does intrinsic page geometry preserve T2203 MB428MJ page 63 mappings and fill quality?",
+  "date": "2026-12-01",
+  "form": "T2203-2025-printed",
+  "page_index": 62,
+  "measurement": {
+    "english": {
+      "fields": 17,
+      "field_ids_equal_to_previous_extractor": true,
+      "writable_boxes_equal_to_previous_extractor": true,
+      "end_to_end_fill_readback": "pass"
+    },
+    "french": {
+      "fields": 17,
+      "field_ids_equal_to_previous_extractor": true,
+      "writable_boxes_equal_to_previous_extractor": true,
+      "end_to_end_fill_readback": "pass"
+    },
+    "maximum_label_bbox_drift_points": 0.1511,
+    "static_layout_PyMuPDF_open_calls_after_migration": 15
+  },
+  "method": "Migrated localized worksheet text checks, positioned word boxes, and vector geometry to PageGeometry. Compared all field IDs and writable bboxes against the committed extractor. Ran bilingual database ingest, mapping review, PDF fill, and exact readback over the spouse, eligible-dependant, and three infirm-dependant worksheets.",
+  "result": "All 17 field IDs and writable bboxes match in both languages. Label bbox drift is at most 0.1511 points. Both bilingual end-to-end fill/readback cases pass.",
+  "decision": "Use intrinsic page geometry for this page and retain the existing operator exclusions and destination links.",
+  "scope_limit": "This verifies one T2203 worksheet page and does not establish repository-wide Apache-2.0 compliance. PyMuPDF remains a project dependency and 15 direct opens remain in static_layout.py."
+}

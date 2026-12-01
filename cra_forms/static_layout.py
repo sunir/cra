@@ -9883,6 +9883,7 @@ def extract_t2203_mb428mj_page63_candidates(
     if language not in {"en", "fr"}:
         raise ValueError("T2203 MB428MJ page 63 requires an official language")
     en = language == "en"
+    from .pdf_geometry import read_pdf_geometry
     labels = ({
         "spouse2": "Your spouse's or common-law partner's net income from line 23600 of their return",
         "spouse3": 'Line 1 minus line 2 (if negative, enter "0")',
@@ -9924,63 +9925,51 @@ def extract_t2203_mb428mj_page63_candidates(
             specs.append((f"infirm{occ}",line,occ,left+12.,right,et,eb,ft,fb,divider,576.,emy,fmy))
     specs.append(("infirm-total","6",0,500.75,570.30,345.,369.,366.,390.,552.,576.,364.5,385.5))
 
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        if len(document) <= 62:
-            raise ValueError("T2203 MB428MJ worksheet page 63 is missing")
-        page = document[62]
-        text = " ".join(page.get_text("text").split())
-        required = (("Line 58120", "Line 58160", "Line 58200", "infirm dependants age 18 or older",
-                     "$3,605 per dependant", "9,134.00", "8,720.00") if en else
-                    ("Ligne 58120", "Ligne 58160", "Ligne 58200", "personnes à charge âgées de 18 ans ou plus",
-                     "3 605 $ par personne à charge", "9 134,00", "8 720,00"))
-        if any(fragment.casefold() not in text.casefold() for fragment in required):
-            raise ValueError("T2203 MB428MJ page 63 localized worksheet text does not match")
-        horizontal: list[tuple[float,float,float]] = []
-        vertical: list[tuple[float,float,float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "re":
-                    rect=item[1]
-                    horizontal.extend(((float(rect.y0),float(rect.x0),float(rect.x1)),
-                                       (float(rect.y1),float(rect.x0),float(rect.x1))))
-                    vertical.extend(((float(rect.x0),float(rect.y0),float(rect.y1)),
-                                     (float(rect.x1),float(rect.y0),float(rect.y1))))
-                elif item[0] == "l":
-                    a,b=item[1],item[2]
-                    if abs(a.y-b.y)<.1: horizontal.append((float(a.y),*sorted((float(a.x),float(b.x)))))
-                    elif abs(a.x-b.x)<.1: vertical.append((float(a.x),*sorted((float(a.y),float(b.y)))))
-        words=page.get_text("words")
-        candidates=[]
-        for group,line,occ,x0,x1,et,eb,ft,fb,divider,mx,emy,fmy in specs:
-            top,bottom=(et,eb) if en else (ft,fb)
-            marker_y=emy if en else fmy
-            markers=[w for w in words if w[4]==line and w[0]>=mx-2
-                     and abs((w[1]+w[3])/2-marker_y)<1.2]
-            if len(markers)!=1:
-                raise ValueError(f"T2203 MB428MJ page 63 line {line} {group} marker is not unique")
-            lower=any(abs(y-bottom)<.6 and left<=x0+.5 and right>=x1-.5
-                      for y,left,right in horizontal)
-            has_divider=any(abs(x-divider)<.6 and y0<=top+.5 and y1>=bottom-.5
-                            for x,y0,y1 in vertical)
-            if not lower or not has_divider:
-                raise ValueError(f"T2203 MB428MJ page 63 line {line} {group} cell geometry is missing")
-            key=(group+line if group in {"spouse","eligible"} else
-                 "total6" if group=="infirm-total" else f"infirm{line}")
-            desc=labels[key]
-            field_id=f"T2203:{edition_id}:mb428mj-page63:{group}:line:{line}:{occ}:decimal"
-            candidates.append({
-                "field_id":field_id,"page_index":62,"identifier_kind":"worksheet_step",
-                "printed_identifier":line,"section_id":group,"occurrence":occ,"value_type":"decimal",
-                "description":desc,"bbox":[x0+.5,top+.5,x1-.5,bottom-.5],
-                "label_bbox":list(map(float,markers[0][:4])),
-                "coordinate_space":"pymupdf_page_top_left_points",
-                "extraction_method":"t2203-mb428mj-page63-v1",
-                "status":"geometry_candidate_review_required","decimal_divider_x":divider,
-                "evidence":{"form_section":"Worksheet MB428MJ","worksheet_group":group,
-                    "printed_line":line,"occurrence":occ,"localized_source_text":desc,
-                    "cell_x":[x0,x1],"cell_y":[top,bottom],"decimal_divider_x":divider,
-                    "operator_excluded":group.startswith("infirm") and group!="infirm-total"},
-            })
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(62,))
+    if not pages:
+        raise ValueError("T2203 MB428MJ worksheet page 63 is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    text_tokens = set(re.findall(r"[^\W_]+", text.casefold()))
+    required = (("Line 58120", "Line 58160", "Line 58200", "infirm dependants age 18 or older",
+                 "$3,605 per dependant", "9,134.00", "8,720.00") if en else
+                ("Ligne 58120", "Ligne 58160", "Ligne 58200", "personnes à charge âgées de 18 ans ou plus",
+                 "3 605 $ par personne à charge", "9 134,00", "8 720,00"))
+    if any(not set(re.findall(r"[^\W_]+", fragment.casefold())) <= text_tokens for fragment in required):
+        raise ValueError("T2203 MB428MJ page 63 localized worksheet text does not match")
+    horizontal, vertical = page.axis_aligned_segments()
+    words = page.of_kind("word")
+    candidates=[]
+    for group,line,occ,x0,x1,et,eb,ft,fb,divider,mx,emy,fmy in specs:
+        top,bottom=(et,eb) if en else (ft,fb)
+        marker_y=emy if en else fmy
+        markers=[w for w in words if w.text==line and w.bbox.left>=mx-2
+                 and abs((w.bbox.top+w.bbox.bottom)/2-marker_y)<1.2]
+        if len(markers)!=1:
+            raise ValueError(f"T2203 MB428MJ page 63 line {line} {group} marker is not unique")
+        lower=any(abs(y-bottom)<.6 and left<=x0+.5 and right>=x1-.5
+                  for y,left,right in horizontal)
+        has_divider=any(abs(x-divider)<.6 and y0<=top+.5 and y1>=bottom-.5
+                        for x,y0,y1 in vertical)
+        if not lower or not has_divider:
+            raise ValueError(f"T2203 MB428MJ page 63 line {line} {group} cell geometry is missing")
+        key=(group+line if group in {"spouse","eligible"} else
+             "total6" if group=="infirm-total" else f"infirm{line}")
+        desc=labels[key]
+        field_id=f"T2203:{edition_id}:mb428mj-page63:{group}:line:{line}:{occ}:decimal"
+        candidates.append({
+            "field_id":field_id,"page_index":62,"identifier_kind":"worksheet_step",
+            "printed_identifier":line,"section_id":group,"occurrence":occ,"value_type":"decimal",
+            "description":desc,"bbox":[x0+.5,top+.5,x1-.5,bottom-.5],
+            "label_bbox":[markers[0].bbox.left,markers[0].bbox.top,markers[0].bbox.right,markers[0].bbox.bottom],
+            "coordinate_space":page.coordinate_space,
+            "extraction_method":"t2203-mb428mj-page63-v1",
+            "status":"geometry_candidate_review_required","decimal_divider_x":divider,
+            "evidence":{"form_section":"Worksheet MB428MJ","worksheet_group":group,
+                "printed_line":line,"occurrence":occ,"localized_source_text":desc,
+                "cell_x":[x0,x1],"cell_y":[top,bottom],"decimal_divider_x":divider,
+                "operator_excluded":group.startswith("infirm") and group!="infirm-total"},
+        })
     if len(candidates)!=17:
         raise ValueError("T2203 MB428MJ page 63 must yield 17 writable cells")
     return candidates
