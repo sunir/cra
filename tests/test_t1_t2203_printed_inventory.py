@@ -5002,7 +5002,7 @@ def test_t2203_abs2mj_page76_spouse_transfer_roundtrip_bilingually(
         ("6", 0), ("7", 0), ("8", 0), ("9", 0), ("10", 0), ("11", 0),
     }
     assert all(field["page_index"] == 75 and field["value_type"] == "decimal"
-               and field["coordinate_space"] == "pymupdf_page_top_left_points"
+               and field["coordinate_space"] == "page_top_left_points"
                and field["label_bbox"] for field in fields)
     assert all(operator not in text for text in visible for operator in ("+", "–", "−", "=", "÷", "×"))
     line5_source = next(field for field in fields

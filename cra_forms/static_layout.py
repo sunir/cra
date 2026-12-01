@@ -3005,14 +3005,18 @@ def extract_t2203_abs2mj_page76_candidates(
         "10": "Revenu imposable rajusté de votre époux ou conjoint de fait",
         "11": "Montants de l'Alberta transférés de votre époux ou conjoint de fait",
     })
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        if len(document) <= 75:
-            raise ValueError("T2203 Alberta spouse-transfer page 76 is missing")
-        page = document[75]
-        text = " ".join(page.get_text("text").split())
-        if title not in text or "AB(S2)MJ" not in text:
-            raise ValueError("T2203 AB(S2)MJ localized title is missing")
-        required = ({
+    from .pdf_geometry import read_pdf_geometry
+
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(75,))
+    if not pages:
+        raise ValueError("T2203 Alberta spouse-transfer page 76 is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    text_tokens = set(re.findall(r"[^\W_]+", text.casefold()))
+    title_tokens = re.findall(r"[^\W_]+", title.casefold())
+    if not all(token in text_tokens for token in title_tokens) or "AB(S2)MJ" not in text:
+        raise ValueError("T2203 AB(S2)MJ localized title is missing")
+    required = ([
             "Enter the amount from line 58080 of their Form AB428.",
             "Enter the amount from line 58360 of their Form AB428.",
             "Enter the amount from line 58440 of their Form AB428.",
@@ -3021,7 +3025,7 @@ def extract_t2203_abs2mj_page76_candidates(
             "Amount from line 32 of their Form AB428",
             "Amount from line 58560 of their Form AB428",
             "Enter this amount on line 58640 in the AB column in Part 3 of your Form T2203.",
-        } if en else {
+        ] if en else [
             "Inscrivez le montant de la ligne 58080 de son formulaire AB428.",
             "Inscrivez le montant de la ligne 58360 de son formulaire AB428.",
             "Inscrivez le montant de la ligne 58440 de son formulaire AB428.",
@@ -3030,12 +3034,13 @@ def extract_t2203_abs2mj_page76_candidates(
             "Montant de la ligne 32 de son formulaire AB428",
             "Montant de la ligne 58560 de son formulaire AB428",
             "Inscrivez ce montant à la ligne 58640 de la colonne AB de la partie 3 de votre formulaire T2203.",
-        })
-        if any(fragment.casefold() not in text.casefold() for fragment in required):
-            raise ValueError("T2203 AB(S2)MJ source or transfer text does not match")
-        # Each row defines (line, occurrence, value-region x bounds, cents divider,
-        # top, bottom, printed marker x/y, description key, operator gutter).
-        specs = (
+    ])
+    if (any(fragment.casefold() not in text.casefold() for fragment in tuple(required)[:-1])
+            or not all(token in text_tokens for token in re.findall(r"[^\W_]+", tuple(required)[-1].casefold()))):
+        raise ValueError("T2203 AB(S2)MJ source or transfer text does not match")
+    # Each row defines (line, occurrence, value-region x bounds, cents divider,
+    # top, bottom, printed marker x/y, description key, operator gutter).
+    specs = (
             ("1", 0, 500.8, 570.3, 552., 225., 237., 576., 228., "1", False),
             ("2", 0, 500.8, 570.3, 552., 249., 261., 576., 252., "2", True),
             ("3", 0, 500.8, 570.3, 552., 273., 285., 576., 276., "3", True),
@@ -3050,70 +3055,58 @@ def extract_t2203_abs2mj_page76_candidates(
             ("9", 0, 401.8, 471.3, 453., 405., 417., 477., 408., "9", True),
             ("10", 0, 500.8, 570.3, 552., 429., 441., 576., 432., "10", True),
             ("11", 0, 500.8, 570.5, 552., 441., 474., 576., 465., "11", False),
-        )
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "re":
-                    rect = item[1]
-                    horizontal.extend(((float(rect.y0), float(rect.x0), float(rect.x1)),
-                                       (float(rect.y1), float(rect.x0), float(rect.x1))))
-                    vertical.extend(((float(rect.x0), float(rect.y0), float(rect.y1)),
-                                     (float(rect.x1), float(rect.y0), float(rect.y1))))
-                elif item[0] == "l":
-                    a, b = item[1:3]
-                    if abs(a.y - b.y) < .1:
-                        horizontal.append((float(a.y), *sorted((float(a.x), float(b.x)))))
-                    elif abs(a.x - b.x) < .1:
-                        vertical.append((float(a.x), *sorted((float(a.y), float(b.y)))))
-        words = page.get_text("words")
-        candidates = []
-        for line, occurrence, x0, x1, divider, top, bottom, marker_x, marker_y, key, operator in specs:
-            markers = [word for word in words if word[4] == line and abs(word[0] - marker_x) < .8
-                       and abs(word[1] - marker_y) < .8]
-            covered = x0
-            for left, right in sorted((left, right) for y, left, right in horizontal
-                                      if abs(y - bottom) < .3 and right >= x0 - .8 and left <= x1 + .8):
-                if left > covered + .9:
-                    break
-                covered = max(covered, right)
-            has_divider = any(abs(x - divider) < .3 and y0 - .3 <= top and y1 + 1.3 >= bottom
-                              for x, y0, y1 in vertical)
-            if len(markers) != 1 or covered < x1 - .8 or not has_divider:
-                raise ValueError(f"T2203 AB(S2)MJ line {line} occurrence {occurrence} geometry is missing")
-            if line == "5":
-                description = (("AB(S2)MJ line 5 source amount: amount from line 8 or line 15 of spouse's Form AB428."
-                                if en else "Entrée de la ligne 5 de l'annexe AB(S2)MJ : montant de la ligne 8 ou 15 du formulaire AB428 de l'époux.")) if occurrence == 0 else (
-                                "AB(S2)MJ line 5 taxable-income amount" if en else
-                                "Montant du revenu imposable à la ligne 5 de l'annexe AB(S2)MJ")
-            else:
-                description = f"AB(S2)MJ line {line}: {labels[key]}." if en else f"Annexe AB(S2)MJ, ligne {line} : {labels[key]}."
-            candidates.append({
-                "field_id": f"T2203:{edition_id}:abs2mj:page76:line:{line}:{occurrence}:decimal",
-                "identifier_kind": "line", "printed_identifier": line,
-                "section_id": "AB(S2)MJ-spouse-transfer", "occurrence": occurrence,
-                "value_type": "decimal", "description": description,
-                "page_index": 75, "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
-                "label_bbox": list(map(float, markers[0][:4])),
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "decimal_divider_x": divider,
-                "extraction_method": "t2203-abs2mj-page76-v1",
-                "status": "geometry_candidate_review_required",
-                "evidence": {"form_section": "Schedule AB(S2)MJ Alberta spouse transfer",
-                             "printed_line": line, "occurrence": occurrence,
-                             "localized_source_text": labels[key],
-                             "cell_bounds": [x0, top, x1, bottom],
-                             "decimal_divider_x": divider,
-                             "operator_excluded": operator,
-                             "branch_role": ("high_income_source_amount" if line == "5" and occurrence == 0
-                                             else "taxable_income_result" if line == "5" else None),
-                             "fixed_constants": (["maximum $1,719" if en else "maximum 1 719 $"] if line == "2" else
-                                                 ["8% divisor" if en else "diviseur de 8 %"] if line == "5" and occurrence == 0 else [])},
-            })
-        if len(candidates) != 12 or len({field["field_id"] for field in candidates}) != 12:
-            raise ValueError("T2203 AB(S2)MJ page 76 must yield twelve unique amount fields")
-        return candidates
+    )
+    horizontal, vertical = page.axis_aligned_segments()
+    words = [
+        (item.bbox.left, item.bbox.top, item.bbox.right, item.bbox.bottom, item.text, 0, 0, 0)
+        for item in page.of_kind("word")
+    ]
+    candidates = []
+    for line, occurrence, x0, x1, divider, top, bottom, marker_x, marker_y, key, operator in specs:
+        markers = [word for word in words if word[4] == line and abs(word[0] - marker_x) < .8
+                   and abs(word[1] - marker_y) < .8]
+        covered = x0
+        for left, right in sorted((left, right) for y, left, right in horizontal
+                                  if abs(y - bottom) < .3 and right >= x0 - .8 and left <= x1 + .8):
+            if left > covered + .9:
+                break
+            covered = max(covered, right)
+        has_divider = any(abs(x - divider) < .3 and y0 - .3 <= top and y1 + 1.3 >= bottom
+                          for x, y0, y1 in vertical)
+        if len(markers) != 1 or covered < x1 - .8 or not has_divider:
+            raise ValueError(f"T2203 AB(S2)MJ line {line} occurrence {occurrence} geometry is missing")
+        if line == "5":
+            description = (("AB(S2)MJ line 5 source amount: amount from line 8 or line 15 of spouse's Form AB428."
+                            if en else "Entrée de la ligne 5 de l'annexe AB(S2)MJ : montant de la ligne 8 ou 15 du formulaire AB428 de l'époux.")) if occurrence == 0 else (
+                            "AB(S2)MJ line 5 taxable-income amount" if en else
+                            "Montant du revenu imposable à la ligne 5 de l'annexe AB(S2)MJ")
+        else:
+            description = f"AB(S2)MJ line {line}: {labels[key]}." if en else f"Annexe AB(S2)MJ, ligne {line} : {labels[key]}."
+        candidates.append({
+            "field_id": f"T2203:{edition_id}:abs2mj:page76:line:{line}:{occurrence}:decimal",
+            "identifier_kind": "line", "printed_identifier": line,
+            "section_id": "AB(S2)MJ-spouse-transfer", "occurrence": occurrence,
+            "value_type": "decimal", "description": description,
+            "page_index": 75, "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
+            "label_bbox": list(map(float, markers[0][:4])),
+            "coordinate_space": page.coordinate_space,
+            "decimal_divider_x": divider,
+            "extraction_method": "t2203-abs2mj-page76-v1",
+            "status": "geometry_candidate_review_required",
+            "evidence": {"form_section": "Schedule AB(S2)MJ Alberta spouse transfer",
+                         "printed_line": line, "occurrence": occurrence,
+                         "localized_source_text": labels[key],
+                         "cell_bounds": [x0, top, x1, bottom],
+                         "decimal_divider_x": divider,
+                         "operator_excluded": operator,
+                         "branch_role": ("high_income_source_amount" if line == "5" and occurrence == 0
+                                         else "taxable_income_result" if line == "5" else None),
+                         "fixed_constants": (["maximum $1,719" if en else "maximum 1 719 $"] if line == "2" else
+                                             ["8% divisor" if en else "diviseur de 8 %"] if line == "5" and occurrence == 0 else [])},
+        })
+    if len(candidates) != 12 or len({field["field_id"] for field in candidates}) != 12:
+        raise ValueError("T2203 AB(S2)MJ page 76 must yield twelve unique amount fields")
+    return candidates
 
 
 def extract_t2203_abs2mj_page76_rules(

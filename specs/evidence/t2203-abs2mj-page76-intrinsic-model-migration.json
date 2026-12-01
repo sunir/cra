@@ -1,0 +1,26 @@
+{
+  "hypothesis": "The AB(S2)MJ page 76 extractor can consume intrinsic words and vector segments with no change to its mapped fields or rules.",
+  "result": "The page 76 extractor now uses PageGeometry. English and French each yield 12 fields and 19 written rules. IDs, descriptions, rules, and input-cell boxes match the previous PyMuPDF implementation exactly; label-anchor boxes drift by at most 0.1513 pt. The bilingual fill/readback test passed 2/2.",
+  "form": "T2203 AB(S2)MJ spouse-transfer schedule, page 76",
+  "backend": "pdfplumber 0.11.11 through PageGeometry",
+  "parity": {
+    "english": {"fields": 12, "rules": 19},
+    "french": {"fields": 12, "rules": 19},
+    "field_ids": "exact",
+    "descriptions": "exact",
+    "written_rules": "exact",
+    "input_cell_bbox_max_drift_points": 0.0,
+    "label_anchor_bbox_max_drift_points": 0.151213
+  },
+  "validation_change": "The title is checked by localized token presence. Seven exact source-instruction strings remain required; the final transfer instruction is checked by all of its localized tokens because line reading order differs across backends.",
+  "verification": {
+    "command": "uv run pytest -q tests/test_t1_t2203_printed_inventory.py::test_t2203_abs2mj_page76_spouse_transfer_roundtrip_bilingually",
+    "passed": 2,
+    "failed": 0,
+    "duration_seconds": 86.71
+  },
+  "scope_limits": [
+    "The independent package readback oracle still uses PyMuPDF.",
+    "PyMuPDF remains in static_layout.py for other extractors."
+  ]
+}
