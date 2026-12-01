@@ -11452,130 +11452,136 @@ def extract_t2203_month_count_candidate(
     """Extract the month count and jurisdiction cells for the Part 3 young-children amount."""
     if language not in {"en", "fr"}:
         raise ValueError("T2203 month-count extraction requires an official language")
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        if len(document) < 5:
-            raise ValueError("T2203 Part 3 page is missing")
-        page = document[4]
-        words = page.get_text("words")
-        phrase = ["Number", "of", "months"] if language == "en" else ["Nombre", "de", "mois"]
-        phrases = []
-        for start, word in enumerate(words):
-            if word[4] == phrase[0] and [item[4] for item in words[start:start + len(phrase)]] == phrase:
-                phrases.append(words[start:start + len(phrase)])
-        codes = [word for word in words if word[4] == "58229" and word[0] > 170]
-        result_codes = [word for word in words if word[4] == "58230" and word[0] > 260]
-        if len(phrases) != 1 or len(codes) != 1 or len(result_codes) != 1:
-            raise ValueError("T2203 Part 3 month-count labels are not unique")
-        phrase_words = phrases[0]
-        code, result_code = codes[0], result_codes[0]
-        if abs((phrase_words[0][1] + phrase_words[-1][3]) / 2 - (code[1] + code[3]) / 2) > 2:
-            raise ValueError("T2203 Part 3 month-count label does not align with line 58229")
-        if abs((code[1] + code[3]) / 2 - (result_code[1] + result_code[3]) / 2) > 2:
-            raise ValueError("T2203 Part 3 month-count and amount lines do not align")
-        lower_rule_y = float(code[3])
-        x0 = float(phrase_words[-1][2]) + 7.0
-        x1 = float(code[0]) - 2.0
-        horizontal_rules = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "l":
-                    start, end = item[1], item[2]
-                    left, right = sorted((float(start.x), float(end.x)))
-                    if (abs(start.y - end.y) < 0.1 and abs(float(start.y) - lower_rule_y) < 0.6
-                            and left <= x0 and right >= x1):
-                        horizontal_rules.append((left, right))
-        if len(horizontal_rules) != 1:
-            raise ValueError("T2203 Part 3 month-count input has no unique printed lower rule")
-        y0 = float(code[1]) - 1.1
-        y1 = lower_rule_y - 0.5
-        if x1 <= x0 or y1 <= y0:
-            raise ValueError("T2203 Part 3 month-count input region is invalid")
+    from .pdf_geometry import read_pdf_geometry
+
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(4,))
+    if not pages:
+        raise ValueError("T2203 Part 3 page is missing")
+    page = pages[0]
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right, word.bbox.bottom, word.text)
+             for word in page.of_kind("word")]
+    phrase = ["Number", "of", "months"] if language == "en" else ["Nombre", "de", "mois"]
+    phrases = []
+    for row in page.word_rows(y_tolerance=2.0):
+        row_words = [(word.bbox.left, word.bbox.top, word.bbox.right, word.bbox.bottom, word.text)
+                     for word in row]
+        for start in range(len(row_words) - len(phrase) + 1):
+            if [item[4] for item in row_words[start:start + len(phrase)]] == phrase:
+                phrases.append(row_words[start:start + len(phrase)])
+    codes = [word for word in words if word[4] == "58229" and word[0] > 170]
+    result_codes = [word for word in words if word[4] == "58230" and word[0] > 260]
+    if len(phrases) != 1 or len(codes) != 1 or len(result_codes) != 1:
+        raise ValueError("T2203 Part 3 month-count labels are not unique")
+    phrase_words = phrases[0]
+    code, result_code = codes[0], result_codes[0]
+    if abs((phrase_words[0][1] + phrase_words[-1][3]) / 2 - (code[1] + code[3]) / 2) > 2:
+        raise ValueError("T2203 Part 3 month-count label does not align with line 58229")
+    if abs((code[1] + code[3]) / 2 - (result_code[1] + result_code[3]) / 2) > 2:
+        raise ValueError("T2203 Part 3 month-count and amount lines do not align")
+    x0 = float(phrase_words[-1][2]) + 7.0
+    x1 = float(code[0]) - 2.0
+    horizontal, _ = page.axis_aligned_segments()
+    possible_rule_ys = sorted({round(y, 2) for y, _, _ in horizontal
+                               if abs(y - float(code[3])) < 3.0})
+
+    def rule_covers_interval(y: float, left: float, right: float) -> bool:
+        intervals = sorted((start, end) for rule_y, start, end in horizontal
+                           if abs(rule_y - y) < 0.1 and end >= left - 0.5 and start <= right + 0.5)
+        cursor = left
+        for start, end in intervals:
+            if start > cursor + 0.8:
+                return False
+            cursor = max(cursor, end)
+        return cursor >= right - 0.5
+
+    lower_rules = [y for y in possible_rule_ys if rule_covers_interval(y, x0, x1)]
+    if len(lower_rules) != 1:
+        raise ValueError("T2203 Part 3 month-count input has no unique printed lower rule")
+    lower_rule_y = lower_rules[0]
+    y0 = float(code[1]) - 1.1
+    y1 = lower_rule_y - 0.5
+    if x1 <= x0 or y1 <= y0:
+        raise ValueError("T2203 Part 3 month-count input region is invalid")
+    part_label = "Part 3" if language == "en" else "Partie 3"
+    line_label = "line" if language == "en" else "ligne"
+    description = (
+        f"{part_label}, {line_label} 58229: "
+        + ("Number of months for the young children amount." if language == "en"
+           else "Nombre de mois pour le montant pour jeunes enfants.")
+    )
+    count_id = f"T2203:{edition_id}:line:58229:0:integer"
+    candidates = [{
+        "field_id": count_id,
+        "identifier_kind": "line", "printed_identifier": "58229", "occurrence": 0,
+        "value_type": "integer", "description": description, "page_index": 4,
+        "bbox": [x0, y0, x1, y1],
+        "label_bbox": [float(phrase_words[0][0]) - 1, float(phrase_words[0][1]) - 1,
+                       float(code[2]) + 1, lower_rule_y + 0.5],
+        "coordinate_space": page.coordinate_space,
+        "extraction_method": "t2203-part3-month-count-v1",
+        "status": "geometry_candidate_review_required",
+        "evidence": {"source_label": " ".join(phrase), "row_code_bbox": list(code[:4]),
+                     "amount_line_code_bbox": list(result_code[:4]),
+                     "lower_rule_y": lower_rule_y, "value_region_x": [x0, x1]},
+    }]
+    jurisdiction_cells = (
+        ("PE", 434.8, 492.5, "Prince Edward Island" if language == "en" else "Île-du-Prince-Édouard"),
+        ("NS", 530.8, 588.5, "Nova Scotia" if language == "en" else "Nouvelle-Écosse"),
+    )
+    plus_words = [word for word in words if word[4] == "+"
+                  and abs(word[1] - code[1]) <= 3.0
+                  and 400 <= word[0] <= 530]
+    if len(plus_words) != 2:
+        raise ValueError("T2203 Part 3 young-children jurisdiction cells are not uniquely marked")
+    cell_candidates = []
+    y0 = float(phrase_words[0][1]) - 1.0
+    y1 = lower_rule_y - 0.5
+    for column, (jurisdiction_code, left, right, jurisdiction) in enumerate(jurisdiction_cells, 2):
+        has_boundary = rule_covers_interval(lower_rule_y, left, right) and any(
+            abs(start - left) < 0.6 and abs(end - right) < 0.6
+            for y, start, end in horizontal if abs(y - lower_rule_y) < 0.1
+        )
+        if not has_boundary:
+            raise ValueError(f"T2203 Part 3 line 58230 {jurisdiction_code} cell has no unique lower rule")
+        plus = [word for word in plus_words if abs((word[0] + word[2]) / 2 - (left - 4.5)) < 3]
+        if len(plus) != 1 or plus[0][0] >= left or plus[0][2] > left + 1.0:
+            raise ValueError(f"T2203 Part 3 line 58230 {jurisdiction_code} cell plus sign is not verified")
+        field_id = f"T2203:{edition_id}:line_column:58230.{column}:0:integer"
+        value_x0 = float(plus[0][2]) + 0.5
         part_label = "Part 3" if language == "en" else "Partie 3"
         line_label = "line" if language == "en" else "ligne"
-        description = (
-            f"{part_label}, {line_label} 58229: "
-            + ("Number of months for the young children amount." if language == "en"
-               else "Nombre de mois pour le montant pour jeunes enfants.")
-        )
-        count_id = f"T2203:{edition_id}:line:58229:0:integer"
-        candidates = [{
-            "field_id": count_id,
-            "identifier_kind": "line", "printed_identifier": "58229", "occurrence": 0,
-            "value_type": "integer", "description": description, "page_index": 4,
-            "bbox": [x0, y0, x1, y1],
+        jurisdiction_label = "Jurisdiction" if language == "en" else "Administration"
+        cell_candidates.append({
+            "field_id": field_id, "identifier_kind": "line_column", "printed_identifier": "58230",
+            "occurrence": 0, "value_type": "integer",
+            "description": f"{part_label}, {line_label} 58230: "
+                + ("Young children amount." if language == "en" else "Montant pour jeunes enfants.")
+                + f" {jurisdiction_label}: {jurisdiction} ({jurisdiction_code}).",
+            "page_index": 4, "bbox": [value_x0, y0, right - 0.5, y1],
             "label_bbox": [float(phrase_words[0][0]) - 1, float(phrase_words[0][1]) - 1,
-                           float(code[2]) + 1, lower_rule_y + 0.5],
-            "coordinate_space": "pymupdf_page_top_left_points",
-            "extraction_method": "t2203-part3-month-count-v1",
+                           float(result_code[2]) + 1, lower_rule_y + 0.5],
+            "coordinate_space": page.coordinate_space,
+            "extraction_method": "t2203-part3-young-children-v1",
             "status": "geometry_candidate_review_required",
-            "evidence": {"source_label": " ".join(phrase), "row_code_bbox": list(code[:4]),
-                         "amount_line_code_bbox": list(result_code[:4]),
-                         "lower_rule_y": lower_rule_y, "value_region_x": [x0, x1]},
-        }]
-        jurisdiction_cells = (
-            ("PE", 434.8, 492.5, "Prince Edward Island" if language == "en" else "Île-du-Prince-Édouard"),
-            ("NS", 530.8, 588.5, "Nova Scotia" if language == "en" else "Nouvelle-Écosse"),
-        )
-        plus_words = [word for word in words if word[4] == "+"
-                      and lower_rule_y - 15 <= word[1] <= lower_rule_y - 10
-                      and 400 <= word[0] <= 530]
-        if len(plus_words) != 2:
-            raise ValueError("T2203 Part 3 young-children jurisdiction cells are not uniquely marked")
-        cell_candidates = []
-        y0 = float(phrase_words[0][1]) - 1.0
-        y1 = lower_rule_y - 0.5
-        for column, (jurisdiction_code, left, right, jurisdiction) in enumerate(jurisdiction_cells, 2):
-            boundary_rules = []
-            for drawing in page.get_drawings():
-                for item in drawing["items"]:
-                    if item[0] == "l":
-                        start, end = item[1], item[2]
-                        rule_left, rule_right = sorted((float(start.x), float(end.x)))
-                        if (abs(start.y - end.y) < 0.1
-                                and abs(float(start.y) - lower_rule_y) < 0.6
-                                and abs(rule_left - left) < 0.6 and abs(rule_right - right) < 0.6):
-                            boundary_rules.append((rule_left, rule_right))
-            if len(boundary_rules) != 1:
-                raise ValueError(f"T2203 Part 3 line 58230 {jurisdiction_code} cell has no unique lower rule")
-            plus = [word for word in plus_words if abs((word[0] + word[2]) / 2 - (left - 4.5)) < 3]
-            if len(plus) != 1 or plus[0][0] >= left or plus[0][2] > left + 1.0:
-                raise ValueError(f"T2203 Part 3 line 58230 {jurisdiction_code} cell plus sign is not verified")
-            field_id = f"T2203:{edition_id}:line_column:58230.{column}:0:integer"
-            value_x0 = float(plus[0][2]) + 0.5
-            part_label = "Part 3" if language == "en" else "Partie 3"
-            line_label = "line" if language == "en" else "ligne"
-            jurisdiction_label = "Jurisdiction" if language == "en" else "Administration"
-            cell_candidates.append({
-                "field_id": field_id, "identifier_kind": "line_column", "printed_identifier": "58230",
-                "occurrence": 0, "value_type": "integer",
-                "description": f"{part_label}, {line_label} 58230: "
-                    + ("Young children amount." if language == "en" else "Montant pour jeunes enfants.")
-                    + f" {jurisdiction_label}: {jurisdiction} ({jurisdiction_code}).",
-                "page_index": 4, "bbox": [value_x0, y0, right - 0.5, y1],
-                "label_bbox": [float(phrase_words[0][0]) - 1, float(phrase_words[0][1]) - 1,
-                               float(result_code[2]) + 1, lower_rule_y + 0.5],
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": "t2203-part3-young-children-v1",
-                "status": "geometry_candidate_review_required",
-                "evidence": {"source_label": " ".join(phrase), "row_code_bbox": list(result_code[:4]),
-                             "jurisdiction_code": jurisdiction_code, "jurisdiction": jurisdiction,
-                             "printed_plus_bbox": list(plus[0][:4]), "lower_rule_y": lower_rule_y,
-                             "cell_rule_x": [left, right], "value_region_x": [value_x0, right - 0.5]},
-            })
-        candidates.extend(cell_candidates)
-        localized_rule = (
-            "Number of months × $100 = 58230" if language == "en"
-            else "Nombre de mois × 100 $ = 58230"
-        )
-        rule = {
-            "rule_id": f"T2203:{edition_id}:part3:young-children-amount",
-            "rule_kind": "calculation", "rule_text": localized_rule,
-            "logic_status": "written_only", "extraction_method": "t2203-part3-young-children-v1",
-            "source_page_index": 4, "input_field_ids": [count_id],
-            "output_field_ids": [candidate["field_id"] for candidate in cell_candidates],
-            "evidence": {"source_text": localized_rule, "row_code_bbox": list(result_code[:4])},
-        }
-        return candidates, [rule]
+            "evidence": {"source_label": " ".join(phrase), "row_code_bbox": list(result_code[:4]),
+                         "jurisdiction_code": jurisdiction_code, "jurisdiction": jurisdiction,
+                         "printed_plus_bbox": list(plus[0][:4]), "lower_rule_y": lower_rule_y,
+                         "cell_rule_x": [left, right], "value_region_x": [value_x0, right - 0.5]},
+        })
+    candidates.extend(cell_candidates)
+    localized_rule = (
+        "Number of months × $100 = 58230" if language == "en"
+        else "Nombre de mois × 100 $ = 58230"
+    )
+    rule = {
+        "rule_id": f"T2203:{edition_id}:part3:young-children-amount",
+        "rule_kind": "calculation", "rule_text": localized_rule,
+        "logic_status": "written_only", "extraction_method": "t2203-part3-young-children-v1",
+        "source_page_index": 4, "input_field_ids": [count_id],
+        "output_field_ids": [candidate["field_id"] for candidate in cell_candidates],
+        "evidence": {"source_text": localized_rule, "row_code_bbox": list(result_code[:4])},
+    }
+    return candidates, [rule]
 
 
 def extract_t2203_pe428_young_children_candidates(

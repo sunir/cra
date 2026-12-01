@@ -1,0 +1,25 @@
+{
+  "experiment": "[P6] Can the T2203 Part 3 month-count extractor move from PyMuPDF to the intrinsic PDF geometry model without reducing quality?",
+  "date": "2026-12-01",
+  "hypothesis": "The young-children month-count and jurisdiction-cell extractor can use backend-neutral words and vector rules while preserving its field IDs, writable regions, and fill/readback behavior.",
+  "method": {
+    "backend_parity": "Compared the English and French candidates and written rules produced by PDFPlumber and PDFium through PageGeometry.",
+    "end_to_end": "Ran the existing English and French T2203 month-count ingest, fill, and readback tests with PdfiumBackend temporarily selected as the default geometry reader."
+  },
+  "result": {
+    "candidate_and_rule_cases": 2,
+    "field_ids": "exact match",
+    "written_rule_ids_text_and_input_output_links": "exact match",
+    "maximum_writable_bbox_drift_points": 0.831,
+    "pdfium_end_to_end_tests_passed": 2,
+    "pdfium_end_to_end_tests_failed": 0,
+    "geometry_and_candidate_tests": "3 passed"
+  },
+  "decision": "Use PageGeometry for this extractor. Deriving the lower-rule position from the vector itself and matching the plus signs against the row marker made the extractor insensitive to backend-specific text-box height while preserving the same writable regions within 0.84 points.",
+  "tradeoff": "Label and cell edges can shift by up to 0.831 points between PDFPlumber and PDFium. Field identity, rule text, and end-to-end behavior remained unchanged.",
+  "scope_limits": [
+    "This migration covers the T2203 Part 3 month-count and two young-children amount cells only.",
+    "Twelve production PyMuPDF open calls remain in static_layout.py; PyMuPDF is still a declared dependency.",
+    "This result does not establish repository-wide Apache-2.0 compliance."
+  ]
+}
