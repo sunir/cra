@@ -1,0 +1,27 @@
+{
+  "hypothesis": "The same T2203 Part 1 form extractor can run against PDFPlumber and PDFium through the intrinsic PageGeometry model without rewriting form-specific logic.",
+  "result": "The extractor produced 28 fields and two rules for both languages through each backend. IDs, descriptions, and rules matched exactly. Cell bounding-box drift was at most 0.000061 pt. Label-anchor boxes differed by up to 1.89 pt because PDFium reports tighter glyph bounds. The bilingual fill/readback test passed 2/2 with the default PDFPlumber backend.",
+  "backends": ["pdfplumber 0.11.11", "pypdfium2 5.15.2"],
+  "forms": {
+    "english": {"fields_per_backend": 28, "rules_per_backend": 2},
+    "french": {"fields_per_backend": 28, "rules_per_backend": 2}
+  },
+  "parity": {
+    "field_ids": "exact",
+    "descriptions": "exact",
+    "written_rules": "exact",
+    "cell_bbox_max_drift_points": 0.000061,
+    "label_anchor_bbox_max_drift_points": 1.89
+  },
+  "tradeoff": "PDFium exposes tighter glyph boxes than PDFPlumber for label anchors; keep source backend provenance when comparing label evidence. Writable input cell geometry is effectively identical on this page.",
+  "fill_readback": {
+    "backend": "pdfplumber default",
+    "result": "2/2 bilingual cases passed",
+    "duration_seconds": 87.79
+  },
+  "scope_limits": [
+    "This comparison covers only T2203 Part 1 page geometry in the 2025 editions.",
+    "PDFium's path adapter currently retains move/line/end-point data; cubic Bézier control points are not represented.",
+    "No write/readback roundtrip was run with PDFium-generated geometry; the existing PDFPlumber-backed bilingual roundtrip passed separately."
+  ]
+}

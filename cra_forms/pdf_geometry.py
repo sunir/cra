@@ -88,6 +88,45 @@ def _primitive_metadata(obj: dict[str, Any], excluded: set[str]) -> tuple[tuple[
     return tuple(sorted(result))
 
 
+def _group_glyph_words(glyphs: list[PageObject], *, x_tolerance: float = 1.5, y_tolerance: float = 5.0) -> list[PageObject]:
+    """Build positioned words from glyph boxes using the model's stable policy."""
+    lines: list[list[PageObject]] = []
+    for glyph in sorted(glyphs, key=lambda item: (item.bbox.top, item.bbox.left, item.source_order)):
+        if not glyph.text:
+            continue
+        line = next((candidate for candidate in lines
+                     if abs(glyph.bbox.bottom - sum(g.bbox.bottom for g in candidate) / len(candidate)) <= y_tolerance), None)
+        if line is None:
+            lines.append([glyph])
+        else:
+            line.append(glyph)
+
+    words: list[PageObject] = []
+    for line in lines:
+        current: list[PageObject] = []
+        for glyph in sorted(line, key=lambda item: (item.bbox.left, item.source_order)):
+            gap = glyph.bbox.left - current[-1].bbox.right if current else 0.0
+            if current and (gap > x_tolerance or (glyph.text or "").isspace()):
+                words.append(_word_from_glyphs(current, len(words)))
+                current = []
+            if glyph.text and not glyph.text.isspace():
+                current.append(glyph)
+        if current:
+            words.append(_word_from_glyphs(current, len(words)))
+    return words
+
+
+def _word_from_glyphs(glyphs: list[PageObject], source_order: int) -> PageObject:
+    return PageObject(
+        kind="word",
+        bbox=Rect(min(g.bbox.left for g in glyphs), min(g.bbox.top for g in glyphs),
+                  max(g.bbox.right for g in glyphs), max(g.bbox.bottom for g in glyphs)),
+        source_order=source_order,
+        text="".join(g.text or "" for g in glyphs),
+        metadata=(("grouping_policy", "glyph-gap-v1"),),
+    )
+
+
 class PdfPlumberBackend:
     """pdfplumber adapter; model objects contain no pdfplumber instances."""
 
@@ -182,6 +221,7 @@ class PdfiumBackend:
                     if tuple(map(float, bbox)) != (0.0, 0.0, width, height):
                         raise ValueError("PDFium geometry adapter currently requires an origin-aligned crop box")
                     objects: list[PageObject] = []
+                    glyphs: list[PageObject] = []
                     page_text = ""
                     text_page = page.get_textpage()
                     try:
@@ -189,15 +229,20 @@ class PdfiumBackend:
                         for source_order in range(text_page.count_chars()):
                             x0, y0, x1, y1 = map(float, text_page.get_charbox(source_order))
                             text = text_page.get_text_range(source_order, 1)
-                            objects.append(PageObject(
+                            glyph = PageObject(
                                 kind="glyph",
                                 bbox=Rect(x0, height - y1, x1, height - y0),
                                 source_order=source_order,
                                 text=text,
                                 metadata=(("backend", self.name),),
-                            ))
+                            )
+                            objects.append(glyph)
+                            glyphs.append(glyph)
                     finally:
                         text_page.close()
+                    # PDFium's glyph boxes omit portions of advance widths,
+                    # so a small backend-normalization allowance is needed.
+                    objects.extend(_group_glyph_words(glyphs, x_tolerance=2.5))
                     for source_order, raw in enumerate(page.get_objects()):
                         if getattr(raw, "type", None) == 1:  # text object already represented by glyphs
                             continue
@@ -205,11 +250,34 @@ class PdfiumBackend:
                         if bounds is None:
                             continue
                         x0, y0, x1, y1 = map(float, bounds)
+                        path = []
+                        if raw.type == 2:
+                            from ctypes import byref, c_float
+                            from pypdfium2 import raw as pdfium_raw
+
+                            matrix = raw.get_matrix()
+                            for segment_index in range(pdfium_raw.FPDFPath_CountSegments(raw.raw)):
+                                segment = pdfium_raw.FPDFPath_GetPathSegment(raw.raw, segment_index)
+                                segment_x, segment_y = c_float(), c_float()
+                                if not pdfium_raw.FPDFPathSegment_GetPoint(
+                                    segment, byref(segment_x), byref(segment_y)
+                                ):
+                                    continue
+                                segment_type = pdfium_raw.FPDFPathSegment_GetType(segment)
+                                command = {2: "m", 0: "l", 1: "c"}.get(segment_type, "?")
+                                # Apply the object's CTM in PDF bottom-left
+                                # coordinates, then normalize to top-left.
+                                pdf_x = matrix.a * segment_x.value + matrix.c * segment_y.value + matrix.e
+                                pdf_y = matrix.b * segment_x.value + matrix.d * segment_y.value + matrix.f
+                                path.append((command, (pdf_x, height - pdf_y)))
+                                if pdfium_raw.FPDFPathSegment_GetClose(segment):
+                                    path.append(("h", ()))
                         objects.append(PageObject(
-                            kind="path",
+                            kind="curve" if raw.type == 2 else "object",
                             bbox=Rect(x0, height - y1, x1, height - y0),
                             source_order=source_order,
-                            metadata=(("backend", self.name), ("pdfium_object_type", int(raw.type))),
+                            metadata=(("backend", self.name), ("pdfium_object_type", int(raw.type)),
+                                      ("path", tuple(path))),
                         ))
                     pages.append(PageGeometry(
                         page_index=page_index, width=width, height=height, rotation=rotation,

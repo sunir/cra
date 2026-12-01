@@ -8,7 +8,7 @@ from io import BytesIO
 from typing import Any
 
 import pdfplumber
-from .pdf_geometry import read_pdf_geometry
+from .pdf_geometry import PdfGeometryBackend, read_pdf_geometry
 
 
 ROWS = (
@@ -3179,11 +3179,12 @@ def _f32(value: float) -> float:
 
 def extract_t2203_part1_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Extract the two allocation columns, requiring all bilingual source cues."""
     if language not in {"en", "fr"}:
         raise ValueError("T2203 Part 1 extraction requires an official language")
-    pages = read_pdf_geometry(pdf_bytes, page_indices=(2,))
+    pages = read_pdf_geometry(pdf_bytes, backend=backend, page_indices=(2,))
     if not pages:
         raise ValueError("T2203 Part 1 page is missing")
     page = pages[0]
@@ -3250,8 +3251,11 @@ def extract_t2203_part1_candidates(
         x0,y0,x1,y1=box
         selected=[w for w in words if w["x0"]>=x0-.2 and w["x1"]<=x1+.2
                   and w["top"]>=y0-.2 and w["bottom"]<=y1+.2]
-        selected.sort(key=lambda w:(w["top"],w["x0"]))
-        return " ".join(w["text"] for w in selected)
+        # Quantize tiny backend font-box differences before ordering words on
+        # one line (for example, a narrow "of" glyph can have a shifted top).
+        selected.sort(key=lambda w:(round(w["top"]),w["x0"]))
+        text = " ".join(w["text"] for w in selected)
+        return re.sub(r"\s+(['’])\s*", r"\1", text)
 
     candidates=[]; headers={}
     for code, region in ROWS:

@@ -31,9 +31,9 @@
   },
   "second_backend": {
     "name": "pypdfium2",
-    "checks": "Generated PDF text and vector path bounds map to the same PageGeometry contract.",
+    "checks": "Generated PDF text, grouped words, and vector path segments map to the same PageGeometry contract; bilingual CRA T2203 Part 1 output is now compared across backends in a separate evidence record.",
     "limits": [
-      "Graphic objects are represented as generic path bounds; line and curve primitives are not separated.",
+      "Graphic paths retain move/line/end-point operations, but cubic Bézier control points are not represented.",
       "Rotated pages and non-origin-aligned crop boxes are rejected pending coordinate-transform parity work."
     ]
   },

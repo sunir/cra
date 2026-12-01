@@ -1,6 +1,9 @@
+from pathlib import Path
+
 from reportlab.pdfgen import canvas
 
 from cra_forms.pdf_geometry import PdfPlumberBackend, PdfiumBackend, Rect, read_pdf_geometry
+from cra_forms.static_layout_pdfplumber import extract_t2203_part1_candidates
 
 
 def _pdf() -> bytes:
@@ -58,5 +61,27 @@ def test_pdfium_adapter_maps_same_page_contract():
     assert "CRA field" in page.text
     assert "CRA field" == "".join(obj.text for obj in page.of_kind("glyph"))
     assert len(page.of_kind("glyph")) == 9
-    assert len(page.of_kind("path")) == 2
+    assert [word.text for word in page.of_kind("word")] == ["CRA", "field"]
+    assert len(page.of_kind("curve")) == 2
+    assert all(curve.values()["path"] for curve in page.of_kind("curve"))
     assert page.of_kind("glyph")[0].bbox.top < 50
+
+
+def test_t2203_part1_pdfium_matches_pdfplumber_intrinsic_model():
+    data_dir = Path(__file__).parents[1] / "data/sources/t1-t2203"
+    for language, edition_file in (("en", "t2203-25e.pdf"), ("fr", "t2203-25f.pdf")):
+        pdf_bytes = (data_dir / edition_file).read_bytes()
+        baseline = extract_t2203_part1_candidates(pdf_bytes, "t2203-2025", language)
+        pdfium = extract_t2203_part1_candidates(
+            pdf_bytes, "t2203-2025", language, backend=PdfiumBackend(),
+        )
+
+        assert len(pdfium[0]) == len(baseline[0]) == 28
+        assert pdfium[1] == baseline[1]
+        for expected, actual in zip(baseline[0], pdfium[0], strict=True):
+            assert actual["field_id"] == expected["field_id"]
+            assert actual["description"] == expected["description"]
+            assert max(abs(a - b) for a, b in zip(expected["bbox"], actual["bbox"], strict=True)) <= 0.001
+            assert max(
+                abs(a - b) for a, b in zip(expected["label_bbox"], actual["label_bbox"], strict=True)
+            ) <= 2.0
