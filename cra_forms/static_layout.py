@@ -13271,216 +13271,229 @@ def extract_t2203_western_additional_inputs(
         "BC": (6, "British Columbia" if language == "en" else "Colombie-Britannique",
                518.75, 588.5, 570.0),
     }
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        if len(document) < 9:
-            raise ValueError("T2203 western Part 3 worksheet page is missing")
-        page = document[8]
-        words = page.get_text("words")
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        rectangles: list[pymupdf.Rect] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "re":
-                    rectangles.append(pymupdf.Rect(item[1]))
-                elif item[0] == "l":
-                    a, b = item[1], item[2]
-                    if abs(a.y - b.y) < 0.1:
-                        horizontal.append((float(a.y), *sorted((float(a.x), float(b.x)))))
-                    elif abs(a.x - b.x) < 0.1:
-                        vertical.append((float(a.x), *sorted((float(a.y), float(b.y)))))
-        candidates: list[dict[str, Any]] = []
-        for code, (expected_label, jurisdictions) in rows.items():
-            anchors = [word for word in words if word[4] == code and word[0] > 250]
-            if len(anchors) != 1:
-                raise ValueError(f"T2203 western input row code {code} is not unique")
-            label_bbox = [float(value) for value in anchors[0][:4]]
-            center_y = (label_bbox[1] + label_bbox[3]) / 2
-            for jurisdiction_code in jurisdictions:
-                column, name, col_left, col_right, divider = columns[jurisdiction_code]
-                cell_left, cell_right = col_left + 12.0, col_right
-                matching = []
-                for y, x0, x1 in horizontal:
-                    if abs(y - center_y) > 18 or x0 > cell_left + 0.5 or x1 < cell_right - 0.5:
-                        continue
-                    spans = [(y0, y1) for x, y0, y1 in vertical
-                             if abs(x - divider) < 0.6 and y0 - 0.6 <= center_y <= y1 + 0.6]
-                    matching.extend(spans)
-                bounds = {(round(top, 2), round(bottom, 2)) for top, bottom in matching}
-                if len(bounds) != 1:
-                    raise ValueError(
-                        f"T2203 western input row {code} has ambiguous bounds for {jurisdiction_code}"
-                    )
-                top, bottom = next(iter(bounds))
-                row_text = " ".join(page.get_textbox(pymupdf.Rect(24, top, 326, bottom)).split())
-                if expected_label.casefold() not in row_text.casefold():
-                    raise ValueError(f"T2203 western input row {code} description is not verified")
-                divider_segments = [(y0, y1) for x, y0, y1 in vertical
-                                    if abs(x - divider) < 0.6 and abs(y0 - top) < 0.6
-                                    and abs(y1 - bottom) < 0.6]
-                if len(divider_segments) != 1 or not any(
-                    abs(y - bottom) < 0.6 and x0 <= cell_left + 0.5 and x1 >= cell_right - 0.5
-                    for y, x0, x1 in horizontal
-                ):
-                    raise ValueError(f"T2203 western input row {code} lacks complete cell boundaries")
-                canonical_code = "ME" if code == "FM" else code
-                field_id = f"T2203:{edition_id}:line_column:{canonical_code}.{column}:0:decimal"
-                candidates.append({
-                    "field_id": field_id, "identifier_kind": "line_column",
-                    "printed_identifier": code, "occurrence": 0, "value_type": "decimal",
-                    "description": (
-                        f"Part 3, line {code}: {row_text}. Jurisdiction: {name} ({jurisdiction_code})."
-                        if language == "en" else
-                        f"Partie 3, ligne {code} : {row_text}. Administration : {name} ({jurisdiction_code})."
-                    ),
-                    "page_index": 8,
-                    "bbox": [cell_left + 0.5, top + 0.5, cell_right - 0.5, bottom - 0.5],
-                    "label_bbox": label_bbox, "coordinate_space": page.coordinate_space,
-                    "extraction_method": "t2203-part3-western-additional-input-v1",
-                    "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                    "evidence": {
-                        "source_row_label": row_text, "source_row_bbox": [24, top, 326, bottom],
-                        "row_code_bbox": label_bbox, "jurisdiction_code": jurisdiction_code,
-                        "jurisdiction": name, "row_top_rule_y": top, "row_bottom_rule_y": bottom,
-                        "cell_border_x": [cell_left, cell_right], "decimal_divider_x": divider,
-                        "source_page_index": 8,
-                    },
-                })
+    from .pdf_geometry import Rect, read_pdf_geometry
 
-        # Line 56120 records the dependant's net income in a separate amount
-        # cell with a printed dollars/cents divider.
-        income_anchors = [word for word in words if word[4] == "56120"
-                          and 170 < word[0] < 210 and 110 < word[1] < 135]
-        if len(income_anchors) != 1:
-            raise ValueError("T2203 western dependant-income identifier is not unique")
-        income_anchor = income_anchors[0]
-        income_center = (income_anchor[1] + income_anchor[3]) / 2
-        income_dividers = [(x, y0, y1) for x, y0, y1 in vertical
-                           if 250 < x < 260 and y0 - 0.6 <= income_center <= y1 + 0.6]
-        income_label = ("Dependant's net income" if language == "en"
-                        else "Revenu net de la personne à charge")
-        if len(income_dividers) != 1:
-            raise ValueError("T2203 western dependant-income amount cell is not uniquely bounded")
-        income_divider, income_top, income_bottom = income_dividers[0]
-        income_bottoms = [y for y, x0, x1 in horizontal
-                          if abs(y - income_bottom) < 0.6
-                          and x0 <= 204.5 and x1 >= 273.0]
-        income_source = " ".join(page.get_textbox(
-            pymupdf.Rect(24, income_top, 274, income_bottom),
-        ).split())
-        if (len(income_bottoms) != 1
-                or income_label.casefold() not in income_source.casefold()):
-            raise ValueError("T2203 western dependant-income amount cell is not uniquely bounded")
-        income_id = f"T2203:{edition_id}:line:56120:0:decimal"
-        candidates.append({
-            "field_id": income_id, "identifier_kind": "line", "printed_identifier": "56120",
-            "occurrence": 0, "value_type": "decimal",
-            "description": (f"Part 3, line 56120: {income_source}." if language == "en"
-                           else f"Partie 3, ligne 56120 : {income_source}."),
-            "page_index": 8, "bbox": [204.45, income_top + 0.5, 273.2, income_bottom - 0.5],
-            "label_bbox": [float(income_anchor[0]) - 150, income_top,
-                           float(income_anchor[2]), income_bottom],
-            "coordinate_space": "pymupdf_page_top_left_points",
-            "extraction_method": "t2203-part3-western-additional-input-v1",
-            "status": "geometry_candidate_review_required", "decimal_divider_x": income_divider,
-            "evidence": {"source_row_label": income_source,
-                         "source_row_bbox": [24.0, income_top, 274.0, income_bottom],
-                         "row_code_bbox": list(income_anchor[:4]), "jurisdiction_code": None,
-                         "cell_border_x": [204.0, 273.5], "decimal_divider_x": income_divider,
-                         "source_page_index": 8},
-        })
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(8,))
+    if not pages:
+        raise ValueError("T2203 western Part 3 worksheet page is missing")
+    page = pages[0]
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right, word.bbox.bottom, word.text)
+             for word in page.of_kind("word")]
+    horizontal, vertical = page.axis_aligned_segments()
+    rectangles = [obj.bbox for obj in page.of_kind("rect")]
+    for top, left, right in horizontal:
+        if not 20 < right - left < 30:
+            continue
+        for bottom, other_left, other_right in horizontal:
+            if not 10 < bottom - top < 15 or abs(left - other_left) > 0.5 or abs(right - other_right) > 0.5:
+                continue
+            vertical_edges = [x for x, y0, y1 in vertical
+                              if abs(y0 - top) < 0.5 and abs(y1 - bottom) < 0.5]
+            if any(abs(x - left) < 0.5 for x in vertical_edges) and any(abs(x - right) < 0.5 for x in vertical_edges):
+                rectangles.append(Rect(left, top, right, bottom))
+    unique_rectangles = {}
+    for rect in rectangles:
+        key = tuple(round(value, 2) for value in (rect.left, rect.top, rect.right, rect.bottom))
+        unique_rectangles.setdefault(key, rect)
+    rectangles = list(unique_rectangles.values())
 
-        # Line 58209 is the only numeric-count input on the page. Its outlined
-        # rectangle sits before the printed multiplication and amount output.
-        count_anchor = [word for word in words if word[4] == "58209" and word[0] < 250]
-        count_rects = [rect for rect in rectangles
-                       if 200 < rect.x0 < 205 and 185 < rect.y0 < 195
-                       and 20 < rect.width < 30 and 10 < rect.height < 15]
-        if len(count_anchor) != 1 or len(count_rects) != 1:
-            raise ValueError("T2203 western child-count input lacks a unique printed label and cell")
-        count_rect = count_rects[0]
-        count_id = f"T2203:{edition_id}:line_column:58209.4:0:integer"
-        count_label = "Number of children" if language == "en" else "Nombre d'enfants"
-        candidates.append({
-            "field_id": count_id, "identifier_kind": "line_column", "printed_identifier": "58209",
-            "occurrence": 0, "value_type": "integer",
-            "description": (f"Part 3, line 58209: {count_label} (SK)." if language == "en"
-                           else f"Partie 3, ligne 58209 : {count_label} (SK)."),
-            "page_index": 8,
-            "bbox": [count_rect.x0 + 0.5, count_rect.y0 + 0.5,
-                     count_rect.x1 - 0.5, count_rect.y1 - 0.5],
-            "label_bbox": [float(value) for value in count_anchor[0][:4]],
-            "coordinate_space": "pymupdf_page_top_left_points",
-            "extraction_method": "t2203-part3-western-additional-input-v1",
-            "status": "geometry_candidate_review_required", "decimal_divider_x": None,
-            "evidence": {"source_row_label": count_label, "source_cell_bbox": list(count_rect),
-                         "jurisdiction_code": "SK", "source_page_index": 8},
-        })
+    def text_in_box(x0: float, y0: float, x1: float, y1: float) -> str:
+        selected = [word for word in page.of_kind("word")
+                    if word.bbox.left < x1 and word.bbox.right > x0
+                    and word.bbox.top < y1 and word.bbox.bottom > y0]
+        text = " ".join(word.text for word in sorted(selected, key=lambda word: word.source_order))
+        return re.sub(r"\b([A-Z]{1,3}\d)\s+(\d[A-Z])\b", r"\1\2", text)
 
-        # The Saskatchewan Schedule 9 line 13 amount is a separate row below
-        # line 58729. English and French use different vertical row spacing.
-        line13_words = [word for word in words if word[4] == "13" and word[0] < 160 and word[1] > 590]
-        if len(line13_words) != 1:
-            raise ValueError("T2203 western Schedule 9 line 13 description is not unique")
-        line13_anchor = line13_words[0]
-        line13_center = (line13_anchor[1] + line13_anchor[3]) / 2
-        s9_divider = [(y0, y1) for x, y0, y1 in vertical
-                      if abs(x - 378.2) < 0.6 and y0 - 0.6 <= line13_center <= y1 + 0.6]
-        if len(s9_divider) != 1:
-            raise ValueError("T2203 western Schedule 9 line 13 amount cell is not uniquely bounded")
-        s9_top, s9_bottom = s9_divider[0]
-        source_rect = pymupdf.Rect(24, s9_top, 326, s9_bottom)
-        localized_text = " ".join(page.get_textbox(source_rect).split())
-        source_row = "line 13 of Schedule 9" if language == "en" else "ligne 13 de l'annexe 9"
-        if source_row.casefold() not in localized_text.casefold():
-            raise ValueError("T2203 western Schedule 9 line 13 description is not verified")
-        pluses = [word for word in words if word[4] == "+" and 326 < word[0] < 340
-                  and s9_top - 0.6 <= (word[1] + word[3]) / 2 <= s9_bottom + 0.6]
-        if len(pluses) != 1:
-            raise ValueError("T2203 western Schedule 9 line 13 amount cell is not uniquely marked")
-        s9_id = f"T2203:{edition_id}:line_column:13.4:0:decimal"
-        candidates.append({
-            "field_id": s9_id, "identifier_kind": "line_column", "printed_identifier": "13",
-            "occurrence": 0, "value_type": "decimal",
-            "description": (f"Part 3, Schedule 9 line 13: {localized_text}. Jurisdiction: Saskatchewan (SK)."
-                           if language == "en" else
-                           f"Partie 3, ligne 13 de l'annexe 9 : {localized_text}. Administration : Saskatchewan (SK)."),
-            "page_index": 8, "bbox": [338.95, s9_top + 0.5, 396.0, s9_bottom - 0.5],
-            "label_bbox": [24.0, s9_top, 326.0, s9_bottom],
-            "coordinate_space": "pymupdf_page_top_left_points",
-            "extraction_method": "t2203-part3-western-additional-input-v1",
-            "status": "geometry_candidate_review_required", "decimal_divider_x": 378.2,
-            "evidence": {"source_row_label": localized_text,
-                         "source_row_bbox": [24.0, s9_top, 326.0, s9_bottom],
-                         "jurisdiction_code": "SK", "row_top_rule_y": s9_top,
-                         "row_bottom_rule_y": s9_bottom, "decimal_divider_x": 378.2,
-                         "source_page_index": 8},
-        })
-        if len(candidates) != 18:
-            raise ValueError("T2203 western additional input extraction did not produce all 18 expected cells")
-        child_count_text = (
-            "Number of children × $7,704 = line 58210" if language == "en"
-            else "Nombre d'enfants × 7 704 $ = ligne 58210"
-        )
-        child_rule = {
-            "rule_id": f"T2203:{edition_id}:part3:western-child-count-amount",
-            "rule_kind": "calculation", "rule_text": child_count_text,
-            "logic_status": "written_only",
-            "extraction_method": "t2203-part3-western-child-count-v1",
-            "source_page_index": 8,
-            "input_field_ids": [count_id],
-            "output_field_ids": [
-                candidate["field_id"] for candidate in candidates
-                if candidate["printed_identifier"] == "58210"
-            ],
-            "evidence": {"source_text": child_count_text,
-                         "input_row_code_bbox": list(count_anchor[0][:4]),
-                         "output_row_code_bbox": next(
-                             candidate["evidence"]["row_code_bbox"] for candidate in candidates
-                             if candidate["printed_identifier"] == "58210"
-                         )},
-        }
-        return candidates, [child_rule]
+    candidates: list[dict[str, Any]] = []
+    for code, (expected_label, jurisdictions) in rows.items():
+        anchors = [word for word in words if word[4] == code and word[0] > 250]
+        if len(anchors) != 1:
+            raise ValueError(f"T2203 western input row code {code} is not unique")
+        label_bbox = [float(value) for value in anchors[0][:4]]
+        center_y = (label_bbox[1] + label_bbox[3]) / 2
+        for jurisdiction_code in jurisdictions:
+            column, name, col_left, col_right, divider = columns[jurisdiction_code]
+            cell_left, cell_right = col_left + 12.0, col_right
+            matching = []
+            for y, x0, x1 in horizontal:
+                if abs(y - center_y) > 18 or x0 > cell_left + 0.5 or x1 < cell_right - 0.5:
+                    continue
+                spans = [(y0, y1) for x, y0, y1 in vertical
+                         if abs(x - divider) < 0.6 and y0 - 0.6 <= center_y <= y1 + 0.6]
+                matching.extend(spans)
+            bounds = {(round(top, 2), round(bottom, 2)) for top, bottom in matching}
+            if len(bounds) != 1:
+                raise ValueError(
+                    f"T2203 western input row {code} has ambiguous bounds for {jurisdiction_code}"
+                )
+            top, bottom = next(iter(bounds))
+            row_text = " ".join(text_in_box(24, top, 326, bottom).split())
+            if expected_label.casefold() not in row_text.casefold():
+                raise ValueError(f"T2203 western input row {code} description is not verified")
+            divider_segments = [(y0, y1) for x, y0, y1 in vertical
+                                if abs(x - divider) < 0.6 and abs(y0 - top) < 0.6
+                                and abs(y1 - bottom) < 0.6]
+            if len(divider_segments) != 1 or not any(
+                abs(y - bottom) < 0.6 and x0 <= cell_left + 0.5 and x1 >= cell_right - 0.5
+                for y, x0, x1 in horizontal
+            ):
+                raise ValueError(f"T2203 western input row {code} lacks complete cell boundaries")
+            canonical_code = "ME" if code == "FM" else code
+            field_id = f"T2203:{edition_id}:line_column:{canonical_code}.{column}:0:decimal"
+            candidates.append({
+                "field_id": field_id, "identifier_kind": "line_column",
+                "printed_identifier": code, "occurrence": 0, "value_type": "decimal",
+                "description": (
+                    f"Part 3, line {code}: {row_text}. Jurisdiction: {name} ({jurisdiction_code})."
+                    if language == "en" else
+                    f"Partie 3, ligne {code} : {row_text}. Administration : {name} ({jurisdiction_code})."
+                ),
+                "page_index": 8,
+                "bbox": [cell_left + 0.5, top + 0.5, cell_right - 0.5, bottom - 0.5],
+                "label_bbox": label_bbox, "coordinate_space": page.coordinate_space,
+                "extraction_method": "t2203-part3-western-additional-input-v1",
+                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+                "evidence": {
+                    "source_row_label": row_text, "source_row_bbox": [24, top, 326, bottom],
+                    "row_code_bbox": label_bbox, "jurisdiction_code": jurisdiction_code,
+                    "jurisdiction": name, "row_top_rule_y": top, "row_bottom_rule_y": bottom,
+                    "cell_border_x": [cell_left, cell_right], "decimal_divider_x": divider,
+                    "source_page_index": 8,
+                },
+            })
+
+    # Line 56120 records the dependant's net income in a separate amount
+    # cell with a printed dollars/cents divider.
+    income_anchors = [word for word in words if word[4] == "56120"
+                      and 170 < word[0] < 210 and 110 < word[1] < 135]
+    if len(income_anchors) != 1:
+        raise ValueError("T2203 western dependant-income identifier is not unique")
+    income_anchor = income_anchors[0]
+    income_center = (income_anchor[1] + income_anchor[3]) / 2
+    income_dividers = [(x, y0, y1) for x, y0, y1 in vertical
+                       if 250 < x < 260 and y0 - 0.6 <= income_center <= y1 + 0.6]
+    income_label = ("Dependant's net income" if language == "en"
+                    else "Revenu net de la personne à charge")
+    if len(income_dividers) != 1:
+        raise ValueError("T2203 western dependant-income amount cell is not uniquely bounded")
+    income_divider, income_top, income_bottom = income_dividers[0]
+    income_bottoms = [y for y, x0, x1 in horizontal
+                      if abs(y - income_bottom) < 0.6
+                      and x0 <= 204.5 and x1 >= 273.0]
+    income_source = text_in_box(24, income_top, 274, income_bottom)
+    if (len(income_bottoms) != 1
+            or income_label.casefold() not in income_source.casefold()):
+        raise ValueError("T2203 western dependant-income amount cell is not uniquely bounded")
+    income_id = f"T2203:{edition_id}:line:56120:0:decimal"
+    candidates.append({
+        "field_id": income_id, "identifier_kind": "line", "printed_identifier": "56120",
+        "occurrence": 0, "value_type": "decimal",
+        "description": (f"Part 3, line 56120: {income_source}." if language == "en"
+                       else f"Partie 3, ligne 56120 : {income_source}."),
+        "page_index": 8, "bbox": [204.45, income_top + 0.5, 273.2, income_bottom - 0.5],
+        "label_bbox": [float(income_anchor[0]) - 150, income_top,
+                       float(income_anchor[2]), income_bottom],
+        "coordinate_space": page.coordinate_space,
+        "extraction_method": "t2203-part3-western-additional-input-v1",
+        "status": "geometry_candidate_review_required", "decimal_divider_x": income_divider,
+        "evidence": {"source_row_label": income_source,
+                     "source_row_bbox": [24.0, income_top, 274.0, income_bottom],
+                     "row_code_bbox": list(income_anchor[:4]), "jurisdiction_code": None,
+                     "cell_border_x": [204.0, 273.5], "decimal_divider_x": income_divider,
+                     "source_page_index": 8},
+    })
+
+    # Line 58209 is the only numeric-count input on the page. Its outlined
+    # rectangle sits before the printed multiplication and amount output.
+    count_anchor = [word for word in words if word[4] == "58209" and word[0] < 250]
+    count_rects = [rect for rect in rectangles
+                   if 200 < rect.left < 205 and 185 < rect.top < 195
+                   and 20 < rect.width < 30 and 10 < rect.height < 15]
+    if len(count_anchor) != 1 or len(count_rects) != 1:
+        raise ValueError("T2203 western child-count input lacks a unique printed label and cell")
+    count_rect = count_rects[0]
+    count_id = f"T2203:{edition_id}:line_column:58209.4:0:integer"
+    count_label = "Number of children" if language == "en" else "Nombre d'enfants"
+    candidates.append({
+        "field_id": count_id, "identifier_kind": "line_column", "printed_identifier": "58209",
+        "occurrence": 0, "value_type": "integer",
+        "description": (f"Part 3, line 58209: {count_label} (SK)." if language == "en"
+                       else f"Partie 3, ligne 58209 : {count_label} (SK)."),
+        "page_index": 8,
+        "bbox": [count_rect.left + 0.5, count_rect.top + 0.5,
+                 count_rect.right - 0.5, count_rect.bottom - 0.5],
+        "label_bbox": [float(value) for value in count_anchor[0][:4]],
+        "coordinate_space": page.coordinate_space,
+        "extraction_method": "t2203-part3-western-additional-input-v1",
+        "status": "geometry_candidate_review_required", "decimal_divider_x": None,
+        "evidence": {"source_row_label": count_label, "source_cell_bbox": [count_rect.left, count_rect.top, count_rect.right, count_rect.bottom],
+                     "jurisdiction_code": "SK", "source_page_index": 8},
+    })
+
+    # The Saskatchewan Schedule 9 line 13 amount is a separate row below
+    # line 58729. English and French use different vertical row spacing.
+    line13_words = [word for word in words if word[4] == "13" and word[0] < 160 and word[1] > 590]
+    if len(line13_words) != 1:
+        raise ValueError("T2203 western Schedule 9 line 13 description is not unique")
+    line13_anchor = line13_words[0]
+    line13_center = (line13_anchor[1] + line13_anchor[3]) / 2
+    s9_divider = [(y0, y1) for x, y0, y1 in vertical
+                  if abs(x - 378.2) < 0.6 and y0 - 0.6 <= line13_center <= y1 + 0.6]
+    if len(s9_divider) != 1:
+        raise ValueError("T2203 western Schedule 9 line 13 amount cell is not uniquely bounded")
+    s9_top, s9_bottom = s9_divider[0]
+    source_rect = (24.0, s9_top, 326.0, s9_bottom)
+    localized_text = " ".join(text_in_box(24, s9_top, 326, s9_bottom).split())
+    source_row = "line 13 of Schedule 9" if language == "en" else "ligne 13 de l'annexe 9"
+    if source_row.casefold() not in localized_text.casefold():
+        raise ValueError("T2203 western Schedule 9 line 13 description is not verified")
+    pluses = [word for word in words if word[4] == "+" and 326 < word[0] < 340
+              and s9_top - 0.6 <= (word[1] + word[3]) / 2 <= s9_bottom + 0.6]
+    if len(pluses) != 1:
+        raise ValueError("T2203 western Schedule 9 line 13 amount cell is not uniquely marked")
+    s9_id = f"T2203:{edition_id}:line_column:13.4:0:decimal"
+    candidates.append({
+        "field_id": s9_id, "identifier_kind": "line_column", "printed_identifier": "13",
+        "occurrence": 0, "value_type": "decimal",
+        "description": (f"Part 3, Schedule 9 line 13: {localized_text}. Jurisdiction: Saskatchewan (SK)."
+                       if language == "en" else
+                       f"Partie 3, ligne 13 de l'annexe 9 : {localized_text}. Administration : Saskatchewan (SK)."),
+        "page_index": 8, "bbox": [338.95, s9_top + 0.5, 396.0, s9_bottom - 0.5],
+        "label_bbox": [24.0, s9_top, 326.0, s9_bottom],
+        "coordinate_space": page.coordinate_space,
+        "extraction_method": "t2203-part3-western-additional-input-v1",
+        "status": "geometry_candidate_review_required", "decimal_divider_x": 378.2,
+        "evidence": {"source_row_label": localized_text,
+                     "source_row_bbox": [24.0, s9_top, 326.0, s9_bottom],
+                     "jurisdiction_code": "SK", "row_top_rule_y": s9_top,
+                     "row_bottom_rule_y": s9_bottom, "decimal_divider_x": 378.2,
+                     "source_page_index": 8},
+    })
+    if len(candidates) != 18:
+        raise ValueError("T2203 western additional input extraction did not produce all 18 expected cells")
+    child_count_text = (
+        "Number of children × $7,704 = line 58210" if language == "en"
+        else "Nombre d'enfants × 7 704 $ = ligne 58210"
+    )
+    child_rule = {
+        "rule_id": f"T2203:{edition_id}:part3:western-child-count-amount",
+        "rule_kind": "calculation", "rule_text": child_count_text,
+        "logic_status": "written_only",
+        "extraction_method": "t2203-part3-western-child-count-v1",
+        "source_page_index": 8,
+        "input_field_ids": [count_id],
+        "output_field_ids": [
+            candidate["field_id"] for candidate in candidates
+            if candidate["printed_identifier"] == "58210"
+        ],
+        "evidence": {"source_text": child_count_text,
+                     "input_row_code_bbox": list(count_anchor[0][:4]),
+                     "output_row_code_bbox": next(
+                         candidate["evidence"]["row_code_bbox"] for candidate in candidates
+                         if candidate["printed_identifier"] == "58210"
+                     )},
+    }
+    return candidates, [child_rule]
 
 
 def extract_t2203_western_subtotals(

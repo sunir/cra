@@ -1,0 +1,15 @@
+{
+  "experiment": "[P6] T2203 western additional inputs on the intrinsic geometry interface",
+  "hypothesis": "Migrating the western worksheet inputs from PyMuPDF pages to the shared geometry model preserves bilingual fields and works with PDFium.",
+  "result": {
+    "languages": ["en", "fr"],
+    "fields_per_language_per_backend": 18,
+    "field_ids_identical": true,
+    "descriptions_identical": true,
+    "writable_bbox_max_delta_points": 0.000042,
+    "label_bbox_max_delta_points": 1.891,
+    "targeted_tests": "3 passed"
+  },
+  "tradeoff": "No meaningful mapping or box drift observed. Vector rectangles are reconstructed from intrinsic horizontal and vertical path segments because PDFium exposes the printed count box as line geometry rather than a rectangle object. Text follows backend source order, with a targeted normalization for split TL11A/TL11C identifiers.",
+  "test_command": "uv run pytest -q tests/test_pdf_geometry.py::test_pdfium_preserves_recent_t2203_field_maps tests/test_t1_t2203_printed_inventory.py::test_t2203_western_remaining_inputs_roundtrip_bilingually"
+}
