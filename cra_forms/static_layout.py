@@ -8569,80 +8569,84 @@ def extract_t2203_nus2mj_page101_candidates(
     if language not in {"en","fr"}:
         raise ValueError("T2203 NU(S2)MJ page 101 requires en or fr")
     en=language=="en"
-    with pymupdf.open(stream=pdf_bytes,filetype="pdf") as document:
-        if len(document)<=100: raise ValueError("T2203 NU(S2)MJ page 101 is missing")
-        page=document[100]; text=" ".join(page.get_text("text").split())
-        title="Schedule NU(S2)MJ" if en else "Annexe NU(S2)MJ"
-        threshold="$54,707" if en else "54 707 $"
-        if title not in text or threshold not in text or ("Protected B" if en else "Protégé B") not in text:
-            raise ValueError("T2203 NU(S2)MJ localized heading or threshold is missing")
-        labels=(
-            {"1":"line 58230","2":"line 58080","3":"line 58360","4":"line 58440",
-             "5":"territorial amount designated to you from their forms T2202, TL11A or TL11C",
-             "6":"Add lines 1 to 5","7":"Spouse's or common-law partner's taxable income",
-             "8":"line 58040","9":"line 24 of their Form NU428","10":"line 58560",
-             "11":"Add lines 8 to 10","12":"Line 7 minus line 11","13":"Line 6 minus line 12"}
-            if en else
-            {"1":"ligne 58230","2":"ligne 58080","3":"ligne 58360","4":"ligne 58440",
-             "5":"montant territorial qui vous est désigné selon ses formulaires T2202, TL11A ou TL11C",
-             "6":"Additionnez les lignes 1 à 5","7":"Revenu imposable de votre époux ou conjoint de fait",
-             "8":"ligne 58040","9":"ligne 24 de son formulaire NU428","10":"ligne 58560",
-             "11":"Additionnez les lignes 8 à 10","12":"Ligne 7 moins ligne 11","13":"Ligne 6 moins ligne 12"})
-        if any(s.casefold() not in text.casefold() for s in labels.values()):
-            raise ValueError("T2203 NU(S2)MJ localized line descriptions do not match")
-        specs=[
-            ("1",488.75,570.3,552.,216.,240.,213.,237.,576.,231.,228.,False),
-            ("2",488.75,570.3,552.,240.,264.,237.,261.,576.,255.,252.,True),
-            ("3",488.75,570.3,552.,264.,288.,261.,285.,576.,279.,276.,True),
-            ("4",488.75,570.3,552.,288.,312.,285.,309.,576.,303.,300.,True),
-            ("5",488.75,570.3,552.,312.,357.,309.,354.,576.,348.,345.,True),
-            ("6",488.75,570.3,552.,357.,369.,354.,366.,576.,360.,357.,True),
-            ("7-source",230.8,312.3,294.,411.,423.,408.,420.,None,413.,410.,False),
-            ("7",389.8,471.3,453.,399.,423.,408.,420.,477.,414.,411.,False),
-            ("8",290.8,372.3,354.,429.,441.,426.,438.,378.,432.,429.,False),
-            ("9",290.8,372.3,354.,441.,453.,438.,450.,378.,444.,441.,True),
-            ("10",290.8,372.3,354.,453.,465.,450.,462.,378.,456.,453.,True),
-            ("11",401.8,471.3,453.,465.,477.,462.,474.,477.,468.,465.,True),
-            ("12",500.8,570.3,552.,489.,501.,486.,498.,576.,492.,489.,True),
-            ("13",488.75,570.3,552.,501.,534.,498.,531.,576.,525.,522.,True),
-        ]
-        horizontal=[]; vertical=[]
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0]!="l": continue
-                a,b=item[1:3]
-                if abs(a.y-b.y)<.1: horizontal.append((float(a.y),*sorted((float(a.x),float(b.x)))))
-                elif abs(a.x-b.x)<.1: vertical.append((float(a.x),*sorted((float(a.y),float(b.y)))))
-        words=page.get_text("words"); out=[]
-        for line,left,right,divider,en_top,en_bottom,fr_top,fr_bottom,marker_x,en_my,fr_my,after_op in specs:
-            top,bottom,marker_y=(en_top,en_bottom,en_my) if en else (fr_top,fr_bottom,fr_my)
-            x0=left+(12. if after_op else 0.)
-            if line=="13": x0=500.75
-            printed=line.removesuffix("-source")
-            marks=([w for w in words if w[4]==("Amount" if en else "Montant") and abs(w[1]-marker_y)<1.2]
-                   if marker_x is None else
-                   [w for w in words if w[4]==printed and abs(w[0]-marker_x)<1.2 and abs(w[1]-marker_y)<1.2])
-            covered=x0
-            for a,b in sorted((a,b) for y,a,b in horizontal if abs(y-bottom)<.25 and b>=x0-.7 and a<=right+.7):
-                if a>covered+.8: break
-                covered=max(covered,b)
-            divider_ok=any(abs(x-divider)<.25 and y0<=top+.8 and y1>=bottom-.2 for x,y0,y1 in vertical)
-            if len(marks)!=1 or covered<right-.7 or not divider_ok:
-                raise ValueError(f"T2203 NU(S2)MJ line {line} cell geometry is incomplete")
-            field_id=(f"T2203:{edition_id}:nus2mj:source:nu428-line8:0:decimal" if line=="7-source" else
-                      f"T2203:{edition_id}:nus2mj:line:{line}:0:decimal")
-            label=labels.get(line,"Amount from line 8 of their Form NU428" if en else "Montant de la ligne 8 de son formulaire NU428")
-            out.append({"field_id":field_id,"identifier_kind":"source_amount" if line=="7-source" else "line",
-                "printed_identifier":line,"occurrence":0,"section_id":"NU(S2)MJ-spouse-transfer","value_type":"decimal",
-                "description":f"NU(S2)MJ {label}.","page_index":100,"bbox":[x0+.5,top+.5,right-.5,bottom-.5],
-                "label_bbox":list(map(float,marks[0][:4])),"coordinate_space":"pymupdf_page_top_left_points",
-                "extraction_method":"t2203-nus2mj-page101-v1","status":"geometry_candidate_review_required",
-                "decimal_divider_x":divider,"evidence":{"localized_source_text":label,"printed_line":line,
-                    "cell_x":[x0,right],"cell_y":[top,bottom],"decimal_divider_x":divider,
-                    "runtime_anchor_text":("Amount" if en else "Montant") if marker_x is None else None,
-                    "printed_operators_excluded":True}})
-        if len(out)!=14: raise ValueError(f"T2203 NU(S2)MJ expected 14 value cells, found {len(out)}")
-        return out
+    from .pdf_geometry import read_pdf_geometry
+
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(100,))
+    if not pages:
+        raise ValueError("T2203 NU(S2)MJ page 101 is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    title = "Schedule NU(S2)MJ" if en else "Annexe NU(S2)MJ"
+    threshold = "$54,707" if en else "54 707 $"
+    text_tokens = set(re.findall(r"[^\W_]+", text.casefold()))
+    required_heading_tokens = (title, threshold, "Protected" if en else "Protégé")
+    if any(not set(re.findall(r"[^\W_]+", value.casefold())) <= text_tokens
+           for value in required_heading_tokens):
+        raise ValueError("T2203 NU(S2)MJ localized heading or threshold is missing")
+    labels=(
+        {"1":"line 58230","2":"line 58080","3":"line 58360","4":"line 58440",
+         "5":"territorial amount designated to you from their forms T2202, TL11A or TL11C",
+         "6":"Add lines 1 to 5","7":"Spouse's or common-law partner's taxable income",
+         "8":"line 58040","9":"line 24 of their Form NU428","10":"line 58560",
+         "11":"Add lines 8 to 10","12":"Line 7 minus line 11","13":"Line 6 minus line 12"}
+        if en else
+        {"1":"ligne 58230","2":"ligne 58080","3":"ligne 58360","4":"ligne 58440",
+         "5":"montant territorial qui vous est désigné selon ses formulaires T2202, TL11A ou TL11C",
+         "6":"Additionnez les lignes 1 à 5","7":"Revenu imposable de votre époux ou conjoint de fait",
+         "8":"ligne 58040","9":"ligne 24 de son formulaire NU428","10":"ligne 58560",
+         "11":"Additionnez les lignes 8 à 10","12":"Ligne 7 moins ligne 11","13":"Ligne 6 moins ligne 12"})
+    if any(not set(re.findall(r"[^\W_]+", value.casefold())) <= text_tokens
+           for value in labels.values()):
+        raise ValueError("T2203 NU(S2)MJ localized line descriptions do not match")
+    specs=[
+        ("1",488.75,570.3,552.,216.,240.,213.,237.,576.,231.,228.,False),
+        ("2",488.75,570.3,552.,240.,264.,237.,261.,576.,255.,252.,True),
+        ("3",488.75,570.3,552.,264.,288.,261.,285.,576.,279.,276.,True),
+        ("4",488.75,570.3,552.,288.,312.,285.,309.,576.,303.,300.,True),
+        ("5",488.75,570.3,552.,312.,357.,309.,354.,576.,348.,345.,True),
+        ("6",488.75,570.3,552.,357.,369.,354.,366.,576.,360.,357.,True),
+        ("7-source",230.8,312.3,294.,411.,423.,408.,420.,None,413.,410.,False),
+        ("7",389.8,471.3,453.,399.,423.,408.,420.,477.,414.,411.,False),
+        ("8",290.8,372.3,354.,429.,441.,426.,438.,378.,432.,429.,False),
+        ("9",290.8,372.3,354.,441.,453.,438.,450.,378.,444.,441.,True),
+        ("10",290.8,372.3,354.,453.,465.,450.,462.,378.,456.,453.,True),
+        ("11",401.8,471.3,453.,465.,477.,462.,474.,477.,468.,465.,True),
+        ("12",500.8,570.3,552.,489.,501.,486.,498.,576.,492.,489.,True),
+        ("13",488.75,570.3,552.,501.,534.,498.,531.,576.,525.,522.,True),
+    ]
+    horizontal, vertical = page.axis_aligned_segments()
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right,
+              word.bbox.bottom, word.text) for word in page.of_kind("word")]
+    out=[]
+    for line,left,right,divider,en_top,en_bottom,fr_top,fr_bottom,marker_x,en_my,fr_my,after_op in specs:
+        top,bottom,marker_y=(en_top,en_bottom,en_my) if en else (fr_top,fr_bottom,fr_my)
+        x0=left+(12. if after_op else 0.)
+        if line=="13": x0=500.75
+        printed=line.removesuffix("-source")
+        marks=([w for w in words if w[4]==("Amount" if en else "Montant") and abs(w[1]-marker_y)<1.2]
+               if marker_x is None else
+               [w for w in words if w[4]==printed and abs(w[0]-marker_x)<1.2 and abs(w[1]-marker_y)<1.2])
+        covered=x0
+        for a,b in sorted((a,b) for y,a,b in horizontal if abs(y-bottom)<.25 and b>=x0-.7 and a<=right+.7):
+            if a>covered+.8: break
+            covered=max(covered,b)
+        divider_ok=any(abs(x-divider)<.25 and y0<=top+.8 and y1>=bottom-.2 for x,y0,y1 in vertical)
+        if len(marks)!=1 or covered<right-.7 or not divider_ok:
+            raise ValueError(f"T2203 NU(S2)MJ line {line} cell geometry is incomplete")
+        field_id=(f"T2203:{edition_id}:nus2mj:source:nu428-line8:0:decimal" if line=="7-source" else
+                  f"T2203:{edition_id}:nus2mj:line:{line}:0:decimal")
+        label=labels.get(line,"Amount from line 8 of their Form NU428" if en else "Montant de la ligne 8 de son formulaire NU428")
+        out.append({"field_id":field_id,"identifier_kind":"source_amount" if line=="7-source" else "line",
+            "printed_identifier":line,"occurrence":0,"section_id":"NU(S2)MJ-spouse-transfer","value_type":"decimal",
+            "description":f"NU(S2)MJ {label}.","page_index":100,"bbox":[x0+.5,top+.5,right-.5,bottom-.5],
+            "label_bbox":list(map(float,marks[0][:4])),"coordinate_space":page.coordinate_space,
+            "extraction_method":"t2203-nus2mj-page101-v1","status":"geometry_candidate_review_required",
+            "decimal_divider_x":divider,"evidence":{"localized_source_text":label,"printed_line":line,
+                "cell_x":[x0,right],"cell_y":[top,bottom],"decimal_divider_x":divider,
+                "runtime_anchor_text":("Amount" if en else "Montant") if marker_x is None else None,
+                "printed_operators_excluded":True}})
+    if len(out)!=14: raise ValueError(f"T2203 NU(S2)MJ expected 14 value cells, found {len(out)}")
+    return out
 
 
 def extract_t2203_nus2mj_page101_rules(

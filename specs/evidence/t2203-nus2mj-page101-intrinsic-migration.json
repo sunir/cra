@@ -1,0 +1,15 @@
+{
+  "experiment": "[P6] Does intrinsic page geometry preserve T2203 NU(S2)MJ page 101 mappings?",
+  "date": "2026-12-01",
+  "form": "T2203-2025-printed",
+  "page_index": 100,
+  "measurement": {
+    "english": {"fields": 14, "IDs_and_writable_bboxes_equal_to_PyMuPDF": true, "maximum_label_bbox_drift_points": 0.151, "end_to_end_fill_readback": "pass"},
+    "french": {"fields": 14, "IDs_and_writable_bboxes_equal_to_PyMuPDF": true, "maximum_label_bbox_drift_points": 0.151, "end_to_end_fill_readback": "pass"},
+    "static_layout_PyMuPDF_open_calls_after_migration": 22
+  },
+  "method": "Migrated localized text, words, and line geometry to PageGeometry; retained the source amount for the line-7 taxable-income calculation and the Part 3 transfer mapping; compared all field IDs and writable boxes with the committed extractor; ran focused bilingual end-to-end fill/readback tests.",
+  "result": "All 14 field IDs and writable boxes match in English and French. Label bbox drift is at most 0.151 points. Both bilingual round trips pass.",
+  "decision": "Use intrinsic geometry for the Nunavut spouse-transfer page without changing its source field or destination mapping.",
+  "scope_limit": "This verifies one T2203 page only and does not establish repository-wide Apache-2.0 compliance."
+}

@@ -3032,6 +3032,7 @@ def test_t2203_nus2mj_page101_spouse_transfer_roundtrip(tmp_path, language, suff
         "1", "2", "3", "4", "5", "6", "7-source", "7", "8", "9", "10", "11", "12", "13",
     }
     assert all(field["page_index"] == 100 and field["value_type"] == "decimal"
+               and field["coordinate_space"] == "page_top_left_points"
                and field["decimal_divider_x"] is not None for field in fields)
     assert all(rule["logic_status"] == "written_only" and rule["rule_text"] in source for rule in rules)
     line7 = next(rule for rule in rules if rule["rule_id"].endswith(":line7-calculation"))
