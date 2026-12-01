@@ -1,0 +1,18 @@
+{
+  "experiment": "[P6] T2203 NL428MJ tax-table extraction through intrinsic geometry preserves parity",
+  "inputs": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "backends": ["pdfplumber", "pdfium"],
+  "result": {
+    "languages": 2,
+    "fields_per_language": 32,
+    "field_ids_descriptions_value_types_equal": true,
+    "writable_bbox_max_delta_points": 0,
+    "label_bbox_max_delta_points": 1.863006592,
+    "tests": "tests/test_pdf_backend_facade.py and NL428MJ localized source regression tests",
+    "tests_result": "6 passed"
+  },
+  "tradeoff": "All writable cell bounds are identical. Label glyph bounds vary by at most 1.864 pt across backends."
+}

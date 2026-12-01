@@ -219,9 +219,12 @@ def extract_t2203_nl428_first_page_rules(
 
 def extract_t2203_nl428_tax_table_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
-    """Use PDFPlumber for the NL428MJ progressive-tax table cells."""
-    return _extract_t2203_nl428_table_pdfplumber(pdf_bytes, edition_id, language)
+    """Extract NL428MJ tax-table cells through the intrinsic geometry backend."""
+    return _extract_t2203_nl428_table_pdfplumber(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 
 def extract_t2203_nl428_tax_table_rules(

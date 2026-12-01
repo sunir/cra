@@ -3335,79 +3335,76 @@ def extract_t2203_nl428_first_page_candidates(
 
 def extract_t2203_nl428_tax_table_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Extract NL428MJ's 32 progressive-tax amount cells."""
     if language not in {"en", "fr"}:
         raise ValueError("T2203 NL428MJ extraction requires an official language")
-    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
-        page=document.pages[13]
-        words_raw=page.extract_words(x_tolerance=1.5,y_tolerance=3)
-        text=" ".join(w["text"] for w in words_raw)
-        title="Part 4 – Newfoundland and Labrador Tax" if language=="en" else "Partie 4 – Impôt de Terre-Neuve-et-Labrador"
-        if title not in text or "NL428MJ" not in text:raise ValueError("T2203 NL428MJ tax table heading is missing")
-        headers=(
-            ("Line 1 is $44,192 or less","Line 1 is more than $44,192 but not more than $88,382","Line 1 is more than $88,382 but not more than $157,792","Line 1 is more than $157,792 but not more than $220,910","Line 1 is more than $220,910 but not more than $282,214","Line 1 is more than $282,214 but not more than $564,429","Line 1 is more than $564,429 but not more than $1,128,858","Line 1 is more than $1,128,858") if language=="en" else
-            ("La ligne 1 est de 44 192 $ ou moins","La ligne 1 est plus de 44 192 $ mais pas plus que 88 382 $","La ligne 1 est plus de 88 382 $ mais pas plus que 157 792 $","La ligne 1 est plus de 157 792 $ mais pas plus que 220 910 $","La ligne 1 est plus de 220 910 $ mais pas plus que 282 214 $","La ligne 1 est plus de 282 214 $ mais pas plus que 564 429 $","La ligne 1 est plus de 564 429 $ mais pas plus que 1 128 858 $","La ligne 1 est plus de 1 128 858 $"))
-        heading_cues=("Line 1 is more than","but not","more than") if language=="en" else ("La ligne 1 est plus de","mais pas","plus que")
-        if not all(cue.casefold() in text.casefold() for cue in heading_cues):
-            raise ValueError("T2203 NL428MJ localized bracket-heading cues do not match")
-        all_digits="".join(re.findall(r"\d",text))
-        for header in headers:
-            for amount in re.findall(r"\d[\d, ]*",header):
-                digits="".join(re.findall(r"\d",amount))
-                if digits and digits not in all_digits:
-                    raise ValueError("T2203 NL428MJ printed bracket threshold is missing")
-        descriptions={"2":"Amount from line 1" if language=="en" else "Montant de la ligne 1",
-            "4":"Line 2 minus line 3 (cannot be negative)" if language=="en" else "Ligne 2 moins ligne 3 (ne peut pas être négatif)",
-            "6":"Line 4 multiplied by the percentage from line 5" if language=="en" else "Ligne 4 multipliée par le pourcentage de la ligne 5",
-            "8":"Line 6 plus line 7" if language=="en" else "Ligne 6 plus ligne 7",
-            "9":"Amount from line 1" if language=="en" else "Montant de la ligne 1",
-            "11":"Line 9 minus line 10 (cannot be negative)" if language=="en" else "Ligne 9 moins ligne 10 (ne peut pas être négatif)",
-            "13":"Line 11 multiplied by the percentage from line 12" if language=="en" else "Ligne 11 multipliée par le pourcentage de la ligne 12",
-            "15":"Line 13 plus line 14" if language=="en" else "Ligne 13 plus ligne 14"}
-        columns=((218.75,300.51,282.),(308.75,390.51,372.),(398.75,480.51,462.),(488.75,570.51,552.))
-        rows=(("2",168.,180.),("4",198.,210.),("6",228.,240.),("8",258.,282.),("9",348.,360.),("11",378.,390.),("13",408.,420.),("15",438.,462.))
-        shift=3. if language=="fr" else 0.
-        words=[{**w,"x0":_f32(w["x0"]),"x1":_f32(w["x1"]),"top":_f32(w["top"]),"bottom":_f32(w["bottom"])} for w in words_raw]
-        horizontal=[];vertical=[]
-        def segment(a,b):
-            x0,y0=map(_f32,a);x1,y1=map(_f32,b)
-            if abs(y0-y1)<.1:horizontal.append((y0,min(x0,x1),max(x0,x1)))
-            elif abs(x0-x1)<.1:vertical.append((x0,min(y0,y1),max(y0,y1)))
-        for item in page.lines:segment((item["x0"],item["top"]),(item["x1"],item["bottom"]))
-        for item in page.rects:
-            x0,y0,x1,y1=(item[k] for k in ("x0","top","x1","bottom"))
-            for a,b in (((x0,y0),(x1,y0)),((x1,y0),(x1,y1)),((x1,y1),(x0,y1)),((x0,y1),(x0,y0))):segment(a,b)
-        for item in page.curves:
-            path=item.get("path",[]);pts=[p[1] for p in path if p[0] in {"m","l"}]
-            for a,b in zip(pts,pts[1:]):segment(a,b)
-            if pts and any(p[0]=="h" for p in path):segment(pts[-1],pts[0])
-        candidates=[]
-        for line_id,base_top,base_bottom in rows:
-            expected=base_top+(14.96 if line_id in {"8","15"} else 2.96)+shift
-            markers=[w for w in words if w["text"]==line_id and w["x0"]>570 and abs(w["top"]-expected)<.7]
-            if len(markers)!=1:raise ValueError(f"NL428MJ tax-table line {line_id} marker is not unique")
-            marker=markers[0]
-            for occurrence,(x0,x1,divider) in enumerate(columns):
-                vx0=x0+(12. if line_id not in {"2","9"} else 0.)
-                top=base_top+shift;bottom=base_bottom+shift
-                segments=sorted((left,right) for y,left,right in horizontal if abs(y-bottom)<.2 and right>=vx0-.7 and left<=x1+.7)
-                covered=vx0
-                for left,right in segments:
-                    if left>covered+.8:break
-                    covered=max(covered,right)
-                if covered<x1-.7 or not any(abs(x-divider)<.2 and y0-.2<=top and y1+.2>=bottom for x,y0,y1 in vertical):
-                    raise ValueError(f"NL428MJ line {line_id} column {occurrence} cell geometry is incomplete")
-                header=headers[occurrence+(4 if line_id in {"9","11","13","15"} else 0)]
-                field_id=f"T2203:{edition_id}:nl428mj:line:{line_id}:{occurrence}:decimal"
-                candidates.append({"field_id":field_id,"identifier_kind":"line","printed_identifier":line_id,"occurrence":occurrence,"value_type":"decimal",
-                    "description":f"{descriptions[line_id]}; {header}.","page_index":13,"bbox":[vx0+.5,top+.5,x1-.5,bottom-.5],
-                    "label_bbox":[marker["x0"],marker["top"],marker["x1"],marker["bottom"]],"coordinate_space":"pymupdf_page_top_left_points",
-                    "extraction_method":"t2203-nl428mj-tax-table-v1","status":"geometry_candidate_review_required","decimal_divider_x":divider,
-                    "evidence":{"localized_line_marker":line_id,"cell_rule_y":bottom,"cell_x":[vx0,x1],"decimal_divider_x":divider,
-                    "bracket_column":occurrence+1,"bracket_header":header,"localized_row_description":descriptions[line_id]}})
-        if len(candidates)!=32:raise ValueError("NL428MJ tax table must yield 32 writable cells")
-        return candidates
+    pages = read_pdf_geometry(pdf_bytes, backend=backend, page_indices=(13,))
+    if not pages:
+        raise ValueError("T2203 NL428MJ tax table page is missing")
+    page = pages[0]
+    words_raw = [
+        {"text": word.text or "", "x0": word.bbox.left, "top": word.bbox.top,
+         "x1": word.bbox.right, "bottom": word.bbox.bottom}
+        for word in sorted(page.of_kind("word"), key=lambda item: item.source_order)
+    ]
+    text = re.sub(r"\s+([.,;:])", r"\1", " ".join(w["text"] for w in words_raw))
+    title="Part 4 – Newfoundland and Labrador Tax" if language=="en" else "Partie 4 – Impôt de Terre-Neuve-et-Labrador"
+    if title not in text or "NL428MJ" not in text:raise ValueError("T2203 NL428MJ tax table heading is missing")
+    headers=(
+        ("Line 1 is $44,192 or less","Line 1 is more than $44,192 but not more than $88,382","Line 1 is more than $88,382 but not more than $157,792","Line 1 is more than $157,792 but not more than $220,910","Line 1 is more than $220,910 but not more than $282,214","Line 1 is more than $282,214 but not more than $564,429","Line 1 is more than $564,429 but not more than $1,128,858","Line 1 is more than $1,128,858") if language=="en" else
+        ("La ligne 1 est de 44 192 $ ou moins","La ligne 1 est plus de 44 192 $ mais pas plus que 88 382 $","La ligne 1 est plus de 88 382 $ mais pas plus que 157 792 $","La ligne 1 est plus de 157 792 $ mais pas plus que 220 910 $","La ligne 1 est plus de 220 910 $ mais pas plus que 282 214 $","La ligne 1 est plus de 282 214 $ mais pas plus que 564 429 $","La ligne 1 est plus de 564 429 $ mais pas plus que 1 128 858 $","La ligne 1 est plus de 1 128 858 $"))
+    heading_cues=("Line 1 is more than","but not","more than") if language=="en" else ("La ligne 1 est plus de","mais pas","plus que")
+    if not all(cue.casefold() in text.casefold() for cue in heading_cues):
+        raise ValueError("T2203 NL428MJ localized bracket-heading cues do not match")
+    all_digits="".join(re.findall(r"\d",text))
+    for header in headers:
+        for amount in re.findall(r"\d[\d, ]*",header):
+            digits="".join(re.findall(r"\d",amount))
+            if digits and digits not in all_digits:
+                raise ValueError("T2203 NL428MJ printed bracket threshold is missing")
+    descriptions={"2":"Amount from line 1" if language=="en" else "Montant de la ligne 1",
+        "4":"Line 2 minus line 3 (cannot be negative)" if language=="en" else "Ligne 2 moins ligne 3 (ne peut pas être négatif)",
+        "6":"Line 4 multiplied by the percentage from line 5" if language=="en" else "Ligne 4 multipliée par le pourcentage de la ligne 5",
+        "8":"Line 6 plus line 7" if language=="en" else "Ligne 6 plus ligne 7",
+        "9":"Amount from line 1" if language=="en" else "Montant de la ligne 1",
+        "11":"Line 9 minus line 10 (cannot be negative)" if language=="en" else "Ligne 9 moins ligne 10 (ne peut pas être négatif)",
+        "13":"Line 11 multiplied by the percentage from line 12" if language=="en" else "Ligne 11 multipliée par le pourcentage de la ligne 12",
+        "15":"Line 13 plus line 14" if language=="en" else "Ligne 13 plus ligne 14"}
+    columns=((218.75,300.51,282.),(308.75,390.51,372.),(398.75,480.51,462.),(488.75,570.51,552.))
+    rows=(("2",168.,180.),("4",198.,210.),("6",228.,240.),("8",258.,282.),("9",348.,360.),("11",378.,390.),("13",408.,420.),("15",438.,462.))
+    shift=3. if language=="fr" else 0.
+    words=[{**w,"x0":_f32(w["x0"]),"x1":_f32(w["x1"]),"top":_f32(w["top"]),"bottom":_f32(w["bottom"])} for w in words_raw]
+    raw_horizontal, raw_vertical = page.axis_aligned_segments()
+    horizontal = [(_f32(y), _f32(x0), _f32(x1)) for y, x0, x1 in raw_horizontal]
+    vertical = [(_f32(x), _f32(y0), _f32(y1)) for x, y0, y1 in raw_vertical]
+    candidates=[]
+    for line_id,base_top,base_bottom in rows:
+        expected=base_top+(14.96 if line_id in {"8","15"} else 2.96)+shift
+        markers=[w for w in words if w["text"]==line_id and w["x0"]>570 and abs(w["top"]-expected)<.7]
+        if len(markers)!=1:raise ValueError(f"NL428MJ tax-table line {line_id} marker is not unique")
+        marker=markers[0]
+        for occurrence,(x0,x1,divider) in enumerate(columns):
+            vx0=x0+(12. if line_id not in {"2","9"} else 0.)
+            top=base_top+shift;bottom=base_bottom+shift
+            segments=sorted((left,right) for y,left,right in horizontal if abs(y-bottom)<.2 and right>=vx0-.7 and left<=x1+.7)
+            covered=vx0
+            for left,right in segments:
+                if left>covered+.8:break
+                covered=max(covered,right)
+            if covered<x1-.7 or not any(abs(x-divider)<.2 and y0-.2<=top and y1+.2>=bottom for x,y0,y1 in vertical):
+                raise ValueError(f"NL428MJ line {line_id} column {occurrence} cell geometry is incomplete")
+            header=headers[occurrence+(4 if line_id in {"9","11","13","15"} else 0)]
+            field_id=f"T2203:{edition_id}:nl428mj:line:{line_id}:{occurrence}:decimal"
+            candidates.append({"field_id":field_id,"identifier_kind":"line","printed_identifier":line_id,"occurrence":occurrence,"value_type":"decimal",
+                "description":f"{descriptions[line_id]}; {header}.","page_index":13,"bbox":[vx0+.5,top+.5,x1-.5,bottom-.5],
+                "label_bbox":[marker["x0"],marker["top"],marker["x1"],marker["bottom"]],"coordinate_space":page.coordinate_space,
+                "extraction_method":"t2203-nl428mj-tax-table-v1","status":"geometry_candidate_review_required","decimal_divider_x":divider,
+                "evidence":{"localized_line_marker":line_id,"cell_rule_y":bottom,"cell_x":[vx0,x1],"decimal_divider_x":divider,
+                "bracket_column":occurrence+1,"bracket_header":header,"localized_row_description":descriptions[line_id]}})
+    if len(candidates)!=32:raise ValueError("NL428MJ tax table must yield 32 writable cells")
+    return candidates
 
 
 def extract_t2203_part2_candidates(
