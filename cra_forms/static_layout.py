@@ -4548,109 +4548,105 @@ def extract_t2203_bcs2mj_page84_candidates(
     if language not in {"en", "fr"}:
         raise ValueError("T2203 BC(S2)MJ page-84 extraction requires en or fr")
     en = language == "en"
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as doc:
-        if len(doc) < 84:
-            raise ValueError("T2203 BC(S2)MJ page 84 is missing")
-        page = doc[83]
-        text = " ".join(page.get_text("text").split())
-        heading = ("British Columbia Amounts Transferred from your Spouse or Common-Law Partner"
-                   if en else "Montants de la Colombie-Britannique transférés de votre époux ou conjoint de fait")
-        threshold = "$49,279 or less" if en else "49 279 $ ou moins"
-        rate = "5.06%" if en else "5,06 %"
-        if heading not in text or threshold not in text or rate not in text:
-            raise ValueError("T2203 BC(S2)MJ page-84 source text mismatch")
+    from .pdf_geometry import read_pdf_geometry
 
-        # The schedule's printed number 6 has a direct-entry/output cell and a
-        # separate high-income calculation numerator. The latter is occurrence 1.
-        specs = [
-            ("1", 0, "decimal", 501.3, 222, 570.5, 234, 552, 576, 225),
-            ("2", 0, "decimal", 501.3, 246, 570.5, 258, 552, 576, 249),
-            ("3", 0, "decimal", 501.3, 270, 570.5, 282, 552, 576, 273),
-            ("4", 0, "decimal", 501.3, 315, 570.5, 327, 552, 576, 318),
-            ("5", 0, "decimal", 501.3, 327, 570.5, 339, 552, 576, 330),
-            ("6", 1, "decimal", 230.8 if en else 221.8, 390, 312.3 if en else 303.3, 402, 294 if en else 285, 477, 393),
-            ("6", 0, "decimal", 389.8, 390, 471.3, 402, 453, 477, 393),
-            ("7", 0, "decimal", 303.3, 402, 372.3, 414, 354, 378, 405),
-            ("8", 0, "decimal", 303.3, 414, 372.3, 426, 354, 378, 417),
-            ("9", 0, "decimal", 303.3, 426, 372.3, 438, 354, 378, 429),
-            ("10", 0, "decimal", 303.3, 438, 372.3, 450, 354, 477, 441),
-            # The printed equals sign at x≈393 shares the vector segment's left
-            # edge; start the line-11 writable box after that operator gutter.
-            ("11", 0, "decimal", 402.8, 462, 471.3, 474, 453, 576, 465),
-            ("12", 0, "decimal", 501.3, 474, 570.5, 507, 552, 576, 498),
-        ]
-        labels = ({
-            "1": "Age amount from line 58080 of spouse's Form BC428",
-            "2": "Pension income amount from line 58360 of spouse's Form BC428",
-            "3": "Disability amount from line 58440 of spouse's Form BC428",
-            "4": "Tuition amount designated from forms T2202, TL11A, or TL11C",
-            "5": "Add lines 1 to 4",
-            "6": "Spouse's or common-law partner's taxable income",
-            "7": "Amount from line 58040 of spouse's Form BC428",
-            "8": "Amount from line 33 of spouse's Form BC428",
-            "9": "Amount from line 58560 of spouse's Form BC428",
-            "10": "Add lines 7 to 9",
-            "11": "Spouse's or common-law partner's adjusted taxable income",
-            "12": "British Columbia amounts transferred from spouse or common-law partner",
-        } if en else {
-            "1": "Montant en raison de l'âge selon la ligne 58080 du formulaire BC428 de l'époux",
-            "2": "Montant pour revenu de pension selon la ligne 58360 du formulaire BC428 de l'époux",
-            "3": "Montant pour personnes handicapées selon la ligne 58440 du formulaire BC428 de l'époux",
-            "4": "Frais de scolarité désignés selon les formulaires T2202, TL11A ou TL11C",
-            "5": "Additionnez les lignes 1 à 4",
-            "6": "Revenu imposable de l'époux ou conjoint de fait",
-            "7": "Montant de la ligne 58040 du formulaire BC428 de l'époux",
-            "8": "Montant de la ligne 33 du formulaire BC428 de l'époux",
-            "9": "Montant de la ligne 58560 du formulaire BC428 de l'époux",
-            "10": "Additionnez les lignes 7 à 9",
-            "11": "Revenu imposable rajusté de l'époux ou conjoint de fait",
-            "12": "Montants de la Colombie-Britannique transférés de l'époux ou conjoint de fait",
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(83,))
+    if not pages:
+        raise ValueError("T2203 BC(S2)MJ page 84 is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    heading = ("British Columbia Amounts Transferred from your Spouse or Common-Law Partner"
+               if en else "Montants de la Colombie-Britannique transférés de votre époux ou conjoint de fait")
+    threshold = "$49,279 or less" if en else "49 279 $ ou moins"
+    rate = "5.06%" if en else "5,06 %"
+    source_tokens = set(re.findall(r"[^\W_]+", text.casefold()))
+    required_phrases = (heading, threshold, rate, "BC(S2)MJ")
+    if any(not set(re.findall(r"[^\W_]+", phrase.casefold())) <= source_tokens
+           for phrase in required_phrases):
+        raise ValueError("T2203 BC(S2)MJ page-84 source text mismatch")
+
+    # The schedule's printed number 6 has a direct-entry/output cell and a
+    # separate high-income calculation numerator. The latter is occurrence 1.
+    specs = [
+        ("1", 0, "decimal", 501.3, 222, 570.5, 234, 552, 576, 225),
+        ("2", 0, "decimal", 501.3, 246, 570.5, 258, 552, 576, 249),
+        ("3", 0, "decimal", 501.3, 270, 570.5, 282, 552, 576, 273),
+        ("4", 0, "decimal", 501.3, 315, 570.5, 327, 552, 576, 318),
+        ("5", 0, "decimal", 501.3, 327, 570.5, 339, 552, 576, 330),
+        ("6", 1, "decimal", 230.8 if en else 221.8, 390, 312.3 if en else 303.3, 402, 294 if en else 285, 477, 393),
+        ("6", 0, "decimal", 389.8, 390, 471.3, 402, 453, 477, 393),
+        ("7", 0, "decimal", 303.3, 402, 372.3, 414, 354, 378, 405),
+        ("8", 0, "decimal", 303.3, 414, 372.3, 426, 354, 378, 417),
+        ("9", 0, "decimal", 303.3, 426, 372.3, 438, 354, 378, 429),
+        ("10", 0, "decimal", 303.3, 438, 372.3, 450, 354, 477, 441),
+        # The printed equals sign at x≈393 shares the vector segment's left
+        # edge; start the line-11 writable box after that operator gutter.
+        ("11", 0, "decimal", 402.8, 462, 471.3, 474, 453, 576, 465),
+        ("12", 0, "decimal", 501.3, 474, 570.5, 507, 552, 576, 498),
+    ]
+    labels = ({
+        "1": "Age amount from line 58080 of spouse's Form BC428",
+        "2": "Pension income amount from line 58360 of spouse's Form BC428",
+        "3": "Disability amount from line 58440 of spouse's Form BC428",
+        "4": "Tuition amount designated from forms T2202, TL11A, or TL11C",
+        "5": "Add lines 1 to 4",
+        "6": "Spouse's or common-law partner's taxable income",
+        "7": "Amount from line 58040 of spouse's Form BC428",
+        "8": "Amount from line 33 of spouse's Form BC428",
+        "9": "Amount from line 58560 of spouse's Form BC428",
+        "10": "Add lines 7 to 9",
+        "11": "Spouse's or common-law partner's adjusted taxable income",
+        "12": "British Columbia amounts transferred from spouse or common-law partner",
+    } if en else {
+        "1": "Montant en raison de l'âge selon la ligne 58080 du formulaire BC428 de l'époux",
+        "2": "Montant pour revenu de pension selon la ligne 58360 du formulaire BC428 de l'époux",
+        "3": "Montant pour personnes handicapées selon la ligne 58440 du formulaire BC428 de l'époux",
+        "4": "Frais de scolarité désignés selon les formulaires T2202, TL11A ou TL11C",
+        "5": "Additionnez les lignes 1 à 4",
+        "6": "Revenu imposable de l'époux ou conjoint de fait",
+        "7": "Montant de la ligne 58040 du formulaire BC428 de l'époux",
+        "8": "Montant de la ligne 33 du formulaire BC428 de l'époux",
+        "9": "Montant de la ligne 58560 du formulaire BC428 de l'époux",
+        "10": "Additionnez les lignes 7 à 9",
+        "11": "Revenu imposable rajusté de l'époux ou conjoint de fait",
+        "12": "Montants de la Colombie-Britannique transférés de l'époux ou conjoint de fait",
+    })
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right,
+          word.bbox.bottom, word.text) for word in page.of_kind("word")]
+    _, verticals = page.axis_aligned_segments(tolerance=.2)
+    out: list[dict[str, Any]] = []
+    marker_bboxes: dict[tuple[str, float, float], list[float]] = {}
+    for line, occurrence, value_type, x0, y0, x1, y1, divider, mx, my in specs:
+        key = (line, mx, my)
+        matches = [tuple(map(float, word[:4])) for word in words
+                   if word[4] == line and abs(float(word[0]) - mx) < 2
+                   and abs(float(word[1]) - my) < 2]
+        if len(matches) != 1:
+            raise ValueError(f"T2203 BC(S2)MJ page-84 line {line} marker is not unique")
+        if not any(abs(x - divider) < .6 and top <= y0 + .6 and bottom >= y1 - .6
+                   for x, top, bottom in verticals):
+            raise ValueError(f"T2203 BC(S2)MJ page-84 cents divider missing at line {line}/{occurrence}")
+        marker = marker_bboxes.setdefault(key, list(matches[0]))
+        description = labels[line]
+        section = "bc-s2mj-taxable-income-source" if line == "6" and occurrence == 1 else "bc-s2mj-spouse-transfer"
+        out.append({
+            "field_id": f"T2203:{edition_id}:bc-s2mj-page84:{section}:{line}:{occurrence}:{value_type}",
+            "identifier_kind": "worksheet_step", "printed_identifier": line,
+            "section_id": section, "occurrence": occurrence, "value_type": value_type,
+            "description": description + ("; high-income calculation numerator." if en and occurrence else
+                                           "; numérateur du calcul pour revenu élevé." if occurrence else "."),
+            "page_index": 83, "bbox": [x0 + .3, y0 + .3, x1 - .3, y1 - .3],
+            "label_bbox": marker, "coordinate_space": page.coordinate_space,
+            "decimal_divider_x": divider, "extraction_method": "t2203-bcs2mj-page84-v1",
+            "status": "geometry_candidate_review_required",
+            "evidence": {"localized_heading": heading, "printed_line_or_step": line,
+                "printed_identifier_bbox": marker, "cell_bounds": [x0, y0, x1, y1],
+                "decimal_divider_x": divider, "printed_operators_excluded": True,
+                "conditional_duplicate_line_occurrence": occurrence > 0},
         })
-        words = page.get_text("words")
-        verticals: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "l":
-                    a, b = item[1:3]
-                    if abs(a.x - b.x) < .2:
-                        verticals.append((float(a.x), min(float(a.y), float(b.y)), max(float(a.y), float(b.y))))
-                elif item[0] == "re":
-                    rect = item[1]
-                    verticals.extend(((float(rect.x0), float(rect.y0), float(rect.y1)),
-                                      (float(rect.x1), float(rect.y0), float(rect.y1))))
-        out: list[dict[str, Any]] = []
-        marker_bboxes: dict[tuple[str, float, float], list[float]] = {}
-        for line, occurrence, value_type, x0, y0, x1, y1, divider, mx, my in specs:
-            key = (line, mx, my)
-            matches = [tuple(map(float, word[:4])) for word in words
-                       if word[4] == line and abs(float(word[0]) - mx) < 2
-                       and abs(float(word[1]) - my) < 2]
-            if len(matches) != 1:
-                raise ValueError(f"T2203 BC(S2)MJ page-84 line {line} marker is not unique")
-            if not any(abs(x - divider) < .6 and top <= y0 + .6 and bottom >= y1 - .6
-                       for x, top, bottom in verticals):
-                raise ValueError(f"T2203 BC(S2)MJ page-84 cents divider missing at line {line}/{occurrence}")
-            marker = marker_bboxes.setdefault(key, list(matches[0]))
-            description = labels[line]
-            section = "bc-s2mj-taxable-income-source" if line == "6" and occurrence == 1 else "bc-s2mj-spouse-transfer"
-            out.append({
-                "field_id": f"T2203:{edition_id}:bc-s2mj-page84:{section}:{line}:{occurrence}:{value_type}",
-                "identifier_kind": "worksheet_step", "printed_identifier": line,
-                "section_id": section, "occurrence": occurrence, "value_type": value_type,
-                "description": description + ("; high-income calculation numerator." if en and occurrence else
-                                               "; numérateur du calcul pour revenu élevé." if occurrence else "."),
-                "page_index": 83, "bbox": [x0 + .3, y0 + .3, x1 - .3, y1 - .3],
-                "label_bbox": marker, "coordinate_space": "pymupdf_page_top_left_points",
-                "decimal_divider_x": divider, "extraction_method": "t2203-bcs2mj-page84-v1",
-                "status": "geometry_candidate_review_required",
-                "evidence": {"localized_heading": heading, "printed_line_or_step": line,
-                    "printed_identifier_bbox": marker, "cell_bounds": [x0, y0, x1, y1],
-                    "decimal_divider_x": divider, "printed_operators_excluded": True,
-                    "conditional_duplicate_line_occurrence": occurrence > 0},
-            })
-        if len(out) != 13 or len({field["field_id"] for field in out}) != 13:
-            raise ValueError(f"T2203 BC(S2)MJ page-84 expected 13 unique cells, found {len(out)}")
-        return out
+    if len(out) != 13 or len({field["field_id"] for field in out}) != 13:
+        raise ValueError(f"T2203 BC(S2)MJ page-84 expected 13 unique cells, found {len(out)}")
+    return out
 
 
 def extract_t2203_bcs2mj_page84_rules(
