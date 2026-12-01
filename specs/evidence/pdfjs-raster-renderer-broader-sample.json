@@ -1,0 +1,22 @@
+{
+  "experiment": "PDF.js versus PDFium page raster similarity",
+  "project": "P6",
+  "date": "2026-12-01",
+  "result": {
+    "pixel_measure": "mean and RMS absolute grayscale difference from PyMuPDF at 144 DPI",
+    "pages": {
+      "t1csb_93e_full_page_scan": {"pdfjs": [0.737, 2.84], "pdfium": [2.519, 9.97]},
+      "t1csb_93f_full_page_scan": {"pdfjs": [0.673, 2.56], "pdfium": [2.72, 10.78]},
+      "t1259_en_page_1": {"pdfjs": [3.645, 14.669], "pdfium": [6.345, 25.76]},
+      "t1259_fr_page_1": {"pdfjs": [4.722, 16.683], "pdfium": [12.316, 40.862]},
+      "t1m_en_page_1": {"pdfjs": [17.776, 53.31], "pdfium": [10.335, 36.219]}
+    },
+    "raster_cell_bbox_matches_at_2pt": {
+      "t1csb_93e": {"baseline": 118, "pdfjs": 116, "matches": 113},
+      "t1csb_93f": {"baseline": 103, "pdfjs": 106, "matches": 98}
+    },
+    "licenses": {"pdfjs-dist": "Apache-2.0", "@napi-rs/canvas": "MIT"}
+  },
+  "conclusion": "PDF.js is closer to the PyMuPDF pixel output on two scanned CRA forms and two T1259 pages. PDFium is closer on the T1-M sample. These results support page-type-specific raster selection rather than declaring one universal raster engine. More PDFs and actual runtime packaging remain to be evaluated.",
+  "rendering": "pdfjs-dist 5.4.624 with @napi-rs/canvas 0.1.100 at scale 2; PDFium 5.15.2 at scale 2; PyMuPDF 1.28.2 comparison only."
+}
