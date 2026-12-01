@@ -1,0 +1,26 @@
+{
+  "experiment": "[P6] Does intrinsic page geometry preserve T2203 MB(S2)MJ page 60 mappings and fill quality?",
+  "date": "2026-12-01",
+  "form": "T2203-2025-printed",
+  "page_index": 59,
+  "measurement": {
+    "english": {
+      "fields": 15,
+      "field_ids_equal_to_previous_extractor": true,
+      "writable_boxes_equal_to_previous_extractor": true,
+      "end_to_end_fill_readback": "pass"
+    },
+    "french": {
+      "fields": 15,
+      "field_ids_equal_to_previous_extractor": true,
+      "writable_boxes_equal_to_previous_extractor": true,
+      "end_to_end_fill_readback": "pass"
+    },
+    "maximum_label_bbox_drift_points": 0.1512,
+    "static_layout_PyMuPDF_open_calls_after_migration": 17
+  },
+  "method": "Migrated localized text checks, positioned word boxes, phrase matching, and axis-aligned vector geometry to PageGeometry. Compared all field IDs and writable bboxes against the committed extractor. Ran the bilingual database ingest, mapping review, PDF fill, and exact readback test.",
+  "result": "All 15 field IDs and writable bboxes match in both languages. Label bbox drift is at most 0.1512 points. Both end-to-end fill/readback cases pass.",
+  "decision": "Use intrinsic page geometry for this page while retaining the operator gutters and spouse-transfer branches.",
+  "scope_limit": "This verifies one T2203 page and does not establish repository-wide Apache-2.0 compliance. PyMuPDF remains a project dependency and 17 direct opens remain in static_layout.py."
+}

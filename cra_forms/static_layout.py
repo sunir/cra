@@ -9523,6 +9523,7 @@ def extract_t2203_mbs2mj_page60_candidates(
     if language not in {"en", "fr"}:
         raise ValueError("T2203 MB(S2)MJ extraction requires an official language")
     en = language == "en"
+    from .pdf_geometry import read_pdf_geometry
     labels = ({
         "title": "Schedule MB(S2)MJ", "1": "Age amount", "2": "Pension income amount",
         "3": "Disability amount", "4": "Tuition and education amounts", "5": "Add lines 1 to 4",
@@ -9560,97 +9561,88 @@ def extract_t2203_mbs2mj_page60_candidates(
         ("11", 1, 488.75, 570.25, 447., 471., 444., 468., 552., 576., 462., True),
         ("12", 0, 488.75, 570.50, 471., 504., 468., 501., 552., 576., 495., True),
     ]
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as doc:
-        if len(doc) <= 59:
-            raise ValueError("T2203 MB(S2)MJ page 60 is missing")
-        page = doc[59]
-        text = " ".join(page.get_text("text").split())
-        required = (labels["title"], labels["12"], "47,000" if en else "47 000 $",
-                    "10.8%" if en else "10,8 %", "58640")
-        if any(fragment.casefold() not in text.casefold() for fragment in required):
-            raise ValueError("T2203 MB(S2)MJ page 60 localized content does not match")
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "re":
-                    rect = item[1]
-                    horizontal.extend(((float(rect.y0), float(rect.x0), float(rect.x1)),
-                                       (float(rect.y1), float(rect.x0), float(rect.x1))))
-                    vertical.extend(((float(rect.x0), float(rect.y0), float(rect.y1)),
-                                     (float(rect.x1), float(rect.y0), float(rect.y1))))
-                elif item[0] == "l":
-                    start, end = item[1], item[2]
-                    if abs(start.y - end.y) < .1:
-                        horizontal.append((float(start.y), *sorted((float(start.x), float(end.x)))))
-                    elif abs(start.x - end.x) < .1:
-                        vertical.append((float(start.x), *sorted((float(start.y), float(end.y)))))
-        words = page.get_text("words")
-        out: list[dict[str, Any]] = []
-        for line, occurrence, left, right, en_top, en_bottom, fr_top, fr_bottom, divider, marker_x, marker_y, operator in specs:
-            top, bottom = (en_top, en_bottom) if en else (fr_top, fr_bottom)
-            if line == "11":
-                top = bottom - 12.
-            if line == "6" and occurrence == 0:
-                source_rects = page.search_for(labels["source"])
-                if len(source_rects) != 1:
-                    raise ValueError("T2203 MB(S2)MJ line-6 source label is not unique")
-                source_marker_x, source_marker_y = (245.1, 366.6) if en else (287.1, 363.6)
-                markers = [word for word in words if word[4] == "6"
-                           and abs(word[0] - source_marker_x) < 1.
-                           and abs(word[1] - source_marker_y) < 1.]
-            else:
-                localized_marker_y = marker_y
-                if not en:
-                    localized_marker_y += 3. if line in {"1", "2", "3", "4", "5"} else -3.
-                markers = [word for word in words if word[4] == line
-                           and abs(word[0] - marker_x) < 1.
-                           and abs(word[1] - localized_marker_y) < 1.5]
-            x0 = left + (12. if operator else 0.)
-            coverage = x0
-            for seg_left, seg_right in sorted((seg_left, seg_right) for y, seg_left, seg_right in horizontal
-                                               if abs(y - bottom) < .25 and seg_right >= x0 - .7
-                                               and seg_left <= right + .7):
-                if seg_left > coverage + .8:
-                    break
-                coverage = max(coverage, seg_right)
-            if len(markers) != 1 or coverage < right - .7 or not any(
-                abs(x - divider) < .4 and y0 - .25 <= top and y1 + 1.2 >= bottom
-                for x, y0, y1 in vertical
-            ):
-                raise ValueError(f"T2203 MB(S2)MJ line {line} occurrence {occurrence} geometry is missing")
-            description = labels.get(line, labels["6"])
-            if line == "6" and occurrence == 0:
-                description = labels["source"]
-            elif line == "6":
-                description = ("Taxable income entered directly for the under-$47,000 branch" if en else
-                               "Revenu imposable inscrit directement pour la tranche de 47 000 $ ou moins")
-            elif line == "10" and occurrence == 1:
-                description = ("Line 10 amount carried to the line-11 calculation" if en else
-                               "Montant de la ligne 10 reporté au calcul de la ligne 11")
-            elif line == "11" and occurrence == 1:
-                description = ("Line 11 amount carried to the line-12 calculation" if en else
-                               "Montant de la ligne 11 reporté au calcul de la ligne 12")
-            out.append({
-                "field_id": f"T2203:{edition_id}:mbs2mj:line:{line}:{occurrence}:decimal",
-                "identifier_kind": "line", "printed_identifier": line, "section_id": "MB(S2)MJ",
-                "occurrence": occurrence, "value_type": "decimal",
-                "description": f"MB(S2)MJ line {line}: {description}.", "page_index": 59,
-                "bbox": [x0 + .5, top + .5, right - .5, bottom - .5],
-                "label_bbox": list(map(float, markers[0][:4])),
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": "t2203-mbs2mj-page60-v1",
-                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                "evidence": {"form_section": "Schedule MB(S2)MJ", "printed_line": line,
-                    "occurrence": occurrence, "localized_source_text": description,
-                    "cell_x": [left, right], "cell_y": [top, bottom],
-                    "decimal_divider_x": divider,
-                    "fixed_constants": {"2": "$1,000 maximum", "6": "$47,000 threshold and 10.8% divisor"}.get(line),
-                    "operator_excluded": operator},
-            })
-        if len(out) != 15:
-            raise ValueError("T2203 MB(S2)MJ page 60 must yield fifteen fields")
-        return out
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(59,))
+    if not pages:
+        raise ValueError("T2203 MB(S2)MJ page 60 is missing")
+    page = pages[0]
+    source_tokens = set(re.findall(r"[^\W_]+", page.text.casefold()))
+    required = (labels["title"], labels["12"], "47,000" if en else "47 000 $",
+                "10.8%" if en else "10,8 %", "58640")
+    if any(not set(re.findall(r"[^\W_]+", fragment.casefold())) <= source_tokens for fragment in required):
+        raise ValueError("T2203 MB(S2)MJ page 60 localized content does not match")
+    horizontal, vertical = page.axis_aligned_segments()
+    words = page.of_kind("word")
+
+    def phrase_count(phrase: str) -> int:
+        tokens = [token.casefold() for token in re.findall(r"[^\W_]+", phrase)]
+        word_tokens = [word.text.casefold() for word in words if word.text]
+        return sum(word_tokens[index:index + len(tokens)] == tokens
+                   for index in range(len(word_tokens) - len(tokens) + 1))
+
+    out: list[dict[str, Any]] = []
+    for line, occurrence, left, right, en_top, en_bottom, fr_top, fr_bottom, divider, marker_x, marker_y, operator in specs:
+        top, bottom = (en_top, en_bottom) if en else (fr_top, fr_bottom)
+        if line == "11":
+            top = bottom - 12.
+        if line == "6" and occurrence == 0:
+            if phrase_count(labels["source"]) != 1:
+                raise ValueError("T2203 MB(S2)MJ line-6 source label is not unique")
+            source_marker_x, source_marker_y = (245.1, 366.6) if en else (287.1, 363.6)
+            markers = [word for word in words if word.text == "6"
+                       and abs(word.bbox.left - source_marker_x) < 1.
+                       and abs(word.bbox.top - source_marker_y) < 1.]
+        else:
+            localized_marker_y = marker_y
+            if not en:
+                localized_marker_y += 3. if line in {"1", "2", "3", "4", "5"} else -3.
+            markers = [word for word in words if word.text == line
+                       and abs(word.bbox.left - marker_x) < 1.
+                       and abs(word.bbox.top - localized_marker_y) < 1.5]
+        x0 = left + (12. if operator else 0.)
+        coverage = x0
+        for seg_left, seg_right in sorted((seg_left, seg_right) for y, seg_left, seg_right in horizontal
+                                           if abs(y - bottom) < .25 and seg_right >= x0 - .7
+                                           and seg_left <= right + .7):
+            if seg_left > coverage + .8:
+                break
+            coverage = max(coverage, seg_right)
+        if len(markers) != 1 or coverage < right - .7 or not any(
+            abs(x - divider) < .4 and y0 - .25 <= top and y1 + 1.2 >= bottom
+            for x, y0, y1 in vertical
+        ):
+            raise ValueError(f"T2203 MB(S2)MJ line {line} occurrence {occurrence} geometry is missing")
+        description = labels.get(line, labels["6"])
+        if line == "6" and occurrence == 0:
+            description = labels["source"]
+        elif line == "6":
+            description = ("Taxable income entered directly for the under-$47,000 branch" if en else
+                           "Revenu imposable inscrit directement pour la tranche de 47 000 $ ou moins")
+        elif line == "10" and occurrence == 1:
+            description = ("Line 10 amount carried to the line-11 calculation" if en else
+                           "Montant de la ligne 10 reporté au calcul de la ligne 11")
+        elif line == "11" and occurrence == 1:
+            description = ("Line 11 amount carried to the line-12 calculation" if en else
+                           "Montant de la ligne 11 reporté au calcul de la ligne 12")
+        out.append({
+            "field_id": f"T2203:{edition_id}:mbs2mj:line:{line}:{occurrence}:decimal",
+            "identifier_kind": "line", "printed_identifier": line, "section_id": "MB(S2)MJ",
+            "occurrence": occurrence, "value_type": "decimal",
+            "description": f"MB(S2)MJ line {line}: {description}.", "page_index": 59,
+            "bbox": [x0 + .5, top + .5, right - .5, bottom - .5],
+            "label_bbox": [markers[0].bbox.left, markers[0].bbox.top, markers[0].bbox.right, markers[0].bbox.bottom],
+            "coordinate_space": page.coordinate_space,
+            "extraction_method": "t2203-mbs2mj-page60-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+            "evidence": {"form_section": "Schedule MB(S2)MJ", "printed_line": line,
+                "occurrence": occurrence, "localized_source_text": description,
+                "cell_x": [left, right], "cell_y": [top, bottom],
+                "decimal_divider_x": divider,
+                "fixed_constants": {"2": "$1,000 maximum", "6": "$47,000 threshold and 10.8% divisor"}.get(line),
+                "operator_excluded": operator},
+        })
+    if len(out) != 15:
+        raise ValueError("T2203 MB(S2)MJ page 60 must yield fifteen fields")
+    return out
 
 
 def extract_t2203_mbs2mj_page60_rules(
