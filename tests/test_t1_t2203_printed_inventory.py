@@ -3624,6 +3624,7 @@ def test_t2203_yt428mj_page90_continuation_roundtrip(tmp_path, language, suffix)
         "40", "41", "42", "43", "44", "45", "46", "47", "48",
     }
     assert all(field["page_index"] == 89 and field["value_type"] == "decimal"
+               and field["coordinate_space"] == "page_top_left_points"
                and field["decimal_divider_x"] is not None for field in fields)
     assert all(rule["logic_status"] == "written_only" and rule["source_page_index"] == 89
                and rule["rule_text"] in source for rule in rules)

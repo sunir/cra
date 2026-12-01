@@ -7017,102 +7017,99 @@ def extract_t2203_yt428mj_page90_candidates(
     if language not in {"en", "fr"}:
         raise ValueError("T2203 YT428MJ page-90 extraction requires an official language")
     en = language == "en"
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        if len(document) <= 89:
-            raise ValueError("T2203 YT428MJ continuation page 90 is missing")
-        page = document[89]
-        text = " ".join(page.get_text("text").split())
-        if "YT428MJ" not in text or ("Protected B" if en else "Protégé B") not in text:
-            raise ValueError("T2203 YT428MJ continuation page heading is missing")
-        labels = {
-            "31": "Amount from line 30 of the previous page" if en else "Montant de la ligne 30 de la page précédente",
-            "32": "YBITC-1" if en else "YBITC-1",
-            "33": ("Unused business investment tax credit from your most recent notice of assessment or reassessment" if en else
-                   "Montant inutilisé du crédit d'impôt pour les placements dans des entreprises selon votre dernier avis de cotisation ou de nouvelle cotisation"),
-            "34": "Line 32 plus line 33" if en else "Ligne 32 plus ligne 33",
-            "35": "Amount from line 31 above" if en else "Montant de la ligne 31 ci-dessus",
-            "36": "Enter whichever is less: amount from line 34 or line 35" if en else "Inscrivez le montant le moins élevé : ligne 34 ou ligne 35",
-            "37": "Amount from line 34" if en else "Montant de la ligne 34",
-            "38": "Amount from line 36" if en else "Montant de la ligne 36",
-            "39": "Line 37 minus line 38" if en else "Ligne 37 moins ligne 38",
-            "40": "Amount from line 39 that you want to carry back to 2024" if en else "Montant de la ligne 39 que vous voulez reporter à 2024",
-            "41": "Amount from line 39 that you want to carry back to 2023" if en else "Montant de la ligne 39 que vous voulez reporter à 2023",
-            "42": "Amount from line 39 that you want to carry back to 2022" if en else "Montant de la ligne 39 que vous voulez reporter à 2022",
-            "43": "Line 31 minus line 36" if en else "Ligne 31 moins ligne 36",
-            "44": "Yukon First Nations income tax credit" if en else "Crédit d'impôt des Premières Nations du Yukon",
-            "45": "Line 43 minus line 44" if en else "Ligne 43 moins ligne 44",
-            "46": "Yukon political contributions made in 2025" if en else "Contributions politiques du Yukon versées en 2025",
-            "47": "Yukon political contribution tax credit" if en else "Crédit d'impôt du Yukon pour contributions politiques",
-            "48": "Enter this amount on line 10 in Part 5 of your Form T2203" if en else "Inscrivez ce montant à la ligne 10 de la partie 5 de votre formulaire T2203",
-        }
-        if any(label.casefold() not in text.casefold() for label in labels.values()):
-            raise ValueError("T2203 YT428MJ page-90 localized line text does not match")
-        # line, left, right, divider, EN top/bottom, FR top/bottom, marker x, EN/FR marker y, operator
-        specs = [
-            ("31",488.75,570.51,552.,39.,51.,33.,45.,576.,42.,36.,False),
-            ("32",380.8,462.3,444.,63.,75.,63.,75.,468.,66.,66.,False),
-            ("33",380.8,462.3,444.,87.,99.,87.,99.,468.,90.,90.,True),
-            ("34",380.8,462.3,444.,99.,111.,99.,111.,468.,102.,102.,True),
-            ("35",380.8,462.3,444.,117.,129.,117.,129.,468.,120.,120.,False),
-            ("36",488.75,570.3,552.,135.,159.,147.,171.,576.,150.,162.,True),
-            ("37",380.8,462.3,444.,186.,198.,198.,210.,468.,189.,201.,False),
-            ("38",380.8,462.3,444.,198.,210.,210.,222.,468.,201.,213.,True),
-            ("39",380.8,462.3,444.,210.,222.,222.,234.,468.,213.,225.,True),
-            ("40",380.8,462.3,444.,237.,249.,252.,264.,468.,240.,255.,False),
-            ("41",380.8,462.3,444.,249.,261.,264.,276.,468.,252.,267.,False),
-            ("42",380.8,462.3,444.,261.,273.,276.,288.,468.,264.,279.,False),
-            ("43",488.75,570.51,552.,285.,297.,303.,315.,576.,288.,306.,True),
-            ("44",488.75,570.51,552.,297.,309.,315.,327.,576.,300.,318.,True),
-            ("45",488.75,570.51,552.,309.,321.,327.,339.,576.,312.,330.,True),
-            ("46",380.8,462.3,444.,321.,333.,339.,351.,468.,324.,342.,False),
-            ("47",488.75,570.51,552.,333.,345.,351.,375.,576.,336.,366.,True),
-            ("48",488.75,570.51,552.,345.,369.,375.,399.,576.,360.,390.,True),
-        ]
-        horizontal: list[tuple[float,float,float]] = []
-        vertical: list[tuple[float,float,float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] != "l":
-                    continue
-                a, b = item[1], item[2]
-                if abs(a.y-b.y) < .1:
-                    horizontal.append((float(a.y), *sorted((float(a.x),float(b.x)))))
-                elif abs(a.x-b.x) < .1:
-                    vertical.append((float(a.x), *sorted((float(a.y),float(b.y)))))
-        words = page.get_text("words")
-        out: list[dict[str, Any]] = []
-        for line, left, right, divider, en_top, en_bottom, fr_top, fr_bottom, marker_x, en_my, fr_my, after_op in specs:
-            top, bottom, marker_y = (en_top,en_bottom,en_my) if en else (fr_top,fr_bottom,fr_my)
-            x0 = left + (12. if after_op else 0.)
-            markers = [w for w in words if w[4] == line and abs(w[0]-marker_x)<1.2
-                       and abs(w[1]-marker_y)<1.2]
-            covered = x0
-            for a,b in sorted((a,b) for y,a,b in horizontal if abs(y-bottom)<.2 and b>=x0-.7 and a<=right+.7):
-                if a > covered+.8:
-                    break
-                covered=max(covered,b)
-            if len(markers)!=1 or covered<right-.7 or not any(
-                abs(x-divider)<.2 and y0-.2<=top and y1+.2>=bottom
-                for x,y0,y1 in vertical
-            ):
-                raise ValueError(f"T2203 YT428MJ continuation line {line} geometry is incomplete")
-            out.append({
-                "field_id": f"T2203:{edition_id}:yt428mj-page90:line:{line}:0:decimal",
-                "identifier_kind": "line", "printed_identifier": line, "occurrence": 0,
-                "section_id": "YT428MJ-tax-continuation", "value_type": "decimal",
-                "description": f"YT428MJ line {line}: {labels[line]}.", "page_index": 89,
-                "bbox": [x0+.5,top+.5,right-.5,bottom-.5],
-                "label_bbox": list(map(float,markers[0][:4])),
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": "t2203-yt428mj-page90-v1",
-                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                "evidence": {"localized_source_text": labels[line], "printed_line": line,
-                             "cell_rule_y": bottom, "cell_x": [x0,right],
-                             "decimal_divider_x": divider},
-            })
-        if len(out) != 18:
-            raise ValueError("T2203 YT428MJ page 90 must yield 18 amount cells")
-        return out
+    from .pdf_geometry import read_pdf_geometry
+
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(89,))
+    if not pages:
+        raise ValueError("T2203 YT428MJ continuation page 90 is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    if "YT428MJ" not in text or ("Protected B" if en else "Protégé B") not in text:
+        raise ValueError("T2203 YT428MJ continuation page heading is missing")
+    labels = {
+        "31": "Amount from line 30 of the previous page" if en else "Montant de la ligne 30 de la page précédente",
+        "32": "YBITC-1" if en else "YBITC-1",
+        "33": ("Unused business investment tax credit from your most recent notice of assessment or reassessment" if en else
+               "Montant inutilisé du crédit d'impôt pour les placements dans des entreprises selon votre dernier avis de cotisation ou de nouvelle cotisation"),
+        "34": "Line 32 plus line 33" if en else "Ligne 32 plus ligne 33",
+        "35": "Amount from line 31 above" if en else "Montant de la ligne 31 ci-dessus",
+        "36": "Enter whichever is less: amount from line 34 or line 35" if en else "Inscrivez le montant le moins élevé : ligne 34 ou ligne 35",
+        "37": "Amount from line 34" if en else "Montant de la ligne 34",
+        "38": "Amount from line 36" if en else "Montant de la ligne 36",
+        "39": "Line 37 minus line 38" if en else "Ligne 37 moins ligne 38",
+        "40": "Amount from line 39 that you want to carry back to 2024" if en else "Montant de la ligne 39 que vous voulez reporter à 2024",
+        "41": "Amount from line 39 that you want to carry back to 2023" if en else "Montant de la ligne 39 que vous voulez reporter à 2023",
+        "42": "Amount from line 39 that you want to carry back to 2022" if en else "Montant de la ligne 39 que vous voulez reporter à 2022",
+        "43": "Line 31 minus line 36" if en else "Ligne 31 moins ligne 36",
+        "44": "Yukon First Nations income tax credit" if en else "Crédit d'impôt des Premières Nations du Yukon",
+        "45": "Line 43 minus line 44" if en else "Ligne 43 moins ligne 44",
+        "46": "Yukon political contributions made in 2025" if en else "Contributions politiques du Yukon versées en 2025",
+        "47": "Yukon political contribution tax credit" if en else "Crédit d'impôt du Yukon pour contributions politiques",
+        "48": "Enter this amount on line 10 in Part 5 of your Form T2203" if en else "Inscrivez ce montant à la ligne 10 de la partie 5 de votre formulaire T2203",
+    }
+    text_tokens = set(re.findall(r"[^\W_]+", text.casefold()))
+    if any(not all(any(token == source_token if len(token) < 4 else token in source_token
+                       for source_token in text_tokens)
+                   for token in re.findall(r"[^\W_]+", label.casefold()))
+           for label in labels.values()):
+        raise ValueError("T2203 YT428MJ page-90 localized line text does not match")
+    # line, left, right, divider, EN top/bottom, FR top/bottom, marker x, EN/FR marker y, operator
+    specs = [
+        ("31",488.75,570.51,552.,39.,51.,33.,45.,576.,42.,36.,False),
+        ("32",380.8,462.3,444.,63.,75.,63.,75.,468.,66.,66.,False),
+        ("33",380.8,462.3,444.,87.,99.,87.,99.,468.,90.,90.,True),
+        ("34",380.8,462.3,444.,99.,111.,99.,111.,468.,102.,102.,True),
+        ("35",380.8,462.3,444.,117.,129.,117.,129.,468.,120.,120.,False),
+        ("36",488.75,570.3,552.,135.,159.,147.,171.,576.,150.,162.,True),
+        ("37",380.8,462.3,444.,186.,198.,198.,210.,468.,189.,201.,False),
+        ("38",380.8,462.3,444.,198.,210.,210.,222.,468.,201.,213.,True),
+        ("39",380.8,462.3,444.,210.,222.,222.,234.,468.,213.,225.,True),
+        ("40",380.8,462.3,444.,237.,249.,252.,264.,468.,240.,255.,False),
+        ("41",380.8,462.3,444.,249.,261.,264.,276.,468.,252.,267.,False),
+        ("42",380.8,462.3,444.,261.,273.,276.,288.,468.,264.,279.,False),
+        ("43",488.75,570.51,552.,285.,297.,303.,315.,576.,288.,306.,True),
+        ("44",488.75,570.51,552.,297.,309.,315.,327.,576.,300.,318.,True),
+        ("45",488.75,570.51,552.,309.,321.,327.,339.,576.,312.,330.,True),
+        ("46",380.8,462.3,444.,321.,333.,339.,351.,468.,324.,342.,False),
+        ("47",488.75,570.51,552.,333.,345.,351.,375.,576.,336.,366.,True),
+        ("48",488.75,570.51,552.,345.,369.,375.,399.,576.,360.,390.,True),
+    ]
+    horizontal, vertical = page.axis_aligned_segments()
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right,
+              word.bbox.bottom, word.text) for word in page.of_kind("word")]
+    out: list[dict[str, Any]] = []
+    for line, left, right, divider, en_top, en_bottom, fr_top, fr_bottom, marker_x, en_my, fr_my, after_op in specs:
+        top, bottom, marker_y = (en_top,en_bottom,en_my) if en else (fr_top,fr_bottom,fr_my)
+        x0 = left + (12. if after_op else 0.)
+        markers = [w for w in words if w[4] == line and abs(w[0]-marker_x)<1.2
+                   and abs(w[1]-marker_y)<1.2]
+        covered = x0
+        for a,b in sorted((a,b) for y,a,b in horizontal if abs(y-bottom)<.2 and b>=x0-.7 and a<=right+.7):
+            if a > covered+.8:
+                break
+            covered=max(covered,b)
+        if len(markers)!=1 or covered<right-.7 or not any(
+            abs(x-divider)<.2 and y0-.2<=top and y1+.2>=bottom
+            for x,y0,y1 in vertical
+        ):
+            raise ValueError(f"T2203 YT428MJ continuation line {line} geometry is incomplete")
+        out.append({
+            "field_id": f"T2203:{edition_id}:yt428mj-page90:line:{line}:0:decimal",
+            "identifier_kind": "line", "printed_identifier": line, "occurrence": 0,
+            "section_id": "YT428MJ-tax-continuation", "value_type": "decimal",
+            "description": f"YT428MJ line {line}: {labels[line]}.", "page_index": 89,
+            "bbox": [x0+.5,top+.5,right-.5,bottom-.5],
+            "label_bbox": list(map(float,markers[0][:4])),
+            "coordinate_space": page.coordinate_space,
+            "extraction_method": "t2203-yt428mj-page90-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+            "evidence": {"localized_source_text": labels[line], "printed_line": line,
+                         "cell_rule_y": bottom, "cell_x": [x0,right],
+                         "decimal_divider_x": divider},
+        })
+    if len(out) != 18:
+        raise ValueError("T2203 YT428MJ page 90 must yield 18 amount cells")
+    return out
 
 
 def extract_t2203_yt428mj_page90_rules(

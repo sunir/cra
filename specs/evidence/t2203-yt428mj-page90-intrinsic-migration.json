@@ -1,0 +1,15 @@
+{
+  "experiment": "[P6] Can T2203 YT428MJ page 90 retain its mappings on the backend-neutral geometry model?",
+  "date": "2026-12-01",
+  "form": "T2203-2025-printed",
+  "page_index": 89,
+  "measurement": {
+    "english": {"fields": 18, "IDs_and_writable_bboxes_equal_to_PyMuPDF": true, "maximum_label_bbox_drift_points": 0.151, "end_to_end_fill_readback": "pass"},
+    "french": {"fields": 18, "IDs_and_writable_bboxes_equal_to_PyMuPDF": true, "maximum_label_bbox_drift_points": 0.151, "end_to_end_fill_readback": "pass"},
+    "static_layout_PyMuPDF_open_calls_after_migration": 30
+  },
+  "method": "Migrated text, word boxes, and axis-aligned vector segments to PageGeometry; compared candidate IDs and writable boxes against the committed extractor in both languages; ran focused bilingual ingest, fill, and independent readback tests.",
+  "result": "The page now uses the intrinsic page_top_left_points geometry contract. All 18 field IDs and writable boxes match the prior extractor in English and French; label box drift is at most 0.151 points. Both round-trip checks pass.",
+  "decision": "Keep this form extractor backend-neutral while preserving existing geometry and behavior.",
+  "scope_limit": "This verifies one T2203 page and does not demonstrate complete T2203 migration or repository-wide Apache-2.0 compliance."
+}
