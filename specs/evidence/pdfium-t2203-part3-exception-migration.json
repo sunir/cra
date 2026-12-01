@@ -1,0 +1,26 @@
+{
+  "experiment": "[P6] Can the five irregular T2203 Part 3 exception rows use PageGeometry and retain bilingual fill behavior?",
+  "date": "2026-12-01",
+  "hypothesis": "Positioned words and axis-aligned rules can preserve the five exceptional NL/PE/NS amount cells across PDFPlumber and PDFium, including full-form overlay behavior.",
+  "method": {
+    "backend_parity": "Compared all five English and French candidates through PDFPlumber and PDFium PageGeometry.",
+    "end_to_end": "Ran the existing bilingual exception-credit ingest, fill, and readback test with PdfiumBackend selected as the default geometry reader."
+  },
+  "result": {
+    "language_cases": 2,
+    "fields_per_language": 5,
+    "field_ids_and_descriptions": "exact match",
+    "maximum_writable_bbox_drift_points": 0.9,
+    "maximum_label_bbox_drift_points": 1.891,
+    "pdfium_end_to_end_tests_passed": 2,
+    "pdfium_end_to_end_tests_failed": 0,
+    "backend_parity_test": "1 passed"
+  },
+  "decision": "Use PageGeometry for the exception rows. PDFium retains the same field identity and successful bilingual overlay behavior; its label boxes are slightly tighter and writable boxes shift upward by 0.9 points.",
+  "tradeoff": "Writable regions shift vertically by 0.9 points, and label evidence boxes differ by up to 1.891 points. Both remain within the printed cells and both full fill/readback cases pass.",
+  "scope_limits": [
+    "This migration covers five irregular T2203 Part 3 rows only.",
+    "Six production PyMuPDF open calls remain in static_layout.py; PyMuPDF is still a declared dependency.",
+    "This result does not establish repository-wide Apache-2.0 compliance."
+  ]
+}

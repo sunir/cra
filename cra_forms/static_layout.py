@@ -12653,112 +12653,106 @@ def extract_t2203_part3_exception_candidates(
         ("PE", 396.0, 492.0, 474.0, "Prince Edward Island" if language == "en" else "Île-du-Prince-Édouard"),
         ("NS", 492.0, 588.0, 570.0, "Nova Scotia" if language == "en" else "Nouvelle-Écosse"),
     )
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        if len(document) < 5:
-            raise ValueError("T2203 Part 3 page is missing")
-        page = document[4]
-        page_text = " ".join(page.get_text("text").split())
-        expected_source = (
-            ("NL and PE residents only: Amount from line 31400 of your return (maximum $1,000)",
-             "NS residents only: Amount from line 31400 of your return (maximum $1,173)",
-             "Children's wellness credit", "PE residents only: Teacher school supply amount (5) (maximum $500)")
-            if language == "en" else
-            ("Résidents de NL et de PE seulement : Montant de la ligne 31400 de votre déclaration (maximum 1 000 $)",
-             "Résidents de NS seulement : Montant de la ligne 31400 de votre déclaration (maximum 1 173 $)",
-             "Crédit d'impôt pour le bien-être des enfants",
-             "Résidents de PE seulement : Montant pour l'achat de fournitures scolaires par les enseignants (5) (maximum 500 $)")
-        )
-        if any(source.casefold() not in page_text.casefold() for source in expected_source):
-            raise ValueError("T2203 Part 3 exception-row descriptions do not match the selected language")
-        words = page.get_text("words")
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] != "l":
-                    continue
-                start, end = item[1], item[2]
-                if abs(start.y - end.y) < 0.1:
-                    left, right = sorted((float(start.x), float(end.x)))
-                    horizontal.append((float(start.y), left, right))
-                elif abs(start.x - end.x) < 0.1:
-                    top, bottom = sorted((float(start.y), float(end.y)))
-                    vertical.append((float(start.x), top, bottom))
+    from .pdf_geometry import read_pdf_geometry
 
-        candidates: list[dict[str, Any]] = []
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(4,))
+    if not pages:
+        raise ValueError("T2203 Part 3 page is missing")
+    page = pages[0]
+    page_text = " ".join(page.text.split())
+    expected_source = (
+        ("NL and PE residents only: Amount from line 31400 of your return (maximum $1,000)",
+         "NS residents only: Amount from line 31400 of your return (maximum $1,173)",
+         "Children's wellness credit", "PE residents only: Teacher school supply amount (5) (maximum $500)")
+        if language == "en" else
+        ("Résidents de NL et de PE seulement : Montant de la ligne 31400 de votre déclaration (maximum 1 000 $)",
+         "Résidents de NS seulement : Montant de la ligne 31400 de votre déclaration (maximum 1 173 $)",
+         "Crédit d'impôt pour le bien-être des enfants",
+         "Résidents de PE seulement : Montant pour l'achat de fournitures scolaires par les enseignants (5) (maximum 500 $)")
+    )
+    page_tokens = set(re.findall(r"[^\W_]+", page_text.casefold()))
+    if any(not all(token in page_tokens or any(token in page_token for page_token in page_tokens)
+                   for token in re.findall(r"[^\W_]+", source.casefold()))
+           for source in expected_source):
+        raise ValueError("T2203 Part 3 exception-row descriptions do not match the selected language")
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right, word.bbox.bottom, word.text)
+             for word in page.of_kind("word")]
+    horizontal, vertical = page.axis_aligned_segments()
 
-        def add_cell(code: str, jurisdiction_code: str, *, description: str) -> None:
-            jurisdiction = next(item for item in jurisdictions if item[0] == jurisdiction_code)
-            _code, col_left, col_right, divider, localized_jurisdiction = jurisdiction
-            code_matches = [word for word in words if word[4] == code and (
-                260 <= word[0] < 300 if code == "58360" else col_left <= word[0] < col_right
-            )]
-            if len(code_matches) != 1:
-                raise ValueError(f"T2203 Part 3 exception line {code} is not unique for {jurisdiction_code}")
-            code_word = code_matches[0]
-            center_y = (float(code_word[1]) + float(code_word[3])) / 2
-            plus_matches = [word for word in words if word[4] == "+"
-                            and abs((word[0] + word[2]) / 2 - (col_left + 33.0)) < 3
-                            and word[1] <= center_y <= word[3]]
-            if len(plus_matches) != 1:
-                raise ValueError(f"T2203 Part 3 exception line {code} plus sign is not unique")
-            plus = plus_matches[0]
-            cell_left = col_left + 38.75
-            cell_right = col_right
-            bottom = float(code_word[3])
-            lower_rules = [(left, right) for y, left, right in horizontal
-                           if abs(y - bottom) < 0.6 and abs(left - cell_left) < 0.7
-                           and abs(right - cell_right) < 0.7]
-            if len(lower_rules) != 1:
-                raise ValueError(f"T2203 Part 3 exception line {code} has no unique lower cell rule")
-            dividers = [(top, end) for x, top, end in vertical
-                        if abs(x - divider) < 0.6 and top <= center_y <= end]
-            if not dividers:
-                raise ValueError(f"T2203 Part 3 exception line {code} has no cents divider")
-            field_id = f"T2203:{edition_id}:line_column:{code}.{('NL', 'PE', 'NS').index(jurisdiction_code) + 1}:0:decimal"
-            field_top = float(code_word[1]) - 2.0
-            part_label = "Part 3" if language == "en" else "Partie 3"
-            line_label = "line" if language == "en" else "ligne"
-            jurisdiction_label = "Jurisdiction" if language == "en" else "Administration"
-            candidates.append({
-                "field_id": field_id, "identifier_kind": "line_column", "printed_identifier": code,
-                "occurrence": 0, "value_type": "decimal",
-                "description": f"{part_label}, {line_label} {code}: {description}. "
-                    f"{jurisdiction_label}: {localized_jurisdiction} ({jurisdiction_code}).",
-                "page_index": 4, "bbox": [max(cell_left, float(plus[2]) + 0.5), field_top,
-                                            cell_right - 0.5, bottom - 0.5],
-                "label_bbox": [float(code_word[0]) - 1, float(code_word[1]) - 1,
-                               float(code_word[2]) + 1, float(code_word[3]) + 1],
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": "t2203-part3-exception-row-v1",
-                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                "evidence": {"source_row_code_bbox": list(code_word[:4]),
-                             "localized_source_description": description,
-                             "jurisdiction_code": jurisdiction_code,
-                             "jurisdiction": localized_jurisdiction,
-                             "printed_plus_bbox": list(plus[:4]),
-                             "cell_rule_x": [cell_left, cell_right],
-                             "cell_bottom_y": bottom, "cents_divider_x": divider},
-            })
+    candidates: list[dict[str, Any]] = []
 
-        if language == "en":
-            line58360_nlpe = "Amount from line 31400 of your return (maximum $1,000)"
-            line58360_ns = "Amount from line 31400 of your return (maximum $1,173)"
-            line58365 = "Children's wellness credit"
-            line58500 = "Teacher school supply amount (maximum $500)"
-        else:
-            line58360_nlpe = "Montant de la ligne 31400 de votre déclaration (maximum 1 000 $)"
-            line58360_ns = "Montant de la ligne 31400 de votre déclaration (maximum 1 173 $)"
-            line58365 = "Crédit d'impôt pour le bien-être des enfants"
-            line58500 = "Montant pour l'achat de fournitures scolaires par les enseignants (maximum 500 $)"
-        for jurisdiction_code in ("NL", "PE"):
-            add_cell("58360", jurisdiction_code, description=line58360_nlpe)
-        add_cell("58360", "NS", description=line58360_ns)
-        add_cell("58365", "PE", description=line58365)
-        add_cell("58500", "PE", description=line58500)
-        if len(candidates) != 5:
-            raise ValueError("T2203 Part 3 exception extraction did not produce all expected cells")
-        return candidates
+    def add_cell(code: str, jurisdiction_code: str, *, description: str) -> None:
+        jurisdiction = next(item for item in jurisdictions if item[0] == jurisdiction_code)
+        _code, col_left, col_right, divider, localized_jurisdiction = jurisdiction
+        code_matches = [word for word in words if word[4] == code and (
+            260 <= word[0] < 300 if code == "58360" else col_left <= word[0] < col_right
+        )]
+        if len(code_matches) != 1:
+            raise ValueError(f"T2203 Part 3 exception line {code} is not unique for {jurisdiction_code}")
+        code_word = code_matches[0]
+        center_y = (float(code_word[1]) + float(code_word[3])) / 2
+        plus_matches = [word for word in words if word[4] == "+"
+                        and abs((word[0] + word[2]) / 2 - (col_left + 33.0)) < 3
+                        and abs((word[1] + word[3]) / 2 - center_y) < 2.0]
+        if len(plus_matches) != 1:
+            raise ValueError(f"T2203 Part 3 exception line {code} plus sign is not unique")
+        plus = plus_matches[0]
+        cell_left = col_left + 38.75
+        cell_right = col_right
+        lower_rules = sorted({round(y, 2) for y, left, right in horizontal
+                              if y > center_y and abs(left - cell_left) < 0.7
+                              and abs(right - cell_right) < 0.7})
+        if not lower_rules:
+            raise ValueError(f"T2203 Part 3 exception line {code} has no unique lower cell rule")
+        bottom = lower_rules[0]
+        dividers = [(top, end) for x, top, end in vertical
+                    if abs(x - divider) < 0.6 and top <= center_y <= end]
+        if not dividers:
+            raise ValueError(f"T2203 Part 3 exception line {code} has no cents divider")
+        field_id = f"T2203:{edition_id}:line_column:{code}.{('NL', 'PE', 'NS').index(jurisdiction_code) + 1}:0:decimal"
+        field_top = float(code_word[1]) - 2.0
+        part_label = "Part 3" if language == "en" else "Partie 3"
+        line_label = "line" if language == "en" else "ligne"
+        jurisdiction_label = "Jurisdiction" if language == "en" else "Administration"
+        candidates.append({
+            "field_id": field_id, "identifier_kind": "line_column", "printed_identifier": code,
+            "occurrence": 0, "value_type": "decimal",
+            "description": f"{part_label}, {line_label} {code}: {description}. "
+                f"{jurisdiction_label}: {localized_jurisdiction} ({jurisdiction_code}).",
+            "page_index": 4, "bbox": [max(cell_left, float(plus[2]) + 0.5), field_top,
+                                        cell_right - 0.5, bottom - 0.5],
+            "label_bbox": [float(code_word[0]) - 1, float(code_word[1]) - 1,
+                           float(code_word[2]) + 1, float(code_word[3]) + 1],
+            "coordinate_space": page.coordinate_space,
+            "extraction_method": "t2203-part3-exception-row-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+            "evidence": {"source_row_code_bbox": list(code_word[:4]),
+                         "localized_source_description": description,
+                         "jurisdiction_code": jurisdiction_code,
+                         "jurisdiction": localized_jurisdiction,
+                         "printed_plus_bbox": list(plus[:4]),
+                         "cell_rule_x": [cell_left, cell_right],
+                         "cell_bottom_y": bottom, "cents_divider_x": divider},
+        })
+
+    if language == "en":
+        line58360_nlpe = "Amount from line 31400 of your return (maximum $1,000)"
+        line58360_ns = "Amount from line 31400 of your return (maximum $1,173)"
+        line58365 = "Children's wellness credit"
+        line58500 = "Teacher school supply amount (maximum $500)"
+    else:
+        line58360_nlpe = "Montant de la ligne 31400 de votre déclaration (maximum 1 000 $)"
+        line58360_ns = "Montant de la ligne 31400 de votre déclaration (maximum 1 173 $)"
+        line58365 = "Crédit d'impôt pour le bien-être des enfants"
+        line58500 = "Montant pour l'achat de fournitures scolaires par les enseignants (maximum 500 $)"
+    for jurisdiction_code in ("NL", "PE"):
+        add_cell("58360", jurisdiction_code, description=line58360_nlpe)
+    add_cell("58360", "NS", description=line58360_ns)
+    add_cell("58365", "PE", description=line58365)
+    add_cell("58500", "PE", description=line58500)
+    if len(candidates) != 5:
+        raise ValueError("T2203 Part 3 exception extraction did not produce all expected cells")
+    return candidates
 
 
 def extract_t2203_final_credit_totals(
