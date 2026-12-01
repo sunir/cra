@@ -1,0 +1,22 @@
+{
+  "experiment": "[P6] PDFium page text can replace PDFPlumber text for static identity anchors",
+  "input": "data/sources/t1-t2203/t2203-25e.pdf",
+  "comparison": "PDFPlumber and PDFium PageGeometry text normalized by removing all whitespace and case folding",
+  "result": {
+    "page_count_pdfplumber": 106,
+    "page_count_pdfium": 106,
+    "pages_with_identical_normalized_text": 1,
+    "pages_with_different_normalized_text": 105,
+    "sample_similarity_ratio_after_normalization": {
+      "page_0": 0.997,
+      "page_1": 0.943,
+      "page_2": 0.955,
+      "page_3": 0.977,
+      "page_13": 0.747,
+      "page_50": 0.95,
+      "page_105": 0.996
+    },
+    "decision": "Do not route exact long-text identity anchors through a backend switch until matching is based on stable positioned structure or another parity-tested representation."
+  },
+  "interpretation": "Most extracted text is similar, but backend reading order differs; exact substring anchors can be lost even after whitespace normalization."
+}
