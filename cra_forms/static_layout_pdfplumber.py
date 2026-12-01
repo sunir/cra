@@ -3409,102 +3409,103 @@ def extract_t2203_nl428_tax_table_candidates(
 
 def extract_t2203_part2_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Extract the entered amount and percentage cells on T2203 Part 2."""
     if language not in {"en", "fr"}:
         raise ValueError("T2203 Part 2 extraction requires an official language")
-    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
-        if len(document.pages) < 4:
-            raise ValueError("T2203 Part 2 page is missing")
-        page = document.pages[3]
-        extracted_words = page.extract_words(x_tolerance=1.5, y_tolerance=3)
-        normalized = " ".join(word["text"] for word in extracted_words)
-        marker = ("Part 2 – Federal surtax and refundable Quebec abatement" if language == "en"
-                  else "Partie 2 – Surtaxe fédérale et abattement du Québec remboursable")
-        if marker not in normalized:
-            raise ValueError("T2203 Part 2 heading does not match the selected language")
-        layouts = {
-            4:(488.75,570.25,552.0,"decimal"), 5:(488.75,570.25,552.0,"decimal"),
-            6:(488.75,570.25,552.0,"decimal"), 7:(500.75,570.25,None,"percentage"),
-            8:(500.75,570.25,552.0,"decimal"), 10:(500.75,570.5,552.0,"decimal"),
-            11:(488.75,570.25,552.0,"decimal"), 12:(500.75,570.25,None,"percentage"),
-            13:(500.75,570.25,552.0,"decimal"), 15:(500.75,570.5,552.0,"decimal"),
-        }
-        lines = {
-            4:("Basic federal tax from line 42900 of your return" if language=="en" else "Impôt fédéral de base de la ligne 42900 de votre déclaration"),
-            5:("amount from line 22 of your Form T1206" if language=="en" else "montant de la ligne 22 de votre formulaire T1206"),
-            6:("Enter whichever is more: amount from line 4 or line 5." if language=="en" else "Inscrivez le montant le plus élevé : ligne 4 ou ligne 5."),
-            7:("percentage of income" if language=="en" else "pourcentage du revenu"),
-            8:("Line 6 multiplied by the percentage from line 7" if language=="en" else "Ligne 6 multipliée par le pourcentage de la ligne 7"),
-            10:("Federal surtax on income allocated" if language=="en" else "Surtaxe fédérale sur le revenu alloué"),
-            11:("Enter whichever is more: amount from line 4 or line 5." if language=="en" else "Inscrivez le montant le plus élevé : ligne 4 ou ligne 5."),
-            12:("percentage of income" if language=="en" else "pourcentage du revenu"),
-            13:("Line 11 multiplied by the percentage from line 12" if language=="en" else "Ligne 11 multipliée par le pourcentage de la ligne 12"),
-            15:("Refundable Quebec abatement" if language=="en" else "Abattement du Québec remboursable"),
-        }
-        words=[{**w,"x0":_f32(w["x0"]),"x1":_f32(w["x1"]),"top":_f32(w["top"]),"bottom":_f32(w["bottom"])}
-               for w in extracted_words]
-        horizontal=[];vertical=[]
-        def segment(a,b):
-            x0,y0=map(_f32,a);x1,y1=map(_f32,b)
-            if abs(y0-y1)<.1:horizontal.append((y0,min(x0,x1),max(x0,x1)))
-            elif abs(x0-x1)<.1:vertical.append((x0,min(y0,y1),max(y0,y1)))
-        for item in page.lines:segment((item["x0"],item["top"]),(item["x1"],item["bottom"]))
-        for item in page.rects:
-            x0,y0,x1,y1=(item[k] for k in ("x0","top","x1","bottom"))
-            for a,b in (((x0,y0),(x1,y0)),((x1,y0),(x1,y1)),((x1,y1),(x0,y1)),((x0,y1),(x0,y0))):segment(a,b)
-        for curve in page.curves:
-            path=curve.get("path",[]);pts=[item[1] for item in path if item[0] in {"m","l"}]
-            for a,b in zip(pts,pts[1:]):segment(a,b)
-            if pts and any(item[0]=="h" for item in path):segment(pts[-1],pts[0])
-        candidates=[]
-        for number,(x0,x1,divider,value_type) in layouts.items():
-            labels=[w for w in words if w["text"]==str(number) and w["x0"]>570]
-            if len(labels)!=1:raise ValueError(f"T2203 Part 2 line {number} is not uniquely identified")
-            label=labels[0];label_bbox=tuple(label[k] for k in ("x0","top","x1","bottom"));cy=(label_bbox[1]+label_bbox[3])/2
-            if divider is not None:
-                found=[(x,y0,y1) for x,y0,y1 in vertical if abs(x-divider)<.6 and y0-.6<=cy<=y1+.6]
-                if len(found)!=1:raise ValueError(f"T2203 Part 2 line {number} has no unique cents divider")
-                _,top,bottom=found[0]
-                if not any(abs(y-bottom)<.6 and left<=x0+.5 and right>=x1-.5 for y,left,right in horizontal):
-                    raise ValueError(f"T2203 Part 2 line {number} has no verified lower cell boundary")
-            else:
-                edges=[y for y,left,right in horizontal if left<=x0+.5 and right>=x1-.5 and abs(y-cy)<=30]
-                upper=[y for y in edges if y<=cy];lower=[y for y in edges if y>=cy]
-                if not upper or not lower:raise ValueError(f"T2203 Part 2 line {number} percentage cell is not bounded")
-                top,bottom=max(upper),min(lower)
-                marks=[w for w in words if w["text"]=="%" and w["x0"]>560 and top<=w["top"]<=bottom]
-                if len(marks)!=1:raise ValueError(f"T2203 Part 2 line {number} percent symbol is not verified")
-            bbox=[x0+.5,top+.5,x1-(11.0 if value_type=="percentage" else .5),bottom-.5]
-            source=lines[number]
-            if source.casefold() not in normalized.casefold():raise ValueError(f"T2203 Part 2 line {number} source description is missing")
-            fid=f"T2203:{edition_id}:line:{number}:0:{value_type}";line_label="line" if language=="en" else "ligne"
-            candidates.append({"field_id":fid,"identifier_kind":"line","printed_identifier":str(number),"occurrence":0,
-                "value_type":value_type,"description":f"{'Part' if language=='en' else 'Partie'} 2 {line_label} {number}: {source}.",
-                "page_index":3,"bbox":bbox,"label_bbox":list(label_bbox),"coordinate_space":"pymupdf_page_top_left_points",
-                "extraction_method":"t2203-part2-line-cell-v1","status":"geometry_candidate_review_required",
-                "decimal_divider_x":divider,"evidence":{"source_text":source,"source_page_index":3,
-                "row_top_rule_y":top,"row_bottom_rule_y":bottom,"cell_border_x":[x0,x1],"decimal_divider_x":divider}})
-        if len(candidates)!=10:raise ValueError("T2203 Part 2 extraction did not produce all 10 entered fields")
-        by_line={c["printed_identifier"]:c["field_id"] for c in candidates}
-        select11=("Enter whichever is more: amount from line 4 or line 5. (If you are subject to minimum tax, enter the amount from line 7 of Part 6 of your Form T691 instead.)" if language=="en" else
-            "Inscrivez le montant le plus élevé : ligne 4 ou ligne 5. (Si vous êtes assujetti à l'impôt minimum, inscrivez le montant de la ligne 7 de la partie 6 de votre formulaire T691.)")
-        rule_texts={"select-line11":select11,"calculation-line8":lines[8],
-            "calculation-line10":("Line 8 multiplied by the percentage from line 9 (1)" if language=="en" else "Ligne 8 multipliée par le pourcentage de la ligne 9 (1)"),
-            "calculation-line13":lines[13],
-            "calculation-line15":("Line 13 multiplied by the percentage from line 14" if language=="en" else "Ligne 13 multipliée par le pourcentage de la ligne 14")}
-        rules=[]
-        for suffix,source,inputs,output in (("select-line6",lines[6],["4","5"],"6"),
-            ("calculation-line8",rule_texts["calculation-line8"],["6","7"],"8"),
-            ("calculation-line10",rule_texts["calculation-line10"],["8"],"10"),
-            ("select-line11",rule_texts["select-line11"],["4","5"],"11"),
-            ("calculation-line13",rule_texts["calculation-line13"],["11","12"],"13"),
-            ("calculation-line15",rule_texts["calculation-line15"],["13"],"15")):
-            if source.casefold() not in normalized.casefold():raise ValueError(f"T2203 Part 2 instruction {suffix} is missing")
-            rules.append({"rule_id":f"T2203:{edition_id}:part2:{suffix}","rule_kind":"calculation_instruction","rule_text":source,
-                "logic_status":"written_only","extraction_method":"t2203-part2-instruction-text-v1","source_page_index":3,
-                "input_field_ids":[by_line[n] for n in inputs],"output_field_ids":[by_line[output]]})
-        return candidates,rules
+    pages = read_pdf_geometry(pdf_bytes, backend=backend, page_indices=(3,))
+    if not pages:
+        raise ValueError("T2203 Part 2 page is missing")
+    page = pages[0]
+    extracted_words = [
+        {"text": word.text or "", "x0": word.bbox.left, "top": word.bbox.top,
+         "x1": word.bbox.right, "bottom": word.bbox.bottom}
+        for word in sorted(page.of_kind("word"), key=lambda item: item.source_order)
+    ]
+    normalized = " ".join(word["text"] for word in extracted_words)
+    # PDFium may split a printed two-digit line anchor into adjacent digits
+    # when the font's inter-glyph gap is just above the word threshold.
+    normalized = re.sub(
+        r"\b(line|ligne)\s+(\d)\s+(\d)\b",
+        r"\1 \2\3", normalized, flags=re.IGNORECASE,
+    )
+    marker = ("Part 2 – Federal surtax and refundable Quebec abatement" if language == "en"
+              else "Partie 2 – Surtaxe fédérale et abattement du Québec remboursable")
+    if marker not in normalized:
+        raise ValueError("T2203 Part 2 heading does not match the selected language")
+    layouts = {
+        4:(488.75,570.25,552.0,"decimal"), 5:(488.75,570.25,552.0,"decimal"),
+        6:(488.75,570.25,552.0,"decimal"), 7:(500.75,570.25,None,"percentage"),
+        8:(500.75,570.25,552.0,"decimal"), 10:(500.75,570.5,552.0,"decimal"),
+        11:(488.75,570.25,552.0,"decimal"), 12:(500.75,570.25,None,"percentage"),
+        13:(500.75,570.25,552.0,"decimal"), 15:(500.75,570.5,552.0,"decimal"),
+    }
+    lines = {
+        4:("Basic federal tax from line 42900 of your return" if language=="en" else "Impôt fédéral de base de la ligne 42900 de votre déclaration"),
+        5:("amount from line 22 of your Form T1206" if language=="en" else "montant de la ligne 22 de votre formulaire T1206"),
+        6:("Enter whichever is more: amount from line 4 or line 5." if language=="en" else "Inscrivez le montant le plus élevé : ligne 4 ou ligne 5."),
+        7:("percentage of income" if language=="en" else "pourcentage du revenu"),
+        8:("Line 6 multiplied by the percentage from line 7" if language=="en" else "Ligne 6 multipliée par le pourcentage de la ligne 7"),
+        10:("Federal surtax on income allocated" if language=="en" else "Surtaxe fédérale sur le revenu alloué"),
+        11:("Enter whichever is more: amount from line 4 or line 5." if language=="en" else "Inscrivez le montant le plus élevé : ligne 4 ou ligne 5."),
+        12:("percentage of income" if language=="en" else "pourcentage du revenu"),
+        13:("Line 11 multiplied by the percentage from line 12" if language=="en" else "Ligne 11 multipliée par le pourcentage de la ligne 12"),
+        15:("Refundable Quebec abatement" if language=="en" else "Abattement du Québec remboursable"),
+    }
+    words=[{**w,"x0":_f32(w["x0"]),"x1":_f32(w["x1"]),"top":_f32(w["top"]),"bottom":_f32(w["bottom"])}
+           for w in extracted_words]
+    raw_horizontal, raw_vertical = page.axis_aligned_segments()
+    horizontal = [(_f32(y), _f32(x0), _f32(x1)) for y, x0, x1 in raw_horizontal]
+    vertical = [(_f32(x), _f32(y0), _f32(y1)) for x, y0, y1 in raw_vertical]
+    candidates=[]
+    for number,(x0,x1,divider,value_type) in layouts.items():
+        labels=[w for w in words if w["text"]==str(number) and w["x0"]>570]
+        if len(labels)!=1:raise ValueError(f"T2203 Part 2 line {number} is not uniquely identified")
+        label=labels[0];label_bbox=tuple(label[k] for k in ("x0","top","x1","bottom"));cy=(label_bbox[1]+label_bbox[3])/2
+        if divider is not None:
+            found=[(x,y0,y1) for x,y0,y1 in vertical if abs(x-divider)<.6 and y0-.6<=cy<=y1+.6]
+            if len(found)!=1:raise ValueError(f"T2203 Part 2 line {number} has no unique cents divider")
+            _,top,bottom=found[0]
+            if not any(abs(y-bottom)<.6 and left<=x0+.5 and right>=x1-.5 for y,left,right in horizontal):
+                raise ValueError(f"T2203 Part 2 line {number} has no verified lower cell boundary")
+        else:
+            edges=[y for y,left,right in horizontal if left<=x0+.5 and right>=x1-.5 and abs(y-cy)<=30]
+            upper=[y for y in edges if y<=cy];lower=[y for y in edges if y>=cy]
+            if not upper or not lower:raise ValueError(f"T2203 Part 2 line {number} percentage cell is not bounded")
+            top,bottom=max(upper),min(lower)
+            marks=[w for w in words if w["text"]=="%" and w["x0"]>560 and top<=w["top"]<=bottom]
+            if len(marks)!=1:raise ValueError(f"T2203 Part 2 line {number} percent symbol is not verified")
+        bbox=[x0+.5,top+.5,x1-(11.0 if value_type=="percentage" else .5),bottom-.5]
+        source=lines[number]
+        if source.casefold() not in normalized.casefold():raise ValueError(f"T2203 Part 2 line {number} source description is missing")
+        fid=f"T2203:{edition_id}:line:{number}:0:{value_type}";line_label="line" if language=="en" else "ligne"
+        candidates.append({"field_id":fid,"identifier_kind":"line","printed_identifier":str(number),"occurrence":0,
+            "value_type":value_type,"description":f"{'Part' if language=='en' else 'Partie'} 2 {line_label} {number}: {source}.",
+            "page_index":3,"bbox":bbox,"label_bbox":list(label_bbox),"coordinate_space":page.coordinate_space,
+            "extraction_method":"t2203-part2-line-cell-v1","status":"geometry_candidate_review_required",
+            "decimal_divider_x":divider,"evidence":{"source_text":source,"source_page_index":3,
+            "row_top_rule_y":top,"row_bottom_rule_y":bottom,"cell_border_x":[x0,x1],"decimal_divider_x":divider}})
+    if len(candidates)!=10:raise ValueError("T2203 Part 2 extraction did not produce all 10 entered fields")
+    by_line={c["printed_identifier"]:c["field_id"] for c in candidates}
+    select11=("Enter whichever is more: amount from line 4 or line 5. (If you are subject to minimum tax, enter the amount from line 7 of Part 6 of your Form T691 instead.)" if language=="en" else
+        "Inscrivez le montant le plus élevé : ligne 4 ou ligne 5. (Si vous êtes assujetti à l'impôt minimum, inscrivez le montant de la ligne 7 de la partie 6 de votre formulaire T691.)")
+    rule_texts={"select-line11":select11,"calculation-line8":lines[8],
+        "calculation-line10":("Line 8 multiplied by the percentage from line 9 (1)" if language=="en" else "Ligne 8 multipliée par le pourcentage de la ligne 9 (1)"),
+        "calculation-line13":lines[13],
+        "calculation-line15":("Line 13 multiplied by the percentage from line 14" if language=="en" else "Ligne 13 multipliée par le pourcentage de la ligne 14")}
+    rules=[]
+    for suffix,source,inputs,output in (("select-line6",lines[6],["4","5"],"6"),
+        ("calculation-line8",rule_texts["calculation-line8"],["6","7"],"8"),
+        ("calculation-line10",rule_texts["calculation-line10"],["8"],"10"),
+        ("select-line11",rule_texts["select-line11"],["4","5"],"11"),
+        ("calculation-line13",rule_texts["calculation-line13"],["11","12"],"13"),
+        ("calculation-line15",rule_texts["calculation-line15"],["13"],"15")):
+        if source.casefold() not in normalized.casefold():raise ValueError(f"T2203 Part 2 instruction {suffix} is missing")
+        rules.append({"rule_id":f"T2203:{edition_id}:part2:{suffix}","rule_kind":"calculation_instruction","rule_text":source,
+            "logic_status":"written_only","extraction_method":"t2203-part2-instruction-text-v1","source_page_index":3,
+            "input_field_ids":[by_line[n] for n in inputs],"output_field_ids":[by_line[output]]})
+    return candidates,rules
 
 
 def _extract_t2203_nl428_second_page_pdfplumber(

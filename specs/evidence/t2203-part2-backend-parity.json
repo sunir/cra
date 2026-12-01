@@ -1,0 +1,20 @@
+{
+  "experiment": "[P6] T2203 Part 2 extraction through intrinsic PDF geometry preserves backend parity",
+  "inputs": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "backends": ["pdfplumber", "pdfium"],
+  "result": {
+    "languages": 2,
+    "fields_per_language": 10,
+    "rules_per_language": 6,
+    "field_ids_descriptions_value_types_equal": true,
+    "rules_equal": true,
+    "writable_bbox_max_delta_points": 0.000030518,
+    "label_bbox_max_delta_points": 1.863021851,
+    "parity_test": "tests/test_pdf_backend_facade.py::test_t2203_part2_public_facade_preserves_backend_parity",
+    "parity_test_result": "passed"
+  },
+  "tradeoff": "Text glyph label boxes vary across backends; writable cell geometry and extracted data are equivalent within the tested tolerances."
+}

@@ -88,9 +88,12 @@ def extract_t2203_part1_candidates(
 
 def extract_t2203_part2_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """Use the permissive PDFPlumber backend for the T2203 Part 2 grid."""
-    return _extract_t2203_part2_pdfplumber(pdf_bytes, edition_id, language)
+    """Extract T2203 Part 2 through the intrinsic geometry backend interface."""
+    return _extract_t2203_part2_pdfplumber(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 
 
