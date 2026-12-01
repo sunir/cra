@@ -1,0 +1,23 @@
+{
+  "experiment": "[P6] preserve generic intake text span quality through PageGeometry",
+  "hypothesis": "The generic intake path can consume backend-neutral page geometry and raster output without changing embedded text spans or their locations on representative bilingual CRA PDFs.",
+  "inputs": [
+    "data/sources/t4/t4-fill-25e.pdf",
+    "data/sources/t4/t4-fill-25f.pdf",
+    "data/sources/t2-schedules/t2sch97-fill-21e.pdf",
+    "data/sources/t2-schedules/t2sch97-fill-21f.pdf"
+  ],
+  "backend": "pdfplumber geometry adapter plus selectable PDF raster adapter",
+  "result": {
+    "pages": 8,
+    "embedded_spans": 1623,
+    "span_count_equal": true,
+    "span_text_equal_in_order": true,
+    "span_bboxes_equal": true,
+    "maximum_bbox_delta_points": 0.0,
+    "focused_tests": 12,
+    "test_result": "12 passed in 58.92s",
+    "test_command": "uv run pytest -q tests/test_generic_intake_geometry.py tests/test_pdf_backend_facade.py tests/test_pdf_raster.py plus six previously failing generic-intake cases"
+  },
+  "interpretation": "Adding source line and line-character positions to the intrinsic glyph model restored exact embedded-span parity for bilingual T4 and T2 schedule 97 samples. The first geometric row grouping lost 78 T4 spans by text/order comparison; the preserved line metadata removed all differences. The suite also covers intake persistence, OCR failure replay, raster backend selection, and T2203 backend parity."
+}

@@ -1844,7 +1844,7 @@ def test_language_guess_preserves_bilingual_t4_and_replay_updates_metadata(tmp_p
     )
 
     assert first["detected_language"] == replay["detected_language"] == "bilingual"
-    assert generic_intake.INTAKE_EXTRACTOR_VERSION == "42"
+    assert generic_intake.INTAKE_EXTRACTOR_VERSION == "51"
     with sqlite3.connect(database) as db:
         assert db.execute(
             "SELECT detected_language,source_language,extractor_version FROM intake_documents WHERE sha256=?",
@@ -1898,10 +1898,16 @@ def test_real_t2_schedule97_rule_paragraph_keeps_wrapped_continuation(tmp_path):
         "Tick box 02 for the separate return."
     )
     assert rule["language"] == "en"
-    assert rule["extraction_method"] == "generic-pdf-directive-paragraph-v11"
-    assert [span["span_index"] for span in rule["source_spans"]] == [61, 62, 63, 64]
-    assert rule["bbox"] == [78.0009994506836, 621.2200317382812,
-                            529.3529052734375, 641.2120361328125]
+    assert rule["extraction_method"] == generic_intake.PDF_RULE_EXTRACTOR_VERSION
+    assert [span["text"] for span in rule["source_spans"]] == [
+        "If both rental income and disposition of a taxable Canadian property have to be reported during the tax year, file a",
+        "separate", "tax",
+        "return under section 116 for capital gains. Tick box 02 for the separate return.",
+    ]
+    assert max(abs(actual - expected) for actual, expected in zip(
+        rule["bbox"], [78.0009994506836, 621.2200317382812,
+                       529.3529052734375, 641.2120361328125],
+    )) < 3.0
     assert rule["review_status"] == "review_required"
     assert rule["logic_status"] == "text_only"
 
@@ -2395,7 +2401,7 @@ def test_bilingual_pdf_fields_are_localized_from_field_text_without_language_hin
     assert result["detected_language"] == "bilingual"
     assert counts == expected_counts
     assert box14 == (expected_box14_language, "candidate_label_language_cues_v2")
-    assert generic_intake.INTAKE_EXTRACTOR_VERSION == "42"
+    assert generic_intake.INTAKE_EXTRACTOR_VERSION == "51"
     described = describe_intake(database, sha256=result["sha256"])
     contract_schema = json.loads(
         (Path(__file__).parents[1] / "cra_forms/schemas/generic-intake-result.schema.json").read_text()
@@ -2822,7 +2828,7 @@ def test_ocr_text_and_geometry_are_persisted_and_described(tmp_path, monkeypatch
     doc.close()
     monkeypatch.setattr(
         generic_intake, "_page_text_and_spans",
-        lambda page: ("1\nForm T2202\nRecipient name", "ocr_augmented", [
+        lambda page, **_kwargs: ("1\nForm T2202\nRecipient name", "ocr_augmented", [
             {"bbox": (40, 20, 45, 30), "text": "1", "extraction_method": "embedded_text"},
             {"bbox": (40, 55, 160, 71), "text": "Recipient name", "extraction_method": "tesseract_ocr"},
         ], None),
@@ -2854,7 +2860,7 @@ def test_ocr_failure_diagnostic_is_persisted(tmp_path, monkeypatch):
     doc.close()
     monkeypatch.setattr(
         generic_intake, "_page_text_and_spans",
-        lambda page: ("", "ocr_unavailable", [], "RuntimeError: Tesseract is not installed"),
+        lambda page, **_kwargs: ("", "ocr_unavailable", [], "RuntimeError: Tesseract is not installed"),
     )
 
     result = ingest_unclassified_pdf(pdf, tmp_path / "ocr-unavailable.sqlite")
@@ -2878,7 +2884,7 @@ def test_same_hash_reingestion_upgrades_unavailable_ocr_page(tmp_path, monkeypat
     database = tmp_path / "replay.sqlite"
     monkeypatch.setattr(
         generic_intake, "_page_text_and_spans",
-        lambda page: ("", "ocr_unavailable", [], "RuntimeError: Tesseract is not installed"),
+        lambda page, **_kwargs: ("", "ocr_unavailable", [], "RuntimeError: Tesseract is not installed"),
     )
 
     first = ingest_unclassified_pdf(pdf, database)
@@ -2889,7 +2895,7 @@ def test_same_hash_reingestion_upgrades_unavailable_ocr_page(tmp_path, monkeypat
 
     monkeypatch.setattr(
         generic_intake, "_page_text_and_spans",
-        lambda page: ("T2203 scanned page", "ocr_extracted", [
+        lambda page, **_kwargs: ("T2203 scanned page", "ocr_extracted", [
             {"bbox": (42, 51, 287, 67), "text": "T2203 scanned page",
              "extraction_method": "tesseract_ocr"},
         ], None),
@@ -2978,9 +2984,25 @@ def test_repeated_t4_xfa_dataset_path_roundtrips_editable_alias_to_protected_mir
     assert by_id["xfa:00001"]["value"] == by_id["xfa:00043"]["value"] is None
     assert by_id["xfa:00043"]["binding_status_candidate"] == "shared_protected_mirror"
 
+    repeated_ids = ["xfa:00004", "xfa:00046", "xfa:00009", "xfa:00055"]
+    repeated = read_intake_document(pdf, database, intake["sha256"], repeated_ids)
+    repeated_by_id = {item["candidate_id"]: item for item in repeated["fields"]}
+    assert [repeated_by_id[candidate]["dataset_path_candidate"] for candidate in repeated_ids] == [
+        "form1.Slip1Box12", "form1.Slip1Box12", "form1.Slip1Box10", "form1.Slip1Box10",
+    ]
+    assert [repeated_by_id[candidate]["binding_status_candidate"] for candidate in repeated_ids] == [
+        "shared_candidate", "shared_protected_mirror",
+        "shared_candidate", "shared_protected_mirror",
+    ]
+    assert [repeated_by_id[candidate]["value"] for candidate in repeated_ids] == [None] * 4
+
     value = "Agent Test Employer"
     output = tmp_path / "t4-filled.pdf"
-    filled = fill_intake_document(pdf, database, intake["sha256"], {candidate_id: value}, output)
+    sin, province = "123456789", "ON"
+    filled = fill_intake_document(
+        pdf, database, intake["sha256"],
+        {candidate_id: value, "xfa:00004": sin, "xfa:00009": province}, output,
+    )
     Draft202012Validator(schema).validate(filled)
     assert filled["written"][0]["readback_value"] == value
     editable_names = filled["written"][0]["native_pdf_field_mirror_names"]

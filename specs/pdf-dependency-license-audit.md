@@ -27,8 +27,17 @@ Upstream: [PyMuPDF licensing statement](https://github.com/pymupdf/PyMuPDF/blob/
 
 - `cra_forms/static_layout.py` no longer imports or opens PyMuPDF PDFs. The T2203 migrations recorded under `specs/evidence/*intrinsic-migration.json` were compared against PDFium and PDFPlumber; their per-form results include the remaining geometry drift.
 - `cra_forms/pdf_geometry.py` defines the backend-neutral page, word, path, and rectangle model with PDFPlumber and PDFium adapters.
+- The manifest-free generic intake path now consumes `PageGeometry` and the raster adapter instead of PDFPlumber/PDFium page objects. Its embedded spans match exactly on 1,623 spans across bilingual T4 and T2 Schedule 97 samples. The PDFium geometry model still lacks parity evidence on the full form corpus.
 - Many other form extractors still call PDFPlumber directly, especially in `static_layout_pdfplumber.py`. PDFPlumber is permissively licensed, so this does not block Apache-2.0 distribution, but it remains an abstraction gap if the implementation must switch backends without form-level changes.
 - The built CRA wheel metadata was checked after the dependency change: PyMuPDF appears only as `Requires-Dist` guarded by `extra == "test"`; the base runtime `Requires-Dist` list has no PyMuPDF entry.
+
+## `%bbox` project fit
+
+The adjacent `%bbox` checkout was fast-forwarded from `origin/main` on 2026-12-01 to `f2868bc`. Its source is MIT-licensed, and its local `data-grammar` dependency also declares MIT. `%bbox` consumes positioned text boxes from OCR or JSON and builds spatial layouts; it does not open or render PDFs. It is therefore not a substitute for the PDF geometry or raster backends and is not currently a CRA runtime dependency. It may be useful downstream of OCR for grouping extracted words and inspecting page structure, provided CRA passes a documented coordinate space and page dimensions with each set of boxes. No CRA integration or quality claim is made yet.
+
+## Optional Node raster comparison tools
+
+The installed `tools/pdfjs-xfa-renderer` development tree was inspected on 2026-12-01. Its direct and transitive packages report permissive licenses: `pdfjs-dist` is Apache-2.0; `@napi-rs/canvas` and its Linux native packages are MIT; `playwright` and `playwright-core` are Apache-2.0; `node-readable-to-web-readable-stream` is MIT. PDF.js is a viable optional raster backend for Node-enabled environments. It is not currently a Python package dependency, and CRA's default scan renderer remains PDFium because the measured output varies by form. Preserve the listed notices if bundling this Node tool tree.
 
 ## Release checks still required
 

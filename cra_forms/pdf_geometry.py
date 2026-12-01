@@ -271,22 +271,35 @@ class PdfPlumberBackend:
                 if selected is not None and page_index not in selected:
                     continue
                 objects: list[PageObject] = []
+                page_chars = page.chars
+                glyph_line_positions = {
+                    id(char): (line_index, char_index)
+                    for line_index, line in enumerate(page.extract_text_lines(return_chars=True))
+                    for char_index, char in enumerate(line.get("chars", []))
+                }
                 # Keep each backend sequence exactly as emitted. Cross-type
                 # content-stream order is not reliably exposed by pdfplumber.
                 groups = (
-                    ("glyph", page.chars), ("line", page.lines),
+                    ("glyph", page_chars), ("line", page.lines),
                     ("rect", page.rects), ("curve", page.curves),
+                    ("image", page.images),
                 )
                 for kind, source_objects in groups:
                     for source_order, raw in enumerate(source_objects):
                         bbox = Rect(*(float(raw[key]) for key in ("x0", "top", "x1", "bottom")))
                         excluded = {"text"}
+                        metadata = _primitive_metadata(raw, excluded)
+                        if kind == "glyph":
+                            line_position = glyph_line_positions.get(id(raw))
+                            if line_position is not None:
+                                metadata = (*metadata, ("line_index", line_position[0]),
+                                            ("line_char_index", line_position[1]))
                         objects.append(PageObject(
                             kind=kind,
                             bbox=bbox,
                             source_order=source_order,
                             text=raw.get("text") if kind == "glyph" else None,
-                            metadata=_primitive_metadata(raw, excluded),
+                            metadata=metadata,
                         ))
                 for source_order, raw in enumerate(page.extract_words(x_tolerance=1.5, y_tolerance=3)):
                     objects.append(PageObject(
@@ -396,7 +409,7 @@ class PdfiumBackend:
                                 if pdfium_raw.FPDFPathSegment_GetClose(segment):
                                     path.append(("h", ()))
                         objects.append(PageObject(
-                            kind="curve" if raw.type == 2 else "object",
+                            kind="curve" if raw.type == 2 else "image" if raw.type == 3 else "object",
                             bbox=Rect(x0, height - y1, x1, height - y0),
                             source_order=source_order,
                             metadata=(("backend", self.name), ("pdfium_object_type", int(raw.type)),

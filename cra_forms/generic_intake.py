@@ -7,12 +7,14 @@ control is a taxpayer input or assign a tax meaning to printed text.
 from __future__ import annotations
 
 import hashlib
+from importlib.metadata import PackageNotFoundError, version as package_version
 import json
 import platform
 import re
 import shutil
 import sqlite3
 import subprocess
+import threading
 import unicodedata
 from collections import Counter
 from functools import lru_cache
@@ -20,7 +22,6 @@ from pathlib import Path
 from typing import Any, Mapping, Sequence
 from urllib.parse import urlparse
 
-import pymupdf
 import pypdf
 from pypdf import PdfReader
 
@@ -28,11 +29,14 @@ from .ingest import _apply_exact_pdf_tooltips, _canonical_xfa_path, _extract_xfa
 from .db_writes import OCR_LOCK, SQLITE_WRITE_LOCK
 from .geometry import pdf_rect_to_canonical_top_left
 from .pdf_safety import signature_status as _pdf_signature_status
+from .pdf_geometry import PageGeometry, read_pdf_geometry
+from .pdf_raster import render_pdf_raster
 
-INTAKE_EXTRACTOR_VERSION = "42"
-PDF_RULE_EXTRACTOR_VERSION = "generic-pdf-directive-paragraph-v11"
+INTAKE_EXTRACTOR_VERSION = "51"
+PDF_RULE_EXTRACTOR_VERSION = "generic-pdf-directive-paragraph-v13"
 OCR_POLICY = "native_text_plus_bilingual_sparse_page_ocr"
 SIGNATURE_POLICY_VERSION = "pdf-signature-state-v1"
+_PDFIUM_LOCK = threading.RLock()  # legacy page-object test seam only
 
 
 @lru_cache(maxsize=1)
@@ -55,9 +59,17 @@ def _intake_tool_versions() -> dict[str, str]:
     return {
         "python": platform.python_version(),
         "pypdf": pypdf.__version__,
-        "pymupdf": pymupdf.__version__,
+        "pdfplumber": _package_version("pdfplumber"),
+        "pypdfium2": _package_version("pypdfium2"),
         "tesseract": tesseract_version,
     }
+
+
+def _package_version(name: str) -> str:
+    try:
+        return package_version(name)
+    except PackageNotFoundError:
+        return "not_installed"
 
 
 def current_intake_stage_hashes(db: sqlite3.Connection) -> set[str]:
@@ -649,19 +661,269 @@ def _nullable_bbox(values: list[Any]) -> list[float] | None:
     return [float(value) for value in values] if all(value is not None for value in values) else None
 
 
-def _page_text_and_spans(page: Any) -> tuple[str, str, list[dict[str, Any]], str | None]:
-    """Extract embedded text and OCR image pages with no or very sparse text."""
+def _pdfplumber_text_spans(page: Any, method: str) -> list[dict[str, Any]]:
+    """Compatibility adapter for legacy tests that provide a PDFPlumber page."""
+    spans = []
+    for line in page.extract_text_lines(return_chars=True):
+        chars = sorted(line.get("chars", []), key=lambda char: float(char["x0"]))
+        groups: list[list[dict[str, Any]]] = []
+        for char in chars:
+            if not groups:
+                groups.append([char])
+                continue
+            previous = groups[-1][-1]
+            gap = float(char["x0"]) - float(previous["x1"])
+            same_style = (char.get("fontname"), round(float(char.get("size", 0)), 2)) == (
+                previous.get("fontname"), round(float(previous.get("size", 0)), 2),
+            )
+            if not same_style or gap > max(3.0, float(char.get("size", 0)) * 0.35):
+                groups.append([char])
+            else:
+                groups[-1].append(char)
+        for group in groups:
+            text_parts = []
+            for index, char in enumerate(group):
+                if index and float(char["x0"]) - float(group[index - 1]["x1"]) > 0.5:
+                    text_parts.append(" ")
+                text_parts.append(str(char.get("text", "")))
+            text = "".join(text_parts).rstrip()
+            if text.strip():
+                spans.append({
+                    "bbox": [min(float(char["x0"]) for char in group),
+                             min(float(char["top"]) for char in group),
+                             max(float(char["x1"]) for char in group),
+                             max(float(char["bottom"]) for char in group)],
+                    "text": text, "extraction_method": method,
+                })
+    return spans
+
+
+def _geometry_text_spans(page: PageGeometry, method: str) -> list[dict[str, Any]]:
+    """Build styled text spans from the backend-neutral positioned glyphs."""
+    spans = []
+    glyphs = [item for item in page.of_kind("glyph") if not (item.text or "").isspace()]
+    line_groups: dict[int, list[Any]] = {}
+    for glyph in glyphs:
+        line_index = glyph.values().get("line_index")
+        if isinstance(line_index, int):
+            line_groups.setdefault(line_index, []).append(glyph)
+    if line_groups:
+        # Preserve the source reader's visual line decisions as neutral model
+        # metadata. This avoids rebuilding lines from glyph y-coordinates,
+        # which splits T4 labels with mixed font sizes.
+        rows = [line_groups[index] for index in sorted(line_groups)]
+    else:
+        rows: list[list[Any]] = []
+        for glyph in sorted(glyphs, key=lambda item: (
+            item.bbox.top, item.bbox.left, item.source_order,
+        )):
+            center_y = (glyph.bbox.top + glyph.bbox.bottom) / 2
+            row = next((candidate for candidate in rows if abs(
+                center_y - sum((item.bbox.top + item.bbox.bottom) / 2 for item in candidate)
+                / len(candidate)
+            ) <= 2.0), None)
+            if row is None:
+                rows.append([glyph])
+            else:
+                row.append(glyph)
+    for line in rows:
+        chars = sorted(line, key=lambda item: (
+            item.bbox.left,
+            item.values().get("line_char_index", item.source_order),
+        ))
+        groups: list[list[dict[str, Any]]] = []
+        for glyph in chars:
+            values = glyph.values()
+            char = {
+                "x0": glyph.bbox.left, "top": glyph.bbox.top,
+                "x1": glyph.bbox.right, "bottom": glyph.bbox.bottom,
+                "text": glyph.text or "", "fontname": values.get("fontname"),
+                "size": values.get("size", 0),
+            }
+            if not groups:
+                groups.append([char])
+                continue
+            previous = groups[-1][-1]
+            gap = float(char["x0"]) - float(previous["x1"])
+            same_style = (char.get("fontname"), round(float(char.get("size", 0)), 2)) == (
+                previous.get("fontname"), round(float(previous.get("size", 0)), 2),
+            )
+            if not same_style or gap > max(3.0, float(char.get("size", 0)) * 0.35):
+                groups.append([char])
+            else:
+                groups[-1].append(char)
+        for group in groups:
+            text_parts: list[str] = []
+            for index, char in enumerate(group):
+                if index and float(char["x0"]) - float(group[index - 1]["x1"]) > 0.5:
+                    text_parts.append(" ")
+                text_parts.append(str(char.get("text", "")))
+            text = "".join(text_parts).rstrip()
+            if not text.strip():
+                continue
+            spans.append({
+                "bbox": [min(float(c["x0"]) for c in group), min(float(c["top"]) for c in group),
+                         max(float(c["x1"]) for c in group), max(float(c["bottom"]) for c in group)],
+                "text": text, "extraction_method": method,
+            })
+    return spans
+
+
+def _tesseract_page_text(
+    page: Any, *, dpi: int = 200, language: str = "eng+fra",
+) -> tuple[str, list[dict[str, Any]]]:
+    """Legacy page-object adapter for positioned Tesseract TSV output."""
+    from io import BytesIO
+
+    # PDFium is process-global and explicitly not thread-safe, including calls
+    # on distinct documents. Keep the native render and bitmap conversion in
+    # one critical section; OCR itself can proceed concurrently afterward.
+    with _PDFIUM_LOCK:
+        image = page.render(scale=dpi / 72).to_pil()
+    encoded = BytesIO()
+    image.save(encoded, format="PNG")
+    return _tesseract_png_text(encoded.getvalue(), image.width, image.height,
+                               width_points=image.width * 72 / dpi,
+                               height_points=image.height * 72 / dpi,
+                               language=language)
+
+
+def _tesseract_png_text(
+    png: bytes, pixel_width: int, pixel_height: int, *,
+    width_points: float, height_points: float, language: str,
+) -> tuple[str, list[dict[str, Any]]]:
+    import csv
+
+    result = subprocess.run(
+        ["tesseract", "stdin", "stdout", "-l", language, "--psm", "3", "tsv"],
+        input=png, capture_output=True, timeout=120, check=False,
+    )
+    if result.returncode:
+        raise RuntimeError(result.stderr.decode("utf-8", "replace").strip() or "Tesseract failed")
+    rows = csv.DictReader(result.stdout.decode("utf-8", "replace").splitlines(), delimiter="\t")
+    x_factor = width_points / pixel_width
+    y_factor = height_points / pixel_height
+    spans: list[dict[str, Any]] = []
+    words: list[str] = []
+    for row in rows:
+        text = (row.get("text") or "").strip()
+        if row.get("level") != "5" or not text:
+            continue
+        try:
+            left, top = float(row["left"]) * x_factor, float(row["top"]) * y_factor
+            right = left + float(row["width"]) * x_factor
+            bottom = top + float(row["height"]) * y_factor
+        except (KeyError, TypeError, ValueError):
+            continue
+        words.append(text)
+        spans.append({"bbox": [left, top, right, bottom], "text": text,
+                      "extraction_method": "tesseract_ocr"})
+    return " ".join(words), spans
+
+
+def _page_text_and_spans(
+    page: Any, *, pdf_bytes: bytes | None = None,
+) -> tuple[str, str, list[dict[str, Any]], str | None]:
+    """Extract text and OCR sparse image pages from the intrinsic page model."""
+    if isinstance(page, PageGeometry):
+        text = page.text or ""
+        embedded_spans = _geometry_text_spans(page, "embedded_text") if text.strip() else []
+        if not page.of_kind("image"):
+            return text, "extracted" if text.strip() else "no_embedded_text", embedded_spans, None
+        if text.strip() and sum(char.isalnum() for char in text) >= 30:
+            return text, "extracted", embedded_spans, None
+        if pdf_bytes is None:
+            return text, "ocr_augmentation_unavailable", embedded_spans, (
+                "PDF bytes are required to render an image page for OCR"
+            )
+        try:
+            with OCR_LOCK:
+                raster = render_pdf_raster(
+                    pdf_bytes, page.page_index, scale=200 / 72,
+                )
+                from PIL import Image
+                from io import BytesIO
+                image = Image.frombytes(
+                    "L", (raster.pixel_width, raster.pixel_height), raster.grayscale,
+                )
+                encoded = BytesIO()
+                image.save(encoded, format="PNG")
+                ocr_text, ocr_spans = _tesseract_png_text(
+                    encoded.getvalue(), raster.pixel_width, raster.pixel_height,
+                    width_points=raster.width_points, height_points=raster.height_points,
+                    language="eng+fra",
+                )
+        except Exception as exc:
+            if text.strip():
+                return text, "ocr_augmentation_unavailable", embedded_spans, f"{type(exc).__name__}: {exc}"
+            return "", "ocr_unavailable", [], f"{type(exc).__name__}: {exc}"
+        if not text.strip():
+            return ocr_text, "ocr_extracted" if ocr_text.strip() else "ocr_empty", ocr_spans, None
+        merged_spans = list(embedded_spans)
+        for candidate in ocr_spans:
+            x0, y0, x1, y1 = candidate["bbox"]
+            area = max(0.0, x1 - x0) * max(0.0, y1 - y0)
+            duplicate = False
+            if area:
+                for existing in embedded_spans:
+                    a0, b0, a1, b1 = existing["bbox"]
+                    overlap = max(0.0, min(x1, a1) - max(x0, a0)) * max(0.0, min(y1, b1) - max(y0, b0))
+                    if overlap / area >= 0.5:
+                        duplicate = True
+                        break
+            if not duplicate:
+                merged_spans.append(candidate)
+        combined_text = "\n".join(part for part in (text.strip(), ocr_text.strip()) if part)
+        return combined_text, "ocr_augmented", merged_spans, None
+
+    # Retain the small legacy-page seam for callers that provide a PyMuPDF-
+    # compatible page object; production intake uses PageGeometry/PdfRasterBackend.
+    if not hasattr(page, "extract_text"):
+        try:
+            text = page.get_text()
+            embedded_spans = _layout_text_spans(
+                page.get_text("dict") if text.strip() else {"blocks": []}, "embedded_text",
+            )
+        except Exception as exc:
+            text, embedded_spans = "", []
+            embedded_error = f"embedded_text_failed:{type(exc).__name__}"
+        else:
+            embedded_error = None
+        images = page.get_images(full=True)
+        if not images or (text.strip() and sum(c.isalnum() for c in text) >= 30):
+            return text, "extracted" if text.strip() else "no_embedded_text", embedded_spans, embedded_error
+        try:
+            with OCR_LOCK:
+                textpage = page.get_textpage_ocr(language="eng+fra", dpi=200, full=True)
+                ocr_text = page.get_text("text", textpage=textpage)
+                ocr_spans = _layout_text_spans(page.get_text("dict", textpage=textpage), "tesseract_ocr")
+        except Exception as exc:
+            if text.strip():
+                return text, "ocr_augmentation_unavailable", embedded_spans, f"{type(exc).__name__}: {exc}"
+            return "", "ocr_unavailable", [], f"{type(exc).__name__}: {exc}"
+        if not text.strip():
+            return ocr_text, "ocr_extracted" if ocr_text.strip() else "ocr_empty", ocr_spans, None
+        merged_spans = list(embedded_spans)
+        for candidate in ocr_spans:
+            x0, y0, x1, y1 = candidate["bbox"]
+            area = max(0.0, x1 - x0) * max(0.0, y1 - y0)
+            if not area or not any(
+                max(0.0, min(x1, b[2]) - max(x0, b[0]))
+                * max(0.0, min(y1, b[3]) - max(y0, b[1])) / area >= 0.5
+                for span in embedded_spans for b in [span["bbox"]]
+            ):
+                merged_spans.append(candidate)
+        return "\n".join(part for part in (text.strip(), ocr_text.strip()) if part), "ocr_augmented", merged_spans, None
     try:
-        text = page.get_text()
+        text = page.extract_text() or ""
     except Exception as exc:
         text = ""
         embedded_error = f"embedded_text_failed:{type(exc).__name__}"
     else:
         embedded_error = None
     embedded_text = text
-    embedded_layout = page.get_text("dict") if text.strip() else {"blocks": []}
-    embedded_spans = _layout_text_spans(embedded_layout, "embedded_text")
-    images = page.get_images(full=True)
+    embedded_spans = _pdfplumber_text_spans(page, "embedded_text") if text.strip() else []
+    images = page.images
     if not images:
         return text, "extracted" if text.strip() else "no_embedded_text", embedded_spans, embedded_error
     sparse_embedded_text = sum(char.isalnum() for char in text) < 30
@@ -2116,50 +2378,31 @@ def _ingest_unclassified_pdf(
     controls: list[dict[str, Any]] = []
     page_text: list[str] = []
     text_extraction_issues: list[dict[str, Any]] = []
-    with pymupdf.open(stream=data, filetype="pdf") as doc:
-        for index, page in enumerate(doc):
-            text, status, extracted_spans, text_error = _page_text_and_spans(page)
-            page_text.append(text)
-            pdf_page = pages[index]
-            media = pdf_page.mediabox
-            crop = pdf_page.cropbox
-            page_rows.append({"page_index": index, "width": page.rect.width, "height": page.rect.height,
-                              "rotation": page.rotation,
-                              "media_box": [float(media.left), float(media.bottom),
-                                            float(media.right), float(media.top)],
-                              "crop_box": [float(crop.left), float(crop.bottom),
-                                           float(crop.right), float(crop.top)],
-                              "text_content": text, "text_status": status,
-                              "text_error": text_error})
-            if text_error:
-                text_extraction_issues.append({"page_index": index, "error": text_error})
-            for span_index, span in enumerate(extracted_spans):
-                span_rows.append({"page_index": index, "span_index": span_index,
-                                  "bbox": span["bbox"], "text": span["text"],
-                                  "extraction_method": span["extraction_method"]})
-            widget_iter = page.widgets()
-            if widget_iter:
-                for widget in widget_iter:
-                    rect = widget.rect
-                    pdf_rect = rect * ~page.transformation_matrix
-                    crop = pdf_page.cropbox
-                    pdf_bbox = [pdf_rect.x0 + float(crop.left),
-                                pdf_rect.y0 + float(crop.bottom),
-                                pdf_rect.x1 + float(crop.left),
-                                pdf_rect.y1 + float(crop.bottom)]
-                    crop_bbox = [float(crop.left), float(crop.bottom),
-                                 float(crop.right), float(crop.top)]
-                    display_bbox = pdf_rect_to_canonical_top_left(
-                        pdf_bbox, crop_bbox, int(pdf_page.get("/Rotate", 0)) % 360,
-                    )
-                    controls.append({"field_name": widget.field_name, "field_type": str(widget.field_type_string),
-                                     "xref": int(widget.xref),
-                                     "field_flags": int(widget.field_flags),
-                                     "max_length": int(widget.text_maxlen) if widget.text_maxlen else None,
-                                     "page_index": index, "bbox": [rect.x0, rect.y0, rect.x1, rect.y1],
-                                     "pdf_user_bbox": pdf_bbox, "display_bbox": display_bbox,
-                                     "value": str(widget.field_value) if widget.field_value is not None else None,
-                                     "tooltip": widget.field_label or None})
+    geometry_pages = read_pdf_geometry(data)
+    for index, page in enumerate(geometry_pages):
+        text, status, extracted_spans, text_error = _page_text_and_spans(
+            page, pdf_bytes=data,
+        )
+        page_text.append(text)
+        pdf_page = pages[index]
+        media = pdf_page.mediabox
+        crop = pdf_page.cropbox
+        page_rows.append({"page_index": index, "width": float(page.width),
+                          "height": float(page.height),
+                          "rotation": int(page.rotation or 0),
+                          "media_box": [float(media.left), float(media.bottom),
+                                        float(media.right), float(media.top)],
+                          "crop_box": [float(crop.left), float(crop.bottom),
+                                       float(crop.right), float(crop.top)],
+                          "text_content": text, "text_status": status,
+                          "text_error": text_error})
+        if text_error:
+            text_extraction_issues.append({"page_index": index, "error": text_error})
+        for span_index, span in enumerate(extracted_spans):
+            span_rows.append({"page_index": index, "span_index": span_index,
+                              "bbox": span["bbox"], "text": span["text"],
+                              "extraction_method": span["extraction_method"]})
+        controls.extend(_widget_rows(pdf_page, index, raw_fields))
     acroform_structure_sha256 = _acroform_structure_sha256(page_rows, controls)
     for page_text_item in page_rows:
         page_index = page_text_item["page_index"]
