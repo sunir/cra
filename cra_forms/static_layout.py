@@ -3273,10 +3273,6 @@ def extract_t2203_abs11mj_page77_candidates(
              390. if french else 357., 576., 381. if french else 348., "transfer", False),
     )
     horizontal, vertical = page.axis_aligned_segments()
-    rectangles = [
-        (obj.bbox.left, obj.bbox.top, obj.bbox.right, obj.bbox.bottom)
-        for obj in page.of_kind("rect")
-    ]
     words = [
         (obj.bbox.left, obj.bbox.top, obj.bbox.right, obj.bbox.bottom, obj.text, 0, 0, 0)
         for obj in page.of_kind("word")
@@ -3301,9 +3297,18 @@ def extract_t2203_abs11mj_page77_candidates(
         markers = [word for word in words if word[4] == line and abs(word[0] - marker_x) < .8
                    and abs(word[1] - marker_y) < .8]
         if key == "transfer":
-            has_cell = any(abs(rect[0] - x0) < .5 and abs(rect[1] - top) < .5
-                           and abs(rect[2] - x1) < .5 and abs(rect[3] - bottom) < .5
-                           for rect in rectangles)
+            # Express the boxed transfer cell through axis-aligned edges so
+            # backends that expose rectangle paths as curves remain equivalent.
+            has_cell = (
+                any(abs(y - top) < .5 and left <= x0 + .5 and right >= x1 - .5
+                    for y, left, right in horizontal)
+                and any(abs(y - bottom) < .5 and left <= x0 + .5 and right >= x1 - .5
+                        for y, left, right in horizontal)
+                and any(abs(x - x0) < .5 and y0 <= top + .5 and y1 >= bottom - .5
+                        for x, y0, y1 in vertical)
+                and any(abs(x - x1) < .5 and y0 <= top + .5 and y1 >= bottom - .5
+                        for x, y0, y1 in vertical)
+            )
         else:
             covered = x0
             for left, right in sorted((left, right) for y, left, right in horizontal
@@ -3503,12 +3508,16 @@ def extract_t2203_ab428mj_page78_candidates(
     header_tokens = (["Dependant"] if en else ["Personne", "à", "charge"])
     for occurrence in range(3):
         expected = [*header_tokens, str(occurrence + 1)]
-        rows: dict[int, list[tuple[float, float, float, float, str]]] = {}
-        for word in words:
-            if word[1] > 480:
-                rows.setdefault(round(word[1]), []).append(word)
+        rows: list[list[tuple[float, float, float, float, str]]] = []
+        for word in sorted((word for word in words if word[1] > 480), key=lambda item: item[1]):
+            row = next((candidate for candidate in rows
+                        if abs(word[1] - sum(item[1] for item in candidate) / len(candidate)) <= 2.0), None)
+            if row is None:
+                rows.append([word])
+            else:
+                row.append(word)
         matches = []
-        for row in rows.values():
+        for row in rows:
             row.sort(key=lambda word: word[0])
             for start in range(len(row) - len(expected) + 1):
                 sequence = row[start:start + len(expected)]
@@ -3762,13 +3771,12 @@ def extract_t2203_ab428mj_page79_candidates(
     header_tokens=["Dependant"] if en else ["Personne","à","charge"]
     for occurrence in range(3):
         expected=[*header_tokens,str(occurrence+1)]
-        rows={}
-        for word in words:
-            if 55<word[1]<80:
-                rows.setdefault(round(word[1]),[]).append(word)
         found=[]
-        for row in rows.values():
-            row.sort(key=lambda word:word[0])
+        for row_objects in page.word_rows(y_tolerance=2.0):
+            row=[(word.bbox.left,word.bbox.top,word.bbox.right,word.bbox.bottom,word.text)
+                 for word in row_objects if 55<word.bbox.top<80]
+            if not row:
+                continue
             for start in range(len(row)-len(expected)+1):
                 seq=row[start:start+len(expected)]
                 if [word[4] for word in seq]==expected:
@@ -3785,13 +3793,12 @@ def extract_t2203_ab428mj_page79_candidates(
             raise ValueError(f"T2203 Alberta page79 cents divider is not verified for {section}/{step}/{occ}")
         if step == "3" and section in {"ME","FM"}:
             phrase = ["Line","1","minus","line","2"] if en else ["Ligne","1","moins","ligne","2"]
-            rows={}
-            for word in words:
-                if 700<word[1]<750:
-                    rows.setdefault(round(word[1]),[]).append(word)
             matches=[]
-            for row in rows.values():
-                row.sort(key=lambda word:word[0])
+            for row_objects in page.word_rows(y_tolerance=2.0):
+                row=[(word.bbox.left,word.bbox.top,word.bbox.right,word.bbox.bottom,word.text)
+                     for word in row_objects if 700<word.bbox.top<750]
+                if not row:
+                    continue
                 for start in range(len(row)-len(phrase)+1):
                     seq=row[start:start+len(phrase)]
                     if [word[4] for word in seq]==phrase:
@@ -4791,13 +4798,13 @@ def extract_t2203_bc428mj_page86_candidates(
     header_tokens = ["Dependant"] if en else ["Personne", "à", "charge"]
     for occurrence in range(3):
         expected = [*header_tokens, str(occurrence + 1)]
-        rows: dict[int, list[tuple[float, float, float, float, str]]] = {}
-        for word in words:
-            if word[1] > 500:
-                rows.setdefault(round(word[1]), []).append(word)
         found = []
-        for row in rows.values():
-            row.sort(key=lambda word: word[0])
+        for row_objects in page.word_rows(y_tolerance=2.0):
+            row = [(word.bbox.left, word.bbox.top, word.bbox.right,
+                    word.bbox.bottom, word.text)
+                   for word in row_objects if word.bbox.top > 500]
+            if not row:
+                continue
             for start in range(len(row) - len(expected) + 1):
                 sequence = row[start:start + len(expected)]
                 if [word[4] for word in sequence] == expected:
@@ -7253,7 +7260,7 @@ def extract_t2203_yts2mj_candidates(
             left,right,divider=227.8,309.3,291.
         x0=left+(12. if after_op else 0.)
         if marker_x is None:
-            candidates=[w for w in words if w[4]==("Amount" if en else "Montant") and abs(w[1]-marker_y)<2]
+            candidates=[w for w in words if w[4]==("Amount" if en else "Montant") and abs(w[1]-marker_y)<2.5]
         else:
             printed=line.removesuffix("-source")
             candidates=[w for w in words if w[4]==printed and abs(w[0]-marker_x)<1.2
@@ -8774,13 +8781,14 @@ def extract_t2203_nus11mj_page103_candidates(
 
     def phrase_boxes(phrase: str) -> list[list[float]]:
         wanted = phrase.casefold().split()
-        ordered = sorted(words, key=lambda word: (word[1], word[0]))
         boxes = []
-        for index in range(len(ordered) - len(wanted) + 1):
-            window = ordered[index:index + len(wanted)]
-            if any(abs(word[1] - window[0][1]) > 1.5 for word in window):
-                continue
-            if [word[4].casefold() for word in window] == wanted:
+        for row_objects in page.word_rows(y_tolerance=2.0):
+            row = [(word.bbox.left, word.bbox.top, word.bbox.right, word.bbox.bottom, word.text)
+                   for word in row_objects]
+            for index in range(len(row) - len(wanted) + 1):
+                window = row[index:index + len(wanted)]
+                if [word[4].casefold() for word in window] != wanted:
+                    continue
                 boxes.append([min(word[0] for word in window), min(word[1] for word in window),
                               max(word[2] for word in window), max(word[3] for word in window)])
         return boxes

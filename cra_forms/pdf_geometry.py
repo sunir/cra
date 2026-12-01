@@ -57,6 +57,20 @@ class PageGeometry:
     def of_kind(self, kind: str) -> tuple[PageObject, ...]:
         return tuple(obj for obj in self.objects if obj.kind == kind)
 
+    def word_rows(self, *, y_tolerance: float = 2.0) -> tuple[tuple[PageObject, ...], ...]:
+        """Group positioned words into visual rows, independent of backend order."""
+        rows: list[list[PageObject]] = []
+        for word in sorted(self.of_kind("word"), key=lambda item: (item.bbox.top, item.bbox.left)):
+            row = next((candidate for candidate in rows
+                        if abs(word.bbox.top - sum(item.bbox.top for item in candidate) / len(candidate))
+                        <= y_tolerance), None)
+            if row is None:
+                rows.append([word])
+            else:
+                row.append(word)
+        return tuple(tuple(sorted(row, key=lambda item: (item.bbox.left, item.source_order)))
+                     for row in rows)
+
     def axis_aligned_segments(
         self, *, tolerance: float = 0.1,
     ) -> tuple[tuple[tuple[float, float, float], ...], tuple[tuple[float, float, float], ...]]:
@@ -141,10 +155,14 @@ def _primitive_metadata(obj: dict[str, Any], excluded: set[str]) -> tuple[tuple[
 def _group_glyph_words(glyphs: list[PageObject], *, x_tolerance: float = 1.5, y_tolerance: float = 5.0) -> list[PageObject]:
     """Build positioned words from glyph boxes using the model's stable policy."""
     lines: list[list[PageObject]] = []
-    # PDFium reports CR/LF as zero-area glyphs at the end of the preceding
-    # text run. Their x positions can sort between visible characters and
-    # incorrectly split a single word (for example, the printed marker "11").
-    word_glyphs = [glyph for glyph in glyphs if glyph.text not in {"\r", "\n"}]
+    # PDFium reports CR/LF and some spaces as zero-area glyphs at the end of
+    # the preceding text run. Their x positions can sort between visible
+    # characters and incorrectly split a single word (for example, "11").
+    word_glyphs = [
+        glyph for glyph in glyphs
+        if glyph.text not in {"\r", "\n"}
+        and not (glyph.text.isspace() and glyph.bbox.width == 0 and glyph.bbox.height == 0)
+    ]
     for glyph in sorted(word_glyphs, key=lambda item: (item.bbox.top, item.bbox.left, item.source_order)):
         if not glyph.text:
             continue
@@ -160,7 +178,16 @@ def _group_glyph_words(glyphs: list[PageObject], *, x_tolerance: float = 1.5, y_
         current: list[PageObject] = []
         for glyph in sorted(line, key=lambda item: (item.bbox.left, item.source_order)):
             gap = glyph.bbox.left - current[-1].bbox.right if current else 0.0
-            if current and (gap > x_tolerance or (glyph.text or "").isspace()):
+            # Some PDFs contain an unmapped CID glyph before a printed row
+            # number. PDFium may substitute a bullet for that glyph, while
+            # pdfplumber keeps it separate; don't absorb the bullet into the
+            # numeric anchor token.
+            if current and (
+                gap > x_tolerance
+                or (glyph.text or "").isspace()
+                or glyph.text == "•"
+                or current[-1].text == "•"
+            ):
                 words.append(_word_from_glyphs(current, len(words)))
                 current = []
             if glyph.text and not glyph.text.isspace():

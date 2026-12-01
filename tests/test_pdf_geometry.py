@@ -12,6 +12,8 @@ from cra_forms.static_layout import (
     extract_t2203_nbs11mj_page42_candidates,
     extract_t2203_nbs2mj_page41_candidates,
     extract_t2203_nts2mj_page95_candidates,
+    extract_t2203_ab428mj_page78_candidates,
+    extract_t2203_yts2mj_candidates,
 )
 from cra_forms.static_layout_pdfplumber import extract_t2203_part1_candidates
 
@@ -88,6 +90,8 @@ def test_pdfium_preserves_recent_t2203_field_maps(monkeypatch):
         extract_t2203_mb428mj_page63_candidates,
         extract_t2203_mbs11mj_page61_candidates,
         extract_t2203_nbs11mj_page42_candidates,
+        extract_t2203_ab428mj_page78_candidates,
+        extract_t2203_yts2mj_candidates,
     )
     previous_reader = pdf_geometry.read_pdf_geometry
     pdfium_backend = PdfiumBackend()

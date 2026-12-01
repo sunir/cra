@@ -1,0 +1,33 @@
+{
+  "experiment": "[P6] Can PDFium run the migrated T2203 page extractors through the intrinsic geometry model and preserve full-form fill quality?",
+  "date": "2026-12-01",
+  "hypothesis": "The migrated T2203 extractors can consume either PDFPlumber or PDFium PageGeometry without changing field identity or writable cells, and the PDFium geometry reader can support the existing bilingual fill/readback flows.",
+  "method": {
+    "candidate_comparison": "Compared nine migrated T2203 page extractors against the PDFPlumber baseline for English and French 2025 PDFs.",
+    "end_to_end": "Temporarily made PdfiumBackend the default PageGeometry reader for the existing Alberta page 78 and Yukon page 91 bilingual ingest, fill, and readback tests. The PDF writer and test assertions remained unchanged."
+  },
+  "result": {
+    "candidate_comparison": {
+      "extractors": 9,
+      "language_page_cases": 18,
+      "field_ids": "exact match",
+      "writable_bboxes": "exact match",
+      "label_bbox_max_drift_points": "<= 2.1"
+    },
+    "pdfium_default_end_to_end": {
+      "tests_passed": 4,
+      "tests_failed": 0,
+      "language_coverage": ["English", "French"],
+      "cases": ["T2203 Alberta page 78", "T2203 Yukon page 91"],
+      "full_document_ingest_fill_readback": "pass"
+    },
+    "geometry_model_tests": "5 passed"
+  },
+  "decision": "Keep PDFium as a viable replacement geometry reader behind PageGeometry. The test exposed backend-dependent row bucketing and token ordering in unrelated extractors reached during whole-document ingestion; shared visual-row grouping now handles those cases without changing writable boxes.",
+  "tradeoff": "Label anchor bounds can differ by up to 2.1 points between backends. Writable cell boxes and field IDs are unchanged. PyMuPDF remains a project dependency and still serves other read/write paths, so this result does not establish Apache-2.0 compliance.",
+  "scope_limits": [
+    "The parity sample covers nine migrated T2203 page extractors, not all CRA forms or all geometry extractors.",
+    "The full ingest/fill/readback comparison covers two T2203 page-specific fill cases in both languages.",
+    "This experiment does not replace or complete the repository-wide dependency license audit."
+  ]
+}
