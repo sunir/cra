@@ -5443,121 +5443,115 @@ def extract_t2203_mb428mj_tax_payable_candidates(
     """Extract Manitoba Part 4 tax-payable lines 29–44 on PDF page 57."""
     if language not in {"en", "fr"}:
         raise ValueError("T2203 MB428MJ tax payable requires an official language")
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as doc:
-        if len(doc) <= 56:
-            raise ValueError("T2203 MB428MJ page 57 is missing")
-        page = doc[56]
-        text = " ".join(page.get_text("text").split())
-        en = language == "en"
-        title = "Manitoba tax" if en else "Impôt du Manitoba"
-        final_instruction = (
-            "Enter this amount on line 6 in Part 5 of your Form T2203." if en else
-            "Inscrivez ce montant à la ligne 6 de la partie 5 de votre formulaire T2203."
-        )
-        political = "Manitoba political contributions made in 2025" if en else "Contributions politiques du Manitoba versées en 2025"
-        if title not in text or final_instruction not in text or political not in text:
-            raise ValueError("T2203 MB428MJ tax-payable localized source does not match")
-        rows = {
-            "29": "Amount from line 28 of the previous page" if en else "Montant de la ligne 28 de la page précédente",
-            "30": political,
-            "31": "Manitoba political contribution tax credit (use Worksheet MB428MJ) (maximum $1,000)" if en else
-                  "Crédit d'impôt du Manitoba pour contributions politiques (utilisez la feuille de travail MB428MJ) (maximum 1 000 $)",
-            "32": 'Line 29 minus line 31 (if negative, enter "0")' if en else 'Ligne 29 moins ligne 31 (si négatif, inscrivez « 0 »)',
-            "33": "Enter your labour-sponsored funds tax credit from Slip T2C (MAN.)." if en else
-                  "Inscrivez votre crédit d'impôt relatif à un fonds de travailleurs selon le feuillet T2C (MAN.).",
-            "34": 'Line 32 minus line 33 (if negative, enter "0")' if en else 'Ligne 32 moins ligne 33 (si négatif, inscrivez « 0 »)',
-            "35": "Provincial foreign tax credit (complete Form T2036)" if en else "Crédit provincial pour impôt étranger (remplissez le formulaire T2036)",
-            "36": 'Line 34 minus line 35 (if negative, enter "0")' if en else 'Ligne 34 moins ligne 35 (si négatif, inscrivez « 0 »)',
-            "37": "Manitoba community enterprise development tax credit (complete Form T1256)" if en else
-                  "Crédit d'impôt du Manitoba pour l'expansion des entreprises dans les collectivités (remplissez le formulaire T1256)",
-            "38": 'Line 36 minus line 37 (if negative, enter "0")' if en else 'Ligne 36 moins ligne 37 (si négatif, inscrivez « 0 »)',
-            "39": "Manitoba small business venture capital tax credit for individuals (complete Form T1256-1) (maximum $120,000)" if en else
-                  "Crédit d'impôt du Manitoba pour capital de risque de petites entreprises visant les particuliers (remplissez le formulaire T1256-1) (maximum 120 000 $)",
-            "40": 'Line 38 minus line 39 (if negative, enter "0")' if en else 'Ligne 38 moins ligne 39 (si négatif, inscrivez « 0 »)',
-            "41": "Manitoba employee share purchase tax credit (complete Form T1256-2)" if en else
-                  "Crédit d'impôt du Manitoba au titre de l'achat d'actions destiné aux employés (remplissez le formulaire T1256-2)",
-            "42": 'Line 40 minus line 41 (if negative, enter "0")' if en else 'Ligne 40 moins ligne 41 (si négatif, inscrivez « 0 »)',
-            "43": "Manitoba mineral exploration tax credit (complete Form T1241)" if en else
-                  "Crédit d'impôt du Manitoba pour exploration minière (remplissez le formulaire T1241)",
-            "44": "Manitoba tax" if en else "Impôt du Manitoba",
-        }
-        # Each row is located from its printed row marker and lower vector rule.
-        # French adds 12 points before line 31, 24 before line 37, and 36 before
-        # lines 41–44; line 29 and the line-30 input keep the shared top geometry.
-        y_en = {
-            "29": (39., 51.), "30": (51., 63.), "31": (63., 75.), "32": (75., 87.),
-            "33": (87., 99.), "34": (99., 111.), "35": (123., 135.), "36": (135., 147.),
-            "37": (147., 159.), "38": (159., 171.), "39": (183., 195.), "40": (195., 207.),
-            "41": (207., 219.), "42": (219., 231.), "43": (231., 243.), "44": (243., 267.),
-        }
-        fr_offsets = {line: (0. if int(line) <= 30 else
-                             12. if int(line) <= 36 else
-                             24. if int(line) <= 40 else 36.) for line in y_en}
-        box_numbers = {"30": "61794", "33": "60800", "37": "60830", "39": "60850",
-                       "41": "60860", "43": "60920"}
-        out = []
-        for number, (base_top, base_bottom) in y_en.items():
-            offset = 0. if en else fr_offsets[number]
-            top, bottom = base_top + offset, base_bottom + offset
-            x0, x1, divider = ((380.8, 462.5, 444.) if number == "30"
-                               else (500.8, 570.5, 552.))
-            anchor_x = 468. if number == "30" else 576.
-            anchors = [w for w in page.get_text("words") if w[4] == number
-                       and abs(w[0] - anchor_x) < 1.5
-                       and top - 3 <= (w[1] + w[3]) / 2 <= bottom + 3]
-            if len(anchors) != 1:
-                raise ValueError(f"T2203 MB428MJ line {number} anchor is not unique")
-            bottom_parts = []
-            verticals = []
-            for drawing in page.get_drawings():
-                for item in drawing["items"]:
-                    if item[0] == "l":
-                        a, b = item[1:3]
-                        if abs(a.y - b.y) < .1 and abs(a.y - bottom) < .3:
-                            bottom_parts.append((min(a.x, b.x), max(a.x, b.x)))
-                        elif abs(a.x - b.x) < .1 and abs(a.x - divider) < .3:
-                            if min(a.y, b.y) <= top + .3 and max(a.y, b.y) >= bottom - .3:
-                                verticals.append((a.x, min(a.y, b.y), max(a.y, b.y)))
-                    elif item[0] == "re":
-                        rect = item[1]
-                        if abs(rect.y1 - bottom) < .3:
-                            bottom_parts.append((rect.x0, rect.x1))
-                        if abs(rect.x0 - divider) < .3 and rect.y0 <= top + .3 and rect.y1 >= bottom - .3:
-                            verticals.append((rect.x0, rect.y0, rect.y1))
-                        if abs(rect.x1 - divider) < .3 and rect.y0 <= top + .3 and rect.y1 >= bottom - .3:
-                            verticals.append((rect.x1, rect.y0, rect.y1))
-            covered = x0
-            for left, right in sorted(bottom_parts):
-                if right < covered - .4 or left > covered + .8:
-                    continue
-                covered = max(covered, right)
-            if covered < x1 - .6 or not verticals:
-                raise ValueError(f"T2203 MB428MJ line {number} cell boundaries are missing")
-            label_text = " ".join(page.get_textbox(pymupdf.Rect(23.8, top, 462.5, bottom)).split())
-            if number != "44" and rows[number].casefold() not in label_text.casefold():
-                # Some source rows wrap into the preceding label block; require
-                # the exact localized instruction somewhere on this page too.
-                if rows[number].casefold() not in text.casefold():
-                    raise ValueError(f"T2203 MB428MJ line {number} localized description is missing")
-            field_id = f"T2203:{edition_id}:mb428mj:tax-payable:line:{number}:0:decimal"
-            out.append({
-                "field_id": field_id, "identifier_kind": "line", "printed_identifier": number,
-                "section_id": "MB428MJ-tax-payable", "occurrence": 0, "value_type": "decimal",
-                "description": f"MB428MJ line {number}: {rows[number]}.",
-                "page_index": 56, "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
-                "label_bbox": list(map(float, anchors[0][:4])),
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": "t2203-mb428mj-tax-payable-page57-v1",
-                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                "evidence": {"form_section": "MB428MJ Part 4 Manitoba tax payable",
-                    "printed_line": number, "printed_box_number": box_numbers.get(number),
-                    "localized_source_text": rows[number], "localized_heading": title,
-                    "cell_rule_y": bottom, "cell_x": [x0, x1], "decimal_divider_x": divider,
-                    "source_page_index": 56},
-            })
-        if len(out) != 16:
-            raise ValueError("T2203 MB428MJ tax-payable extraction did not produce all 16 cells")
-        return out
+    en = language == "en"
+    from .pdf_geometry import read_pdf_geometry
+
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(56,))
+    if not pages:
+        raise ValueError("T2203 MB428MJ page 57 is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right,
+              word.bbox.bottom, word.text) for word in page.of_kind("word")]
+    title = "Manitoba tax" if en else "Impôt du Manitoba"
+    final_instruction = (
+        "Enter this amount on line 6 in Part 5 of your Form T2203." if en else
+        "Inscrivez ce montant à la ligne 6 de la partie 5 de votre formulaire T2203."
+    )
+    political = "Manitoba political contributions made in 2025" if en else "Contributions politiques du Manitoba versées en 2025"
+    source_tokens = set(re.findall(r"[^\W_]+", text.casefold()))
+    if any(not set(re.findall(r"[^\W_]+", phrase.casefold())) <= source_tokens
+           for phrase in (title, final_instruction, political)):
+        raise ValueError("T2203 MB428MJ tax-payable localized source does not match")
+    rows = {
+        "29": "Amount from line 28 of the previous page" if en else "Montant de la ligne 28 de la page précédente",
+        "30": political,
+        "31": "Manitoba political contribution tax credit (use Worksheet MB428MJ) (maximum $1,000)" if en else
+              "Crédit d'impôt du Manitoba pour contributions politiques (utilisez la feuille de travail MB428MJ) (maximum 1 000 $)",
+        "32": 'Line 29 minus line 31 (if negative, enter "0")' if en else 'Ligne 29 moins ligne 31 (si négatif, inscrivez « 0 »)',
+        "33": "Enter your labour-sponsored funds tax credit from Slip T2C (MAN.)." if en else
+              "Inscrivez votre crédit d'impôt relatif à un fonds de travailleurs selon le feuillet T2C (MAN.).",
+        "34": 'Line 32 minus line 33 (if negative, enter "0")' if en else 'Ligne 32 moins ligne 33 (si négatif, inscrivez « 0 »)',
+        "35": "Provincial foreign tax credit (complete Form T2036)" if en else "Crédit provincial pour impôt étranger (remplissez le formulaire T2036)",
+        "36": 'Line 34 minus line 35 (if negative, enter "0")' if en else 'Ligne 34 moins ligne 35 (si négatif, inscrivez « 0 »)',
+        "37": "Manitoba community enterprise development tax credit (complete Form T1256)" if en else
+              "Crédit d'impôt du Manitoba pour l'expansion des entreprises dans les collectivités (remplissez le formulaire T1256)",
+        "38": 'Line 36 minus line 37 (if negative, enter "0")' if en else 'Ligne 36 moins ligne 37 (si négatif, inscrivez « 0 »)',
+        "39": "Manitoba small business venture capital tax credit for individuals (complete Form T1256-1) (maximum $120,000)" if en else
+              "Crédit d'impôt du Manitoba pour capital de risque de petites entreprises visant les particuliers (remplissez le formulaire T1256-1) (maximum 120 000 $)",
+        "40": 'Line 38 minus line 39 (if negative, enter "0")' if en else 'Ligne 38 moins ligne 39 (si négatif, inscrivez « 0 »)',
+        "41": "Manitoba employee share purchase tax credit (complete Form T1256-2)" if en else
+              "Crédit d'impôt du Manitoba au titre de l'achat d'actions destiné aux employés (remplissez le formulaire T1256-2)",
+        "42": 'Line 40 minus line 41 (if negative, enter "0")' if en else 'Ligne 40 moins ligne 41 (si négatif, inscrivez « 0 »)',
+        "43": "Manitoba mineral exploration tax credit (complete Form T1241)" if en else
+              "Crédit d'impôt du Manitoba pour exploration minière (remplissez le formulaire T1241)",
+        "44": "Manitoba tax" if en else "Impôt du Manitoba",
+    }
+    # Each row is located from its printed row marker and lower vector rule.
+    # French adds 12 points before line 31, 24 before line 37, and 36 before
+    # lines 41–44; line 29 and the line-30 input keep the shared top geometry.
+    y_en = {
+        "29": (39., 51.), "30": (51., 63.), "31": (63., 75.), "32": (75., 87.),
+        "33": (87., 99.), "34": (99., 111.), "35": (123., 135.), "36": (135., 147.),
+        "37": (147., 159.), "38": (159., 171.), "39": (183., 195.), "40": (195., 207.),
+        "41": (207., 219.), "42": (219., 231.), "43": (231., 243.), "44": (243., 267.),
+    }
+    fr_offsets = {line: (0. if int(line) <= 30 else
+                         12. if int(line) <= 36 else
+                         24. if int(line) <= 40 else 36.) for line in y_en}
+    box_numbers = {"30": "61794", "33": "60800", "37": "60830", "39": "60850",
+                   "41": "60860", "43": "60920"}
+    out = []
+    for number, (base_top, base_bottom) in y_en.items():
+        offset = 0. if en else fr_offsets[number]
+        top, bottom = base_top + offset, base_bottom + offset
+        x0, x1, divider = ((380.8, 462.5, 444.) if number == "30"
+                           else (500.8, 570.5, 552.))
+        anchor_x = 468. if number == "30" else 576.
+        anchors = [w for w in words if w[4] == number
+                   and abs(w[0] - anchor_x) < 1.5
+                   and top - 3 <= (w[1] + w[3]) / 2 <= bottom + 3]
+        if len(anchors) != 1:
+            raise ValueError(f"T2203 MB428MJ line {number} anchor is not unique")
+        horizontal, vertical = page.axis_aligned_segments()
+        bottom_parts = [(left, right) for y, left, right in horizontal if abs(y - bottom) < .3]
+        verticals = [(x, top_edge, bottom_edge) for x, top_edge, bottom_edge in vertical
+                     if abs(x - divider) < .3 and top_edge <= top + .3
+                     and bottom_edge >= bottom - .3]
+        covered = x0
+        for left, right in sorted(bottom_parts):
+            if right < covered - .4 or left > covered + .8:
+                continue
+            covered = max(covered, right)
+        if covered < x1 - .6 or not verticals:
+            raise ValueError(f"T2203 MB428MJ line {number} cell boundaries are missing")
+        label_words = [word for word in words if word[2] > 23.8 and word[0] < 462.5
+                       and word[3] > top and word[1] < bottom]
+        label_text = " ".join(word[4] for word in sorted(label_words, key=lambda word: (word[1], word[0])))
+        if number != "44" and rows[number].casefold() not in label_text.casefold():
+            # Some source rows wrap into the preceding label block; require
+            # the exact localized instruction somewhere on this page too.
+            if rows[number].casefold() not in text.casefold():
+                raise ValueError(f"T2203 MB428MJ line {number} localized description is missing")
+        field_id = f"T2203:{edition_id}:mb428mj:tax-payable:line:{number}:0:decimal"
+        out.append({
+            "field_id": field_id, "identifier_kind": "line", "printed_identifier": number,
+            "section_id": "MB428MJ-tax-payable", "occurrence": 0, "value_type": "decimal",
+            "description": f"MB428MJ line {number}: {rows[number]}.",
+            "page_index": 56, "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
+            "label_bbox": list(map(float, anchors[0][:4])),
+            "coordinate_space": page.coordinate_space,
+            "extraction_method": "t2203-mb428mj-tax-payable-page57-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+            "evidence": {"form_section": "MB428MJ Part 4 Manitoba tax payable",
+                "printed_line": number, "printed_box_number": box_numbers.get(number),
+                "localized_source_text": rows[number], "localized_heading": title,
+                "cell_rule_y": bottom, "cell_x": [x0, x1], "decimal_divider_x": divider,
+                "source_page_index": 56},
+        })
+    if len(out) != 16:
+        raise ValueError("T2203 MB428MJ tax-payable extraction did not produce all 16 cells")
+    return out
 
 
 def extract_t2203_mb428mj_tax_payable_rules(
