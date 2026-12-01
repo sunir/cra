@@ -8,6 +8,7 @@ from io import BytesIO
 from typing import Any
 
 import pdfplumber
+from .pdf_geometry import read_pdf_geometry
 
 
 ROWS = (
@@ -3182,122 +3183,126 @@ def extract_t2203_part1_candidates(
     """Extract the two allocation columns, requiring all bilingual source cues."""
     if language not in {"en", "fr"}:
         raise ValueError("T2203 Part 1 extraction requires an official language")
-    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
-        if len(document.pages) < 3:
-            raise ValueError("T2203 Part 1 page is missing")
-        page = document.pages[2]
-        text = " ".join((page.extract_text() or "").split())
-        if language == "en":
-            section = "Part 1 – Allocating income to multiple jurisdictions"
-            headings = ("Column 2", "Column 3")
-            header_cues = ("Allocation of business income earned in the year", "Excess income")
-            jurisdictions = dict(zip((code for _, code in ROWS), (
-                "Newfoundland and Labrador", "Prince Edward Island", "Nova Scotia", "New Brunswick",
-                "Quebec", "Ontario", "Manitoba", "Saskatchewan", "Alberta", "British Columbia",
-                "Yukon", "Northwest Territories", "Nunavut", "Other (Outside Canada)",
-            )))
-            rules_rx = (r"Column 2\s*:.*?(?=Column 3\s*:)", r"Column 3\s*:.*?(?=Column 4\s*:)")
-            part, column, admin = "Part 1", "Column", "Jurisdiction"
-        else:
-            section = "Partie 1 – Allocation du revenu aux administrations multiples"
-            headings = ("Colonne 2", "Colonne 3")
-            header_cues = ("Allocation du revenu d'entreprise gagné", "Excédent de revenu")
-            jurisdictions = dict(zip((code for _, code in ROWS), (
-                "Terre-Neuve-et-Labrador", "Île-du-Prince-Édouard", "Nouvelle-Écosse", "Nouveau-Brunswick",
-                "Québec", "Ontario", "Manitoba", "Saskatchewan", "Alberta", "Colombie-Britannique",
-                "Yukon", "Territoires du Nord-Ouest", "Nunavut", "Autres (extérieur du Canada)",
-            )))
-            rules_rx = (r"Colonne 2\s*:.*?(?=Colonne 3\s*:)", r"Colonne 3\s*:.*?(?=Colonne 4\s*:)")
-            part, column, admin = "Partie 1", "Colonne", "Administration"
-        if section not in text:
-            raise ValueError("T2203 Part 1 heading does not match the selected language")
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(2,))
+    if not pages:
+        raise ValueError("T2203 Part 1 page is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    if language == "en":
+        section = "Part 1 – Allocating income to multiple jurisdictions"
+        headings = ("Column 2", "Column 3")
+        header_cues = ("Allocation of business income earned in the year", "Excess income")
+        jurisdictions = dict(zip((code for _, code in ROWS), (
+            "Newfoundland and Labrador", "Prince Edward Island", "Nova Scotia", "New Brunswick",
+            "Quebec", "Ontario", "Manitoba", "Saskatchewan", "Alberta", "British Columbia",
+            "Yukon", "Northwest Territories", "Nunavut", "Other (Outside Canada)",
+        )))
+        rules_rx = (r"Column 2\s*:.*?(?=Column 3\s*:)", r"Column 3\s*:.*?(?=Column 4\s*:)")
+        part, column, admin = "Part 1", "Column", "Jurisdiction"
+    else:
+        section = "Partie 1 – Allocation du revenu aux administrations multiples"
+        headings = ("Colonne 2", "Colonne 3")
+        header_cues = ("Allocation du revenu d'entreprise gagné", "Excédent de revenu")
+        jurisdictions = dict(zip((code for _, code in ROWS), (
+            "Terre-Neuve-et-Labrador", "Île-du-Prince-Édouard", "Nouvelle-Écosse", "Nouveau-Brunswick",
+            "Québec", "Ontario", "Manitoba", "Saskatchewan", "Alberta", "Colombie-Britannique",
+            "Yukon", "Territoires du Nord-Ouest", "Nunavut", "Autres (extérieur du Canada)",
+        )))
+        rules_rx = (r"Colonne 2\s*:.*?(?=Colonne 3\s*:)", r"Colonne 3\s*:.*?(?=Colonne 4\s*:)")
+        part, column, admin = "Partie 1", "Colonne", "Administration"
+    if section not in text:
+        raise ValueError("T2203 Part 1 heading does not match the selected language")
 
-        words = [{**w, "x0": _f32(w["x0"]), "x1": _f32(w["x1"]),
-                  "top": _f32(w["top"]), "bottom": _f32(w["bottom"])}
-                 for w in page.extract_words(x_tolerance=1.5, y_tolerance=3)]
-        row_words: dict[str, tuple[float, float, float, float]] = {}
-        for code, _ in ROWS:
-            matches = [w for w in words if w["text"] == code and w["x0"] > 350 and w["top"] > 400]
-            if len(matches) != 1:
-                raise ValueError(f"T2203 Part 1 row code {code} is not unique")
-            w = matches[0]
-            row_words[code] = tuple(w[key] for key in ("x0", "top", "x1", "bottom"))
+    words = [
+        {"text": item.text, "x0": _f32(item.bbox.left), "top": _f32(item.bbox.top),
+         "x1": _f32(item.bbox.right), "bottom": _f32(item.bbox.bottom)}
+        for item in page.of_kind("word")
+    ]
+    row_words: dict[str, tuple[float, float, float, float]] = {}
+    for code, _ in ROWS:
+        matches = [w for w in words if w["text"] == code and w["x0"] > 350 and w["top"] > 400]
+        if len(matches) != 1:
+            raise ValueError(f"T2203 Part 1 row code {code} is not unique")
+        w = matches[0]
+        row_words[code] = tuple(w[key] for key in ("x0", "top", "x1", "bottom"))
 
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        def segment(a: tuple[float, float], b: tuple[float, float]) -> None:
-            x0, y0 = map(_f32, a); x1, y1 = map(_f32, b)
-            if abs(y0-y1) < .1: horizontal.append((y0, min(x0,x1), max(x0,x1)))
-            elif abs(x0-x1) < .1: vertical.append((x0, min(y0,y1), max(y0,y1)))
-        for line in page.lines:
-            segment((line["x0"], line["top"]), (line["x1"], line["bottom"]))
-        for rect in page.rects:
-            x0,y0,x1,y1=(rect[key] for key in ("x0","top","x1","bottom"))
-            segment((x0,y0),(x1,y0)); segment((x1,y0),(x1,y1))
-            segment((x1,y1),(x0,y1)); segment((x0,y1),(x0,y0))
-        for curve in page.curves:
-            path = curve.get("path", [])
-            pts = [item[1] for item in path if item[0] in {"m", "l"}]
-            for a,b in zip(pts, pts[1:]): segment(a,b)
-            if pts and any(item[0] == "h" for item in path): segment(pts[-1],pts[0])
+    horizontal: list[tuple[float, float, float]] = []
+    vertical: list[tuple[float, float, float]] = []
+    def segment(a: tuple[float, float], b: tuple[float, float]) -> None:
+        x0, y0 = map(_f32, a); x1, y1 = map(_f32, b)
+        if abs(y0-y1) < .1: horizontal.append((y0, min(x0,x1), max(x0,x1)))
+        elif abs(x0-x1) < .1: vertical.append((x0, min(y0,y1), max(y0,y1)))
+    for line in page.of_kind("line"):
+        values = line.values()
+        segment((values["x0"], values["top"]), (values["x1"], values["bottom"]))
+    for rect in page.of_kind("rect"):
+        values = rect.values()
+        x0,y0,x1,y1=(values[key] for key in ("x0","top","x1","bottom"))
+        segment((x0,y0),(x1,y0)); segment((x1,y0),(x1,y1))
+        segment((x1,y1),(x0,y1)); segment((x0,y1),(x0,y0))
+    for curve in page.of_kind("curve"):
+        path = curve.values().get("path", ())
+        pts = [item[1] for item in path if item[0] in {"m", "l"}]
+        for a,b in zip(pts, pts[1:]): segment(a,b)
+        if pts and any(item[0] == "h" for item in path): segment(pts[-1],pts[0])
 
-        def text_box(box: tuple[float,float,float,float]) -> str:
-            x0,y0,x1,y1=box
-            selected=[w for w in words if w["x0"]>=x0-.2 and w["x1"]<=x1+.2
-                      and w["top"]>=y0-.2 and w["bottom"]<=y1+.2]
-            selected.sort(key=lambda w:(w["top"],w["x0"]))
-            return " ".join(w["text"] for w in selected)
+    def text_box(box: tuple[float,float,float,float]) -> str:
+        x0,y0,x1,y1=box
+        selected=[w for w in words if w["x0"]>=x0-.2 and w["x1"]<=x1+.2
+                  and w["top"]>=y0-.2 and w["bottom"]<=y1+.2]
+        selected.sort(key=lambda w:(w["top"],w["x0"]))
+        return " ".join(w["text"] for w in selected)
 
-        candidates=[]; headers={}
-        for code, region in ROWS:
-            label_box=row_words[code]; cy=(label_box[1]+label_box[3])/2
-            ys=sorted({y for y,x0,x1 in horizontal if 100<=x0<=370 and 90<=x1-x0<=120 and abs(y-cy)<=8})
-            above=[y for y in ys if y<cy]; below=[y for y in ys if y>cy]
-            if not above or not below: raise ValueError(f"T2203 Part 1 row {code} has no vector boundaries")
-            top,bottom=max(above),min(below)
-            if not 11.5<=bottom-top<=12.5: raise ValueError(f"T2203 Part 1 row {code} has unexpected height")
-            cell_lines=[(x0,x1) for y,x0,x1 in horizontal if abs(y-top)<.1 and 90<=x1-x0<=120
-                        and any(abs(y2-bottom)<.1 and abs(a-x0)<.1 and abs(b-x1)<.1
-                                for y2,a,b in horizontal)]
-            cell_lines=sorted(set(c for c in cell_lines if c[0]<361 and c[1]<361))
-            groups=[]
-            for c in cell_lines:
-                if groups and abs(groups[-1][0][0]-c[0])<=.5 and abs(groups[-1][0][1]-c[1])<=.5: groups[-1].append(c)
-                else: groups.append([c])
-            cell_lines=[(min(c[0] for c in g),max(c[1] for c in g)) for g in groups]
-            if len(cell_lines)!=2 or abs(cell_lines[0][1]-cell_lines[1][0])>1:
-                raise ValueError(f"T2203 Part 1 row {code} does not have two adjacent amount cells")
-            row_box=(24,top,cell_lines[0][0]-.5,bottom); row_label=text_box(row_box)
-            if jurisdictions[region].casefold() not in row_label.casefold():
-                raise ValueError(f"T2203 Part 1 row label for {code} does not match the expected jurisdiction")
-            for col,(left,right) in zip((2,3),cell_lines):
-                dividers=sorted({round(x,2) for x,y0,y1 in vertical if left+.5<x<right-.5 and abs(y0-top)<=.5 and abs(y1-bottom)<=.5})
-                if len(dividers)!=1: raise ValueError(f"T2203 Part 1 row {code} column {col} has no unique cents divider")
-                if col not in headers:
-                    hb=(left,top-42,right,top); ht=text_box(hb)
-                    if headings[col-2] not in ht or header_cues[col-2].casefold() not in ht.casefold():
-                        raise ValueError(f"T2203 Part 1 column {col} heading is not verified")
-                    headers[col]=(ht,hb)
-                ht,hb=headers[col]; fid=f"T2203:{edition_id}:line_column:{code}.{col}:0:decimal"
-                candidates.append({"field_id":fid,"identifier_kind":"line_column","printed_identifier":code,
-                    "occurrence":0,"value_type":"decimal","description":f"{part}. {column} {col}: {ht}. {admin}: {row_label}.",
-                    "page_index":2,"bbox":[left+.5,top+.5,right-.5,bottom-.5],"label_bbox":list(label_box),
-                    "coordinate_space":"pymupdf_page_top_left_points","extraction_method":"t2203-part1-row-grid-v1",
-                    "status":"geometry_candidate_review_required","decimal_divider_x":dividers[0],
-                    "evidence":{"row_code_bbox":list(label_box),"jurisdiction_label":row_label,
-                    "jurisdiction_label_bbox":list(row_box),"column_header":ht,"column_header_bbox":list(hb),
-                    "row_top_rule_y":top,"row_bottom_rule_y":bottom,"cell_border_x":[left,right],
-                    "decimal_divider_x":dividers[0],"source_page_index":2}})
-        if len(candidates)!=28: raise ValueError("T2203 Part 1 extraction did not produce all 28 amount cells")
-        rules=[]
-        for col,pattern in zip((2,3),rules_rx):
-            match=re.search(pattern,text,re.IGNORECASE)
-            if not match: raise ValueError(f"T2203 Part 1 column {col} instruction is missing")
-            inputs=[c["field_id"] for c in candidates if c["field_id"].split(":")[-3].endswith(f".{col}")]
-            rules.append({"rule_id":f"T2203:{edition_id}:part1:column{col}-allocation","rule_kind":"allocation_instruction",
-                "rule_text":match.group(0),"logic_status":"written_only","extraction_method":"t2203-part1-instruction-text-v1",
-                "source_page_index":2,"input_field_ids":inputs,"output_field_ids":[]})
-        return candidates,rules
+    candidates=[]; headers={}
+    for code, region in ROWS:
+        label_box=row_words[code]; cy=(label_box[1]+label_box[3])/2
+        ys=sorted({y for y,x0,x1 in horizontal if 100<=x0<=370 and 90<=x1-x0<=120 and abs(y-cy)<=8})
+        above=[y for y in ys if y<cy]; below=[y for y in ys if y>cy]
+        if not above or not below: raise ValueError(f"T2203 Part 1 row {code} has no vector boundaries")
+        top,bottom=max(above),min(below)
+        if not 11.5<=bottom-top<=12.5: raise ValueError(f"T2203 Part 1 row {code} has unexpected height")
+        cell_lines=[(x0,x1) for y,x0,x1 in horizontal if abs(y-top)<.1 and 90<=x1-x0<=120
+                    and any(abs(y2-bottom)<.1 and abs(a-x0)<.1 and abs(b-x1)<.1
+                            for y2,a,b in horizontal)]
+        cell_lines=sorted(set(c for c in cell_lines if c[0]<361 and c[1]<361))
+        groups=[]
+        for c in cell_lines:
+            if groups and abs(groups[-1][0][0]-c[0])<=.5 and abs(groups[-1][0][1]-c[1])<=.5: groups[-1].append(c)
+            else: groups.append([c])
+        cell_lines=[(min(c[0] for c in g),max(c[1] for c in g)) for g in groups]
+        if len(cell_lines)!=2 or abs(cell_lines[0][1]-cell_lines[1][0])>1:
+            raise ValueError(f"T2203 Part 1 row {code} does not have two adjacent amount cells")
+        row_box=(24,top,cell_lines[0][0]-.5,bottom); row_label=text_box(row_box)
+        if jurisdictions[region].casefold() not in row_label.casefold():
+            raise ValueError(f"T2203 Part 1 row label for {code} does not match the expected jurisdiction")
+        for col,(left,right) in zip((2,3),cell_lines):
+            dividers=sorted({round(x,2) for x,y0,y1 in vertical if left+.5<x<right-.5 and abs(y0-top)<=.5 and abs(y1-bottom)<=.5})
+            if len(dividers)!=1: raise ValueError(f"T2203 Part 1 row {code} column {col} has no unique cents divider")
+            if col not in headers:
+                hb=(left,top-42,right,top); ht=text_box(hb)
+                if headings[col-2] not in ht or header_cues[col-2].casefold() not in ht.casefold():
+                    raise ValueError(f"T2203 Part 1 column {col} heading is not verified")
+                headers[col]=(ht,hb)
+            ht,hb=headers[col]; fid=f"T2203:{edition_id}:line_column:{code}.{col}:0:decimal"
+            candidates.append({"field_id":fid,"identifier_kind":"line_column","printed_identifier":code,
+                "occurrence":0,"value_type":"decimal","description":f"{part}. {column} {col}: {ht}. {admin}: {row_label}.",
+                "page_index":2,"bbox":[left+.5,top+.5,right-.5,bottom-.5],"label_bbox":list(label_box),
+                "coordinate_space":page.coordinate_space,"extraction_method":"t2203-part1-row-grid-v1",
+                "status":"geometry_candidate_review_required","decimal_divider_x":dividers[0],
+                "evidence":{"row_code_bbox":list(label_box),"jurisdiction_label":row_label,
+                "jurisdiction_label_bbox":list(row_box),"column_header":ht,"column_header_bbox":list(hb),
+                "row_top_rule_y":top,"row_bottom_rule_y":bottom,"cell_border_x":[left,right],
+                "decimal_divider_x":dividers[0],"source_page_index":2}})
+    if len(candidates)!=28: raise ValueError("T2203 Part 1 extraction did not produce all 28 amount cells")
+    rules=[]
+    for col,pattern in zip((2,3),rules_rx):
+        match=re.search(pattern,text,re.IGNORECASE)
+        if not match: raise ValueError(f"T2203 Part 1 column {col} instruction is missing")
+        inputs=[c["field_id"] for c in candidates if c["field_id"].split(":")[-3].endswith(f".{col}")]
+        rules.append({"rule_id":f"T2203:{edition_id}:part1:column{col}-allocation","rule_kind":"allocation_instruction",
+            "rule_text":match.group(0),"logic_status":"written_only","extraction_method":"t2203-part1-instruction-text-v1",
+            "source_page_index":2,"input_field_ids":inputs,"output_field_ids":[]})
+    return candidates,rules
 
 
 def extract_t2203_nl428_first_page_candidates(

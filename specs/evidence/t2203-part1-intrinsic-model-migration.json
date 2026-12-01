@@ -1,0 +1,27 @@
+{
+  "hypothesis": "A form-specific PDFPlumber extractor can consume only the intrinsic page model without changing its field mapping behavior.",
+  "result": "T2203 Part 1 now consumes PageGeometry text, word records, and line/rectangle/curve records. Bilingual end-to-end fill/readback passed, and a direct comparison to the pre-change extractor found no changed field or rule values except the coordinate-space label, which now correctly names the backend-neutral page coordinate space.",
+  "source_artifacts": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "parity": {
+    "english": {"fields": 28, "rules": 2, "non_coordinate_value_differences": 0},
+    "french": {"fields": 28, "rules": 2, "non_coordinate_value_differences": 0},
+    "bbox_drift_points": 0
+  },
+  "verification": {
+    "command": "uv run pytest -q tests/test_t1_t2203_printed_inventory.py::test_t2203_part1_allocation_cells_roundtrip_bilingually",
+    "passed": 2,
+    "duration_seconds": 96.78
+  },
+  "coordinate_space_change": {
+    "from": "pymupdf_page_top_left_points",
+    "to": "page_top_left_points",
+    "reason": "The normalized page model defines top-left page points independently of the implementation library."
+  },
+  "scope_limits": [
+    "The extractor uses the PDFPlumber adapter to build the model; equivalence through the PDFium adapter is not established.",
+    "PDFium currently does not expose the word objects and line/curve segmentation this extractor consumes."
+  ]
+}

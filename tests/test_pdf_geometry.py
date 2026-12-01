@@ -25,6 +25,8 @@ def test_pdfplumber_adapter_returns_backend_neutral_geometry():
     glyphs = page.of_kind("glyph")
     assert "CRA field" == "".join(glyph.text for glyph in glyphs)
     assert glyphs[0].source_order == 0
+    assert "CRA field" in page.text
+    assert [word.text for word in page.of_kind("word")] == ["CRA", "field"]
     assert len(page.of_kind("line")) == 1
     rect, = page.of_kind("rect")
     assert (rect.bbox.left, rect.bbox.top, rect.bbox.right, rect.bbox.bottom) == (20, 96, 180, 120)
@@ -36,7 +38,7 @@ def test_backend_is_pluggable_and_pdf_input_is_checked():
         name = "stub"
         version = "1"
 
-        def read(self, pdf_bytes):
+        def read(self, pdf_bytes, page_indices=None):
             assert pdf_bytes.startswith(b"%PDF-")
             return ()
 
@@ -53,6 +55,7 @@ def test_pdfium_adapter_maps_same_page_contract():
     (page,) = read_pdf_geometry(_pdf(), PdfiumBackend())
 
     assert (page.page_index, page.width, page.height, page.rotation) == (0, 300, 400, 0)
+    assert "CRA field" in page.text
     assert "CRA field" == "".join(obj.text for obj in page.of_kind("glyph"))
     assert len(page.of_kind("glyph")) == 9
     assert len(page.of_kind("path")) == 2
