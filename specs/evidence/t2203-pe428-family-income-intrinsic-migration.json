@@ -1,0 +1,14 @@
+{
+  "experiment": "[P6] T2203 PE428MJ family income on the intrinsic geometry interface",
+  "hypothesis": "Replacing direct PyMuPDF extraction with backend-neutral page geometry preserves bilingual field mappings and works with PDFium.",
+  "result": {
+    "languages": ["en", "fr"],
+    "fields_per_language_per_backend": 11,
+    "field_ids_identical": true,
+    "writable_bbox_max_delta_points": 0.0,
+    "label_bbox_max_delta_points": 1.702,
+    "targeted_tests": "3 passed"
+  },
+  "tradeoff": "PDFium label word boxes differ by at most 1.702 points from PyMuPDF. Writable cell coordinates are fixed in the existing page-relative mapping and match exactly across backends.",
+  "test_command": "uv run pytest -q tests/test_pdf_geometry.py::test_pdfium_preserves_recent_t2203_field_maps tests/test_t1_t2203_printed_inventory.py::test_t2203_pe428_family_income_two_column_geometry_and_rules"
+}

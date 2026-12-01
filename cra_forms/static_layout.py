@@ -10996,90 +10996,82 @@ def extract_t2203_pe428_family_income_candidates(
         "33": (408., 432., 392.8, 462.5, 444., 500.8, 570.5, 552.),
         "34": (432., 444., 392.8, 462.5, 444., 500.8, 570.5, 552.),
     }
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as doc:
-        if len(doc) <= 22:
-            raise ValueError("T2203 PE428MJ family-income page 23 is missing")
-        page = doc[22]
-        text = " ".join(page.get_text("text").split())
-        if localized["heading"] not in text or any(label not in text for label in localized["row_labels"]):
-            raise ValueError("T2203 PE428MJ family-income localized labels do not match")
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "re":
-                    r = item[1]
-                    horizontal.extend(((float(r.y0), float(r.x0), float(r.x1)),
-                                       (float(r.y1), float(r.x0), float(r.x1))))
-                    vertical.extend(((float(r.x0), float(r.y0), float(r.y1)),
-                                     (float(r.x1), float(r.y0), float(r.y1))))
-                elif item[0] == "l":
-                    a, b = item[1], item[2]
-                    if abs(a.y - b.y) < .1:
-                        horizontal.append((float(a.y), *sorted((float(a.x), float(b.x)))))
-                    elif abs(a.x - b.x) < .1:
-                        vertical.append((float(a.x), *sorted((float(a.y), float(b.y)))))
+    from .pdf_geometry import read_pdf_geometry
 
-        def verified_box(x0: float, x1: float, top: float, bottom: float, divider: float) -> bool:
-            lower_rule = any(abs(y - bottom) < .2 and l <= x0 + .3 and r >= x1 - .3
-                             for y, l, r in horizontal)
-            divider_rule = any(abs(x - divider) < .2 and y0 <= top + .2 and y1 >= bottom - .2
-                               for x, y0, y1 in vertical)
-            return lower_rule and divider_rule
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(22,))
+    if not pages:
+        raise ValueError("T2203 PE428MJ family-income page 23 is missing")
+    page = pages[0]
+    text_tokens = set(re.findall(r"[^\W_]+", " ".join(page.text.split()).casefold()))
+    required_text = [localized["heading"], *localized["row_labels"]]
+    if any(not all(token in text_tokens or any(token in found for found in text_tokens)
+                   for token in re.findall(r"[^\W_]+", required.casefold()))
+           for required in required_text):
+        raise ValueError("T2203 PE428MJ family-income localized labels do not match")
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right, word.bbox.bottom, word.text)
+             for word in page.of_kind("word")]
+    horizontal, vertical = page.axis_aligned_segments()
 
-        out: list[dict[str, Any]] = []
-        for row_index, line in enumerate(("30", "31", "32", "33", "34")):
-            top, bottom, left1, right1, div1, left2, right2, div2 = row_specs[line]
-            top += y_shift
-            bottom += y_shift
-            marker_y = {"30": 363., "31": 387., "32": 399., "33": 423., "34": 435.}[line] + y_shift
-            markers = [w for w in page.get_text("words")
-                       if w[4] == line and w[0] > 570 and abs(w[1] - marker_y) < 1]
-            if len(markers) != 1:
-                raise ValueError(f"T2203 PE428MJ line {line} marker is not unique")
-            for column, (left, right, divider) in enumerate(((left1, right1, div1), (left2, right2, div2)), start=1):
-                if not verified_box(left, right, top, bottom, divider):
-                    raise ValueError(f"T2203 PE428MJ line {line} column {column} geometry is missing")
-                out.append({
-                    "field_id": f"T2203:{edition_id}:pe428mj-family-income:line:{line}:column:{column}:decimal",
-                    "identifier_kind": "line_column", "printed_identifier": line,
-                    "section_id": "PE428MJ-low-income-reduction-family-income", "occurrence": column - 1,
-                    "value_type": "decimal",
-                    "description": f"PE428MJ line {line}, column {column}: {localized['descriptions'][row_index]}",
-                    "page_index": 22, "bbox": [left + .5, top + .5, right - .5, bottom - .5],
-                    "label_bbox": list(map(float, markers[0][:4])),
-                    "coordinate_space": "pymupdf_page_top_left_points",
-                    "extraction_method": "t2203-pe428mj-family-income-page23-v1",
-                    "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                    "evidence": {"form_section": "PE428MJ low-income tax reduction",
-                                 "localized_row_label": localized["row_labels"][row_index],
-                                 "column": column, "cell_rule_y": bottom,
-                                 "cell_x": [left, right], "decimal_divider_x": divider},
-                })
-        # Line 35 is one output field, not a second-column input.
-        line35_top, line35_bottom = 444. + y_shift, 468. + y_shift
-        if not verified_box(488.8, 570.5, line35_top, line35_bottom, 552.):
-            raise ValueError("T2203 PE428MJ line 35 adjusted-family-income geometry is missing")
-        line35_marker_y = 490.5 if language == "fr" else 459.
-        line35_markers = [w for w in page.get_text("words")
-                          if w[4] == "35" and w[0] > 570 and abs(w[1] - line35_marker_y) < 1.5]
-        if len(line35_markers) != 1:
-            raise ValueError("T2203 PE428MJ line 35 marker is not unique")
-        out.append({
-            "field_id": f"T2203:{edition_id}:pe428mj-family-income:line:35:decimal",
-            "identifier_kind": "line", "printed_identifier": "35",
-            "section_id": "PE428MJ-low-income-reduction-family-income", "occurrence": 0,
-            "value_type": "decimal", "description": f"PE428MJ line 35: {localized['descriptions'][5]}",
-            "page_index": 22, "bbox": [489.3, line35_top + .5, 570., line35_bottom - .5],
-            "label_bbox": list(map(float, line35_markers[0][:4])),
-            "coordinate_space": "pymupdf_page_top_left_points",
-            "extraction_method": "t2203-pe428mj-family-income-page23-v1",
-            "status": "geometry_candidate_review_required", "decimal_divider_x": 552.,
-            "evidence": {"form_section": "PE428MJ low-income tax reduction",
-                         "localized_row_label": localized["row_labels"][5], "column": "total",
-                         "cell_rule_y": line35_bottom, "cell_x": [488.8, 570.5], "decimal_divider_x": 552.},
-        })
-        return out
+    def verified_box(x0: float, x1: float, top: float, bottom: float, divider: float) -> bool:
+        lower_rule = any(abs(y - bottom) < .2 and l <= x0 + .3 and r >= x1 - .3
+                         for y, l, r in horizontal)
+        divider_rule = any(abs(x - divider) < .2 and y0 <= top + .2 and y1 >= bottom - .2
+                           for x, y0, y1 in vertical)
+        return lower_rule and divider_rule
+
+    out: list[dict[str, Any]] = []
+    for row_index, line in enumerate(("30", "31", "32", "33", "34")):
+        top, bottom, left1, right1, div1, left2, right2, div2 = row_specs[line]
+        top += y_shift
+        bottom += y_shift
+        marker_y = {"30": 363., "31": 387., "32": 399., "33": 423., "34": 435.}[line] + y_shift
+        markers = [w for w in words
+                   if w[4] == line and w[0] > 570 and abs(w[1] - marker_y) < 1]
+        if len(markers) != 1:
+            raise ValueError(f"T2203 PE428MJ line {line} marker is not unique")
+        for column, (left, right, divider) in enumerate(((left1, right1, div1), (left2, right2, div2)), start=1):
+            if not verified_box(left, right, top, bottom, divider):
+                raise ValueError(f"T2203 PE428MJ line {line} column {column} geometry is missing")
+            out.append({
+                "field_id": f"T2203:{edition_id}:pe428mj-family-income:line:{line}:column:{column}:decimal",
+                "identifier_kind": "line_column", "printed_identifier": line,
+                "section_id": "PE428MJ-low-income-reduction-family-income", "occurrence": column - 1,
+                "value_type": "decimal",
+                "description": f"PE428MJ line {line}, column {column}: {localized['descriptions'][row_index]}",
+                "page_index": 22, "bbox": [left + .5, top + .5, right - .5, bottom - .5],
+                "label_bbox": list(map(float, markers[0][:4])),
+                "coordinate_space": page.coordinate_space,
+                "extraction_method": "t2203-pe428mj-family-income-page23-v1",
+                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+                "evidence": {"form_section": "PE428MJ low-income tax reduction",
+                             "localized_row_label": localized["row_labels"][row_index],
+                             "column": column, "cell_rule_y": bottom,
+                             "cell_x": [left, right], "decimal_divider_x": divider},
+            })
+    # Line 35 is one output field, not a second-column input.
+    line35_top, line35_bottom = 444. + y_shift, 468. + y_shift
+    if not verified_box(488.8, 570.5, line35_top, line35_bottom, 552.):
+        raise ValueError("T2203 PE428MJ line 35 adjusted-family-income geometry is missing")
+    line35_marker_y = 490.5 if language == "fr" else 459.
+    line35_markers = [w for w in words
+                      if w[4] == "35" and w[0] > 570 and abs(w[1] - line35_marker_y) < 1.5]
+    if len(line35_markers) != 1:
+        raise ValueError("T2203 PE428MJ line 35 marker is not unique")
+    out.append({
+        "field_id": f"T2203:{edition_id}:pe428mj-family-income:line:35:decimal",
+        "identifier_kind": "line", "printed_identifier": "35",
+        "section_id": "PE428MJ-low-income-reduction-family-income", "occurrence": 0,
+        "value_type": "decimal", "description": f"PE428MJ line 35: {localized['descriptions'][5]}",
+        "page_index": 22, "bbox": [489.3, line35_top + .5, 570., line35_bottom - .5],
+        "label_bbox": list(map(float, line35_markers[0][:4])),
+        "coordinate_space": page.coordinate_space,
+        "extraction_method": "t2203-pe428mj-family-income-page23-v1",
+        "status": "geometry_candidate_review_required", "decimal_divider_x": 552.,
+        "evidence": {"form_section": "PE428MJ low-income tax reduction",
+                     "localized_row_label": localized["row_labels"][5], "column": "total",
+                     "cell_rule_y": line35_bottom, "cell_x": [488.8, 570.5], "decimal_divider_x": 552.},
+    })
+    return out
 
 
 def extract_t2203_pe428_family_income_rules(
