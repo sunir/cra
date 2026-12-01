@@ -4406,95 +4406,90 @@ def extract_t2203_bc428mj_page83_tax_reduction_candidates(
     if language not in {"en", "fr"}:
         raise ValueError("T2203 BC page-83 tax-reduction extraction requires en or fr")
     en = language == "en"
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as doc:
-        if len(doc) < 83:
-            raise ValueError("T2203 BC428MJ page 83 is missing")
-        page = doc[82]
-        text = " ".join(page.get_text("text").split())
-        section_title = "British Columbia tax reduction" if en else "Réduction de l'impôt de la Colombie-Britannique"
-        threshold = "$40,807 or more" if en else "40 807 $ ou plus"
-        claim = "$562" if en else "562 $"
-        if section_title not in text or threshold not in text or claim not in text:
-            raise ValueError("T2203 BC page-83 tax-reduction source text mismatch")
+    from .pdf_geometry import read_pdf_geometry
 
-        shift = 0 if en else 12
-        late_shift = 0 if en else 24
-        specs = [
-            ("39",0,"decimal",380.8,264+shift,462.5,276+shift,444,468,267+shift),
-            ("40",0,"decimal",272.8,276+shift,354.5,288+shift,336,360,279+shift),
-            # The equals glyph occupies the first 12 points of line 42; start
-            # the writable box after it so readback cannot absorb the operator.
-            ("42",0,"decimal",284.8,300+shift,354.5,312+shift,336,360,303+shift),
-            ("44",0,"decimal",392.8,324+shift,462.5,336+shift,444,468,327+shift),
-            ("45",0,"decimal",392.8,336+shift,462.5,348+shift,444,468,339+shift),
-            ("46",0,"percentage",392.8,348+shift,454 if en else 453,360+shift,None,468,351+shift),
-            ("47",0,"decimal",392.8,372+shift,462.5,384+shift,444,576,375+shift),
-            ("47",1,"decimal",501.3,372+shift,570.5,384+shift,552,576,375+shift),
-            ("48",0,"decimal",501.3,384+shift,570.5,396+shift,552,576,387+shift),
-            ("49",0,"decimal",501.3,396+late_shift,570.5,408+late_shift,552,576,399+late_shift),
-            ("50",0,"decimal",501.3,408+late_shift,570.5,420+late_shift,552,576,411+late_shift),
-        ]
-        labels = ({
-            "39":"Basic reduction; claim $562", "40":"Net income from line 23600 of your return",
-            "42":"Line 40 minus line 41 (if negative, enter 0)",
-            "44":"Line 42 multiplied by the percentage from line 43",
-            "45":"Line 39 minus line 44 (if negative, enter 0)",
-            "46":"Percentage of income allocated to BC from Part 1 of Form T2203",
-            "47":"Line 45 multiplied by the percentage from line 46",
-            "48":"Line 38 minus line 47 (if negative, enter 0)",
-            "49":"British Columbia logging tax credit from Form FIN 542S or Form FIN 542P",
-            "50":"Line 48 minus line 49 (if negative, enter 0)",
-        } if en else {
-            "39":"Réduction de base; inscrivez 562 $", "40":"Revenu net selon la ligne 23600 de votre déclaration",
-            "42":"Ligne 40 moins ligne 41 (si négatif, inscrivez 0)",
-            "44":"Ligne 42 multipliée par le pourcentage de la ligne 43",
-            "45":"Ligne 39 moins ligne 44 (si négatif, inscrivez 0)",
-            "46":"Pourcentage du revenu alloué à BC dans la partie 1 de votre formulaire T2203",
-            "47":"Ligne 45 multipliée par le pourcentage de la ligne 46",
-            "48":"Ligne 38 moins ligne 47 (si négatif, inscrivez 0)",
-            "49":"Crédit d'impôt de la Colombie-Britannique sur les opérations forestières selon le formulaire FIN 542S ou le formulaire FIN 542P",
-            "50":"Ligne 48 moins ligne 49 (si négatif, inscrivez 0)",
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(82,))
+    if not pages:
+        raise ValueError("T2203 BC428MJ page 83 is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    section_title = "British Columbia tax reduction" if en else "Réduction de l'impôt de la Colombie-Britannique"
+    threshold = "$40,807 or more" if en else "40 807 $ ou plus"
+    claim = "$562" if en else "562 $"
+    if section_title not in text or threshold not in text or claim not in text:
+        raise ValueError("T2203 BC page-83 tax-reduction source text mismatch")
+
+    shift = 0 if en else 12
+    late_shift = 0 if en else 24
+    specs = [
+        ("39",0,"decimal",380.8,264+shift,462.5,276+shift,444,468,267+shift),
+        ("40",0,"decimal",272.8,276+shift,354.5,288+shift,336,360,279+shift),
+        # The equals glyph occupies the first 12 points of line 42; start
+        # the writable box after it so readback cannot absorb the operator.
+        ("42",0,"decimal",284.8,300+shift,354.5,312+shift,336,360,303+shift),
+        ("44",0,"decimal",392.8,324+shift,462.5,336+shift,444,468,327+shift),
+        ("45",0,"decimal",392.8,336+shift,462.5,348+shift,444,468,339+shift),
+        ("46",0,"percentage",392.8,348+shift,454 if en else 453,360+shift,None,468,351+shift),
+        ("47",0,"decimal",392.8,372+shift,462.5,384+shift,444,576,375+shift),
+        ("47",1,"decimal",501.3,372+shift,570.5,384+shift,552,576,375+shift),
+        ("48",0,"decimal",501.3,384+shift,570.5,396+shift,552,576,387+shift),
+        ("49",0,"decimal",501.3,396+late_shift,570.5,408+late_shift,552,576,399+late_shift),
+        ("50",0,"decimal",501.3,408+late_shift,570.5,420+late_shift,552,576,411+late_shift),
+    ]
+    labels = ({
+        "39":"Basic reduction; claim $562", "40":"Net income from line 23600 of your return",
+        "42":"Line 40 minus line 41 (if negative, enter 0)",
+        "44":"Line 42 multiplied by the percentage from line 43",
+        "45":"Line 39 minus line 44 (if negative, enter 0)",
+        "46":"Percentage of income allocated to BC from Part 1 of Form T2203",
+        "47":"Line 45 multiplied by the percentage from line 46",
+        "48":"Line 38 minus line 47 (if negative, enter 0)",
+        "49":"British Columbia logging tax credit from Form FIN 542S or Form FIN 542P",
+        "50":"Line 48 minus line 49 (if negative, enter 0)",
+    } if en else {
+        "39":"Réduction de base; inscrivez 562 $", "40":"Revenu net selon la ligne 23600 de votre déclaration",
+        "42":"Ligne 40 moins ligne 41 (si négatif, inscrivez 0)",
+        "44":"Ligne 42 multipliée par le pourcentage de la ligne 43",
+        "45":"Ligne 39 moins ligne 44 (si négatif, inscrivez 0)",
+        "46":"Pourcentage du revenu alloué à BC dans la partie 1 de votre formulaire T2203",
+        "47":"Ligne 45 multipliée par le pourcentage de la ligne 46",
+        "48":"Ligne 38 moins ligne 47 (si négatif, inscrivez 0)",
+        "49":"Crédit d'impôt de la Colombie-Britannique sur les opérations forestières selon le formulaire FIN 542S ou le formulaire FIN 542P",
+        "50":"Ligne 48 moins ligne 49 (si négatif, inscrivez 0)",
+    })
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right,
+              word.bbox.bottom, word.text) for word in page.of_kind("word")]
+    _, verticals = page.axis_aligned_segments(tolerance=.2)
+    out=[]
+    marker_bboxes: dict[tuple[str,float,float],list[float]]={}
+    for line,occ,value_type,x0,y0,x1,y1,divider,mx,my in specs:
+        key=(line,mx,my)
+        found=[tuple(map(float,w[:4])) for w in words if w[4]==line and abs(float(w[0])-mx)<2 and abs(float(w[1])-my)<2]
+        if len(found)!=1: raise ValueError(f"T2203 BC tax-reduction line {line} marker is not unique")
+        if divider is not None and not any(abs(x-divider)<.6 and top<=y0+.6 and bottom>=y1-.6 for x,top,bottom in verticals):
+            raise ValueError(f"T2203 BC tax-reduction divider missing at line {line}/{occ}")
+        marker=marker_bboxes.setdefault(key,list(found[0]))
+        description=labels[line]
+        if line=="47" and occ==1:
+            description=("Amount entered on line 47 for the line 48 subtraction" if en else
+                         "Montant inscrit à la ligne 47 pour la soustraction de la ligne 48")
+        section="bc-tax-reduction-result" if line=="47" and occ==1 else "bc-tax-reduction"
+        out.append({
+            "field_id":f"T2203:{edition_id}:bc428mj-page83:{section}:{line}:{occ}:{value_type}",
+            "identifier_kind":"worksheet_step","printed_identifier":line,"section_id":section,
+            "occurrence":occ,"value_type":value_type,"description":description+".",
+            "page_index":82,"bbox":[x0+.3,y0+.3,x1-.3,y1-.3],"label_bbox":marker,
+            "coordinate_space":page.coordinate_space,"decimal_divider_x":divider,
+            "extraction_method":"t2203-bc428mj-page83-tax-reduction-v1",
+            "status":"geometry_candidate_review_required",
+            "evidence":{"localized_heading":section_title,"printed_line_or_step":line,
+                "printed_identifier_bbox":marker,"cell_bounds":[x0,y0,x1,y1],
+                "decimal_divider_x":divider,"printed_operators_excluded":True,
+                "fixed_base_amount_and_rate_excluded":True,"duplicate_line_occurrence":occ>0},
         })
-        words = page.get_text("words")
-        verticals: list[tuple[float,float,float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "l":
-                    a,b=item[1:3]
-                    if abs(a.x-b.x)<.2: verticals.append((float(a.x),min(float(a.y),float(b.y)),max(float(a.y),float(b.y))))
-                elif item[0] == "re":
-                    r=item[1]
-                    verticals.extend(((float(r.x0),float(r.y0),float(r.y1)),(float(r.x1),float(r.y0),float(r.y1))))
-        out=[]
-        marker_bboxes: dict[tuple[str,float,float],list[float]]={}
-        for line,occ,value_type,x0,y0,x1,y1,divider,mx,my in specs:
-            key=(line,mx,my)
-            found=[tuple(map(float,w[:4])) for w in words if w[4]==line and abs(float(w[0])-mx)<2 and abs(float(w[1])-my)<2]
-            if len(found)!=1: raise ValueError(f"T2203 BC tax-reduction line {line} marker is not unique")
-            if divider is not None and not any(abs(x-divider)<.6 and top<=y0+.6 and bottom>=y1-.6 for x,top,bottom in verticals):
-                raise ValueError(f"T2203 BC tax-reduction divider missing at line {line}/{occ}")
-            marker=marker_bboxes.setdefault(key,list(found[0]))
-            description=labels[line]
-            if line=="47" and occ==1:
-                description=("Amount entered on line 47 for the line 48 subtraction" if en else
-                             "Montant inscrit à la ligne 47 pour la soustraction de la ligne 48")
-            section="bc-tax-reduction-result" if line=="47" and occ==1 else "bc-tax-reduction"
-            out.append({
-                "field_id":f"T2203:{edition_id}:bc428mj-page83:{section}:{line}:{occ}:{value_type}",
-                "identifier_kind":"worksheet_step","printed_identifier":line,"section_id":section,
-                "occurrence":occ,"value_type":value_type,"description":description+".",
-                "page_index":82,"bbox":[x0+.3,y0+.3,x1-.3,y1-.3],"label_bbox":marker,
-                "coordinate_space":"pymupdf_page_top_left_points","decimal_divider_x":divider,
-                "extraction_method":"t2203-bc428mj-page83-tax-reduction-v1",
-                "status":"geometry_candidate_review_required",
-                "evidence":{"localized_heading":section_title,"printed_line_or_step":line,
-                    "printed_identifier_bbox":marker,"cell_bounds":[x0,y0,x1,y1],
-                    "decimal_divider_x":divider,"printed_operators_excluded":True,
-                    "fixed_base_amount_and_rate_excluded":True,"duplicate_line_occurrence":occ>0},
-            })
-        if len(out)!=11 or len({x["field_id"] for x in out})!=11:
-            raise ValueError(f"T2203 BC tax-reduction expected 11 cells, found {len(out)}")
-        return out
+    if len(out)!=11 or len({x["field_id"] for x in out})!=11:
+        raise ValueError(f"T2203 BC tax-reduction expected 11 cells, found {len(out)}")
+    return out
 
 
 def extract_t2203_bc428mj_page83_tax_reduction_rules(
