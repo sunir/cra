@@ -6568,81 +6568,79 @@ def extract_t2203_on_s2_mj_page51_candidates(
     if language not in {"en", "fr"}:
         raise ValueError("T2203 ON(S2)MJ page-51 extraction requires an official language")
     en=language=="en"
-    with pymupdf.open(stream=pdf_bytes,filetype="pdf") as doc:
-        if len(doc)<=50: raise ValueError("T2203 ON(S2)MJ page 51 is missing")
-        page=doc[50]; text=" ".join(page.get_text("text").split()); words=page.get_text("words")
-        heading=("Ontario Amounts Transferred from your Spouse or Common-Law Partner" if en else
-                 "Montants de l'Ontario transférés de votre époux ou conjoint de fait")
-        if heading not in text: raise ValueError("T2203 ON(S2)MJ page-51 localized heading does not match")
-        horizontals=[]; verticals=[]
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0]=="re":
-                    rect=item[1]
-                    horizontals.extend(((float(rect.y0),float(rect.x0),float(rect.x1)),(float(rect.y1),float(rect.x0),float(rect.x1))))
-                    verticals.extend(((float(rect.x0),float(rect.y0),float(rect.y1)),(float(rect.x1),float(rect.y0),float(rect.y1))))
-                elif item[0]=="l":
-                    a,b=item[1],item[2]
-                    if abs(a.y-b.y)<.1: horizontals.append((float(a.y),*sorted((float(a.x),float(b.x)))))
-                    elif abs(a.x-b.x)<.1: verticals.append((float(a.x),*sorted((float(a.y),float(b.y)))))
-        specs=[
-            ("1",488.8,570.3,552.,216.,240.,576.,231.,False),
-            ("2",488.8,570.3,552.,240.,264.,576.,255.,False),
-            ("3",488.8,570.3,552.,264.,288.,576.,279.,False),
-            ("4",488.8,570.3,552.,288.,300.,576.,291.,True),
-            ("5",389.8,471.3,453.,327.,351. if en else 348.,477.,342. if en else 339.,False),
-            ("6",290.8,372.3,354.,351. if en else 348.,363. if en else 360.,378.,354. if en else 351.,False),
-            ("7",290.8,372.3,354.,363. if en else 360.,375. if en else 372.,378.,366. if en else 363.,True),
-            ("8",290.8,372.3,354.,375. if en else 372.,387. if en else 384.,378.,378. if en else 375.,True),
-            ("9",389.8,471.3,453.,387. if en else 384.,399. if en else 396.,477.,390. if en else 387.,True),
-            ("10",488.8,570.3,552.,411. if en else 408.,423. if en else 420.,576.,414. if en else 411.,True),
-            ("11",488.8,570.3,552.,423. if en else 420.,456. if en else 453.,576.,447. if en else 444.,True),
-        ]
-        descriptions=({
-            "1":"Age amount (if your spouse or common-law partner was born in 1960 or earlier): Enter the amount from line 58080 of their Form ON428.",
-            "2":"Pension income amount: Enter the amount from line 58360 of their Form ON428 (maximum $1,762).",
-            "3":"Disability amount: Enter the amount from line 58440 of their Form ON428.",
-            "4":"Add lines 1 to 3.",
-            "5":"Spouse's or common-law partner's taxable income: use line 26000 of their return if $52,886 or less; otherwise use line 8 of Form ON428 divided by 5.05%.",
-            "6":"Amount from line 58040 of their Form ON428","7":"Amount from line 24 of their Form ON428",
-            "8":"Amount from line 58560 of their Form ON428","9":"Add lines 6 to 8.",
-            "10":'Spouse\'s or common-law partner\'s adjusted taxable income: line 5 minus line 9 (if negative, enter "0")',
-            "11":'Ontario amounts transferred from your spouse or common-law partner: line 4 minus line 10 (if negative, enter "0")',
-        } if en else {
-            "1":"Montant en raison de l'âge (si votre époux ou conjoint de fait est né en 1960 ou avant) : inscrivez le montant de la ligne 58080 de son formulaire ON428.",
-            "2":"Montant pour revenu de pension : inscrivez le montant de la ligne 58360 de son formulaire ON428 (maximum 1 762 $).",
-            "3":"Montant pour personnes handicapées : inscrivez le montant de la ligne 58440 de son formulaire ON428.",
-            "4":"Additionnez les lignes 1 à 3.",
-            "5":"Revenu imposable de votre époux ou conjoint de fait : utilisez la ligne 26000 de sa déclaration si le montant est de 52 886 $ ou moins; sinon, utilisez la ligne 8 du formulaire ON428 divisée par 5,05 %.",
-            "6":"Montant de la ligne 58040 de son formulaire ON428","7":"Montant de la ligne 24 de son formulaire ON428",
-            "8":"Montant de la ligne 58560 de son formulaire ON428","9":"Additionnez les lignes 6 à 8.",
-            "10":'Revenu imposable rajusté de votre époux ou conjoint de fait : ligne 5 moins ligne 9 (si négatif, inscrivez « 0 »)',
-            "11":'Montants de l\'Ontario transférés de votre époux ou conjoint de fait : ligne 4 moins ligne 10 (si négatif, inscrivez « 0 »)',
-        })
-        out=[]
-        for line,x0,x1,divider,top,bottom,mx,my,gutter in specs:
-            if not en and line in {"1","2","3","4"}:
-                top-=3.; bottom-=3.; my-=3.
-            x0 += 12. if gutter else 0.
-            markers=[w for w in words if w[4]==line and abs(w[0]-mx)<.8 and abs(w[1]-my)<.8]
-            covered=x0
-            for left,right in sorted((left,right) for y,left,right in horizontals
-                                     if abs(y-bottom)<.2 and right>=x0-.7 and left<=x1+.7):
-                if left>covered+.8: break
-                covered=max(covered,right)
-            if len(markers)!=1 or covered<x1-.7 or not any(
-                    abs(x-divider)<.2 and y0-.2<=top and y1+1.2>=bottom for x,y0,y1 in verticals):
-                raise ValueError(f"T2203 ON(S2)MJ page-51 line {line} geometry is missing")
-            out.append({"field_id":f"T2203:{edition_id}:on-s2-mj:page51:line:{line}:0:decimal",
-                "identifier_kind":"line","printed_identifier":line,"section_id":"ON-S2-MJ-spouse-transfer",
-                "occurrence":0,"value_type":"decimal","description":f"ON(S2)MJ line {line}: {descriptions[line]}",
-                "page_index":50,"bbox":[x0+.5,top+.5,x1-.5,bottom-.5],"label_bbox":list(map(float,markers[0][:4])),
-                "coordinate_space":"pymupdf_page_top_left_points","extraction_method":"t2203-on-s2-mj-page51-v1",
-                "status":"geometry_candidate_review_required","decimal_divider_x":divider,
-                "evidence":{"form_section":"ON(S2)MJ Ontario spouse transfer","printed_line":line,
-                    "cell_rule_y":bottom,"cell_x":[x0,x1],"decimal_divider_x":divider,
-                    "operator_gutter_excluded":gutter}})
-        return out
+    from .pdf_geometry import read_pdf_geometry
+
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(50,))
+    if not pages:
+        raise ValueError("T2203 ON(S2)MJ page 51 is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right,
+              word.bbox.bottom, word.text) for word in page.of_kind("word")]
+    heading=("Ontario Amounts Transferred from your Spouse or Common-Law Partner" if en else
+             "Montants de l'Ontario transférés de votre époux ou conjoint de fait")
+    text_tokens = set(re.findall(r"[^\W_]+", text.casefold()))
+    if not set(re.findall(r"[^\W_]+", heading.casefold())) <= text_tokens:
+        raise ValueError("T2203 ON(S2)MJ page-51 localized heading does not match")
+    horizontals, verticals = page.axis_aligned_segments()
+    specs=[
+        ("1",488.8,570.3,552.,216.,240.,576.,231.,False),
+        ("2",488.8,570.3,552.,240.,264.,576.,255.,True),
+        ("3",488.8,570.3,552.,264.,288.,576.,279.,True),
+        ("4",488.8,570.3,552.,288.,300.,576.,291.,True),
+        ("5",389.8,471.3,453.,327.,351. if en else 348.,477.,342. if en else 339.,False),
+        ("6",290.8,372.3,354.,351. if en else 348.,363. if en else 360.,378.,354. if en else 351.,False),
+        ("7",290.8,372.3,354.,363. if en else 360.,375. if en else 372.,378.,366. if en else 363.,True),
+        ("8",290.8,372.3,354.,375. if en else 372.,387. if en else 384.,378.,378. if en else 375.,True),
+        ("9",389.8,471.3,453.,387. if en else 384.,399. if en else 396.,477.,390. if en else 387.,True),
+        ("10",488.8,570.3,552.,411. if en else 408.,423. if en else 420.,576.,414. if en else 411.,True),
+        ("11",488.8,570.3,552.,423. if en else 420.,456. if en else 453.,576.,447. if en else 444.,True),
+    ]
+    descriptions=({
+        "1":"Age amount (if your spouse or common-law partner was born in 1960 or earlier): Enter the amount from line 58080 of their Form ON428.",
+        "2":"Pension income amount: Enter the amount from line 58360 of their Form ON428 (maximum $1,762).",
+        "3":"Disability amount: Enter the amount from line 58440 of their Form ON428.",
+        "4":"Add lines 1 to 3.",
+        "5":"Spouse's or common-law partner's taxable income: use line 26000 of their return if $52,886 or less; otherwise use line 8 of Form ON428 divided by 5.05%.",
+        "6":"Amount from line 58040 of their Form ON428","7":"Amount from line 24 of their Form ON428",
+        "8":"Amount from line 58560 of their Form ON428","9":"Add lines 6 to 8.",
+        "10":'Spouse\'s or common-law partner\'s adjusted taxable income: line 5 minus line 9 (if negative, enter "0")',
+        "11":'Ontario amounts transferred from your spouse or common-law partner: line 4 minus line 10 (if negative, enter "0")',
+    } if en else {
+        "1":"Montant en raison de l'âge (si votre époux ou conjoint de fait est né en 1960 ou avant) : inscrivez le montant de la ligne 58080 de son formulaire ON428.",
+        "2":"Montant pour revenu de pension : inscrivez le montant de la ligne 58360 de son formulaire ON428 (maximum 1 762 $).",
+        "3":"Montant pour personnes handicapées : inscrivez le montant de la ligne 58440 de son formulaire ON428.",
+        "4":"Additionnez les lignes 1 à 3.",
+        "5":"Revenu imposable de votre époux ou conjoint de fait : utilisez la ligne 26000 de sa déclaration si le montant est de 52 886 $ ou moins; sinon, utilisez la ligne 8 du formulaire ON428 divisée par 5,05 %.",
+        "6":"Montant de la ligne 58040 de son formulaire ON428","7":"Montant de la ligne 24 de son formulaire ON428",
+        "8":"Montant de la ligne 58560 de son formulaire ON428","9":"Additionnez les lignes 6 à 8.",
+        "10":'Revenu imposable rajusté de votre époux ou conjoint de fait : ligne 5 moins ligne 9 (si négatif, inscrivez « 0 »)',
+        "11":'Montants de l\'Ontario transférés de votre époux ou conjoint de fait : ligne 4 moins ligne 10 (si négatif, inscrivez « 0 »)',
+    })
+    out=[]
+    for line,x0,x1,divider,top,bottom,mx,my,gutter in specs:
+        if not en and line in {"1","2","3","4"}:
+            top-=3.; bottom-=3.; my-=3.
+        x0 += 12. if gutter else 0.
+        markers=[w for w in words if w[4]==line and abs(w[0]-mx)<.8 and abs(w[1]-my)<.8]
+        covered=x0
+        for left,right in sorted((left,right) for y,left,right in horizontals
+                                 if abs(y-bottom)<.2 and right>=x0-.7 and left<=x1+.7):
+            if left>covered+.8: break
+            covered=max(covered,right)
+        if len(markers)!=1 or covered<x1-.7 or not any(
+                abs(x-divider)<.2 and y0-.2<=top and y1+1.2>=bottom for x,y0,y1 in verticals):
+            raise ValueError(f"T2203 ON(S2)MJ page-51 line {line} geometry is missing")
+        out.append({"field_id":f"T2203:{edition_id}:on-s2-mj:page51:line:{line}:0:decimal",
+            "identifier_kind":"line","printed_identifier":line,"section_id":"ON-S2-MJ-spouse-transfer",
+            "occurrence":0,"value_type":"decimal","description":f"ON(S2)MJ line {line}: {descriptions[line]}",
+            "page_index":50,"bbox":[x0+.5,top+.5,x1-.5,bottom-.5],"label_bbox":list(map(float,markers[0][:4])),
+            "coordinate_space":page.coordinate_space,"extraction_method":"t2203-on-s2-mj-page51-v1",
+            "status":"geometry_candidate_review_required","decimal_divider_x":divider,
+            "evidence":{"form_section":"ON(S2)MJ Ontario spouse transfer","printed_line":line,
+                "cell_rule_y":bottom,"cell_x":[x0,x1],"decimal_divider_x":divider,
+                "operator_gutter_excluded":gutter}})
+    return out
 
 
 def extract_t2203_on_s2_mj_page51_rules(

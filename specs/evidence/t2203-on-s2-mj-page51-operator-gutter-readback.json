@@ -1,0 +1,21 @@
+{
+  "experiment": "[P6] Do the printed plus operators cause the page 51 line 2 and 3 fill/readback failures?",
+  "date": "2026-12-01",
+  "form": "T2203-2025-printed",
+  "page_index": 50,
+  "hypothesis": "The whole-number crop includes a printed plus operator, making the exact numeric readback invalid.",
+  "measurement": {
+    "before": {
+      "english": {"lines_failed": ["2", "3"], "readback_whole_part": {"2": "2 +", "3": "3 +"}},
+      "french": {"lines_failed": ["2", "3"]}
+    },
+    "after_excluding_operator_gutter": {
+      "english": {"roundtrip_tests_passed": 1, "roundtrip_tests_run": 1},
+      "french": {"roundtrip_tests_passed": 1, "roundtrip_tests_run": 1}
+    }
+  },
+  "result": "Excluding the printed operator gutter from lines 2 and 3 removed the plus signs from numeric readback. Both English and French page 51 static fill/readback tests now pass.",
+  "method": "Inspected independent pdfplumber readback crops for the two failing fields, adjusted only their writable left boundary to exclude the operator gutter, and reran the bilingual focused end-to-end tests.",
+  "decision": "Use the intrinsic geometry extractor for page 51 with explicit operator-gutter exclusion on lines 2 and 3.",
+  "scope_limit": "This verifies the 11 mapped page 51 fields and 12 written-only rules in English and French. It does not verify all T2203 pages or all CRA forms."
+}

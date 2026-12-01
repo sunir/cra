@@ -1894,6 +1894,7 @@ def test_t2203_on_s2_mj_page51_spouse_transfer_cells_rules_and_fill_readback(tmp
     assert len(fields) == 11 and len(rules) == 12
     assert {field["printed_identifier"] for field in fields} == {str(n) for n in range(1, 12)}
     assert all(field["page_index"] == 50 and field["value_type"] == "decimal"
+               and field["coordinate_space"] == "page_top_left_points"
                and field["decimal_divider_x"] is not None for field in fields)
     assert all(rule["source_page_index"] == 50 and rule["logic_status"] == "written_only"
                and rule["rule_text"] in source for rule in rules)
