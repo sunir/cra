@@ -1,0 +1,36 @@
+{
+  "experiment": "Permissively licensed scanned-page renderer comparison",
+  "project": "P6",
+  "date": "2026-12-01",
+  "hypothesis": "PDF.js rendering may preserve PyMuPDF raster-cell results better than PDFium while avoiding the AGPL dependency.",
+  "fixtures": [
+    "tests/fixtures/cra/t1csb/t1csb-93e.pdf",
+    "tests/fixtures/cra/t1csb/t1csb-93f.pdf"
+  ],
+  "result": {
+    "pymupdf_baseline_candidate_counts": {"en": 118, "fr": 103},
+    "pdfium_page_render": {
+      "candidate_counts": {"en": 108, "fr": 105},
+      "bbox_matches_at_2pt": {"en": 101, "fr": 96}
+    },
+    "pdfium_extracted_image": {
+      "candidate_counts_at_threshold_170": {"en": 116, "fr": 110},
+      "bbox_matches_at_2pt": {"en": 114, "fr": 92}
+    },
+    "pdfjs_scale_2": {
+      "candidate_counts": {"en": 116, "fr": 106},
+      "bbox_matches_at_2pt": {"en": 113, "fr": 98},
+      "mean_absolute_grayscale_difference_from_pymupdf": {"en": 0.737, "fr": 0.673},
+      "rms_grayscale_difference_from_pymupdf": {"en": 2.84, "fr": 2.56}
+    },
+    "pdfium_mean_absolute_grayscale_difference_from_pymupdf": {"en": 2.519, "fr": 2.72},
+    "pdfium_rms_grayscale_difference_from_pymupdf": {"en": 9.97, "fr": 10.78}
+  },
+  "tradeoff": "PDF.js was the closest renderer in pixel similarity and bbox matching in this two-file sample. It still missed or added cells, and integrating its Node runtime as a dependable Python-library backend has not been tested. This is promising evidence, not yet a replacement selection.",
+  "tools": [
+    "pypdfium2 5.15.2",
+    "pdfjs-dist 5.4.624",
+    "@napi-rs/canvas 0.1.100",
+    "PyMuPDF 1.28.2 as the comparison baseline only"
+  ]
+}
