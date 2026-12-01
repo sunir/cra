@@ -1,0 +1,14 @@
+{
+  "experiment": "[P6] Geometric word ordering recovers PDFPlumber static identity text across backends",
+  "input": "data/sources/t1-t2203/t2203-25e.pdf",
+  "method": "For each PageGeometry, join word_rows(y_tolerance=3) from top to bottom and left to right; compare with PDFPlumber PageGeometry.text after removing whitespace and case folding.",
+  "result": {
+    "page_count": 106,
+    "pdfplumber_geometric_order_exact_pages": 103,
+    "pdfplumber_geometric_order_mean_similarity": 0.9987,
+    "pdfium_geometric_order_exact_pages": 1,
+    "pdfium_geometric_order_mean_similarity": 0.9891,
+    "pdfium_geometric_order_min_similarity": 0.8552
+  },
+  "decision": "Position-based reading order substantially improves average text parity but is not exact enough to replace current long substring identity anchors without a separately validated structural matcher."
+}
