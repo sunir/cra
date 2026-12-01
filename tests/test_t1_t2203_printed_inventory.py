@@ -4904,7 +4904,7 @@ def test_t2203_ab428mj_page75_adjustments_roundtrip_bilingually(
         "39": "60030", "42": "61545",
     }
     assert all(field["page_index"] == 74 and field["coordinate_space"] ==
-               "pymupdf_page_top_left_points" and field["label_bbox"] for field in fields)
+               "page_top_left_points" and field["label_bbox"] for field in fields)
     assert all(operator not in text for text in visible for operator in ("+", "–", "−", "=", "×", "%"))
     assert all(rule["logic_status"] == "written_only" and rule["source_page_index"] == 74
                for rule in rules)

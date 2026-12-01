@@ -1,0 +1,26 @@
+{
+  "hypothesis": "AB428MJ page 75 can share the same intrinsic text/vector model used by page 74 without changing field mapping or rule output.",
+  "result": "The page 75 extractor now uses PageGeometry words and axis-aligned segments. English and French each produce 16 fields and 17 written rules. IDs, descriptions, rules, and input-cell boxes match the prior PyMuPDF implementation; label-anchor boxes drift by at most 0.1511 pt. The bilingual fill/readback test passed 2/2.",
+  "form": "T2203 AB428MJ Part 4, page 75",
+  "backend": "pdfplumber 0.11.11 through PageGeometry",
+  "parity": {
+    "english": {"fields": 16, "rules": 17},
+    "french": {"fields": 16, "rules": 17},
+    "field_ids": "exact",
+    "descriptions": "exact",
+    "written_rules": "exact",
+    "input_cell_bbox_max_drift_points": 0.0,
+    "label_anchor_bbox_max_drift_points": 0.151085
+  },
+  "validation_change": "The localized heading is validated by token presence because PDF backends can return different reading order. All exact bilingual instruction strings remain required.",
+  "verification": {
+    "command": "uv run pytest -q tests/test_t1_t2203_printed_inventory.py::test_t2203_ab428mj_page75_adjustments_roundtrip_bilingually",
+    "passed": 2,
+    "failed": 0,
+    "duration_seconds": 84.94
+  },
+  "scope_limits": [
+    "The test readback oracle still uses PyMuPDF.",
+    "PyMuPDF remains in static_layout.py for other extractors."
+  ]
+}

@@ -16,7 +16,7 @@
     "command": "uv run pytest -q tests/test_t1_t2203_printed_inventory.py::test_t2203_ab428mj_page74_six_bracket_tax_table_roundtrip_bilingually",
     "passed": 2,
     "failed": 0,
-    "duration_seconds": 89.18
+    "duration_seconds": 85.61
   },
   "scope_limits": [
     "The package readback assertions still use PyMuPDF as an independent test oracle.",

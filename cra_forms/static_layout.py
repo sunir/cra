@@ -2814,14 +2814,18 @@ def extract_t2203_ab428mj_page75_candidates(
         raise ValueError("T2203 AB428MJ page 75 requires an official language")
     en = language == "en"
     heading = "Adjustments for residents of Alberta" if en else "Rajustements pour les résidents de l'Alberta"
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        if len(document) <= 74:
-            raise ValueError("T2203 Alberta Part 4 page 75 is missing")
-        page = document[74]
-        text = " ".join(page.get_text("text").split())
-        if heading not in text:
-            raise ValueError("T2203 Alberta page-75 localized heading is missing")
-        required = (
+    from .pdf_geometry import read_pdf_geometry
+
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(74,))
+    if not pages:
+        raise ValueError("T2203 Alberta Part 4 page 75 is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    text_tokens = set(re.findall(r"[^\W_]+", text.casefold()))
+    heading_tokens = re.findall(r"[^\W_]+", heading.casefold())
+    if not all(token in text_tokens for token in heading_tokens):
+        raise ValueError("T2203 Alberta page-75 localized heading is missing")
+    required = (
             ("Amount from line 27 of the previous page" if en else "Montant de la ligne 27 de la page précédente"),
             ("Total of amounts from lines 58330 and 58360" if en else "Total des montants selon les lignes 58330 et 58360"),
             ("Line 29 plus line 30" if en else "Ligne 29 plus ligne 30"),
@@ -2830,12 +2834,12 @@ def extract_t2203_ab428mj_page75_candidates(
             ("Alberta supplemental tax credit" if en else "Crédit d'impôt supplémentaire de l'Alberta"),
             ("Enter this amount on line 8 in Part 5 of your Form T2203" if en else
              "Inscrivez ce montant à la ligne 8 de la partie 5 de votre formulaire T2203"),
-        )
-        if not all(label.casefold() in text.casefold() for label in required):
-            raise ValueError("T2203 Alberta page-75 localized instructions do not match")
+    )
+    if not all(label.casefold() in text.casefold() for label in required):
+        raise ValueError("T2203 Alberta page-75 localized instructions do not match")
         # Fields use the printed line marker as a hard anchor. French lines 29–39
         # are six points lower; wrapped lines 40–43 move down eighteen points.
-        specs = (
+    specs = (
             ("28", 0, "decimal", 488.8, 570.5, 552., 39., 51., 576., 42., "Amount from line 27" if en else "Montant de la ligne 27"),
             ("29", 0, "decimal", 380.8, 462.5, 444., 93., 105., 468., 96., "Total of amounts from lines 58330 and 58360" if en else "Total des montants selon les lignes 58330 et 58360"),
             ("30", 0, "decimal", 392.8, 462.5, 444., 105., 117., 468., 108., "Alberta dividend tax credit from line 20" if en else "Crédit d'impôt de l'Alberta pour dividendes selon la ligne 20"),
@@ -2852,69 +2856,57 @@ def extract_t2203_ab428mj_page75_candidates(
             ("41", 0, "decimal", 500.8, 570.5, 552., 237., 249., 576., 240., "Line 38 minus line 40" if en else "Ligne 38 moins ligne 40"),
             ("42", 0, "decimal", 500.8, 570.5, 552., 249., 261., 576., 252., "Alberta supplemental tax credit" if en else "Crédit d'impôt supplémentaire de l'Alberta"),
             ("43", 0, "decimal", 500.8, 570.5, 552., 261., 285., 576., 276., "Alberta tax" if en else "Impôt de l'Alberta"),
-        )
-        def row_shift(line: str) -> float:
-            if en:
-                return 0.
-            return -3. if line == "28" else (18. if line in {"40", "41", "42", "43"} else 6.)
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "re":
-                    rect = item[1]
-                    horizontal.extend(((float(rect.y0), float(rect.x0), float(rect.x1)),
-                                       (float(rect.y1), float(rect.x0), float(rect.x1))))
-                    vertical.extend(((float(rect.x0), float(rect.y0), float(rect.y1)),
-                                     (float(rect.x1), float(rect.y0), float(rect.y1))))
-                elif item[0] == "l":
-                    a, b = item[1:3]
-                    if abs(a.y - b.y) < .1:
-                        horizontal.append((float(a.y), *sorted((float(a.x), float(b.x)))))
-                    elif abs(a.x - b.x) < .1:
-                        vertical.append((float(a.x), *sorted((float(a.y), float(b.y)))))
-        words = page.get_text("words")
-        fields = []
-        for line, occurrence, value_type, x0, x1, divider, base_top, base_bottom, marker_x, marker_y, description in specs:
-            shift = row_shift(line)
-            top, bottom, anchor_y = base_top + shift, base_bottom + shift, marker_y + shift
-            anchors = [word for word in words if word[4] == line and abs(word[0] - marker_x) < .8
-                       and abs(word[1] - anchor_y) < .8]
-            if len(anchors) != 1:
-                raise ValueError(f"T2203 Alberta page-75 line {line} marker is not unique")
-            anchor = anchors[0]
-            covered = x0
-            for left, right in sorted((left, right) for y, left, right in horizontal
-                                      if abs(y - bottom) < .25 and right >= x0 - .8 and left <= x1 + .8):
-                if left > covered + .9:
-                    break
-                covered = max(covered, right)
-            if covered < x1 - .8:
-                raise ValueError(f"T2203 Alberta page-75 line {line} value box is not bounded")
-            if divider is not None and not any(abs(x - divider) < .3 and y0 - .3 <= top and y1 + .3 >= bottom
-                                               for x, y0, y1 in vertical):
-                raise ValueError(f"T2203 Alberta page-75 line {line} decimal divider is missing")
-            fields.append({
-                "field_id": f"T2203:{edition_id}:ab428mj:part4:line:{line}:{occurrence}:{value_type}",
-                "identifier_kind": "line", "printed_identifier": line,
-                "section_id": f"AB428MJ-line{line}", "occurrence": occurrence,
-                "value_type": value_type, "description": description,
-                "page_index": 74, "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
-                "label_bbox": list(map(float, anchor[:4])),
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "decimal_divider_x": divider,
-                "extraction_method": "t2203-ab428mj-page75-v1",
-                "status": "geometry_candidate_review_required",
-                "evidence": {"form_section": "AB428MJ adjustments", "printed_line_or_step": line,
-                             "localized_source_text": description,
-                             "cell_bounds": [x0, top, x1, bottom],
-                             "decimal_divider_x": divider,
-                             "printed_operators_excluded": True,
-                             "printed_box_number": {"39": "60030", "42": "61545"}.get(line)},
-            })
-        if len(fields) != 16 or len({field["field_id"] for field in fields}) != 16:
-            raise ValueError("T2203 Alberta page 75 expected 16 unique value fields")
-        return fields
+    )
+    def row_shift(line: str) -> float:
+        if en:
+            return 0.
+        return -3. if line == "28" else (18. if line in {"40", "41", "42", "43"} else 6.)
+    horizontal, vertical = page.axis_aligned_segments()
+    words = [
+        (item.bbox.left, item.bbox.top, item.bbox.right, item.bbox.bottom, item.text, 0, 0, 0)
+        for item in page.of_kind("word")
+    ]
+    fields = []
+    for line, occurrence, value_type, x0, x1, divider, base_top, base_bottom, marker_x, marker_y, description in specs:
+        shift = row_shift(line)
+        top, bottom, anchor_y = base_top + shift, base_bottom + shift, marker_y + shift
+        anchors = [word for word in words if word[4] == line and abs(word[0] - marker_x) < .8
+                   and abs(word[1] - anchor_y) < .8]
+        if len(anchors) != 1:
+            raise ValueError(f"T2203 Alberta page-75 line {line} marker is not unique")
+        anchor = anchors[0]
+        covered = x0
+        for left, right in sorted((left, right) for y, left, right in horizontal
+                                  if abs(y - bottom) < .25 and right >= x0 - .8 and left <= x1 + .8):
+            if left > covered + .9:
+                break
+            covered = max(covered, right)
+        if covered < x1 - .8:
+            raise ValueError(f"T2203 Alberta page-75 line {line} value box is not bounded")
+        if divider is not None and not any(abs(x - divider) < .3 and y0 - .3 <= top and y1 + .3 >= bottom
+                                           for x, y0, y1 in vertical):
+            raise ValueError(f"T2203 Alberta page-75 line {line} decimal divider is missing")
+        fields.append({
+            "field_id": f"T2203:{edition_id}:ab428mj:part4:line:{line}:{occurrence}:{value_type}",
+            "identifier_kind": "line", "printed_identifier": line,
+            "section_id": f"AB428MJ-line{line}", "occurrence": occurrence,
+            "value_type": value_type, "description": description,
+            "page_index": 74, "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
+            "label_bbox": list(map(float, anchor[:4])),
+                "coordinate_space": page.coordinate_space,
+            "decimal_divider_x": divider,
+            "extraction_method": "t2203-ab428mj-page75-v1",
+            "status": "geometry_candidate_review_required",
+            "evidence": {"form_section": "AB428MJ adjustments", "printed_line_or_step": line,
+                         "localized_source_text": description,
+                         "cell_bounds": [x0, top, x1, bottom],
+                         "decimal_divider_x": divider,
+                         "printed_operators_excluded": True,
+                         "printed_box_number": {"39": "60030", "42": "61545"}.get(line)},
+        })
+    if len(fields) != 16 or len({field["field_id"] for field in fields}) != 16:
+        raise ValueError("T2203 Alberta page 75 expected 16 unique value fields")
+    return fields
 
 
 def extract_t2203_ab428mj_page75_rules(
