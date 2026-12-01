@@ -5,7 +5,6 @@ from __future__ import annotations
 import re
 from typing import Any
 
-import pymupdf
 from .static_layout_pdfplumber import extract_t2203_part1_candidates as _extract_t2203_part1_pdfplumber
 from .static_layout_pdfplumber import extract_t2203_part2_candidates as _extract_t2203_part2_pdfplumber
 from .static_layout_pdfplumber import extract_t2203_nl428_first_page_candidates as _extract_t2203_nl428_page1_pdfplumber
