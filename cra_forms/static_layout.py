@@ -3976,155 +3976,148 @@ def extract_t2203_bc428mj_page82_tax_candidates(
     if language not in {"en", "fr"}:
         raise ValueError("T2203 BC428MJ page-82 extraction requires en or fr")
     en = language == "en"
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as doc:
-        if len(doc) < 82:
-            raise ValueError("T2203 BC428MJ page 82 is missing")
-        page = doc[81]
-        text = " ".join(page.get_text("text").split())
-        title = "British Columbia Tax" if en else "Impôt de la Colombie-Britannique"
-        income_phrase = "taxable income" if en else "revenu imposable"
-        if title not in text or "BC428MJ" not in text or income_phrase not in text.casefold():
-            raise ValueError("T2203 BC428MJ page 82 source text mismatch")
-        # The French page moves the tax-table area down six points. Coordinates
-        # are the printed vector cell bounds; amount boxes exclude operator gutters.
-        words = page.get_text("words")
-        specs: list[tuple[str, int, str, float, float, float, float, float | None, float, float, str, float]] = []
+    from .pdf_geometry import read_pdf_geometry
 
-        def add(line: str, occurrence: int, value_type: str, x0: float, y0: float,
-                x1: float, y1: float, divider: float | None, marker_x: float,
-                marker_y: float, section: str, y_shift: float = 0.0) -> None:
-            specs.append((line, occurrence, value_type, x0, y0 + y_shift, x1, y1 + y_shift,
-                          divider, marker_x, marker_y + y_shift, section, y_shift))
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(81,))
+    if not pages:
+        raise ValueError("T2203 BC428MJ page 82 is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    title = "British Columbia Tax" if en else "Impôt de la Colombie-Britannique"
+    income_phrase = "taxable income" if en else "revenu imposable"
+    if title not in text or "BC428MJ" not in text or income_phrase not in text.casefold():
+        raise ValueError("T2203 BC428MJ page 82 source text mismatch")
+    # The French page moves the tax-table area down six points. Coordinates
+    # are the printed vector cell bounds; amount boxes exclude operator gutters.
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right,
+              word.bbox.bottom, word.text) for word in page.of_kind("word")]
+    specs: list[tuple[str, int, str, float, float, float, float, float | None, float, float, str, float]] = []
 
-        add("1", 0, "decimal", 488.8, 99, 570.5, 111, 552, 576, 102, "taxable-income")
-        table1 = [(218.8, 282, 300.5), (308.7, 372, 390.5),
-                  (398.7, 462, 480.5), (488.7, 552, 570.5)]
-        table2 = [(308.8, 372, 390.5), (398.7, 462, 480.5),
-                  (488.7, 552, 570.5)]
-        for bracket, (cell_x, divider, right) in enumerate(table1):
-            for line, y0, y1 in (("2",177,189),("4",201,213),("6",225,237),("8",249,273)):
-                # The first 12 points contain a printed operator in calculation rows.
-                left = cell_x + (12.5 if line in {"4", "6", "8"} else 0.0)
-                marker_y = y0 + (15 if line == "8" else 3)
-                add(line, bracket, "decimal", left, y0, right, y1, divider,
-                    576, marker_y, f"tax-table-1-bracket-{bracket+1}", 6 if not en else 0)
-        for bracket, (cell_x, divider, right) in enumerate(table2):
-            for line, y0, y1 in (("9",333,345),("11",357,369),("13",381,393),("15",405,429)):
-                left = cell_x + (12.5 if line in {"11", "13", "15"} else 0.0)
-                marker_y = y0 + (15 if line == "15" else 3)
-                add(line, bracket, "decimal", left, y0, right, y1, divider,
-                    576, marker_y, f"tax-table-2-bracket-{bracket+1}", 9 if not en else 0)
-        line21_source_cell = (212.5, 294.5, 276) if en else (203.8, 285.5, 267)
-        line24_source_cell = (320.5, 402.5, 384) if en else (311.8, 393.5, 375)
-        for line, y0, y1, x0, x1, divider, marker_x, marker_y, occurrence, section, value_type, shift in (
-            ("16",456,468,488.8,570.5,552,576,459,0,"bc-tax-summary","decimal",12),
-            ("17",468,480,501.3,570.5,552,576,471,0,"bc-tax-summary","decimal",12),
-            ("18",480,492,501.3,570.5,552,576,483,0,"bc-tax-summary","decimal",12),
-            ("19",492,516,380.8,462.5,444,468,507,0,"bc-tax-credits","decimal",12),
-            ("20",516,540,392.8,462.5,444,468,531,0,"bc-tax-credits","decimal",21),
-            ("21",540,564,392.8,462.5,444,468,555,0,"bc-tax-credits","decimal",30),
-            ("21",552,564,*line21_source_cell,468,555,1,"bc-tax-credits-source","decimal",30),
-            ("22",564,576,501.3,570.5,552,576,567,0,"bc-tax-summary","decimal",30),
-            ("23",576,588,501.3,570.5,552,576,579,0,"bc-tax-summary","decimal",30),
-            ("24",588,612,501.3,570.5,552,576,603,0,"bc-tax-summary","decimal",30),
-            ("24",600,612,*line24_source_cell,576,603,1,"bc-tax-summary-source","decimal",30),
-            ("25",612,624,501.3,570.5,552,576,615,0,"bc-tax-summary","decimal",30),
-            ("26",624,636,501.3,561.5,None,576,627,0,"bc-tax-summary","percentage",30),
-            ("27",636,648,501.3,570.5,552,576,639,0,"bc-tax-summary","decimal",30),
-        ):
-            add(line, occurrence, value_type, x0, y0, x1, y1, divider,
-                marker_x, marker_y, section, 0 if en else shift)
+    def add(line: str, occurrence: int, value_type: str, x0: float, y0: float,
+            x1: float, y1: float, divider: float | None, marker_x: float,
+            marker_y: float, section: str, y_shift: float = 0.0) -> None:
+        specs.append((line, occurrence, value_type, x0, y0 + y_shift, x1, y1 + y_shift,
+                      divider, marker_x, marker_y + y_shift, section, y_shift))
 
-        def marker_exists(mx: float, my: float, line: str) -> list[tuple[float, ...]]:
-            return [tuple(map(float, w[:4])) for w in words
-                    if w[4] == line and abs(w[0] - mx) < 2 and abs(w[1] - my) < 2]
+    add("1", 0, "decimal", 488.8, 99, 570.5, 111, 552, 576, 102, "taxable-income")
+    table1 = [(218.8, 282, 300.5), (308.7, 372, 390.5),
+              (398.7, 462, 480.5), (488.7, 552, 570.5)]
+    table2 = [(308.8, 372, 390.5), (398.7, 462, 480.5),
+              (488.7, 552, 570.5)]
+    for bracket, (cell_x, divider, right) in enumerate(table1):
+        for line, y0, y1 in (("2",177,189),("4",201,213),("6",225,237),("8",249,273)):
+            # The first 12 points contain a printed operator in calculation rows.
+            left = cell_x + (12.5 if line in {"4", "6", "8"} else 0.0)
+            marker_y = y0 + (15 if line == "8" else 3)
+            add(line, bracket, "decimal", left, y0, right, y1, divider,
+                576, marker_y, f"tax-table-1-bracket-{bracket+1}", 6 if not en else 0)
+    for bracket, (cell_x, divider, right) in enumerate(table2):
+        for line, y0, y1 in (("9",333,345),("11",357,369),("13",381,393),("15",405,429)):
+            left = cell_x + (12.5 if line in {"11", "13", "15"} else 0.0)
+            marker_y = y0 + (15 if line == "15" else 3)
+            add(line, bracket, "decimal", left, y0, right, y1, divider,
+                576, marker_y, f"tax-table-2-bracket-{bracket+1}", 9 if not en else 0)
+    line21_source_cell = (212.5, 294.5, 276) if en else (203.8, 285.5, 267)
+    line24_source_cell = (320.5, 402.5, 384) if en else (311.8, 393.5, 375)
+    for line, y0, y1, x0, x1, divider, marker_x, marker_y, occurrence, section, value_type, shift in (
+        ("16",456,468,488.8,570.5,552,576,459,0,"bc-tax-summary","decimal",12),
+        ("17",468,480,501.3,570.5,552,576,471,0,"bc-tax-summary","decimal",12),
+        ("18",480,492,501.3,570.5,552,576,483,0,"bc-tax-summary","decimal",12),
+        ("19",492,516,380.8,462.5,444,468,507,0,"bc-tax-credits","decimal",12),
+        ("20",516,540,392.8,462.5,444,468,531,0,"bc-tax-credits","decimal",21),
+        ("21",540,564,392.8,462.5,444,468,555,0,"bc-tax-credits","decimal",30),
+        ("21",552,564,*line21_source_cell,468,555,1,"bc-tax-credits-source","decimal",30),
+        ("22",564,576,501.3,570.5,552,576,567,0,"bc-tax-summary","decimal",30),
+        ("23",576,588,501.3,570.5,552,576,579,0,"bc-tax-summary","decimal",30),
+        ("24",588,612,501.3,570.5,552,576,603,0,"bc-tax-summary","decimal",30),
+        ("24",600,612,*line24_source_cell,576,603,1,"bc-tax-summary-source","decimal",30),
+        ("25",612,624,501.3,570.5,552,576,615,0,"bc-tax-summary","decimal",30),
+        ("26",624,636,501.3,561.5,None,576,627,0,"bc-tax-summary","percentage",30),
+        ("27",636,648,501.3,570.5,552,576,639,0,"bc-tax-summary","decimal",30),
+    ):
+        add(line, occurrence, value_type, x0, y0, x1, y1, divider,
+            marker_x, marker_y, section, 0 if en else shift)
 
-        out: list[dict[str, Any]] = []
-        verticals: list[tuple[float,float,float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "l":
-                    a, b = item[1:3]
-                    if abs(a.x-b.x) < .2:
-                        verticals.append((float(a.x), min(float(a.y),float(b.y)), max(float(a.y),float(b.y))))
-                elif item[0] == "re":
-                    rect = item[1]
-                    verticals.extend(((float(rect.x0),float(rect.y0),float(rect.y1)),
-                                      (float(rect.x1),float(rect.y0),float(rect.y1))))
-        seen_markers: set[str] = set()
-        labels = ({
-            "1": "Taxable income from line 26000 of your return",
-            "2": "Amount from line 1", "4": "Line 2 minus line 3 (cannot be negative)",
-            "6": "Line 4 multiplied by the percentage from line 5", "8": "Line 6 plus line 7; British Columbia tax on taxable income",
-            "9": "Amount from line 1", "11": "Line 9 minus line 10 (cannot be negative)",
-            "13": "Line 11 multiplied by the percentage from line 12", "15": "Line 13 plus line 14; British Columbia tax on taxable income",
-            "16": "British Columbia tax on taxable income from line 8 or 15",
-            "17": "British Columbia unallocated tax on split income (Form T1206)",
-            "18": "Line 16 plus line 17", "19": "British Columbia non-refundable tax credits from line C in Part 3",
-            "20": "British Columbia dividend tax credit (Worksheet BC428MJ)",
-            "21": "British Columbia minimum tax carryover calculated at 34.9%",
-            "22": "Add lines 19 to 21", "23": "Line 18 minus line 22; if negative, enter 0",
-            "24": "British Columbia additional tax for minimum tax purposes at 34.9%",
-            "25": "Line 23 plus line 24", "26": "Percentage of income allocated to British Columbia in Part 1",
-            "27": "Line 25 multiplied by the percentage from line 26",
-        } if en else {
-            "1": "Revenu imposable selon la ligne 26000 de votre déclaration",
-            "2": "Montant de la ligne 1", "4": "Ligne 2 moins ligne 3 (ne peut pas être négatif)",
-            "6": "Ligne 4 multipliée par le pourcentage de la ligne 5", "8": "Ligne 6 plus ligne 7; impôt de la Colombie-Britannique sur le revenu imposable",
-            "9": "Montant de la ligne 1", "11": "Ligne 9 moins ligne 10 (ne peut pas être négatif)",
-            "13": "Ligne 11 multipliée par le pourcentage de la ligne 12", "15": "Ligne 13 plus ligne 14; impôt de la Colombie-Britannique sur le revenu imposable",
-            "16": "Impôt de la Colombie-Britannique sur le revenu imposable selon la ligne 8 ou 15",
-            "17": "Impôt non-attribué de la Colombie-Britannique sur le revenu fractionné (formulaire T1206)",
-            "18": "Ligne 16 plus ligne 17", "19": "Crédits d'impôt non remboursables de la Colombie-Britannique selon la ligne C de la partie 3",
-            "20": "Crédit d'impôt de la Colombie-Britannique pour dividendes (feuille de travail BC428MJ)",
-            "21": "Report d'impôt minimum de la Colombie-Britannique calculé à 34,9 %",
-            "22": "Additionnez les lignes 19 à 21", "23": "Ligne 18 moins ligne 22; si négatif, inscrivez 0",
-            "24": "Impôt supplémentaire de la Colombie-Britannique relatif à l'impôt minimum au taux de 34,9 %",
-            "25": "Ligne 23 plus ligne 24", "26": "Pourcentage du revenu alloué à BC dans la partie 1",
-            "27": "Ligne 25 multipliée par le pourcentage de la ligne 26",
+    def marker_exists(mx: float, my: float, line: str) -> list[tuple[float, ...]]:
+        return [tuple(map(float, w[:4])) for w in words
+                if w[4] == line and abs(w[0] - mx) < 2 and abs(w[1] - my) < 2]
+
+    out: list[dict[str, Any]] = []
+    _, verticals = page.axis_aligned_segments(tolerance=.2)
+    seen_markers: set[str] = set()
+    labels = ({
+        "1": "Taxable income from line 26000 of your return",
+        "2": "Amount from line 1", "4": "Line 2 minus line 3 (cannot be negative)",
+        "6": "Line 4 multiplied by the percentage from line 5", "8": "Line 6 plus line 7; British Columbia tax on taxable income",
+        "9": "Amount from line 1", "11": "Line 9 minus line 10 (cannot be negative)",
+        "13": "Line 11 multiplied by the percentage from line 12", "15": "Line 13 plus line 14; British Columbia tax on taxable income",
+        "16": "British Columbia tax on taxable income from line 8 or 15",
+        "17": "British Columbia unallocated tax on split income (Form T1206)",
+        "18": "Line 16 plus line 17", "19": "British Columbia non-refundable tax credits from line C in Part 3",
+        "20": "British Columbia dividend tax credit (Worksheet BC428MJ)",
+        "21": "British Columbia minimum tax carryover calculated at 34.9%",
+        "22": "Add lines 19 to 21", "23": "Line 18 minus line 22; if negative, enter 0",
+        "24": "British Columbia additional tax for minimum tax purposes at 34.9%",
+        "25": "Line 23 plus line 24", "26": "Percentage of income allocated to British Columbia in Part 1",
+        "27": "Line 25 multiplied by the percentage from line 26",
+    } if en else {
+        "1": "Revenu imposable selon la ligne 26000 de votre déclaration",
+        "2": "Montant de la ligne 1", "4": "Ligne 2 moins ligne 3 (ne peut pas être négatif)",
+        "6": "Ligne 4 multipliée par le pourcentage de la ligne 5", "8": "Ligne 6 plus ligne 7; impôt de la Colombie-Britannique sur le revenu imposable",
+        "9": "Montant de la ligne 1", "11": "Ligne 9 moins ligne 10 (ne peut pas être négatif)",
+        "13": "Ligne 11 multipliée par le pourcentage de la ligne 12", "15": "Ligne 13 plus ligne 14; impôt de la Colombie-Britannique sur le revenu imposable",
+        "16": "Impôt de la Colombie-Britannique sur le revenu imposable selon la ligne 8 ou 15",
+        "17": "Impôt non-attribué de la Colombie-Britannique sur le revenu fractionné (formulaire T1206)",
+        "18": "Ligne 16 plus ligne 17", "19": "Crédits d'impôt non remboursables de la Colombie-Britannique selon la ligne C de la partie 3",
+        "20": "Crédit d'impôt de la Colombie-Britannique pour dividendes (feuille de travail BC428MJ)",
+        "21": "Report d'impôt minimum de la Colombie-Britannique calculé à 34,9 %",
+        "22": "Additionnez les lignes 19 à 21", "23": "Ligne 18 moins ligne 22; si négatif, inscrivez 0",
+        "24": "Impôt supplémentaire de la Colombie-Britannique relatif à l'impôt minimum au taux de 34,9 %",
+        "25": "Ligne 23 plus ligne 24", "26": "Pourcentage du revenu alloué à BC dans la partie 1",
+        "27": "Ligne 25 multipliée par le pourcentage de la ligne 26",
+    })
+    for line, occurrence, value_type, x0, y0, x1, y1, divider, mx, my, section, y_shift in specs:
+        marker_key = f"{line}:{mx:g}:{my:g}"
+        if marker_key not in seen_markers:
+            markers = marker_exists(mx, my, line)
+            if len(markers) != 1:
+                raise ValueError(f"T2203 BC428MJ page-82 printed line {line} marker is not unique")
+            seen_markers.add(marker_key)
+            marker_bbox = list(markers[0])
+        else:
+            marker_bbox = list(marker_exists(mx, my, line)[0])
+        if divider is not None:
+            if not any(abs(x-divider)<.6 and top<=y0+.6 and bottom>=y1-.6
+                       for x,top,bottom in verticals):
+                # Split horizontal cell outlines can still carry the decimal divider;
+                # a six-point y shift is applied to the French printed grid.
+                raise ValueError(f"T2203 BC428MJ page-82 decimal divider missing at line {line}/{occurrence}")
+        description = labels[line]
+        if line == "21" and occurrence == 1:
+            description = ("Amount from line 40427 of your return" if en else
+                           "Montant de la ligne 40427 de votre déclaration")
+        elif line == "24" and occurrence == 1:
+            description = ("Amount from line 14 of Part 7 of Form T691" if en else
+                           "Montant de la ligne 14 de la partie 7 du formulaire T691")
+        out.append({
+            "field_id": f"T2203:{edition_id}:bc428mj-page82:{section}:{line}:{occurrence}:{value_type}",
+            "identifier_kind": "worksheet_step", "printed_identifier": line,
+            "section_id": section, "occurrence": occurrence, "value_type": value_type,
+            "description": (description + (f"; tax-table bracket {occurrence+1}." if section.startswith("tax-table-") else ".") if en else
+                            description + (f"; colonne de calcul {occurrence+1}." if section.startswith("tax-table-") else ".")),
+            "page_index": 81, "bbox": [x0+.3,y0+.3,x1-.3,y1-.3],
+            "label_bbox": marker_bbox, "coordinate_space": page.coordinate_space,
+            "decimal_divider_x": divider, "extraction_method": "t2203-bc428mj-page82-v1",
+            "status": "geometry_candidate_review_required",
+            "evidence": {"localized_heading": title, "printed_line_or_step": line,
+                "printed_identifier_bbox": marker_bbox, "cell_bounds": [x0,y0,x1,y1],
+                "decimal_divider_x": divider, "printed_operators_excluded": True,
+                "fixed_bracket_thresholds_rates_and_base_amounts_excluded": True,
+                "duplicate_line_occurrence": occurrence > 0},
         })
-        for line, occurrence, value_type, x0, y0, x1, y1, divider, mx, my, section, y_shift in specs:
-            marker_key = f"{line}:{mx:g}:{my:g}"
-            if marker_key not in seen_markers:
-                markers = marker_exists(mx, my, line)
-                if len(markers) != 1:
-                    raise ValueError(f"T2203 BC428MJ page-82 printed line {line} marker is not unique")
-                seen_markers.add(marker_key)
-                marker_bbox = list(markers[0])
-            else:
-                marker_bbox = list(marker_exists(mx, my, line)[0])
-            if divider is not None:
-                if not any(abs(x-divider)<.6 and top<=y0+.6 and bottom>=y1-.6
-                           for x,top,bottom in verticals):
-                    # Split horizontal cell outlines can still carry the decimal divider;
-                    # a six-point y shift is applied to the French printed grid.
-                    raise ValueError(f"T2203 BC428MJ page-82 decimal divider missing at line {line}/{occurrence}")
-            description = labels[line]
-            if line == "21" and occurrence == 1:
-                description = ("Amount from line 40427 of your return" if en else
-                               "Montant de la ligne 40427 de votre déclaration")
-            elif line == "24" and occurrence == 1:
-                description = ("Amount from line 14 of Part 7 of Form T691" if en else
-                               "Montant de la ligne 14 de la partie 7 du formulaire T691")
-            out.append({
-                "field_id": f"T2203:{edition_id}:bc428mj-page82:{section}:{line}:{occurrence}:{value_type}",
-                "identifier_kind": "worksheet_step", "printed_identifier": line,
-                "section_id": section, "occurrence": occurrence, "value_type": value_type,
-                "description": (description + (f"; tax-table bracket {occurrence+1}." if section.startswith("tax-table-") else ".") if en else
-                                description + (f"; colonne de calcul {occurrence+1}." if section.startswith("tax-table-") else ".")),
-                "page_index": 81, "bbox": [x0+.3,y0+.3,x1-.3,y1-.3],
-                "label_bbox": marker_bbox, "coordinate_space": "pymupdf_page_top_left_points",
-                "decimal_divider_x": divider, "extraction_method": "t2203-bc428mj-page82-v1",
-                "status": "geometry_candidate_review_required",
-                "evidence": {"localized_heading": title, "printed_line_or_step": line,
-                    "printed_identifier_bbox": marker_bbox, "cell_bounds": [x0,y0,x1,y1],
-                    "decimal_divider_x": divider, "printed_operators_excluded": True,
-                    "fixed_bracket_thresholds_rates_and_base_amounts_excluded": True,
-                    "duplicate_line_occurrence": occurrence > 0},
-            })
-        if len(out) != 43:
-            raise ValueError(f"T2203 BC428MJ page-82 expected 43 cells, found {len(out)}")
-        return out
+    if len(out) != 43:
+        raise ValueError(f"T2203 BC428MJ page-82 expected 43 cells, found {len(out)}")
+    return out
 
 
 def extract_t2203_bc428mj_page82_tax_rules(
