@@ -11159,68 +11159,58 @@ def extract_t2203_pe428_adjustments_candidates(
         ("28", 0, 500.8, 570.5, 147., 159., 552., "decimal", 576., 150.),
         ("29", 0, 488.8, 570.5, 246., 270., 552., "decimal", 576., 261.),
     ]
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as doc:
-        if len(doc) <= 22:
-            raise ValueError("T2203 PE428MJ adjustment page 23 is missing")
-        page = doc[22]
-        text = " ".join(page.get_text("text").split())
-        if heading not in text or any(label not in text for _, label in source_labels):
-            raise ValueError("T2203 PE428MJ adjustment localized labels do not match")
-        words = page.get_text("words")
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "re":
-                    rect = item[1]
-                    horizontal.extend(((float(rect.y0), float(rect.x0), float(rect.x1)),
-                                       (float(rect.y1), float(rect.x0), float(rect.x1))))
-                    vertical.extend(((float(rect.x0), float(rect.y0), float(rect.y1)),
-                                     (float(rect.x1), float(rect.y0), float(rect.y1))))
-                elif item[0] == "l":
-                    a, b = item[1], item[2]
-                    if abs(a.y - b.y) < .1:
-                        horizontal.append((float(a.y), *sorted((float(a.x), float(b.x)))))
-                    elif abs(a.x - b.x) < .1:
-                        vertical.append((float(a.x), *sorted((float(a.y), float(b.y)))))
-        out = []
-        for line, occurrence, x0, x1, base_y0, base_y1, divider, value_type, marker_x, base_marker_y in rows:
-            x_shift = 6. if language == "fr" and line == "21" and occurrence == 0 else 0.
-            y_shift = (12. if language == "fr" and line == "28" else
-                       21. if language == "fr" and line == "29" else 0.)
-            x0, x1 = x0 + x_shift, x1 + x_shift
-            divider = divider + x_shift if divider is not None else None
-            marker_shift = y_shift
-            y0, y1, marker_y = base_y0 + y_shift, base_y1 + y_shift, base_marker_y + marker_shift
-            markers = [word for word in words if word[4] == line and abs(word[0] - marker_x) < 1
-                       and abs(word[1] - marker_y) < 1.5]
-            if len(markers) != 1:
-                raise ValueError(f"T2203 PE428MJ line {line} marker occurrence {occurrence} is not unique")
-            lower_rule = any(abs(y - y1) < .2 and left <= x0 + .3 and right >= x1 - .3
-                             for y, left, right in horizontal)
-            divider_rule = (divider is None or any(abs(x - divider) < .2 and top <= y0 + .2
-                                                    and bottom >= y1 - .2
-                                                    for x, top, bottom in vertical))
-            if not lower_rule or not divider_rule:
-                raise ValueError(f"T2203 PE428MJ line {line} cell geometry is missing")
-            localized_label = dict(source_labels)[line]
-            out.append({
-                "field_id": f"T2203:{edition_id}:pe428mj-adjustments:line:{line}:{occurrence}:{value_type}",
-                "identifier_kind": "line", "printed_identifier": line,
-                "section_id": "PE428MJ-adjustments", "occurrence": occurrence,
-                "value_type": value_type,
-                "description": f"PE428MJ line {line}: {localized_label}.",
-                "page_index": 22, "bbox": [x0 + .5, y0 + .5, x1 - .5, y1 - .5],
-                "label_bbox": list(map(float, markers[0][:4])),
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": "t2203-pe428mj-adjustments-page23-v1",
-                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                "evidence": {"form_section": "PE428MJ Part 4 adjustments",
-                             "localized_row_label": localized_label,
-                             "cell_rule_y": y1, "cell_x": [x0, x1], "decimal_divider_x": divider,
-                             "source_language": language},
-            })
-        return out
+    from .pdf_geometry import read_pdf_geometry
+
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(22,))
+    if not pages:
+        raise ValueError("T2203 PE428MJ adjustment page 23 is missing")
+    page = pages[0]
+    text_tokens = set(re.findall(r"[^\W_]+", " ".join(page.text.split()).casefold()))
+    if any(not all(token in text_tokens or any(token in found for found in text_tokens)
+                   for token in re.findall(r"[^\W_]+", required.casefold()))
+           for required in [heading, *(label for _, label in source_labels)]):
+        raise ValueError("T2203 PE428MJ adjustment localized labels do not match")
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right, word.bbox.bottom, word.text)
+             for word in page.of_kind("word")]
+    horizontal, vertical = page.axis_aligned_segments()
+    out = []
+    for line, occurrence, x0, x1, base_y0, base_y1, divider, value_type, marker_x, base_marker_y in rows:
+        x_shift = 6. if language == "fr" and line == "21" and occurrence == 0 else 0.
+        y_shift = (12. if language == "fr" and line == "28" else
+                   21. if language == "fr" and line == "29" else 0.)
+        x0, x1 = x0 + x_shift, x1 + x_shift
+        divider = divider + x_shift if divider is not None else None
+        marker_shift = y_shift
+        y0, y1, marker_y = base_y0 + y_shift, base_y1 + y_shift, base_marker_y + marker_shift
+        markers = [word for word in words if word[4] == line and abs(word[0] - marker_x) < 2
+                   and abs(word[1] - marker_y) < 2]
+        if len(markers) != 1:
+            raise ValueError(f"T2203 PE428MJ line {line} marker occurrence {occurrence} is not unique")
+        lower_rule = any(abs(y - y1) < .2 and left <= x0 + .3 and right >= x1 - .3
+                         for y, left, right in horizontal)
+        divider_rule = (divider is None or any(abs(x - divider) < .2 and top <= y0 + .2
+                                                and bottom >= y1 - .2
+                                                for x, top, bottom in vertical))
+        if not lower_rule or not divider_rule:
+            raise ValueError(f"T2203 PE428MJ line {line} cell geometry is missing")
+        localized_label = dict(source_labels)[line]
+        out.append({
+            "field_id": f"T2203:{edition_id}:pe428mj-adjustments:line:{line}:{occurrence}:{value_type}",
+            "identifier_kind": "line", "printed_identifier": line,
+            "section_id": "PE428MJ-adjustments", "occurrence": occurrence,
+            "value_type": value_type,
+            "description": f"PE428MJ line {line}: {localized_label}.",
+            "page_index": 22, "bbox": [x0 + .5, y0 + .5, x1 - .5, y1 - .5],
+            "label_bbox": list(map(float, markers[0][:4])),
+            "coordinate_space": page.coordinate_space,
+            "extraction_method": "t2203-pe428mj-adjustments-page23-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+            "evidence": {"form_section": "PE428MJ Part 4 adjustments",
+                         "localized_row_label": localized_label,
+                         "cell_rule_y": y1, "cell_x": [x0, x1], "decimal_divider_x": divider,
+                         "source_language": language},
+        })
+    return out
 
 
 def extract_t2203_pe428_adjustments_rules(

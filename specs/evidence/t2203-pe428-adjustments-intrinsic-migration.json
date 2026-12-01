@@ -1,0 +1,16 @@
+{
+  "experiment": "[P6] T2203 PE428MJ adjustments on the intrinsic geometry interface",
+  "hypothesis": "Replacing direct PyMuPDF extraction with the backend-neutral page geometry model preserves bilingual field mappings and works with PDFium.",
+  "result": {
+    "languages": ["en", "fr"],
+    "fields_per_language_per_backend": 9,
+    "field_ids_identical": true,
+    "descriptions_identical": true,
+    "writable_bbox_max_delta_points": 0.0,
+    "label_bbox_max_delta_points": 1.863,
+    "pdfium_marker_tolerance_points": 2.0,
+    "targeted_tests": "3 passed"
+  },
+  "tradeoff": "PDFium positions the French line 21 marker 1.23 points from the former 1 point horizontal threshold. Widening the marker search tolerance to 2 points preserves the unique marker match; observed label bbox drift remains below 1.9 points.",
+  "test_command": "uv run pytest -q tests/test_pdf_geometry.py::test_pdfium_preserves_recent_t2203_field_maps tests/test_t1_t2203_printed_inventory.py::test_t2203_pe428_adjustment_lines_21_to_29_bilingual"
+}
