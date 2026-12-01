@@ -1,0 +1,21 @@
+{
+  "experiment": "[P6] T2203 NL428MJ summary extraction uses intrinsic geometry without losing PDFPlumber parity",
+  "inputs": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "backends": ["pdfplumber", "pdfium"],
+  "result": {
+    "languages": 2,
+    "fields_per_language": 15,
+    "field_ids_descriptions_value_types_equal": true,
+    "writable_bbox_max_delta_points": 0.747009278,
+    "label_bbox_max_delta_points": 1.863037110,
+    "backend_parity_tests": "tests/test_pdf_backend_facade.py",
+    "backend_parity_test_result": "3 passed",
+    "localized_source_regression_test": "tests/test_t1_t2203_printed_inventory.py -k nl428_rules_preserve_exact_localized_source_text",
+    "localized_source_regression_result": "2 passed"
+  },
+  "normalization": "Whitespace before punctuation is ignored for source-text presence checks. Cell bottoms are aligned to nearby verified vector rules because PDFium glyph boxes are shorter than PDFPlumber word boxes.",
+  "tradeoff": "Writable boxes differ by less than 0.75 pt and text label boxes by less than 1.87 pt across backends."
+}

@@ -3249,85 +3249,88 @@ def extract_t2203_part1_candidates(
 
 def extract_t2203_nl428_first_page_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
-    """Extract NL428MJ summary cells using permissive PDFPlumber geometry."""
+    """Extract NL428MJ summary cells through the intrinsic geometry model."""
     if language not in {"en", "fr"}:
         raise ValueError("T2203 NL428MJ extraction requires an official language")
-    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
-        if len(document.pages) <= 13:
-            raise ValueError("T2203 NL428MJ first page is missing")
-        page = document.pages[13]
-        words_raw = page.extract_words(x_tolerance=1.5, y_tolerance=3)
-        text = " ".join(w["text"] for w in words_raw)
-        title = "Part 4 – Newfoundland and Labrador Tax" if language == "en" else "Partie 4 – Impôt de Terre-Neuve-et-Labrador"
-        subtitle = "(multiple jurisdictions)" if language == "en" else "(administrations multiples)"
-        form_name = "Form NL428MJ" if language == "en" else "Formulaire NL428MJ"
-        if title not in text or subtitle not in text or form_name not in text:
-            raise ValueError("T2203 NL428MJ page heading does not match the selected language")
-        specs = [
-            ("1", "Enter your taxable income from line 26000 of your return." if language=="en" else "Inscrivez votre revenu imposable selon la ligne 26000 de votre déclaration.", "decimal",488.8,570.5,552.,-3.,0.),
-            ("16", "Newfoundland and Labrador tax on taxable income from line 8 or 15" if language=="en" else "Impôt de Terre-Neuve-et-Labrador sur le revenu imposable selon la ligne 8 ou 15", "decimal",488.8,570.5,552.,-3.,0.),
-            ("17", "Newfoundland and Labrador unallocated tax on split income" if language=="en" else "Impôt non-attribué de Terre-Neuve-et-Labrador sur le revenu fractionné", "decimal",488.8,570.5,552.,-3.,0.),
-            ("18", "Line 16 plus line 17" if language=="en" else "Ligne 16 plus ligne 17", "decimal",488.8,570.5,552.,-3.,0.),
-            ("19", "Newfoundland and Labrador non-refundable tax credits" if language=="en" else "Crédits d'impôt non remboursables de Terre-Neuve-et-Labrador", "decimal",380.8,462.5,444.,-15.,0.),
-            ("20", "Newfoundland and Labrador dividend tax credit" if language=="en" else "Crédit d'impôt de Terre-Neuve-et-Labrador pour dividendes", "decimal",380.8,462.5,444.,-15.,0.),
-            ("21", "Amount from line 40427 of your return" if language=="en" else "Montant de la ligne 40427 de votre déclaration", "decimal",215.8,297.5,279.,-3.,0.),
-            ("21", "Amount from line 40427 of your return" if language=="en" else "Montant de la ligne 40427 de votre déclaration", "decimal",380.8,462.5,444.,-15.,0.),
-            ("22", "Add lines 19 to 21." if language=="en" else "Additionnez les lignes 19 à 21.", "decimal",380.8,462.5,444.,-3.,0.),
-            ("23", "Line 18 minus line 22" if language=="en" else "Ligne 18 moins ligne 22", "decimal",488.8,570.5,552.,-3.,0.),
-            ("24", "Amount from line 14 of Part 7 of Form T691" if language=="en" else "Montant de la ligne 14 de la partie 7 du formulaire T691", "decimal",326.8,405.5,387.,-3.,0.),
-            ("24", "Amount from line 14 of Part 7 of Form T691" if language=="en" else "Montant de la ligne 14 de la partie 7 du formulaire T691", "decimal",488.8,570.5,552.,-15.,0.),
-            ("25", "Line 23 plus line 24" if language=="en" else "Ligne 23 plus ligne 24", "decimal",488.8,570.5,552.,-3.,0.),
-            ("26", "Percentage of income allocated to NL in Part 1" if language=="en" else "Pourcentage du revenu alloué à NL de la partie 1", "percentage",488.8,559.,None,-3.,0.),
-            ("27", "Line 25 multiplied by the percentage from line 26" if language=="en" else "Ligne 25 multipliée par le pourcentage de la ligne 26", "decimal",488.8,570.5,552.,-3.,0.),
-        ]
-        expected = ({"1":102.,"16":489.,"17":501.,"18":513.,"19":537.,"20":561.,"21":585.,"22":597.,"23":609.,"24":633.,"25":645.,"26":657.,"27":669.} if language=="en" else {"1":102.,"16":492.,"17":504.,"18":516.,"19":540.,"20":573.,"21":597.,"22":609.,"23":621.,"24":645.,"25":657.,"26":669.,"27":681.})
-        words=[{**w,"x0":_f32(w["x0"]),"x1":_f32(w["x1"]),"top":_f32(w["top"]),"bottom":_f32(w["bottom"])} for w in words_raw]
-        horizontal=[];vertical=[]
-        def segment(a,b):
-            x0,y0=map(_f32,a);x1,y1=map(_f32,b)
-            if abs(y0-y1)<.1:horizontal.append((y0,min(x0,x1),max(x0,x1)))
-            elif abs(x0-x1)<.1:vertical.append((x0,min(y0,y1),max(y0,y1)))
-        for item in page.lines:segment((item["x0"],item["top"]),(item["x1"],item["bottom"]))
-        for item in page.rects:
-            x0,y0,x1,y1=(item[k] for k in ("x0","top","x1","bottom"))
-            for a,b in (((x0,y0),(x1,y0)),((x1,y0),(x1,y1)),((x1,y1),(x0,y1)),((x0,y1),(x0,y0))):segment(a,b)
-        for item in page.curves:
-            path=item.get("path",[]);pts=[p[1] for p in path if p[0] in {"m","l"}]
-            for a,b in zip(pts,pts[1:]):segment(a,b)
-            if pts and any(p[0]=="h" for p in path):segment(pts[-1],pts[0])
-        candidates=[];occurrences={"1":1}
-        for line_id,label,value_type,x0,x1,divider,top_offset,bottom_offset in specs:
-            if label.casefold() not in text.casefold():raise ValueError(f"T2203 NL428MJ line {line_id} localized label is missing")
-            y=expected[line_id];matches=[w for w in words if w["text"]==line_id and w["x0"]>=460 and abs(w["top"]-y)<=1.]
-            if len(matches)!=1:raise ValueError(f"T2203 NL428MJ line {line_id} number is not unique")
-            word=matches[0];label_bbox=tuple(word[k] for k in ("x0","top","x1","bottom"))
-            if language=="fr" and line_id=="20":top_offset=-24.
-            y0=word["top"]+top_offset;y1=word["bottom"]+bottom_offset
-            occurrence=occurrences.get(line_id,0);occurrences[line_id]=occurrence+1
-            cell_x0,cell_x1,cell_divider=x0,x1,divider
-            if language=="fr" and line_id=="21" and occurrence==0:cell_x0,cell_x1,cell_divider=212.8,294.5,276.
-            elif language=="fr" and line_id=="24" and occurrence==0:cell_x0,cell_x1,cell_divider=320.8,402.5,384.
-            if line_id in {"17","18"}:cell_x0=500.8
-            elif line_id in {"20","22"} or (line_id=="21" and occurrence==1):cell_x0=392.8
-            elif line_id in {"23","25","26","27"} or (line_id=="24" and occurrence==1):cell_x0=500.8
-            segments=sorted((left,right) for yy,left,right in horizontal if abs(yy-y1)<=.2 and right>=cell_x0-.7 and left<=cell_x1+.7)
-            covered=cell_x0
-            for left,right in segments:
-                if left>covered+.8:break
-                covered=max(covered,right)
-            if covered<cell_x1-.7:raise ValueError(f"T2203 NL428MJ line {line_id} cell boundary is missing")
-            if cell_divider is not None and not any(abs(x-cell_divider)<=.2 and top-.2<=y0 and bottom+.2>=y1 for x,top,bottom in vertical):
-                raise ValueError(f"T2203 NL428MJ line {line_id} decimal divider is missing")
-            field_id=f"T2203:{edition_id}:line:{line_id}:{occurrence}:{value_type}"
-            candidates.append({"field_id":field_id,"identifier_kind":"line","printed_identifier":line_id,"occurrence":occurrence,
-                "value_type":value_type,"description":f"Form NL428MJ, line {line_id}: {label}.","page_index":13,
-                "bbox":[cell_x0+.5,y0+.5,cell_x1-.5,y1-.5],"label_bbox":list(label_bbox),
-                "coordinate_space":"pymupdf_page_top_left_points","extraction_method":"t2203-nl428mj-summary-v1",
-                "status":"geometry_candidate_review_required","decimal_divider_x":cell_divider,
-                "evidence":{"localized_label":label,"line_number_bbox":list(label_bbox),"cell_rule_y":y1,"cell_x":[cell_x0,cell_x1],"decimal_divider_x":cell_divider}})
-        if len(candidates)!=15:raise ValueError("T2203 NL428MJ extraction did not produce all 15 fields")
-        return candidates
+    pages = read_pdf_geometry(pdf_bytes, backend=backend, page_indices=(13,))
+    if not pages:
+        raise ValueError("T2203 NL428MJ first page is missing")
+    page = pages[0]
+    words_raw = [
+        {"text": word.text or "", "x0": word.bbox.left, "top": word.bbox.top,
+         "x1": word.bbox.right, "bottom": word.bbox.bottom}
+        for word in sorted(page.of_kind("word"), key=lambda item: item.source_order)
+    ]
+    text = re.sub(r"\s+([.,;:])", r"\1", " ".join(w["text"] for w in words_raw))
+    title = "Part 4 – Newfoundland and Labrador Tax" if language == "en" else "Partie 4 – Impôt de Terre-Neuve-et-Labrador"
+    subtitle = "(multiple jurisdictions)" if language == "en" else "(administrations multiples)"
+    form_name = "Form NL428MJ" if language == "en" else "Formulaire NL428MJ"
+    if title not in text or subtitle not in text or form_name not in text:
+        raise ValueError("T2203 NL428MJ page heading does not match the selected language")
+    specs = [
+        ("1", "Enter your taxable income from line 26000 of your return." if language=="en" else "Inscrivez votre revenu imposable selon la ligne 26000 de votre déclaration.", "decimal",488.8,570.5,552.,-3.,0.),
+        ("16", "Newfoundland and Labrador tax on taxable income from line 8 or 15" if language=="en" else "Impôt de Terre-Neuve-et-Labrador sur le revenu imposable selon la ligne 8 ou 15", "decimal",488.8,570.5,552.,-3.,0.),
+        ("17", "Newfoundland and Labrador unallocated tax on split income" if language=="en" else "Impôt non-attribué de Terre-Neuve-et-Labrador sur le revenu fractionné", "decimal",488.8,570.5,552.,-3.,0.),
+        ("18", "Line 16 plus line 17" if language=="en" else "Ligne 16 plus ligne 17", "decimal",488.8,570.5,552.,-3.,0.),
+        ("19", "Newfoundland and Labrador non-refundable tax credits" if language=="en" else "Crédits d'impôt non remboursables de Terre-Neuve-et-Labrador", "decimal",380.8,462.5,444.,-15.,0.),
+        ("20", "Newfoundland and Labrador dividend tax credit" if language=="en" else "Crédit d'impôt de Terre-Neuve-et-Labrador pour dividendes", "decimal",380.8,462.5,444.,-15.,0.),
+        ("21", "Amount from line 40427 of your return" if language=="en" else "Montant de la ligne 40427 de votre déclaration", "decimal",215.8,297.5,279.,-3.,0.),
+        ("21", "Amount from line 40427 of your return" if language=="en" else "Montant de la ligne 40427 de votre déclaration", "decimal",380.8,462.5,444.,-15.,0.),
+        ("22", "Add lines 19 to 21." if language=="en" else "Additionnez les lignes 19 à 21.", "decimal",380.8,462.5,444.,-3.,0.),
+        ("23", "Line 18 minus line 22" if language=="en" else "Ligne 18 moins ligne 22", "decimal",488.8,570.5,552.,-3.,0.),
+        ("24", "Amount from line 14 of Part 7 of Form T691" if language=="en" else "Montant de la ligne 14 de la partie 7 du formulaire T691", "decimal",326.8,405.5,387.,-3.,0.),
+        ("24", "Amount from line 14 of Part 7 of Form T691" if language=="en" else "Montant de la ligne 14 de la partie 7 du formulaire T691", "decimal",488.8,570.5,552.,-15.,0.),
+        ("25", "Line 23 plus line 24" if language=="en" else "Ligne 23 plus ligne 24", "decimal",488.8,570.5,552.,-3.,0.),
+        ("26", "Percentage of income allocated to NL in Part 1" if language=="en" else "Pourcentage du revenu alloué à NL de la partie 1", "percentage",488.8,559.,None,-3.,0.),
+        ("27", "Line 25 multiplied by the percentage from line 26" if language=="en" else "Ligne 25 multipliée par le pourcentage de la ligne 26", "decimal",488.8,570.5,552.,-3.,0.),
+    ]
+    expected = ({"1":102.,"16":489.,"17":501.,"18":513.,"19":537.,"20":561.,"21":585.,"22":597.,"23":609.,"24":633.,"25":645.,"26":657.,"27":669.} if language=="en" else {"1":102.,"16":492.,"17":504.,"18":516.,"19":540.,"20":573.,"21":597.,"22":609.,"23":621.,"24":645.,"25":657.,"26":669.,"27":681.})
+    words=[{**w,"x0":_f32(w["x0"]),"x1":_f32(w["x1"]),"top":_f32(w["top"]),"bottom":_f32(w["bottom"])} for w in words_raw]
+    raw_horizontal, raw_vertical = page.axis_aligned_segments()
+    horizontal = [(_f32(y), _f32(x0), _f32(x1)) for y, x0, x1 in raw_horizontal]
+    vertical = [(_f32(x), _f32(y0), _f32(y1)) for x, y0, y1 in raw_vertical]
+    candidates=[];occurrences={"1":1}
+    for line_id,label,value_type,x0,x1,divider,top_offset,bottom_offset in specs:
+        if label.casefold() not in text.casefold():raise ValueError(f"T2203 NL428MJ line {line_id} localized label is missing")
+        y=expected[line_id];matches=[w for w in words if w["text"]==line_id and w["x0"]>=460 and abs(w["top"]-y)<=1.]
+        if len(matches)!=1:raise ValueError(f"T2203 NL428MJ line {line_id} number is not unique")
+        word=matches[0];label_bbox=tuple(word[k] for k in ("x0","top","x1","bottom"))
+        if language=="fr" and line_id=="20":top_offset=-24.
+        y0=word["top"]+top_offset;y1=word["bottom"]+bottom_offset
+        occurrence=occurrences.get(line_id,0);occurrences[line_id]=occurrence+1
+        cell_x0,cell_x1,cell_divider=x0,x1,divider
+        if language=="fr" and line_id=="21" and occurrence==0:cell_x0,cell_x1,cell_divider=212.8,294.5,276.
+        elif language=="fr" and line_id=="24" and occurrence==0:cell_x0,cell_x1,cell_divider=320.8,402.5,384.
+        if line_id in {"17","18"}:cell_x0=500.8
+        elif line_id in {"20","22"} or (line_id=="21" and occurrence==1):cell_x0=392.8
+        elif line_id in {"23","25","26","27"} or (line_id=="24" and occurrence==1):cell_x0=500.8
+        # PDFium glyph boxes sit slightly lower than PDFPlumber's word boxes.
+        # Anchor the bottom to nearby vector geometry while preserving the
+        # verified row label as the lookup cue.
+        row_rules = [yy for yy, left, right in horizontal
+                     if abs(yy-y1) <= 3.0 and left <= cell_x0+.5
+                     and right >= cell_x1-.5]
+        if row_rules:
+            y1 = min(row_rules, key=lambda yy: abs(yy-y1))
+        segments=sorted((left,right) for yy,left,right in horizontal if abs(yy-y1)<=.2 and right>=cell_x0-.7 and left<=cell_x1+.7)
+        covered=cell_x0
+        for left,right in segments:
+            if left>covered+.8:break
+            covered=max(covered,right)
+        if covered<cell_x1-.7:raise ValueError(f"T2203 NL428MJ line {line_id} cell boundary is missing")
+        if cell_divider is not None and not any(abs(x-cell_divider)<=.2 and top-.2<=y0 and bottom+.2>=y1 for x,top,bottom in vertical):
+            raise ValueError(f"T2203 NL428MJ line {line_id} decimal divider is missing")
+        field_id=f"T2203:{edition_id}:line:{line_id}:{occurrence}:{value_type}"
+        candidates.append({"field_id":field_id,"identifier_kind":"line","printed_identifier":line_id,"occurrence":occurrence,
+            "value_type":value_type,"description":f"Form NL428MJ, line {line_id}: {label}.","page_index":13,
+            "bbox":[cell_x0+.5,y0+.5,cell_x1-.5,y1-.5],"label_bbox":list(label_bbox),
+            "coordinate_space":page.coordinate_space,"extraction_method":"t2203-nl428mj-summary-v1",
+            "status":"geometry_candidate_review_required","decimal_divider_x":cell_divider,
+            "evidence":{"localized_label":label,"line_number_bbox":list(label_bbox),"cell_rule_y":y1,"cell_x":[cell_x0,cell_x1],"decimal_divider_x":cell_divider}})
+    if len(candidates)!=15:raise ValueError("T2203 NL428MJ extraction did not produce all 15 fields")
+    return candidates
 
 
 def extract_t2203_nl428_tax_table_candidates(

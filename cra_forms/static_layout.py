@@ -100,9 +100,12 @@ def extract_t2203_part2_candidates(
 
 def extract_t2203_nl428_first_page_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
-    """Use PDFPlumber for the NL428MJ summary inputs."""
-    return _extract_t2203_nl428_page1_pdfplumber(pdf_bytes, edition_id, language)
+    """Extract NL428MJ summary inputs through the intrinsic geometry backend."""
+    return _extract_t2203_nl428_page1_pdfplumber(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 
 def extract_t2203_nl428_first_page_rules(
