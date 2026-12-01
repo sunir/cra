@@ -3213,14 +3213,18 @@ def extract_t2203_abs11mj_page77_candidates(
     en = language == "en"
     title = ("Alberta Tuition and Education Amounts" if en else
              "Frais de scolarité et montant relatif aux études de l'Alberta")
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        if len(document) <= 76:
-            raise ValueError("T2203 Alberta tuition schedule page 77 is missing")
-        page = document[76]
-        text = " ".join(page.get_text("text").split())
-        if title not in text or "AB(S11)MJ" not in text:
-            raise ValueError("T2203 AB(S11)MJ localized title is missing")
-        required = ({
+    from .pdf_geometry import read_pdf_geometry
+
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(76,))
+    if not pages:
+        raise ValueError("T2203 Alberta tuition schedule page 77 is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    text_tokens = set(re.findall(r"[^\W_]+", text.casefold()))
+    title_tokens = re.findall(r"[^\W_]+", title.casefold())
+    if not all(token in text_tokens for token in title_tokens) or "AB(S11)MJ" not in text:
+        raise ValueError("T2203 AB(S11)MJ localized title is missing")
+    required = ({
             "If you were a student who was not a resident of Alberta at the end of the year",
             "resident of Alberta at the end of the previous year",
             "you cannot claim your unused tuition and education amounts in 2025 or any future tax year",
@@ -3242,11 +3246,19 @@ def extract_t2203_abs11mj_page77_candidates(
             "Ligne 2 moins ligne 3 (si négatif, inscrivez « 0 »)",
             "Inscrivez le montant le moins élevé : ligne 1 ou ligne 4",
             "Inscrivez ce montant à la ligne 58560 de la colonne AB",
-        })
-        if any(fragment.casefold() not in text.casefold() for fragment in required):
-            raise ValueError("T2203 AB(S11)MJ source or transfer text does not match")
-        french = not en
-        specs = (
+    })
+    relaxed_source_text = ({
+        "If you were a student who was not a resident of Alberta at the end of the year",
+        "Enter whichever is less: amount from line 1 or line 4",
+    } if en else set())
+    if any(
+        (not all(token in text_tokens for token in re.findall(r"[^\W_]+", fragment.casefold())))
+        if fragment in relaxed_source_text else fragment.casefold() not in text.casefold()
+        for fragment in required
+    ):
+        raise ValueError("T2203 AB(S11)MJ source or transfer text does not match")
+    french = not en
+    specs = (
             ("1", 0, 488.75, 570.25, 552., 222. if french else 213.,
              246. if french else 237., 576., 237. if french else 228., "carryforward", False),
             ("2", 0, 230.75, 312.25, 294., 279. if french else 267.,
@@ -3259,94 +3271,84 @@ def extract_t2203_abs11mj_page77_candidates(
              348. if french else 315., 477., 339. if french else 306., "zero_floor", True),
             ("5", 0, 489., 570., 552., 357. if french else 324.,
              390. if french else 357., 576., 381. if french else 348., "transfer", False),
-        )
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        rectangles: list[tuple[float, float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "re":
-                    rect = item[1]
-                    rectangles.append(tuple(map(float, (rect.x0, rect.y0, rect.x1, rect.y1))))
-                    horizontal.extend(((float(rect.y0), float(rect.x0), float(rect.x1)),
-                                       (float(rect.y1), float(rect.x0), float(rect.x1))))
-                    vertical.extend(((float(rect.x0), float(rect.y0), float(rect.y1)),
-                                     (float(rect.x1), float(rect.y0), float(rect.y1))))
-                elif item[0] == "l":
-                    a, b = item[1:3]
-                    if abs(a.y - b.y) < .1:
-                        horizontal.append((float(a.y), *sorted((float(a.x), float(b.x)))))
-                    elif abs(a.x - b.x) < .1:
-                        vertical.append((float(a.x), *sorted((float(a.y), float(b.y)))))
-        words = page.get_text("words")
-        labels = ({
-            "carryforward": "Unused tuition and education amounts",
-            "high_income_source": "Amount from line 8 or line 15 of Form AB428MJ",
-            "line2_result": "Line 2 income amount",
-            "subtotal": "Amount from subtotal (S11)MJ in the AB column in Part 3",
-            "zero_floor": "Line 2 minus line 3",
-            "transfer": "Your unused Alberta tuition and education amounts claimed for 2025",
-        } if en else {
-            "carryforward": "Montants inutilisés des frais de scolarité et du montant relatif aux études",
-            "high_income_source": "Montant de la ligne 8 ou de la ligne 15 du formulaire AB428MJ",
-            "line2_result": "Montant de revenu à la ligne 2",
-            "subtotal": "Montant du total partiel (S11)MJ de la colonne AB de la partie 3",
-            "zero_floor": "Ligne 2 moins ligne 3",
-            "transfer": "Vos frais de scolarité et montant relatif aux études de l'Alberta inutilisés demandés pour 2025",
+    )
+    horizontal, vertical = page.axis_aligned_segments()
+    rectangles = [
+        (obj.bbox.left, obj.bbox.top, obj.bbox.right, obj.bbox.bottom)
+        for obj in page.of_kind("rect")
+    ]
+    words = [
+        (obj.bbox.left, obj.bbox.top, obj.bbox.right, obj.bbox.bottom, obj.text, 0, 0, 0)
+        for obj in page.of_kind("word")
+    ]
+    labels = ({
+        "carryforward": "Unused tuition and education amounts",
+        "high_income_source": "Amount from line 8 or line 15 of Form AB428MJ",
+        "line2_result": "Line 2 income amount",
+        "subtotal": "Amount from subtotal (S11)MJ in the AB column in Part 3",
+        "zero_floor": "Line 2 minus line 3",
+        "transfer": "Your unused Alberta tuition and education amounts claimed for 2025",
+    } if en else {
+        "carryforward": "Montants inutilisés des frais de scolarité et du montant relatif aux études",
+        "high_income_source": "Montant de la ligne 8 ou de la ligne 15 du formulaire AB428MJ",
+        "line2_result": "Montant de revenu à la ligne 2",
+        "subtotal": "Montant du total partiel (S11)MJ de la colonne AB de la partie 3",
+        "zero_floor": "Ligne 2 moins ligne 3",
+        "transfer": "Vos frais de scolarité et montant relatif aux études de l'Alberta inutilisés demandés pour 2025",
+    })
+    candidates: list[dict[str, Any]] = []
+    for line, occurrence, x0, x1, divider, top, bottom, marker_x, marker_y, key, operator in specs:
+        markers = [word for word in words if word[4] == line and abs(word[0] - marker_x) < .8
+                   and abs(word[1] - marker_y) < .8]
+        if key == "transfer":
+            has_cell = any(abs(rect[0] - x0) < .5 and abs(rect[1] - top) < .5
+                           and abs(rect[2] - x1) < .5 and abs(rect[3] - bottom) < .5
+                           for rect in rectangles)
+        else:
+            covered = x0
+            for left, right in sorted((left, right) for y, left, right in horizontal
+                                      if abs(y - bottom) < .3 and right >= x0 - .8
+                                      and left <= x1 + .8):
+                if left > covered + .9:
+                    break
+                covered = max(covered, right)
+            has_cell = covered >= x1 - .8
+        has_divider = any(abs(x - divider) < .3 and y0 - .3 <= top and y1 + 1.3 >= bottom
+                          for x, y0, y1 in vertical)
+        if len(markers) != 1 or not has_cell or not has_divider:
+            raise ValueError(f"T2203 AB(S11)MJ line {line} occurrence {occurrence} geometry is missing")
+        if line == "2":
+            description = ("AB(S11)MJ line 2 high-income branch source amount" if en else
+                           "Entrée de la ligne 2 de l'annexe AB(S11)MJ, montant source du calcul pour revenu élevé") if occurrence == 0 else (
+                           "AB(S11)MJ line 2 direct or calculated income result" if en else
+                           "Résultat direct ou calculé de la ligne 2 de l'annexe AB(S11)MJ")
+        else:
+            description = f"AB(S11)MJ line {line}: {labels[key]}." if en else f"Annexe AB(S11)MJ, ligne {line} : {labels[key]}."
+        candidates.append({
+            "field_id": f"T2203:{edition_id}:abs11mj:page77:line:{line}:{occurrence}:decimal",
+            "identifier_kind": "line", "printed_identifier": line,
+            "section_id": "AB(S11)MJ-tuition-transfer", "occurrence": occurrence,
+            "value_type": "decimal", "description": description,
+            "page_index": 76,
+            "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
+            "label_bbox": list(map(float, markers[0][:4])),
+                "coordinate_space": page.coordinate_space,
+            "decimal_divider_x": divider,
+            "extraction_method": "t2203-abs11mj-page77-v1",
+            "status": "geometry_candidate_review_required",
+            "evidence": {"form_section": "Schedule AB(S11)MJ Alberta tuition and education amounts",
+                         "printed_line": line, "occurrence": occurrence,
+                         "localized_source_text": labels[key],
+                         "cell_bounds": [x0, top, x1, bottom],
+                         "decimal_divider_x": divider,
+                         "operator_excluded": operator,
+                         "branch_role": key,
+                         "fixed_constants": (["$60,000 threshold" if en else "seuil de 60 000 $"]
+                                             if line == "2" else [])},
         })
-        candidates: list[dict[str, Any]] = []
-        for line, occurrence, x0, x1, divider, top, bottom, marker_x, marker_y, key, operator in specs:
-            markers = [word for word in words if word[4] == line and abs(word[0] - marker_x) < .8
-                       and abs(word[1] - marker_y) < .8]
-            if key == "transfer":
-                has_cell = any(abs(rect[0] - x0) < .5 and abs(rect[1] - top) < .5
-                               and abs(rect[2] - x1) < .5 and abs(rect[3] - bottom) < .5
-                               for rect in rectangles)
-            else:
-                covered = x0
-                for left, right in sorted((left, right) for y, left, right in horizontal
-                                          if abs(y - bottom) < .3 and right >= x0 - .8
-                                          and left <= x1 + .8):
-                    if left > covered + .9:
-                        break
-                    covered = max(covered, right)
-                has_cell = covered >= x1 - .8
-            has_divider = any(abs(x - divider) < .3 and y0 - .3 <= top and y1 + 1.3 >= bottom
-                              for x, y0, y1 in vertical)
-            if len(markers) != 1 or not has_cell or not has_divider:
-                raise ValueError(f"T2203 AB(S11)MJ line {line} occurrence {occurrence} geometry is missing")
-            if line == "2":
-                description = ("AB(S11)MJ line 2 high-income branch source amount" if en else
-                               "Entrée de la ligne 2 de l'annexe AB(S11)MJ, montant source du calcul pour revenu élevé") if occurrence == 0 else (
-                               "AB(S11)MJ line 2 direct or calculated income result" if en else
-                               "Résultat direct ou calculé de la ligne 2 de l'annexe AB(S11)MJ")
-            else:
-                description = f"AB(S11)MJ line {line}: {labels[key]}." if en else f"Annexe AB(S11)MJ, ligne {line} : {labels[key]}."
-            candidates.append({
-                "field_id": f"T2203:{edition_id}:abs11mj:page77:line:{line}:{occurrence}:decimal",
-                "identifier_kind": "line", "printed_identifier": line,
-                "section_id": "AB(S11)MJ-tuition-transfer", "occurrence": occurrence,
-                "value_type": "decimal", "description": description,
-                "page_index": 76,
-                "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
-                "label_bbox": list(map(float, markers[0][:4])),
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "decimal_divider_x": divider,
-                "extraction_method": "t2203-abs11mj-page77-v1",
-                "status": "geometry_candidate_review_required",
-                "evidence": {"form_section": "Schedule AB(S11)MJ Alberta tuition and education amounts",
-                             "printed_line": line, "occurrence": occurrence,
-                             "localized_source_text": labels[key],
-                             "cell_bounds": [x0, top, x1, bottom],
-                             "decimal_divider_x": divider,
-                             "operator_excluded": operator,
-                             "branch_role": key,
-                             "fixed_constants": (["$60,000 threshold" if en else "seuil de 60 000 $"]
-                                                 if line == "2" else [])},
-            })
-        if len(candidates) != 6 or len({field["field_id"] for field in candidates}) != 6:
-            raise ValueError("T2203 AB(S11)MJ page 77 must yield six unique amount fields")
-        return candidates
+    if len(candidates) != 6 or len({field["field_id"] for field in candidates}) != 6:
+        raise ValueError("T2203 AB(S11)MJ page 77 must yield six unique amount fields")
+    return candidates
 
 
 def extract_t2203_abs11mj_page77_rules(
