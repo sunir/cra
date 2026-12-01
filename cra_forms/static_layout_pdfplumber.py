@@ -5520,6 +5520,7 @@ def _extract_t2203_nl428_disability_self_pdfplumber(
 
 def _extract_t2203_nl428_disability_transfer_pdfplumber(
     pdf_bytes: bytes, edition_id: str, language: str, *, jurisdiction: str = "NL",
+    backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Extract the writable repeated-dependant calculation cells for line 58480."""
     if language not in {"en","fr"}: raise ValueError("T2203 disability-transfer worksheet requires an official language")
@@ -5528,106 +5529,111 @@ def _extract_t2203_nl428_disability_transfer_pdfplumber(
              "Ligne 58480 – Montant pour personnes handicapées transféré d'une personne à charge")
     step3_text=("Total child care and attendant care expenses for this dependant claimed by you or another person" if language=="en" else
                 "Total des frais de garde d'enfants et de préposé aux soins pour cette personne à charge demandés par vous ou par une autre personne")
-    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
-        page_index={"NL":19,"PE":27,"NS":35,"NB":43,"BC":86,"NU":104}[jurisdiction]
-        if len(doc.pages)<=page_index: raise ValueError("T2203 disability-transfer worksheet page is missing")
-        page=doc.pages[page_index]; words=page.extract_words(x_tolerance=1.5,y_tolerance=3); text=" ".join(w["text"] for w in words)
-        if not _localized_label_tokens_present([heading,step3_text],text):
-            raise ValueError("T2203 disability-transfer localized source text does not match")
-        # Store each writable printed row. Additional dependants use a separate sheet.
-        specs=({
-            "3":(290.8,372.3,354.,-15.,9.,378.),
-            "5":(302.8,372.3,354.,-3.,9.,477.),
-            "6":(401.8,471.3,453.,-3.,9.,576.),
-            "7":(500.8,570.5,552.,-3.,9.,576.),
-            "8":(500.8,570.5,552.,-3.,9.,576.),
-            "9":(500.8,570.5,552.,-3.,9.,576.),
-            "10":(500.8,570.5,552.,-3.,9.,576.),
-            "11":(500.8,570.5,552.,-3.,9.,576.),
-            "12":(500.8,570.5,552.,-15.,9.,576.),
-        } if jurisdiction in {"BC","NU"} else {
-            "3":(290.8,372.3,354.,-15.,9.,378.),
-            "5":(302.8,372.3,354.,-3.,9.,477.),
-            "6":(401.8,471.3,453.,-3.,9.,576.),
-            "7":(500.8,570.5,552.,-3.,9.,576.),
-            "8":(500.8,570.5,552.,-3.,9.,576.),
-            "9":(500.8,570.5,552.,-3.,9.,576.),
-            "10":(500.8,570.5,552.,-3.,9.,576.),
-            "11":(500.8,570.5,552.,-3.,9.,576.),
-            "12":(500.8,570.5,552.,-15.,9.,576.),
-        } if jurisdiction=="NS" else {
-            "3":(290.8,372.3,354.,-15.,9.,381.5),
-            "5":(302.8,372.3,354.,-3.,9.,480.5),
-            "6":(401.8,471.3,453.,-3.,9.,477. if language=="en" else 477.),
-            "7":(500.8,570.5,552.,-3.,9.,576. if language=="en" else 579.5),
-            "8":(500.8,570.5,552.,-3.,9.,576. if language=="en" else 579.5),
-            "9":(500.8,570.5,552.,-3.,9.,576. if language=="en" else 579.5),
-            "10":(500.8,570.5,552.,-3.,9.,576. if language=="en" else 577.),
-            "11":(500.8,570.5,552.,-3.,9.,576. if language=="en" else 577.),
-            "12":(500.8,570.5,552.,-15.,9.,576. if language=="en" else 577.),
-        })
-        marker_y=({"3":513.,"5":537.,"6":549.,"7":561.,"8":573.,"9":585.,"10":597.,"11":609.,"12":636.}
-                  if jurisdiction=="NU" and language=="en" else
-                  {"3":552.,"5":588.,"6":600.,"7":612.,"8":624.,"9":636.,"10":648.,"11":660.,"12":687.}
-                  if jurisdiction=="NU" else
-                  {"3":330.,"5":354.,"6":366.,"7":378.,"8":390.,"9":402.,"10":414.,"11":426.,"12":450.}
-                  if jurisdiction=="BC" and language=="en" else
-                  {"3":354.,"5":390.,"6":402.,"7":414.,"8":426.,"9":438.,"10":450.,"11":462.,"12":486.}
-                  if jurisdiction=="BC" else
-                  {"3":498.,"5":522.,"6":534.,"7":546.,"8":558.,"9":570.,"10":582.,"11":594.,"12":621.}
-                  if jurisdiction=="NS" else
-                  {"3":516.,"5":540.,"6":552.,"7":564.,"8":576.,"9":588.,"10":600.,"11":612.,"12":639.}
+    page_index = {"NL":19,"PE":27,"NS":35,"NB":43,"BC":86,"NU":104}[jurisdiction]
+    pages = read_pdf_geometry(pdf_bytes, backend=backend, page_indices=(page_index,))
+    if not pages:
+        raise ValueError("T2203 disability-transfer worksheet page is missing")
+    page = pages[0]
+    words = [
+        {"text": word.text or "", "x0": word.bbox.left, "top": word.bbox.top,
+         "x1": word.bbox.right, "bottom": word.bbox.bottom}
+        for word in sorted(page.of_kind("word"), key=lambda item: item.source_order)
+    ]
+    text = " ".join(word["text"] for word in words)
+    if not _localized_label_tokens_present([heading,step3_text],text):
+        raise ValueError("T2203 disability-transfer localized source text does not match")
+    # Store each writable printed row. Additional dependants use a separate sheet.
+    specs=({
+        "3":(290.8,372.3,354.,-15.,9.,378.),
+        "5":(302.8,372.3,354.,-3.,9.,477.),
+        "6":(401.8,471.3,453.,-3.,9.,576.),
+        "7":(500.8,570.5,552.,-3.,9.,576.),
+        "8":(500.8,570.5,552.,-3.,9.,576.),
+        "9":(500.8,570.5,552.,-3.,9.,576.),
+        "10":(500.8,570.5,552.,-3.,9.,576.),
+        "11":(500.8,570.5,552.,-3.,9.,576.),
+        "12":(500.8,570.5,552.,-15.,9.,576.),
+    } if jurisdiction in {"BC","NU"} else {
+        "3":(290.8,372.3,354.,-15.,9.,378.),
+        "5":(302.8,372.3,354.,-3.,9.,477.),
+        "6":(401.8,471.3,453.,-3.,9.,576.),
+        "7":(500.8,570.5,552.,-3.,9.,576.),
+        "8":(500.8,570.5,552.,-3.,9.,576.),
+        "9":(500.8,570.5,552.,-3.,9.,576.),
+        "10":(500.8,570.5,552.,-3.,9.,576.),
+        "11":(500.8,570.5,552.,-3.,9.,576.),
+        "12":(500.8,570.5,552.,-15.,9.,576.),
+    } if jurisdiction=="NS" else {
+        "3":(290.8,372.3,354.,-15.,9.,381.5),
+        "5":(302.8,372.3,354.,-3.,9.,480.5),
+        "6":(401.8,471.3,453.,-3.,9.,477. if language=="en" else 477.),
+        "7":(500.8,570.5,552.,-3.,9.,576. if language=="en" else 579.5),
+        "8":(500.8,570.5,552.,-3.,9.,576. if language=="en" else 579.5),
+        "9":(500.8,570.5,552.,-3.,9.,576. if language=="en" else 579.5),
+        "10":(500.8,570.5,552.,-3.,9.,576. if language=="en" else 577.),
+        "11":(500.8,570.5,552.,-3.,9.,576. if language=="en" else 577.),
+        "12":(500.8,570.5,552.,-15.,9.,576. if language=="en" else 577.),
+    })
+    marker_y=({"3":513.,"5":537.,"6":549.,"7":561.,"8":573.,"9":585.,"10":597.,"11":609.,"12":636.}
+              if jurisdiction=="NU" and language=="en" else
+              {"3":552.,"5":588.,"6":600.,"7":612.,"8":624.,"9":636.,"10":648.,"11":660.,"12":687.}
+              if jurisdiction=="NU" else
+              {"3":330.,"5":354.,"6":366.,"7":378.,"8":390.,"9":402.,"10":414.,"11":426.,"12":450.}
+              if jurisdiction=="BC" and language=="en" else
+              {"3":354.,"5":390.,"6":402.,"7":414.,"8":426.,"9":438.,"10":450.,"11":462.,"12":486.}
+              if jurisdiction=="BC" else
+              {"3":498.,"5":522.,"6":534.,"7":546.,"8":558.,"9":570.,"10":582.,"11":594.,"12":621.}
+              if jurisdiction=="NS" else
+              {"3":516.,"5":540.,"6":552.,"7":564.,"8":576.,"9":588.,"10":600.,"11":612.,"12":639.}
+              if language=="en" else
+              {"3":564.,"5":600.,"6":612.,"7":624.,"8":636.,"9":648.,"10":660.,"11":672.,"12":699.})
+    if jurisdiction=="NB":
+        marker_y["12"]=636. if language=="en" else 696.
+    if jurisdiction=="PE":
+        marker_y=({"3":513.,"5":537.,"6":549.,"7":561.,"8":573.,"9":585.,"10":597.,"11":609.,"12":633.}
                   if language=="en" else
-                  {"3":564.,"5":600.,"6":612.,"7":624.,"8":636.,"9":648.,"10":660.,"11":672.,"12":699.})
-        if jurisdiction=="NB":
-            marker_y["12"]=636. if language=="en" else 696.
-        if jurisdiction=="PE":
-            marker_y=({"3":513.,"5":537.,"6":549.,"7":561.,"8":573.,"9":585.,"10":597.,"11":609.,"12":633.}
-                      if language=="en" else
-                      {"3":555.,"5":591.,"6":603.,"7":615.,"8":627.,"9":639.,"10":651.,"11":663.,"12":687.})
-        h=[];v=[]
-        for edge in page.edges:
-            x0,x1=float(edge["x0"]),float(edge["x1"]); y0,y1=float(edge["top"]),float(edge["bottom"])
-            if abs(y0-y1)<.1:h.append((y0,*sorted((x0,x1))))
-            elif abs(x0-x1)<.1:v.append((x0,*sorted((y0,y1))))
-        out=[]
-        marker_xs=({"3":378.,"5":477.,"6":576.,"7":576.,"8":576.,"9":576.,"10":576.,"11":576.,"12":576.}
-                   if jurisdiction=="BC" else
-                   {"3":378.,"5":477.,"6":576.,"7":576.,"8":576.,"9":576.,"10":576.,"11":576.,"12":576.}
-                   if jurisdiction=="NS" else
-                   {"3":381.5,"5":480.5,"6":579.5,"7":579.5,"8":579.5,"9":579.5,
-                    "10":577.,"11":577.,"12":577.} if language=="fr" else
-                   {"3":378.,"5":477.,"6":576.,"7":576.,"8":576.,"9":576.,
-                    "10":576.,"11":576.,"12":576.})
-        if jurisdiction in {"PE","NB","NU"}:
-            marker_xs={step:({"3":378.,"5":477.,"6":576.,"7":576.,"8":576.,"9":576.,"10":576.,"11":576.,"12":576.}[step])
-                         for step in specs}
-        for step,(x0,x1,divider,top_offset,bottom_offset,_marker_x) in specs.items():
-            y=marker_y[step]
-            if jurisdiction=="NS" and language=="fr":
-                y += 42. if step=="3" else 54.
-            top=y+top_offset; bottom=y+bottom_offset
-            marker_x=marker_xs[step]
-            markers=[w for w in words if w["text"]==step and abs(w["x0"]-marker_x)<1.0 and abs(w["top"]-y)<.8]
-            if len(markers)!=1: raise ValueError(f"T2203 line 58480 step {step} marker is not unique")
-            covered=x0
-            for left,right in sorted((l,r) for yy,l,r in h if abs(yy-bottom)<.2 and r>=x0-.7 and l<=x1+.7):
-                if left>covered+.8:break
-                covered=max(covered,right)
-            if covered<x1-.7 or not any(abs(xx-divider)<.2 and y0-.2<=top and y1+1.2>=bottom for xx,y0,y1 in v):
-                raise ValueError(f"T2203 line 58480 step {step} cell geometry is missing")
-            title="Disability amount transferred from a dependant" if language=="en" else "Montant pour personnes handicapées transféré d'une personne à charge"
-            out.append({"field_id":f"T2203:{edition_id}:{jurisdiction.lower()}428mj-worksheet:58480:step:{step}:0:decimal",
-                "identifier_kind":"worksheet_step","printed_identifier":step,"section_id":"58480",
-                "occurrence":0,"value_type":"decimal","description":f"{jurisdiction}428MJ disability-transfer worksheet, line 58480, step {step}: {title}.",
-                "page_index":page_index,"bbox":[x0+.5,top+.5,x1-.5,bottom-.5],"label_bbox":[float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
-                "coordinate_space":"pymupdf_page_top_left_points","extraction_method":f"t2203-{jurisdiction.lower()}428mj-disability-transfer-v1",
-                "status":"geometry_candidate_review_required","decimal_divider_x":divider,
-                "evidence":{"section_line":"58480","worksheet_step":step,"localized_heading":heading,
-                    "repeated_occurrence":"additional dependants use a separate sheet","cell_rule_y":bottom,
-                    "cell_x":[x0,x1],"decimal_divider_x":divider}})
-        if len(out)!=9: raise ValueError("T2203 line 58480 must yield nine writable cells")
-        return out
+                  {"3":555.,"5":591.,"6":603.,"7":615.,"8":627.,"9":639.,"10":651.,"11":663.,"12":687.})
+    raw_horizontal, raw_vertical = page.axis_aligned_segments()
+    h = [(float(y), float(x0), float(x1)) for y, x0, x1 in raw_horizontal]
+    v = [(float(x), float(y0), float(y1)) for x, y0, y1 in raw_vertical]
+    out=[]
+    marker_xs=({"3":378.,"5":477.,"6":576.,"7":576.,"8":576.,"9":576.,"10":576.,"11":576.,"12":576.}
+               if jurisdiction=="BC" else
+               {"3":378.,"5":477.,"6":576.,"7":576.,"8":576.,"9":576.,"10":576.,"11":576.,"12":576.}
+               if jurisdiction=="NS" else
+               {"3":381.5,"5":480.5,"6":579.5,"7":579.5,"8":579.5,"9":579.5,
+                "10":577.,"11":577.,"12":577.} if language=="fr" else
+               {"3":378.,"5":477.,"6":576.,"7":576.,"8":576.,"9":576.,
+                "10":576.,"11":576.,"12":576.})
+    if jurisdiction in {"PE","NB","NU"}:
+        marker_xs={step:({"3":378.,"5":477.,"6":576.,"7":576.,"8":576.,"9":576.,"10":576.,"11":576.,"12":576.}[step])
+                     for step in specs}
+    for step,(x0,x1,divider,top_offset,bottom_offset,_marker_x) in specs.items():
+        y=marker_y[step]
+        if jurisdiction=="NS" and language=="fr":
+            y += 42. if step=="3" else 54.
+        top=y+top_offset; bottom=y+bottom_offset
+        marker_x=marker_xs[step]
+        markers=[w for w in words if w["text"]==step and abs(w["x0"]-marker_x)<1.0 and abs(w["top"]-y)<.8]
+        if len(markers)!=1: raise ValueError(f"T2203 line 58480 step {step} marker is not unique")
+        covered=x0
+        for left,right in sorted((l,r) for yy,l,r in h if abs(yy-bottom)<.2 and r>=x0-.7 and l<=x1+.7):
+            if left>covered+.8:break
+            covered=max(covered,right)
+        if covered<x1-.7 or not any(abs(xx-divider)<.2 and y0-.2<=top and y1+1.2>=bottom for xx,y0,y1 in v):
+            raise ValueError(f"T2203 line 58480 step {step} cell geometry is missing")
+        title="Disability amount transferred from a dependant" if language=="en" else "Montant pour personnes handicapées transféré d'une personne à charge"
+        out.append({"field_id":f"T2203:{edition_id}:{jurisdiction.lower()}428mj-worksheet:58480:step:{step}:0:decimal",
+            "identifier_kind":"worksheet_step","printed_identifier":step,"section_id":"58480",
+            "occurrence":0,"value_type":"decimal","description":f"{jurisdiction}428MJ disability-transfer worksheet, line 58480, step {step}: {title}.",
+            "page_index":page_index,"bbox":[x0+.5,top+.5,x1-.5,bottom-.5],"label_bbox":[float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
+            "coordinate_space":page.coordinate_space,"extraction_method":f"t2203-{jurisdiction.lower()}428mj-disability-transfer-v1",
+            "status":"geometry_candidate_review_required","decimal_divider_x":divider,
+            "evidence":{"section_line":"58480","worksheet_step":step,"localized_heading":heading,
+                "repeated_occurrence":"additional dependants use a separate sheet","cell_rule_y":bottom,
+                "cell_x":[x0,x1],"decimal_divider_x":divider}})
+    if len(out)!=9: raise ValueError("T2203 line 58480 must yield nine writable cells")
+    return out
 
 
 def _extract_t2203_nl428_medical_pdfplumber(
