@@ -8233,9 +8233,12 @@ def extract_t2203_nt428mj_page98_rules(
 
 def extract_t2203_nt428mj_page94_dividend_candidate(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Map the NT428MJ Part 4 line-13 dividend-credit destination on page 94."""
-    return _extract_t2203_nt428mj_page94_dividend_pdfplumber(pdf_bytes, edition_id, language)
+    return _extract_t2203_nt428mj_page94_dividend_pdfplumber(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 def extract_t2203_nt428mj_page99_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,

@@ -1,0 +1,17 @@
+{
+  "experiment": "[P6] NT428MJ page 94 dividend destination uses intrinsic geometry with backend parity",
+  "inputs": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "backends": ["pdfplumber", "pdfium"],
+  "result": {
+    "languages": 2,
+    "fields_per_language": 1,
+    "field_ids_descriptions_value_types_equal": true,
+    "writable_bbox_delta_points": 0,
+    "label_bbox_max_delta_points": 2.0,
+    "focused_parity_and_page99_roundtrip_tests": "8 passed"
+  },
+  "tradeoff": "Writable destination geometry is unchanged. Glyph label boxes are allowed up to 2 pt variation, consistent with neighboring extractors."
+}
