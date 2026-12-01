@@ -2579,7 +2579,7 @@ def test_t2203_mbs11mj_page61_fields_rules_ingest_and_roundtrip(tmp_path, langua
     )
     assert len(fields) == 21 and len(rules) == 25
     assert all(field["page_index"] == 60 and field["value_type"] in {"decimal", "integer"}
-               and field["coordinate_space"] == "pymupdf_page_top_left_points"
+               and field["coordinate_space"] == "page_top_left_points"
                for field in fields)
     assert sum(field["value_type"] == "integer" for field in fields) == 2
     assert all(rule["logic_status"] == "written_only" and rule["source_page_index"] == 60

@@ -10068,6 +10068,8 @@ def extract_t2203_mbs11mj_page61_candidates(
     """Map Manitoba tuition Schedule MB(S11)MJ on printed page 61."""
     if language not in {"en", "fr"}:
         raise ValueError("T2203 MB(S11)MJ extraction requires an official language")
+    from .pdf_geometry import read_pdf_geometry
+
     en = language == "en"
     title = "Schedule MB(S11)MJ" if en else "Annexe MB(S11)MJ"
     heading = "Manitoba Tuition and Education Amounts" if en else \
@@ -10141,88 +10143,74 @@ def extract_t2203_mbs11mj_page61_candidates(
         "17": "Montant de la ligne 19 de l'annexe (S11) de la province de résidence de l'étudiant",
         "18": "Frais de scolarité et montant relatif aux études du Manitoba transférés à une personne désignée",
     })
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as doc:
-        if len(doc) <= 60:
-            raise ValueError("T2203 MB(S11)MJ page 61 is missing")
-        page = doc[60]
-        text = " ".join(page.get_text("text").split())
-        if any(fragment.casefold() not in text.casefold() for fragment in required):
-            raise ValueError("T2203 MB(S11)MJ localized page text does not match")
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "re":
-                    rect = item[1]
-                    horizontal.extend(((float(rect.y0), float(rect.x0), float(rect.x1)),
-                                       (float(rect.y1), float(rect.x0), float(rect.x1))))
-                    vertical.extend(((float(rect.x0), float(rect.y0), float(rect.y1)),
-                                     (float(rect.x1), float(rect.y0), float(rect.y1))))
-                elif item[0] == "l":
-                    a, b = item[1], item[2]
-                    if abs(a.y - b.y) < .1:
-                        horizontal.append((float(a.y), *sorted((float(a.x), float(b.x)))))
-                    elif abs(a.x - b.x) < .1:
-                        vertical.append((float(a.x), *sorted((float(a.y), float(b.y)))))
-        words = page.get_text("words")
-        out: list[dict[str, Any]] = []
-        for line, role, occurrence, x0, x1, et, eb, ft, fb, divider, marker_x, marker_y, value_type in specs:
-            top, bottom = (et, eb) if en else (ft, fb)
-            # Lines 10 and 18 have printed operators/title space above the actual amount cell.
-            if line == "10":
-                top = bottom - 12.
-            marker_offsets = {"1": -3., "2": -3., "3": 3., "4": 3.,
-                              "5": 15., "6": 15., "7": 12.,
-                              **{str(number): 24. for number in range(8, 17)},
-                              "17": 33., "18": 33.}
-            localized_marker_y = marker_y if en else marker_y + marker_offsets.get(line, 0.)
-            markers = [word for word in words if word[4] == line and abs(word[0] - marker_x) < 1.5
-                       and abs(word[1] - localized_marker_y) < 1.7]
-            gutter = role == "line" and line in {"5", "10", "13", "15", "16", "18"}
-            left = x0 + (12. if gutter else 0.)
-            ybottom = bottom
-            coverage = left
-            for seg_left, seg_right in sorted((sx, ex) for y, sx, ex in horizontal
-                                               if abs(y - ybottom) < .3 and ex >= left - .7 and sx <= x1 + .7):
-                if seg_left > coverage + .8:
-                    break
-                coverage = max(coverage, seg_right)
-            has_divider = divider is None or any(
-                abs(x - divider) < .5 and y0 - .3 <= top and y1 + .5 >= bottom
-                for x, y0, y1 in vertical
-            )
-            if len(markers) != 1 or coverage < x1 - .7 or not has_divider:
-                raise ValueError(f"T2203 MB(S11)MJ line {line} role {role} geometry is missing")
-            description = row_text[line]
-            if role == "months":
-                description = ("Number of months entered on federal Schedule 11 line 32010" if line == "3" else
-                               "Number of months entered on federal Schedule 11 line 32020") if en else (
-                               "Nombre de mois inscrit à la ligne 32010 de l'annexe 11 fédérale" if line == "3" else
-                               "Nombre de mois inscrit à la ligne 32020 de l'annexe 11 fédérale")
-            elif line == "7" and role == "source":
-                description = ("Amount from line 8 of Form MB428MJ in Part 4" if en else
-                               "Montant de la ligne 8 du formulaire MB428MJ de la partie 4")
-            elif line == "7":
-                description = ("Line 7 taxable-income amount after the applicable branch" if en else
-                               "Montant du revenu imposable de la ligne 7 selon la règle applicable")
-            field_id = f"T2203:{edition_id}:mbs11mj:line:{line}:{role}:{occurrence}:{value_type}"
-            out.append({
-                "field_id": field_id, "identifier_kind": "line", "printed_identifier": line,
-                "section_id": "MB(S11)MJ", "occurrence": occurrence, "value_type": value_type,
-                "description": f"MB(S11)MJ line {line}: {description}.", "page_index": 60,
-                "bbox": [left + .5, top + .5, x1 - .5, bottom - .5],
-                "label_bbox": list(map(float, markers[0][:4])),
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": "t2203-mbs11mj-page61-v1",
-                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                "evidence": {"form_section": "Schedule MB(S11)MJ", "printed_line": line,
-                    "worksheet_role": role, "localized_source_text": description,
-                    "cell_x": [x0, x1], "cell_y": [top, bottom],
-                    "decimal_divider_x": divider, "operator_excluded": gutter},
-            })
-        if len(out) != 21:
-            raise ValueError("T2203 MB(S11)MJ page 61 must yield 21 fields")
-        return out
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(60,))
+    if not pages:
+        raise ValueError("T2203 MB(S11)MJ page 61 is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    text_tokens = set(re.findall(r"[^\W_]+", text.casefold()))
+    if any(not set(re.findall(r"[^\W_]+", fragment.casefold())) <= text_tokens for fragment in required):
+        raise ValueError("T2203 MB(S11)MJ localized page text does not match")
+    horizontal, vertical = page.axis_aligned_segments()
+    words = page.of_kind("word")
+    out: list[dict[str, Any]] = []
+    for line, role, occurrence, x0, x1, et, eb, ft, fb, divider, marker_x, marker_y, value_type in specs:
+        top, bottom = (et, eb) if en else (ft, fb)
+        # Lines 10 and 18 have printed operators/title space above the actual amount cell.
+        if line == "10":
+            top = bottom - 12.
+        marker_offsets = {"1": -3., "2": -3., "3": 3., "4": 3.,
+                          "5": 15., "6": 15., "7": 12.,
+                          **{str(number): 24. for number in range(8, 17)},
+                          "17": 33., "18": 33.}
+        localized_marker_y = marker_y if en else marker_y + marker_offsets.get(line, 0.)
+        markers = [word for word in words if word.text == line and abs(word.bbox.left - marker_x) < 1.5
+                   and abs(word.bbox.top - localized_marker_y) < 1.7]
+        gutter = role == "line" and line in {"5", "10", "12", "13", "15", "16", "18"}
+        left = x0 + (12. if gutter else 0.)
+        ybottom = bottom
+        coverage = left
+        for seg_left, seg_right in sorted((sx, ex) for y, sx, ex in horizontal
+                                           if abs(y - ybottom) < .3 and ex >= left - .7 and sx <= x1 + .7):
+            if seg_left > coverage + .8:
+                break
+            coverage = max(coverage, seg_right)
+        has_divider = divider is None or any(
+            abs(x - divider) < .5 and y0 - .3 <= top and y1 + .5 >= bottom
+            for x, y0, y1 in vertical
+        )
+        if len(markers) != 1 or coverage < x1 - .7 or not has_divider:
+            raise ValueError(f"T2203 MB(S11)MJ line {line} role {role} geometry is missing")
+        description = row_text[line]
+        if role == "months":
+            description = ("Number of months entered on federal Schedule 11 line 32010" if line == "3" else
+                           "Number of months entered on federal Schedule 11 line 32020") if en else (
+                           "Nombre de mois inscrit à la ligne 32010 de l'annexe 11 fédérale" if line == "3" else
+                           "Nombre de mois inscrit à la ligne 32020 de l'annexe 11 fédérale")
+        elif line == "7" and role == "source":
+            description = ("Amount from line 8 of Form MB428MJ in Part 4" if en else
+                           "Montant de la ligne 8 du formulaire MB428MJ de la partie 4")
+        elif line == "7":
+            description = ("Line 7 taxable-income amount after the applicable branch" if en else
+                           "Montant du revenu imposable de la ligne 7 selon la règle applicable")
+        field_id = f"T2203:{edition_id}:mbs11mj:line:{line}:{role}:{occurrence}:{value_type}"
+        out.append({
+            "field_id": field_id, "identifier_kind": "line", "printed_identifier": line,
+            "section_id": "MB(S11)MJ", "occurrence": occurrence, "value_type": value_type,
+            "description": f"MB(S11)MJ line {line}: {description}.", "page_index": 60,
+            "bbox": [left + .5, top + .5, x1 - .5, bottom - .5],
+            "label_bbox": [markers[0].bbox.left, markers[0].bbox.top, markers[0].bbox.right, markers[0].bbox.bottom],
+            "coordinate_space": page.coordinate_space,
+            "extraction_method": "t2203-mbs11mj-page61-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+            "evidence": {"form_section": "Schedule MB(S11)MJ", "printed_line": line,
+                "worksheet_role": role, "localized_source_text": description,
+                "cell_x": [x0, x1], "cell_y": [top, bottom],
+                "decimal_divider_x": divider, "operator_excluded": gutter},
+        })
+    if len(out) != 21:
+        raise ValueError("T2203 MB(S11)MJ page 61 must yield 21 fields")
+    return out
 
 
 def extract_t2203_mbs11mj_page61_rules(
