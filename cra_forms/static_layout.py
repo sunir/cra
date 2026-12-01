@@ -5234,149 +5234,145 @@ def extract_t2203_mb428mj_adjustment_candidates(
     """Extract the remaining Manitoba Part 4 amount and percentage cells on page 56."""
     if language not in {"en", "fr"}:
         raise ValueError("T2203 MB428MJ adjustments require an official language")
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as doc:
-        if len(doc) <= 55:
-            raise ValueError("T2203 MB428MJ page 56 is missing")
-        page = doc[55]
-        text = " ".join(page.get_text("text").split())
-        words = page.get_text("words")
-        en = language == "en"
-        required = (
-            ("Manitoba unallocated tax on split income" if en else
-             "Impôt non-attribué du Manitoba sur le revenu fractionné"),
-            ("Manitoba non-refundable tax credits" if en else
-             "Crédits d'impôt non remboursables du Manitoba"),
-            ("Adjustments for residents of Manitoba" if en else
-             "Rajustements pour les résidents du Manitoba"),
-        )
-        if any(fragment.casefold() not in text.casefold() for fragment in required):
-            raise ValueError("T2203 MB428MJ adjustment source text is not verified")
+    en = language == "en"
+    from .pdf_geometry import read_pdf_geometry
 
-        # English and French retain the same horizontal cell layout; the French
-        # page shifts these rows down by six points. Rectangles are measured
-        # from the printed vector rules and exclude operator gutters.
-        dy = 6.0 if language == "fr" else 0.0
-        cells = [
-            ("10", 0, "decimal", 500.8, 282, 570.5, 294, 552, "line"),
-            ("11", 0, "decimal", 500.8, 294, 570.5, 306, 552, "line"),
-            ("12", 0, "decimal", 380.8, 318, 462.5, 330, 444, "line"),
-            ("13", 0, "decimal", 392.8, 342, 462.5, 354, 444, "line"),
-            ("14", 0, "decimal", 221.8, 366, 303.5, 378, 285, "source"),
-            ("14", 0, "decimal", 392.8, 366, 462.5, 378, 444, "line"),
-            ("15", 0, "decimal", 392.8, 378, 462.5, 390, 444, "line"),
-            ("16", 0, "decimal", 500.8, 390, 570.5, 402, 552, "line"),
-            ("17", 0, "decimal", 329.8, 414, 411.5, 426, 393, "source"),
-            ("17", 0, "decimal", 500.8, 414, 570.5, 426, 552, "line"),
-            ("18", 0, "decimal", 500.8, 426, 570.5, 438, 552, "line"),
-            ("19", 0, "percentage", 500.8, 438, 552.3, 450, None, "line"),
-            ("20", 0, "decimal", 500.8, 450, 570.5, 462, 552, "line"),
-            ("21", 0, "decimal", 215.8, 528, 297.5, 540, 279, "source"),
-            ("21", 0, "decimal", 392.8, 528, 462.5, 540, 444, "calculated"),
-            ("22", 0, "decimal", 392.8, 540, 462.5, 552, 444, "line"),
-            ("23", 0, "decimal", 392.8, 552, 462.5, 564, 444, "line"),
-            ("25", 0, "percentage", 130.8, 576, 246.3, 588, None, "line"),
-            ("26", 0, "percentage", 284.8, 588, 342.3, 600, None, "line"),
-            ("27", 0, "decimal", 392.8, 600, 462.5, 612, 444, "line"),
-            ("28", 0, "decimal", 500.8, 612, 570.5, 624, 552, "line"),
-        ]
-        label_text = {
-            "10": "Manitoba unallocated tax on split income (complete Form T1206)" if en else
-                  "Impôt du Manitoba sur le revenu fractionné attribué (remplissez le formulaire T1206)",
-            "11": "Line 9 plus line 10" if en else "Ligne 9 plus ligne 10",
-            "12": "Manitoba non-refundable tax credits from line D in the MB column in Part 3 of your Form T2203" if en else
-                  "Crédits d'impôt non remboursables du Manitoba selon la ligne D de la colonne MB de la partie 3 de votre formulaire T2203",
-            "13": "Manitoba dividend tax credit" if en else "Crédit d'impôt du Manitoba pour dividendes",
-            "14": "Manitoba minimum tax carryover: Amount from line 40427 of your return" if en else
-                  "Report d'impôt minimum du Manitoba : montant de la ligne 40427 de votre déclaration",
-            "15": "Add lines 12 to 14" if en else "Additionnez les lignes 12 à 14",
-            "16": "Line 11 minus line 15 (if negative, enter 0)" if en else
-                  "Ligne 11 moins ligne 15 (si négatif, inscrivez 0)",
-            "17": "Manitoba additional tax for minimum tax purposes: Form T691: line 1 minus line 2 of Part 7" if en else
-                  "Impôt additionnel du Manitoba relatif à l'impôt minimum : formulaire T691 : ligne 1 moins ligne 2 de la partie 7",
-            "18": "Line 16 plus line 17" if en else "Ligne 16 plus ligne 17",
-            "19": "Percentage of income allocated to MB in Part 1 of your Form T2203" if en else
-                  "Pourcentage du revenu alloué à MB de la partie 1 de votre formulaire T2203",
-            "20": "Line 18 multiplied by the percentage from line 19" if en else
-                  "Ligne 18 multipliée par le pourcentage de la ligne 19",
-            "21": "Total of amounts from lines 58315, 58316, 58325, 58326, 58330, and 58360 in the MB column in Part 3 of your Form T2203" if en else
-                  "Total des montants selon les lignes 58315, 58316, 58325, 58326, 58330 et 58360 de la colonne MB de la partie 3 de votre formulaire T2203",
-            "22": "Manitoba dividend tax credit from line 13 above" if en else
-                  "Crédit d'impôt du Manitoba pour dividendes selon la ligne 13 ci-dessus",
-            "23": "Line 21 plus line 22" if en else "Ligne 21 plus ligne 22",
-            "25": "Percentage from line 19" if en else "Pourcentage de la ligne 19",
-            "26": "Line 24 minus line 25" if en else "Ligne 24 moins ligne 25",
-            "27": "Line 23 multiplied by the percentage from line 26" if en else
-                  "Ligne 23 multipliée par le pourcentage de la ligne 26",
-            "28": "Adjusted Manitoba income tax: line 20 minus line 27 (if negative, enter 0)" if en else
-                  "Impôt sur le revenu du Manitoba rajusté : ligne 20 moins ligne 27 (si négatif, inscrivez 0)",
-        }
-        out = []
-        for number, occurrence, value_type, x0, top, x1, bottom, divider, role in cells:
-            row_dy = 24.0 if language == "fr" and int(number) >= 21 else dy
-            top += row_dy
-            bottom += row_dy
-            if language == "fr" and role == "source" and number in {"14", "17"}:
-                x0 -= 6.0
-                x1 -= 6.0
-                if divider is not None:
-                    divider -= 6.0
-            if language == "fr" and number == "25":
-                x0 += 12.0
-            anchor_x = (360.0 if number == "25" else
-                        468.0 if number in {"12", "13", "14", "21", "22", "23", "26"} else 576.0)
-            anchors = [w for w in words if w[4] == number and abs(w[0] - anchor_x) < 1.5
-                       and top - 3 <= (w[1] + w[3]) / 2 <= bottom + 3]
-            if len(anchors) != 1:
-                raise ValueError(f"T2203 MB428MJ line {number} anchor is not unique")
-            # Check the printed lower border for every field and the cents/%
-            # divider where CRA prints one.
-            has_bottom = any(
-                item[0] == "l" and abs(item[1].y - item[2].y) < .1
-                and abs(item[1].y - bottom) < .3
-                and min(item[1].x, item[2].x) <= x0 + .5
-                and max(item[1].x, item[2].x) >= x1 - .5
-                for drawing in page.get_drawings() for item in drawing["items"]
-            )
-            if not has_bottom:
-                # Multiple vector fragments can form a single lower border.
-                segments = sorted((min(i[1].x, i[2].x), max(i[1].x, i[2].x))
-                    for d in page.get_drawings() for i in d["items"] if i[0] == "l"
-                    and abs(i[1].y - i[2].y) < .1 and abs(i[1].y - bottom) < .3)
-                covered = x0
-                for left, right in segments:
-                    if right < covered - .4 or left > covered + .8:
-                        continue
-                    covered = max(covered, right)
-                has_bottom = covered >= x1 - .6
-            if not has_bottom:
-                raise ValueError(f"T2203 MB428MJ line {number} bottom rule is missing")
-            if divider is not None and not any(
-                item[0] == "l" and abs(item[1].x - item[2].x) < .1
-                and abs(item[1].x - divider) < .4
-                and min(item[1].y, item[2].y) <= top + .3
-                and max(item[1].y, item[2].y) >= bottom - .3
-                for drawing in page.get_drawings() for item in drawing["items"]
-            ):
-                raise ValueError(f"T2203 MB428MJ line {number} value divider is missing")
-            field_id = f"T2203:{edition_id}:mb428mj:adjustment:line:{number}:{role}:{occurrence}:{value_type}"
-            out.append({
-                "field_id": field_id, "identifier_kind": "worksheet_step" if role in {"source", "calculated"} else "line",
-                "printed_identifier": number, "section_id": "MB428MJ-adjustments",
-                "occurrence": occurrence, "value_type": value_type,
-                "description": f"MB428MJ line {number}: {label_text[number]}.",
-                "page_index": 55, "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
-                "label_bbox": list(map(float, anchors[0][:4])),
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": "t2203-mb428mj-adjustments-page56-v1",
-                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                "evidence": {"form_section": "MB428MJ Part 4", "printed_line": number,
-                    "localized_source_text": label_text[number], "cell_rule_y": bottom,
-                    "cell_x": [x0, x1], "decimal_divider_x": divider,
-                    "worksheet_role": role, "localized_heading": required[2]},
-            })
-        if len(out) != 21:
-            raise ValueError("T2203 MB428MJ adjustment extraction did not produce all 21 cells")
-        return out
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(55,))
+    if not pages:
+        raise ValueError("T2203 MB428MJ page 56 is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right,
+              word.bbox.bottom, word.text) for word in page.of_kind("word")]
+    required = (
+        ("Manitoba unallocated tax on split income" if en else
+         "Impôt non-attribué du Manitoba sur le revenu fractionné"),
+        ("Manitoba non-refundable tax credits" if en else
+         "Crédits d'impôt non remboursables du Manitoba"),
+        ("Adjustments for residents of Manitoba" if en else
+         "Rajustements pour les résidents du Manitoba"),
+    )
+    source_tokens = set(re.findall(r"[^\W_]+", text.casefold()))
+    if any(not set(re.findall(r"[^\W_]+", fragment.casefold())) <= source_tokens
+           for fragment in required):
+        raise ValueError("T2203 MB428MJ adjustment source text is not verified")
+
+    # English and French retain the same horizontal cell layout; the French
+    # page shifts these rows down by six points. Rectangles are measured
+    # from the printed vector rules and exclude operator gutters.
+    dy = 6.0 if language == "fr" else 0.0
+    cells = [
+        ("10", 0, "decimal", 500.8, 282, 570.5, 294, 552, "line"),
+        ("11", 0, "decimal", 500.8, 294, 570.5, 306, 552, "line"),
+        ("12", 0, "decimal", 380.8, 318, 462.5, 330, 444, "line"),
+        ("13", 0, "decimal", 392.8, 342, 462.5, 354, 444, "line"),
+        ("14", 0, "decimal", 221.8, 366, 303.5, 378, 285, "source"),
+        ("14", 0, "decimal", 392.8, 366, 462.5, 378, 444, "line"),
+        ("15", 0, "decimal", 392.8, 378, 462.5, 390, 444, "line"),
+        ("16", 0, "decimal", 500.8, 390, 570.5, 402, 552, "line"),
+        ("17", 0, "decimal", 329.8, 414, 411.5, 426, 393, "source"),
+        ("17", 0, "decimal", 500.8, 414, 570.5, 426, 552, "line"),
+        ("18", 0, "decimal", 500.8, 426, 570.5, 438, 552, "line"),
+        ("19", 0, "percentage", 500.8, 438, 552.3, 450, None, "line"),
+        ("20", 0, "decimal", 500.8, 450, 570.5, 462, 552, "line"),
+        ("21", 0, "decimal", 215.8, 528, 297.5, 540, 279, "source"),
+        ("21", 0, "decimal", 392.8, 528, 462.5, 540, 444, "calculated"),
+        ("22", 0, "decimal", 392.8, 540, 462.5, 552, 444, "line"),
+        ("23", 0, "decimal", 392.8, 552, 462.5, 564, 444, "line"),
+        ("25", 0, "percentage", 130.8, 576, 246.3, 588, None, "line"),
+        ("26", 0, "percentage", 284.8, 588, 342.3, 600, None, "line"),
+        ("27", 0, "decimal", 392.8, 600, 462.5, 612, 444, "line"),
+        ("28", 0, "decimal", 500.8, 612, 570.5, 624, 552, "line"),
+    ]
+    label_text = {
+        "10": "Manitoba unallocated tax on split income (complete Form T1206)" if en else
+              "Impôt du Manitoba sur le revenu fractionné attribué (remplissez le formulaire T1206)",
+        "11": "Line 9 plus line 10" if en else "Ligne 9 plus ligne 10",
+        "12": "Manitoba non-refundable tax credits from line D in the MB column in Part 3 of your Form T2203" if en else
+              "Crédits d'impôt non remboursables du Manitoba selon la ligne D de la colonne MB de la partie 3 de votre formulaire T2203",
+        "13": "Manitoba dividend tax credit" if en else "Crédit d'impôt du Manitoba pour dividendes",
+        "14": "Manitoba minimum tax carryover: Amount from line 40427 of your return" if en else
+              "Report d'impôt minimum du Manitoba : montant de la ligne 40427 de votre déclaration",
+        "15": "Add lines 12 to 14" if en else "Additionnez les lignes 12 à 14",
+        "16": "Line 11 minus line 15 (if negative, enter 0)" if en else
+              "Ligne 11 moins ligne 15 (si négatif, inscrivez 0)",
+        "17": "Manitoba additional tax for minimum tax purposes: Form T691: line 1 minus line 2 of Part 7" if en else
+              "Impôt additionnel du Manitoba relatif à l'impôt minimum : formulaire T691 : ligne 1 moins ligne 2 de la partie 7",
+        "18": "Line 16 plus line 17" if en else "Ligne 16 plus ligne 17",
+        "19": "Percentage of income allocated to MB in Part 1 of your Form T2203" if en else
+              "Pourcentage du revenu alloué à MB de la partie 1 de votre formulaire T2203",
+        "20": "Line 18 multiplied by the percentage from line 19" if en else
+              "Ligne 18 multipliée par le pourcentage de la ligne 19",
+        "21": "Total of amounts from lines 58315, 58316, 58325, 58326, 58330, and 58360 in the MB column in Part 3 of your Form T2203" if en else
+              "Total des montants selon les lignes 58315, 58316, 58325, 58326, 58330 et 58360 de la colonne MB de la partie 3 de votre formulaire T2203",
+        "22": "Manitoba dividend tax credit from line 13 above" if en else
+              "Crédit d'impôt du Manitoba pour dividendes selon la ligne 13 ci-dessus",
+        "23": "Line 21 plus line 22" if en else "Ligne 21 plus ligne 22",
+        "25": "Percentage from line 19" if en else "Pourcentage de la ligne 19",
+        "26": "Line 24 minus line 25" if en else "Ligne 24 moins ligne 25",
+        "27": "Line 23 multiplied by the percentage from line 26" if en else
+              "Ligne 23 multipliée par le pourcentage de la ligne 26",
+        "28": "Adjusted Manitoba income tax: line 20 minus line 27 (if negative, enter 0)" if en else
+              "Impôt sur le revenu du Manitoba rajusté : ligne 20 moins ligne 27 (si négatif, inscrivez 0)",
+    }
+    out = []
+    for number, occurrence, value_type, x0, top, x1, bottom, divider, role in cells:
+        row_dy = 24.0 if language == "fr" and int(number) >= 21 else dy
+        top += row_dy
+        bottom += row_dy
+        if language == "fr" and role == "source" and number in {"14", "17"}:
+            x0 -= 6.0
+            x1 -= 6.0
+            if divider is not None:
+                divider -= 6.0
+        if language == "fr" and number == "25":
+            x0 += 12.0
+        anchor_x = (360.0 if number == "25" else
+                    468.0 if number in {"12", "13", "14", "21", "22", "23", "26"} else 576.0)
+        anchors = [w for w in words if w[4] == number and abs(w[0] - anchor_x) < 1.5
+                   and top - 3 <= (w[1] + w[3]) / 2 <= bottom + 3]
+        if len(anchors) != 1:
+            raise ValueError(f"T2203 MB428MJ line {number} anchor is not unique")
+        # Check the printed lower border for every field and the cents/%
+        # divider where CRA prints one.
+        horizontal, vertical = page.axis_aligned_segments()
+        has_bottom = any(abs(y - bottom) < .3 and left <= x0 + .5 and right >= x1 - .5
+                         for y, left, right in horizontal)
+        if not has_bottom:
+            # Multiple vector fragments can form a single lower border.
+            segments = sorted((left, right) for y, left, right in horizontal
+                              if abs(y - bottom) < .3)
+            covered = x0
+            for left, right in segments:
+                if right < covered - .4 or left > covered + .8:
+                    continue
+                covered = max(covered, right)
+            has_bottom = covered >= x1 - .6
+        if not has_bottom:
+            raise ValueError(f"T2203 MB428MJ line {number} bottom rule is missing")
+        if divider is not None and not any(abs(x - divider) < .4
+                                          and y0 <= top + .3 and y1 >= bottom - .3
+                                          for x, y0, y1 in vertical):
+            raise ValueError(f"T2203 MB428MJ line {number} value divider is missing")
+        field_id = f"T2203:{edition_id}:mb428mj:adjustment:line:{number}:{role}:{occurrence}:{value_type}"
+        out.append({
+            "field_id": field_id, "identifier_kind": "worksheet_step" if role in {"source", "calculated"} else "line",
+            "printed_identifier": number, "section_id": "MB428MJ-adjustments",
+            "occurrence": occurrence, "value_type": value_type,
+            "description": f"MB428MJ line {number}: {label_text[number]}.",
+            "page_index": 55, "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
+            "label_bbox": list(map(float, anchors[0][:4])),
+            "coordinate_space": page.coordinate_space,
+            "extraction_method": "t2203-mb428mj-adjustments-page56-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+            "evidence": {"form_section": "MB428MJ Part 4", "printed_line": number,
+                "localized_source_text": label_text[number], "cell_rule_y": bottom,
+                "cell_x": [x0, x1], "decimal_divider_x": divider,
+                "worksheet_role": role, "localized_heading": required[2]},
+        })
+    if len(out) != 21:
+        raise ValueError("T2203 MB428MJ adjustment extraction did not produce all 21 cells")
+    return out
 
 
 def extract_t2203_mb428mj_adjustment_rules(

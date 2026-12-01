@@ -1,0 +1,33 @@
+{
+  "experiment": "[P6] Replace PyMuPDF page reads in the T2203 MB428MJ page-56 adjustment extractor with the backend-neutral PageGeometry model",
+  "hypothesis": "PageGeometry axis-aligned segments preserve the Manitoba adjustment cells, including borders assembled from fragments, and their cents dividers.",
+  "source_pdf": "data/sources/t1-t2203/t2203-25{e,f}.pdf",
+  "page_index": 55,
+  "backend": "PdfPlumberBackend via read_pdf_geometry",
+  "results": {
+    "english": {
+      "fields": 21,
+      "field_ids_exact": true,
+      "descriptions_exact": true,
+      "cell_bboxes_exact": true,
+      "maximum_label_bbox_drift_points": 0.151084,
+      "bilingual_roundtrip_test": "passed"
+    },
+    "french": {
+      "fields": 21,
+      "field_ids_exact": true,
+      "descriptions_exact": true,
+      "cell_bboxes_exact": true,
+      "maximum_label_bbox_drift_points": 0.151084,
+      "bilingual_roundtrip_test": "passed"
+    },
+    "focused_tests": "2 passed, 327 deselected"
+  },
+  "method": "Compared output with the committed PyMuPDF implementation from HEAD and ran bilingual ingest, fill, and readback tests. Border fragments are merged from PageGeometry horizontal segments; vertical value dividers use the model's axis-aligned segments.",
+  "tradeoffs": [
+    "The coordinate-space identifier is now backend-neutral (`page_top_left_points`).",
+    "Source text is validated by localized token coverage rather than exact phrase order.",
+    "Maximum label bbox drift is 0.152 points; writable cell bboxes are exact."
+  ],
+  "remaining_license_status": "PyMuPDF remains used by other static_layout extractors and remains in the dependency lock; this experiment does not establish project-wide Apache-2.0 compatibility."
+}
