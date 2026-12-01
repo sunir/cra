@@ -955,9 +955,12 @@ def extract_t2203_nl428_disability_transfer_rules(
 
 def extract_t2203_nl428_medical_candidates(
     pdf_bytes: bytes, edition_id: str, language: str, *, jurisdiction: str = "NL",
+    backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
-    """Use PDFPlumber for multi-jurisdiction medical worksheet cells."""
-    return _extract_t2203_nl428_medical_pdfplumber(pdf_bytes, edition_id, language, jurisdiction=jurisdiction)
+    """Extract multi-jurisdiction medical worksheet cells through intrinsic geometry."""
+    return _extract_t2203_nl428_medical_pdfplumber(
+        pdf_bytes, edition_id, language, jurisdiction=jurisdiction, backend=backend,
+    )
 
 
 

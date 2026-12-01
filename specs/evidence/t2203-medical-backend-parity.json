@@ -1,0 +1,21 @@
+{
+  "experiment": "[P6] Medical worksheet extraction uses intrinsic geometry across supported jurisdictions",
+  "inputs": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "backends": ["pdfplumber", "pdfium"],
+  "coverage": {
+    "jurisdictions": ["NL", "PE", "NS", "NB", "ON", "MB", "BC"],
+    "languages": ["en", "fr"],
+    "layout_variants": 14,
+    "fields_per_layout": {"Ontario": 10, "others": 13}
+  },
+  "result": {
+    "field_ids_descriptions_types_equal": true,
+    "writable_bbox_max_delta_points": 0,
+    "label_bbox_max_delta_points": 1.863029493,
+    "focused_parity_rules_and_roundtrip_tests": "7 passed"
+  },
+  "tradeoff": "Writable boxes are identical. Label glyph bounds differ by at most 1.864 pt."
+}
