@@ -1,0 +1,16 @@
+{
+  "experiment": "[P6] Context-scoped backend selection for intrinsic PDF geometry",
+  "hypothesis": "Form extractors that read the intrinsic geometry model can run on an alternate backend chosen by the pipeline context, with explicit per-call overrides and context cleanup behaving predictably.",
+  "result": {
+    "geometry_tests": "13 passed",
+    "migrated_extractor_families_checked": 15,
+    "languages_checked": ["en", "fr"],
+    "field_id_and_description_parity": "passed",
+    "writable_bbox_tolerance_points": 0.001,
+    "label_bbox_tolerance_points": 2.1,
+    "explicit_backend_precedence": "passed",
+    "context_restoration": "passed"
+  },
+  "tradeoff": "None for tested migrated T2203 mappings. This selector only affects extractors already using read_pdf_geometry; the remaining PDFPlumber-bound extractors have not yet been migrated to the intrinsic model.",
+  "test_command": "uv run pytest -q tests/test_pdf_geometry.py"
+}

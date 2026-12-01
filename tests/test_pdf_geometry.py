@@ -2,8 +2,9 @@ from pathlib import Path
 
 from reportlab.pdfgen import canvas
 
-from cra_forms.pdf_geometry import PdfPlumberBackend, PdfiumBackend, Rect, read_pdf_geometry
-from cra_forms import pdf_geometry
+from cra_forms.pdf_geometry import (
+    PdfPlumberBackend, PdfiumBackend, Rect, read_pdf_geometry, use_pdf_backend,
+)
 from cra_forms.static_layout import (
     extract_t2203_mb428mj_page62_candidates,
     extract_t2203_mb428mj_page63_candidates,
@@ -79,6 +80,32 @@ def test_backend_is_pluggable_and_pdf_input_is_checked():
         raise AssertionError("invalid input accepted")
 
 
+def test_backend_context_is_scoped_and_explicit_backend_wins():
+    class RecordingBackend:
+        name = "recording"
+        version = "1"
+
+        def __init__(self):
+            self.calls = 0
+
+        def read(self, pdf_bytes, page_indices=None):
+            self.calls += 1
+            return ()
+
+    selected = RecordingBackend()
+    explicit = RecordingBackend()
+    with use_pdf_backend(selected):
+        assert read_pdf_geometry(b"%PDF-test") == ()
+        assert selected.calls == 1
+        assert read_pdf_geometry(b"%PDF-test", explicit) == ()
+        assert explicit.calls == 1
+        assert selected.calls == 1
+
+    (page,) = read_pdf_geometry(_pdf())
+    assert page.coordinate_space == "page_top_left_points"
+    assert selected.calls == explicit.calls == 1
+
+
 def test_pdfium_adapter_maps_same_page_contract():
     (page,) = read_pdf_geometry(_pdf(), PdfiumBackend())
 
@@ -92,7 +119,7 @@ def test_pdfium_adapter_maps_same_page_contract():
     assert page.of_kind("glyph")[0].bbox.top < 50
 
 
-def test_pdfium_preserves_recent_t2203_field_maps(monkeypatch):
+def test_pdfium_preserves_recent_t2203_field_maps():
     """PDFium and pdfplumber should agree on IDs and writable boxes for migrated pages."""
     data_dir = Path(__file__).parents[1] / "data/sources/t1-t2203"
     extractors = (
@@ -112,7 +139,6 @@ def test_pdfium_preserves_recent_t2203_field_maps(monkeypatch):
         extract_t2203_pe428_low_income_candidates,
         extract_t2203_western_additional_inputs,
     )
-    previous_reader = pdf_geometry.read_pdf_geometry
     pdfium_backend = PdfiumBackend()
     for language, filename in (("en", "t2203-25e.pdf"), ("fr", "t2203-25f.pdf")):
         pdf_bytes = (data_dir / filename).read_bytes()
@@ -120,14 +146,7 @@ def test_pdfium_preserves_recent_t2203_field_maps(monkeypatch):
             baseline = extractor(pdf_bytes, "T2203-2025-printed", language)
             if isinstance(baseline, tuple):
                 baseline = baseline[0]
-            with monkeypatch.context() as patcher:
-                patcher.setattr(
-                    pdf_geometry,
-                    "read_pdf_geometry",
-                    lambda data, backend=None, *, page_indices=None: previous_reader(
-                        data, backend=backend or pdfium_backend, page_indices=page_indices,
-                    ),
-                )
+            with use_pdf_backend(pdfium_backend):
                 alternate = extractor(pdf_bytes, "T2203-2025-printed", language)
             if isinstance(alternate, tuple):
                 alternate = alternate[0]
@@ -163,23 +182,15 @@ def test_t2203_part1_pdfium_matches_pdfplumber_intrinsic_model():
             ) <= 2.0
 
 
-def test_t2203_month_count_pdfium_preserves_fields_and_rules(monkeypatch):
+def test_t2203_month_count_pdfium_preserves_fields_and_rules():
     data_dir = Path(__file__).parents[1] / "data/sources/t1-t2203"
-    previous_reader = pdf_geometry.read_pdf_geometry
     pdfium_backend = PdfiumBackend()
     for language, filename in (("en", "t2203-25e.pdf"), ("fr", "t2203-25f.pdf")):
         pdf_bytes = (data_dir / filename).read_bytes()
         baseline = extract_t2203_month_count_candidate(
             pdf_bytes, "T2203-2025-printed", language,
         )
-        with monkeypatch.context() as patcher:
-            patcher.setattr(
-                pdf_geometry,
-                "read_pdf_geometry",
-                lambda data, backend=None, *, page_indices=None: previous_reader(
-                    data, backend=backend or pdfium_backend, page_indices=page_indices,
-                ),
-            )
+        with use_pdf_backend(pdfium_backend):
             alternate = extract_t2203_month_count_candidate(
                 pdf_bytes, "T2203-2025-printed", language,
             )
@@ -205,23 +216,15 @@ def test_t2203_month_count_pdfium_preserves_fields_and_rules(monkeypatch):
         ]
 
 
-def test_t2203_territorial_child_count_pdfium_preserves_fields_and_rules(monkeypatch):
+def test_t2203_territorial_child_count_pdfium_preserves_fields_and_rules():
     data_dir = Path(__file__).parents[1] / "data/sources/t1-t2203"
-    previous_reader = pdf_geometry.read_pdf_geometry
     pdfium_backend = PdfiumBackend()
     for language, filename in (("en", "t2203-25e.pdf"), ("fr", "t2203-25f.pdf")):
         pdf_bytes = (data_dir / filename).read_bytes()
         baseline = extract_t2203_territorial_child_count_candidate(
             pdf_bytes, "T2203-2025-printed", language,
         )
-        with monkeypatch.context() as patcher:
-            patcher.setattr(
-                pdf_geometry,
-                "read_pdf_geometry",
-                lambda data, backend=None, *, page_indices=None: previous_reader(
-                    data, backend=backend or pdfium_backend, page_indices=page_indices,
-                ),
-            )
+        with use_pdf_backend(pdfium_backend):
             alternate = extract_t2203_territorial_child_count_candidate(
                 pdf_bytes, "T2203-2025-printed", language,
             )
@@ -243,23 +246,15 @@ def test_t2203_territorial_child_count_pdfium_preserves_fields_and_rules(monkeyp
         assert alternate[1][0]["output_field_ids"] == baseline[1][0]["output_field_ids"]
 
 
-def test_t2203_territorial_dependant_income_pdfium_preserves_field_box(monkeypatch):
+def test_t2203_territorial_dependant_income_pdfium_preserves_field_box():
     data_dir = Path(__file__).parents[1] / "data/sources/t1-t2203"
-    previous_reader = pdf_geometry.read_pdf_geometry
     pdfium_backend = PdfiumBackend()
     for language, filename in (("en", "t2203-25e.pdf"), ("fr", "t2203-25f.pdf")):
         pdf_bytes = (data_dir / filename).read_bytes()
         baseline = extract_t2203_territorial_dependant_income_candidate(
             pdf_bytes, "T2203-2025-printed", language,
         )
-        with monkeypatch.context() as patcher:
-            patcher.setattr(
-                pdf_geometry,
-                "read_pdf_geometry",
-                lambda data, backend=None, *, page_indices=None: previous_reader(
-                    data, backend=backend or pdfium_backend, page_indices=page_indices,
-                ),
-            )
+        with use_pdf_backend(pdfium_backend):
             alternate = extract_t2203_territorial_dependant_income_candidate(
                 pdf_bytes, "T2203-2025-printed", language,
             )
@@ -270,23 +265,15 @@ def test_t2203_territorial_dependant_income_pdfium_preserves_field_box(monkeypat
         assert alternate[0]["description"] == baseline[0]["description"]
 
 
-def test_t2203_final_credit_totals_pdfium_preserves_field_boxes(monkeypatch):
+def test_t2203_final_credit_totals_pdfium_preserves_field_boxes():
     data_dir = Path(__file__).parents[1] / "data/sources/t1-t2203"
-    previous_reader = pdf_geometry.read_pdf_geometry
     pdfium_backend = PdfiumBackend()
     for language, filename in (("en", "t2203-25e.pdf"), ("fr", "t2203-25f.pdf")):
         pdf_bytes = (data_dir / filename).read_bytes()
         baseline = extract_t2203_final_credit_totals(
             pdf_bytes, "T2203-2025-printed", language,
         )
-        with monkeypatch.context() as patcher:
-            patcher.setattr(
-                pdf_geometry,
-                "read_pdf_geometry",
-                lambda data, backend=None, *, page_indices=None: previous_reader(
-                    data, backend=backend or pdfium_backend, page_indices=page_indices,
-                ),
-            )
+        with use_pdf_backend(pdfium_backend):
             alternate = extract_t2203_final_credit_totals(
                 pdf_bytes, "T2203-2025-printed", language,
             )
@@ -301,23 +288,15 @@ def test_t2203_final_credit_totals_pdfium_preserves_field_boxes(monkeypatch):
         ]
 
 
-def test_t2203_pes2mj_pdfium_preserves_twelve_field_boxes(monkeypatch):
+def test_t2203_pes2mj_pdfium_preserves_twelve_field_boxes():
     data_dir = Path(__file__).parents[1] / "data/sources/t1-t2203"
-    previous_reader = pdf_geometry.read_pdf_geometry
     pdfium_backend = PdfiumBackend()
     for language, filename in (("en", "t2203-25e.pdf"), ("fr", "t2203-25f.pdf")):
         pdf_bytes = (data_dir / filename).read_bytes()
         baseline = extract_t2203_pes2mj_candidates(
             pdf_bytes, "T2203-2025-printed", language,
         )
-        with monkeypatch.context() as patcher:
-            patcher.setattr(
-                pdf_geometry,
-                "read_pdf_geometry",
-                lambda data, backend=None, *, page_indices=None: previous_reader(
-                    data, backend=backend or pdfium_backend, page_indices=page_indices,
-                ),
-            )
+        with use_pdf_backend(pdfium_backend):
             alternate = extract_t2203_pes2mj_candidates(
                 pdf_bytes, "T2203-2025-printed", language,
             )
@@ -332,23 +311,15 @@ def test_t2203_pes2mj_pdfium_preserves_twelve_field_boxes(monkeypatch):
         ]
 
 
-def test_t2203_pes11mj_pdfium_preserves_twelve_field_boxes(monkeypatch):
+def test_t2203_pes11mj_pdfium_preserves_twelve_field_boxes():
     data_dir = Path(__file__).parents[1] / "data/sources/t1-t2203"
-    previous_reader = pdf_geometry.read_pdf_geometry
     pdfium_backend = PdfiumBackend()
     for language, filename in (("en", "t2203-25e.pdf"), ("fr", "t2203-25f.pdf")):
         pdf_bytes = (data_dir / filename).read_bytes()
         baseline = extract_t2203_pes11mj_candidates(
             pdf_bytes, "T2203-2025-printed", language,
         )
-        with monkeypatch.context() as patcher:
-            patcher.setattr(
-                pdf_geometry,
-                "read_pdf_geometry",
-                lambda data, backend=None, *, page_indices=None: previous_reader(
-                    data, backend=backend or pdfium_backend, page_indices=page_indices,
-                ),
-            )
+        with use_pdf_backend(pdfium_backend):
             alternate = extract_t2203_pes11mj_candidates(
                 pdf_bytes, "T2203-2025-printed", language,
             )
@@ -363,23 +334,15 @@ def test_t2203_pes11mj_pdfium_preserves_twelve_field_boxes(monkeypatch):
         ]
 
 
-def test_t2203_part3_exception_pdfium_preserves_five_writable_boxes(monkeypatch):
+def test_t2203_part3_exception_pdfium_preserves_five_writable_boxes():
     data_dir = Path(__file__).parents[1] / "data/sources/t1-t2203"
-    previous_reader = pdf_geometry.read_pdf_geometry
     pdfium_backend = PdfiumBackend()
     for language, filename in (("en", "t2203-25e.pdf"), ("fr", "t2203-25f.pdf")):
         pdf_bytes = (data_dir / filename).read_bytes()
         baseline = extract_t2203_part3_exception_candidates(
             pdf_bytes, "T2203-2025-printed", language,
         )
-        with monkeypatch.context() as patcher:
-            patcher.setattr(
-                pdf_geometry,
-                "read_pdf_geometry",
-                lambda data, backend=None, *, page_indices=None: previous_reader(
-                    data, backend=backend or pdfium_backend, page_indices=page_indices,
-                ),
-            )
+        with use_pdf_backend(pdfium_backend):
             alternate = extract_t2203_part3_exception_candidates(
                 pdf_bytes, "T2203-2025-printed", language,
             )

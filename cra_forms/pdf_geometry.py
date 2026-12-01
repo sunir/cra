@@ -8,9 +8,11 @@ metadata so extraction changes can be audited without leaking library objects.
 
 from __future__ import annotations
 
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass
 from io import BytesIO
-from typing import Any, Iterable, Protocol
+from typing import Any, Iterable, Iterator, Protocol
 
 
 @dataclass(frozen=True, slots=True)
@@ -127,6 +129,11 @@ class PdfGeometryBackend(Protocol):
     version: str
 
     def read(self, pdf_bytes: bytes, page_indices: Iterable[int] | None = None) -> tuple[PageGeometry, ...]: ...
+
+
+_active_backend: ContextVar[PdfGeometryBackend | None] = ContextVar(
+    "cra_pdf_geometry_backend", default=None,
+)
 
 
 def _freeze(value: Any) -> Any:
@@ -377,7 +384,26 @@ def read_pdf_geometry(
     *,
     page_indices: Iterable[int] | None = None,
 ) -> tuple[PageGeometry, ...]:
-    """Read PDF pages into the intrinsic geometry model using a replaceable backend."""
+    """Read PDF pages into the intrinsic model using an explicit or selected backend."""
     if not isinstance(pdf_bytes, bytes) or not pdf_bytes.startswith(b"%PDF-"):
         raise ValueError("pdf_bytes must contain a PDF document")
-    return (backend or PdfPlumberBackend()).read(pdf_bytes, page_indices)
+    selected_backend = backend or _active_backend.get() or PdfPlumberBackend()
+    return selected_backend.read(pdf_bytes, page_indices)
+
+
+@contextmanager
+def use_pdf_backend(backend: PdfGeometryBackend) -> Iterator[None]:
+    """Select a geometry backend for extractors in this context.
+
+    This lets form extractors stay backend-neutral: they call
+    :func:`read_pdf_geometry` without carrying a library-specific argument.
+    The selection is isolated to the current thread or async context and is
+    restored after the block, including on exceptions.
+    """
+    if not callable(getattr(backend, "read", None)):
+        raise TypeError("backend must provide a read(pdf_bytes, page_indices) method")
+    token = _active_backend.set(backend)
+    try:
+        yield
+    finally:
+        _active_backend.reset(token)
