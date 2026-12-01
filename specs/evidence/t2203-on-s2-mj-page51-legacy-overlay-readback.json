@@ -1,0 +1,19 @@
+{
+  "experiment": "[P6] Does the T2203 page 51 fill/readback failure come from the intrinsic geometry migration?",
+  "date": "2026-12-01",
+  "form": "T2203-2025-printed",
+  "page_index": 50,
+  "measurement": {
+    "migrated_extractor": {
+      "english": {"fields": 11, "readback_failures": 2, "failed_lines": ["2", "3"]},
+      "french": {"fields": 11, "readback_failures": 2, "failed_lines": ["2", "3"]}
+    },
+    "committed_pymupdf_extractor": {
+      "english": {"fields": 11, "readback_failures": 2, "failed_lines": ["2", "3"]}
+    }
+  },
+  "method": "Ran focused English/French round-trip tests with the working extractor, then invoked the committed PyMuPDF extractor from HEAD for English, normalized its coordinate-space label to the current schema, ingested and reviewed those candidates, and used the same static fill/readback runtime.",
+  "result": "The observed English line 2 and line 3 readback failures reproduce with the committed extractor, so the migration did not introduce this failure. The migrated extractor also fails on these same fields in French; the legacy French comparison was not run.",
+  "decision": "Keep the migration uncommitted until the inherited fill/readback defect is understood or explicitly isolated without weakening exact readback validation.",
+  "scope_limit": "This experiment isolates the page 51 extractor/runtime combination; it does not establish full-form fill quality or migration completion."
+}
