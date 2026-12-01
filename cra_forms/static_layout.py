@@ -5758,134 +5758,121 @@ def extract_t2203_mb428amj_dependent_children_candidates(
         "year": (360.0, 396.0), "month": (396.0, 432.0),
         "day": (432.0, 468.0), "sin": (468.0, 582.0),
     }
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as doc:
-        if len(doc) <= 58:
-            raise ValueError("T2203 dependent-child page 59 is missing")
-        page = doc[58]
-        normalized_text = " ".join(page.get_text("text").split())
-        if localized["title"][0] not in normalized_text:
-            raise ValueError("T2203 dependent-child localized title does not match")
-        for key, value in localized.items():
-            if key == "title":
-                continue
-            phrase, _ = value
-            if phrase.casefold() not in normalized_text.casefold():
-                raise ValueError(f"T2203 dependent-child {key} header is missing")
+    from .pdf_geometry import read_pdf_geometry
 
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "l":
-                    start, end = item[1:3]
-                    if abs(start.y - end.y) < .1:
-                        horizontal.append((float(start.y), min(float(start.x), float(end.x)),
-                                           max(float(start.x), float(end.x))))
-                    elif abs(start.x - end.x) < .1:
-                        vertical.append((float(start.x), min(float(start.y), float(end.y)),
-                                         max(float(start.y), float(end.y))))
-                elif item[0] == "re":
-                    rect = item[1]
-                    horizontal.extend(((float(rect.y0), float(rect.x0), float(rect.x1)),
-                                       (float(rect.y1), float(rect.x0), float(rect.x1))))
-                    vertical.extend(((float(rect.x0), float(rect.y0), float(rect.y1)),
-                                     (float(rect.x1), float(rect.y0), float(rect.y1))))
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(58,))
+    if not pages:
+        raise ValueError("T2203 dependent-child page 59 is missing")
+    page = pages[0]
+    normalized_text = " ".join(page.text.split())
+    text_tokens = set(re.findall(r"[^\W_]+", normalized_text.casefold()))
+    if not set(re.findall(r"[^\W_]+", localized["title"].casefold())) <= text_tokens:
+        raise ValueError("T2203 dependent-child localized title does not match")
+    for key, value in localized.items():
+        if key == "title":
+            continue
+        phrase, _ = value
+        if not set(re.findall(r"[^\W_]+", phrase.casefold())) <= text_tokens:
+            raise ValueError(f"T2203 dependent-child {key} header is missing")
 
-        def horizontal_covers(y_value: float, x0: float, x1: float) -> bool:
-            spans = sorted((left, right) for y, left, right in horizontal
-                           if abs(y - y_value) < .3 and right >= x0 - .5 and left <= x1 + .5)
-            covered = x0
-            for left, right in spans:
-                if left > covered + .8:
-                    break
-                covered = max(covered, right)
-            return covered >= x1 - .8
+    horizontal, vertical = page.axis_aligned_segments()
 
-        def vertical_covers(x_value: float, y0: float, y1: float) -> bool:
-            spans = sorted((top, bottom) for x, top, bottom in vertical
-                           if abs(x - x_value) < .3 and bottom >= y0 - .5 and top <= y1 + .5)
-            covered = y0
-            for top, bottom in spans:
-                if top > covered + .8:
-                    break
-                covered = max(covered, bottom)
-            return covered >= y1 - .8
+    def horizontal_covers(y_value: float, x0: float, x1: float) -> bool:
+        spans = sorted((left, right) for y, left, right in horizontal
+                       if abs(y - y_value) < .3 and right >= x0 - .5 and left <= x1 + .5)
+        covered = x0
+        for left, right in spans:
+            if left > covered + .8:
+                break
+            covered = max(covered, right)
+        return covered >= x1 - .8
 
-        words = page.get_text("words")
-        anchor_boxes: dict[str, tuple[float, float, float, float]] = {}
-        for key, value in localized.items():
-            if key == "title":
-                continue
-            _, anchor = value
-            column_x0, column_x1 = columns[key]
-            matches = [word for word in words
-                       if anchor.casefold() in word[4].casefold()
-                       and word[1] >= 300
-                       and column_x0 - 1 <= (word[0] + word[2]) / 2 <= column_x1 + 1]
-            if len(matches) != 1:
-                raise ValueError(f"T2203 dependent-child {key} header anchor is not unique")
-            word = matches[0]
-            anchor_boxes[key] = tuple(float(value) for value in word[:4])
+    def vertical_covers(x_value: float, y0: float, y1: float) -> bool:
+        spans = sorted((top, bottom) for x, top, bottom in vertical
+                       if abs(x - x_value) < .3 and bottom >= y0 - .5 and top <= y1 + .5)
+        covered = y0
+        for top, bottom in spans:
+            if top > covered + .8:
+                break
+            covered = max(covered, bottom)
+        return covered >= y1 - .8
 
-        # The lower edge of the header is identified by its last localized
-        # heading word, then checked against six continuous row boundaries.
-        header_bottom = max(box[3] for box in anchor_boxes.values())
-        all_edges = sorted({round(y, 2) for y, _, _ in horizontal
-                            if header_bottom - .2 <= y <= header_bottom + 90
-                            and horizontal_covers(y, 30.0, 582.0)})
-        all_edges = [y for y in all_edges if y >= header_bottom - .2]
-        edge_runs = [all_edges[index:index + 6] for index in range(max(0, len(all_edges) - 5))
-                     if all(11.5 <= all_edges[index + offset + 1] - all_edges[index + offset] <= 12.5
-                            for offset in range(5))]
-        if len(edge_runs) != 1:
-            raise ValueError(f"T2203 dependent-child table must have one five-row grid, found {len(edge_runs)}")
-        row_edges = edge_runs[0]
-        y0, y1 = row_edges[0], row_edges[-1]
-        grid_x = (30., 252., 360., 396., 432., 468., 582.)
-        if not all(vertical_covers(x, y0, y1) for x in grid_x):
-            raise ValueError("T2203 dependent-child table column boundaries are incomplete")
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right,
+              word.bbox.bottom, word.text) for word in page.of_kind("word")]
+    anchor_boxes: dict[str, tuple[float, float, float, float]] = {}
+    for key, value in localized.items():
+        if key == "title":
+            continue
+        _, anchor = value
+        column_x0, column_x1 = columns[key]
+        matches = [word for word in words
+                   if anchor.casefold() in word[4].casefold()
+                   and word[1] >= 300
+                   and column_x0 - 1 <= (word[0] + word[2]) / 2 <= column_x1 + 1]
+        if len(matches) != 1:
+            raise ValueError(f"T2203 dependent-child {key} header anchor is not unique")
+        word = matches[0]
+        anchor_boxes[key] = tuple(float(value) for value in word[:4])
 
-        out: list[dict[str, Any]] = []
-        labels = {
-            "name": "child's name" if en else "nom de l'enfant",
-            "relationship": "relationship to you" if en else "lien de parenté avec vous",
-            "year": "date of birth, year" if en else "date de naissance, année",
-            "month": "date of birth, month" if en else "date de naissance, mois",
-            "day": "date of birth, day" if en else "date de naissance, jour",
-            "sin": "social insurance number (if available)" if en else
-                   "numéro d'assurance sociale (si disponible)",
-        }
-        for row_index in range(5):
-            top, bottom = row_edges[row_index], row_edges[row_index + 1]
-            for column, (x0, x1) in columns.items():
-                if not horizontal_covers(top, x0, x1) or not horizontal_covers(bottom, x0, x1):
-                    raise ValueError(f"T2203 dependent-child row {row_index + 1} {column} cell is not bounded")
-                anchor_bbox = anchor_boxes[column]
-                field_id = (f"T2203:{edition_id}:mb428amj:dependent_child:{row_index + 1}:"
-                            f"{column}:0:text")
-                out.append({
-                    "field_id": field_id, "identifier_kind": "table_cell",
-                    "printed_identifier": None, "section_id": "MB428-A MJ-dependent-children",
-                    "occurrence": row_index, "value_type": "text",
-                    "description": (f"MB428-A MJ dependent child {row_index + 1}: "
-                                    f"{labels[column]}"),
-                    "page_index": 58,
-                    "bbox": [x0 + .75, top + .75, x1 - .75, bottom - .75],
-                    "label_bbox": list(anchor_bbox), "coordinate_space": "pymupdf_page_top_left_points",
-                    "extraction_method": "t2203-mb428amj-dependent-children-page59-v1",
-                    "status": "geometry_candidate_review_required",
-                    "evidence": {
-                        "form_section": "MB428-A MJ Manitoba Family Tax Benefit",
-                        "table_title": localized["title"][0], "table_row": row_index + 1,
-                        "table_column": column, "localized_column_header": localized[column][0],
-                        "anchor_text": localized[column][1], "birth_year_condition": "2007 or later",
-                        "optional": column == "sin", "date_component": column in {"year", "month", "day"},
-                        "preserve_as_text": True, "source_page_index": 58,
-                    },
-                })
-        if len(out) != 30:
-            raise ValueError("T2203 dependent-child table must yield thirty cells")
-        return out
+    # The lower edge of the header is identified by its last localized
+    # heading word, then checked against six continuous row boundaries.
+    header_bottom = max(box[3] for box in anchor_boxes.values())
+    all_edges = sorted({round(y, 2) for y, _, _ in horizontal
+                        if header_bottom - .2 <= y <= header_bottom + 90
+                        and horizontal_covers(y, 30.0, 582.0)})
+    all_edges = [y for y in all_edges if y >= header_bottom - .2]
+    edge_runs = [all_edges[index:index + 6] for index in range(max(0, len(all_edges) - 5))
+                 if all(11.5 <= all_edges[index + offset + 1] - all_edges[index + offset] <= 12.5
+                        for offset in range(5))]
+    if len(edge_runs) != 1:
+        raise ValueError(f"T2203 dependent-child table must have one five-row grid, found {len(edge_runs)}")
+    row_edges = edge_runs[0]
+    y0, y1 = row_edges[0], row_edges[-1]
+    grid_x = (30., 252., 360., 396., 432., 468., 582.)
+    if not all(vertical_covers(x, y0, y1) for x in grid_x):
+        raise ValueError("T2203 dependent-child table column boundaries are incomplete")
+
+    out: list[dict[str, Any]] = []
+    labels = {
+        "name": "child's name" if en else "nom de l'enfant",
+        "relationship": "relationship to you" if en else "lien de parenté avec vous",
+        "year": "date of birth, year" if en else "date de naissance, année",
+        "month": "date of birth, month" if en else "date de naissance, mois",
+        "day": "date of birth, day" if en else "date de naissance, jour",
+        "sin": "social insurance number (if available)" if en else
+               "numéro d'assurance sociale (si disponible)",
+    }
+    for row_index in range(5):
+        top, bottom = row_edges[row_index], row_edges[row_index + 1]
+        for column, (x0, x1) in columns.items():
+            if not horizontal_covers(top, x0, x1) or not horizontal_covers(bottom, x0, x1):
+                raise ValueError(f"T2203 dependent-child row {row_index + 1} {column} cell is not bounded")
+            anchor_bbox = anchor_boxes[column]
+            field_id = (f"T2203:{edition_id}:mb428amj:dependent_child:{row_index + 1}:"
+                        f"{column}:0:text")
+            out.append({
+                "field_id": field_id, "identifier_kind": "table_cell",
+                "printed_identifier": None, "section_id": "MB428-A MJ-dependent-children",
+                "occurrence": row_index, "value_type": "text",
+                "description": (f"MB428-A MJ dependent child {row_index + 1}: "
+                                f"{labels[column]}"),
+                "page_index": 58,
+                "bbox": [x0 + .75, top + .75, x1 - .75, bottom - .75],
+                "label_bbox": list(anchor_bbox), "coordinate_space": page.coordinate_space,
+                "extraction_method": "t2203-mb428amj-dependent-children-page59-v1",
+                "status": "geometry_candidate_review_required",
+                "evidence": {
+                    "form_section": "MB428-A MJ Manitoba Family Tax Benefit",
+                    "table_title": localized["title"], "table_row": row_index + 1,
+                    "table_column": column, "localized_column_header": localized[column][0],
+                    "anchor_text": localized[column][1], "birth_year_condition": "2007 or later",
+                    "optional": column == "sin", "date_component": column in {"year", "month", "day"},
+                    "preserve_as_text": True, "source_page_index": 58,
+                },
+            })
+    if len(out) != 30:
+        raise ValueError("T2203 dependent-child table must yield thirty cells")
+    return out
 
 
 def extract_t2203_mb428amj_dependent_children_rules(

@@ -2475,7 +2475,7 @@ def test_t2203_mb428amj_dependent_children_page59_fields_ingest_and_roundtrip(
     }
     assert all(field["printed_identifier"] is None and field["value_type"] == "text"
                and field["page_index"] == 58
-               and field["coordinate_space"] == "pymupdf_page_top_left_points"
+               and field["coordinate_space"] == "page_top_left_points"
                and field["evidence"]["birth_year_condition"] == "2007 or later"
                for field in fields)
     assert all(field["evidence"]["optional"] is (field["evidence"]["table_column"] == "sin")
