@@ -704,9 +704,12 @@ def extract_t2203_nl428_worksheet_page19_rules(
 
 def extract_t2203_nl428_caregiver_candidates(
     pdf_bytes: bytes, edition_id: str, language: str, *, jurisdiction: str = "NL",
+    backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
-    """Use PDFPlumber for caregiver worksheet cells across supported provinces."""
-    return _extract_t2203_nl428_caregiver_pdfplumber(pdf_bytes, edition_id, language, jurisdiction=jurisdiction)
+    """Extract caregiver worksheet cells through the intrinsic geometry backend."""
+    return _extract_t2203_nl428_caregiver_pdfplumber(
+        pdf_bytes, edition_id, language, jurisdiction=jurisdiction, backend=backend,
+    )
 
 
 
