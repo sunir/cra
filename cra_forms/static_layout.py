@@ -6417,94 +6417,92 @@ def extract_t2203_on428_a_mj_page50_candidates(
     if language not in {"en", "fr"}:
         raise ValueError("T2203 ON428-A MJ page-50 extraction requires an official language")
     en=language=="en"
-    with pymupdf.open(stream=pdf_bytes,filetype="pdf") as doc:
-        if len(doc)<=49: raise ValueError("T2203 ON428-A MJ page 50 is missing")
-        page=doc[49]; text=" ".join(page.get_text("text").split()); words=page.get_text("words")
-        title=("Part B – Calculating the credit for individuals with a spouse or common-law partner" if en else
-               "Partie B – Calcul du crédit pour les personnes avec un époux ou conjoint de fait")
-        if title not in text: raise ValueError("T2203 ON428-A MJ page-50 localized heading does not match")
-        horizontals=[]; verticals=[]
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0]=="re":
-                    rect=item[1]
-                    horizontals.extend(((float(rect.y0),float(rect.x0),float(rect.x1)),(float(rect.y1),float(rect.x0),float(rect.x1))))
-                    verticals.extend(((float(rect.x0),float(rect.y0),float(rect.y1)),(float(rect.x1),float(rect.y0),float(rect.y1))))
-                elif item[0]=="l":
-                    a,b=item[1],item[2]
-                    if abs(a.y-b.y)<.1: horizontals.append((float(a.y),*sorted((float(a.x),float(b.x)))))
-                    elif abs(a.x-b.x)<.1: verticals.append((float(a.x),*sorted((float(a.y),float(b.y)))))
-        specs=[
-            ("21",290.8,372.3,354.,78.,102.,378.,93.,False),
-            ("22",290.8,372.3,354.,102.,126.,378.,117.,True),
-            ("23",290.8,372.3,354.,126.,150.,378.,141.,True),
-            ("24",389.8,471.3,453.,150.,162.,477.,153.,False),
-            ("25",290.8,372.3,354.,171.,195.,378.,186.,False),
-            ("26",290.8,372.3,354.,195.,219.,378.,210.,True),
-            ("27",389.8,471.3,453.,219.,231.,477.,222.,True),
-            ("28",389.8,471.3,453.,231.,255.,477.,246.,True),
-            ("29",488.8,570.3,552.,264.,276.,576.,267.,False),
-            ("30",389.8,471.3,453.,276.,288.,477.,279.,False),
-            ("32",389.8,471.3,453.,300.,312.,477.,303.,True),
-            ("33",389.8,471.3,453.,321.,333.,477.,324.,False),
-            ("34",389.8,471.3,453.,333.,345.,477.,336.,True),
-            ("35",389.8,471.3,453.,345.,357.,477.,348.,True),
-            ("37",389.8,471.3,453.,369.,381.,477.,372.,True),
-            ("38",389.8,471.3,453.,390.,402.,477.,393.,False),
-            ("40",389.8,471.3,453.,414.,426.,576.,417.,True),
-            ("41",488.8,570.3,552.,426.,450.,576.,441.,True),
-        ]
-        shifts=({line:0 for line,*_ in specs} if en else {
-            "21":9,"22":9,"23":9,"24":9,"25":9,"26":9,"27":9,"28":9,"29":9,
-            "30":18,"32":18,"33":18,"34":18,"35":18,"37":18,"38":18,"40":18,"41":18})
-        descriptions=({
-            "21":"Net income from line 23600 of your spouse's or common-law partner's return (or the amount they would have entered if the instructions on line 23600 said \"if negative, show in brackets\")",
-            "22":"Amount from line 21300 of your spouse's or common-law partner's return",
-            "23":"Amount of RDSP income repayment included on line 23200 of your spouse's or common-law partner's return",
-            "24":"Add lines 21 to 23.","25":"Amount from line 11700 of your spouse's or common-law partner's return",
-            "26":"Amount of RDSP income included on line 12500 of your spouse's or common-law partner's return",
-            "27":"Line 25 plus line 26","28":"Your spouse's or common-law partner's adjusted net income",
-            "29":"Amount from line 5 of the previous page (maximum $875)","30":"Amount from line 13 of the previous page",
-            "32":'Line 30 minus line 31 (if negative, enter "0")',"33":"Amount from line 30 above","34":"Amount from line 28 above",
-            "35":"Adjusted family net income","37":'Line 35 minus line 36 (if negative, enter "0")',
-            "38":"Enter whichever is more: amount from line 32 or line 37.",
-            "40":"Line 38 multiplied by the percentage from line 39",
-            "41":'Line 29 minus line 40 (if negative, enter "0")',
-        } if en else {
-            "21":"Revenu net de la ligne 23600 de la déclaration de votre époux ou conjoint de fait (ou le montant qu'il aurait inscrit si les instructions à la ligne 23600 avaient été « si négatif, indiquez le montant entre parenthèses »)",
-            "22":"Montant de la ligne 21300 de la déclaration de votre époux ou conjoint de fait",
-            "23":"Montant du remboursement d'un REEI inclus à la ligne 23200 de la déclaration de votre époux ou conjoint de fait",
-            "24":"Additionnez les lignes 21 à 23.","25":"Montant de la ligne 11700 de la déclaration de votre époux ou conjoint de fait",
-            "26":"Montant du revenu d'un REEI inclus à la ligne 12500 de la déclaration de votre époux ou conjoint de fait",
-            "27":"Ligne 25 plus ligne 26","28":"Revenu net rajusté de votre époux ou conjoint de fait",
-            "29":"Montant de la ligne 5 de la page précédente (maximum 875 $)","30":"Montant de la ligne 13 de la page précédente",
-            "32":'Ligne 30 moins ligne 31 (si négatif, inscrivez « 0 »)',"33":"Montant de la ligne 30 ci-dessus","34":"Montant de la ligne 28 ci-dessus",
-            "35":"Revenu net familial rajusté","37":'Ligne 35 moins ligne 36 (si négatif, inscrivez « 0 »)',
-            "38":"Inscrivez le montant le plus élevé : ligne 32 ou ligne 37.",
-            "40":"Ligne 38 multipliée par le pourcentage de la ligne 39",
-            "41":'Ligne 29 moins ligne 40 (si négatif, inscrivez « 0 »)',
-        })
-        out=[]
-        for line,bx0,x1,divider,btop,bbottom,mx,my,gutter in specs:
-            shift=shifts[line]; x0=bx0+(12. if gutter else 0.); top=btop+shift; bottom=bbottom+shift
-            markers=[w for w in words if w[4]==line and abs(w[0]-mx)<.8 and abs(w[1]-(my+shift))<.8]
-            covered=x0
-            for left,right in sorted((left,right) for y,left,right in horizontals
-                                     if abs(y-bottom)<.2 and right>=x0-.7 and left<=x1+.7):
-                if left>covered+.8: break
-                covered=max(covered,right)
-            if len(markers)!=1 or covered<x1-.7 or not any(
-                    abs(x-divider)<.2 and y0-.2<=top and y1+1.2>=bottom for x,y0,y1 in verticals):
-                raise ValueError(f"T2203 ON428-A MJ page-50 line {line} geometry is missing")
-            out.append({"field_id":f"T2203:{edition_id}:on428-a-mj:page50:line:{line}:0:decimal",
-                "identifier_kind":"line","printed_identifier":line,"section_id":"ON428-A-MJ-LIFT-PART-B",
-                "occurrence":0,"value_type":"decimal","description":f"ON428-A MJ line {line}: {descriptions[line]}",
-                "page_index":49,"bbox":[x0+.5,top+.5,x1-.5,bottom-.5],"label_bbox":list(map(float,markers[0][:4])),
-                "coordinate_space":"pymupdf_page_top_left_points","extraction_method":"t2203-on428-a-mj-page50-lift-v1",
-                "status":"geometry_candidate_review_required","decimal_divider_x":divider,
-                "evidence":{"form_section":"ON428-A MJ LIFT Part B","printed_line":line,"cell_rule_y":bottom,
-                    "cell_x":[x0,x1],"decimal_divider_x":divider,"operator_gutter_excluded":gutter}})
-        return out
+    from .pdf_geometry import read_pdf_geometry
+
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(49,))
+    if not pages:
+        raise ValueError("T2203 ON428-A MJ page 50 is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right,
+              word.bbox.bottom, word.text) for word in page.of_kind("word")]
+    title=("Part B – Calculating the credit for individuals with a spouse or common-law partner" if en else
+           "Partie B – Calcul du crédit pour les personnes avec un époux ou conjoint de fait")
+    text_tokens = set(re.findall(r"[^\W_]+", text.casefold()))
+    if not set(re.findall(r"[^\W_]+", title.casefold())) <= text_tokens:
+        raise ValueError("T2203 ON428-A MJ page-50 localized heading does not match")
+    horizontals, verticals = page.axis_aligned_segments()
+    specs=[
+        ("21",290.8,372.3,354.,78.,102.,378.,93.,False),
+        ("22",290.8,372.3,354.,102.,126.,378.,117.,True),
+        ("23",290.8,372.3,354.,126.,150.,378.,141.,True),
+        ("24",389.8,471.3,453.,150.,162.,477.,153.,False),
+        ("25",290.8,372.3,354.,171.,195.,378.,186.,False),
+        ("26",290.8,372.3,354.,195.,219.,378.,210.,True),
+        ("27",389.8,471.3,453.,219.,231.,477.,222.,True),
+        ("28",389.8,471.3,453.,231.,255.,477.,246.,True),
+        ("29",488.8,570.3,552.,264.,276.,576.,267.,False),
+        ("30",389.8,471.3,453.,276.,288.,477.,279.,False),
+        ("32",389.8,471.3,453.,300.,312.,477.,303.,True),
+        ("33",389.8,471.3,453.,321.,333.,477.,324.,False),
+        ("34",389.8,471.3,453.,333.,345.,477.,336.,True),
+        ("35",389.8,471.3,453.,345.,357.,477.,348.,True),
+        ("37",389.8,471.3,453.,369.,381.,477.,372.,True),
+        ("38",389.8,471.3,453.,390.,402.,477.,393.,False),
+        ("40",389.8,471.3,453.,414.,426.,576.,417.,True),
+        ("41",488.8,570.3,552.,426.,450.,576.,441.,True),
+    ]
+    shifts=({line:0 for line,*_ in specs} if en else {
+        "21":9,"22":9,"23":9,"24":9,"25":9,"26":9,"27":9,"28":9,"29":9,
+        "30":18,"32":18,"33":18,"34":18,"35":18,"37":18,"38":18,"40":18,"41":18})
+    descriptions=({
+        "21":"Net income from line 23600 of your spouse's or common-law partner's return (or the amount they would have entered if the instructions on line 23600 said \"if negative, show in brackets\")",
+        "22":"Amount from line 21300 of your spouse's or common-law partner's return",
+        "23":"Amount of RDSP income repayment included on line 23200 of your spouse's or common-law partner's return",
+        "24":"Add lines 21 to 23.","25":"Amount from line 11700 of your spouse's or common-law partner's return",
+        "26":"Amount of RDSP income included on line 12500 of your spouse's or common-law partner's return",
+        "27":"Line 25 plus line 26","28":"Your spouse's or common-law partner's adjusted net income",
+        "29":"Amount from line 5 of the previous page (maximum $875)","30":"Amount from line 13 of the previous page",
+        "32":'Line 30 minus line 31 (if negative, enter "0")',"33":"Amount from line 30 above","34":"Amount from line 28 above",
+        "35":"Adjusted family net income","37":'Line 35 minus line 36 (if negative, enter "0")',
+        "38":"Enter whichever is more: amount from line 32 or line 37.",
+        "40":"Line 38 multiplied by the percentage from line 39",
+        "41":'Line 29 minus line 40 (if negative, enter "0")',
+    } if en else {
+        "21":"Revenu net de la ligne 23600 de la déclaration de votre époux ou conjoint de fait (ou le montant qu'il aurait inscrit si les instructions à la ligne 23600 avaient été « si négatif, indiquez le montant entre parenthèses »)",
+        "22":"Montant de la ligne 21300 de la déclaration de votre époux ou conjoint de fait",
+        "23":"Montant du remboursement d'un REEI inclus à la ligne 23200 de la déclaration de votre époux ou conjoint de fait",
+        "24":"Additionnez les lignes 21 à 23.","25":"Montant de la ligne 11700 de la déclaration de votre époux ou conjoint de fait",
+        "26":"Montant du revenu d'un REEI inclus à la ligne 12500 de la déclaration de votre époux ou conjoint de fait",
+        "27":"Ligne 25 plus ligne 26","28":"Revenu net rajusté de votre époux ou conjoint de fait",
+        "29":"Montant de la ligne 5 de la page précédente (maximum 875 $)","30":"Montant de la ligne 13 de la page précédente",
+        "32":'Ligne 30 moins ligne 31 (si négatif, inscrivez « 0 »)',"33":"Montant de la ligne 30 ci-dessus","34":"Montant de la ligne 28 ci-dessus",
+        "35":"Revenu net familial rajusté","37":'Ligne 35 moins ligne 36 (si négatif, inscrivez « 0 »)',
+        "38":"Inscrivez le montant le plus élevé : ligne 32 ou ligne 37.",
+        "40":"Ligne 38 multipliée par le pourcentage de la ligne 39",
+        "41":'Ligne 29 moins ligne 40 (si négatif, inscrivez « 0 »)',
+    })
+    out=[]
+    for line,bx0,x1,divider,btop,bbottom,mx,my,gutter in specs:
+        shift=shifts[line]; x0=bx0+(12. if gutter else 0.); top=btop+shift; bottom=bbottom+shift
+        markers=[w for w in words if w[4]==line and abs(w[0]-mx)<.8 and abs(w[1]-(my+shift))<.8]
+        covered=x0
+        for left,right in sorted((left,right) for y,left,right in horizontals
+                                 if abs(y-bottom)<.2 and right>=x0-.7 and left<=x1+.7):
+            if left>covered+.8: break
+            covered=max(covered,right)
+        if len(markers)!=1 or covered<x1-.7 or not any(
+                abs(x-divider)<.2 and y0-.2<=top and y1+1.2>=bottom for x,y0,y1 in verticals):
+            raise ValueError(f"T2203 ON428-A MJ page-50 line {line} geometry is missing")
+        out.append({"field_id":f"T2203:{edition_id}:on428-a-mj:page50:line:{line}:0:decimal",
+            "identifier_kind":"line","printed_identifier":line,"section_id":"ON428-A-MJ-LIFT-PART-B",
+            "occurrence":0,"value_type":"decimal","description":f"ON428-A MJ line {line}: {descriptions[line]}",
+            "page_index":49,"bbox":[x0+.5,top+.5,x1-.5,bottom-.5],"label_bbox":list(map(float,markers[0][:4])),
+            "coordinate_space":page.coordinate_space,"extraction_method":"t2203-on428-a-mj-page50-lift-v1",
+            "status":"geometry_candidate_review_required","decimal_divider_x":divider,
+            "evidence":{"form_section":"ON428-A MJ LIFT Part B","printed_line":line,"cell_rule_y":bottom,
+                "cell_x":[x0,x1],"decimal_divider_x":divider,"operator_gutter_excluded":gutter}})
+    return out
 
 
 def extract_t2203_on428_a_mj_page50_rules(

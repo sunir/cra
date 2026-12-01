@@ -1,0 +1,33 @@
+{
+  "experiment": "[P6] Replace PyMuPDF page reads in the T2203 ON428-A MJ page-50 spouse-credit extractor with the backend-neutral PageGeometry model",
+  "hypothesis": "PageGeometry preserves the bilingual Part B spouse-credit cells, French row shifts, printed markers, and divider validation.",
+  "source_pdf": "data/sources/t1-t2203/t2203-25{e,f}.pdf",
+  "page_index": 49,
+  "backend": "PdfPlumberBackend via read_pdf_geometry",
+  "results": {
+    "english": {
+      "fields": 18,
+      "field_ids_exact": true,
+      "descriptions_exact": true,
+      "cell_bboxes_exact": true,
+      "maximum_label_bbox_drift_points": 0.151084,
+      "bilingual_roundtrip_test": "passed"
+    },
+    "french": {
+      "fields": 18,
+      "field_ids_exact": true,
+      "descriptions_exact": true,
+      "cell_bboxes_exact": true,
+      "maximum_label_bbox_drift_points": 0.151084,
+      "bilingual_roundtrip_test": "passed"
+    },
+    "focused_tests": "2 passed, 327 deselected"
+  },
+  "method": "Compared field records with the committed PyMuPDF implementation from HEAD and ran bilingual ingest, fill, and readback tests. Heading validation uses localized token coverage; word anchors and vector cell boundaries use PageGeometry.",
+  "tradeoffs": [
+    "The coordinate-space identifier is backend-neutral (`page_top_left_points`).",
+    "Localized heading validation uses token coverage because reading order differs.",
+    "Maximum label bbox drift is 0.152 points; cell bboxes are exact."
+  ],
+  "remaining_license_status": "PyMuPDF remains used by other static_layout extractors and remains in the dependency lock; this experiment does not establish project-wide Apache-2.0 compatibility."
+}
