@@ -1,6 +1,6 @@
 from reportlab.pdfgen import canvas
 
-from cra_forms.pdf_geometry import PdfPlumberBackend, Rect, read_pdf_geometry
+from cra_forms.pdf_geometry import PdfPlumberBackend, PdfiumBackend, Rect, read_pdf_geometry
 
 
 def _pdf() -> bytes:
@@ -47,3 +47,13 @@ def test_backend_is_pluggable_and_pdf_input_is_checked():
         assert "PDF document" in str(error)
     else:
         raise AssertionError("invalid input accepted")
+
+
+def test_pdfium_adapter_maps_same_page_contract():
+    (page,) = read_pdf_geometry(_pdf(), PdfiumBackend())
+
+    assert (page.page_index, page.width, page.height, page.rotation) == (0, 300, 400, 0)
+    assert "CRA field" == "".join(obj.text for obj in page.of_kind("glyph"))
+    assert len(page.of_kind("glyph")) == 9
+    assert len(page.of_kind("path")) == 2
+    assert page.of_kind("glyph")[0].bbox.top < 50

@@ -1,6 +1,6 @@
 {
   "hypothesis": "A small immutable page-geometry contract can isolate form extraction code from PDF library page objects while retaining text glyphs and vector primitives.",
-  "result": "The pdfplumber adapter produced the contract for both 106-page bilingual T2203 PDFs, retaining all glyph and vector records reported by pdfplumber. This validates adapter coverage and data shape, not cross-backend parity or existing-extractor migration.",
+  "result": "The pdfplumber adapter produced the contract for both 106-page bilingual T2203 PDFs, retaining all glyph and vector records reported by pdfplumber. A second adapter maps PDFium glyph boxes and graphic path bounds into the same types. This proves the interface accepts two backends on a generated page, not cross-backend parity on CRA PDFs or existing-extractor migration.",
   "backend": {
     "name": "pdfplumber",
     "version": "0.11.11"
@@ -26,8 +26,16 @@
   ],
   "focused_tests": {
     "command": "uv run pytest -q tests/test_pdf_geometry.py",
-    "passed": 2,
+    "passed": 3,
     "failed": 0
+  },
+  "second_backend": {
+    "name": "pypdfium2",
+    "checks": "Generated PDF text and vector path bounds map to the same PageGeometry contract.",
+    "limits": [
+      "Graphic objects are represented as generic path bounds; line and curve primitives are not separated.",
+      "Rotated pages and non-origin-aligned crop boxes are rejected pending coordinate-transform parity work."
+    ]
   },
   "scope_limits": [
     "No second backend has been adapted to the page model yet.",

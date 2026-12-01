@@ -133,6 +133,77 @@ class PdfPlumberBackend:
         return tuple(pages)
 
 
+class PdfiumBackend:
+    """PDFium adapter for glyph boxes and graphic object bounds.
+
+    PDFium exposes page text boxes in bottom-left coordinates and graphic
+    objects as generic paths. Path internals are not decoded into line/curve
+    segments here; use PDFPlumber when that distinction is needed.
+    """
+
+    name = "pypdfium2"
+
+    @property
+    def version(self) -> str:
+        from importlib.metadata import version
+
+        return version("pypdfium2")
+
+    def read(self, pdf_bytes: bytes) -> tuple[PageGeometry, ...]:
+        import pypdfium2 as pdfium
+
+        pages: list[PageGeometry] = []
+        document = pdfium.PdfDocument(pdf_bytes)
+        try:
+            for page_index in range(len(document)):
+                page = document[page_index]
+                try:
+                    width, height = map(float, page.get_size())
+                    rotation = int(page.get_rotation()) * 90
+                    if rotation:
+                        raise ValueError("PDFium geometry adapter currently requires unrotated pages")
+                    bbox = page.get_bbox()
+                    if tuple(map(float, bbox)) != (0.0, 0.0, width, height):
+                        raise ValueError("PDFium geometry adapter currently requires an origin-aligned crop box")
+                    objects: list[PageObject] = []
+                    text_page = page.get_textpage()
+                    try:
+                        for source_order in range(text_page.count_chars()):
+                            x0, y0, x1, y1 = map(float, text_page.get_charbox(source_order))
+                            text = text_page.get_text_range(source_order, 1)
+                            objects.append(PageObject(
+                                kind="glyph",
+                                bbox=Rect(x0, height - y1, x1, height - y0),
+                                source_order=source_order,
+                                text=text,
+                                metadata=(("backend", self.name),),
+                            ))
+                    finally:
+                        text_page.close()
+                    for source_order, raw in enumerate(page.get_objects()):
+                        if getattr(raw, "type", None) == 1:  # text object already represented by glyphs
+                            continue
+                        bounds = raw.get_bounds()
+                        if bounds is None:
+                            continue
+                        x0, y0, x1, y1 = map(float, bounds)
+                        objects.append(PageObject(
+                            kind="path",
+                            bbox=Rect(x0, height - y1, x1, height - y0),
+                            source_order=source_order,
+                            metadata=(("backend", self.name), ("pdfium_object_type", int(raw.type))),
+                        ))
+                    pages.append(PageGeometry(
+                        page_index=page_index, width=width, height=height, rotation=rotation,
+                        coordinate_space="page_top_left_points", objects=tuple(objects),
+                    ))
+                finally:
+                    page.close()
+        finally:
+            document.close()
+        return tuple(pages)
+
+
 def read_pdf_geometry(pdf_bytes: bytes, backend: PdfGeometryBackend | None = None) -> tuple[PageGeometry, ...]:
     """Read PDF pages into the intrinsic geometry model using a replaceable backend."""
     if not isinstance(pdf_bytes, bytes) or not pdf_bytes.startswith(b"%PDF-"):
