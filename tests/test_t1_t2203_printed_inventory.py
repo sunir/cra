@@ -4087,7 +4087,7 @@ def test_t2203_nts11mj_page96_tuition_roundtrip(tmp_path, language, suffix):
     assert len(fields) == 20 and len(rules) == 22
     assert sum(field["value_type"] == "integer" for field in fields) == 2
     assert all(field["page_index"] == 95 and field["coordinate_space"] ==
-               "pymupdf_page_top_left_points" for field in fields)
+               "page_top_left_points" for field in fields)
     assert all(rule["logic_status"] == "written_only" and rule["evidence"]["localized_source_text"]
                for rule in rules)
     assert all(any(token.casefold() in source.casefold() for token in

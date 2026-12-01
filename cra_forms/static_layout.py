@@ -7569,141 +7569,133 @@ def extract_t2203_nts11mj_page96_candidates(
     if language not in {"en", "fr"}:
         raise ValueError("T2203 NT(S11)MJ extraction requires an official language")
     en = language == "en"
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        if len(document) <= 95:
-            raise ValueError("T2203 NT(S11)MJ page 96 is missing")
-        page = document[95]
-        text = " ".join(page.get_text("text").split())
-        heading = "Schedule NT(S11)MJ" if en else "Annexe NT(S11)MJ"
-        threshold = "$51,964" if en else "51 964 $"
-        if heading not in text or threshold not in text or ("Protected B" if en else "Protégé B") not in text:
-            raise ValueError("T2203 NT(S11)MJ localized heading or threshold is missing")
-        if ("NT(S2)MJ" not in text or "58600" not in text or "58560" not in text
-                or ("5.9%" if en else "5,9 %") not in text):
-            raise ValueError("T2203 NT(S11)MJ localized sources or transfer destinations are missing")
+    from .pdf_geometry import read_pdf_geometry
 
-        labels = ({
-            "1": "Unused tuition and education amounts from the 2024 notice of assessment or reassessment",
-            "2": "Amount from line 8 of your federal Schedule 11",
-            "3-months": "Number of months from line 32010 of your federal Schedule 11",
-            "3": "Number of months from line 32010 multiplied by $120",
-            "4-months": "Number of months from line 32020 of your federal Schedule 11",
-            "4": "Number of months from line 32020 multiplied by $400",
-            "5": "Total 2025 tuition and education amounts; add lines 2 to 4",
-            "6": "Total available tuition and education amounts; line 1 plus line 5",
-            "7-source": "Amount from line 8 of Form NT428MJ in Part 4 of Form T2203",
-            "7": "Student taxable-income amount from line 26000 or the NT428MJ high-income calculation",
-            "8": "Subtotal (S11)MJ in the NT column in Part 3 of Form T2203",
-            "9": 'Line 7 minus line 8 (if negative, enter "0")',
-            "10": "Unused tuition and education amounts claimed for 2025; lesser of line 1 or line 9",
-            "11": "Line 9 minus line 10",
-            "12": "2025 tuition and education amounts; lesser of line 5 or line 11",
-            "13": "Northwest Territories tuition and education amounts claimed by the student for 2025",
-            "14": "Amount from line 5 above; maximum $5,000",
-            "15": "Amount from line 12 above",
-            "16": 'Line 14 minus line 15 (if negative, enter "0")',
-            "17": "Northwest Territories tuition and education amounts transferred by the student",
-        } if en else {
-            "1": "Montants inutilisés des frais de scolarité et du montant relatif aux études selon l'avis de cotisation ou de nouvelle cotisation de 2024",
-            "2": "Montant de la ligne 8 de votre annexe 11 fédérale",
-            "3-months": "Nombre de mois selon la ligne 32010 de votre annexe 11 fédérale",
-            "3": "Nombre de mois selon la ligne 32010 multiplié par 120 $",
-            "4-months": "Nombre de mois selon la ligne 32020 de votre annexe 11 fédérale",
-            "4": "Nombre de mois selon la ligne 32020 multiplié par 400 $",
-            "5": "Total des frais de scolarité et du montant relatif aux études pour 2025; lignes 2 à 4",
-            "6": "Total disponible des frais de scolarité et du montant relatif aux études; ligne 1 plus ligne 5",
-            "7-source": "Montant de la ligne 8 du formulaire NT428MJ dans la partie 4 du formulaire T2203",
-            "7": "Montant du revenu imposable de l'étudiant selon la ligne 26000 ou le calcul de revenu élevé NT428MJ",
-            "8": "Montant du total partiel (S11)MJ de la colonne NT de la partie 3 du formulaire T2203",
-            "9": 'Ligne 7 moins ligne 8 (si négatif, inscrivez « 0 »)',
-            "10": "Montants inutilisés demandés pour 2025; montant le moins élevé entre les lignes 1 et 9",
-            "11": "Ligne 9 moins ligne 10",
-            "12": "Frais de scolarité et montant relatif aux études de 2025; montant le moins élevé entre les lignes 5 et 11",
-            "13": "Frais de scolarité et montant relatif aux études des Territoires du Nord-Ouest demandés par l'étudiant pour 2025",
-            "14": "Montant de la ligne 5 ci-dessus; maximum 5 000 $",
-            "15": "Montant de la ligne 12 ci-dessus",
-            "16": 'Ligne 14 moins ligne 15 (si négatif, inscrivez « 0 »)',
-            "17": "Frais de scolarité et montant relatif aux études des Territoires du Nord-Ouest transférés",
-        })
-        source_phrases = (
-            ["Unused tuition and education amounts", "line 32010", "line 32020",
-             "Total 2025 tuition and education amounts", "Subtotal (S11)MJ",
-             "enter the amount from line 13", "line 4 of your Schedule NT(S2)MJ"] if en else
-            ["Montants inutilisés des frais de scolarité", "ligne 32010", "ligne 32020",
-             "Total des frais de scolarité", "total partiel (S11)MJ",
-             "montant de la ligne 13", "ligne 4 de votre annexe NT(S2)MJ"]
-        )
-        if any(phrase.casefold() not in text.casefold() for phrase in source_phrases):
-            raise ValueError("T2203 NT(S11)MJ localized source instructions do not match")
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(95,))
+    if not pages:
+        raise ValueError("T2203 NT(S11)MJ page 96 is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    heading = "Schedule NT(S11)MJ" if en else "Annexe NT(S11)MJ"
+    threshold = "$51,964" if en else "51 964 $"
+    text_tokens = set(re.findall(r"[^\W_]+", text.casefold()))
+    required_tokens = (heading, threshold, "Protected" if en else "Protégé",
+                       "NT(S2)MJ", "58600", "58560", "5.9%" if en else "5,9 %")
+    if any(not set(re.findall(r"[^\W_]+", value.casefold())) <= text_tokens
+           for value in required_tokens):
+        raise ValueError("T2203 NT(S11)MJ localized heading, source, or transfer text is missing")
 
-        # key, printed line, occurrence, type, value box, divider, row bounds,
-        # printed marker coordinates, and text anchor. French rows have measured offsets.
-        specs = [
-            ("1","1",0,"decimal",500.8,570.3,552.,213. if en else 222.,237. if en else 246.,576.,228. if en else 237.,"1",228. if en else 237.),
-            ("2","2",0,"decimal",401.8,471.3,453.,237. if en else 246.,249. if en else 258.,477.,240. if en else 249.,"2",240. if en else 249.),
-            ("3-months","3",1,"integer",285.,312.3,None,297. if en else 315.,309. if en else 327.,None,298.6,"Number" if en else "Nombre",298.6 if en else 316.8),
-            ("3","3",0,"decimal",401.8,471.3,453.,297. if en else 315.,309. if en else 327.,477.,300. if en else 318.,"3",300. if en else 318.),
-            ("4-months","4",1,"integer",285.,312.3,None,309. if en else 327.,321. if en else 339.,None,310.6,"Number" if en else "Nombre",310.6 if en else 328.8),
-            ("4","4",0,"decimal",401.8,471.3,453.,309. if en else 327.,321. if en else 339.,477.,312. if en else 330.,"4",312. if en else 330.),
-            ("5","5",0,"decimal",500.8,570.3,552.,321. if en else 351.,333. if en else 363.,576.,324. if en else 354.,"5",324. if en else 354.),
-            ("6","6",0,"decimal",500.8,570.3,552.,333. if en else 363.,345. if en else 375.,576.,336. if en else 366.,"6",336. if en else 366.),
-            ("7-source","7",1,"decimal",230.8,312.3,294.,387. if en else 417.,399. if en else 429.,None,378.6 if en else 408.6,"Amount" if en else "Montant",378.6 if en else 408.6),
-            ("7","7",0,"decimal",401.8,471.3,453.,378. if en else 408.,399. if en else 429.,477.,390. if en else 420.,"7",390. if en else 420.),
-            ("8","8",0,"decimal",401.8,471.3,453.,399. if en else 429.,411. if en else 453.,477.,402. if en else 444.,"8",402. if en else 444.),
-            ("9","9",0,"decimal",401.8,471.3,453.,411. if en else 453.,423. if en else 465.,477.,414. if en else 456.,"9",414. if en else 456.),
-            ("10","10",0,"decimal",500.8,570.3,552.,423. if en else 465.,447. if en else 489.,576.,438. if en else 480.,"10",438. if en else 480.),
-            ("11","11",0,"decimal",401.8,471.3,453.,447. if en else 489.,459. if en else 501.,477.,450. if en else 492.,"11",450. if en else 492.),
-            ("12","12",0,"decimal",500.8,570.3,552.,459. if en else 501.,483. if en else 525.,576.,474. if en else 516.,"12",474. if en else 516.),
-            ("13","13",0,"decimal",500.8,570.3,552.,483. if en else 525.,507. if en else 549.,576.,498. if en else 540.,"13",498. if en else 540.),
-            ("14","14",0,"decimal",500.8,570.3,552.,552. if en else 591.,564. if en else 603.,576.,555. if en else 594.,"14",555. if en else 594.),
-            ("15","15",0,"decimal",500.8,570.3,552.,564. if en else 603.,576. if en else 615.,576.,567. if en else 606.,"15",567. if en else 606.),
-            ("16","16",0,"decimal",500.8,570.3,552.,576. if en else 615.,600. if en else 639.,576.,591. if en else 630.,"16",591. if en else 630.),
-            ("17","17",0,"decimal",500.8,570.3,552.,615. if en else 663.,639. if en else 687.,576.,630. if en else 678.,"17",630. if en else 678.),
-        ]
-        horizontal: list[tuple[float,float,float]]=[]
-        vertical: list[tuple[float,float,float]]=[]
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0]=="l":
-                    a,b=item[1:3]
-                    if abs(a.y-b.y)<.1: horizontal.append((float(a.y),*sorted((float(a.x),float(b.x)))))
-                    elif abs(a.x-b.x)<.1: vertical.append((float(a.x),*sorted((float(a.y),float(b.y)))))
-                elif item[0]=="re":
-                    rect=item[1]
-                    horizontal.extend(((float(rect.y0),float(rect.x0),float(rect.x1)),
-                                       (float(rect.y1),float(rect.x0),float(rect.x1))))
-                    vertical.extend(((float(rect.x0),float(rect.y0),float(rect.y1)),
-                                     (float(rect.x1),float(rect.y0),float(rect.y1))))
-        words=page.get_text("words")
-        out=[]
-        for key,line,occurrence,value_type,x0,x1,divider,top,bottom,marker_x,marker_y,anchor,anchor_y in specs:
-            if marker_x is None:
-                matches=[w for w in words if w[4]==anchor and abs(w[1]-anchor_y)<1.2 and w[0]<65]
-            else:
-                matches=[w for w in words if w[4]==anchor and abs(w[0]-marker_x)<1.2
-                         and abs(w[1]-marker_y)<1.2]
-            covered=x0
-            for a,b in sorted((a,b) for y,a,b in horizontal if abs(y-bottom)<.25 and b>=x0-.8 and a<=x1+.8):
-                if a>covered+.8: break
-                covered=max(covered,b)
-            divider_ok=(True if divider is None else any(abs(x-divider)<.25 and y0<=top+4 and y1>=bottom-.2
-                         for x,y0,y1 in vertical))
-            if len(matches)!=1 or covered<x1-.8 or not divider_ok:
-                raise ValueError(f"T2203 NT(S11)MJ line {key} cell geometry is incomplete")
-            field_id=(f"T2203:{edition_id}:nts11mj-page96:source:nt428-line8:0:decimal" if key=="7-source" else
-                      f"T2203:{edition_id}:nts11mj:line:{line}:{occurrence}:{value_type}")
-            out.append({"field_id":field_id,"identifier_kind":"line_source" if key=="7-source" else "line",
-                "printed_identifier":line,"occurrence":occurrence,"section_id":"NT(S11)MJ-tuition-education",
-                "value_type":value_type,"description":labels[key]+".","page_index":95,
-                "bbox":[x0+.4,top+.4,x1-.4,bottom-.4],"label_bbox":list(map(float,matches[0][:4])),
-                "coordinate_space":"pymupdf_page_top_left_points","extraction_method":"t2203-nts11mj-page96-v1",
-                "status":"geometry_candidate_review_required","decimal_divider_x":divider,
-                "evidence":{"localized_source_text":labels[key],"printed_line":line,"cell_x":[x0,x1],
-                    "cell_y":[top,bottom],"decimal_divider_x":divider,"printed_operators_excluded":True,
-                    "runtime_anchor_text":anchor if key in {"7-source","3-months","4-months"} else None}})
-        if len(out)!=20 or len({f["field_id"] for f in out})!=20:
-            raise ValueError(f"T2203 NT(S11)MJ page 96 expected 20 unique cells, found {len(out)}")
-        return out
+    labels = ({
+        "1": "Unused tuition and education amounts from the 2024 notice of assessment or reassessment",
+        "2": "Amount from line 8 of your federal Schedule 11",
+        "3-months": "Number of months from line 32010 of your federal Schedule 11",
+        "3": "Number of months from line 32010 multiplied by $120",
+        "4-months": "Number of months from line 32020 of your federal Schedule 11",
+        "4": "Number of months from line 32020 multiplied by $400",
+        "5": "Total 2025 tuition and education amounts; add lines 2 to 4",
+        "6": "Total available tuition and education amounts; line 1 plus line 5",
+        "7-source": "Amount from line 8 of Form NT428MJ in Part 4 of Form T2203",
+        "7": "Student taxable-income amount from line 26000 or the NT428MJ high-income calculation",
+        "8": "Subtotal (S11)MJ in the NT column in Part 3 of Form T2203",
+        "9": 'Line 7 minus line 8 (if negative, enter "0")',
+        "10": "Unused tuition and education amounts claimed for 2025; lesser of line 1 or line 9",
+        "11": "Line 9 minus line 10",
+        "12": "2025 tuition and education amounts; lesser of line 5 or line 11",
+        "13": "Northwest Territories tuition and education amounts claimed by the student for 2025",
+        "14": "Amount from line 5 above; maximum $5,000",
+        "15": "Amount from line 12 above",
+        "16": 'Line 14 minus line 15 (if negative, enter "0")',
+        "17": "Northwest Territories tuition and education amounts transferred by the student",
+    } if en else {
+        "1": "Montants inutilisés des frais de scolarité et du montant relatif aux études selon l'avis de cotisation ou de nouvelle cotisation de 2024",
+        "2": "Montant de la ligne 8 de votre annexe 11 fédérale",
+        "3-months": "Nombre de mois selon la ligne 32010 de votre annexe 11 fédérale",
+        "3": "Nombre de mois selon la ligne 32010 multiplié par 120 $",
+        "4-months": "Nombre de mois selon la ligne 32020 de votre annexe 11 fédérale",
+        "4": "Nombre de mois selon la ligne 32020 multiplié par 400 $",
+        "5": "Total des frais de scolarité et du montant relatif aux études pour 2025; lignes 2 à 4",
+        "6": "Total disponible des frais de scolarité et du montant relatif aux études; ligne 1 plus ligne 5",
+        "7-source": "Montant de la ligne 8 du formulaire NT428MJ dans la partie 4 du formulaire T2203",
+        "7": "Montant du revenu imposable de l'étudiant selon la ligne 26000 ou le calcul de revenu élevé NT428MJ",
+        "8": "Montant du total partiel (S11)MJ de la colonne NT de la partie 3 du formulaire T2203",
+        "9": 'Ligne 7 moins ligne 8 (si négatif, inscrivez « 0 »)',
+        "10": "Montants inutilisés demandés pour 2025; montant le moins élevé entre les lignes 1 et 9",
+        "11": "Ligne 9 moins ligne 10",
+        "12": "Frais de scolarité et montant relatif aux études de 2025; montant le moins élevé entre les lignes 5 et 11",
+        "13": "Frais de scolarité et montant relatif aux études des Territoires du Nord-Ouest demandés par l'étudiant pour 2025",
+        "14": "Montant de la ligne 5 ci-dessus; maximum 5 000 $",
+        "15": "Montant de la ligne 12 ci-dessus",
+        "16": 'Ligne 14 moins ligne 15 (si négatif, inscrivez « 0 »)',
+        "17": "Frais de scolarité et montant relatif aux études des Territoires du Nord-Ouest transférés",
+    })
+    source_phrases = (
+        ["Unused tuition and education amounts", "line 32010", "line 32020",
+         "Total 2025 tuition and education amounts", "Subtotal (S11)MJ",
+         "enter the amount from line 13", "line 4 of your Schedule NT(S2)MJ"] if en else
+        ["Montants inutilisés des frais de scolarité", "ligne 32010", "ligne 32020",
+         "Total des frais de scolarité", "total partiel (S11)MJ",
+         "montant de la ligne 13", "ligne 4 de votre annexe NT(S2)MJ"]
+    )
+    if any(not set(re.findall(r"[^\W_]+", phrase.casefold())) <= text_tokens
+           for phrase in source_phrases):
+        raise ValueError("T2203 NT(S11)MJ localized source instructions do not match")
+
+    # key, printed line, occurrence, type, value box, divider, row bounds,
+    # printed marker coordinates, and text anchor. French rows have measured offsets.
+    specs = [
+        ("1","1",0,"decimal",500.8,570.3,552.,213. if en else 222.,237. if en else 246.,576.,228. if en else 237.,"1",228. if en else 237.),
+        ("2","2",0,"decimal",401.8,471.3,453.,237. if en else 246.,249. if en else 258.,477.,240. if en else 249.,"2",240. if en else 249.),
+        ("3-months","3",1,"integer",285.,312.3,None,297. if en else 315.,309. if en else 327.,None,298.6,"Number" if en else "Nombre",298.6 if en else 316.8),
+        ("3","3",0,"decimal",401.8,471.3,453.,297. if en else 315.,309. if en else 327.,477.,300. if en else 318.,"3",300. if en else 318.),
+        ("4-months","4",1,"integer",285.,312.3,None,309. if en else 327.,321. if en else 339.,None,310.6,"Number" if en else "Nombre",310.6 if en else 328.8),
+        ("4","4",0,"decimal",401.8,471.3,453.,309. if en else 327.,321. if en else 339.,477.,312. if en else 330.,"4",312. if en else 330.),
+        ("5","5",0,"decimal",500.8,570.3,552.,321. if en else 351.,333. if en else 363.,576.,324. if en else 354.,"5",324. if en else 354.),
+        ("6","6",0,"decimal",500.8,570.3,552.,333. if en else 363.,345. if en else 375.,576.,336. if en else 366.,"6",336. if en else 366.),
+        ("7-source","7",1,"decimal",230.8,312.3,294.,387. if en else 417.,399. if en else 429.,None,378.6 if en else 408.6,"Amount" if en else "Montant",378.6 if en else 408.6),
+        ("7","7",0,"decimal",401.8,471.3,453.,378. if en else 408.,399. if en else 429.,477.,390. if en else 420.,"7",390. if en else 420.),
+        ("8","8",0,"decimal",401.8,471.3,453.,399. if en else 429.,411. if en else 453.,477.,402. if en else 444.,"8",402. if en else 444.),
+        ("9","9",0,"decimal",401.8,471.3,453.,411. if en else 453.,423. if en else 465.,477.,414. if en else 456.,"9",414. if en else 456.),
+        ("10","10",0,"decimal",500.8,570.3,552.,423. if en else 465.,447. if en else 489.,576.,438. if en else 480.,"10",438. if en else 480.),
+        ("11","11",0,"decimal",401.8,471.3,453.,447. if en else 489.,459. if en else 501.,477.,450. if en else 492.,"11",450. if en else 492.),
+        ("12","12",0,"decimal",500.8,570.3,552.,459. if en else 501.,483. if en else 525.,576.,474. if en else 516.,"12",474. if en else 516.),
+        ("13","13",0,"decimal",500.8,570.3,552.,483. if en else 525.,507. if en else 549.,576.,498. if en else 540.,"13",498. if en else 540.),
+        ("14","14",0,"decimal",500.8,570.3,552.,552. if en else 591.,564. if en else 603.,576.,555. if en else 594.,"14",555. if en else 594.),
+        ("15","15",0,"decimal",500.8,570.3,552.,564. if en else 603.,576. if en else 615.,576.,567. if en else 606.,"15",567. if en else 606.),
+        ("16","16",0,"decimal",500.8,570.3,552.,576. if en else 615.,600. if en else 639.,576.,591. if en else 630.,"16",591. if en else 630.),
+        ("17","17",0,"decimal",500.8,570.3,552.,615. if en else 663.,639. if en else 687.,576.,630. if en else 678.,"17",630. if en else 678.),
+    ]
+    horizontal, vertical = page.axis_aligned_segments()
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right,
+              word.bbox.bottom, word.text) for word in page.of_kind("word")]
+    out=[]
+    for key,line,occurrence,value_type,x0,x1,divider,top,bottom,marker_x,marker_y,anchor,anchor_y in specs:
+        if marker_x is None:
+            matches=[w for w in words if w[4]==anchor and abs(w[1]-anchor_y)<1.2 and w[0]<65]
+        else:
+            matches=[w for w in words if w[4]==anchor and abs(w[0]-marker_x)<1.2
+                     and abs(w[1]-marker_y)<1.2]
+        covered=x0
+        for a,b in sorted((a,b) for y,a,b in horizontal if abs(y-bottom)<.25 and b>=x0-.8 and a<=x1+.8):
+            if a>covered+.8: break
+            covered=max(covered,b)
+        divider_ok=(True if divider is None else any(abs(x-divider)<.25 and y0<=top+4 and y1>=bottom-.2
+                     for x,y0,y1 in vertical))
+        if len(matches)!=1 or covered<x1-.8 or not divider_ok:
+            raise ValueError(f"T2203 NT(S11)MJ line {key} cell geometry is incomplete")
+        field_id=(f"T2203:{edition_id}:nts11mj-page96:source:nt428-line8:0:decimal" if key=="7-source" else
+                  f"T2203:{edition_id}:nts11mj:line:{line}:{occurrence}:{value_type}")
+        out.append({"field_id":field_id,"identifier_kind":"line_source" if key=="7-source" else "line",
+            "printed_identifier":line,"occurrence":occurrence,"section_id":"NT(S11)MJ-tuition-education",
+            "value_type":value_type,"description":labels[key]+".","page_index":95,
+            "bbox":[x0+.4,top+.4,x1-.4,bottom-.4],"label_bbox":list(map(float,matches[0][:4])),
+            "coordinate_space":page.coordinate_space,"extraction_method":"t2203-nts11mj-page96-v1",
+            "status":"geometry_candidate_review_required","decimal_divider_x":divider,
+            "evidence":{"localized_source_text":labels[key],"printed_line":line,"cell_x":[x0,x1],
+                "cell_y":[top,bottom],"decimal_divider_x":divider,"printed_operators_excluded":True,
+                "runtime_anchor_text":anchor if key in {"7-source","3-months","4-months"} else None}})
+    if len(out)!=20 or len({f["field_id"] for f in out})!=20:
+        raise ValueError(f"T2203 NT(S11)MJ page 96 expected 20 unique cells, found {len(out)}")
+    return out
 
 
 def extract_t2203_nts11mj_page96_rules(

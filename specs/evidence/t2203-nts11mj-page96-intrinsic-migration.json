@@ -1,0 +1,15 @@
+{
+  "experiment": "[P6] Does the intrinsic geometry model preserve T2203 NT(S11)MJ page 96 field mappings?",
+  "date": "2026-12-01",
+  "form": "T2203-2025-printed",
+  "page_index": 95,
+  "measurement": {
+    "english": {"fields": 20, "IDs_and_writable_bboxes_equal_to_PyMuPDF": true, "maximum_label_bbox_drift_points": 0.221, "end_to_end_fill_readback": "pass"},
+    "french": {"fields": 20, "IDs_and_writable_bboxes_equal_to_PyMuPDF": true, "maximum_label_bbox_drift_points": 0.382, "end_to_end_fill_readback": "pass"},
+    "static_layout_PyMuPDF_open_calls_after_migration": 27
+  },
+  "method": "Migrated localized text, word boxes, and line/rectangle primitives to PageGeometry; retained both integer month fields and the separate NT428MJ source amount; compared every field ID and writable box with the committed extractor; ran bilingual ingest/fill/readback tests.",
+  "result": "All 20 field IDs and writable boxes match in both languages. Label bbox drift is at most 0.221 points in English and 0.382 points in French. Both round-trip tests pass.",
+  "decision": "Use intrinsic page geometry while preserving the mixed integer/decimal fields and source linkage.",
+  "scope_limit": "This verifies one T2203 page only and does not establish repository-wide Apache-2.0 compliance."
+}
