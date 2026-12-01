@@ -3437,158 +3437,158 @@ def extract_t2203_ab428mj_page78_candidates(
     if language not in {"en", "fr"}:
         raise ValueError("T2203 Alberta worksheet page-78 extraction requires an official language")
     en = language == "en"
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        if len(document) <= 77:
-            raise ValueError("T2203 Alberta worksheet page 78 is missing")
-        page = document[77]
-        text = " ".join(page.get_text("text").split())
-        required = (("Worksheet AB428MJ", "Age amount", "Spouse or common-law partner amount",
-                     "Amount for an eligible dependant", "Amount for infirm dependants age 18 or older",
-                     "Maximum amount", "Income threshold", "Applicable rate", "21,458.00") if en else
-                    ("Feuille de travail AB428MJ", "Montant en raison de l'âge",
-                     "Montant pour époux ou conjoint de fait", "Montant pour une personne à charge admissible",
-                     "Montant pour personnes à charge âgées de 18 ans ou plus ayant une déficience",
-                     "Montant maximal", "Seuil de revenu", "Taux applicable", "21 458,00"))
-        if any(part.casefold() not in text.casefold() for part in required):
-            raise ValueError("T2203 Alberta page-78 worksheet source text does not match")
-        # Section, printed step, occurrence, writable x bounds, cents divider,
-        # top/bottom, marker position, and whether the table uses a column header.
-        specs: list[tuple[str, str, int, float, float, float, float, float, float, float, bool]] = []
-        def add(section: str, step: str, occurrence: int, x0: float, x1: float,
-                divider: float, top: float, bottom: float, marker_x: float,
-                marker_y: float, table: bool = False) -> None:
-            specs.append((section, step, occurrence, x0, x1, divider,
-                          top, bottom, marker_x, marker_y, table))
-        # Age amount: exclude the printed equals sign at the left of line 7.
-        age = (("2", 389.75, 471.25, 453., 201., 213., 477., 204.),
-               ("4", 401.75, 471.25, 453., 225., 237., 477., 228.),
-               ("6", 500.75, 570.25, 552., 249., 261., 576., 252.),
-               ("7", 500.75, 570.5, 552., 260.5, 285.5, 576., 276.))
-        age_shift = 6. if not en else 0.
-        for step, x0, x1, divider, top, bottom, marker_x, marker_y in age:
-            add("58080", step, 0, x0, x1, divider, top + age_shift,
-                bottom + age_shift, marker_x, marker_y + age_shift)
-        # Spouse and eligible-dependant sections have distinct measured row heights.
-        for section, rows in (
-            ("58120", (("2", 500.75, 570.25, 552., 330., 342., 576., 333.),
-                       ("3", 500.75, 570.5, 552., 341.5, 366.5, 576., 357.))),
-            ("58160", (("2", 500.75, 570.25, 552., 411., 423., 576., 414.),
-                       ("3", 500.75, 570.5, 552., 422.5, 447.5, 576., 438.))),
-        ):
-            for step, x0, x1, divider, top, bottom, marker_x, marker_y in rows:
-                dy = 3. if (not en and section == "58120") else 0.
-                add(section, step, 0, x0, x1, divider, top + dy, bottom + dy,
-                    marker_x, marker_y + dy)
-        columns = ((290.75, 372.25, 354.), (389.75, 471.25, 453.),
-                   (488.75, 570.25, 552.))
-        table_rows = ({"2": (525., 537., 528.), "3": (537., 561., 552.),
-                       "4": (561., 585., 576.), "5": (585., 609., 600.)} if en else
-                      {"2": (522., 546., 537.), "3": (546., 570., 561.),
-                       "4": (570., 594., 585.), "5": (594., 618., 609.)})
-        for occurrence, (left, right, divider) in enumerate(columns):
-            # The first 12 points of every amount slot contain a printed sign/gutter.
-            for step, (top, bottom, marker_y) in table_rows.items():
-                add("58200", step, occurrence, left + 12., right, divider,
-                    top, bottom, 576., marker_y, True)
-        total_top, total_bottom = (615., 639.) if en else (621., 645.)
-        add("58200", "6", 0, 500.75, 570.5, 552., total_top, total_bottom,
-            576., 636. if not en else 630.)
+    from .pdf_geometry import read_pdf_geometry
 
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "re":
-                    rect = item[1]
-                    horizontal.extend(((float(rect.y0), float(rect.x0), float(rect.x1)),
-                                       (float(rect.y1), float(rect.x0), float(rect.x1))))
-                    vertical.extend(((float(rect.x0), float(rect.y0), float(rect.y1)),
-                                     (float(rect.x1), float(rect.y0), float(rect.y1))))
-                elif item[0] == "l":
-                    a, b = item[1:3]
-                    if abs(a.y - b.y) < .1:
-                        horizontal.append((float(a.y), *sorted((float(a.x), float(b.x)))))
-                    elif abs(a.x - b.x) < .1:
-                        vertical.append((float(a.x), *sorted((float(a.y), float(b.y)))))
-        words = page.get_text("words")
-        headers: dict[int, list[float]] = {}
-        header_term = "Dependant" if en else "Personne à charge"
-        for occurrence in range(3):
-            phrase = f"{header_term} {occurrence + 1}"
-            found = page.search_for(phrase)
-            # English has a separate earlier occurrence in the spouse instructions.
-            found = [rect for rect in found if rect.y0 > 480]
-            if len(found) != 1:
-                raise ValueError(f"T2203 Alberta dependent table header {occurrence + 1} is not unique")
-            headers[occurrence] = list(map(float, found[0]))
-        labels = ({
-            "58080": "AB428MJ age amount worksheet",
-            "58120": "AB428MJ spouse or common-law partner amount worksheet",
-            "58160": "AB428MJ eligible dependant amount worksheet",
-            "58200": "AB428MJ infirm dependant amount worksheet",
-        } if en else {
-            "58080": "Feuille de travail AB428MJ, montant en raison de l'âge",
-            "58120": "Feuille de travail AB428MJ, montant pour époux ou conjoint de fait",
-            "58160": "Feuille de travail AB428MJ, montant pour personne à charge admissible",
-            "58200": "Feuille de travail AB428MJ, montant pour personne à charge ayant une déficience",
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(77,))
+    if not pages:
+        raise ValueError("T2203 Alberta worksheet page 78 is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    required = (("Worksheet AB428MJ", "Age amount", "Spouse or common-law partner amount",
+                 "Amount for an eligible dependant", "Amount for infirm dependants age 18 or older",
+                 "Maximum amount", "Income threshold", "Applicable rate", "21,458.00") if en else
+                ("Feuille de travail AB428MJ", "Montant en raison de l'âge",
+                 "Montant pour époux ou conjoint de fait", "Montant pour une personne à charge admissible",
+                 "Montant pour personnes à charge âgées de 18 ans ou plus ayant une déficience",
+                 "Montant maximal", "Seuil de revenu", "Taux applicable", "21 458,00"))
+    if any(part.casefold() not in text.casefold() for part in required):
+        raise ValueError("T2203 Alberta page-78 worksheet source text does not match")
+    # Section, printed step, occurrence, writable x bounds, cents divider,
+    # top/bottom, marker position, and whether the table uses a column header.
+    specs: list[tuple[str, str, int, float, float, float, float, float, float, float, bool]] = []
+    def add(section: str, step: str, occurrence: int, x0: float, x1: float,
+            divider: float, top: float, bottom: float, marker_x: float,
+            marker_y: float, table: bool = False) -> None:
+        specs.append((section, step, occurrence, x0, x1, divider,
+                      top, bottom, marker_x, marker_y, table))
+    # Age amount: exclude the printed equals sign at the left of line 7.
+    age = (("2", 389.75, 471.25, 453., 201., 213., 477., 204.),
+           ("4", 401.75, 471.25, 453., 225., 237., 477., 228.),
+           ("6", 500.75, 570.25, 552., 249., 261., 576., 252.),
+           ("7", 500.75, 570.5, 552., 260.5, 285.5, 576., 276.))
+    age_shift = 6. if not en else 0.
+    for step, x0, x1, divider, top, bottom, marker_x, marker_y in age:
+        add("58080", step, 0, x0, x1, divider, top + age_shift,
+            bottom + age_shift, marker_x, marker_y + age_shift)
+    # Spouse and eligible-dependant sections have distinct measured row heights.
+    for section, rows in (
+        ("58120", (("2", 500.75, 570.25, 552., 330., 342., 576., 333.),
+                   ("3", 500.75, 570.5, 552., 341.5, 366.5, 576., 357.))),
+        ("58160", (("2", 500.75, 570.25, 552., 411., 423., 576., 414.),
+                   ("3", 500.75, 570.5, 552., 422.5, 447.5, 576., 438.))),
+    ):
+        for step, x0, x1, divider, top, bottom, marker_x, marker_y in rows:
+            dy = 3. if (not en and section == "58120") else 0.
+            add(section, step, 0, x0, x1, divider, top + dy, bottom + dy,
+                marker_x, marker_y + dy)
+    columns = ((290.75, 372.25, 354.), (389.75, 471.25, 453.),
+               (488.75, 570.25, 552.))
+    table_rows = ({"2": (525., 537., 528.), "3": (537., 561., 552.),
+                   "4": (561., 585., 576.), "5": (585., 609., 600.)} if en else
+                  {"2": (522., 546., 537.), "3": (546., 570., 561.),
+                   "4": (570., 594., 585.), "5": (594., 618., 609.)})
+    for occurrence, (left, right, divider) in enumerate(columns):
+        # The first 12 points of every amount slot contain a printed sign/gutter.
+        for step, (top, bottom, marker_y) in table_rows.items():
+            add("58200", step, occurrence, left + 12., right, divider,
+                top, bottom, 576., marker_y, True)
+    total_top, total_bottom = (615., 639.) if en else (621., 645.)
+    add("58200", "6", 0, 500.75, 570.5, 552., total_top, total_bottom,
+        576., 636. if not en else 630.)
+
+    horizontal, vertical = page.axis_aligned_segments()
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right,
+              word.bbox.bottom, word.text) for word in page.of_kind("word")]
+    headers: dict[int, list[float]] = {}
+    header_tokens = (["Dependant"] if en else ["Personne", "à", "charge"])
+    for occurrence in range(3):
+        expected = [*header_tokens, str(occurrence + 1)]
+        rows: dict[int, list[tuple[float, float, float, float, str]]] = {}
+        for word in words:
+            if word[1] > 480:
+                rows.setdefault(round(word[1]), []).append(word)
+        matches = []
+        for row in rows.values():
+            row.sort(key=lambda word: word[0])
+            for start in range(len(row) - len(expected) + 1):
+                sequence = row[start:start + len(expected)]
+                if [word[4] for word in sequence] == expected:
+                    matches.append(sequence)
+        if len(matches) != 1:
+            raise ValueError(f"T2203 Alberta dependent table header {occurrence + 1} is not unique")
+        sequence = matches[0]
+        headers[occurrence] = [min(word[0] for word in sequence),
+                               min(word[1] for word in sequence),
+                               max(word[2] for word in sequence),
+                               max(word[3] for word in sequence)]
+    labels = ({
+        "58080": "AB428MJ age amount worksheet",
+        "58120": "AB428MJ spouse or common-law partner amount worksheet",
+        "58160": "AB428MJ eligible dependant amount worksheet",
+        "58200": "AB428MJ infirm dependant amount worksheet",
+    } if en else {
+        "58080": "Feuille de travail AB428MJ, montant en raison de l'âge",
+        "58120": "Feuille de travail AB428MJ, montant pour époux ou conjoint de fait",
+        "58160": "Feuille de travail AB428MJ, montant pour personne à charge admissible",
+        "58200": "Feuille de travail AB428MJ, montant pour personne à charge ayant une déficience",
+    })
+    candidates: list[dict[str, Any]] = []
+    for section, step, occurrence, x0, x1, divider, top, bottom, marker_x, marker_y, table in specs:
+        if table:
+            marker = [word for word in words if word[4] == step
+                      and abs(word[0] - marker_x) < 1.1
+                      and abs(word[1] - marker_y) < 1.1]
+            label_bbox = headers[occurrence]
+        else:
+            marker = [word for word in words if word[4] == step
+                      and abs(word[0] - marker_x) < 1.1
+                      and abs(word[1] - marker_y) < 1.1]
+            label_bbox = list(map(float, marker[0][:4])) if len(marker) == 1 else []
+        # Rows 3–5 in the three-column table print their step marker once at
+        # the right edge of the entire table; it is reused with column context.
+        if table and len(marker) != 1:
+            marker = [word for word in words if word[4] == step
+                      and abs(word[0] - 576.) < 1.1
+                      and abs(word[1] - marker_y) < 1.1]
+        covered = x0
+        for left, right in sorted((left, right) for y, left, right in horizontal
+                                  if abs(y - bottom) < .7 and right >= x0 - .7 and left <= x1 + .7):
+            if left > covered + .9:
+                break
+            covered = max(covered, right)
+        has_divider = any(abs(x - divider) < .3 and y0 - .3 <= top + .3
+                          and y1 + .3 >= bottom - .3 for x, y0, y1 in vertical)
+        if len(marker) != 1 or covered < x1 - .7 or not has_divider:
+            raise ValueError(f"T2203 Alberta worksheet {section} step {step} occurrence {occurrence} geometry is missing")
+        if not table:
+            label_bbox = list(map(float, marker[0][:4]))
+        candidates.append({
+            "field_id": f"T2203:{edition_id}:ab428mj-page78:{section}:{step}:{occurrence}:decimal",
+            "identifier_kind": "worksheet_step", "printed_identifier": step,
+            "section_id": section, "occurrence": occurrence, "value_type": "decimal",
+            "description": (f"{labels[section]} step {step}, occurrence {occurrence + 1}." if table else
+                            f"{labels[section]} step {step}."),
+            "page_index": 77,
+            "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
+            "label_bbox": label_bbox,
+            "coordinate_space": page.coordinate_space,
+            "decimal_divider_x": divider,
+            "extraction_method": "t2203-ab428mj-page78-v1",
+            "status": "geometry_candidate_review_required",
+            "evidence": {"form_section": section, "worksheet_step": step,
+                         "occurrence_context": f"dependant_{occurrence + 1}" if table else None,
+                         "runtime_anchor_text": (
+                             f"Dependant {occurrence + 1}" if en else
+                             f"Personne à charge {occurrence + 1}") if table else step,
+                         "localized_source_text": labels[section],
+                         "cell_bounds": [x0, top, x1, bottom],
+                         "decimal_divider_x": divider,
+                         "printed_operators_excluded": True,
+                         "fixed_values_excluded": True},
         })
-        candidates: list[dict[str, Any]] = []
-        for section, step, occurrence, x0, x1, divider, top, bottom, marker_x, marker_y, table in specs:
-            if table:
-                marker = [word for word in words if word[4] == step
-                          and abs(word[0] - marker_x) < 1.1
-                          and abs(word[1] - marker_y) < 1.1]
-                label_bbox = headers[occurrence]
-            else:
-                marker = [word for word in words if word[4] == step
-                          and abs(word[0] - marker_x) < 1.1
-                          and abs(word[1] - marker_y) < 1.1]
-                label_bbox = list(map(float, marker[0][:4])) if len(marker) == 1 else []
-            # Rows 3–5 in the three-column table print their step marker once at
-            # the right edge of the entire table; it is reused with column context.
-            if table and len(marker) != 1:
-                marker = [word for word in words if word[4] == step
-                          and abs(word[0] - 576.) < 1.1
-                          and abs(word[1] - marker_y) < 1.1]
-            covered = x0
-            for left, right in sorted((left, right) for y, left, right in horizontal
-                                      if abs(y - bottom) < .7 and right >= x0 - .7 and left <= x1 + .7):
-                if left > covered + .9:
-                    break
-                covered = max(covered, right)
-            has_divider = any(abs(x - divider) < .3 and y0 - .3 <= top + .3
-                              and y1 + .3 >= bottom - .3 for x, y0, y1 in vertical)
-            if len(marker) != 1 or covered < x1 - .7 or not has_divider:
-                raise ValueError(f"T2203 Alberta worksheet {section} step {step} occurrence {occurrence} geometry is missing")
-            if not table:
-                label_bbox = list(map(float, marker[0][:4]))
-            candidates.append({
-                "field_id": f"T2203:{edition_id}:ab428mj-page78:{section}:{step}:{occurrence}:decimal",
-                "identifier_kind": "worksheet_step", "printed_identifier": step,
-                "section_id": section, "occurrence": occurrence, "value_type": "decimal",
-                "description": (f"{labels[section]} step {step}, occurrence {occurrence + 1}." if table else
-                                f"{labels[section]} step {step}."),
-                "page_index": 77,
-                "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
-                "label_bbox": label_bbox,
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "decimal_divider_x": divider,
-                "extraction_method": "t2203-ab428mj-page78-v1",
-                "status": "geometry_candidate_review_required",
-                "evidence": {"form_section": section, "worksheet_step": step,
-                             "occurrence_context": f"dependant_{occurrence + 1}" if table else None,
-                             "runtime_anchor_text": (
-                                 f"Dependant {occurrence + 1}" if en else
-                                 f"Personne à charge {occurrence + 1}") if table else step,
-                             "localized_source_text": labels[section],
-                             "cell_bounds": [x0, top, x1, bottom],
-                             "decimal_divider_x": divider,
-                             "printed_operators_excluded": True,
-                             "fixed_values_excluded": True},
-            })
-        if len(candidates) != 21:
-            raise ValueError(f"T2203 Alberta page 78 expected 21 writable values, found {len(candidates)}")
-        return candidates
+    if len(candidates) != 21:
+        raise ValueError(f"T2203 Alberta page 78 expected 21 writable values, found {len(candidates)}")
+    return candidates
 
 
 def extract_t2203_ab428mj_page78_rules(

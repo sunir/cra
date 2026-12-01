@@ -1,0 +1,32 @@
+{
+  "experiment": "[P6] Replace PyMuPDF page reads in the T2203 AB428MJ page-78 extractor with the backend-neutral PageGeometry model",
+  "hypothesis": "The existing measured cell map can retain exact cell geometry and field identities when text, words, and vector segments are read through PageGeometry.",
+  "source_pdf": "data/sources/t1-t2203/t2203-25{e,f}.pdf",
+  "page_index": 77,
+  "backend": "PdfPlumberBackend via read_pdf_geometry",
+  "results": {
+    "english": {
+      "fields": 21,
+      "field_ids_exact": true,
+      "descriptions_exact": true,
+      "cell_bboxes_exact": true,
+      "maximum_label_bbox_drift_points": 0.151083,
+      "bilingual_roundtrip_test": "passed"
+    },
+    "french": {
+      "fields": 21,
+      "field_ids_exact": true,
+      "descriptions_exact": true,
+      "cell_bboxes_exact": true,
+      "maximum_label_bbox_drift_points": 0.418123,
+      "bilingual_roundtrip_test": "passed"
+    },
+    "focused_tests": "2 passed, 327 deselected"
+  },
+  "method": "Compared current output with the committed PyMuPDF implementation from HEAD. Cell bounds were unchanged; label bounds use grouped page words instead of PyMuPDF phrase-search bounds. The end-to-end tests ingested each language, filled all 21 values, and read back every value.",
+  "tradeoffs": [
+    "The coordinate-space identifier is now backend-neutral (`page_top_left_points`).",
+    "The French grouped header label bbox differs by at most 0.419 points from PyMuPDF phrase-search geometry."
+  ],
+  "remaining_license_status": "PyMuPDF remains used by other static_layout extractors and remains in the dependency lock; this experiment does not establish project-wide Apache-2.0 compatibility."
+}

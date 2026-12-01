@@ -5181,7 +5181,7 @@ def test_t2203_ab428mj_page78_age_dependant_roundtrip_bilingually(
         | {("58200", "6", 0)}
     )
     assert all(field["page_index"] == 77 and field["value_type"] == "decimal"
-               and field["coordinate_space"] == "pymupdf_page_top_left_points"
+               and field["coordinate_space"] == "page_top_left_points"
                and field["label_bbox"] for field in fields)
     assert all(operator not in text for text in visible for operator in ("–", "−", "=", "÷", "×"))
     table_fields = [field for field in fields if field["section_id"] == "58200"
