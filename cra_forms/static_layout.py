@@ -9351,6 +9351,8 @@ def extract_t2203_nbs2mj_page41_candidates(
     """Map New Brunswick spouse-transfer Schedule NB(S2)MJ on page 41."""
     if language not in {"en", "fr"}:
         raise ValueError("T2203 NB(S2)MJ extraction requires an official language")
+    from .pdf_geometry import read_pdf_geometry
+
     labels = {
         "en": {
             "title": "Schedule NB(S2)MJ", "1": "Age amount", "2": "Pension income amount",
@@ -9390,69 +9392,65 @@ def extract_t2203_nbs2mj_page41_candidates(
         ("11",1,488.75,570.25,438.,462.,441.,465.,552.,576.,453.,True),
         ("12",0,488.75,570.50,462.,495.,465.,498.,552.,576.,486.,True),
     ]
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as doc:
-        if len(doc) <= 40:
-            raise ValueError("T2203 NB(S2)MJ page 41 is missing")
-        page = doc[40]
-        source = " ".join(page.get_text("text").split())
-        required = (labels["title"], "51,306" if language == "en" else "51 306 $",
-                    "9.4%" if language == "en" else "9,4 %", labels["12"], "58640")
-        if any(fragment.casefold() not in source.casefold() for fragment in required):
-            raise ValueError("T2203 NB(S2)MJ page 41 localized content does not match")
-        horizontal: list[tuple[float,float,float]] = []
-        vertical: list[tuple[float,float,float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "re":
-                    r = item[1]
-                    horizontal.extend(((float(r.y0),float(r.x0),float(r.x1)),(float(r.y1),float(r.x0),float(r.x1))))
-                    vertical.extend(((float(r.x0),float(r.y0),float(r.y1)),(float(r.x1),float(r.y0),float(r.y1))))
-                elif item[0] == "l":
-                    a,b=item[1],item[2]
-                    if abs(a.y-b.y)<.1: horizontal.append((float(a.y),*sorted((float(a.x),float(b.x)))))
-                    elif abs(a.x-b.x)<.1: vertical.append((float(a.x),*sorted((float(a.y),float(b.y)))))
-        candidates=[]
-        for line,occ,left,right,et,eb,ft,fb,divider,marker_x,marker_y,operator in specs:
-            top,bottom=(ft,fb) if language=="fr" else (et,eb)
-            if line=="6" and occ==0:
-                phrase=labels["source"]
-                rects=page.search_for(phrase)
-                if len(rects)!=1:
-                    raise ValueError("T2203 NB(S2)MJ line 6 source label is not unique")
-                # The printed line identifier for this source box is the 6
-                # beside the explanatory branch; retain it as the anchor.
-                anchor_x,anchor_y=(287.1,360.6) if language=="fr" else (245.1,357.6)
-                anchors=[w for w in page.get_text("words") if w[4]=="6"
-                         and abs(w[0]-anchor_x)<1. and abs(w[1]-anchor_y)<1.]
-                if len(anchors)!=1:
-                    raise ValueError("T2203 NB(S2)MJ line 6 source number is not unique")
-                marker_bbox=list(map(float,anchors[0][:4]))
-                left,right,divider=(221.75,303.25,285.) if language=="fr" else (230.75,312.25,294.)
-            else:
-                my=marker_y+(3. if language=="fr" else 0.)
-                matches=[w for w in page.get_text("words") if w[4]==line and abs(w[0]-marker_x)<1. and abs(w[1]-my)<1.5]
-                if len(matches)!=1:
-                    raise ValueError(f"T2203 NB(S2)MJ line {line} marker is not unique")
-                marker_bbox=list(map(float,matches[0][:4]))
-            x0=left+(12. if operator else 0.)
-            covered=max((r for y,l,r in horizontal if abs(y-bottom)<.25 and l<=right+.7 and r>=x0-.7),default=0.)
-            if covered<right-.7 or not any(abs(x-divider)<.4 and y0-.25<=top and y1+.25>=bottom for x,y0,y1 in vertical):
-                raise ValueError(f"T2203 NB(S2)MJ line {line} occurrence {occ} cell geometry is missing")
-            desc=labels.get(line,labels["6"])
-            if line=="6" and occ==0: desc=labels["source"]
-            if line=="10" and occ==1: desc="Line 10 amount carried to the line-11 calculation" if language=="en" else "Montant de la ligne 10 reporté au calcul de la ligne 11"
-            if line=="11" and occ==1: desc="Line 11 amount carried to the line-12 calculation" if language=="en" else "Montant de la ligne 11 reporté au calcul de la ligne 12"
-            candidates.append({"field_id":f"T2203:{edition_id}:nbs2mj:line:{line}:{occ}:decimal",
-                "identifier_kind":"line","printed_identifier":line,"section_id":"NB(S2)MJ","occurrence":occ,
-                "value_type":"decimal","description":desc,"page_index":40,"bbox":[x0+.5,top+.5,right-.5,bottom-.5],
-                "label_bbox":marker_bbox,"coordinate_space":"pymupdf_page_top_left_points",
-                "extraction_method":"t2203-nbs2mj-page41-v1","status":"geometry_candidate_review_required",
-                "decimal_divider_x":divider,"evidence":{"form_section":"Schedule NB(S2)MJ","printed_line":line,
-                    "occurrence":occ,"localized_source_text":desc,"cell_x":[left,right],"cell_y":[top,bottom],
-                    "decimal_divider_x":divider,"fixed_constants":{"2":"$1,000 maximum","6":"$51,306 threshold and 9.4% divisor"}.get(line),
-                    "operator_excluded":operator}})
-        if len(candidates)!=15: raise ValueError("T2203 NB(S2)MJ page 41 must yield 15 fields")
-        return candidates
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(40,))
+    if not pages:
+        raise ValueError("T2203 NB(S2)MJ page 41 is missing")
+    page = pages[0]
+    source_tokens = set(re.findall(r"[^\W_]+", page.text.casefold()))
+    required = (labels["title"], "51,306" if language == "en" else "51 306 $",
+                "9.4%" if language == "en" else "9,4 %", labels["12"], "58640")
+    if any(not set(re.findall(r"[^\W_]+", phrase.casefold())) <= source_tokens for phrase in required):
+        raise ValueError("T2203 NB(S2)MJ page 41 localized content does not match")
+    horizontal, vertical = page.axis_aligned_segments()
+    words = page.of_kind("word")
+
+    def phrase_count(phrase: str) -> int:
+        tokens = [token.casefold() for token in re.findall(r"[^\W_]+", phrase)]
+        word_tokens = [word.text.casefold() for word in words if word.text]
+        return sum(word_tokens[index:index + len(tokens)] == tokens
+                   for index in range(len(word_tokens) - len(tokens) + 1))
+
+    candidates=[]
+    for line,occ,left,right,et,eb,ft,fb,divider,marker_x,marker_y,operator in specs:
+        top,bottom=(ft,fb) if language=="fr" else (et,eb)
+        if line=="6" and occ==0:
+            phrase=labels["source"]
+            if phrase_count(phrase) != 1:
+                raise ValueError("T2203 NB(S2)MJ line 6 source label is not unique")
+            # The printed line identifier for this source box is the 6
+            # beside the explanatory branch; retain it as the anchor.
+            anchor_x,anchor_y=(287.1,360.6) if language=="fr" else (245.1,357.6)
+            anchors=[w for w in words if w.text=="6"
+                     and abs(w.bbox.left-anchor_x)<1. and abs(w.bbox.top-anchor_y)<1.]
+            if len(anchors)!=1:
+                raise ValueError("T2203 NB(S2)MJ line 6 source number is not unique")
+            marker_bbox=[anchors[0].bbox.left,anchors[0].bbox.top,anchors[0].bbox.right,anchors[0].bbox.bottom]
+            left,right,divider=(221.75,303.25,285.) if language=="fr" else (230.75,312.25,294.)
+        else:
+            my=marker_y+(3. if language=="fr" else 0.)
+            matches=[w for w in words if w.text==line and abs(w.bbox.left-marker_x)<1. and abs(w.bbox.top-my)<1.5]
+            if len(matches)!=1:
+                raise ValueError(f"T2203 NB(S2)MJ line {line} marker is not unique")
+            marker_bbox=[matches[0].bbox.left,matches[0].bbox.top,matches[0].bbox.right,matches[0].bbox.bottom]
+        x0=left+(12. if operator else 0.)
+        covered=max((r for y,l,r in horizontal if abs(y-bottom)<.25 and l<=right+.7 and r>=x0-.7),default=0.)
+        if covered<right-.7 or not any(abs(x-divider)<.4 and y0-.25<=top and y1+.25>=bottom for x,y0,y1 in vertical):
+            raise ValueError(f"T2203 NB(S2)MJ line {line} occurrence {occ} cell geometry is missing")
+        desc=labels.get(line,labels["6"])
+        if line=="6" and occ==0: desc=labels["source"]
+        if line=="10" and occ==1: desc="Line 10 amount carried to the line-11 calculation" if language=="en" else "Montant de la ligne 10 reporté au calcul de la ligne 11"
+        if line=="11" and occ==1: desc="Line 11 amount carried to the line-12 calculation" if language=="en" else "Montant de la ligne 11 reporté au calcul de la ligne 12"
+        candidates.append({"field_id":f"T2203:{edition_id}:nbs2mj:line:{line}:{occ}:decimal",
+            "identifier_kind":"line","printed_identifier":line,"section_id":"NB(S2)MJ","occurrence":occ,
+            "value_type":"decimal","description":desc,"page_index":40,"bbox":[x0+.5,top+.5,right-.5,bottom-.5],
+            "label_bbox":marker_bbox,"coordinate_space":page.coordinate_space,
+            "extraction_method":"t2203-nbs2mj-page41-v1","status":"geometry_candidate_review_required",
+            "decimal_divider_x":divider,"evidence":{"form_section":"Schedule NB(S2)MJ","printed_line":line,
+                "occurrence":occ,"localized_source_text":desc,"cell_x":[left,right],"cell_y":[top,bottom],
+                "decimal_divider_x":divider,"fixed_constants":{"2":"$1,000 maximum","6":"$51,306 threshold and 9.4% divisor"}.get(line),
+                "operator_excluded":operator}})
+    if len(candidates)!=15: raise ValueError("T2203 NB(S2)MJ page 41 must yield 15 fields")
+    return candidates
 
 
 def extract_t2203_nbs2mj_page41_rules(
