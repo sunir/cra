@@ -16,6 +16,7 @@ from cra_forms.static_layout import (
     extract_t2203_yts2mj_candidates,
     extract_t2203_month_count_candidate,
     extract_t2203_territorial_child_count_candidate,
+    extract_t2203_territorial_dependant_income_candidate,
 )
 from cra_forms.static_layout_pdfplumber import extract_t2203_part1_candidates
 
@@ -220,3 +221,30 @@ def test_t2203_territorial_child_count_pdfium_preserves_fields_and_rules(monkeyp
         ]
         assert alternate[1][0]["input_field_ids"] == baseline[1][0]["input_field_ids"]
         assert alternate[1][0]["output_field_ids"] == baseline[1][0]["output_field_ids"]
+
+
+def test_t2203_territorial_dependant_income_pdfium_preserves_field_box(monkeypatch):
+    data_dir = Path(__file__).parents[1] / "data/sources/t1-t2203"
+    previous_reader = pdf_geometry.read_pdf_geometry
+    pdfium_backend = PdfiumBackend()
+    for language, filename in (("en", "t2203-25e.pdf"), ("fr", "t2203-25f.pdf")):
+        pdf_bytes = (data_dir / filename).read_bytes()
+        baseline = extract_t2203_territorial_dependant_income_candidate(
+            pdf_bytes, "T2203-2025-printed", language,
+        )
+        with monkeypatch.context() as patcher:
+            patcher.setattr(
+                pdf_geometry,
+                "read_pdf_geometry",
+                lambda data, backend=None, *, page_indices=None: previous_reader(
+                    data, backend=backend or pdfium_backend, page_indices=page_indices,
+                ),
+            )
+            alternate = extract_t2203_territorial_dependant_income_candidate(
+                pdf_bytes, "T2203-2025-printed", language,
+            )
+        assert [field["field_id"] for field in alternate] == [
+            field["field_id"] for field in baseline
+        ]
+        assert alternate[0]["bbox"] == baseline[0]["bbox"]
+        assert alternate[0]["description"] == baseline[0]["description"]

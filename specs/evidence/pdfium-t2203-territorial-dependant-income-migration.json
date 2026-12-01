@@ -1,0 +1,23 @@
+{
+  "experiment": "[P6] Can the repeated territorial dependant-income extractor use intrinsic PDF geometry without changing its input box or filling behavior?",
+  "date": "2026-12-01",
+  "hypothesis": "The second occurrence of line 56120 can be identified from positioned words and vector rules in PageGeometry with unchanged bilingual field identity and writable geometry.",
+  "method": {
+    "backend_parity": "Compared the English and French page-11 field candidates produced by PDFPlumber and PDFium.",
+    "end_to_end": "Ran the existing English and French T2203 repeated-dependant-income ingest, fill, and readback tests with PdfiumBackend selected as the default geometry reader."
+  },
+  "result": {
+    "language_cases": 2,
+    "field_ids_descriptions_and_writable_bboxes": "exact match",
+    "pdfium_end_to_end_tests_passed": 2,
+    "pdfium_end_to_end_tests_failed": 0,
+    "backend_parity_tests": "1 passed"
+  },
+  "decision": "Use PageGeometry for this extractor. Its field ID, description, and writable box are identical under PDFPlumber and PDFium, and both languages pass full fill/readback.",
+  "tradeoff": "No measured output change in this bilingual sample.",
+  "scope_limits": [
+    "This migration covers the second printed occurrence of line 56120 on T2203 page 11.",
+    "Ten production PyMuPDF open calls remain in static_layout.py; PyMuPDF is still a declared dependency.",
+    "This result does not establish repository-wide Apache-2.0 compliance."
+  ]
+}

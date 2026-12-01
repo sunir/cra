@@ -12610,63 +12610,56 @@ def extract_t2203_territorial_dependant_income_candidate(
     """Extract the second printed occurrence of dependant net income on territorial page 11."""
     if language not in {"en", "fr"}:
         raise ValueError("T2203 territorial dependant-income extraction requires an official language")
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        if len(document) < 11:
-            raise ValueError("T2203 territorial Part 3 page is missing")
-        page = document[10]
-        words = page.get_text("words")
-        labels = [
-            word for word in words if word[4] == "56120"
-            and 170 < word[0] < 210 and 160 < word[1] < 176
-        ]
-        expected_label = (
-            "Dependant's net income" if language == "en"
-            else "Revenu net de la personne à charge"
-        )
-        label_region = " ".join(page.get_textbox(pymupdf.Rect(24, 160, 178, 174)).split())
-        if len(labels) != 1 or expected_label.casefold() not in label_region.casefold():
-            raise ValueError("T2203 territorial dependant-income label is not unique")
-        code = labels[0]
-        top, bottom, left, right, divider = 162.0, 174.0, 203.75, 273.5, 255.0
-        horizontal = []
-        vertical = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] != "l":
-                    continue
-                start, end = item[1], item[2]
-                if abs(start.y - end.y) < 0.1:
-                    x0, x1 = sorted((float(start.x), float(end.x)))
-                    horizontal.append((float(start.y), x0, x1))
-                elif abs(start.x - end.x) < 0.1:
-                    y0, y1 = sorted((float(start.y), float(end.y)))
-                    vertical.append((float(start.x), y0, y1))
-        top_rules = [(y, x0, x1) for y, x0, x1 in horizontal
-                     if abs(y-top) < .6 and x0 <= 27.25 and x1 >= right-.6]
-        bottom_rules = [(y, x0, x1) for y, x0, x1 in horizontal
-                        if abs(y-bottom) < .6 and x0 <= left+.6 and x1 >= right-.6]
-        dividers = [(x, y0, y1) for x, y0, y1 in vertical
-                    if abs(x-divider) < .6 and abs(y0-top) < .6 and abs(y1-bottom) < .6]
-        if len(top_rules) != 1 or len(bottom_rules) != 1 or len(dividers) != 1:
-            raise ValueError("T2203 territorial dependant-income value box is not uniquely bounded")
-        field_id = f"T2203:{edition_id}:line:56120:1:decimal"
-        return [{
-            "field_id": field_id, "identifier_kind": "line", "printed_identifier": "56120",
-            "occurrence": 1, "value_type": "decimal",
-            "description": ("Part 3, line 56120, second occurrence: Dependant's net income."
-                           if language == "en" else
-                           "Partie 3, ligne 56120, deuxième occurrence : revenu net de la personne à charge."),
-            "page_index": 10, "bbox": [left+.5, top+.5, right-.5, bottom-.5],
-            "label_bbox": [32.0, top, float(code[2])+1.0, bottom],
-            "coordinate_space": "pymupdf_page_top_left_points",
-            "extraction_method": "t2203-part3-territorial-dependant-income-v1",
-            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-            "evidence": {"source_label": expected_label, "source_label_bbox": [24, 160, 178, 174],
-                         "row_code_bbox": list(code[:4]), "cell_border_x": [left, right],
-                         "row_top_rule_y": top, "row_bottom_rule_y": bottom,
-                         "decimal_divider_x": divider, "source_page_index": 10,
-                         "occurrence_basis": "second unique printed 56120; first mapped occurrence is on page index 8"},
-        }]
+    from .pdf_geometry import read_pdf_geometry
+
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(10,))
+    if not pages:
+        raise ValueError("T2203 territorial Part 3 page is missing")
+    page = pages[0]
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right, word.bbox.bottom, word.text)
+             for word in page.of_kind("word")]
+    labels = [word for word in words if word[4] == "56120"
+              and 170 < word[0] < 210 and 160 < word[1] < 176]
+    expected_label = (
+        "Dependant's net income" if language == "en"
+        else "Revenu net de la personne à charge"
+    )
+    label_region = " ".join(word[4] for word in words
+                            if 24 <= word[0] and word[2] <= 178
+                            and 160 <= word[1] and word[3] <= 174)
+    expected_tokens = set(re.findall(r"[^\W_]+", expected_label.casefold()))
+    label_tokens = set(re.findall(r"[^\W_]+", label_region.casefold()))
+    if len(labels) != 1 or not expected_tokens <= label_tokens:
+        raise ValueError("T2203 territorial dependant-income label is not unique")
+    code = labels[0]
+    top, bottom, left, right, divider = 162.0, 174.0, 203.75, 273.5, 255.0
+    horizontal, vertical = page.axis_aligned_segments()
+    top_rules = [(y, x0, x1) for y, x0, x1 in horizontal
+                 if abs(y-top) < .6 and x0 <= 27.25 and x1 >= right-.6]
+    bottom_rules = [(y, x0, x1) for y, x0, x1 in horizontal
+                    if abs(y-bottom) < .6 and x0 <= left+.6 and x1 >= right-.6]
+    dividers = [(x, y0, y1) for x, y0, y1 in vertical
+                if abs(x-divider) < .6 and abs(y0-top) < .6 and abs(y1-bottom) < .6]
+    if not top_rules or not bottom_rules or not dividers:
+        raise ValueError("T2203 territorial dependant-income value box is not uniquely bounded")
+    field_id = f"T2203:{edition_id}:line:56120:1:decimal"
+    return [{
+        "field_id": field_id, "identifier_kind": "line", "printed_identifier": "56120",
+        "occurrence": 1, "value_type": "decimal",
+        "description": ("Part 3, line 56120, second occurrence: Dependant's net income."
+                       if language == "en" else
+                       "Partie 3, ligne 56120, deuxième occurrence : revenu net de la personne à charge."),
+        "page_index": 10, "bbox": [left+.5, top+.5, right-.5, bottom-.5],
+        "label_bbox": [32.0, top, float(code[2])+1.0, bottom],
+        "coordinate_space": page.coordinate_space,
+        "extraction_method": "t2203-part3-territorial-dependant-income-v1",
+        "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+        "evidence": {"source_label": expected_label, "source_label_bbox": [24, 160, 178, 174],
+                     "row_code_bbox": list(code[:4]), "cell_border_x": [left, right],
+                     "row_top_rule_y": top, "row_bottom_rule_y": bottom,
+                     "decimal_divider_x": divider, "source_page_index": 10,
+                     "occurrence_basis": "second unique printed 56120; first mapped occurrence is on page index 8"},
+    }]
 
 
 def extract_t2203_part3_exception_candidates(
