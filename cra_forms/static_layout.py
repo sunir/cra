@@ -11577,140 +11577,150 @@ def extract_t2203_pe428_young_children_candidates(
     """Map the bilingual PE428MJ child-detail grid and its eligible-month total."""
     if language not in {"en", "fr"}:
         raise ValueError("T2203 PE young-children extraction requires an official language")
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        if len(document) < 23:
-            raise ValueError("T2203 PE428MJ page 23 is missing")
-        page = document[22]
-        words = page.get_text("words")
-        if language == "en":
-            anchors = [
-                ("name", "Child's", [116.2, 530.0, 145.8, 539.0]),
-                ("relationship", "Relationship", [279.2, 530.0, 333.3, 539.0]),
-                ("birth_year", "Year", [389.1, 535.5, 405.9, 543.5]),
-                ("birth_month", "Month", [426.9, 535.5, 449.1, 543.5]),
-                ("birth_day", "Day", [471.4, 535.5, 485.6, 543.5]),
-                ("eligible_months", "Number", [520.5, 524.0, 554.5, 533.0]),
-            ]
-            rows = [(546.0, 558.0), (558.0, 570.0), (570.0, 582.0)]
-            total_row = (582.0, 594.0)
-            columns = {
-                "name": (24.0, 264.0), "relationship": (264.0, 378.0),
-                "birth_year": (378.0, 417.0), "birth_month": (417.0, 459.0),
-                "birth_day": (459.0, 498.0),
-            }
-            month_columns = [(498.0, 588.0), (510.0, 588.0), (510.0, 588.0)]
-            total_column = (510.0, 588.0)
-            plus_x = 498.0
-            section_label = "Details of amount for young children"
-        else:
-            anchors = [
-                ("name", "Nom", [108.9, 560.0, 128.9, 569.0]),
-                ("relationship", "Lien", [284.7, 555.0, 303.2, 564.0]),
-                ("birth_year", "Année", [385.9, 565.5, 409.1, 573.5]),
-                ("birth_month", "Mois", [429.6, 565.5, 446.4, 573.5]),
-                ("birth_day", "Jour", [466.2, 565.5, 481.8, 573.5]),
-                ("eligible_months", "Nombre", [504.7, 555.0, 538.7, 564.0]),
-            ]
-            rows = [(576.0, 588.0), (588.0, 600.0), (600.0, 612.0)]
-            total_row = (612.0, 624.0)
-            columns = {
-                "name": (24.0, 261.0), "relationship": (261.0, 375.0),
-                "birth_year": (375.0, 420.0), "birth_month": (420.0, 456.0),
-                "birth_day": (456.0, 492.0),
-            }
-            month_columns = [(492.0, 588.0), (504.0, 588.0), (504.0, 588.0)]
-            total_column = (504.0, 588.0)
-            plus_x = 492.0
-            section_label = "Détails sur le montant pour jeunes enfants"
+    from .pdf_geometry import read_pdf_geometry
 
-        page_text = " ".join(page.get_text("text").split())
-        if section_label.casefold() not in page_text.casefold():
-            raise ValueError("T2203 PE young-children section label is missing")
-        for _, anchor, bbox in anchors:
-            rect = pymupdf.Rect(*bbox)
-            if anchor not in " ".join(page.get_textbox(rect).split()):
-                raise ValueError(f"T2203 PE child-grid header {anchor!r} is not at its pinned location")
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(22,))
+    if not pages:
+        raise ValueError("T2203 PE428MJ page 23 is missing")
+    page = pages[0]
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right, word.bbox.bottom, word.text)
+             for word in page.of_kind("word")]
 
-        # Confirm the two operator columns and each row's printed bottom rule.
-        plus_words = [word for word in words if word[4] == "+"
-                      and abs((word[0] + word[2]) / 2 - (plus_x + 6.0)) < 1.5]
-        if len(plus_words) != 2:
-            raise ValueError("T2203 PE child-grid plus signs are not uniquely located")
-        if language == "en":
-            equals_words = [word for word in words if word[4] == "=" and 497 < word[0] < 511
-                            and 582 <= word[1] <= 594]
-            if len(equals_words) != 1:
-                raise ValueError("T2203 PE child-grid total equals sign is not uniquely located")
-        else:
-            equals_words = [word for word in words if word[4] == "=" and 491 < word[0] < 505
-                            and 612 <= word[1] <= 624]
-            if len(equals_words) != 1:
-                raise ValueError("T2203 PE child-grid total equals sign is not uniquely located")
+    def text_in_box(x0: float, y0: float, x1: float, y1: float) -> str:
+        selected = [word for word in words if word[0] < x1 and word[2] > x0
+                    and word[1] < y1 and word[3] > y0]
+        return " ".join(word[4] for word in sorted(selected, key=lambda word: (word[1], word[0])))
 
-        localized = {key: anchor for key, anchor, _ in anchors}
-        headers = {key: bbox for key, _, bbox in anchors}
-        fields: list[dict[str, Any]] = []
-        for row_index, (top, bottom) in enumerate(rows, 1):
-            row_specs = [
-                ("name", "text", columns["name"]),
-                ("relationship", "text", columns["relationship"]),
-                ("birth_year", "integer", columns["birth_year"]),
-                ("birth_month", "integer", columns["birth_month"]),
-                ("birth_day", "integer", columns["birth_day"]),
-                ("eligible_months", "integer", month_columns[row_index - 1]),
-            ]
-            for column_name, value_type, (left, right) in row_specs:
-                field_id = f"T2203:{edition_id}:pe428mj:child:{row_index}:{column_name}:{value_type}"
-                if column_name == "eligible_months":
-                    description = (
-                        f"PE428MJ, child {row_index}: number of months eligible for the young children amount."
-                        if language == "en" else
-                        f"PE428MJ, enfant {row_index} : nombre de mois admissibles au montant pour jeunes enfants."
-                    )
-                elif column_name == "name":
-                    description = (f"PE428MJ, child {row_index}: child's name." if language == "en"
-                                   else f"PE428MJ, enfant {row_index} : nom de l'enfant.")
-                elif column_name == "relationship":
-                    description = (f"PE428MJ, child {row_index}: relationship to you." if language == "en"
-                                   else f"PE428MJ, enfant {row_index} : lien de parenté avec vous.")
-                else:
-                    description = (f"PE428MJ, child {row_index}: date of birth {column_name.removeprefix('birth_')}."
-                                   if language == "en" else
-                                   f"PE428MJ, enfant {row_index} : date de naissance, {localized[column_name].lower()}.")
-                fields.append({
-                    "field_id": field_id, "identifier_kind": "field_key", "printed_identifier": None,
-                    "occurrence": 0, "value_type": value_type, "description": description,
-                    "page_index": 22, "bbox": [left + 0.5, top + 0.5, right - 0.5, bottom - 0.5],
-                    "label_bbox": headers[column_name],
-                    "coordinate_space": "pymupdf_page_top_left_points",
-                    "extraction_method": "t2203-pe428mj-young-children-v1",
-                    "status": "geometry_candidate_review_required",
-                    "evidence": {"anchor_text": localized[column_name], "child_index": row_index,
-                                 "child_column": column_name, "row_bbox": [left, top, right, bottom],
-                                 "source_page_index": 22},
-                })
+    if language == "en":
+        anchors = [
+            ("name", "Child's", [116.2, 530.0, 145.8, 539.0]),
+            ("relationship", "Relationship", [279.2, 530.0, 333.3, 539.0]),
+            ("birth_year", "Year", [389.1, 535.5, 405.9, 543.5]),
+            ("birth_month", "Month", [426.9, 535.5, 449.1, 543.5]),
+            ("birth_day", "Day", [471.4, 535.5, 485.6, 543.5]),
+            ("eligible_months", "Number", [520.5, 524.0, 554.5, 533.0]),
+        ]
+        rows = [(546.0, 558.0), (558.0, 570.0), (570.0, 582.0)]
+        total_row = (582.0, 594.0)
+        columns = {
+            "name": (24.0, 264.0), "relationship": (264.0, 378.0),
+            "birth_year": (378.0, 417.0), "birth_month": (417.0, 459.0),
+            "birth_day": (459.0, 498.0),
+        }
+        month_columns = [(498.0, 588.0), (510.0, 588.0), (510.0, 588.0)]
+        total_column = (510.0, 588.0)
+        plus_x = 498.0
+        section_label = "Details of amount for young children"
+    else:
+        anchors = [
+            ("name", "Nom", [108.9, 560.0, 128.9, 569.0]),
+            ("relationship", "Lien", [284.7, 555.0, 303.2, 564.0]),
+            ("birth_year", "Année", [385.9, 565.5, 409.1, 573.5]),
+            ("birth_month", "Mois", [429.6, 565.5, 446.4, 573.5]),
+            ("birth_day", "Jour", [466.2, 565.5, 481.8, 573.5]),
+            ("eligible_months", "Nombre", [504.7, 555.0, 538.7, 564.0]),
+        ]
+        rows = [(576.0, 588.0), (588.0, 600.0), (600.0, 612.0)]
+        total_row = (612.0, 624.0)
+        columns = {
+            "name": (24.0, 261.0), "relationship": (261.0, 375.0),
+            "birth_year": (375.0, 420.0), "birth_month": (420.0, 456.0),
+            "birth_day": (456.0, 492.0),
+        }
+        month_columns = [(492.0, 588.0), (504.0, 588.0), (504.0, 588.0)]
+        total_column = (504.0, 588.0)
+        plus_x = 492.0
+        section_label = "Détails sur le montant pour jeunes enfants"
 
-        left, right = total_column
-        top, bottom = total_row
-        total_id = f"T2203:{edition_id}:pe428mj:young_children_total_months:integer"
-        fields.append({
-            "field_id": total_id, "identifier_kind": "field_key", "printed_identifier": None,
-            "occurrence": 0, "value_type": "integer",
-            "description": ("PE428MJ: total eligible months for the young children amount; transfer to Part 3 line 58229."
-                           if language == "en" else
-                           "PE428MJ : nombre total de mois admissibles au montant pour jeunes enfants; reportez à la ligne 58229 de la partie 3."),
-            "page_index": 22, "bbox": [left + 0.5, top + 0.5, right - 0.5, bottom - 0.5],
-            "label_bbox": headers["eligible_months"],
-            "coordinate_space": "pymupdf_page_top_left_points",
-            "extraction_method": "t2203-pe428mj-young-children-v1",
-            "status": "geometry_candidate_review_required",
-            "evidence": {"anchor_text": localized["eligible_months"], "child_column": "total_months",
-                         "row_bbox": [left, top, right, bottom], "printed_equals_bbox": list(equals_words[0][:4]),
-                         "source_page_index": 22},
-        })
-        if len(fields) != 19 or len({field["field_id"] for field in fields}) != 19:
-            raise ValueError("T2203 PE child-grid extraction did not produce all 19 unique fields")
-        return fields
+    page_text = " ".join(page.text.split())
+    if section_label.casefold() not in page_text.casefold():
+        raise ValueError("T2203 PE young-children section label is missing")
+    for _, anchor, bbox in anchors:
+        anchor_text = re.sub(r"[^\w]", "", anchor.casefold())
+        pinned_text = re.sub(r"[^\w]", "", text_in_box(*bbox).casefold())
+        if anchor_text not in pinned_text:
+            raise ValueError(f"T2203 PE child-grid header {anchor!r} is not at its pinned location")
+
+    # Confirm the two operator columns and each row's printed bottom rule.
+    plus_words = [word for word in words if word[4] == "+"
+                  and abs((word[0] + word[2]) / 2 - (plus_x + 6.0)) < 1.5]
+    if len(plus_words) != 2:
+        raise ValueError("T2203 PE child-grid plus signs are not uniquely located")
+    if language == "en":
+        equals_words = [word for word in words if word[4] == "=" and 497 < word[0] < 511
+                        and 582 <= word[1] <= 594]
+        if len(equals_words) != 1:
+            raise ValueError("T2203 PE child-grid total equals sign is not uniquely located")
+    else:
+        equals_words = [word for word in words if word[4] == "=" and 491 < word[0] < 505
+                        and 612 <= word[1] <= 624]
+        if len(equals_words) != 1:
+            raise ValueError("T2203 PE child-grid total equals sign is not uniquely located")
+
+    localized = {key: anchor for key, anchor, _ in anchors}
+    headers = {key: bbox for key, _, bbox in anchors}
+    fields: list[dict[str, Any]] = []
+    for row_index, (top, bottom) in enumerate(rows, 1):
+        row_specs = [
+            ("name", "text", columns["name"]),
+            ("relationship", "text", columns["relationship"]),
+            ("birth_year", "integer", columns["birth_year"]),
+            ("birth_month", "integer", columns["birth_month"]),
+            ("birth_day", "integer", columns["birth_day"]),
+            ("eligible_months", "integer", month_columns[row_index - 1]),
+        ]
+        for column_name, value_type, (left, right) in row_specs:
+            field_id = f"T2203:{edition_id}:pe428mj:child:{row_index}:{column_name}:{value_type}"
+            if column_name == "eligible_months":
+                description = (
+                    f"PE428MJ, child {row_index}: number of months eligible for the young children amount."
+                    if language == "en" else
+                    f"PE428MJ, enfant {row_index} : nombre de mois admissibles au montant pour jeunes enfants."
+                )
+            elif column_name == "name":
+                description = (f"PE428MJ, child {row_index}: child's name." if language == "en"
+                               else f"PE428MJ, enfant {row_index} : nom de l'enfant.")
+            elif column_name == "relationship":
+                description = (f"PE428MJ, child {row_index}: relationship to you." if language == "en"
+                               else f"PE428MJ, enfant {row_index} : lien de parenté avec vous.")
+            else:
+                description = (f"PE428MJ, child {row_index}: date of birth {column_name.removeprefix('birth_')}."
+                               if language == "en" else
+                               f"PE428MJ, enfant {row_index} : date de naissance, {localized[column_name].lower()}.")
+            fields.append({
+                "field_id": field_id, "identifier_kind": "field_key", "printed_identifier": None,
+                "occurrence": 0, "value_type": value_type, "description": description,
+                "page_index": 22, "bbox": [left + 0.5, top + 0.5, right - 0.5, bottom - 0.5],
+                "label_bbox": headers[column_name],
+                "coordinate_space": page.coordinate_space,
+                "extraction_method": "t2203-pe428mj-young-children-v1",
+                "status": "geometry_candidate_review_required",
+                "evidence": {"anchor_text": localized[column_name], "child_index": row_index,
+                             "child_column": column_name, "row_bbox": [left, top, right, bottom],
+                             "source_page_index": 22},
+            })
+
+    left, right = total_column
+    top, bottom = total_row
+    total_id = f"T2203:{edition_id}:pe428mj:young_children_total_months:integer"
+    fields.append({
+        "field_id": total_id, "identifier_kind": "field_key", "printed_identifier": None,
+        "occurrence": 0, "value_type": "integer",
+        "description": ("PE428MJ: total eligible months for the young children amount; transfer to Part 3 line 58229."
+                       if language == "en" else
+                       "PE428MJ : nombre total de mois admissibles au montant pour jeunes enfants; reportez à la ligne 58229 de la partie 3."),
+        "page_index": 22, "bbox": [left + 0.5, top + 0.5, right - 0.5, bottom - 0.5],
+        "label_bbox": headers["eligible_months"],
+        "coordinate_space": page.coordinate_space,
+        "extraction_method": "t2203-pe428mj-young-children-v1",
+        "status": "geometry_candidate_review_required",
+        "evidence": {"anchor_text": localized["eligible_months"], "child_column": "total_months",
+                     "row_bbox": [left, top, right, bottom], "printed_equals_bbox": list(equals_words[0][:4]),
+                     "source_page_index": 22},
+    })
+    if len(fields) != 19 or len({field["field_id"] for field in fields}) != 19:
+        raise ValueError("T2203 PE child-grid extraction did not produce all 19 unique fields")
+    return fields
 
 
 def extract_t2203_pe428_young_children_rules(
@@ -11934,7 +11944,7 @@ def extract_t2203_pe428_low_income_candidates(
                 "decimal_divider_x": divider,
                 "label_bbox": [float(anchor[0]) - 1, float(anchor[1]) - 1,
                                float(anchor[2]) + 1, float(anchor[3]) + 1],
-                "coordinate_space": "pymupdf_page_top_left_points",
+                "coordinate_space": page.coordinate_space,
                 "extraction_method": "t2203-pe428mj-low-income-v1",
                 "status": "geometry_candidate_review_required",
                 "evidence": {"anchor_text": printed_id, "candidate_key": key,
@@ -13329,7 +13339,7 @@ def extract_t2203_western_additional_inputs(
                     ),
                     "page_index": 8,
                     "bbox": [cell_left + 0.5, top + 0.5, cell_right - 0.5, bottom - 0.5],
-                    "label_bbox": label_bbox, "coordinate_space": "pymupdf_page_top_left_points",
+                    "label_bbox": label_bbox, "coordinate_space": page.coordinate_space,
                     "extraction_method": "t2203-part3-western-additional-input-v1",
                     "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
                     "evidence": {

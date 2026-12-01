@@ -1,0 +1,15 @@
+{
+  "experiment": "[P6] T2203 PE428MJ child grid on the intrinsic geometry interface",
+  "hypothesis": "Replacing direct PyMuPDF extraction with backend-neutral page geometry preserves the 19 bilingual child-grid fields and works with PDFium.",
+  "result": {
+    "languages": ["en", "fr"],
+    "fields_per_language_per_backend": 19,
+    "field_ids_identical": true,
+    "descriptions_identical": true,
+    "writable_bbox_max_delta_points": 0.0,
+    "label_bbox_max_delta_points": 0.0,
+    "targeted_tests": "3 passed"
+  },
+  "tradeoff": "No field-mapping or coordinate drift observed. Pinned header validation now uses intrinsic word geometry and ignores punctuation differences such as PDFium splitting the apostrophe in Child's.",
+  "test_command": "uv run pytest -q tests/test_pdf_geometry.py::test_pdfium_preserves_recent_t2203_field_maps tests/test_t1_t2203_printed_inventory.py::test_t2203_pe428_young_children_grid_geometry_and_written_rules"
+}
