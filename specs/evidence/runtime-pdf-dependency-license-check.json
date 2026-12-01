@@ -1,0 +1,13 @@
+{
+  "experiment": "[NEW] Base runtime package dependency license boundary",
+  "hypothesis": "Moving PyMuPDF out of core dependencies and leaving it only in the test extra makes the built customer runtime wheel independent of its AGPL/commercial terms.",
+  "result": {
+    "wheel_build": "passed",
+    "base_requires_dist_contains_pymupdf": false,
+    "test_extra_contains_pymupdf": true,
+    "uv_lock_check": "passed",
+    "core_pdf_backends": ["PDFPlumber (MIT)", "pypdfium2 (Apache-2.0 OR BSD-3-Clause plus bundled PDFium notices)"]
+  },
+  "scope_limit": "This verifies wheel metadata only. It does not complete platform-specific PDFium bundled-license review, create a third-party notice bundle, or remove PyMuPDF from developer test dependencies.",
+  "verification": "uv lock --check --offline; uv build --wheel; inspect the wheel .dist-info/METADATA Requires-Dist entries"
+}

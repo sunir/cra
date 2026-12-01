@@ -1,0 +1,38 @@
+# PDF dependency license audit
+
+Snapshot: dependencies resolved in `uv.lock` on 2026-12-01. This is a repository engineering audit, not legal advice or a final distribution sign-off.
+
+## Runtime dependencies
+
+| Package | Locked version | License | Distribution notes |
+| --- | ---: | --- | --- |
+| pypdf | 6.19.0 | BSD-3-Clause | Keep the BSD copyright and license text with binary distributions. |
+| requests | 2.34.2 | Apache-2.0 | Preserve `LICENSE` and `NOTICE` when bundling. |
+| cryptography | 50.0.2 | Apache-2.0 OR BSD-3-Clause | Preserve its license files; the wheel includes both license texts. |
+| fonttools | 4.66.1 | MIT | The distribution also contains `LICENSE.external` for separately sourced material; include it if bundling that material. |
+| jsonschema | 4.26.0 | MIT | The lock also brings its MIT-licensed support packages. |
+| pdfplumber | 0.11.11 | MIT | Its PDF text engine, `pdfminer.six`, is MIT. |
+| pypdfium2 | 5.15.2 | Apache-2.0 OR BSD-3-Clause | Its wheel bundles PDFium and build-specific dependency notices under `dist-info/licenses/BUILD_LICENSES`. Keep those notices with the installed wheel or application bundle. Check the selected wheel/build, especially the musl/libgcc variant, because upstream states the included dependencies vary by build. |
+| ReportLab | 5.1.2 | BSD | Preserve its license text when bundling. |
+
+These runtime licenses are permissive and compatible with distributing this project under Apache-2.0, subject to keeping required notices and checking the actual platform-specific PDFium build contents. Primary project sources: [pypdf license](https://github.com/py-pdf/pdf/blob/main/LICENSE), [Requests license](https://github.com/psf/requests/blob/main/LICENSE), [cryptography license declaration](https://github.com/pyca/cryptography/blob/main/src/cryptography/__about__.py), [fontTools license](https://github.com/fonttools/fonttools), [jsonschema license](https://github.com/python-jsonschema/jsonschema/blob/main/pyproject.toml), [pdfplumber repository](https://github.com/jsvine/pdfplumber), [pypdfium2 licensing notes](https://github.com/pypdfium2-team/pypdfium2/blob/main/README.md), and [ReportLab license](https://www.reportlab.com/software/opensource/).
+
+## Test-only dependency
+
+`PyMuPDF` 1.28.2 is now declared only in the optional `test` extra. Its upstream project offers AGPL-3.0 or a commercial license; it is not an Apache/MIT/BSD-compatible runtime choice. It remains there because existing tests use it to create and render test PDFs. Do not install the `test` extra into a customer runtime or redistribute it as the application dependency set. If the requirement is that every development and test dependency must also be permissively licensed, those test helpers still need replacement.
+
+Upstream: [PyMuPDF licensing statement](https://github.com/pymupdf/PyMuPDF/blob/main/README.md?plain=1), [license text](https://github.com/pymupdf/PyMuPDF/blob/main/COPYING).
+
+## Adapter and code findings
+
+- `cra_forms/static_layout.py` no longer imports or opens PyMuPDF PDFs. The T2203 migrations recorded under `specs/evidence/*intrinsic-migration.json` were compared against PDFium and PDFPlumber; their per-form results include the remaining geometry drift.
+- `cra_forms/pdf_geometry.py` defines the backend-neutral page, word, path, and rectangle model with PDFPlumber and PDFium adapters.
+- Many other form extractors still call PDFPlumber directly, especially in `static_layout_pdfplumber.py`. PDFPlumber is permissively licensed, so this does not block Apache-2.0 distribution, but it remains an abstraction gap if the implementation must switch backends without form-level changes.
+- The built CRA wheel metadata was checked after the dependency change: PyMuPDF appears only as `Requires-Dist` guarded by `extra == "test"`; the base runtime `Requires-Dist` list has no PyMuPDF entry.
+
+## Release checks still required
+
+1. Include this project's Apache-2.0 `LICENSE`, the applicable third-party license texts, and required notices in every customer bundle.
+2. Preserve the pypdfium2 wheel's included PDFium and third-party `BUILD_LICENSES` for each supported platform. The lock contains multiple platform wheels; a release bundle must be checked for its actual selected artifact.
+3. Decide whether test-only AGPL tooling is acceptable in the source/test environment. The customer runtime does not depend on it, but the optional extra still installs it.
+4. Migrate the remaining PDFPlumber-bound extractors to `PageGeometry` to complete backend interchangeability.
