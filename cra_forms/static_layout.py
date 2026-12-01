@@ -2482,9 +2482,12 @@ def extract_t2203_sk428mj_page72_rules(
 
 def extract_t2203_sk428mj_page66_dividend_destination(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
-    """Map the Saskatchewan Part 4 line-15 dividend credit on PDF page 66."""
-    return _extract_t2203_sk428mj_page66_dividend_pdfplumber(pdf_bytes, edition_id, language)
+    """Map the Saskatchewan line-15 dividend destination using intrinsic geometry."""
+    return _extract_t2203_sk428mj_page66_dividend_pdfplumber(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 def extract_t2203_sk428mj_page73_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,

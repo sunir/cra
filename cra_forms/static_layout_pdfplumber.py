@@ -7346,6 +7346,7 @@ def _extract_t2203_sks11mj_page69_pdfplumber(
 
 def _extract_t2203_sk428mj_page66_dividend_pdfplumber(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Map the Saskatchewan Part 4 line-15 dividend credit on PDF page 66."""
     if language not in {"en", "fr"}:
@@ -7354,61 +7355,48 @@ def _extract_t2203_sk428mj_page66_dividend_pdfplumber(
     top, bottom, marker_y = (378., 390., 381.) if en else (396., 408., 399.)
     heading = ("Residents of Saskatchewan only: Saskatchewan dividend tax credit (use Worksheet SK428MJ)"
                if en else "Résidents de la Saskatchewan seulement : Crédit d'impôt de la Saskatchewan pour dividendes (utilisez la feuille de travail SK428MJ)")
-    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
-        if len(doc.pages) <= 65:
-            raise ValueError("T2203 SK428MJ page 66 is missing")
-        page = doc.pages[65]
-        words = page.extract_words(x_tolerance=1.5, y_tolerance=3)
-        text = " ".join(word["text"] for word in words)
-        if not _localized_label_tokens_present([heading], text):
-            raise ValueError("T2203 SK428MJ line-15 localized instruction is missing")
-        markers = [word for word in words if word["text"] == "15"
-                   and abs(word["x0"] - 468.) < .8 and abs(word["top"] - marker_y) < .8]
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-
-        def add_segment(x0: float, y0: float, x1: float, y1: float) -> None:
-            if abs(y0 - y1) < .1:
-                horizontal.append((float(y0), *sorted((float(x0), float(x1)))))
-            elif abs(x0 - x1) < .1:
-                vertical.append((float(x0), *sorted((float(y0), float(y1)))))
-
-        for line in page.lines:
-            add_segment(line["x0"], line["top"], line["x1"], line["bottom"])
-        for rect in page.rects:
-            x0, y0, x1, y1 = (float(rect[key]) for key in ("x0", "top", "x1", "bottom"))
-            for segment in ((x0, y0, x1, y0), (x1, y0, x1, y1),
-                            (x1, y1, x0, y1), (x0, y1, x0, y0)):
-                add_segment(*segment)
-        for curve in page.curves:
-            points = [(float(x), float(y)) for x, y in curve.get("pts", [])]
-            for (x0, y0), (x1, y1) in zip(points, points[1:]):
-                add_segment(x0, y0, x1, y1)
-        x0, x1, divider = 392.75, 462.51, 444.
-        covered = x0
-        for left, right in sorted((left, right) for y, left, right in horizontal
-                                  if abs(y - bottom) < .2 and right >= x0 - .7 and left <= x1 + .7):
-            if left > covered + .8:
-                break
-            covered = max(covered, right)
-        has_divider = any(abs(x - divider) < .2 and y0 - .2 <= top and y1 + 1.2 >= bottom
-                          for x, y0, y1 in vertical)
-        if len(markers) != 1 or covered < x1 - .7 or not has_divider:
-            raise ValueError("T2203 SK428MJ line-15 amount cell geometry is missing")
-        description = ("SK428MJ Part 4 line 15: Saskatchewan dividend tax credit from the SK428MJ worksheet."
-                       if en else "SK428MJ partie 4, ligne 15 : crédit d'impôt de la Saskatchewan pour dividendes selon la feuille de travail SK428MJ.")
-        marker = markers[0]
-        return [{"field_id": f"T2203:{edition_id}:sk428mj:part4:line:15:0:decimal",
-            "identifier_kind": "line", "printed_identifier": "15", "section_id": "SK428MJ-Part4",
-            "occurrence": 0, "value_type": "decimal", "description": description,
-            "page_index": 65, "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
-            "label_bbox": [float(marker[key]) for key in ("x0", "top", "x1", "bottom")],
-            "coordinate_space": "pymupdf_page_top_left_points",
-            "extraction_method": "t2203-sk428mj-dividend-destination-page66-v1",
-            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-            "evidence": {"form_section": "SK428MJ Part 4", "printed_line": "15",
-                "localized_instruction": heading, "cell_bounds": [x0, top, x1, bottom],
-                "decimal_divider_x": divider}}]
+    pages = read_pdf_geometry(pdf_bytes, backend=backend, page_indices=(65,))
+    if not pages:
+        raise ValueError("T2203 SK428MJ page 66 is missing")
+    page = pages[0]
+    words = [
+        {"text": word.text or "", "x0": word.bbox.left, "top": word.bbox.top,
+         "x1": word.bbox.right, "bottom": word.bbox.bottom}
+        for word in sorted(page.of_kind("word"), key=lambda item: item.source_order)
+    ]
+    text = " ".join(word["text"] for word in words)
+    if not _localized_label_tokens_present([heading], text):
+        raise ValueError("T2203 SK428MJ line-15 localized instruction is missing")
+    markers = [word for word in words if word["text"] == "15"
+               and abs(word["x0"] - 468.) < .8 and abs(word["top"] - marker_y) < .8]
+    raw_horizontal, raw_vertical = page.axis_aligned_segments()
+    horizontal = [(float(y), float(x0), float(x1)) for y, x0, x1 in raw_horizontal]
+    vertical = [(float(x), float(y0), float(y1)) for x, y0, y1 in raw_vertical]
+    x0, x1, divider = 392.75, 462.51, 444.
+    covered = x0
+    for left, right in sorted((left, right) for y, left, right in horizontal
+                              if abs(y - bottom) < .2 and right >= x0 - .7 and left <= x1 + .7):
+        if left > covered + .8:
+            break
+        covered = max(covered, right)
+    has_divider = any(abs(x - divider) < .2 and y0 - .2 <= top and y1 + 1.2 >= bottom
+                      for x, y0, y1 in vertical)
+    if len(markers) != 1 or covered < x1 - .7 or not has_divider:
+        raise ValueError("T2203 SK428MJ line-15 amount cell geometry is missing")
+    description = ("SK428MJ Part 4 line 15: Saskatchewan dividend tax credit from the SK428MJ worksheet."
+                   if en else "SK428MJ partie 4, ligne 15 : crédit d'impôt de la Saskatchewan pour dividendes selon la feuille de travail SK428MJ.")
+    marker = markers[0]
+    return [{"field_id": f"T2203:{edition_id}:sk428mj:part4:line:15:0:decimal",
+        "identifier_kind": "line", "printed_identifier": "15", "section_id": "SK428MJ-Part4",
+        "occurrence": 0, "value_type": "decimal", "description": description,
+        "page_index": 65, "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
+        "label_bbox": [float(marker[key]) for key in ("x0", "top", "x1", "bottom")],
+        "coordinate_space": page.coordinate_space,
+        "extraction_method": "t2203-sk428mj-dividend-destination-page66-v1",
+        "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+        "evidence": {"form_section": "SK428MJ Part 4", "printed_line": "15",
+            "localized_instruction": heading, "cell_bounds": [x0, top, x1, bottom],
+            "decimal_divider_x": divider}}]
 
 
 def _extract_t2203_ab428mj_prior_page_pdfplumber(

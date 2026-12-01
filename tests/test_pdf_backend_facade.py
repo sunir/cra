@@ -9,6 +9,7 @@ from cra_forms.static_layout import (
     extract_t2203_nl428_disability_transfer_candidates,
     extract_t2203_nl428_medical_candidates,
     extract_t2203_ns428mj_dividend_destination_candidate,
+    extract_t2203_sk428mj_page66_dividend_destination,
     extract_t2203_bc428mj_page83_political_candidates,
     extract_t2203_nu428mj_page100_dividend_candidate,
     extract_t2203_nt428mj_page94_dividend_candidate,
@@ -350,6 +351,29 @@ def test_t2203_ns428mj_dividend_destination_preserves_backend_parity():
             pdf_bytes, "t2203-2025", language,
         )
         actual = extract_t2203_ns428mj_dividend_destination_candidate(
+            pdf_bytes, "t2203-2025", language, backend=backend,
+        )
+        assert len(actual) == len(expected) == 1
+        baseline, alternate = expected[0], actual[0]
+        assert alternate["field_id"] == baseline["field_id"]
+        assert alternate["description"] == baseline["description"]
+        assert alternate["value_type"] == baseline["value_type"]
+        assert alternate["bbox"] == baseline["bbox"]
+        assert max(abs(a - b) for a, b in zip(
+            baseline["label_bbox"], alternate["label_bbox"], strict=True,
+        )) <= 2.0
+
+
+def test_t2203_sk428mj_dividend_destination_preserves_backend_parity():
+    data_dir = Path(__file__).parents[1] / "data/sources/t1-t2203"
+    backend = PdfiumBackend()
+
+    for language, filename in (("en", "t2203-25e.pdf"), ("fr", "t2203-25f.pdf")):
+        pdf_bytes = (data_dir / filename).read_bytes()
+        expected = extract_t2203_sk428mj_page66_dividend_destination(
+            pdf_bytes, "t2203-2025", language,
+        )
+        actual = extract_t2203_sk428mj_page66_dividend_destination(
             pdf_bytes, "t2203-2025", language, backend=backend,
         )
         assert len(actual) == len(expected) == 1

@@ -4724,8 +4724,9 @@ def test_t2203_sk428mj_page73_medical_dividend_political_roundtrip_bilingually(
     assert sum(field["section_id"] == "SK428MJ-line15" for field in fields) == 6
     assert sum(field["section_id"].startswith("SK428MJ-line35-") for field in fields) == 12
     assert all(field["value_type"] == "decimal" and field["decimal_divider_x"] is not None
-               and field["coordinate_space"] == "pymupdf_page_top_left_points"
                and field["label_bbox"] for field in [*destination, *fields])
+    assert destination[0]["coordinate_space"] == "page_top_left_points"
+    assert all(field["coordinate_space"] == "pymupdf_page_top_left_points" for field in fields)
     assert all(text not in {"–", "−", "=", "+", "×"} for text in visible)
     for rule in rules:
         assert rule["logic_status"] == "written_only" and rule["source_page_index"] == 72

@@ -1,0 +1,19 @@
+{
+  "experiment": "[P6] SK428MJ dividend destination uses intrinsic geometry with backend parity",
+  "inputs": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "backends": ["pdfplumber", "pdfium"],
+  "result": {
+    "languages": 2,
+    "fields_per_language": 1,
+    "field_ids_descriptions_types_equal": true,
+    "writable_bbox_delta_points": 0,
+    "label_bbox_max_delta_points": 1.701021729,
+    "coordinate_space": "page_top_left_points",
+    "parity_and_bilingual_integration_tests": "3 passed"
+  },
+  "compatibility_change": "The migrated destination now identifies its coordinates as backend-neutral page_top_left_points. Its writable box is unchanged; the integration test distinguishes this field from unmigrated fields that retain legacy PyMuPDF-tagged coordinates.",
+  "tradeoff": "Writable destination boxes are identical. Label glyph bounds differ by at most 1.702 pt."
+}
