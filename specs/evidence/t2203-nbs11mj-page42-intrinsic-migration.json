@@ -18,10 +18,10 @@
     },
     "maximum_label_bbox_drift_points": 0.1513,
     "bilingual_claim_and_transfer_test": "2/2 passed",
-    "static_layout_PyMuPDF_open_calls_after_migration": 12
+    "static_layout_PyMuPDF_open_calls_after_migration": 13
   },
   "method": "Migrated localized heading and threshold checks, positioned word anchors, and vector geometry to PageGeometry. Compared all field IDs and writable bboxes against the committed extractor. Ran the bilingual claim, destination-link, and printed-operator exclusion test.",
   "result": "All 15 field IDs and writable boxes match in both languages. Label bbox drift is at most 0.1513 points, and the bilingual focused test passes 2/2.",
   "decision": "Use intrinsic page geometry while preserving the French missing-divider case and operator exclusion metadata.",
-  "scope_limit": "This verifies geometry, rule links, and no-operator text boxes for one T2203 page; it does not run an end-to-end PDF fill/readback test for page 42 or establish repository-wide Apache-2.0 compliance. PyMuPDF remains a project dependency and 12 direct opens remain in static_layout.py."
+  "scope_limit": "This verifies geometry, rule links, and no-operator text boxes for one T2203 page; it does not run an end-to-end PDF fill/readback test for page 42 or establish repository-wide Apache-2.0 compliance. PyMuPDF remains a project dependency and 13 direct opens remain in static_layout.py."
 }
