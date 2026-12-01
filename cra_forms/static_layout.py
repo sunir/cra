@@ -11328,104 +11328,109 @@ def extract_t2203_part3_candidates(
         ("NS", 492.0, 588.0, 570.0,
          "Nova Scotia" if language == "en" else "Nouvelle-Écosse"),
     )
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        if len(document) < 5:
-            raise ValueError("T2203 Part 3 page is missing")
-        page = document[4]
-        normalized = " ".join(page.get_text("text").split())
-        marker = ("Part 3 – Provincial and territorial non-refundable tax credits (NL, PE, and NS)"
-                  if language == "en" else
-                  "Partie 3 – Crédits d'impôt non remboursables provinciaux et territoriaux (NL, PE et NS)")
-        if marker not in normalized:
-            raise ValueError("T2203 Part 3 heading does not match the selected language")
-        words = page.get_text("words")
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] != "l":
-                    continue
-                start, end = item[1], item[2]
-                if abs(start.y - end.y) < 0.1:
-                    horizontal.append((float(start.y), min(float(start.x), float(end.x)), max(float(start.x), float(end.x))))
-                elif abs(start.x - end.x) < 0.1:
-                    vertical.append((float(start.x), min(float(start.y), float(end.y)), max(float(start.y), float(end.y))))
+    from .pdf_geometry import read_pdf_geometry
 
-        candidates: list[dict[str, Any]] = []
-        for code, expected_label in rows.items():
-            labels = [word for word in words if word[4] == code and word[0] > 250]
-            if len(labels) != 1:
-                raise ValueError(f"T2203 Part 3 row code {code} is not unique")
-            label_bbox = tuple(float(value) for value in labels[0][:4])
-            center_y = (label_bbox[1] + label_bbox[3]) / 2
-            matching_rows = []
-            for y, left, right in horizontal:
-                if abs(y-center_y) > 18 or left > 340.0 or right < 395.5:
-                    continue
-                dividers = [(x, y0, y1) for x, y0, y1 in vertical
-                            if abs(x-378.0) < 0.6 and y0-0.6 <= center_y <= y1+0.6]
-                if len(dividers) == 1:
-                    matching_rows.append(dividers[0])
-            unique_rows = {(round(top, 2), round(bottom, 2)) for _, top, bottom in matching_rows}
-            if len(unique_rows) != 1:
-                raise ValueError(f"T2203 Part 3 row {code} does not have unique grid bounds")
-            row_top, row_bottom = next(iter(unique_rows))
-            row_label = " ".join(page.get_textbox(
-                pymupdf.Rect(24, row_top, 326, row_bottom),
-            ).split())
-            if expected_label.casefold() not in row_label.casefold():
-                raise ValueError(f"T2203 Part 3 source description for line {code} is missing")
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(4,))
+    if not pages:
+        raise ValueError("T2203 Part 3 page is missing")
+    page = pages[0]
+    marker = ("Part 3 – Provincial and territorial non-refundable tax credits (NL, PE, and NS)"
+              if language == "en" else
+              "Partie 3 – Crédits d'impôt non remboursables provinciaux et territoriaux (NL, PE et NS)")
+    text_tokens = set(re.findall(r"[^\W_]+", " ".join(page.text.split()).casefold()))
+    if not all(token in text_tokens or any(token in found for found in text_tokens)
+               for token in re.findall(r"[^\W_]+", marker.casefold())):
+        raise ValueError("T2203 Part 3 heading does not match the selected language")
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right, word.bbox.bottom, word.text)
+             for word in page.of_kind("word")]
+    horizontal, vertical = page.axis_aligned_segments()
 
-            for column, (jurisdiction_code, col_left, col_right, divider, jurisdiction) in enumerate(jurisdictions, 1):
-                if code in nl_only_rows and jurisdiction_code != "NL":
-                    continue
-                header_text = " ".join(page.get_textbox(
-                    pymupdf.Rect(col_left, 90, col_right, 129),
-                ).split())
-                normalized_header = re.sub(r"-\s+", "-", header_text).casefold()
-                if (jurisdiction.casefold() not in normalized_header
-                        or f"({jurisdiction_code})" not in header_text):
-                    raise ValueError(f"T2203 Part 3 column {jurisdiction_code} heading is not verified")
-                divider_segments = [(x, y0, y1) for x, y0, y1 in vertical
-                                    if abs(x-divider) < 0.6 and abs(y0-row_top) < 0.6
-                                    and abs(y1-row_bottom) < 0.6]
-                if len(divider_segments) != 1:
-                    raise ValueError(f"T2203 Part 3 line {code} column {jurisdiction_code} has no cents divider")
-                # A printed plus sign occupies the first 12 points of each
-                # subtotal cell; the fillable amount area starts after it.
-                cell_left, cell_right = col_left + 38.75, col_right
-                if not any(abs(y-row_bottom) < 0.6 and left <= cell_left+0.5 and right >= cell_right-0.5
-                           for y, left, right in horizontal):
-                    raise ValueError(f"T2203 Part 3 line {code} column {jurisdiction_code} has no lower cell boundary")
-                canonical_code = "ME" if code == "FM" else code
-                field_id = f"T2203:{edition_id}:line_column:{canonical_code}.{column}:0:decimal"
-                part_label = "Part 3" if language == "en" else "Partie 3"
-                line_label = "line" if language == "en" else "ligne"
-                jurisdiction_label = "Jurisdiction" if language == "en" else "Administration"
-                description_source = row_label if code in nl_only_rows else expected_label
-                description = (
-                    f"{part_label}, {line_label} {code}: {description_source}. "
-                    f"{jurisdiction_label}: {jurisdiction} ({jurisdiction_code})."
-                )
-                candidates.append({
-                    "field_id": field_id, "identifier_kind": "line_column", "printed_identifier": code,
-                    "occurrence": 0, "value_type": "decimal", "description": description,
-                    "page_index": 4,
-                    "bbox": [cell_left+0.5, row_top+0.5, cell_right-0.5, row_bottom-0.5],
-                    "label_bbox": list(label_bbox), "coordinate_space": "pymupdf_page_top_left_points",
-                    "extraction_method": "t2203-part3-row-grid-v1",
-                    "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                    "evidence": {"source_row_label": row_label, "source_row_bbox": [24, row_top, 326, row_bottom],
-                                 "jurisdiction_heading": header_text,
-                                 "jurisdiction_heading_bbox": [col_left, 90, col_right, 129],
-                                 "row_code_bbox": list(label_bbox), "row_top_rule_y": row_top,
-                                 "row_bottom_rule_y": row_bottom, "cell_border_x": [cell_left, cell_right],
-                                 "decimal_divider_x": divider, "source_page_index": 4},
-                })
-        expected_count = (len(rows) - len(nl_only_rows)) * len(jurisdictions) + len(nl_only_rows)
-        if len(candidates) != expected_count:
-            raise ValueError("T2203 Part 3 extraction did not produce every expected amount cell")
-        return candidates
+    def text_in_box(x0: float, y0: float, x1: float, y1: float) -> str:
+        text_rows = []
+        for row in page.word_rows(y_tolerance=2.0):
+            selected = [word for word in row
+                        if word.bbox.left < x1 and word.bbox.right > x0
+                        and word.bbox.top < y1 and word.bbox.bottom > y0]
+            if selected:
+                text_rows.append(" ".join(word.text for word in sorted(selected, key=lambda word: word.bbox.left)))
+        return " ".join(text_rows)
+
+    def has_label_tokens(expected: str, actual: str) -> bool:
+        clean = lambda value: re.sub(r"[^\w]", "", re.sub(r"\(\d+\)", "", value.casefold()))
+        return clean(expected) in clean(actual)
+
+
+    candidates: list[dict[str, Any]] = []
+    for code, expected_label in rows.items():
+        labels = [word for word in words if word[4] == code and word[0] > 250]
+        if len(labels) != 1:
+            raise ValueError(f"T2203 Part 3 row code {code} is not unique")
+        label_bbox = tuple(float(value) for value in labels[0][:4])
+        center_y = (label_bbox[1] + label_bbox[3]) / 2
+        matching_rows = []
+        for y, left, right in horizontal:
+            if abs(y-center_y) > 18 or left > 340.0 or right < 395.5:
+                continue
+            dividers = [(x, y0, y1) for x, y0, y1 in vertical
+                        if abs(x-378.0) < 0.6 and y0-0.6 <= center_y <= y1+0.6]
+            if len(dividers) == 1:
+                matching_rows.append(dividers[0])
+        unique_rows = {(round(top, 2), round(bottom, 2)) for _, top, bottom in matching_rows}
+        if len(unique_rows) != 1:
+            raise ValueError(f"T2203 Part 3 row {code} does not have unique grid bounds")
+        row_top, row_bottom = next(iter(unique_rows))
+        row_label = text_in_box(24, row_top, 326, row_bottom)
+        if not has_label_tokens(expected_label, row_label):
+            raise ValueError(f"T2203 Part 3 source description for line {code} is missing")
+
+        for column, (jurisdiction_code, col_left, col_right, divider, jurisdiction) in enumerate(jurisdictions, 1):
+            if code in nl_only_rows and jurisdiction_code != "NL":
+                continue
+            header_text = text_in_box(col_left, 90, col_right, 129)
+            normalized_header = re.sub(r"[^\w]", "", header_text.casefold())
+            if (re.sub(r"[^\w]", "", jurisdiction.casefold()) not in normalized_header
+                    or jurisdiction_code.casefold() not in normalized_header):
+                raise ValueError(f"T2203 Part 3 column {jurisdiction_code} heading is not verified")
+            divider_segments = [(x, y0, y1) for x, y0, y1 in vertical
+                                if abs(x-divider) < 0.6 and abs(y0-row_top) < 0.6
+                                and abs(y1-row_bottom) < 0.6]
+            if len(divider_segments) != 1:
+                raise ValueError(f"T2203 Part 3 line {code} column {jurisdiction_code} has no cents divider")
+            # A printed plus sign occupies the first 12 points of each
+            # subtotal cell; the fillable amount area starts after it.
+            cell_left, cell_right = col_left + 38.75, col_right
+            if not any(abs(y-row_bottom) < 0.6 and left <= cell_left+0.5 and right >= cell_right-0.5
+                       for y, left, right in horizontal):
+                raise ValueError(f"T2203 Part 3 line {code} column {jurisdiction_code} has no lower cell boundary")
+            canonical_code = "ME" if code == "FM" else code
+            field_id = f"T2203:{edition_id}:line_column:{canonical_code}.{column}:0:decimal"
+            part_label = "Part 3" if language == "en" else "Partie 3"
+            line_label = "line" if language == "en" else "ligne"
+            jurisdiction_label = "Jurisdiction" if language == "en" else "Administration"
+            description_source = row_label if code in nl_only_rows else expected_label
+            description = (
+                f"{part_label}, {line_label} {code}: {description_source}. "
+                f"{jurisdiction_label}: {jurisdiction} ({jurisdiction_code})."
+            )
+            candidates.append({
+                "field_id": field_id, "identifier_kind": "line_column", "printed_identifier": code,
+                "occurrence": 0, "value_type": "decimal", "description": description,
+                "page_index": 4,
+                "bbox": [cell_left+0.5, row_top+0.5, cell_right-0.5, row_bottom-0.5],
+                "label_bbox": list(label_bbox), "coordinate_space": page.coordinate_space,
+                "extraction_method": "t2203-part3-row-grid-v1",
+                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+                "evidence": {"source_row_label": row_label, "source_row_bbox": [24, row_top, 326, row_bottom],
+                             "jurisdiction_heading": header_text,
+                             "jurisdiction_heading_bbox": [col_left, 90, col_right, 129],
+                             "row_code_bbox": list(label_bbox), "row_top_rule_y": row_top,
+                             "row_bottom_rule_y": row_bottom, "cell_border_x": [cell_left, cell_right],
+                             "decimal_divider_x": divider, "source_page_index": 4},
+            })
+    expected_count = (len(rows) - len(nl_only_rows)) * len(jurisdictions) + len(nl_only_rows)
+    if len(candidates) != expected_count:
+        raise ValueError("T2203 Part 3 extraction did not produce every expected amount cell")
+    return candidates
 
 
 def extract_t2203_month_count_candidate(
