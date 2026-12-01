@@ -5605,142 +5605,133 @@ def extract_t2203_mb428amj_family_benefit_candidates(
     """Extract the numeric input/result cells on Manitoba Family Tax Benefit page 59."""
     if language not in {"en", "fr"}:
         raise ValueError("T2203 MB428-A MJ extraction requires an official language")
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as doc:
-        if len(doc) <= 58:
-            raise ValueError("T2203 Manitoba Family Tax Benefit page 59 is missing")
-        page = doc[58]
-        text = " ".join(page.get_text("text").split())
-        en = language == "en"
-        title = "Manitoba Family Tax Benefit" if en else "Prestation fiscale pour les familles du Manitoba"
-        if title not in text:
-            raise ValueError("T2203 MB428-A MJ localized title does not match")
-        line_labels = {
-            "2": "Amount for dependent spouse or common-law partner claimed on line 58120" if en else "Montant pour époux ou conjoint de fait à charge à la ligne 58120",
-            "3": "Amount for an eligible dependant claimed on line 58160" if en else "Montant pour une personne à charge admissible demandé à la ligne 58160",
-            "4": "Age amount for self if you were born in 1960 or earlier" if en else "Montant en raison de l'âge pour soi-même si vous êtes né en 1960 ou avant",
-            "5": "Age amount for spouse or common-law partner who was born in 1960 or earlier" if en else "Montant en raison de l'âge pour époux ou conjoint de fait qui est né en 1960 ou avant",
-            "6": "Disability amount for spouse or common-law partner" if en else "Montant pour personnes handicapées pour époux ou conjoint de fait",
-            "7": "Disability amount for self or for a dependant other than your spouse or common-law partner" if en else "Montant pour personnes handicapées pour vous-même ou une personne à charge autre que votre époux ou conjoint de fait",
-            "8": "Amount for disabled dependants born in 2007 or earlier" if en else "Montant pour personnes à charge handicapées nées en 2007 ou avant",
-            "9": "Amount for dependent children born in 2007 or later" if en else "Montant pour enfants à charge nés en 2007 ou après",
-            "10": "Add lines 1 to 9." if en else "Additionnez les lignes 1 à 9.",
-            "11": "Enter your net income from line 23600 of your return." if en else "Inscrivez votre revenu net selon la ligne 23600 de votre déclaration.",
-            "12": "Family tax benefit" if en else "Prestation fiscale pour les familles",
+    en = language == "en"
+    from .pdf_geometry import read_pdf_geometry
+
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(58,))
+    if not pages:
+        raise ValueError("T2203 Manitoba Family Tax Benefit page 59 is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right,
+              word.bbox.bottom, word.text) for word in page.of_kind("word")]
+    title = "Manitoba Family Tax Benefit" if en else "Prestation fiscale pour les familles du Manitoba"
+    source_tokens = set(re.findall(r"[^\W_]+", text.casefold()))
+    if not set(re.findall(r"[^\W_]+", title.casefold())) <= source_tokens:
+        raise ValueError("T2203 MB428-A MJ localized title does not match")
+    line_labels = {
+        "2": "Amount for dependent spouse or common-law partner claimed on line 58120" if en else "Montant pour époux ou conjoint de fait à charge à la ligne 58120",
+        "3": "Amount for an eligible dependant claimed on line 58160" if en else "Montant pour une personne à charge admissible demandé à la ligne 58160",
+        "4": "Age amount for self if you were born in 1960 or earlier" if en else "Montant en raison de l'âge pour soi-même si vous êtes né en 1960 ou avant",
+        "5": "Age amount for spouse or common-law partner who was born in 1960 or earlier" if en else "Montant en raison de l'âge pour époux ou conjoint de fait qui est né en 1960 ou avant",
+        "6": "Disability amount for spouse or common-law partner" if en else "Montant pour personnes handicapées pour époux ou conjoint de fait",
+        "7": "Disability amount for self or for a dependant other than your spouse or common-law partner" if en else "Montant pour personnes handicapées pour vous-même ou une personne à charge autre que votre époux ou conjoint de fait",
+        "8": "Amount for disabled dependants born in 2007 or earlier" if en else "Montant pour personnes à charge handicapées nées en 2007 ou avant",
+        "9": "Amount for dependent children born in 2007 or later" if en else "Montant pour enfants à charge nés en 2007 ou après",
+        "10": "Add lines 1 to 9." if en else "Additionnez les lignes 1 à 9.",
+        "11": "Enter your net income from line 23600 of your return." if en else "Inscrivez votre revenu net selon la ligne 23600 de votre déclaration.",
+        "12": "Family tax benefit" if en else "Prestation fiscale pour les familles",
+    }
+    if any(not set(re.findall(r"[^\W_]+", label.casefold())) <= source_tokens
+           for label in line_labels.values()):
+        raise ValueError("T2203 MB428-A MJ localized line descriptions are incomplete")
+    base_y = {
+        "2": (108., 132.), "3": (132., 156.), "4": (156., 168.),
+        "5": (168., 180.), "6": (180., 192.), "7": (192., 216.),
+        "8": (216., 240.), "9": (240., 264.), "10": (264., 276.),
+        "11": (276., 288.), "12": (288., 312.),
+    }
+    if en:
+        y = base_y
+        count_y = {line: y[line] for line in ("7", "8", "9")}
+    else:
+        y = {
+            "2": (120., 144.), "3": (144., 168.), "4": (168., 180.),
+            "5": (180., 192.), "6": (192., 204.), "7": (204., 237.),
+            "8": (237., 261.), "9": (261., 285.), "10": (285., 297.),
+            "11": (297., 309.), "12": (309., 342.),
         }
-        if any(label.casefold() not in text.casefold() for label in line_labels.values()):
-            raise ValueError("T2203 MB428-A MJ localized line descriptions are incomplete")
-        base_y = {
-            "2": (108., 132.), "3": (132., 156.), "4": (156., 168.),
-            "5": (168., 180.), "6": (180., 192.), "7": (192., 216.),
-            "8": (216., 240.), "9": (240., 264.), "10": (264., 276.),
-            "11": (276., 288.), "12": (288., 312.),
-        }
-        if en:
-            y = base_y
-            count_y = {line: y[line] for line in ("7", "8", "9")}
-        else:
-            y = {
-                "2": (120., 144.), "3": (144., 168.), "4": (168., 180.),
-                "5": (180., 192.), "6": (192., 204.), "7": (204., 237.),
-                "8": (237., 261.), "9": (261., 285.), "10": (285., 297.),
-                "11": (297., 309.), "12": (309., 342.),
-            }
-            count_y = {"7": (204., 237.), "8": y["8"], "9": y["9"]}
+        count_y = {"7": (204., 237.), "8": y["8"], "9": y["9"]}
 
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "l":
-                    a, b = item[1:3]
-                    if abs(a.y - b.y) < .1:
-                        horizontal.append((float(a.y), min(float(a.x), float(b.x)), max(float(a.x), float(b.x))))
-                    elif abs(a.x - b.x) < .1:
-                        vertical.append((float(a.x), min(float(a.y), float(b.y)), max(float(a.y), float(b.y))))
-                elif item[0] == "re":
-                    r = item[1]
-                    horizontal.extend(((float(r.y0), float(r.x0), float(r.x1)),
-                                       (float(r.y1), float(r.x0), float(r.x1))))
-                    vertical.extend(((float(r.x0), float(r.y0), float(r.y1)),
-                                     (float(r.x1), float(r.y0), float(r.y1))))
+    horizontal, vertical = page.axis_aligned_segments()
 
-        def has_horizontal(y_value: float, x0: float, x1: float) -> bool:
-            spans = sorted((left, right) for yy, left, right in horizontal
-                           if abs(yy - y_value) < .35 and right >= x0 - .4 and left <= x1 + .4)
-            covered = x0
-            for left, right in spans:
-                if left > covered + .6:
-                    break
-                covered = max(covered, right)
-            return covered >= x1 - .6
+    def has_horizontal(y_value: float, x0: float, x1: float) -> bool:
+        spans = sorted((left, right) for yy, left, right in horizontal
+                       if abs(yy - y_value) < .35 and right >= x0 - .4 and left <= x1 + .4)
+        covered = x0
+        for left, right in spans:
+            if left > covered + .6:
+                break
+            covered = max(covered, right)
+        return covered >= x1 - .6
 
-        out: list[dict[str, Any]] = []
-        for line, (top, bottom) in y.items():
-            markers = [w for w in page.get_text("words") if w[4] == line
-                       and abs(w[0] - 576.) < 1.5
-                       and top - 3 <= (w[1] + w[3]) / 2 <= bottom + 3]
-            if len(markers) != 1:
-                raise ValueError(f"T2203 MB428-A MJ line {line} marker is not unique")
-            x0, x1, divider = 500.8, 570.5, 552.
-            if not has_horizontal(bottom, x0, x1) or not any(
-                abs(x - divider) < .3 and y0 <= top + .4 and y1 >= bottom - .4
-                for x, y0, y1 in vertical
-            ):
-                raise ValueError(f"T2203 MB428-A MJ line {line} amount cell boundaries are missing")
-            anchor_bbox = [float(markers[0][0]), float(markers[0][1]),
-                           float(markers[0][2]), float(markers[0][3])]
-            label_top = max(0., top - 1.)
-            label_bottom = min(float(page.rect.height), bottom + 1.)
-            field_id = f"T2203:{edition_id}:mb428amj:family-benefit:line:{line}:0:decimal"
-            out.append({
-                "field_id": field_id, "identifier_kind": "line", "printed_identifier": line,
-                "section_id": "MB428-A MJ-family-benefit", "occurrence": 0,
-                "value_type": "decimal", "description": f"MB428-A MJ line {line}: {line_labels[line]}.",
-                "page_index": 58, "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
-                "label_bbox": anchor_bbox, "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": "t2203-mb428amj-family-benefit-page59-v1",
-                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                "evidence": {"form_section": "MB428-A MJ Manitoba Family Tax Benefit",
-                    "printed_line": line, "localized_source_text": line_labels[line],
-                    "cell_rule_y": bottom, "cell_x": [x0, x1],
-                    "decimal_divider_x": divider, "source_page_index": 58},
-            })
+    out: list[dict[str, Any]] = []
+    for line, (top, bottom) in y.items():
+        markers = [w for w in words if w[4] == line
+                   and abs(w[0] - 576.) < 1.5
+                   and top - 3 <= (w[1] + w[3]) / 2 <= bottom + 3]
+        if len(markers) != 1:
+            raise ValueError(f"T2203 MB428-A MJ line {line} marker is not unique")
+        x0, x1, divider = 500.8, 570.5, 552.
+        if not has_horizontal(bottom, x0, x1) or not any(
+            abs(x - divider) < .3 and y0 <= top + .4 and y1 >= bottom - .4
+            for x, y0, y1 in vertical
+        ):
+            raise ValueError(f"T2203 MB428-A MJ line {line} amount cell boundaries are missing")
+        anchor_bbox = [float(markers[0][0]), float(markers[0][1]),
+                       float(markers[0][2]), float(markers[0][3])]
+        label_top = max(0., top - 1.)
+        label_bottom = min(page.height, bottom + 1.)
+        field_id = f"T2203:{edition_id}:mb428amj:family-benefit:line:{line}:0:decimal"
+        out.append({
+            "field_id": field_id, "identifier_kind": "line", "printed_identifier": line,
+            "section_id": "MB428-A MJ-family-benefit", "occurrence": 0,
+            "value_type": "decimal", "description": f"MB428-A MJ line {line}: {line_labels[line]}.",
+            "page_index": 58, "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
+            "label_bbox": anchor_bbox, "coordinate_space": page.coordinate_space,
+            "extraction_method": "t2203-mb428amj-family-benefit-page59-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+            "evidence": {"form_section": "MB428-A MJ Manitoba Family Tax Benefit",
+                "printed_line": line, "localized_source_text": line_labels[line],
+                "cell_rule_y": bottom, "cell_x": [x0, x1],
+                "decimal_divider_x": divider, "source_page_index": 58},
+        })
 
-        count_specs = {
-            "60720": ("7", "Number of disability claims" if en else "Nombre de demandes pour personnes handicapées"),
-            "60740": ("8", "Number of disabled dependants" if en else "Nombre de personnes à charge handicapées"),
-            "60760": ("9", "Number of dependent children" if en else "Nombre d'enfants à charge"),
-        }
-        for box, (line, description) in count_specs.items():
-            _, bottom = count_y[line]
-            # Counts share a row with a longer wrapped description; their blank
-            # write area is aligned with the lower instruction line.
-            top = bottom - 12.
-            anchors = [w for w in page.get_text("words") if w[4] == box
-                       and abs(w[0] - 356.1) < 1.5
-                       and top - 3 <= (w[1] + w[3]) / 2 <= bottom + 3]
-            x0, x1 = 380.8, 402.25
-            if len(anchors) != 1 or not has_horizontal(bottom, x0, x1):
-                raise ValueError(f"T2203 MB428-A MJ count box {box} is not uniquely bounded")
-            box_bbox = [float(anchors[0][0]), float(anchors[0][1]),
-                        float(anchors[0][2]), float(anchors[0][3])]
-            out.append({
-                "field_id": f"T2203:{edition_id}:mb428amj:family-benefit:box:{box}:0:integer",
-                "identifier_kind": "box", "printed_identifier": box,
-                "section_id": "MB428-A MJ-family-benefit", "occurrence": 0,
-                "value_type": "integer", "description": f"MB428-A MJ line {line}: {description}.",
-                "page_index": 58, "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
-                "label_bbox": box_bbox, "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": "t2203-mb428amj-family-benefit-page59-v1",
-                "status": "geometry_candidate_review_required",
-                "evidence": {"form_section": "MB428-A MJ Manitoba Family Tax Benefit",
-                    "printed_line": line, "printed_box_number": box,
-                    "localized_source_text": description, "cell_rule_y": bottom,
-                    "cell_x": [x0, x1], "source_page_index": 58},
-            })
-        if len(out) != 14:
-            raise ValueError("T2203 MB428-A MJ family-benefit extraction did not produce all 14 numeric cells")
-        return out
+    count_specs = {
+        "60720": ("7", "Number of disability claims" if en else "Nombre de demandes pour personnes handicapées"),
+        "60740": ("8", "Number of disabled dependants" if en else "Nombre de personnes à charge handicapées"),
+        "60760": ("9", "Number of dependent children" if en else "Nombre d'enfants à charge"),
+    }
+    for box, (line, description) in count_specs.items():
+        _, bottom = count_y[line]
+        # Counts share a row with a longer wrapped description; their blank
+        # write area is aligned with the lower instruction line.
+        top = bottom - 12.
+        anchors = [w for w in words if w[4] == box
+                   and abs(w[0] - 356.1) < 1.5
+                   and top - 3 <= (w[1] + w[3]) / 2 <= bottom + 3]
+        x0, x1 = 380.8, 402.25
+        if len(anchors) != 1 or not has_horizontal(bottom, x0, x1):
+            raise ValueError(f"T2203 MB428-A MJ count box {box} is not uniquely bounded")
+        box_bbox = [float(anchors[0][0]), float(anchors[0][1]),
+                    float(anchors[0][2]), float(anchors[0][3])]
+        out.append({
+            "field_id": f"T2203:{edition_id}:mb428amj:family-benefit:box:{box}:0:integer",
+            "identifier_kind": "box", "printed_identifier": box,
+            "section_id": "MB428-A MJ-family-benefit", "occurrence": 0,
+            "value_type": "integer", "description": f"MB428-A MJ line {line}: {description}.",
+            "page_index": 58, "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
+            "label_bbox": box_bbox, "coordinate_space": page.coordinate_space,
+            "extraction_method": "t2203-mb428amj-family-benefit-page59-v1",
+            "status": "geometry_candidate_review_required",
+            "evidence": {"form_section": "MB428-A MJ Manitoba Family Tax Benefit",
+                "printed_line": line, "printed_box_number": box,
+                "localized_source_text": description, "cell_rule_y": bottom,
+                "cell_x": [x0, x1], "source_page_index": 58},
+        })
+    if len(out) != 14:
+        raise ValueError("T2203 MB428-A MJ family-benefit extraction did not produce all 14 numeric cells")
+    return out
 
 
 def extract_t2203_mb428amj_dependent_children_candidates(

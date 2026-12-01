@@ -2429,7 +2429,7 @@ def test_t2203_mb428amj_family_benefit_page59_cells_rules_and_fill_readback(
     }
     assert sum(field["value_type"] == "integer" for field in fields) == 3
     assert all(field["page_index"] == 58
-               and field["coordinate_space"] == "pymupdf_page_top_left_points"
+               and field["coordinate_space"] == "page_top_left_points"
                and field["bbox"][0] < field["bbox"][2]
                and field["bbox"][1] < field["bbox"][3] for field in fields)
     assert all(rule["logic_status"] == "written_only" and rule["source_page_index"] == 58
