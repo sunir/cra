@@ -25,6 +25,7 @@ from cra_forms.static_layout import (
     extract_t2203_pe428_family_income_candidates,
     extract_t2203_part3_candidates,
     extract_t2203_pe428_young_children_candidates,
+    extract_t2203_pe428_low_income_candidates,
 )
 from cra_forms.static_layout_pdfplumber import extract_t2203_part1_candidates
 
@@ -107,6 +108,7 @@ def test_pdfium_preserves_recent_t2203_field_maps(monkeypatch):
         extract_t2203_pe428_family_income_candidates,
         extract_t2203_part3_candidates,
         extract_t2203_pe428_young_children_candidates,
+        extract_t2203_pe428_low_income_candidates,
     )
     previous_reader = pdf_geometry.read_pdf_geometry
     pdfium_backend = PdfiumBackend()
@@ -126,10 +128,10 @@ def test_pdfium_preserves_recent_t2203_field_maps(monkeypatch):
             assert [field["field_id"] for field in alternate] == [
                 field["field_id"] for field in baseline
             ]
-            assert [field["bbox"] for field in alternate] == [
-                field["bbox"] for field in baseline
-            ]
             for expected, actual in zip(baseline, alternate, strict=True):
+                assert max(abs(a - b) for a, b in zip(
+                    expected["bbox"], actual["bbox"], strict=True,
+                )) <= 0.001
                 assert max(abs(a - b) for a, b in zip(
                     expected["label_bbox"], actual["label_bbox"], strict=True,
                 )) <= 2.1

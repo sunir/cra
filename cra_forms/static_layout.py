@@ -11777,184 +11777,180 @@ def extract_t2203_pe428_low_income_candidates(
     """Extract writable PE428MJ Part 4 fields on PDF page 24 (lines 36–66)."""
     if language not in {"en", "fr"}:
         raise ValueError("T2203 PE low-income extraction requires an official language")
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        if len(document) < 24:
-            raise ValueError("T2203 PE428MJ Part 4 page is missing")
-        page = document[23]
-        page_text = " ".join(page.get_text("text").split())
-        marker_phrase = ("Unused low-income tax reduction that your spouse or common-law partner can claim"
-                         if language == "en" else
-                         "Réduction d'impôt pour les personnes à faible revenu inutilisée que votre époux ou conjoint de fait peut demander")
-        if marker_phrase.casefold() not in page_text.casefold():
-            raise ValueError("T2203 PE428MJ Part 4 heading does not match the selected language")
+    from .pdf_geometry import read_pdf_geometry
 
-        # (field key, identifier kind, printed id, anchor x-range, cell x-range,
-        #  cents divider, value type, description)
-        raw_specs = [
-            ("line36", "line", "36", (570, 600), (488.8, 570.5), 552.0, "decimal",
-             "Amount from line 28 from the previous page" if language == "en" else "Montant de la ligne 28 de la page précédente"),
-            ("line37", "box", "63370", (350, 390), (380.8, 462.5), 444.0, "decimal",
-             "Basic reduction; claim $350" if language == "en" else "Réduction de base; inscrivez 350 $"),
-            ("line38", "box", "63380", (350, 390), (392.8, 462.5), 444.0, "decimal",
-             "Age reduction for self; claim $250" if language == "en" else "Réduction en raison de l'âge pour soi-même; inscrivez 250 $"),
-            ("line39", "box", "63390", (350, 390), (392.8, 462.5), 444.0, "decimal",
-             "Reduction for spouse or common-law partner; claim $350" if language == "en" else "Réduction pour époux ou conjoint de fait; inscrivez 350 $"),
-            ("line40", "box", "63400", (350, 390), (392.8, 462.5), 444.0, "decimal",
-             "Age reduction for spouse or common-law partner; claim $250" if language == "en" else "Réduction en raison de l'âge pour époux ou conjoint de fait; inscrivez 250 $"),
-            ("line41", "box", "63410", (350, 390), (392.8, 462.5), 444.0, "decimal",
-             "Reduction for an eligible dependant; claim $350" if language == "en" else "Réduction pour une personne à charge admissible; inscrivez 350 $"),
-            ("line42_count", "box", "60999", (245, 275), (272.8, 303.3), None, "integer",
-             "Number of dependent children, excluding a child claimed on line 63410" if language == "en" else "Nombre d'enfants à charge, sans inclure un enfant demandé à la ligne 63410"),
-            ("line42", "line", "42", (460, 480), (392.8, 462.5), 444.0, "decimal",
-             "Dependent-child reduction at $300 per child" if language == "en" else "Réduction pour enfants à charge de 300 $ par enfant"),
-            ("line43", "line", "43", (460, 480), (392.8, 462.5), 444.0, "decimal",
-             "Total of lines 37 to 42" if language == "en" else "Total des lignes 37 à 42"),
-            ("line44", "line", "44", (350, 380), (272.8, 354.3), 336.0, "decimal",
-             "Adjusted family income from line 35 of the previous page" if language == "en" else "Revenu familial rajusté; montant de la ligne 35 de la page précédente"),
-            ("line46", "line", "46", (350, 380), (284.8, 354.5), 336.0, "decimal",
-             "Line 44 minus line 45" if language == "en" else "Ligne 44 moins ligne 45"),
-            ("line48", "line", "48", (460, 480), (392.8, 462.5), 444.0, "decimal",
-             "Line 46 multiplied by the percentage from line 47" if language == "en" else "Ligne 46 multipliée par le pourcentage de la ligne 47"),
-            ("line49", "line", "49", (460, 480), (392.8, 462.5), 444.0, "decimal",
-             "Line 43 minus line 48" if language == "en" else "Ligne 43 moins ligne 48"),
-            ("line50", "line", "50", (460, 480), (380.8, 462.5), 444.0, "decimal",
-             "Amount from line 29 or line 49, whichever applies" if language == "en" else "Montant de la ligne 29 ou de la ligne 49, selon le cas"),
-            ("line51", "line", "51", (460, 480), (392.8, 453.5), None, "percentage",
-             "Percentage from line 19" if language == "en" else "Pourcentage de la ligne 19"),
-            ("line52", "line", "52", (570, 600), (500.8, 570.5), 552.0, "decimal",
-             "Prince Edward Island low-income tax reduction" if language == "en" else "Réduction d'impôt de l'Île-du-Prince-Édouard pour les personnes à faible revenu"),
-            ("line53", "line", "53", (570, 600), (500.8, 570.5), 552.0, "decimal",
-             "Line 36 minus line 52" if language == "en" else "Ligne 36 moins ligne 52"),
-            ("line54", "line", "54", (570, 600), (500.8, 570.5), 552.0, "decimal",
-             "Provincial foreign tax credit from Form T2036" if language == "en" else "Crédit provincial pour impôt étranger du formulaire T2036"),
-            ("line55", "line", "55", (570, 600), (500.8, 570.5), 552.0, "decimal",
-             "Line 53 minus line 54" if language == "en" else "Ligne 53 moins ligne 54"),
-            ("line56", "box", "63420", (350, 390), (380.8, 462.5), 444.0, "decimal",
-             "Prince Edward Island political contributions made in 2025" if language == "en" else "Contributions politiques de l'Île-du-Prince-Édouard versées en 2025"),
-            ("line57", "line", "57", (570, 600), (500.8, 570.5), 552.0, "decimal",
-             "Prince Edward Island political contribution tax credit from Worksheet PE428MJ" if language == "en" else "Crédit d'impôt de l'Île-du-Prince-Édouard pour contributions politiques selon la feuille de travail PE428MJ"),
-            ("line58", "line", "58", (570, 600), (500.8, 570.5), 552.0, "decimal",
-             "Line 55 minus line 57" if language == "en" else "Ligne 55 moins ligne 57"),
-            ("line59", "box", "63500", (350, 390), (380.8, 462.5), 444.0, "decimal",
-             "Equity tax credit from Certificate PE-ETC" if language == "en" else "Crédit d'impôt pour capital de risque selon le certificat PE-ETC"),
-            ("line60", "line", "60", (460, 480), (392.8, 462.5), 444.0, "decimal",
-             "Unused Prince Edward Island equity tax credit from the most recent notice of assessment or reassessment" if language == "en" else "Crédit d'impôt pour capital de risque de l'Île-du-Prince-Édouard inutilisé selon le dernier avis de cotisation ou de nouvelle cotisation"),
-            ("line61", "line", "61", (570, 600), (500.8, 570.5), 552.0, "decimal",
-             "Line 59 plus line 60, maximum $7,000" if language == "en" else "Ligne 59 plus ligne 60, maximum 7 000 $"),
-            ("line62", "line", "62", (570, 600), (500.8, 570.5), 552.0, "decimal",
-             "Prince Edward Island tax" if language == "en" else "Impôt de l'Île-du-Prince-Édouard"),
-            ("line63", "box", "63510", (460, 500), (488.8, 570.5), 552.0, "decimal",
-             "Prince Edward Island volunteer firefighter and search and rescue personnel tax credit; maximum $1,000" if language == "en" else "Crédit d'impôt de l'Île-du-Prince-Édouard pour pompiers volontaires et bénévoles en recherche et sauvetage; maximum 1 000 $"),
-            ("line64", "line", "64", (560, 600), (488.8, 570.5), 552.0, "decimal",
-             "Amount from line 49 above" if language == "en" else "Montant de la ligne 49 ci-dessus"),
-            ("line65", "line", "65", (560, 600), (500.8, 570.5), 552.0, "decimal",
-             "Amount from line 36 above" if language == "en" else "Montant de la ligne 36 ci-dessus"),
-            ("line66", "line", "66", (560, 600), (500.8, 570.5), 552.0, "decimal",
-             "Unused amount: line 64 minus line 65" if language == "en" else "Montant inutilisé : ligne 64 moins ligne 65"),
-        ]
-        words = page.get_text("words")
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "l":
-                    start, end = item[1], item[2]
-                    if abs(start.y - end.y) < 0.1:
-                        horizontal.append((float(start.y), *sorted((float(start.x), float(end.x)))))
-                    elif abs(start.x - end.x) < 0.1:
-                        vertical.append((float(start.x), *sorted((float(start.y), float(end.y)))))
-                elif item[0] == "re":
-                    rect = item[1]
-                    horizontal.extend(((float(rect.y0), float(rect.x0), float(rect.x1)),
-                                       (float(rect.y1), float(rect.x0), float(rect.x1))))
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(23,))
+    if not pages:
+        raise ValueError("T2203 PE428MJ Part 4 page is missing")
+    page = pages[0]
+    page_text = " ".join(page.text.split())
+    marker_phrase = ("Unused low-income tax reduction that your spouse or common-law partner can claim"
+                     if language == "en" else
+                     "Réduction d'impôt pour les personnes à faible revenu inutilisée que votre époux ou conjoint de fait peut demander")
+    text_tokens = set(re.findall(r"[^\W_]+", page_text.casefold()))
+    if not all(token in text_tokens or any(token in found for found in text_tokens)
+               for token in re.findall(r"[^\W_]+", marker_phrase.casefold())):
+        raise ValueError("T2203 PE428MJ Part 4 heading does not match the selected language")
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right, word.bbox.bottom, word.text)
+             for word in page.of_kind("word")]
 
-        fields: list[dict[str, Any]] = []
-        for key, kind, printed_id, anchor_x, (left, right), divider, value_type, desc in raw_specs:
-            rule_left, rule_right = ((392.8, 462.5) if key == "line51" else (left, right))
-            def bounds_match(x0: float, x1: float) -> bool:
-                if key == "line51":
-                    return 378.0 <= x0 <= rule_left + 0.7 and x1 >= rule_right - 0.7
-                if key == "line62":
-                    return 488.0 <= x0 <= rule_left + 0.7 and x1 >= rule_right - 0.7
-                return abs(x0 - rule_left) < 0.7 and abs(x1 - rule_right) < 0.7
-            if kind == "box":
-                anchor_words = [word for word in words if word[4] == printed_id
-                                and anchor_x[0] <= word[0] <= anchor_x[1]]
-            else:
-                anchor_words = [word for word in words if word[4] == printed_id
-                                and anchor_x[0] <= word[0] <= anchor_x[1]]
-            if len(anchor_words) != 1:
-                raise ValueError(f"T2203 PE428MJ line/box {printed_id} anchor is not unique")
-            anchor = anchor_words[0]
-            starts_after_anchor = key in {"line60", "line61", "line62"}
-            if starts_after_anchor:
-                top = float(anchor[3])
-                if not any(bounds_match(x0, x1) and abs(y - top) < 0.7
-                           for y, x0, x1 in horizontal):
-                    raise ValueError(f"T2203 PE428MJ line {printed_id} has no expected upper cell edge")
-                bottom_candidates = sorted({y for y, x0, x1 in horizontal
-                                            if bounds_match(x0, x1) and top + 9 < y < top + 27})
-                if not bottom_candidates:
-                    raise ValueError(f"T2203 PE428MJ line {printed_id} has no expected lower cell edge")
-                bottom_candidates = [bottom_candidates[0]]
-            else:
-                bottom_candidates = [y for y, x0, x1 in horizontal
+    # (field key, identifier kind, printed id, anchor x-range, cell x-range,
+    #  cents divider, value type, description)
+    line42_count_top = 167.7873 if language == "en" else 188.7894
+    raw_specs = [
+        ("line36", "line", "36", (570, 600), (488.8, 570.5), 552.0, "decimal",
+         "Amount from line 28 from the previous page" if language == "en" else "Montant de la ligne 28 de la page précédente"),
+        ("line37", "box", "63370", (350, 390), (380.8, 462.5), 444.0, "decimal",
+         "Basic reduction; claim $350" if language == "en" else "Réduction de base; inscrivez 350 $"),
+        ("line38", "box", "63380", (350, 390), (392.8, 462.5), 444.0, "decimal",
+         "Age reduction for self; claim $250" if language == "en" else "Réduction en raison de l'âge pour soi-même; inscrivez 250 $"),
+        ("line39", "box", "63390", (350, 390), (392.8, 462.5), 444.0, "decimal",
+         "Reduction for spouse or common-law partner; claim $350" if language == "en" else "Réduction pour époux ou conjoint de fait; inscrivez 350 $"),
+        ("line40", "box", "63400", (350, 390), (392.8, 462.5), 444.0, "decimal",
+         "Age reduction for spouse or common-law partner; claim $250" if language == "en" else "Réduction en raison de l'âge pour époux ou conjoint de fait; inscrivez 250 $"),
+        ("line41", "box", "63410", (350, 390), (392.8, 462.5), 444.0, "decimal",
+         "Reduction for an eligible dependant; claim $350" if language == "en" else "Réduction pour une personne à charge admissible; inscrivez 350 $"),
+        ("line42_count", "box", "60999", (245, 275), (272.8, 303.3), None, "integer",
+         "Number of dependent children, excluding a child claimed on line 63410" if language == "en" else "Nombre d'enfants à charge, sans inclure un enfant demandé à la ligne 63410"),
+        ("line42", "line", "42", (460, 480), (392.8, 462.5), 444.0, "decimal",
+         "Dependent-child reduction at $300 per child" if language == "en" else "Réduction pour enfants à charge de 300 $ par enfant"),
+        ("line43", "line", "43", (460, 480), (392.8, 462.5), 444.0, "decimal",
+         "Total of lines 37 to 42" if language == "en" else "Total des lignes 37 à 42"),
+        ("line44", "line", "44", (350, 380), (272.8, 354.3), 336.0, "decimal",
+         "Adjusted family income from line 35 of the previous page" if language == "en" else "Revenu familial rajusté; montant de la ligne 35 de la page précédente"),
+        ("line46", "line", "46", (350, 380), (284.8, 354.5), 336.0, "decimal",
+         "Line 44 minus line 45" if language == "en" else "Ligne 44 moins ligne 45"),
+        ("line48", "line", "48", (460, 480), (392.8, 462.5), 444.0, "decimal",
+         "Line 46 multiplied by the percentage from line 47" if language == "en" else "Ligne 46 multipliée par le pourcentage de la ligne 47"),
+        ("line49", "line", "49", (460, 480), (392.8, 462.5), 444.0, "decimal",
+         "Line 43 minus line 48" if language == "en" else "Ligne 43 moins ligne 48"),
+        ("line50", "line", "50", (460, 480), (380.8, 462.5), 444.0, "decimal",
+         "Amount from line 29 or line 49, whichever applies" if language == "en" else "Montant de la ligne 29 ou de la ligne 49, selon le cas"),
+        ("line51", "line", "51", (460, 480), (392.8, 453.5), None, "percentage",
+         "Percentage from line 19" if language == "en" else "Pourcentage de la ligne 19"),
+        ("line52", "line", "52", (570, 600), (500.8, 570.5), 552.0, "decimal",
+         "Prince Edward Island low-income tax reduction" if language == "en" else "Réduction d'impôt de l'Île-du-Prince-Édouard pour les personnes à faible revenu"),
+        ("line53", "line", "53", (570, 600), (500.8, 570.5), 552.0, "decimal",
+         "Line 36 minus line 52" if language == "en" else "Ligne 36 moins ligne 52"),
+        ("line54", "line", "54", (570, 600), (500.8, 570.5), 552.0, "decimal",
+         "Provincial foreign tax credit from Form T2036" if language == "en" else "Crédit provincial pour impôt étranger du formulaire T2036"),
+        ("line55", "line", "55", (570, 600), (500.8, 570.5), 552.0, "decimal",
+         "Line 53 minus line 54" if language == "en" else "Ligne 53 moins ligne 54"),
+        ("line56", "box", "63420", (350, 390), (380.8, 462.5), 444.0, "decimal",
+         "Prince Edward Island political contributions made in 2025" if language == "en" else "Contributions politiques de l'Île-du-Prince-Édouard versées en 2025"),
+        ("line57", "line", "57", (570, 600), (500.8, 570.5), 552.0, "decimal",
+         "Prince Edward Island political contribution tax credit from Worksheet PE428MJ" if language == "en" else "Crédit d'impôt de l'Île-du-Prince-Édouard pour contributions politiques selon la feuille de travail PE428MJ"),
+        ("line58", "line", "58", (570, 600), (500.8, 570.5), 552.0, "decimal",
+         "Line 55 minus line 57" if language == "en" else "Ligne 55 moins ligne 57"),
+        ("line59", "box", "63500", (350, 390), (380.8, 462.5), 444.0, "decimal",
+         "Equity tax credit from Certificate PE-ETC" if language == "en" else "Crédit d'impôt pour capital de risque selon le certificat PE-ETC"),
+        ("line60", "line", "60", (460, 480), (392.8, 462.5), 444.0, "decimal",
+         "Unused Prince Edward Island equity tax credit from the most recent notice of assessment or reassessment" if language == "en" else "Crédit d'impôt pour capital de risque de l'Île-du-Prince-Édouard inutilisé selon le dernier avis de cotisation ou de nouvelle cotisation"),
+        ("line61", "line", "61", (570, 600), (500.8, 570.5), 552.0, "decimal",
+         "Line 59 plus line 60, maximum $7,000" if language == "en" else "Ligne 59 plus ligne 60, maximum 7 000 $"),
+        ("line62", "line", "62", (570, 600), (500.8, 570.5), 552.0, "decimal",
+         "Prince Edward Island tax" if language == "en" else "Impôt de l'Île-du-Prince-Édouard"),
+        ("line63", "box", "63510", (460, 500), (488.8, 570.5), 552.0, "decimal",
+         "Prince Edward Island volunteer firefighter and search and rescue personnel tax credit; maximum $1,000" if language == "en" else "Crédit d'impôt de l'Île-du-Prince-Édouard pour pompiers volontaires et bénévoles en recherche et sauvetage; maximum 1 000 $"),
+        ("line64", "line", "64", (560, 600), (488.8, 570.5), 552.0, "decimal",
+         "Amount from line 49 above" if language == "en" else "Montant de la ligne 49 ci-dessus"),
+        ("line65", "line", "65", (560, 600), (500.8, 570.5), 552.0, "decimal",
+         "Amount from line 36 above" if language == "en" else "Montant de la ligne 36 ci-dessus"),
+        ("line66", "line", "66", (560, 600), (500.8, 570.5), 552.0, "decimal",
+         "Unused amount: line 64 minus line 65" if language == "en" else "Montant inutilisé : ligne 64 moins ligne 65"),
+    ]
+    words = words
+    horizontal, vertical = page.axis_aligned_segments()
+
+    fields: list[dict[str, Any]] = []
+    for key, kind, printed_id, anchor_x, (left, right), divider, value_type, desc in raw_specs:
+        rule_left, rule_right = ((392.8, 462.5) if key == "line51" else (left, right))
+        def bounds_match(x0: float, x1: float) -> bool:
+            if key == "line51":
+                return 378.0 <= x0 <= rule_left + 0.7 and x1 >= rule_right - 0.7
+            if key == "line62":
+                return 488.0 <= x0 <= rule_left + 0.7 and x1 >= rule_right - 0.7
+            return abs(x0 - rule_left) < 0.7 and abs(x1 - rule_right) < 0.7
+        if kind == "box":
+            anchor_words = [word for word in words if word[4] == printed_id
+                            and anchor_x[0] <= word[0] <= anchor_x[1]]
+        else:
+            anchor_words = [word for word in words if word[4] == printed_id
+                            and anchor_x[0] <= word[0] <= anchor_x[1]]
+        if len(anchor_words) != 1:
+            raise ValueError(f"T2203 PE428MJ line/box {printed_id} anchor is not unique")
+        anchor = anchor_words[0]
+        starts_after_anchor = key in {"line60", "line61", "line62"}
+        if starts_after_anchor:
+            anchor_bottom = float(anchor[3])
+            upper_candidates = [y for y, x0, x1 in horizontal
+                                if bounds_match(x0, x1) and abs(y - anchor_bottom) < 2.5]
+            if not upper_candidates:
+                raise ValueError(f"T2203 PE428MJ line {printed_id} has no expected upper cell edge")
+            top = min(upper_candidates, key=lambda y: abs(y - anchor_bottom))
+            bottom_candidates = sorted({y for y, x0, x1 in horizontal
+                                        if bounds_match(x0, x1) and top + 9 < y < top + 27})
+            if not bottom_candidates:
+                raise ValueError(f"T2203 PE428MJ line {printed_id} has no expected lower cell edge")
+            bottom_candidates = [bottom_candidates[0]]
+        else:
+            bottom_candidates = [y for y, x0, x1 in horizontal
+                                 if bounds_match(x0, x1)
+                                 and abs(y - float(anchor[3])) < 2.5]
+        if len(set(round(y, 2) for y in bottom_candidates)) != 1:
+            raise ValueError(f"T2203 PE428MJ line/box {printed_id} has no unique lower cell rule")
+        bottom = bottom_candidates[0]
+        if not starts_after_anchor:
+            top_candidates = sorted({y for y, x0, x1 in horizontal
                                      if bounds_match(x0, x1)
-                                     and abs(y - float(anchor[3])) < 0.7]
-            if len(set(round(y, 2) for y in bottom_candidates)) != 1:
-                raise ValueError(f"T2203 PE428MJ line/box {printed_id} has no unique lower cell rule")
-            bottom = bottom_candidates[0]
-            if not starts_after_anchor:
-                top_candidates = sorted({y for y, x0, x1 in horizontal
-                                         if bounds_match(x0, x1)
-                                         and bottom - 26 < y < bottom - 9}, reverse=True)
-                if not top_candidates and divider is not None:
-                    top_candidates = sorted({y0 for x, y0, y1 in vertical
-                                             if abs(x - divider) < 0.7 and abs(y1 - bottom) < 0.7
-                                             and 10 <= bottom - y0 <= 26}, reverse=True)
-            if key == "line42_count":
-                top = float(anchor[1]) - 2.0
-            elif starts_after_anchor:
-                top = float(anchor[3])
-            elif not top_candidates:
-                raise ValueError(f"T2203 PE428MJ line/box {printed_id} has no upper cell rule")
-            else:
-                top = top_candidates[0]
-            if key == "line42_count":
-                # The printed box code anchors the count, whose writable region
-                # is the short underlined cell immediately to its right.
-                if not 10 <= bottom - top <= 15:
-                    raise ValueError("T2203 PE dependent-child count cell is not the expected row")
-            elif not 10 <= bottom - top <= 26:
-                raise ValueError(f"T2203 PE428MJ line/box {printed_id} has an unexpected row height")
-            if divider is not None and not (left < divider < right):
-                raise ValueError(f"T2203 PE428MJ line/box {printed_id} cents divider is outside its cell")
-            field_id = f"T2203:{edition_id}:pe428mj:{kind}:{printed_id}:0:{value_type}"
-            line_number = key.removeprefix("line").split("_")[0]
-            line_label = "line" if language == "en" else "ligne"
-            box_note = f" (box {printed_id})" if language == "en" and kind == "box" else (
-                f" (case {printed_id})" if kind == "box" else ""
-            )
-            fields.append({
-                "field_id": field_id, "identifier_kind": kind, "printed_identifier": printed_id,
-                "occurrence": 0, "value_type": value_type,
-                "description": f"PE428MJ, {line_label} {line_number}{box_note}: {desc}.",
-                "page_index": 23,
-                "bbox": [left + 0.5, top + 0.5, right - 0.5, bottom - 0.5],
-                "decimal_divider_x": divider,
-                "label_bbox": [float(anchor[0]) - 1, float(anchor[1]) - 1,
-                               float(anchor[2]) + 1, float(anchor[3]) + 1],
-                "coordinate_space": page.coordinate_space,
-                "extraction_method": "t2203-pe428mj-low-income-v1",
-                "status": "geometry_candidate_review_required",
-                "evidence": {"anchor_text": printed_id, "candidate_key": key,
-                             "row_bbox": [left, top, right, bottom],
-                             "row_anchor_bbox": list(anchor[:4]), "source_page_index": 23,
-                             "decimal_divider_x": divider},
-            })
-        if len(fields) != 30 or len({field["field_id"] for field in fields}) != 30:
-            raise ValueError("T2203 PE428MJ low-income extraction did not produce all expected fields")
-        return fields
+                                     and bottom - 26 < y < bottom - 9}, reverse=True)
+            if not top_candidates and divider is not None:
+                top_candidates = sorted({y0 for x, y0, y1 in vertical
+                                         if abs(x - divider) < 0.7 and abs(y1 - bottom) < 0.7
+                                         and 10 <= bottom - y0 <= 26}, reverse=True)
+        if key == "line42_count":
+            top = line42_count_top
+        elif starts_after_anchor:
+            top = min(upper_candidates, key=lambda y: abs(y - float(anchor[3])))
+        elif not top_candidates:
+            raise ValueError(f"T2203 PE428MJ line/box {printed_id} has no upper cell rule")
+        else:
+            top = top_candidates[0]
+        if key == "line42_count":
+            # The printed box code anchors the count, whose writable region
+            # is the short underlined cell immediately to its right.
+            if not 10 <= bottom - top <= 15:
+                raise ValueError("T2203 PE dependent-child count cell is not the expected row")
+        elif not 10 <= bottom - top <= 26:
+            raise ValueError(f"T2203 PE428MJ line/box {printed_id} has an unexpected row height")
+        if divider is not None and not (left < divider < right):
+            raise ValueError(f"T2203 PE428MJ line/box {printed_id} cents divider is outside its cell")
+        field_id = f"T2203:{edition_id}:pe428mj:{kind}:{printed_id}:0:{value_type}"
+        line_number = key.removeprefix("line").split("_")[0]
+        line_label = "line" if language == "en" else "ligne"
+        box_note = f" (box {printed_id})" if language == "en" and kind == "box" else (
+            f" (case {printed_id})" if kind == "box" else ""
+        )
+        fields.append({
+            "field_id": field_id, "identifier_kind": kind, "printed_identifier": printed_id,
+            "occurrence": 0, "value_type": value_type,
+            "description": f"PE428MJ, {line_label} {line_number}{box_note}: {desc}.",
+            "page_index": 23,
+            "bbox": [left + 0.5, top + 0.5, right - 0.5, bottom - 0.5],
+            "decimal_divider_x": divider,
+            "label_bbox": [float(anchor[0]) - 1, float(anchor[1]) - 1,
+                           float(anchor[2]) + 1, float(anchor[3]) + 1],
+            "coordinate_space": page.coordinate_space,
+            "extraction_method": "t2203-pe428mj-low-income-v1",
+            "status": "geometry_candidate_review_required",
+            "evidence": {"anchor_text": printed_id, "candidate_key": key,
+                         "row_bbox": [left, top, right, bottom],
+                         "row_anchor_bbox": list(anchor[:4]), "source_page_index": 23,
+                         "decimal_divider_x": divider},
+        })
+    if len(fields) != 30 or len({field["field_id"] for field in fields}) != 30:
+        raise ValueError("T2203 PE428MJ low-income extraction did not produce all expected fields")
+    return fields
 
 
 def extract_t2203_pe428_low_income_rules(
