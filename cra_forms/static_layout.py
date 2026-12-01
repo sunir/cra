@@ -12489,123 +12489,119 @@ def extract_t2203_territorial_child_count_candidate(
     """Extract the territorial child count and Nunavut young-children amount."""
     if language not in {"en", "fr"}:
         raise ValueError("T2203 territorial child-count extraction requires an official language")
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        if len(document) < 11:
-            raise ValueError("T2203 territorial Part 3 page is missing")
-        page = document[10]
-        words = page.get_text("words")
-        phrase = ["Number", "of", "children"] if language == "en" else ["Nombre", "d'enfants"]
-        matches = []
-        for start, word in enumerate(words):
-            if word[4] == phrase[0] and [item[4] for item in words[start:start + len(phrase)]] == phrase:
-                matches.append(words[start:start + len(phrase)])
-        count_codes = [word for word in words if word[4] == "63710"]
-        amount_codes = [word for word in words if word[4] == "58230" and word[0] > 480]
-        localized_source = (
-            "Amount for young children less than 6 years of age" if language == "en"
-            else "Montant pour jeunes enfants de moins de 6 ans"
-        )
-        territorial_scope = "NU residents only" if language == "en" else "Résidents de NU seulement"
-        page_text = " ".join(page.get_text("text").split())
-        multiplier = "$1,200" if language == "en" else "1 200 $"
-        if (len(matches) != 1 or len(count_codes) != 1 or len(amount_codes) != 1
-                or localized_source.casefold() not in page_text.casefold()
-                or territorial_scope.casefold() not in page_text.casefold()
-                or multiplier not in page_text):
-            raise ValueError("T2203 territorial child-count labels or printed amount are not unique")
-        count_label, count_code, amount_code = matches[0], count_codes[0], amount_codes[0]
-        center_y = (count_label[0][1] + count_label[-1][3]) / 2
-        if abs(center_y - (count_code[1] + count_code[3]) / 2) > 1.5:
-            raise ValueError("T2203 territorial child-count label does not align with line 63710")
-        row_top, row_bottom = float(count_code[1]) - 2.0, float(count_code[3]) + 0.04
-        if abs((amount_code[1] + amount_code[3]) / 2 - center_y) > 1.5:
-            raise ValueError("T2203 territorial child-count output does not align with line 58230")
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] != "l":
-                    continue
-                start, end = item[1], item[2]
-                if abs(start.y - end.y) < 0.1:
-                    horizontal.append((float(start.y), *sorted((float(start.x), float(end.x)))))
-                elif abs(start.x - end.x) < 0.1:
-                    vertical.append((float(start.x), *sorted((float(start.y), float(end.y)))))
-        count_box_left, count_box_right = 203.75, 225.0
-        count_edges = [y for y, x0, x1 in horizontal
-                       if abs(x0-count_box_left) < .6 and abs(x1-225.25) < .6
-                       and (abs(y-row_top) < .6 or abs(y-row_bottom) < .6)]
-        count_dividers = [(x, top, bottom) for x, top, bottom in vertical
-                          if abs(x-count_box_right) < .6 and abs(top-row_top) < .6
-                          and abs(bottom-row_bottom) < .6]
-        if (len(count_edges) != 2 or len(count_dividers) != 1
-                or not any(abs(y-row_top) < .6 for y in count_edges)
-                or not any(abs(y-row_bottom) < .6 for y in count_edges)):
-            raise ValueError("T2203 territorial child-count input box is not uniquely bounded")
-        count_id = f"T2203:{edition_id}:line:63710:0:integer"
-        part_label = "Part 3" if language == "en" else "Partie 3"
-        line_label = "line" if language == "en" else "ligne"
-        count_candidate = {
-            "field_id": count_id, "identifier_kind": "line", "printed_identifier": "63710",
-            "occurrence": 0, "value_type": "integer",
-            "description": f"{part_label}, {line_label} 63710: "
-                + ("Number of children for the young children amount." if language == "en"
-                   else "Nombre d'enfants pour le montant pour jeunes enfants."),
-            "page_index": 10, "bbox": [count_box_left + .5, row_top + .5, count_box_right - .5, row_bottom - .5],
-            "label_bbox": [float(count_label[0][0]) - 1, float(count_label[0][1]) - 1,
-                           float(count_code[2]) + 1, row_bottom + .5],
-            "coordinate_space": "pymupdf_page_top_left_points",
-            "extraction_method": "t2203-territorial-child-count-v1",
-            "status": "geometry_candidate_review_required",
-            "evidence": {"source_label": " ".join(phrase), "row_code_bbox": list(count_code[:4]),
-                         "row_top_rule_y": row_top, "row_bottom_rule_y": row_bottom,
-                         "cell_border_x": [count_box_left, count_box_right], "source_page_index": 10},
-        }
-        # The NU amount is the third territorial column (field column 14).
-        amount_left, amount_right, cents_divider = 530.75, 588.5, 570.0
-        amount_top = float(amount_code[1]) - 2.0
-        amount_bottom = float(amount_code[3]) + 0.04
-        boundary = [(y, x0, x1) for y, x0, x1 in horizontal
-                    if abs(y-amount_bottom) < .6 and abs(x0-amount_left) < .6
-                    and abs(x1-amount_right) < .6]
-        cents = [(x, top, bottom) for x, top, bottom in vertical
-                 if abs(x-cents_divider) < .6 and top <= amount_top + .6
-                 and bottom >= amount_bottom - .6]
-        plus = [word for word in words if word[4] == "+"
-                and abs((word[1]+word[3])/2-center_y) < 1.5
-                and 518 < word[0] < 532]
-        if len(boundary) != 1 or len(cents) != 1 or len(plus) != 1:
-            raise ValueError("T2203 territorial line 58230 Nunavut amount cell is not uniquely bounded")
-        amount_id = f"T2203:{edition_id}:line_column:58230.14:0:integer"
-        amount_candidate = {
-            "field_id": amount_id, "identifier_kind": "line_column", "printed_identifier": "58230",
-            "occurrence": 0, "value_type": "integer",
-            "description": f"{part_label}, {line_label} 58230: "
-                + ("Young children amount. Jurisdiction: Nunavut (NU)." if language == "en"
-                   else "Montant pour jeunes enfants. Administration : Nunavut (NU)."),
-            "page_index": 10, "bbox": [float(plus[0][2]) + .5, amount_top + .5, cents_divider - .5, amount_bottom - .5],
-            "label_bbox": [float(count_label[0][0]) - 1, amount_top,
-                           float(amount_code[2]) + 1, amount_bottom + .5],
-            "coordinate_space": "pymupdf_page_top_left_points",
-            "extraction_method": "t2203-territorial-child-count-v1",
-            "status": "geometry_candidate_review_required",
-            "evidence": {"source_label": localized_source, "row_code_bbox": list(amount_code[:4]),
-                         "jurisdiction_code": "NU", "jurisdiction": "Nunavut" if language == "en" else "Nunavut",
-                         "printed_plus_bbox": list(plus[0][:4]), "cell_border_x": [amount_left, amount_right],
-                         "decimal_divider_x": cents_divider, "source_page_index": 10},
-        }
-        rule_text = ("Number of children × $1,200 = line 58230 (NU)" if language == "en"
-                     else "Nombre d'enfants × 1 200 $ = ligne 58230 (NU)")
-        rule = {
-            "rule_id": f"T2203:{edition_id}:territorial:young-children-amount",
-            "rule_kind": "calculation", "rule_text": rule_text, "logic_status": "written_only",
-            "extraction_method": "t2203-territorial-child-count-v1", "source_page_index": 10,
-            "input_field_ids": [count_id], "output_field_ids": [amount_id],
-            "evidence": {"source_text": page_text, "input_row_code_bbox": list(count_code[:4]),
-                         "output_row_code_bbox": list(amount_code[:4]),
-                         "printed_rate": multiplier},
-        }
-        return [count_candidate, amount_candidate], [rule]
+    from .pdf_geometry import read_pdf_geometry
+
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(10,))
+    if not pages:
+        raise ValueError("T2203 territorial Part 3 page is missing")
+    page = pages[0]
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right, word.bbox.bottom, word.text)
+             for word in page.of_kind("word")]
+    phrase = ["Number", "of", "children"] if language == "en" else ["Nombre", "d'enfants"]
+    matches = []
+    for row in page.word_rows(y_tolerance=2.0):
+        row_words = [(word.bbox.left, word.bbox.top, word.bbox.right, word.bbox.bottom, word.text)
+                     for word in row]
+        for start in range(len(row_words) - len(phrase) + 1):
+            if [item[4] for item in row_words[start:start + len(phrase)]] == phrase:
+                matches.append(row_words[start:start + len(phrase)])
+    count_codes = [word for word in words if word[4] == "63710"]
+    amount_codes = [word for word in words if word[4] == "58230" and word[0] > 480]
+    localized_source = (
+        "Amount for young children less than 6 years of age" if language == "en"
+        else "Montant pour jeunes enfants de moins de 6 ans"
+    )
+    territorial_scope = "NU residents only" if language == "en" else "Résidents de NU seulement"
+    page_text = " ".join(page.text.split())
+    multiplier = "$1,200" if language == "en" else "1 200 $"
+    if (len(matches) != 1 or len(count_codes) != 1 or len(amount_codes) != 1
+            or localized_source.casefold() not in page_text.casefold()
+            or territorial_scope.casefold() not in page_text.casefold()
+            or multiplier not in page_text):
+        raise ValueError("T2203 territorial child-count labels or printed amount are not unique")
+    count_label, count_code, amount_code = matches[0], count_codes[0], amount_codes[0]
+    center_y = (count_label[0][1] + count_label[-1][3]) / 2
+    if abs(center_y - (count_code[1] + count_code[3]) / 2) > 1.5:
+        raise ValueError("T2203 territorial child-count label does not align with line 63710")
+    if abs((amount_code[1] + amount_code[3]) / 2 - center_y) > 1.5:
+        raise ValueError("T2203 territorial child-count output does not align with line 58230")
+    horizontal, vertical = page.axis_aligned_segments()
+    count_box_left, count_box_right = 203.75, 225.0
+    count_edges = sorted({round(y, 2) for y, x0, x1 in horizontal
+                          if abs(x0-count_box_left) < .6 and abs(x1-225.25) < .6
+                          and abs(y-center_y) <= 8.0})
+    if len(count_edges) != 2:
+        raise ValueError("T2203 territorial child-count input box is not uniquely bounded")
+    row_top, row_bottom = count_edges
+    count_dividers = [(x, top, bottom) for x, top, bottom in vertical
+                      if abs(x-count_box_right) < .6 and abs(top-row_top) < .6
+                      and abs(bottom-row_bottom) < .6]
+    if len(count_dividers) != 1:
+        raise ValueError("T2203 territorial child-count input box is not uniquely bounded")
+    count_id = f"T2203:{edition_id}:line:63710:0:integer"
+    part_label = "Part 3" if language == "en" else "Partie 3"
+    line_label = "line" if language == "en" else "ligne"
+    count_candidate = {
+        "field_id": count_id, "identifier_kind": "line", "printed_identifier": "63710",
+        "occurrence": 0, "value_type": "integer",
+        "description": f"{part_label}, {line_label} 63710: "
+            + ("Number of children for the young children amount." if language == "en"
+               else "Nombre d'enfants pour le montant pour jeunes enfants."),
+        "page_index": 10, "bbox": [count_box_left + .5, row_top + .5, count_box_right - .5, row_bottom - .5],
+        "label_bbox": [float(count_label[0][0]) - 1, float(count_label[0][1]) - 1,
+                       float(count_code[2]) + 1, row_bottom + .5],
+        "coordinate_space": page.coordinate_space,
+        "extraction_method": "t2203-territorial-child-count-v1",
+        "status": "geometry_candidate_review_required",
+        "evidence": {"source_label": " ".join(phrase), "row_code_bbox": list(count_code[:4]),
+                     "row_top_rule_y": row_top, "row_bottom_rule_y": row_bottom,
+                     "cell_border_x": [count_box_left, count_box_right], "source_page_index": 10},
+    }
+    # The NU amount is the third territorial column (field column 14).
+    amount_left, amount_right, cents_divider = 530.75, 588.5, 570.0
+    amount_bottom_rule = any(abs(y-row_bottom) < .6 and abs(x0-amount_left) < .6
+                             and abs(x1-amount_right) < .6 for y, x0, x1 in horizontal)
+    if not amount_bottom_rule:
+        raise ValueError("T2203 territorial line 58230 Nunavut amount cell is not uniquely bounded")
+    amount_top, amount_bottom = row_top, row_bottom
+    cents = [(x, top, bottom) for x, top, bottom in vertical
+             if abs(x-cents_divider) < .6 and top <= amount_top + .6
+             and bottom >= amount_bottom - .6]
+    plus = [word for word in words if word[4] == "+"
+            and abs((word[1]+word[3])/2-center_y) < 1.5
+            and 518 < word[0] < 532]
+    if len(cents) != 1 or len(plus) != 1:
+        raise ValueError("T2203 territorial line 58230 Nunavut amount cell is not uniquely bounded")
+    amount_id = f"T2203:{edition_id}:line_column:58230.14:0:integer"
+    amount_candidate = {
+        "field_id": amount_id, "identifier_kind": "line_column", "printed_identifier": "58230",
+        "occurrence": 0, "value_type": "integer",
+        "description": f"{part_label}, {line_label} 58230: "
+            + ("Young children amount. Jurisdiction: Nunavut (NU)." if language == "en"
+               else "Montant pour jeunes enfants. Administration : Nunavut (NU)."),
+        "page_index": 10, "bbox": [float(plus[0][2]) + .5, amount_top + .5, cents_divider - .5, amount_bottom - .5],
+        "label_bbox": [float(count_label[0][0]) - 1, amount_top,
+                       float(amount_code[2]) + 1, amount_bottom + .5],
+        "coordinate_space": page.coordinate_space,
+        "extraction_method": "t2203-territorial-child-count-v1",
+        "status": "geometry_candidate_review_required",
+        "evidence": {"source_label": localized_source, "row_code_bbox": list(amount_code[:4]),
+                     "jurisdiction_code": "NU", "jurisdiction": "Nunavut" if language == "en" else "Nunavut",
+                     "printed_plus_bbox": list(plus[0][:4]), "cell_border_x": [amount_left, amount_right],
+                     "decimal_divider_x": cents_divider, "source_page_index": 10},
+    }
+    rule_text = ("Number of children × $1,200 = line 58230 (NU)" if language == "en"
+                 else "Nombre d'enfants × 1 200 $ = ligne 58230 (NU)")
+    rule = {
+        "rule_id": f"T2203:{edition_id}:territorial:young-children-amount",
+        "rule_kind": "calculation", "rule_text": rule_text, "logic_status": "written_only",
+        "extraction_method": "t2203-territorial-child-count-v1", "source_page_index": 10,
+        "input_field_ids": [count_id], "output_field_ids": [amount_id],
+        "evidence": {"source_text": page_text, "input_row_code_bbox": list(count_code[:4]),
+                     "output_row_code_bbox": list(amount_code[:4]),
+                     "printed_rate": multiplier},
+    }
+    return [count_candidate, amount_candidate], [rule]
 
 
 def extract_t2203_territorial_dependant_income_candidate(

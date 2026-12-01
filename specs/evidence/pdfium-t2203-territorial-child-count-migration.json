@@ -1,0 +1,26 @@
+{
+  "experiment": "[P6] Can the T2203 territorial child-count extractor move to the intrinsic PDF geometry model without reducing fill quality?",
+  "date": "2026-12-01",
+  "hypothesis": "Positioned words and vector edges from PageGeometry can preserve the territorial child-count and Nunavut young-children fields across PDFPlumber and PDFium while supporting the existing bilingual fill/readback behavior.",
+  "method": {
+    "backend_parity": "Compared both language versions of the two-field extractor and its written rule using PDFPlumber and PDFium PageGeometry.",
+    "end_to_end": "Ran the existing English and French T2203 territorial child-count ingest, fill, and readback tests with PdfiumBackend selected as the default geometry reader."
+  },
+  "result": {
+    "language_cases": 2,
+    "field_ids": "exact match",
+    "calculation_rule_id_text_and_links": "exact match",
+    "maximum_writable_bbox_drift_points": 0.429,
+    "count_field_bbox_drift_points": 0,
+    "pdfium_end_to_end_tests_passed": 2,
+    "pdfium_end_to_end_tests_failed": 0,
+    "geometry_and_roundtrip_tests": "3 passed"
+  },
+  "decision": "Use PageGeometry for the extractor. Cell edges are found from the printed horizontal and vertical vectors; PDFium and PDFPlumber retain identical field IDs and rule links, with less than half a point of writable-box drift.",
+  "tradeoff": "The Nunavut amount writable box shifts horizontally by 0.429 points under PDFium; the child-count box is unchanged. Both backends pass bilingual fill/readback.",
+  "scope_limits": [
+    "This migration covers the T2203 territorial page-11 child-count input and Nunavut amount output only.",
+    "Eleven production PyMuPDF open calls remain in static_layout.py; PyMuPDF is still a declared dependency.",
+    "This result does not establish repository-wide Apache-2.0 compliance."
+  ]
+}

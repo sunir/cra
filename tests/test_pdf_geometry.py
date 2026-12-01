@@ -15,6 +15,7 @@ from cra_forms.static_layout import (
     extract_t2203_ab428mj_page78_candidates,
     extract_t2203_yts2mj_candidates,
     extract_t2203_month_count_candidate,
+    extract_t2203_territorial_child_count_candidate,
 )
 from cra_forms.static_layout_pdfplumber import extract_t2203_part1_candidates
 
@@ -181,3 +182,41 @@ def test_t2203_month_count_pdfium_preserves_fields_and_rules(monkeypatch):
         assert [rule["output_field_ids"] for rule in alternate[1]] == [
             rule["output_field_ids"] for rule in baseline[1]
         ]
+
+
+def test_t2203_territorial_child_count_pdfium_preserves_fields_and_rules(monkeypatch):
+    data_dir = Path(__file__).parents[1] / "data/sources/t1-t2203"
+    previous_reader = pdf_geometry.read_pdf_geometry
+    pdfium_backend = PdfiumBackend()
+    for language, filename in (("en", "t2203-25e.pdf"), ("fr", "t2203-25f.pdf")):
+        pdf_bytes = (data_dir / filename).read_bytes()
+        baseline = extract_t2203_territorial_child_count_candidate(
+            pdf_bytes, "T2203-2025-printed", language,
+        )
+        with monkeypatch.context() as patcher:
+            patcher.setattr(
+                pdf_geometry,
+                "read_pdf_geometry",
+                lambda data, backend=None, *, page_indices=None: previous_reader(
+                    data, backend=backend or pdfium_backend, page_indices=page_indices,
+                ),
+            )
+            alternate = extract_t2203_territorial_child_count_candidate(
+                pdf_bytes, "T2203-2025-printed", language,
+            )
+        assert [field["field_id"] for field in alternate[0]] == [
+            field["field_id"] for field in baseline[0]
+        ]
+        for expected, actual in zip(baseline[0], alternate[0], strict=True):
+            assert max(abs(a - b) for a, b in zip(
+                expected["bbox"], actual["bbox"], strict=True,
+            )) <= 0.43
+            assert actual["description"] == expected["description"]
+        assert [rule["rule_id"] for rule in alternate[1]] == [
+            rule["rule_id"] for rule in baseline[1]
+        ]
+        assert [rule["rule_text"] for rule in alternate[1]] == [
+            rule["rule_text"] for rule in baseline[1]
+        ]
+        assert alternate[1][0]["input_field_ids"] == baseline[1][0]["input_field_ids"]
+        assert alternate[1][0]["output_field_ids"] == baseline[1][0]["output_field_ids"]
