@@ -1,0 +1,31 @@
+{
+  "experiment": "Static discovery via intrinsic PDF geometry",
+  "project": "P6",
+  "date": "2026-12-01",
+  "hypothesis": "Static discovery can consume backend-neutral page geometry for text, vector cells, and image bounds while preserving its existing default-backend evidence.",
+  "result": {
+    "static_discovery_and_geometry_suite": "51 passed, 2 failed in 212.27s",
+    "default_pdfplumber_geometry_comparison": {
+      "fixture": "t1csb-93e.pdf",
+      "pages_compared": 2,
+      "text_span_differences": 0,
+      "vector_cell_differences": 0,
+      "image_bbox_differences": 0
+    },
+    "archived_scan_candidate_count_comparison": {
+      "english": {"committed_pymupdf_baseline": 118, "current_pdfium_worktree": 108, "delta": -10},
+      "french": {"committed_pymupdf_baseline": 103, "current_pdfium_worktree": 105, "delta": 2}
+    },
+    "synthetic_backend_comparison": {
+      "pdfplumber_cell_count": 1,
+      "pdfium_cell_count_after_stroke_bbox_normalization": 1,
+      "cell_bbox": [200.0, 93.0, 300.0, 117.0],
+      "label_text_equal": false
+    }
+  },
+  "tradeoff": "The intrinsic model preserved default PDFPlumber vector/text/image evidence on the scanned fixture, and PDFium recovered the same synthetic writable cell box after ignoring stroke-expanded path bounds. PDFium’s raster rendering still changes candidate counts on archived full-page scans and its synthetic text grouping differed; parity is not yet adequate to make it the default for these paths.",
+  "commands": [
+    "uv run pytest -q tests/test_static_discovery.py tests/test_pdf_geometry.py",
+    "uv run pytest -q tests/test_static_discovery.py::test_archived_bilingual_cra_scan_recovers_real_raster_cells"
+  ]
+}
