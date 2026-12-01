@@ -9740,83 +9740,73 @@ def extract_t2203_mb428mj_page62_candidates(
     if language not in {"en", "fr"}:
         raise ValueError("T2203 MB428MJ page 62 requires an official language")
     en = language == "en"
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as doc:
-        if len(doc) <= 61:
-            raise ValueError("T2203 MB428MJ worksheet page 62 is missing")
-        page = doc[61]
-        text = " ".join(page.get_text("text").split())
-        required = ("Worksheet MB428MJ", "Basic personal amount", "Age amount", "58040", "58080") if en else (
-            "Feuille de travail MB428MJ", "Montant personnel de base", "Montant en raison de l'âge", "58040", "58080")
-        if any(s.casefold() not in text.casefold() for s in required):
-            raise ValueError("T2203 MB428MJ page 62 localized worksheet text does not match")
-        # Cells are charted from the printed vector rules. Constants (15,780,
-        # 3,728, thresholds and 15%) are intentionally not writable fields.
-        rows = [
-            ("58040", "2", 389.75, 471.25, 201., 213., 210., 222., 453., 477., 208.),
-            ("58040", "4", 401.75, 471.25, 225., 237., 234., 246., 453., 477., 232.),
-            ("58040", "6", 401.75, 471.25, 249., 261., 258., 270., 453., 477., 256.),
-            ("58040", "8", 401.75, 471.25, 273., 285., 282., 294., 453., 477., 280.),
-            ("58040", "9", 500.75, 570.30, 285., 309., 294., 318., 552., 576., 304.),
-            ("58080", "2", 389.75, 471.25, 411., 423., 420., 432., 453., 477., 418.),
-            ("58080", "4", 401.75, 471.25, 435., 447., 444., 456., 453., 477., 442.),
-            ("58080", "6", 401.75, 471.25, 459., 471., 468., 480., 453., 576., 466.),
-            ("58080", "7", 500.75, 570.30, 471., 495., 480., 504., 552., 576., 490.),
-        ]
-        horizontal = []
-        vertical = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "re":
-                    rect = item[1]
-                    horizontal.extend(((float(rect.y0), float(rect.x0), float(rect.x1)),
-                                       (float(rect.y1), float(rect.x0), float(rect.x1))))
-                    vertical.extend(((float(rect.x0), float(rect.y0), float(rect.y1)),
-                                     (float(rect.x1), float(rect.y0), float(rect.y1))))
-                elif item[0] == "l":
-                    a, b = item[1], item[2]
-                    if abs(a.y-b.y) < .1:
-                        horizontal.append((float(a.y), *sorted((float(a.x), float(b.x)))))
-                    elif abs(a.x-b.x) < .1:
-                        vertical.append((float(a.x), *sorted((float(a.y), float(b.y)))))
-        out = []
-        for section, step, x0, x1, et, eb, ft, fb, div, marker_x, marker_y in rows:
-            top, bottom = (et, eb) if en else (ft, fb)
-            if not en:
-                marker_y += 9.
-            if not any(abs(y-bottom) < .2 and x0-1. <= left and right <= x1+1.
-                       for y,left,right in horizontal):
-                raise ValueError(f"T2203 MB428MJ {section} step {step} lower cell edge is missing")
-            if not any(abs(x-div) < .2 and y0 <= top+.2 and y1 >= bottom-.2
-                       for x,y0,y1 in vertical):
-                # Final result cells use a full boxed value with a cents divider.
-                if step not in {"9", "7"}:
-                    raise ValueError(f"T2203 MB428MJ {section} step {step} cents divider is missing")
-            marker = [w for w in page.get_text("words") if w[4] == step
-                      and abs((w[1]+w[3])/2-marker_y) < 4 and w[0] >= marker_x-3]
-            if not marker:
-                raise ValueError(f"T2203 MB428MJ {section} step {step} printed marker is missing")
-            label = list(map(float, marker[0][:4]))
-            role = "worksheet_step"
-            localized_description = (
-                f"MB428MJ line {section}, worksheet step {step} amount."
-                if en else f"Montant de l'étape {step} de la ligne {section} du MB428MJ."
-            )
-            out.append({
-                "field_id": f"T2203:{edition_id}:mb428mj-page62:{section}:{step}:decimal",
-                "identifier_kind": role, "printed_identifier": step, "section_id": section,
-                "occurrence": 0, "value_type": "decimal",
-                "description": localized_description,
-                "page_index": 61, "bbox": [x0+.5, top+.5, x1-.5, bottom-.5],
-                "label_bbox": label, "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": "t2203-mb428mj-page62-v1",
-                "status": "geometry_candidate_review_required", "decimal_divider_x": div,
-                "evidence": {"form_section": section, "worksheet_step": step,
-                    "localized_source_text": text, "cell_x": [x0,x1], "cell_y": [top,bottom],
-                    "decimal_divider_x": div, "fixed_values_excluded": True},
-            })
-        if len(out) != 9:
-            raise ValueError("T2203 MB428MJ page 62 must yield 9 writable cells")
-        return out
+    from .pdf_geometry import read_pdf_geometry
+
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(61,))
+    if not pages:
+        raise ValueError("T2203 MB428MJ worksheet page 62 is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    text_tokens = set(re.findall(r"[^\W_]+", text.casefold()))
+    required = ("Worksheet MB428MJ", "Basic personal amount", "Age amount", "58040", "58080") if en else (
+        "Feuille de travail MB428MJ", "Montant personnel de base", "Montant en raison de l'âge", "58040", "58080")
+    if any(not set(re.findall(r"[^\W_]+", phrase.casefold())) <= text_tokens for phrase in required):
+        raise ValueError("T2203 MB428MJ page 62 localized worksheet text does not match")
+    # Cells are charted from the printed vector rules. Constants (15,780,
+    # 3,728, thresholds and 15%) are intentionally not writable fields.
+    rows = [
+        ("58040", "2", 389.75, 471.25, 201., 213., 210., 222., 453., 477., 208.),
+        ("58040", "4", 401.75, 471.25, 225., 237., 234., 246., 453., 477., 232.),
+        ("58040", "6", 401.75, 471.25, 249., 261., 258., 270., 453., 477., 256.),
+        ("58040", "8", 401.75, 471.25, 273., 285., 282., 294., 453., 477., 280.),
+        ("58040", "9", 500.75, 570.30, 285., 309., 294., 318., 552., 576., 304.),
+        ("58080", "2", 389.75, 471.25, 411., 423., 420., 432., 453., 477., 418.),
+        ("58080", "4", 401.75, 471.25, 435., 447., 444., 456., 453., 477., 442.),
+        ("58080", "6", 401.75, 471.25, 459., 471., 468., 480., 453., 576., 466.),
+        ("58080", "7", 500.75, 570.30, 471., 495., 480., 504., 552., 576., 490.),
+    ]
+    horizontal, vertical = page.axis_aligned_segments()
+    words = page.of_kind("word")
+    out = []
+    for section, step, x0, x1, et, eb, ft, fb, div, marker_x, marker_y in rows:
+        top, bottom = (et, eb) if en else (ft, fb)
+        if not en:
+            marker_y += 9.
+        if not any(abs(y-bottom) < .2 and x0-1. <= left and right <= x1+1.
+                   for y,left,right in horizontal):
+            raise ValueError(f"T2203 MB428MJ {section} step {step} lower cell edge is missing")
+        if not any(abs(x-div) < .2 and y0 <= top+.2 and y1 >= bottom-.2
+                   for x,y0,y1 in vertical):
+            # Final result cells use a full boxed value with a cents divider.
+            if step not in {"9", "7"}:
+                raise ValueError(f"T2203 MB428MJ {section} step {step} cents divider is missing")
+        marker = [w for w in words if w.text == step
+                  and abs((w.bbox.top+w.bbox.bottom)/2-marker_y) < 4
+                  and w.bbox.left >= marker_x-3]
+        if not marker:
+            raise ValueError(f"T2203 MB428MJ {section} step {step} printed marker is missing")
+        label = [marker[0].bbox.left, marker[0].bbox.top, marker[0].bbox.right, marker[0].bbox.bottom]
+        role = "worksheet_step"
+        localized_description = (
+            f"MB428MJ line {section}, worksheet step {step} amount."
+            if en else f"Montant de l'étape {step} de la ligne {section} du MB428MJ."
+        )
+        out.append({
+            "field_id": f"T2203:{edition_id}:mb428mj-page62:{section}:{step}:decimal",
+            "identifier_kind": role, "printed_identifier": step, "section_id": section,
+            "occurrence": 0, "value_type": "decimal",
+            "description": localized_description,
+            "page_index": 61, "bbox": [x0+.5, top+.5, x1-.5, bottom-.5],
+            "label_bbox": label, "coordinate_space": page.coordinate_space,
+            "extraction_method": "t2203-mb428mj-page62-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": div,
+            "evidence": {"form_section": section, "worksheet_step": step,
+                "localized_source_text": text, "cell_x": [x0,x1], "cell_y": [top,bottom],
+                "decimal_divider_x": div, "fixed_values_excluded": True},
+        })
+    if len(out) != 9:
+        raise ValueError("T2203 MB428MJ page 62 must yield 9 writable cells")
+    return out
 
 
 def extract_t2203_mb428mj_page62_rules(
