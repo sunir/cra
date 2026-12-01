@@ -4331,9 +4331,12 @@ def extract_t2203_bc428mj_page83_candidates(
 
 def extract_t2203_bc428mj_page83_political_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
-    """Map BC political-contribution lines 51–53 used by the page-88 worksheet."""
-    return _extract_t2203_bc428mj_page83_political_pdfplumber(pdf_bytes, edition_id, language)
+    """Map BC political-contribution lines 51–53 through intrinsic geometry."""
+    return _extract_t2203_bc428mj_page83_political_pdfplumber(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 def extract_t2203_bc428mj_page83_political_rules(
     edition_id: str, language: str, candidates: list[dict[str, Any]],
