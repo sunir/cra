@@ -12282,107 +12282,97 @@ def extract_t2203_pes11mj_candidates(
         "9": "Line 7 minus line 8" if language == "en" else "Ligne 7 moins ligne 8",
         "10": "Enter whichever is less" if language == "en" else "Inscrivez le montant le moins élevé",
     }
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        if len(document) < 26:
-            raise ValueError("T2203 PE(S11)MJ page is missing")
-        page = document[25]
-        page_text = " ".join(page.get_text("text").split())
-        heading = "Schedule PE(S11)MJ" if language == "en" else "Annexe PE(S11)MJ"
-        protected = "Protected B" if language == "en" else "Protégé B"
-        if heading not in page_text or protected not in page_text:
-            raise ValueError("T2203 PE(S11)MJ localized heading is missing")
-        if not all(label.casefold() in page_text.casefold() for label in labels.values()):
-            raise ValueError("T2203 PE(S11)MJ localized row descriptions do not match")
-        # (line, occurrence, type, top, bottom, x0, x1, cents divider, marker x)
-        shift = 0 if language == "en" else 0
-        base = [
-            ("1", 0, "decimal", 171, 195, 488.75, 570.25, 552, 576),
-            ("2", 0, "decimal", 198, 210, 389.75, 471.25, 453, 477),
-            ("3", 0, "integer", 267, 279, 284.75, 312.25, None, 477),
-            ("3", 1, "decimal", 267, 279, 401.75, 471.25, 453, 477),
-            ("4", 0, "integer", 279, 291, 284.75, 312.25, None, 477),
-            ("4", 1, "decimal", 279, 291, 401.75, 471.25, 453, 477),
-            ("5", 0, "decimal", 291, 303, 500.75, 570.25, 552, 576),
-            ("6", 0, "decimal", 303, 315, 500.75, 570.25, 552, 576),
-            ("7", 0, "decimal", 327, 351, 500.75, 570.25, 552, 576),
-            ("8", 0, "decimal", 351, 363, 500.75, 570.25, 552, 576),
-            ("9", 0, "decimal", 363, 375, 500.75, 570.25, 552, 576),
-            ("10", 0, "decimal", 396, 420, 500.75, 570.5, 552, 576),
-        ]
-        # French text wraps lower on the page; geometry is verified against
-        # its own line markers and vector rules rather than translated offsets.
-        fr_rows = {
-            "1": (210, 234), "2": (234, 246), "3": (300, 312), "4": (312, 324),
-            "5": (336, 348), "6": (348, 360), "7": (384, 408), "8": (408, 420),
-            "9": (420, 432), "10": (462, 486),
-        }
-        specs = []
-        for line, occurrence, value_type, top, bottom, x0, x1, divider, marker_x in base:
-            if language == "fr":
-                top, bottom = fr_rows[line]
-            if line == "10" and language == "fr":
-                x0, x1 = 500.75, 570.5
-            specs.append((line, occurrence, value_type, top, bottom, x0, x1, divider, marker_x))
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "l":
-                    a, b = item[1], item[2]
-                    if abs(a.y - b.y) < 0.1:
-                        horizontal.append((float(a.y), *sorted((float(a.x), float(b.x)))))
-                    elif abs(a.x - b.x) < 0.1:
-                        vertical.append((float(a.x), *sorted((float(a.y), float(b.y)))))
-                elif item[0] == "re":
-                    rect = item[1]
-                    horizontal.extend(((float(rect.y0), float(rect.x0), float(rect.x1)),
-                                       (float(rect.y1), float(rect.x0), float(rect.x1))))
-                    vertical.extend(((float(rect.x0), float(rect.y0), float(rect.y1)),
-                                     (float(rect.x1), float(rect.y0), float(rect.y1))))
-        words, fields = page.get_text("words"), []
-        marker_boxes: dict[str, list[float]] = {}
-        for line, occurrence, value_type, top, bottom, x0, x1, divider, marker_x in specs:
-            if line not in marker_boxes:
-                anchors = [w for w in words if w[4] == line and abs(w[0] - marker_x) < 0.8
-                           and abs(w[1] - (bottom - 9)) < 1.2]
-                if len(anchors) != 1:
-                    raise ValueError(f"T2203 PE(S11)MJ line {line} marker is not unique")
-                marker_boxes[line] = list(map(float, anchors[0][:4]))
-            covered = x0
-            for left, right in sorted((left, right) for y, left, right in horizontal
-                                      if abs(y - bottom) < 0.2 and right >= x0 - 0.7 and left <= x1 + 0.7):
-                if left > covered + 0.8:
-                    break
-                covered = max(covered, right)
-            if covered < x1 - 0.7:
-                raise ValueError(f"T2203 PE(S11)MJ line {line} cell lower rule is missing")
-            if divider is not None and not any(
-                abs(x - divider) < 0.2 and y0 - 0.2 <= top and y1 + 1.2 >= bottom
-                for x, y0, y1 in vertical
-            ):
-                raise ValueError(f"T2203 PE(S11)MJ line {line} cents divider is missing")
-            field_id = f"T2203:{edition_id}:pes11mj:line:{line}:{occurrence}:{value_type}"
-            description = labels[line]
-            if line in {"3", "4"}:
-                description = ("Number of months from federal Schedule 11 line "
-                               + ("32010" if line == "3" else "32020") if occurrence == 0 else
-                               "Calculated education amount for 2025 at the printed monthly rate")
-            fields.append({
-                "field_id": field_id, "identifier_kind": "line", "printed_identifier": line,
-                "occurrence": occurrence, "value_type": value_type,
-                "description": f"Schedule PE(S11)MJ, line {line}: {description}.",
-                "page_index": 25, "bbox": [x0 + 0.5, top + 0.5, x1 - 0.5, bottom - 0.5],
-                "decimal_divider_x": divider, "label_bbox": marker_boxes[line],
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": "t2203-pes11mj-page26-v1",
-                "status": "geometry_candidate_review_required",
-                "evidence": {"localized_line_marker": line, "localized_row_description": labels[line],
-                             "cell_rule_y": bottom, "cell_x": [x0, x1],
-                             "decimal_divider_x": divider, "source_page_index": 25},
-            })
-        if len(fields) != 12 or len({field["field_id"] for field in fields}) != 12:
-            raise ValueError("T2203 PE(S11)MJ must yield twelve unique value cells")
-        return fields
+    from .pdf_geometry import read_pdf_geometry
+
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(25,))
+    if not pages:
+        raise ValueError("T2203 PE(S11)MJ page is missing")
+    page = pages[0]
+    page_tokens = set(re.findall(r"[^\W_]+", " ".join(page.text.split()).casefold()))
+    heading = "Schedule PE(S11)MJ" if language == "en" else "Annexe PE(S11)MJ"
+    protected = "Protected B" if language == "en" else "Protégé B"
+    required_texts = [heading, protected, *labels.values()]
+    if any(not all(token in page_tokens or any(token in page_token for page_token in page_tokens)
+                   for token in re.findall(r"[^\W_]+", value.casefold()))
+           for value in required_texts):
+        raise ValueError("T2203 PE(S11)MJ localized heading or row descriptions are missing")
+    # (line, occurrence, type, top, bottom, x0, x1, cents divider, marker x)
+    shift = 0 if language == "en" else 0
+    base = [
+        ("1", 0, "decimal", 171, 195, 488.75, 570.25, 552, 576),
+        ("2", 0, "decimal", 198, 210, 389.75, 471.25, 453, 477),
+        ("3", 0, "integer", 267, 279, 284.75, 312.25, None, 477),
+        ("3", 1, "decimal", 267, 279, 401.75, 471.25, 453, 477),
+        ("4", 0, "integer", 279, 291, 284.75, 312.25, None, 477),
+        ("4", 1, "decimal", 279, 291, 401.75, 471.25, 453, 477),
+        ("5", 0, "decimal", 291, 303, 500.75, 570.25, 552, 576),
+        ("6", 0, "decimal", 303, 315, 500.75, 570.25, 552, 576),
+        ("7", 0, "decimal", 327, 351, 500.75, 570.25, 552, 576),
+        ("8", 0, "decimal", 351, 363, 500.75, 570.25, 552, 576),
+        ("9", 0, "decimal", 363, 375, 500.75, 570.25, 552, 576),
+        ("10", 0, "decimal", 396, 420, 500.75, 570.5, 552, 576),
+    ]
+    # French text wraps lower on the page; geometry is verified against
+    # its own line markers and vector rules rather than translated offsets.
+    fr_rows = {
+        "1": (210, 234), "2": (234, 246), "3": (300, 312), "4": (312, 324),
+        "5": (336, 348), "6": (348, 360), "7": (384, 408), "8": (408, 420),
+        "9": (420, 432), "10": (462, 486),
+    }
+    specs = []
+    for line, occurrence, value_type, top, bottom, x0, x1, divider, marker_x in base:
+        if language == "fr":
+            top, bottom = fr_rows[line]
+        if line == "10" and language == "fr":
+            x0, x1 = 500.75, 570.5
+        specs.append((line, occurrence, value_type, top, bottom, x0, x1, divider, marker_x))
+    horizontal, vertical = page.axis_aligned_segments()
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right, word.bbox.bottom, word.text)
+             for word in page.of_kind("word")]
+    fields = []
+    marker_boxes: dict[str, list[float]] = {}
+    for line, occurrence, value_type, top, bottom, x0, x1, divider, marker_x in specs:
+        if line not in marker_boxes:
+            anchors = [w for w in words if w[4] == line and abs(w[0] - marker_x) < 0.8
+                       and abs(w[1] - (bottom - 9)) < 2.5]
+            if len(anchors) != 1:
+                raise ValueError(f"T2203 PE(S11)MJ line {line} marker is not unique")
+            marker_boxes[line] = list(map(float, anchors[0][:4]))
+        covered = x0
+        for left, right in sorted((left, right) for y, left, right in horizontal
+                                  if abs(y - bottom) < 0.2 and right >= x0 - 0.7 and left <= x1 + 0.7):
+            if left > covered + 0.8:
+                break
+            covered = max(covered, right)
+        if covered < x1 - 0.7:
+            raise ValueError(f"T2203 PE(S11)MJ line {line} cell lower rule is missing")
+        if divider is not None and not any(
+            abs(x - divider) < 0.2 and y0 - 0.2 <= top and y1 + 1.2 >= bottom
+            for x, y0, y1 in vertical
+        ):
+            raise ValueError(f"T2203 PE(S11)MJ line {line} cents divider is missing")
+        field_id = f"T2203:{edition_id}:pes11mj:line:{line}:{occurrence}:{value_type}"
+        description = labels[line]
+        if line in {"3", "4"}:
+            description = ("Number of months from federal Schedule 11 line "
+                           + ("32010" if line == "3" else "32020") if occurrence == 0 else
+                           "Calculated education amount for 2025 at the printed monthly rate")
+        fields.append({
+            "field_id": field_id, "identifier_kind": "line", "printed_identifier": line,
+            "occurrence": occurrence, "value_type": value_type,
+            "description": f"Schedule PE(S11)MJ, line {line}: {description}.",
+            "page_index": 25, "bbox": [x0 + 0.5, top + 0.5, x1 - 0.5, bottom - 0.5],
+            "decimal_divider_x": divider, "label_bbox": marker_boxes[line],
+            "coordinate_space": page.coordinate_space,
+            "extraction_method": "t2203-pes11mj-page26-v1",
+            "status": "geometry_candidate_review_required",
+            "evidence": {"localized_line_marker": line, "localized_row_description": labels[line],
+                         "cell_rule_y": bottom, "cell_x": [x0, x1],
+                         "decimal_divider_x": divider, "source_page_index": 25},
+        })
+    if len(fields) != 12 or len({field["field_id"] for field in fields}) != 12:
+        raise ValueError("T2203 PE(S11)MJ must yield twelve unique value cells")
+    return fields
 
 
 def extract_t2203_pes11mj_rules(

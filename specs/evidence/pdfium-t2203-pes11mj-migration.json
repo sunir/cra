@@ -1,0 +1,20 @@
+{
+  "experiment": "[P6] Can the twelve T2203 PE(S11)MJ tuition fields use PageGeometry without changing their bilingual field contracts?",
+  "date": "2026-12-01",
+  "hypothesis": "Positioned text and axis-aligned rules can represent all twelve PE(S11)MJ fields identically across PDFPlumber and PDFium.",
+  "method": "Compared the English and French field candidates from both backends and ran the existing localized candidate and written-rule assertions.",
+  "result": {
+    "language_cases": 2,
+    "fields_per_language": 12,
+    "field_ids_descriptions_and_writable_bboxes": "exact match",
+    "candidate_and_rule_tests": "3 passed",
+    "direct_production_pymupdf_opens_after_migration": 7
+  },
+  "decision": "Use PageGeometry for PE(S11)MJ. The two backends produce identical field identities, descriptions, and writable boxes for both languages.",
+  "tradeoff": "No field-map or writable-box change was measured. This experiment did not add a PE(S11)MJ-specific fill/readback test.",
+  "scope_limits": [
+    "This migration covers twelve fields on T2203 page 26 only.",
+    "Seven production PyMuPDF open calls remain in static_layout.py; PyMuPDF is still a declared dependency.",
+    "This result does not establish repository-wide Apache-2.0 compliance."
+  ]
+}
