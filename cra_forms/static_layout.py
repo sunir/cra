@@ -10332,6 +10332,7 @@ def extract_t2203_nbs11mj_page42_candidates(
 ) -> list[dict[str, Any]]:
     """Map the New Brunswick tuition and education worksheet on page 42."""
     if language not in {"en","fr"}: raise ValueError("T2203 NB(S11)MJ extraction requires an official language")
+    from .pdf_geometry import read_pdf_geometry
     title="Schedule NB(S11)MJ" if language=="en" else "Annexe NB(S11)MJ"
     rows={
       "en":{"1":"Unused tuition and education amounts","2":"Amount from line 8 of federal Schedule 11",
@@ -10368,33 +10369,28 @@ def extract_t2203_nbs11mj_page42_candidates(
       ("13",0,488.75,570.3,498,522,534,558,552,576,513,True),
       ("14",0,488.75,570.5,522,555,558,591,552,576,546,False),
     ]
-    with pymupdf.open(stream=pdf_bytes,filetype="pdf") as doc:
-      if len(doc)<=41: raise ValueError("T2203 NB(S11)MJ page 42 is missing")
-      page=doc[41]; text=" ".join(page.get_text("text").split())
-      if title not in text or "51,306" not in text if language=="en" else title not in text or "51 306" not in text:
-          raise ValueError("T2203 NB(S11)MJ localized heading or threshold is missing")
-      words=page.get_text("words"); horizontal=[];vertical=[]
-      for drawing in page.get_drawings():
-        for item in drawing["items"]:
-          if item[0]=="l":
-            a,b=item[1],item[2]
-            if abs(a.y-b.y)<.1: horizontal.append((float(a.y),*sorted((float(a.x),float(b.x)))))
-            elif abs(a.x-b.x)<.1: vertical.append((float(a.x),*sorted((float(a.y),float(b.y)))))
-          elif item[0]=="re":
-            r=item[1];horizontal.extend(((float(r.y0),float(r.x0),float(r.x1)),(float(r.y1),float(r.x0),float(r.x1))))
-            vertical.extend(((float(r.x0),float(r.y0),float(r.y1)),(float(r.x1),float(r.y0),float(r.y1))))
-      fields=[]
-      for line,occ,left,right,et,eb,ft,fb,divider,mx,my,operator in specs:
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(41,))
+    if not pages:
+        raise ValueError("T2203 NB(S11)MJ page 42 is missing")
+    page = pages[0]
+    text_tokens = set(re.findall(r"[^\W_]+", page.text.casefold()))
+    required = (title, "51,306" if language == "en" else "51 306")
+    if any(not set(re.findall(r"[^\W_]+", phrase.casefold())) <= text_tokens for phrase in required):
+        raise ValueError("T2203 NB(S11)MJ localized heading or threshold is missing")
+    words = page.of_kind("word")
+    horizontal, vertical = page.axis_aligned_segments()
+    fields=[]
+    for line,occ,left,right,et,eb,ft,fb,divider,mx,my,operator in specs:
         top,bottom=(ft,fb) if language=="fr" else (et,eb)
         if line=="4" and occ==0 and language=="fr": divider=None
         if line=="4" and occ==0:
-          anchors=[w for w in words if w[4]=="4" and abs(w[0]-(383.3 if language=="fr" else 311.6))<1 and abs(w[1]-(288.6 if language=="fr" else 273.6))<1.]
+          anchors=[w for w in words if w.text=="4" and abs(w.bbox.left-(383.3 if language=="fr" else 311.6))<1 and abs(w.bbox.top-(288.6 if language=="fr" else 273.6))<1.]
         else:
           marker_y=my+(12 if language=="fr" and line in {"1","2","3"} else
                        15 if language=="fr" and line=="4" else
                        27 if language=="fr" and line in {"5","6"} else
                        36 if language=="fr" and line in {"7","8","9","10","11","12","13","14"} else 0)
-          anchors=[w for w in words if w[4]==line and abs(w[0]-mx)<1 and abs(w[1]-marker_y)<1.5]
+          anchors=[w for w in words if w.text==line and abs(w.bbox.left-mx)<1 and abs(w.bbox.top-marker_y)<1.5]
         if len(anchors)!=1: raise ValueError(f"T2203 NB(S11)MJ line {line} marker is not unique")
         x0=left+(12 if operator else 0)
         covered=max((r for y,l,r in horizontal if abs(y-bottom)<.35 and l<=right+.8 and r>=x0-.8),default=0)
@@ -10406,15 +10402,15 @@ def extract_t2203_nbs11mj_page42_candidates(
         if line in {"5","7","9","12"} and operator: label += (" (operator excluded from entry box)" if language=="en" else " (opérateur exclu de la case)")
         fields.append({"field_id":f"T2203:{edition_id}:nbs11mj:line:{line}:{occ}:decimal","identifier_kind":"line",
           "printed_identifier":line,"section_id":"NB(S11)MJ","occurrence":occ,"value_type":"decimal","description":label,
-          "page_index":41,"bbox":[x0+.5,top+.5,right-.5,bottom-.5],"label_bbox":list(map(float,anchors[0][:4])),
-          "coordinate_space":"pymupdf_page_top_left_points","extraction_method":"t2203-nbs11mj-page42-v1",
+          "page_index":41,"bbox":[x0+.5,top+.5,right-.5,bottom-.5],"label_bbox":[anchors[0].bbox.left,anchors[0].bbox.top,anchors[0].bbox.right,anchors[0].bbox.bottom],
+          "coordinate_space":page.coordinate_space,"extraction_method":"t2203-nbs11mj-page42-v1",
           "status":"geometry_candidate_review_required","decimal_divider_x":divider,
           "evidence":{"form_section":"Schedule NB(S11)MJ","printed_line":line,"occurrence":occ,
             "localized_source_text":label,"cell_x":[left,right],"cell_y":[top,bottom],"decimal_divider_x":divider,
             "fixed_constants":{"4":"$51,306 threshold and 9.4% divisor","11":"$5,000 maximum"}.get(line),
             "operator_excluded":operator}})
-      if len(fields)!=15: raise ValueError("T2203 NB(S11)MJ must yield 15 amount cells")
-      return fields
+    if len(fields)!=15: raise ValueError("T2203 NB(S11)MJ must yield 15 amount cells")
+    return fields
 
 
 def extract_t2203_nbs11mj_page42_rules(
