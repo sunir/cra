@@ -4213,108 +4213,101 @@ def extract_t2203_bc428mj_page83_candidates(
     if language not in {"en", "fr"}:
         raise ValueError("T2203 BC428MJ page-83 extraction requires en or fr")
     en = language == "en"
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as doc:
-        if len(doc) < 83:
-            raise ValueError("T2203 BC428MJ page 83 is missing")
-        page = doc[82]
-        text = " ".join(page.get_text("text").split())
-        title = "British Columbia" if en else "Colombie-Britannique"
-        part_heading = "Adjustments for residents of British Columbia" if en else "Rajustements pour les résidents de la Colombie-Britannique"
-        required = (title, part_heading, "5.06%" if en else "5,06 %")
-        if any(marker not in text for marker in required):
-            raise ValueError("T2203 BC428MJ page 83 source text mismatch")
+    from .pdf_geometry import read_pdf_geometry
 
-        # Each tuple describes the printed value box, its cents divider, and the
-        # line-number marker. French labels wrap on lines 36–38, moving those
-        # cells down 12 points while leaving the earlier calculation unchanged.
-        specs = [
-            ("28", 0, "decimal", 488.8, 39, 570.5, 51, 552, 576, 42, "bc-adjustments"),
-            ("29", 0, "decimal", 212.8 if en else 203.8, 96, 294.5 if en else 285.5, 108, 276 if en else 267, 468, 99, "bc-part3-source"),
-            ("29", 1, "decimal", 380.8, 96, 462.5, 108, 444, 468, 99, "bc-tax-calculation"),
-            ("30", 0, "decimal", 392.8, 108, 462.5, 120, 444, 468, 111, "bc-adjustments"),
-            ("31", 0, "decimal", 392.8, 120, 462.5, 132, 444, 468, 123, "bc-adjustments"),
-            ("33", 0, "percentage", 284.8, 144, 346 if en else 345, 156, None, 360, 147, "bc-adjustments"),
-            ("34", 0, "percentage", 392.8, 156, 454 if en else 453, 168, None, 468, 159, "bc-adjustments"),
-            ("35", 0, "decimal", 501.3, 168, 570.5, 180, 552, 576, 171, "bc-adjustments"),
-            ("36", 0, "decimal", 501.3, 180 if en else 192, 570.5, 192 if en else 204, 552, 576, 183 if en else 195, "bc-adjustments"),
-            ("37", 0, "decimal", 501.3, 192 if en else 204, 570.5, 204 if en else 216, 552, 576, 195 if en else 207, "bc-adjustments"),
-            ("38", 0, "decimal", 501.3, 204 if en else 216, 570.5, 216 if en else 228, 552, 576, 207 if en else 219, "bc-adjustments"),
-        ]
-        words = page.get_text("words")
-        verticals: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "l":
-                    a, b = item[1:3]
-                    if abs(a.x - b.x) < .2:
-                        verticals.append((float(a.x), min(float(a.y), float(b.y)), max(float(a.y), float(b.y))))
-                elif item[0] == "re":
-                    rect = item[1]
-                    verticals.extend(((float(rect.x0), float(rect.y0), float(rect.y1)),
-                                      (float(rect.x1), float(rect.y0), float(rect.y1))))
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(82,))
+    if not pages:
+        raise ValueError("T2203 BC428MJ page 83 is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    title = "British Columbia" if en else "Colombie-Britannique"
+    part_heading = "Adjustments for residents of British Columbia" if en else "Rajustements pour les résidents de la Colombie-Britannique"
+    required = (title, part_heading, "5.06%" if en else "5,06 %")
+    if any(marker not in text for marker in required):
+        raise ValueError("T2203 BC428MJ page 83 source text mismatch")
 
-        labels = ({
-            "28": "Amount from line 27 of the previous page",
-            "29": "Total of amounts from lines 58315, 58316, 58330, and 58360 in the BC column in Part 3 of Form T2203",
-            "30": "British Columbia dividend tax credit from line 20 above",
-            "31": "Line 29 plus line 30",
-            "33": "Percentage from line 26 above",
-            "34": "Line 32 minus line 33",
-            "35": "Line 31 multiplied by the percentage from line 34",
-            "36": "Line 28 minus line 35 (if negative, enter 0)",
-            "37": "Provincial foreign tax credit (complete Form T2036)",
-            "38": "Line 36 minus line 37 (if negative, enter 0)",
-        } if en else {
-            "28": "Montant de la ligne 27 de la page précédente",
-            "29": "Total des montants des lignes 58315, 58316, 58330 et 58360 de la colonne BC de la partie 3 de votre formulaire T2203",
-            "30": "Crédit d'impôt de la Colombie-Britannique pour dividendes selon la ligne 20 ci-dessus",
-            "31": "Ligne 29 plus ligne 30",
-            "33": "Pourcentage de la ligne 26 ci-dessus",
-            "34": "Ligne 32 moins ligne 33",
-            "35": "Ligne 31 multipliée par le pourcentage de la ligne 34",
-            "36": "Ligne 28 moins ligne 35 (si négatif, inscrivez 0)",
-            "37": "Crédit provincial pour impôt étranger (remplissez le formulaire T2036)",
-            "38": "Ligne 36 moins ligne 37 (si négatif, inscrivez 0)",
+    # Each tuple describes the printed value box, its cents divider, and the
+    # line-number marker. French labels wrap on lines 36–38, moving those
+    # cells down 12 points while leaving the earlier calculation unchanged.
+    specs = [
+        ("28", 0, "decimal", 488.8, 39, 570.5, 51, 552, 576, 42, "bc-adjustments"),
+        ("29", 0, "decimal", 212.8 if en else 203.8, 96, 294.5 if en else 285.5, 108, 276 if en else 267, 468, 99, "bc-part3-source"),
+        ("29", 1, "decimal", 380.8, 96, 462.5, 108, 444, 468, 99, "bc-tax-calculation"),
+        ("30", 0, "decimal", 392.8, 108, 462.5, 120, 444, 468, 111, "bc-adjustments"),
+        ("31", 0, "decimal", 392.8, 120, 462.5, 132, 444, 468, 123, "bc-adjustments"),
+        ("33", 0, "percentage", 284.8, 144, 346 if en else 345, 156, None, 360, 147, "bc-adjustments"),
+        ("34", 0, "percentage", 392.8, 156, 454 if en else 453, 168, None, 468, 159, "bc-adjustments"),
+        ("35", 0, "decimal", 501.3, 168, 570.5, 180, 552, 576, 171, "bc-adjustments"),
+        ("36", 0, "decimal", 501.3, 180 if en else 192, 570.5, 192 if en else 204, 552, 576, 183 if en else 195, "bc-adjustments"),
+        ("37", 0, "decimal", 501.3, 192 if en else 204, 570.5, 204 if en else 216, 552, 576, 195 if en else 207, "bc-adjustments"),
+        ("38", 0, "decimal", 501.3, 204 if en else 216, 570.5, 216 if en else 228, 552, 576, 207 if en else 219, "bc-adjustments"),
+    ]
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right,
+              word.bbox.bottom, word.text) for word in page.of_kind("word")]
+    _, verticals = page.axis_aligned_segments(tolerance=.2)
+
+    labels = ({
+        "28": "Amount from line 27 of the previous page",
+        "29": "Total of amounts from lines 58315, 58316, 58330, and 58360 in the BC column in Part 3 of Form T2203",
+        "30": "British Columbia dividend tax credit from line 20 above",
+        "31": "Line 29 plus line 30",
+        "33": "Percentage from line 26 above",
+        "34": "Line 32 minus line 33",
+        "35": "Line 31 multiplied by the percentage from line 34",
+        "36": "Line 28 minus line 35 (if negative, enter 0)",
+        "37": "Provincial foreign tax credit (complete Form T2036)",
+        "38": "Line 36 minus line 37 (if negative, enter 0)",
+    } if en else {
+        "28": "Montant de la ligne 27 de la page précédente",
+        "29": "Total des montants des lignes 58315, 58316, 58330 et 58360 de la colonne BC de la partie 3 de votre formulaire T2203",
+        "30": "Crédit d'impôt de la Colombie-Britannique pour dividendes selon la ligne 20 ci-dessus",
+        "31": "Ligne 29 plus ligne 30",
+        "33": "Pourcentage de la ligne 26 ci-dessus",
+        "34": "Ligne 32 moins ligne 33",
+        "35": "Ligne 31 multipliée par le pourcentage de la ligne 34",
+        "36": "Ligne 28 moins ligne 35 (si négatif, inscrivez 0)",
+        "37": "Crédit provincial pour impôt étranger (remplissez le formulaire T2036)",
+        "38": "Ligne 36 moins ligne 37 (si négatif, inscrivez 0)",
+    })
+    out: list[dict[str, Any]] = []
+    seen_markers: set[tuple[str, float, float]] = set()
+    for line, occurrence, value_type, x0, y0, x1, y1, divider, mx, my, section in specs:
+        marker_key = (line, mx, my)
+        matches = [tuple(map(float, word[:4])) for word in words
+                   if word[4] == line and abs(float(word[0]) - mx) < 2
+                   and abs(float(word[1]) - my) < 2]
+        if len(matches) != 1:
+            raise ValueError(f"T2203 BC428MJ page-83 line {line} marker is not unique")
+        if divider is not None and not any(abs(x-divider) < .6 and top <= y0+.6 and bottom >= y1-.6
+                                           for x, top, bottom in verticals):
+            raise ValueError(f"T2203 BC428MJ page-83 decimal divider missing at line {line}/{occurrence}")
+        marker_bbox = list(matches[0])
+        if marker_key in seen_markers:
+            marker_bbox = next(c["label_bbox"] for c in out
+                               if c["printed_identifier"] == line and c["label_bbox"] == marker_bbox)
+        seen_markers.add(marker_key)
+        description = labels[line]
+        if line == "29" and occurrence == 1:
+            description = ("Total of the specified amounts multiplied by 5.06%" if en else
+                           "Total des montants précisés multiplié par 5,06 %")
+        out.append({
+            "field_id": f"T2203:{edition_id}:bc428mj-page83:{section}:{line}:{occurrence}:{value_type}",
+            "identifier_kind": "worksheet_step", "printed_identifier": line,
+            "section_id": section, "occurrence": occurrence, "value_type": value_type,
+            "description": description + (f"; {section.replace('-', ' ')}." if en else f"; {section.replace('-', ' ')}."),
+            "page_index": 82, "bbox": [x0+.3, y0+.3, x1-.3, y1-.3],
+            "label_bbox": marker_bbox, "coordinate_space": page.coordinate_space,
+            "decimal_divider_x": divider, "extraction_method": "t2203-bc428mj-page83-v1",
+            "status": "geometry_candidate_review_required",
+            "evidence": {"localized_heading": part_heading, "printed_line_or_step": line,
+                "printed_identifier_bbox": marker_bbox, "cell_bounds": [x0,y0,x1,y1],
+                "decimal_divider_x": divider, "printed_operators_excluded": True,
+                "fixed_100_percent_constant_excluded": True,
+                "duplicate_line_occurrence": occurrence > 0},
         })
-        out: list[dict[str, Any]] = []
-        seen_markers: set[tuple[str, float, float]] = set()
-        for line, occurrence, value_type, x0, y0, x1, y1, divider, mx, my, section in specs:
-            marker_key = (line, mx, my)
-            matches = [tuple(map(float, word[:4])) for word in words
-                       if word[4] == line and abs(float(word[0]) - mx) < 2
-                       and abs(float(word[1]) - my) < 2]
-            if len(matches) != 1:
-                raise ValueError(f"T2203 BC428MJ page-83 line {line} marker is not unique")
-            if divider is not None and not any(abs(x-divider) < .6 and top <= y0+.6 and bottom >= y1-.6
-                                               for x, top, bottom in verticals):
-                raise ValueError(f"T2203 BC428MJ page-83 decimal divider missing at line {line}/{occurrence}")
-            marker_bbox = list(matches[0])
-            if marker_key in seen_markers:
-                marker_bbox = next(c["label_bbox"] for c in out
-                                   if c["printed_identifier"] == line and c["label_bbox"] == marker_bbox)
-            seen_markers.add(marker_key)
-            description = labels[line]
-            if line == "29" and occurrence == 1:
-                description = ("Total of the specified amounts multiplied by 5.06%" if en else
-                               "Total des montants précisés multiplié par 5,06 %")
-            out.append({
-                "field_id": f"T2203:{edition_id}:bc428mj-page83:{section}:{line}:{occurrence}:{value_type}",
-                "identifier_kind": "worksheet_step", "printed_identifier": line,
-                "section_id": section, "occurrence": occurrence, "value_type": value_type,
-                "description": description + (f"; {section.replace('-', ' ')}." if en else f"; {section.replace('-', ' ')}."),
-                "page_index": 82, "bbox": [x0+.3, y0+.3, x1-.3, y1-.3],
-                "label_bbox": marker_bbox, "coordinate_space": "pymupdf_page_top_left_points",
-                "decimal_divider_x": divider, "extraction_method": "t2203-bc428mj-page83-v1",
-                "status": "geometry_candidate_review_required",
-                "evidence": {"localized_heading": part_heading, "printed_line_or_step": line,
-                    "printed_identifier_bbox": marker_bbox, "cell_bounds": [x0,y0,x1,y1],
-                    "decimal_divider_x": divider, "printed_operators_excluded": True,
-                    "fixed_100_percent_constant_excluded": True,
-                    "duplicate_line_occurrence": occurrence > 0},
-            })
-        if len(out) != 11 or len({field["field_id"] for field in out}) != 11:
-            raise ValueError(f"T2203 BC428MJ page-83 expected 11 unique cells, found {len(out)}")
-        return out
+    if len(out) != 11 or len({field["field_id"] for field in out}) != 11:
+        raise ValueError(f"T2203 BC428MJ page-83 expected 11 unique cells, found {len(out)}")
+    return out
 
 
 def extract_t2203_bc428mj_page83_political_candidates(
