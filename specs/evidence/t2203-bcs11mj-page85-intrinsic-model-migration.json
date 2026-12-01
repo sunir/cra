@@ -1,0 +1,33 @@
+{
+  "experiment": "[P6] Replace PyMuPDF page reads in the T2203 BC(S11)MJ page-85 extractor with the backend-neutral PageGeometry model",
+  "hypothesis": "PageGeometry preserves the bilingual tuition worksheet's 15 cells, positioned markers, and divider validation despite differences in text extraction order.",
+  "source_pdf": "data/sources/t1-t2203/t2203-25{e,f}.pdf",
+  "page_index": 84,
+  "backend": "PdfPlumberBackend via read_pdf_geometry",
+  "results": {
+    "english": {
+      "fields": 15,
+      "field_ids_exact": true,
+      "descriptions_exact": true,
+      "cell_bboxes_exact": true,
+      "maximum_label_bbox_drift_points": 0.151183,
+      "bilingual_roundtrip_test": "passed"
+    },
+    "french": {
+      "fields": 15,
+      "field_ids_exact": true,
+      "descriptions_exact": true,
+      "cell_bboxes_exact": true,
+      "maximum_label_bbox_drift_points": 0.151268,
+      "bilingual_roundtrip_test": "passed"
+    },
+    "focused_tests": "2 passed, 327 deselected"
+  },
+  "method": "Compared candidate records with the committed PyMuPDF implementation from HEAD and ran bilingual ingest, fill, and readback tests. Source validation uses localized token coverage; word marker and vector divider checks use PageGeometry.",
+  "tradeoffs": [
+    "The coordinate-space identifier is now backend-neutral (`page_top_left_points`).",
+    "Source validation uses token coverage rather than exact phrase order.",
+    "Maximum label bbox drift is 0.152 points; writable cell bboxes are exact."
+  ],
+  "remaining_license_status": "PyMuPDF remains used by other static_layout extractors and remains in the dependency lock; this experiment does not establish project-wide Apache-2.0 compatibility."
+}

@@ -4956,118 +4956,114 @@ def extract_t2203_bcs11mj_page85_candidates(
     if language not in {"en", "fr"}:
         raise ValueError("T2203 BC(S11)MJ page-85 extraction requires en or fr")
     en = language == "en"
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as doc:
-        if len(doc) < 85:
-            raise ValueError("T2203 BC(S11)MJ page 85 is missing")
-        page = doc[84]
-        text = " ".join(page.get_text("text").split())
-        heading = ("British Columbia Tuition and Education Amounts" if en else
-                   "Frais de scolarité et montant relatif aux études de la Colombie-Britannique")
-        threshold = "$49,279 or less" if en else "49 279 $"
-        if heading not in text or threshold not in text or "BC(S11)MJ" not in text:
-            raise ValueError("T2203 BC(S11)MJ page-85 source text mismatch")
+    from .pdf_geometry import read_pdf_geometry
 
-        # French copy wraps more heavily, moving lines 1–3 by 12 points,
-        # line 4 by 24, lines 5–6 by 36, and lines 7–14 by 45.
-        row_shift = 0 if en else 45
-        upper_shift = 0 if en else 12
-        mid_shift = 0 if en else 36
-        line4_shift = 0 if en else 24
-        specs = [
-            ("1", 0, 501.3, 234+upper_shift, 570.5, 246+upper_shift, 552, 576, 237+upper_shift, "bc-s11mj"),
-            ("2", 0, 501.3, 246+upper_shift, 570.5, 258+upper_shift, 552, 576, 249+upper_shift, "bc-s11mj"),
-            ("3", 0, 501.3, 258+upper_shift, 570.5, 270+upper_shift, 552, 576, 261+upper_shift, "bc-s11mj"),
-            ("4", 1, 230.8 if en else 221.8, 309+line4_shift, 312.3 if en else 303.3, 321+line4_shift, 294 if en else 285, 477, 312+line4_shift, "bc-s11mj-taxable-income-source"),
-            ("4", 0, 389.8, 309+line4_shift, 471.3, 321+line4_shift, 453, 477, 312+line4_shift, "bc-s11mj"),
-            ("5", 0, 402.8, 321+mid_shift, 471.3, 333+mid_shift, 453, 477, 324+mid_shift, "bc-s11mj"),
-            ("6", 0, 402.8, 333+mid_shift, 471.3, 345+mid_shift, 453, 477, 336+mid_shift, "bc-s11mj"),
-            ("7", 0, 402.8, 357+row_shift, 471.3, 369+row_shift, 453, 576, 360+row_shift, "bc-s11mj"),
-            ("8", 0, 402.8, 369+row_shift, 471.3, 381+row_shift, 453, 477, 372+row_shift, "bc-s11mj"),
-            # Line 9 shares the full 24-point row with its printed plus sign;
-            # the writable amount region is the separate right-hand column.
-            ("9", 0, 501.3, 381+row_shift, 570.5, 404.3+row_shift, 552, 576, 396+row_shift, "bc-s11mj"),
-            ("10", 0, 501.3, 405+row_shift, 570.5, 428+row_shift, 552, 576, 420+row_shift, "bc-s11mj"),
-            ("11", 0, 501.3, 471+row_shift, 570.5, 483+row_shift, 552, 576, 474+row_shift, "bc-s11mj"),
-            ("12", 0, 501.3, 483+row_shift, 570.5, 495+row_shift, 552, 576, 486+row_shift, "bc-s11mj"),
-            ("13", 0, 501.3, 495+row_shift, 570.5, 519+row_shift, 552, 576, 510+row_shift, "bc-s11mj"),
-            ("14", 0, 501.3, 519+row_shift, 570.5, 552+row_shift, 552, 576, 543+row_shift, "bc-s11mj"),
-        ]
-        labels = ({
-            "1": "Unused federal tuition, education, and textbook amounts from the 2024 notice of assessment or reassessment",
-            "2": "Amount from line 8 of federal Schedule 11",
-            "3": "Total available tuition and education amounts; line 1 plus line 2",
-            "4": "Student taxable income; direct line 26000 amount or BC428MJ high-income calculation",
-            "5": "Subtotal (S11)MJ from the BC column in Part 3 of Form T2203",
-            "6": 'Line 4 minus line 5 (if negative, enter "0")',
-            "7": "Unused tuition and education amounts claimed for 2025; lesser of line 1 or line 6",
-            "8": "Line 6 minus line 7",
-            "9": "2025 tuition amount; lesser of line 2 or line 8",
-            "10": "British Columbia tuition and education amounts claimed by the student for 2025; line 7 plus line 9",
-            "11": "Amount from line 2 above, maximum $5,000",
-            "12": "Amount from line 9 above",
-            "13": 'Unused provincial tuition amount available to transfer; line 11 minus line 12 (if negative, enter "0")',
-            "14": "British Columbia tuition amount transferred from the student",
-        } if en else {
-            "1": "Montant fédéral inutilisé des frais de scolarité, d'études et de manuels selon l'avis de cotisation de 2024",
-            "2": "Montant de la ligne 8 de l'annexe 11 fédérale",
-            "3": "Total disponible des frais de scolarité et du montant relatif aux études; ligne 1 plus ligne 2",
-            "4": "Revenu imposable de l'étudiant; montant direct de la ligne 26000 ou calcul pour revenu élevé BC428MJ",
-            "5": "Total partiel (S11)MJ de la colonne BC de la partie 3 du formulaire T2203",
-            "6": 'Ligne 4 moins ligne 5 (si négatif, inscrivez « 0 »)',
-            "7": "Montants inutilisés des frais de scolarité et du montant relatif aux études demandés pour 2025; montant le moins élevé entre les lignes 1 et 6",
-            "8": "Ligne 6 moins ligne 7",
-            "9": "Frais de scolarité de 2025; montant le moins élevé entre les lignes 2 et 8",
-            "10": "Frais de scolarité et montant relatif aux études de la Colombie-Britannique demandés par l'étudiant pour 2025; ligne 7 plus ligne 9",
-            "11": "Montant de la ligne 2 ci-dessus, maximum 5 000 $",
-            "12": "Montant de la ligne 9 ci-dessus",
-            "13": 'Frais de scolarité provinciaux inutilisés disponibles à transférer; ligne 11 moins ligne 12 (si négatif, inscrivez « 0 »)',
-            "14": "Frais de scolarité de la Colombie-Britannique transférés par l'étudiant",
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(84,))
+    if not pages:
+        raise ValueError("T2203 BC(S11)MJ page 85 is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    heading = ("British Columbia Tuition and Education Amounts" if en else
+               "Frais de scolarité et montant relatif aux études de la Colombie-Britannique")
+    threshold = "$49,279 or less" if en else "49 279 $"
+    source_tokens = set(re.findall(r"[^\W_]+", text.casefold()))
+    required_phrases = (heading, threshold, "BC(S11)MJ")
+    if any(not set(re.findall(r"[^\W_]+", phrase.casefold())) <= source_tokens
+           for phrase in required_phrases):
+        raise ValueError("T2203 BC(S11)MJ page-85 source text mismatch")
+
+    # French copy wraps more heavily, moving lines 1–3 by 12 points,
+    # line 4 by 24, lines 5–6 by 36, and lines 7–14 by 45.
+    row_shift = 0 if en else 45
+    upper_shift = 0 if en else 12
+    mid_shift = 0 if en else 36
+    line4_shift = 0 if en else 24
+    specs = [
+        ("1", 0, 501.3, 234+upper_shift, 570.5, 246+upper_shift, 552, 576, 237+upper_shift, "bc-s11mj"),
+        ("2", 0, 501.3, 246+upper_shift, 570.5, 258+upper_shift, 552, 576, 249+upper_shift, "bc-s11mj"),
+        ("3", 0, 501.3, 258+upper_shift, 570.5, 270+upper_shift, 552, 576, 261+upper_shift, "bc-s11mj"),
+        ("4", 1, 230.8 if en else 221.8, 309+line4_shift, 312.3 if en else 303.3, 321+line4_shift, 294 if en else 285, 477, 312+line4_shift, "bc-s11mj-taxable-income-source"),
+        ("4", 0, 389.8, 309+line4_shift, 471.3, 321+line4_shift, 453, 477, 312+line4_shift, "bc-s11mj"),
+        ("5", 0, 402.8, 321+mid_shift, 471.3, 333+mid_shift, 453, 477, 324+mid_shift, "bc-s11mj"),
+        ("6", 0, 402.8, 333+mid_shift, 471.3, 345+mid_shift, 453, 477, 336+mid_shift, "bc-s11mj"),
+        ("7", 0, 402.8, 357+row_shift, 471.3, 369+row_shift, 453, 576, 360+row_shift, "bc-s11mj"),
+        ("8", 0, 402.8, 369+row_shift, 471.3, 381+row_shift, 453, 477, 372+row_shift, "bc-s11mj"),
+        # Line 9 shares the full 24-point row with its printed plus sign;
+        # the writable amount region is the separate right-hand column.
+        ("9", 0, 501.3, 381+row_shift, 570.5, 404.3+row_shift, 552, 576, 396+row_shift, "bc-s11mj"),
+        ("10", 0, 501.3, 405+row_shift, 570.5, 428+row_shift, 552, 576, 420+row_shift, "bc-s11mj"),
+        ("11", 0, 501.3, 471+row_shift, 570.5, 483+row_shift, 552, 576, 474+row_shift, "bc-s11mj"),
+        ("12", 0, 501.3, 483+row_shift, 570.5, 495+row_shift, 552, 576, 486+row_shift, "bc-s11mj"),
+        ("13", 0, 501.3, 495+row_shift, 570.5, 519+row_shift, 552, 576, 510+row_shift, "bc-s11mj"),
+        ("14", 0, 501.3, 519+row_shift, 570.5, 552+row_shift, 552, 576, 543+row_shift, "bc-s11mj"),
+    ]
+    labels = ({
+        "1": "Unused federal tuition, education, and textbook amounts from the 2024 notice of assessment or reassessment",
+        "2": "Amount from line 8 of federal Schedule 11",
+        "3": "Total available tuition and education amounts; line 1 plus line 2",
+        "4": "Student taxable income; direct line 26000 amount or BC428MJ high-income calculation",
+        "5": "Subtotal (S11)MJ from the BC column in Part 3 of Form T2203",
+        "6": 'Line 4 minus line 5 (if negative, enter "0")',
+        "7": "Unused tuition and education amounts claimed for 2025; lesser of line 1 or line 6",
+        "8": "Line 6 minus line 7",
+        "9": "2025 tuition amount; lesser of line 2 or line 8",
+        "10": "British Columbia tuition and education amounts claimed by the student for 2025; line 7 plus line 9",
+        "11": "Amount from line 2 above, maximum $5,000",
+        "12": "Amount from line 9 above",
+        "13": 'Unused provincial tuition amount available to transfer; line 11 minus line 12 (if negative, enter "0")',
+        "14": "British Columbia tuition amount transferred from the student",
+    } if en else {
+        "1": "Montant fédéral inutilisé des frais de scolarité, d'études et de manuels selon l'avis de cotisation de 2024",
+        "2": "Montant de la ligne 8 de l'annexe 11 fédérale",
+        "3": "Total disponible des frais de scolarité et du montant relatif aux études; ligne 1 plus ligne 2",
+        "4": "Revenu imposable de l'étudiant; montant direct de la ligne 26000 ou calcul pour revenu élevé BC428MJ",
+        "5": "Total partiel (S11)MJ de la colonne BC de la partie 3 du formulaire T2203",
+        "6": 'Ligne 4 moins ligne 5 (si négatif, inscrivez « 0 »)',
+        "7": "Montants inutilisés des frais de scolarité et du montant relatif aux études demandés pour 2025; montant le moins élevé entre les lignes 1 et 6",
+        "8": "Ligne 6 moins ligne 7",
+        "9": "Frais de scolarité de 2025; montant le moins élevé entre les lignes 2 et 8",
+        "10": "Frais de scolarité et montant relatif aux études de la Colombie-Britannique demandés par l'étudiant pour 2025; ligne 7 plus ligne 9",
+        "11": "Montant de la ligne 2 ci-dessus, maximum 5 000 $",
+        "12": "Montant de la ligne 9 ci-dessus",
+        "13": 'Frais de scolarité provinciaux inutilisés disponibles à transférer; ligne 11 moins ligne 12 (si négatif, inscrivez « 0 »)',
+        "14": "Frais de scolarité de la Colombie-Britannique transférés par l'étudiant",
+    })
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right,
+              word.bbox.bottom, word.text) for word in page.of_kind("word")]
+    _, verticals = page.axis_aligned_segments(tolerance=.2)
+    out: list[dict[str, Any]] = []
+    marker_cache: dict[tuple[str, float, float], list[float]] = {}
+    for line, occurrence, x0, y0, x1, y1, divider, mx, my, section in specs:
+        key = (line, mx, my)
+        matches = [tuple(map(float, word[:4])) for word in words
+                   if word[4] == line and abs(float(word[0])-mx) < 2
+                   and abs(float(word[1])-my) < 2]
+        if len(matches) != 1:
+            raise ValueError(f"T2203 BC(S11)MJ page-85 line {line} marker is not unique")
+        if not any(abs(x-divider) < .6 and top <= y0+.6 and bottom >= y1-.6
+                   for x, top, bottom in verticals):
+            raise ValueError(f"T2203 BC(S11)MJ page-85 cents divider missing at line {line}/{occurrence}")
+        marker = marker_cache.setdefault(key, list(matches[0]))
+        out.append({
+            "field_id": f"T2203:{edition_id}:bc-s11mj-page85:{section}:{line}:{occurrence}:decimal",
+            "identifier_kind": "worksheet_step", "printed_identifier": line,
+            "section_id": section, "occurrence": occurrence, "value_type": "decimal",
+            "description": labels[line] + ("; high-income calculation numerator." if en and occurrence else
+                                           "; numérateur du calcul pour revenu élevé." if occurrence else "."),
+            "page_index": 84, "bbox": [x0+.3, y0+.3, x1-.3, y1-.3],
+            "label_bbox": marker, "coordinate_space": page.coordinate_space,
+            "decimal_divider_x": divider, "extraction_method": "t2203-bcs11mj-page85-v1",
+            "status": "geometry_candidate_review_required",
+            "evidence": {"localized_heading": heading, "printed_line_or_step": line,
+                "printed_identifier_bbox": marker, "cell_bounds": [x0,y0,x1,y1],
+                "decimal_divider_x": divider, "printed_operators_excluded": True,
+                "localized_row_offset": row_shift if line not in {"1","2","3","4","5","6"} else
+                    (upper_shift if line in {"1","2","3"} else line4_shift if line=="4" else mid_shift),
+                "duplicate_line_occurrence": occurrence > 0},
         })
-        words = page.get_text("words")
-        verticals: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "l":
-                    a, b = item[1:3]
-                    if abs(a.x - b.x) < .2:
-                        verticals.append((float(a.x), min(float(a.y), float(b.y)), max(float(a.y), float(b.y))))
-                elif item[0] == "re":
-                    rect = item[1]
-                    verticals.extend(((float(rect.x0), float(rect.y0), float(rect.y1)),
-                                      (float(rect.x1), float(rect.y0), float(rect.y1))))
-        out: list[dict[str, Any]] = []
-        marker_cache: dict[tuple[str, float, float], list[float]] = {}
-        for line, occurrence, x0, y0, x1, y1, divider, mx, my, section in specs:
-            key = (line, mx, my)
-            matches = [tuple(map(float, word[:4])) for word in words
-                       if word[4] == line and abs(float(word[0])-mx) < 2
-                       and abs(float(word[1])-my) < 2]
-            if len(matches) != 1:
-                raise ValueError(f"T2203 BC(S11)MJ page-85 line {line} marker is not unique")
-            if not any(abs(x-divider) < .6 and top <= y0+.6 and bottom >= y1-.6
-                       for x, top, bottom in verticals):
-                raise ValueError(f"T2203 BC(S11)MJ page-85 cents divider missing at line {line}/{occurrence}")
-            marker = marker_cache.setdefault(key, list(matches[0]))
-            out.append({
-                "field_id": f"T2203:{edition_id}:bc-s11mj-page85:{section}:{line}:{occurrence}:decimal",
-                "identifier_kind": "worksheet_step", "printed_identifier": line,
-                "section_id": section, "occurrence": occurrence, "value_type": "decimal",
-                "description": labels[line] + ("; high-income calculation numerator." if en and occurrence else
-                                               "; numérateur du calcul pour revenu élevé." if occurrence else "."),
-                "page_index": 84, "bbox": [x0+.3, y0+.3, x1-.3, y1-.3],
-                "label_bbox": marker, "coordinate_space": "pymupdf_page_top_left_points",
-                "decimal_divider_x": divider, "extraction_method": "t2203-bcs11mj-page85-v1",
-                "status": "geometry_candidate_review_required",
-                "evidence": {"localized_heading": heading, "printed_line_or_step": line,
-                    "printed_identifier_bbox": marker, "cell_bounds": [x0,y0,x1,y1],
-                    "decimal_divider_x": divider, "printed_operators_excluded": True,
-                    "localized_row_offset": row_shift if line not in {"1","2","3","4","5","6"} else
-                        (upper_shift if line in {"1","2","3"} else line4_shift if line=="4" else mid_shift),
-                    "duplicate_line_occurrence": occurrence > 0},
-            })
-        if len(out) != 15 or len({field["field_id"] for field in out}) != 15:
-            raise ValueError(f"T2203 BC(S11)MJ page-85 expected 15 unique cells, found {len(out)}")
-        return out
+    if len(out) != 15 or len({field["field_id"] for field in out}) != 15:
+        raise ValueError(f"T2203 BC(S11)MJ page-85 expected 15 unique cells, found {len(out)}")
+    return out
 
 
 def extract_t2203_bcs11mj_page85_rules(
