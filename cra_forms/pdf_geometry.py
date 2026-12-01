@@ -57,6 +57,56 @@ class PageGeometry:
     def of_kind(self, kind: str) -> tuple[PageObject, ...]:
         return tuple(obj for obj in self.objects if obj.kind == kind)
 
+    def axis_aligned_segments(
+        self, *, tolerance: float = 0.1,
+    ) -> tuple[tuple[tuple[float, float, float], ...], tuple[tuple[float, float, float], ...]]:
+        """Return horizontal (y,x0,x1) and vertical (x,y0,y1) path segments."""
+        horizontal: list[tuple[float, float, float]] = []
+        vertical: list[tuple[float, float, float]] = []
+
+        def add(a: tuple[float, float], b: tuple[float, float]) -> None:
+            x0, y0 = a
+            x1, y1 = b
+            if abs(y0 - y1) < tolerance:
+                horizontal.append((float(y0), *sorted((float(x0), float(x1)))))
+            elif abs(x0 - x1) < tolerance:
+                vertical.append((float(x0), *sorted((float(y0), float(y1)))))
+
+        for obj in self.objects:
+            values = obj.values()
+            if obj.kind == "line":
+                add((float(values["x0"]), float(values["top"])),
+                    (float(values["x1"]), float(values["bottom"])))
+            elif obj.kind == "rect":
+                x0, y0, x1, y1 = (float(values[k]) for k in ("x0", "top", "x1", "bottom"))
+                add((x0, y0), (x1, y0))
+                add((x1, y0), (x1, y1))
+                add((x1, y1), (x0, y1))
+                add((x0, y1), (x0, y0))
+            elif obj.kind == "curve":
+                path = values.get("path", ())
+                first: tuple[float, float] | None = None
+                current: tuple[float, float] | None = None
+                for command in path:
+                    op = command[0]
+                    if op == "h":
+                        if current is not None and first is not None:
+                            add(current, first)
+                        current = first
+                    elif op == "m" and len(command) > 1:
+                        current = first = tuple(map(float, command[1]))
+                    elif op == "l" and len(command) > 1:
+                        point = tuple(map(float, command[1]))
+                        if current is not None:
+                            add(current, point)
+                        current = point
+                    elif op == "c" and len(command) > 1:
+                        # Preserve the endpoint for following straight segments;
+                        # cubic control points are not axis-aligned edges.
+                        endpoint = tuple(map(float, command[-1]))
+                        current = endpoint
+        return tuple(horizontal), tuple(vertical)
+
 
 class PdfGeometryBackend(Protocol):
     name: str

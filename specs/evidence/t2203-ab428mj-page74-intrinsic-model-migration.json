@@ -1,0 +1,25 @@
+{
+  "hypothesis": "The AB428MJ page 74 extractor can use only the shared intrinsic PDF page model while preserving its mapped CRA fields.",
+  "result": "All 26 English and 26 French field records matched the previous PyMuPDF implementation by ID and description. Input-cell bounding boxes were exact. Label-anchor boxes drifted by at most 0.1511 pt. The bilingual end-to-end fill/readback test passed 2/2.",
+  "form": "T2203 AB428MJ Part 4, page 74",
+  "backend": "pdfplumber 0.11.11 through PageGeometry",
+  "parity": {
+    "english_fields": 26,
+    "french_fields": 26,
+    "field_ids": "exact",
+    "descriptions": "exact",
+    "input_cell_bbox_max_drift_points": 0.0,
+    "label_anchor_bbox_max_drift_points": 0.151104
+  },
+  "validation_change": "Localized heading and bracket validation now checks for all source tokens rather than a contiguous text substring because PDFPlumber reads the form title and AB428MJ marker in a different order. The expected words and all bracket threshold tokens must still be present.",
+  "verification": {
+    "command": "uv run pytest -q tests/test_t1_t2203_printed_inventory.py::test_t2203_ab428mj_page74_six_bracket_tax_table_roundtrip_bilingually",
+    "passed": 2,
+    "failed": 0,
+    "duration_seconds": 89.18
+  },
+  "scope_limits": [
+    "The package readback assertions still use PyMuPDF as an independent test oracle.",
+    "PyMuPDF remains in static_layout.py for other extractors."
+  ]
+}

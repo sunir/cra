@@ -2602,116 +2602,110 @@ def extract_t2203_ab428mj_page74_candidates(
         ("over_362961", "Line 1 is more than $362,961" if en else "La ligne 1 est plus de 362 961 $",
          362961., 15., 42355.31),
     )
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        if len(document) <= 73:
-            raise ValueError("T2203 Alberta Part 4 page 74 is missing")
-        page = document[73]
-        text = " ".join(page.get_text("text").split())
-        if heading not in text or any(branch[1] not in text for branch in branches):
-            raise ValueError("T2203 AB428MJ page-74 localized heading or bracket labels are missing")
-        words = page.get_text("words")
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "re":
-                    rect = item[1]
-                    horizontal.extend(((float(rect.y0), float(rect.x0), float(rect.x1)),
-                                       (float(rect.y1), float(rect.x0), float(rect.x1))))
-                    vertical.extend(((float(rect.x0), float(rect.y0), float(rect.y1)),
-                                     (float(rect.x1), float(rect.y0), float(rect.y1))))
-                elif item[0] == "l":
-                    a, b = item[1:3]
-                    if abs(a.y - b.y) < .1:
-                        horizontal.append((float(a.y), *sorted((float(a.x), float(b.x)))))
-                    elif abs(a.x - b.x) < .1:
-                        vertical.append((float(a.x), *sorted((float(a.y), float(b.y)))))
-        columns = ((296.8, 378.5, 360.), (392.8, 474.5, 456.), (488.8, 570.5, 552.))
-        specs: list[tuple[str, str, int, float, float, float, float, float, float, str]] = []
-        specs.append(("line1", "1", 0, 488.8, 570.5, 552., 99., 111., 102., "line"))
-        for occurrence, (branch_id, _condition, _threshold, _rate, _base) in enumerate(branches):
-            x0, x1, divider = columns[occurrence % 3]
-            y_offset = (0. if en else 3.) if occurrence < 3 else (0. if en else 9.)
-            if occurrence < 3:
-                for step, top, bottom, marker_y in (
-                    ("2", 171., 183., 174.), ("4", 195., 207., 198.),
-                    ("6", 219., 231., 222.), ("8", 243., 267., 258.),
-                ):
-                    specs.append((branch_id, step, occurrence, x0 if step == "2" else x0 + 12.,
-                                  x1, divider, top + y_offset, bottom + y_offset,
-                                  marker_y + y_offset, "worksheet_step"))
+    from .pdf_geometry import read_pdf_geometry
+
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(73,))
+    if not pages:
+        raise ValueError("T2203 Alberta Part 4 page 74 is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    text_tokens = set(re.findall(r"[^\W_]+", text.casefold()))
+    required_tokens = re.findall(
+        r"[^\W_]+", " ".join((heading, *(branch[1] for branch in branches))).casefold(),
+    )
+    if not all(token in text_tokens for token in required_tokens):
+        raise ValueError("T2203 AB428MJ page-74 localized heading or bracket labels are missing")
+    words = [
+        (item.bbox.left, item.bbox.top, item.bbox.right, item.bbox.bottom, item.text, 0, 0, 0)
+        for item in page.of_kind("word")
+    ]
+    horizontal, vertical = page.axis_aligned_segments()
+    columns = ((296.8, 378.5, 360.), (392.8, 474.5, 456.), (488.8, 570.5, 552.))
+    specs: list[tuple[str, str, int, float, float, float, float, float, float, str]] = []
+    specs.append(("line1", "1", 0, 488.8, 570.5, 552., 99., 111., 102., "line"))
+    for occurrence, (branch_id, _condition, _threshold, _rate, _base) in enumerate(branches):
+        x0, x1, divider = columns[occurrence % 3]
+        y_offset = (0. if en else 3.) if occurrence < 3 else (0. if en else 9.)
+        if occurrence < 3:
+            for step, top, bottom, marker_y in (
+                ("2", 171., 183., 174.), ("4", 195., 207., 198.),
+                ("6", 219., 231., 222.), ("8", 243., 267., 258.),
+            ):
+                specs.append((branch_id, step, occurrence, x0 if step == "2" else x0 + 12.,
+                              x1, divider, top + y_offset, bottom + y_offset,
+                              marker_y + y_offset, "worksheet_step"))
+        else:
+            for step, top, bottom, marker_y in (
+                ("9", 327., 339., 330.), ("11", 351., 363., 354.),
+                ("13", 375., 387., 378.), ("15", 399., 423., 414.),
+            ):
+                specs.append((branch_id, step, occurrence - 3,
+                              x0 if step == "9" else x0 + 12., x1, divider,
+                              top + y_offset, bottom + y_offset, marker_y + y_offset,
+                              "worksheet_step"))
+    specs.append(("line16", "16", 0, 500.8, 570.5, 552.,
+                  450. if en else 462., 462. if en else 474., 453. if en else 465., "line"))
+    out: list[dict[str, Any]] = []
+    for section, step, occurrence, x0, x1, divider, top, bottom, marker_y, kind in specs:
+        marker_x = 576.
+        markers = [w for w in words if w[4] == step and abs(w[0] - marker_x) < 1.1
+                   and abs(w[1] - marker_y) < 1.1]
+        if len(markers) != 1:
+            raise ValueError(f"T2203 AB428MJ line/step {step} marker is not unique")
+        covered = x0
+        for left, right in sorted((left, right) for y, left, right in horizontal
+                                  if abs(y - bottom) < .25 and right >= x0 - .8 and left <= x1 + .8):
+            if left > covered + .9:
+                break
+            covered = max(covered, right)
+        if (covered < x1 - .8 or not any(abs(x - divider) < .3 and y0 - .3 <= top
+                                         and y1 + 1.2 >= bottom for x, y0, y1 in vertical)):
+            raise ValueError(f"T2203 AB428MJ line/step {step} amount-cell geometry is missing")
+        if section == "line1":
+            description = ("Taxable income from line 26000 of your return" if en else
+                           "Revenu imposable selon la ligne 26000 de votre déclaration")
+            field_id = f"T2203:{edition_id}:ab428mj:part4:line:1:0:decimal"
+            branch_id = None
+        elif section == "line16":
+            description = ("Alberta tax on taxable income from line 8 or line 15" if en else
+                           "Impôt de l'Alberta sur le revenu imposable selon la ligne 8 ou la ligne 15")
+            field_id = f"T2203:{edition_id}:ab428mj:part4:line:16:0:decimal"
+            branch_id = None
+        else:
+            if step in {"2", "9"}:
+                description = "Amount from line 1" if en else "Montant de la ligne 1"
             else:
-                for step, top, bottom, marker_y in (
-                    ("9", 327., 339., 330.), ("11", 351., 363., 354.),
-                    ("13", 375., 387., 378.), ("15", 399., 423., 414.),
-                ):
-                    specs.append((branch_id, step, occurrence - 3,
-                                  x0 if step == "9" else x0 + 12., x1, divider,
-                                  top + y_offset, bottom + y_offset, marker_y + y_offset,
-                                  "worksheet_step"))
-        specs.append(("line16", "16", 0, 500.8, 570.5, 552.,
-                      450. if en else 462., 462. if en else 474., 453. if en else 465., "line"))
-        out: list[dict[str, Any]] = []
-        for section, step, occurrence, x0, x1, divider, top, bottom, marker_y, kind in specs:
-            marker_x = 576.
-            markers = [w for w in words if w[4] == step and abs(w[0] - marker_x) < 1.1
-                       and abs(w[1] - marker_y) < 1.1]
-            if len(markers) != 1:
-                raise ValueError(f"T2203 AB428MJ line/step {step} marker is not unique")
-            covered = x0
-            for left, right in sorted((left, right) for y, left, right in horizontal
-                                      if abs(y - bottom) < .25 and right >= x0 - .8 and left <= x1 + .8):
-                if left > covered + .9:
-                    break
-                covered = max(covered, right)
-            if (covered < x1 - .8 or not any(abs(x - divider) < .3 and y0 - .3 <= top
-                                             and y1 + 1.2 >= bottom for x, y0, y1 in vertical)):
-                raise ValueError(f"T2203 AB428MJ line/step {step} amount-cell geometry is missing")
-            if section == "line1":
-                description = ("Taxable income from line 26000 of your return" if en else
-                               "Revenu imposable selon la ligne 26000 de votre déclaration")
-                field_id = f"T2203:{edition_id}:ab428mj:part4:line:1:0:decimal"
-                branch_id = None
-            elif section == "line16":
-                description = ("Alberta tax on taxable income from line 8 or line 15" if en else
-                               "Impôt de l'Alberta sur le revenu imposable selon la ligne 8 ou la ligne 15")
-                field_id = f"T2203:{edition_id}:ab428mj:part4:line:16:0:decimal"
-                branch_id = None
-            else:
-                if step in {"2", "9"}:
-                    description = "Amount from line 1" if en else "Montant de la ligne 1"
-                else:
-                    description = ({
-                        "4": "Line 2 minus line 3, not below zero",
-                        "6": "Line 4 multiplied by the rate on line 5",
-                        "8": "Line 6 plus the base amount on line 7",
-                        "11": "Line 9 minus line 10, not below zero",
-                        "13": "Line 11 multiplied by the rate on line 12",
-                        "15": "Line 13 plus the base amount on line 14",
-                    } if en else {
-                        "4": "Ligne 2 moins ligne 3, sans montant négatif",
-                        "6": "Ligne 4 multipliée par le taux de la ligne 5",
-                        "8": "Ligne 6 plus le montant de base de la ligne 7",
-                        "11": "Ligne 9 moins ligne 10, sans montant négatif",
-                        "13": "Ligne 11 multipliée par le taux de la ligne 12",
-                        "15": "Ligne 13 plus le montant de base de la ligne 14",
-                    })[step]
-                field_id = f"T2203:{edition_id}:ab428mj:tax-table:{section}:line:{step}:0:decimal"
-                branch_id = section
-            out.append({"field_id": field_id, "identifier_kind": kind,
-                "printed_identifier": step, "section_id": f"AB428MJ-{section}",
-                "occurrence": occurrence, "value_type": "decimal", "description": description,
-                "page_index": 73, "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
-                "label_bbox": list(map(float, markers[0][:4])),
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "decimal_divider_x": divider, "extraction_method": "t2203-ab428mj-page74-v1",
-                "status": "geometry_candidate_review_required",
-                "evidence": {"form_section": "AB428MJ Part 4", "printed_line_or_step": step,
-                    "branch_id": branch_id, "cell_bounds": [x0, top, x1, bottom],
-                    "decimal_divider_x": divider, "printed_operators_excluded": True}})
-        if len(out) != 26 or len({field["field_id"] for field in out}) != 26:
-            raise ValueError(f"T2203 AB428MJ page 74 expected 26 unique fields, found {len(out)}")
-        return out
+                description = ({
+                    "4": "Line 2 minus line 3, not below zero",
+                    "6": "Line 4 multiplied by the rate on line 5",
+                    "8": "Line 6 plus the base amount on line 7",
+                    "11": "Line 9 minus line 10, not below zero",
+                    "13": "Line 11 multiplied by the rate on line 12",
+                    "15": "Line 13 plus the base amount on line 14",
+                } if en else {
+                    "4": "Ligne 2 moins ligne 3, sans montant négatif",
+                    "6": "Ligne 4 multipliée par le taux de la ligne 5",
+                    "8": "Ligne 6 plus le montant de base de la ligne 7",
+                    "11": "Ligne 9 moins ligne 10, sans montant négatif",
+                    "13": "Ligne 11 multipliée par le taux de la ligne 12",
+                    "15": "Ligne 13 plus le montant de base de la ligne 14",
+                })[step]
+            field_id = f"T2203:{edition_id}:ab428mj:tax-table:{section}:line:{step}:0:decimal"
+            branch_id = section
+        out.append({"field_id": field_id, "identifier_kind": kind,
+            "printed_identifier": step, "section_id": f"AB428MJ-{section}",
+            "occurrence": occurrence, "value_type": "decimal", "description": description,
+            "page_index": 73, "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
+            "label_bbox": list(map(float, markers[0][:4])),
+            "coordinate_space": page.coordinate_space,
+            "decimal_divider_x": divider, "extraction_method": "t2203-ab428mj-page74-v1",
+            "status": "geometry_candidate_review_required",
+            "evidence": {"form_section": "AB428MJ Part 4", "printed_line_or_step": step,
+                "branch_id": branch_id, "cell_bounds": [x0, top, x1, bottom],
+                "decimal_divider_x": divider, "printed_operators_excluded": True}})
+    if len(out) != 26 or len({field["field_id"] for field in out}) != 26:
+        raise ValueError(f"T2203 AB428MJ page 74 expected 26 unique fields, found {len(out)}")
+    return out
 
 
 def extract_t2203_ab428mj_page74_rules(

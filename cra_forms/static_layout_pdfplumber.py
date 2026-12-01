@@ -3227,25 +3227,9 @@ def extract_t2203_part1_candidates(
         w = matches[0]
         row_words[code] = tuple(w[key] for key in ("x0", "top", "x1", "bottom"))
 
-    horizontal: list[tuple[float, float, float]] = []
-    vertical: list[tuple[float, float, float]] = []
-    def segment(a: tuple[float, float], b: tuple[float, float]) -> None:
-        x0, y0 = map(_f32, a); x1, y1 = map(_f32, b)
-        if abs(y0-y1) < .1: horizontal.append((y0, min(x0,x1), max(x0,x1)))
-        elif abs(x0-x1) < .1: vertical.append((x0, min(y0,y1), max(y0,y1)))
-    for line in page.of_kind("line"):
-        values = line.values()
-        segment((values["x0"], values["top"]), (values["x1"], values["bottom"]))
-    for rect in page.of_kind("rect"):
-        values = rect.values()
-        x0,y0,x1,y1=(values[key] for key in ("x0","top","x1","bottom"))
-        segment((x0,y0),(x1,y0)); segment((x1,y0),(x1,y1))
-        segment((x1,y1),(x0,y1)); segment((x0,y1),(x0,y0))
-    for curve in page.of_kind("curve"):
-        path = curve.values().get("path", ())
-        pts = [item[1] for item in path if item[0] in {"m", "l"}]
-        for a,b in zip(pts, pts[1:]): segment(a,b)
-        if pts and any(item[0] == "h" for item in path): segment(pts[-1],pts[0])
+    raw_horizontal, raw_vertical = page.axis_aligned_segments()
+    horizontal = [(_f32(y), _f32(x0), _f32(x1)) for y, x0, x1 in raw_horizontal]
+    vertical = [(_f32(x), _f32(y0), _f32(y1)) for x, y0, y1 in raw_vertical]
 
     def text_box(box: tuple[float,float,float,float]) -> str:
         x0,y0,x1,y1=box

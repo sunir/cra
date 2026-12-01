@@ -4803,7 +4803,7 @@ def test_t2203_ab428mj_page74_six_bracket_tax_table_roundtrip_bilingually(
     ):
         assert sum(field["section_id"] == f"AB428MJ-{branch}" for field in fields) == 4
     assert all(field["page_index"] == 73 and field["value_type"] == "decimal"
-               and field["coordinate_space"] == "pymupdf_page_top_left_points"
+               and field["coordinate_space"] == "page_top_left_points"
                and field["decimal_divider_x"] is not None and field["label_bbox"]
                for field in fields)
     assert all(text not in {"–", "−", "=", "+", "×"} for text in visible)
