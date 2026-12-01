@@ -7787,129 +7787,123 @@ def extract_t2203_nt428mj_page97_candidates(
     if language not in {"en", "fr"}:
         raise ValueError("T2203 NT428MJ page-97 extraction requires en or fr")
     en = language == "en"
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        if len(document) <= 96:
-            raise ValueError("T2203 NT428MJ page 97 is missing")
-        page = document[96]
-        text = " ".join(page.get_text("text").split())
-        required = (
-            ("Worksheet NT428MJ", "Age amount", "Spouse or common-law partner amount",
-             "Amount for an eligible dependant", "Amount for infirm dependants age 18 or older",
-             "$5,914 per dependant", "103,702", "$45,522", "58080", "58120", "58160", "58200")
-            if en else
-            ("Feuille de travail NT428MJ", "Montant en raison de l'âge",
-             "Montant pour époux ou conjoint de fait", "Montant pour une personne à charge admissible",
-             "Montant pour personnes à charge âgées de 18 ans ou plus ayant une déficience",
-             "5 914 $ par personne à charge", "103 702", "45 522", "58080", "58120", "58160", "58200")
+    from .pdf_geometry import read_pdf_geometry
+
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(96,))
+    if not pages:
+        raise ValueError("T2203 NT428MJ page 97 is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    required = (
+        ("Worksheet NT428MJ", "Age amount", "Spouse or common-law partner amount",
+         "Amount for an eligible dependant", "Amount for infirm dependants age 18 or older",
+         "$5,914 per dependant", "103,702", "$45,522", "58080", "58120", "58160", "58200")
+        if en else
+        ("Feuille de travail NT428MJ", "Montant en raison de l'âge",
+         "Montant pour époux ou conjoint de fait", "Montant pour une personne à charge admissible",
+         "Montant pour personnes à charge âgées de 18 ans ou plus ayant une déficience",
+         "5 914 $ par personne à charge", "103 702", "45 522", "58080", "58120", "58160", "58200")
+    )
+    text_tokens = set(re.findall(r"[^\W_]+", text.casefold()))
+    if any(not all(any(token == source_token if len(token) < 4 else token in source_token
+                       for source_token in text_tokens)
+                   for token in re.findall(r"[^\W_]+", part.casefold()))
+           for part in required):
+        raise ValueError("T2203 NT428MJ page-97 localized worksheet text does not match")
+    keep_instruction = "Do not attach it to your return" if en else "Ne le joignez pas à votre déclaration"
+    if not all(any(token == source_token if len(token) < 4 else token in source_token
+                   for source_token in text_tokens)
+               for token in re.findall(r"[^\W_]+", keep_instruction.casefold())):
+        raise ValueError("T2203 NT428MJ page-97 keep-for-records instruction is missing")
+
+    # Group, worksheet step, occurrence, amount-cell bounds, row bounds,
+    # cents rail, printed marker anchor. Preprinted constants are excluded.
+    specs: list[tuple[str, str, int, float, float, float, float, float, float, float, float, float, float]] = [
+        ("age", "2", 0, 389.75, 471.25, 201., 213., 204., 216., 453., 477., 203.96, 206.96),
+        ("age", "4", 0, 389.75, 471.25, 225., 237., 228., 240., 453., 477., 227.96, 230.96),
+        ("age", "6", 0, 389.75, 471.25, 249., 261., 252., 264., 453., 576., 251.96, 254.96),
+        ("age", "7", 0, 488.75, 570.25, 261., 282., 264., 285., 552., 576., 272.96, 275.96),
+        ("spouse", "2", 0, 488.75, 570.25, 336., 348., 339., 351., 552., 576., 338.96, 341.96),
+        ("spouse", "3", 0, 488.75, 570.25, 348., 369., 351., 372., 552., 576., 359.96, 362.96),
+        ("eligible", "2", 0, 488.75, 570.25, 423., 435., 426., 438., 552., 576., 425.96, 428.96),
+        ("eligible", "3", 0, 488.75, 570.25, 435., 456., 438., 459., 552., 576., 446.96, 449.96),
+    ]
+    columns = ((290.75, 372.25, 354., 1), (389.75, 471.25, 453., 2),
+               (488.75, 570.25, 552., 3))
+    for x0, x1, divider, occurrence in columns:
+        for step, en_top, en_bottom, fr_top, fr_bottom, en_marker, fr_marker in (
+            ("2", 546., 558., 555., 567., 548.96, 556.96),
+            ("3", 558., 582., 567., 591., 572.96, 580.96),
+            ("4", 582., 606., 591., 615., 596.96, 604.96),
+            ("5", 606., 630., 615., 639., 620.96, 628.96),
+        ):
+            specs.append((f"infirm{occurrence}", step, occurrence, x0, x1,
+                          en_top, en_bottom, fr_top, fr_bottom, divider, 576.,
+                          en_marker, fr_marker))
+    specs.append(("infirm-total", "6", 0, 488.75, 570.25,
+                  633., 654., 642., 663., 552., 576., 644.96, 652.96))
+
+    horizontal, vertical = page.axis_aligned_segments()
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right,
+              word.bbox.bottom, word.text) for word in page.of_kind("word")]
+    candidates = []
+    for group, step, occurrence, cell_x0, x1, et, eb, ft, fb, divider, marker_x, emy, fmy in specs:
+        top, bottom = (et, eb) if en else (ft, fb)
+        marker_y = emy if en else fmy
+        operator_in_left_edge = (
+            (group == "age" and step in {"4", "6", "7"}) or
+            group in {"spouse", "eligible"} or
+            (group.startswith("infirm") and group != "infirm-total")
         )
-        if any(part.casefold() not in text.casefold() for part in required):
-            raise ValueError("T2203 NT428MJ page-97 localized worksheet text does not match")
-        if ("Do not attach it to your return" if en else "Ne le joignez pas à votre déclaration") not in text:
-            raise ValueError("T2203 NT428MJ page-97 keep-for-records instruction is missing")
-
-        # Group, worksheet step, occurrence, amount-cell bounds, row bounds,
-        # cents rail, printed marker anchor. Preprinted constants are excluded.
-        specs: list[tuple[str, str, int, float, float, float, float, float, float, float, float, float, float]] = [
-            ("age", "2", 0, 389.75, 471.25, 201., 213., 204., 216., 453., 477., 203.96, 206.96),
-            ("age", "4", 0, 389.75, 471.25, 225., 237., 228., 240., 453., 477., 227.96, 230.96),
-            ("age", "6", 0, 389.75, 471.25, 249., 261., 252., 264., 453., 576., 251.96, 254.96),
-            ("age", "7", 0, 488.75, 570.25, 261., 282., 264., 285., 552., 576., 272.96, 275.96),
-            ("spouse", "2", 0, 488.75, 570.25, 336., 348., 339., 351., 552., 576., 338.96, 341.96),
-            ("spouse", "3", 0, 488.75, 570.25, 348., 369., 351., 372., 552., 576., 359.96, 362.96),
-            ("eligible", "2", 0, 488.75, 570.25, 423., 435., 426., 438., 552., 576., 425.96, 428.96),
-            ("eligible", "3", 0, 488.75, 570.25, 435., 456., 438., 459., 552., 576., 446.96, 449.96),
-        ]
-        columns = ((290.75, 372.25, 354., 1), (389.75, 471.25, 453., 2),
-                   (488.75, 570.25, 552., 3))
-        for x0, x1, divider, occurrence in columns:
-            for step, en_top, en_bottom, fr_top, fr_bottom, en_marker, fr_marker in (
-                ("2", 546., 558., 555., 567., 548.96, 556.96),
-                ("3", 558., 582., 567., 591., 572.96, 580.96),
-                ("4", 582., 606., 591., 615., 596.96, 604.96),
-                ("5", 606., 630., 615., 639., 620.96, 628.96),
-            ):
-                specs.append((f"infirm{occurrence}", step, occurrence, x0, x1,
-                              en_top, en_bottom, fr_top, fr_bottom, divider, 576.,
-                              en_marker, fr_marker))
-        specs.append(("infirm-total", "6", 0, 488.75, 570.25,
-                      633., 654., 642., 663., 552., 576., 644.96, 652.96))
-
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "l":
-                    a, b = item[1:3]
-                    if abs(a.y - b.y) < .1:
-                        horizontal.append((float(a.y), *sorted((float(a.x), float(b.x)))))
-                    elif abs(a.x - b.x) < .1:
-                        vertical.append((float(a.x), *sorted((float(a.y), float(b.y)))))
-                elif item[0] == "re":
-                    rect = item[1]
-                    horizontal.extend(((float(rect.y0), float(rect.x0), float(rect.x1)),
-                                       (float(rect.y1), float(rect.x0), float(rect.x1))))
-                    vertical.extend(((float(rect.x0), float(rect.y0), float(rect.y1)),
-                                     (float(rect.x1), float(rect.y0), float(rect.y1))))
-
-        words = page.get_text("words")
-        candidates = []
-        for group, step, occurrence, cell_x0, x1, et, eb, ft, fb, divider, marker_x, emy, fmy in specs:
-            top, bottom = (et, eb) if en else (ft, fb)
-            marker_y = emy if en else fmy
-            operator_in_left_edge = (
-                (group == "age" and step in {"4", "6", "7"}) or
-                group in {"spouse", "eligible"} or
-                (group.startswith("infirm") and group != "infirm-total")
-            )
-            x0 = cell_x0 + (12. if operator_in_left_edge else 0.)
-            matches = [word for word in words if word[4] == step and
-                       abs(word[0] - marker_x) < 1.2 and abs(word[1] - marker_y) < 1.2]
-            covered = x0
-            for left, right in sorted((left, right) for y, left, right in horizontal
-                                      if abs(y - bottom) < .3 and right >= x0 - .8 and left <= x1 + .8):
-                if left > covered + .8:
-                    break
-                covered = max(covered, right)
-            divider_ok = any(abs(x - divider) < .3 and y0 <= top + 4 and y1 >= bottom - .2
-                              for x, y0, y1 in vertical)
-            if len(matches) != 1 or covered < x1 - .8 or not divider_ok:
-                raise ValueError(f"T2203 NT428MJ page-97 {group} line {step} cell geometry is incomplete")
-            line = {"age": "58080", "spouse": "58120", "eligible": "58160",
-                    "infirm1": "58200", "infirm2": "58200", "infirm3": "58200",
-                    "infirm-total": "58200"}[group]
-            if group == "age":
-                description = (f"NT428MJ age-amount worksheet step {step}." if en else
-                               f"Étape {step} de la feuille NT428MJ relative au montant pour l'âge.")
-            elif group == "spouse":
-                description = (f"NT428MJ spouse amount worksheet step {step}." if en else
-                               f"Étape {step} de la feuille NT428MJ relative au montant pour époux ou conjoint de fait.")
-            elif group == "eligible":
-                description = (f"NT428MJ eligible-dependant worksheet step {step}." if en else
-                               f"Étape {step} de la feuille NT428MJ relative au montant pour personne à charge admissible.")
-            else:
-                description = (f"NT428MJ infirm-dependant {occurrence} worksheet step {step}." if en else
-                               f"Étape {step} de la feuille NT428MJ pour la personne à charge ayant une déficience {occurrence}.")
-            field_id = f"T2203:{edition_id}:nt428mj-page97:{group}:step:{step}:{occurrence}:decimal"
-            candidates.append({
-                "field_id": field_id, "identifier_kind": "worksheet_step",
-                "printed_identifier": step, "occurrence": occurrence,
-                "section_id": f"NT428MJ-{group}", "value_type": "decimal",
-                "description": description, "page_index": 96,
-                "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
-                "label_bbox": list(map(float, matches[0][:4])),
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": "t2203-nt428mj-page97-v1",
-                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                "evidence": {"worksheet": "NT428MJ", "worksheet_group": group,
-                    "printed_line": line, "worksheet_step": step, "occurrence": occurrence,
-                    "localized_source_text": description, "cell_x": [x0, x1],
-                    "cell_y": [top, bottom], "decimal_divider_x": divider,
-                    "preprinted_constants_excluded": True,
-                    "operator_excluded": group.startswith("infirm") or group == "age"},
-            })
-        if len(candidates) != 21 or len({candidate["field_id"] for candidate in candidates}) != 21:
-            raise ValueError(f"T2203 NT428MJ page 97 expected 21 unique writable cells, found {len(candidates)}")
-        return candidates
+        x0 = cell_x0 + (12. if operator_in_left_edge else 0.)
+        matches = [word for word in words if word[4] == step and
+                   abs(word[0] - marker_x) < 1.2 and abs(word[1] - marker_y) < 1.2]
+        covered = x0
+        for left, right in sorted((left, right) for y, left, right in horizontal
+                                  if abs(y - bottom) < .3 and right >= x0 - .8 and left <= x1 + .8):
+            if left > covered + .8:
+                break
+            covered = max(covered, right)
+        divider_ok = any(abs(x - divider) < .3 and y0 <= top + 4 and y1 >= bottom - .2
+                          for x, y0, y1 in vertical)
+        if len(matches) != 1 or covered < x1 - .8 or not divider_ok:
+            raise ValueError(f"T2203 NT428MJ page-97 {group} line {step} cell geometry is incomplete")
+        line = {"age": "58080", "spouse": "58120", "eligible": "58160",
+                "infirm1": "58200", "infirm2": "58200", "infirm3": "58200",
+                "infirm-total": "58200"}[group]
+        if group == "age":
+            description = (f"NT428MJ age-amount worksheet step {step}." if en else
+                           f"Étape {step} de la feuille NT428MJ relative au montant pour l'âge.")
+        elif group == "spouse":
+            description = (f"NT428MJ spouse amount worksheet step {step}." if en else
+                           f"Étape {step} de la feuille NT428MJ relative au montant pour époux ou conjoint de fait.")
+        elif group == "eligible":
+            description = (f"NT428MJ eligible-dependant worksheet step {step}." if en else
+                           f"Étape {step} de la feuille NT428MJ relative au montant pour personne à charge admissible.")
+        else:
+            description = (f"NT428MJ infirm-dependant {occurrence} worksheet step {step}." if en else
+                           f"Étape {step} de la feuille NT428MJ pour la personne à charge ayant une déficience {occurrence}.")
+        field_id = f"T2203:{edition_id}:nt428mj-page97:{group}:step:{step}:{occurrence}:decimal"
+        candidates.append({
+            "field_id": field_id, "identifier_kind": "worksheet_step",
+            "printed_identifier": step, "occurrence": occurrence,
+            "section_id": f"NT428MJ-{group}", "value_type": "decimal",
+            "description": description, "page_index": 96,
+            "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
+            "label_bbox": list(map(float, matches[0][:4])),
+            "coordinate_space": page.coordinate_space,
+            "extraction_method": "t2203-nt428mj-page97-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+            "evidence": {"worksheet": "NT428MJ", "worksheet_group": group,
+                "printed_line": line, "worksheet_step": step, "occurrence": occurrence,
+                "localized_source_text": description, "cell_x": [x0, x1],
+                "cell_y": [top, bottom], "decimal_divider_x": divider,
+                "preprinted_constants_excluded": True,
+                "operator_excluded": group.startswith("infirm") or group == "age"},
+        })
+    if len(candidates) != 21 or len({candidate["field_id"] for candidate in candidates}) != 21:
+        raise ValueError(f"T2203 NT428MJ page 97 expected 21 unique writable cells, found {len(candidates)}")
+    return candidates
 
 
 def extract_t2203_nt428mj_page97_rules(

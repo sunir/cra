@@ -3286,6 +3286,7 @@ def test_t2203_nt428mj_page97_age_dependant_roundtrip(tmp_path, language, suffix
         source = " ".join(document[96].get_text("text").split())
     assert len(fields) == 21 and len(rules) == 27
     assert all(field["page_index"] == 96 and field["value_type"] == "decimal" and
+               field["coordinate_space"] == "page_top_left_points" and
                field["decimal_divider_x"] is not None for field in fields)
     assert all(field["evidence"]["preprinted_constants_excluded"] for field in fields)
     assert all(rule["logic_status"] == "written_only" and rule["evidence"]["localized_source_text"]
