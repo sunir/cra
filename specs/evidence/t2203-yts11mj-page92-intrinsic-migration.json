@@ -1,0 +1,15 @@
+{
+  "experiment": "[P6] Does the intrinsic geometry backend preserve T2203 YT(S11)MJ page 92 mappings?",
+  "date": "2026-12-01",
+  "form": "T2203-2025-printed",
+  "page_index": 91,
+  "measurement": {
+    "english": {"fields": 17, "IDs_and_writable_bboxes_equal_to_PyMuPDF": true, "maximum_label_bbox_drift_points": 0.151, "end_to_end_fill_readback": "pass"},
+    "french": {"fields": 17, "IDs_and_writable_bboxes_equal_to_PyMuPDF": true, "maximum_label_bbox_drift_points": 0.151, "end_to_end_fill_readback": "pass"},
+    "static_layout_PyMuPDF_open_calls_after_migration": 28
+  },
+  "method": "Migrated localized text, word boxes, and line/rectangle geometry to PageGeometry; retained the separate YT428MJ source amount; compared all field IDs and writable boxes with the committed extractor in both languages; ran focused bilingual ingest/fill/readback tests.",
+  "result": "All 17 field IDs and writable boxes match the prior implementation in each language, with maximum label bbox drift of 0.151 points. Both fill/readback tests pass.",
+  "decision": "Use the intrinsic geometry contract for this T2203 page while preserving its source amount and writable cell mappings.",
+  "scope_limit": "This verifies one T2203 page only and does not establish repository-wide Apache-2.0 compliance."
+}

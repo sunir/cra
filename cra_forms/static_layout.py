@@ -7355,142 +7355,134 @@ def extract_t2203_yts11mj_page92_candidates(
     if language not in {"en", "fr"}:
         raise ValueError("T2203 YT(S11)MJ extraction requires an official language")
     en = language == "en"
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        if len(document) <= 91:
-            raise ValueError("T2203 YT(S11)MJ page 92 is missing")
-        page = document[91]
-        text = " ".join(page.get_text("text").split())
-        heading = "Schedule YT(S11)MJ" if en else "Annexe YT(S11)MJ"
-        threshold = "$57,375" if en else "57 375 $"
-        if heading not in text or threshold not in text or ("Protected B" if en else "Protégé B") not in text:
-            raise ValueError("T2203 YT(S11)MJ localized heading or threshold is missing")
-        labels = ({
-            "1": "Unused tuition, education, and textbook amounts from the 2024 notice of assessment or reassessment",
-            "2": "Amount from line 1 of your federal Schedule 11",
-            "3": "Amount from line 7 of your federal Schedule 11",
-            "4": "Total eligible tuition fees paid for 2025",
-            "5": "Total available tuition, education, and textbook amounts; line 1 plus line 4",
-            "6-source": "Amount from line 8 of Form YT428MJ in Part 4 of your Form T2203",
-            "6": "Amount from line 26000 or the YT428MJ high-income calculation",
-            "7": "Subtotal (S11)MJ in the YT column in Part 3 of Form T2203",
-            "8": 'Line 6 minus line 7 (if negative, enter "0")',
-            "9": "Unused tuition, education, and textbook amounts claimed for 2025; lesser of line 1 or line 8",
-            "10": "Line 8 minus line 9",
-            "11": "2025 tuition amount; lesser of line 4 or line 10",
-            "12": "Yukon tuition, education, and textbook amounts claimed by the student for 2025; line 9 plus line 11",
-            "13": "Amount from line 4 above; maximum $5,000",
-            "14": "Amount from line 11 above",
-            "15": 'Unused territorial tuition amount available to transfer; line 13 minus line 14 (if negative, enter "0")',
-            "16": "Yukon tuition amount transferred",
-        } if en else {
-            "1": "Montants inutilisés des frais de scolarité, du montant relatif aux études et du montant pour manuels selon l'avis de cotisation ou de nouvelle cotisation de 2024",
-            "2": "Montant de la ligne 1 de l'annexe 11 fédérale",
-            "3": "Montant de la ligne 7 de l'annexe 11 fédérale",
-            "4": "Total des frais de scolarité admissibles payés pour 2025",
-            "5": "Total disponible des frais de scolarité, du montant relatif aux études et du montant pour manuels; ligne 1 plus ligne 4",
-            "6-source": "Montant de la ligne 8 du formulaire YT428MJ à la partie 4 du formulaire T2203",
-            "6": "Montant de la ligne 26000 ou calcul de revenu élevé de la feuille YT428MJ",
-            "7": "Montant du total partiel (S11)MJ de la colonne YT de la partie 3 du formulaire T2203",
-            "8": 'Ligne 6 moins ligne 7 (si négatif, inscrivez « 0 »)',
-            "9": "Montants inutilisés des frais de scolarité, du montant relatif aux études et du montant pour manuels demandé pour 2025; montant le moins élevé entre les lignes 1 et 8",
-            "10": "Ligne 8 moins ligne 9",
-            "11": "Frais de scolarité de 2025; montant le moins élevé entre les lignes 4 et 10",
-            "12": "Frais de scolarité, montant relatif aux études et montant pour manuels du Yukon demandés par l'étudiant pour 2025; ligne 9 plus ligne 11",
-            "13": "Montant de la ligne 4 ci-dessus; maximum 5 000 $",
-            "14": "Montant de la ligne 11 ci-dessus",
-            "15": 'Frais de scolarité territoriaux inutilisés disponibles à transférer; ligne 13 moins ligne 14 (si négatif, inscrivez « 0 »)',
-            "16": "Frais de scolarité du Yukon transférés",
-        })
-        required = ("2024 notice of assessment", "line 58560", "line 58600", "YT(S2)MJ") if en else (
-            "avis de cotisation", "ligne 58560", "ligne 58600", "YT(S2)MJ")
-        if any(phrase.casefold() not in text.casefold() for phrase in required):
-            raise ValueError("T2203 YT(S11)MJ localized transfer/source text is missing")
+    from .pdf_geometry import read_pdf_geometry
 
-        # line, occurrence, x0, x1, divider, English top/bottom/marker,
-        # French top/bottom/marker, anchor x (None for source label).
-        specs = [
-            ("1",0,501.3,570.5,552.,207.,231.,222.,228.,252.,243.,576.),
-            ("2",0,389.8,471.3,453.,231.,243.,234.,252.,264.,255.,477.),
-            ("3",0,389.8,471.3,453.,243.,255.,246.,264.,276.,267.,477.),
-            ("4",0,501.3,570.5,552.,255.,267.,258.,276.,288.,279.,576.),
-            ("5",0,501.3,570.5,552.,267.,279.,270.,288.,312.,303.,576.),
-            ("6-source",1,224.8,306.3,288.,309.,333.,313.,342.,366.,346.,None),
-            ("6",0,389.8,471.3,453.,309.,333.,324.,342.,366.,357.,477.),
-            ("7",0,389.8,471.3,453.,333.,345.,336.,366.,390.,381.,477.),
-            ("8",0,389.8,471.3,453.,345.,357.,348.,390.,402.,393.,477.),
-            ("9",0,501.3,570.5,552.,369.,381.,372.,423.,435.,426.,576.),
-            ("10",0,389.8,471.3,453.,381.,393.,384.,435.,447.,438.,477.),
-            ("11",0,501.3,570.5,552.,393.,417.,408.,447.,471.,462.,576.),
-            ("12",0,501.3,570.5,552.,417.,441.,432.,471.,495.,486.,576.),
-            ("13",0,501.3,570.5,552.,486.,498.,489.,549.,561.,552.,576.),
-            ("14",0,501.3,570.5,552.,498.,510.,501.,561.,573.,564.,576.),
-            ("15",0,501.3,570.5,552.,510.,534.,525.,573.,597.,588.,576.),
-            ("16",0,501.3,570.5,552.,549.,573.,564.,612.,636.,627.,576.),
-        ]
-        horizontal: list[tuple[float,float,float]] = []
-        vertical: list[tuple[float,float,float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "l":
-                    a,b=item[1:3]
-                    if abs(a.y-b.y)<.1:
-                        horizontal.append((float(a.y),*sorted((float(a.x),float(b.x)))))
-                    elif abs(a.x-b.x)<.1:
-                        vertical.append((float(a.x),*sorted((float(a.y),float(b.y)))))
-                elif item[0] == "re":
-                    rect=item[1]
-                    horizontal.extend(((float(rect.y0),float(rect.x0),float(rect.x1)),
-                                       (float(rect.y1),float(rect.x0),float(rect.x1))))
-                    vertical.extend(((float(rect.x0),float(rect.y0),float(rect.y1)),
-                                     (float(rect.x1),float(rect.y0),float(rect.y1))))
-        words=page.get_text("words")
-        out=[]
-        for line,occurrence,x0,x1,divider,en_top,en_bottom,en_marker,fr_top,fr_bottom,fr_marker,marker_x in specs:
-            top,bottom,marker_y=(en_top,en_bottom,en_marker) if en else (fr_top,fr_bottom,fr_marker)
-            if line=="6-source" and not en:
-                x0,x1,divider=230.8,312.3,294.
-            if line in {"3","7","8","10"}:
-                x0=402.8
-            if line=="16":
-                x0,x1=489.,570.
-            if marker_x is None:
-                anchor="Amount" if en else "Montant"
-                matches=[w for w in words if w[4]==anchor and abs(w[1]-marker_y)<2]
-            else:
-                matches=[w for w in words if w[4]==line and abs(w[0]-marker_x)<1.2
-                         and abs(w[1]-marker_y)<1.2]
-            covered=x0
-            for a,b in sorted((a,b) for y,a,b in horizontal if abs(y-bottom)<.2
-                              and b>=x0-.8 and a<=x1+.8):
-                if a>covered+.8:
-                    break
-                covered=max(covered,b)
-            bottom_ok=covered>=x1-.8
-            divider_ok=any(abs(x-divider)<.2 and y0<=top+.8 and y1>=bottom-.8
-                           for x,y0,y1 in vertical)
-            if len(matches)!=1 or not bottom_ok or not divider_ok:
-                raise ValueError(f"T2203 YT(S11)MJ line {line} cell geometry is incomplete")
-            field_id=(f"T2203:{edition_id}:yts11mj-page92:source:yt428-line8:0:decimal"
-                      if line=="6-source" else
-                      f"T2203:{edition_id}:yts11mj-page92:line:{line}:0:decimal")
-            out.append({
-                "field_id":field_id,"identifier_kind":"worksheet_step",
-                "printed_identifier":"6" if line=="6-source" else line,
-                "occurrence":occurrence,"section_id":"YT(S11)MJ-tuition-education",
-                "value_type":"decimal","description":labels[line]+".",
-                "page_index":91,"bbox":[x0+.4,top+.4,x1-.4,bottom-.4],
-                "label_bbox":list(map(float,matches[0][:4])),
-                "coordinate_space":"pymupdf_page_top_left_points",
-                "extraction_method":"t2203-yts11mj-page92-v1",
-                "status":"geometry_candidate_review_required","decimal_divider_x":divider,
-                "evidence":{"localized_source_text":labels[line],"printed_line":line,
-                    "cell_rule_y":bottom,"cell_x":[x0,x1],"decimal_divider_x":divider,
-                    "printed_operators_excluded":True,
-                    "runtime_anchor_text":("Amount" if en else "Montant") if line=="6-source" else None},
-            })
-        if len(out)!=17 or len({field["field_id"] for field in out})!=17:
-            raise ValueError(f"T2203 YT(S11)MJ page 92 expected 17 unique cells, found {len(out)}")
-        return out
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(91,))
+    if not pages:
+        raise ValueError("T2203 YT(S11)MJ page 92 is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    heading = "Schedule YT(S11)MJ" if en else "Annexe YT(S11)MJ"
+    threshold = "$57,375" if en else "57 375 $"
+    text_tokens = set(re.findall(r"[^\W_]+", text.casefold()))
+    required_tokens = (heading, threshold, "Protected B" if en else "Protégé B")
+    if any(not set(re.findall(r"[^\W_]+", value.casefold())) <= text_tokens
+           for value in required_tokens):
+        raise ValueError("T2203 YT(S11)MJ localized heading or threshold is missing")
+    labels = ({
+        "1": "Unused tuition, education, and textbook amounts from the 2024 notice of assessment or reassessment",
+        "2": "Amount from line 1 of your federal Schedule 11",
+        "3": "Amount from line 7 of your federal Schedule 11",
+        "4": "Total eligible tuition fees paid for 2025",
+        "5": "Total available tuition, education, and textbook amounts; line 1 plus line 4",
+        "6-source": "Amount from line 8 of Form YT428MJ in Part 4 of your Form T2203",
+        "6": "Amount from line 26000 or the YT428MJ high-income calculation",
+        "7": "Subtotal (S11)MJ in the YT column in Part 3 of Form T2203",
+        "8": 'Line 6 minus line 7 (if negative, enter "0")',
+        "9": "Unused tuition, education, and textbook amounts claimed for 2025; lesser of line 1 or line 8",
+        "10": "Line 8 minus line 9",
+        "11": "2025 tuition amount; lesser of line 4 or line 10",
+        "12": "Yukon tuition, education, and textbook amounts claimed by the student for 2025; line 9 plus line 11",
+        "13": "Amount from line 4 above; maximum $5,000",
+        "14": "Amount from line 11 above",
+        "15": 'Unused territorial tuition amount available to transfer; line 13 minus line 14 (if negative, enter "0")',
+        "16": "Yukon tuition amount transferred",
+    } if en else {
+        "1": "Montants inutilisés des frais de scolarité, du montant relatif aux études et du montant pour manuels selon l'avis de cotisation ou de nouvelle cotisation de 2024",
+        "2": "Montant de la ligne 1 de l'annexe 11 fédérale",
+        "3": "Montant de la ligne 7 de l'annexe 11 fédérale",
+        "4": "Total des frais de scolarité admissibles payés pour 2025",
+        "5": "Total disponible des frais de scolarité, du montant relatif aux études et du montant pour manuels; ligne 1 plus ligne 4",
+        "6-source": "Montant de la ligne 8 du formulaire YT428MJ à la partie 4 du formulaire T2203",
+        "6": "Montant de la ligne 26000 ou calcul de revenu élevé de la feuille YT428MJ",
+        "7": "Montant du total partiel (S11)MJ de la colonne YT de la partie 3 du formulaire T2203",
+        "8": 'Ligne 6 moins ligne 7 (si négatif, inscrivez « 0 »)',
+        "9": "Montants inutilisés des frais de scolarité, du montant relatif aux études et du montant pour manuels demandé pour 2025; montant le moins élevé entre les lignes 1 et 8",
+        "10": "Ligne 8 moins ligne 9",
+        "11": "Frais de scolarité de 2025; montant le moins élevé entre les lignes 4 et 10",
+        "12": "Frais de scolarité, montant relatif aux études et montant pour manuels du Yukon demandés par l'étudiant pour 2025; ligne 9 plus ligne 11",
+        "13": "Montant de la ligne 4 ci-dessus; maximum 5 000 $",
+        "14": "Montant de la ligne 11 ci-dessus",
+        "15": 'Frais de scolarité territoriaux inutilisés disponibles à transférer; ligne 13 moins ligne 14 (si négatif, inscrivez « 0 »)',
+        "16": "Frais de scolarité du Yukon transférés",
+    })
+    required = ("2024 notice of assessment", "line 58560", "line 58600", "YT(S2)MJ") if en else (
+        "avis de cotisation", "ligne 58560", "ligne 58600", "YT(S2)MJ")
+    if any(not set(re.findall(r"[^\W_]+", phrase.casefold())) <= text_tokens
+           for phrase in required):
+        raise ValueError("T2203 YT(S11)MJ localized transfer/source text is missing")
+
+    # line, occurrence, x0, x1, divider, English top/bottom/marker,
+    # French top/bottom/marker, anchor x (None for source label).
+    specs = [
+        ("1",0,501.3,570.5,552.,207.,231.,222.,228.,252.,243.,576.),
+        ("2",0,389.8,471.3,453.,231.,243.,234.,252.,264.,255.,477.),
+        ("3",0,389.8,471.3,453.,243.,255.,246.,264.,276.,267.,477.),
+        ("4",0,501.3,570.5,552.,255.,267.,258.,276.,288.,279.,576.),
+        ("5",0,501.3,570.5,552.,267.,279.,270.,288.,312.,303.,576.),
+        ("6-source",1,224.8,306.3,288.,309.,333.,313.,342.,366.,346.,None),
+        ("6",0,389.8,471.3,453.,309.,333.,324.,342.,366.,357.,477.),
+        ("7",0,389.8,471.3,453.,333.,345.,336.,366.,390.,381.,477.),
+        ("8",0,389.8,471.3,453.,345.,357.,348.,390.,402.,393.,477.),
+        ("9",0,501.3,570.5,552.,369.,381.,372.,423.,435.,426.,576.),
+        ("10",0,389.8,471.3,453.,381.,393.,384.,435.,447.,438.,477.),
+        ("11",0,501.3,570.5,552.,393.,417.,408.,447.,471.,462.,576.),
+        ("12",0,501.3,570.5,552.,417.,441.,432.,471.,495.,486.,576.),
+        ("13",0,501.3,570.5,552.,486.,498.,489.,549.,561.,552.,576.),
+        ("14",0,501.3,570.5,552.,498.,510.,501.,561.,573.,564.,576.),
+        ("15",0,501.3,570.5,552.,510.,534.,525.,573.,597.,588.,576.),
+        ("16",0,501.3,570.5,552.,549.,573.,564.,612.,636.,627.,576.),
+    ]
+    horizontal, vertical = page.axis_aligned_segments()
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right,
+              word.bbox.bottom, word.text) for word in page.of_kind("word")]
+    out=[]
+    for line,occurrence,x0,x1,divider,en_top,en_bottom,en_marker,fr_top,fr_bottom,fr_marker,marker_x in specs:
+        top,bottom,marker_y=(en_top,en_bottom,en_marker) if en else (fr_top,fr_bottom,fr_marker)
+        if line=="6-source" and not en:
+            x0,x1,divider=230.8,312.3,294.
+        if line in {"3","7","8","10"}:
+            x0=402.8
+        if line=="16":
+            x0,x1=489.,570.
+        if marker_x is None:
+            anchor="Amount" if en else "Montant"
+            matches=[w for w in words if w[4]==anchor and abs(w[1]-marker_y)<2]
+        else:
+            matches=[w for w in words if w[4]==line and abs(w[0]-marker_x)<1.2
+                     and abs(w[1]-marker_y)<1.2]
+        covered=x0
+        for a,b in sorted((a,b) for y,a,b in horizontal if abs(y-bottom)<.2
+                          and b>=x0-.8 and a<=x1+.8):
+            if a>covered+.8:
+                break
+            covered=max(covered,b)
+        bottom_ok=covered>=x1-.8
+        divider_ok=any(abs(x-divider)<.2 and y0<=top+.8 and y1>=bottom-.8
+                       for x,y0,y1 in vertical)
+        if len(matches)!=1 or not bottom_ok or not divider_ok:
+            raise ValueError(f"T2203 YT(S11)MJ line {line} cell geometry is incomplete")
+        field_id=(f"T2203:{edition_id}:yts11mj-page92:source:yt428-line8:0:decimal"
+                  if line=="6-source" else
+                  f"T2203:{edition_id}:yts11mj-page92:line:{line}:0:decimal")
+        out.append({
+            "field_id":field_id,"identifier_kind":"worksheet_step",
+            "printed_identifier":"6" if line=="6-source" else line,
+            "occurrence":occurrence,"section_id":"YT(S11)MJ-tuition-education",
+            "value_type":"decimal","description":labels[line]+".",
+            "page_index":91,"bbox":[x0+.4,top+.4,x1-.4,bottom-.4],
+            "label_bbox":list(map(float,matches[0][:4])),
+            "coordinate_space":page.coordinate_space,
+            "extraction_method":"t2203-yts11mj-page92-v1",
+            "status":"geometry_candidate_review_required","decimal_divider_x":divider,
+            "evidence":{"localized_source_text":labels[line],"printed_line":line,
+                "cell_rule_y":bottom,"cell_x":[x0,x1],"decimal_divider_x":divider,
+                "printed_operators_excluded":True,
+                "runtime_anchor_text":("Amount" if en else "Montant") if line=="6-source" else None},
+        })
+    if len(out)!=17 or len({field["field_id"] for field in out})!=17:
+        raise ValueError(f"T2203 YT(S11)MJ page 92 expected 17 unique cells, found {len(out)}")
+    return out
 
 
 def extract_t2203_yts11mj_page92_rules(

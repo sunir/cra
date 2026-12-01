@@ -3805,6 +3805,7 @@ def test_t2203_yts11mj_page92_tuition_transfer_roundtrip(tmp_path, language, suf
         source = " ".join(document[91].get_text("text").split())
     assert len(fields) == 17 and len(rules) == 20
     assert all(field["page_index"] == 91 and field["value_type"] == "decimal"
+               and field["coordinate_space"] == "page_top_left_points"
                and field["decimal_divider_x"] is not None for field in fields)
     assert all(rule["logic_status"] == "written_only" and rule["source_page_index"] == 91
                and rule["rule_text"] in source for rule in rules)
