@@ -12109,81 +12109,71 @@ def extract_t2203_pes2mj_candidates(
         "11": "Spouse's or common-law partner's adjusted taxable income" if language == "en" else "Revenu imposable rajusté de votre époux ou conjoint de fait",
         "12": "Prince Edward Island amounts transferred from your spouse or common-law partner" if language == "en" else "Montants de l'Île-du-Prince-Édouard transférés de votre époux ou conjoint de fait",
     }
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        if len(document) < 25:
-            raise ValueError("T2203 PE(S2)MJ page is missing")
-        page = document[24]
-        text = " ".join(page.get_text("text").split())
-        heading = "Schedule PE(S2)MJ" if language == "en" else "Annexe PE(S2)MJ"
-        if heading not in text or ("Protected B" if language == "en" else "Protégé B") not in text:
-            raise ValueError("T2203 PE(S2)MJ localized heading is missing")
-        if not all(label.casefold() in text.casefold() for label in labels.values()):
-            raise ValueError("T2203 PE(S2)MJ localized row descriptions do not match")
-        # Each tuple gives row geometry, decimal separator and the x-position
-        # used to disambiguate the printed line number from prose references.
-        specs = [
-            ("1", 183, 207, 488.75, 570.25, 552, 576),
-            ("2", 207, 231, 500.75, 570.25, 552, 576),
-            ("3", 231, 255, 500.75, 570.25, 552, 576),
-            ("4", 255, 300, 500.75, 570.25, 552, 576),
-            ("5", 300, 312, 500.75, 570.25, 552, 576),
-            ("6", 333 if language == "en" else 336, 357, 389.75, 471.25, 453, 477),
-            ("7", 360, 372, 290.75, 372.25, 354, 378),
-            ("8", 372, 384, 302.75, 372.25, 354, 378),
-            ("9", 384, 396, 302.75, 372.25, 354, 378),
-            ("10", 396, 408, 401.75, 471.25, 453, 477),
-            ("11", 420, 432, 500.75, 570.25, 552, 576),
-            ("12", 432, 468, 500.75, 570.5, 552, 576),
-        ]
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "l":
-                    a, b = item[1], item[2]
-                    if abs(a.y - b.y) < 0.1:
-                        horizontal.append((float(a.y), *sorted((float(a.x), float(b.x)))))
-                    elif abs(a.x - b.x) < 0.1:
-                        vertical.append((float(a.x), *sorted((float(a.y), float(b.y)))))
-                elif item[0] == "re":
-                    rect = item[1]
-                    horizontal.extend(((float(rect.y0), float(rect.x0), float(rect.x1)),
-                                       (float(rect.y1), float(rect.x0), float(rect.x1))))
-                    vertical.extend(((float(rect.x0), float(rect.y0), float(rect.y1)),
-                                     (float(rect.x1), float(rect.y0), float(rect.y1))))
-        words, candidates = page.get_text("words"), []
-        for line, top, bottom, x0, x1, divider, marker_x in specs:
-            anchors = [w for w in words if w[4] == line and abs(w[0] - marker_x) < 0.8
-                       and abs(w[1] - (bottom - 9)) < 1.2]
-            if len(anchors) != 1:
-                raise ValueError(f"T2203 PE(S2)MJ line {line} marker is not unique")
-            covered = x0
-            for left, right in sorted((left, right) for y, left, right in horizontal
-                                      if abs(y - bottom) < 0.2 and right >= x0 - 0.7 and left <= x1 + 0.7):
-                if left > covered + 0.8:
-                    break
-                covered = max(covered, right)
-            if covered < x1 - 0.7 or not any(
-                abs(x - divider) < 0.2 and y0 - 0.2 <= top and y1 + 1.2 >= bottom
-                for x, y0, y1 in vertical
-            ):
-                raise ValueError(f"T2203 PE(S2)MJ line {line} cell geometry is missing")
-            candidates.append({
-                "field_id": f"T2203:{edition_id}:pes2mj:line:{line}:0:decimal",
-                "identifier_kind": "line", "printed_identifier": line, "occurrence": 0,
-                "value_type": "decimal", "description": f"Schedule PE(S2)MJ, line {line}: {labels[line]}.",
-                "page_index": 24, "bbox": [x0 + 0.5, top + 0.5, x1 - 0.5, bottom - 0.5],
-                "label_bbox": list(map(float, anchors[0][:4])),
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": "t2203-pes2mj-page25-v1",
-                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                "evidence": {"localized_line_marker": line, "localized_row_description": labels[line],
-                             "cell_rule_y": bottom, "cell_x": [x0, x1],
-                             "decimal_divider_x": divider, "source_page_index": 24},
-            })
-        if len(candidates) != 12:
-            raise ValueError("T2203 PE(S2)MJ must yield twelve reviewed amount cells")
-        return candidates
+    from .pdf_geometry import read_pdf_geometry
+
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(24,))
+    if not pages:
+        raise ValueError("T2203 PE(S2)MJ page is missing")
+    page = pages[0]
+    text_tokens = set(re.findall(r"[^\W_]+", " ".join(page.text.split()).casefold()))
+    heading = "Schedule PE(S2)MJ" if language == "en" else "Annexe PE(S2)MJ"
+    protected = "Protected B" if language == "en" else "Protégé B"
+    required_texts = [heading, protected, *labels.values()]
+    if any(not set(re.findall(r"[^\W_]+", value.casefold())) <= text_tokens
+           for value in required_texts):
+        raise ValueError("T2203 PE(S2)MJ localized heading or row descriptions are missing")
+    # Each tuple gives row geometry, decimal separator and the x-position
+    # used to disambiguate the printed line number from prose references.
+    specs = [
+        ("1", 183, 207, 488.75, 570.25, 552, 576),
+        ("2", 207, 231, 500.75, 570.25, 552, 576),
+        ("3", 231, 255, 500.75, 570.25, 552, 576),
+        ("4", 255, 300, 500.75, 570.25, 552, 576),
+        ("5", 300, 312, 500.75, 570.25, 552, 576),
+        ("6", 333 if language == "en" else 336, 357, 389.75, 471.25, 453, 477),
+        ("7", 360, 372, 290.75, 372.25, 354, 378),
+        ("8", 372, 384, 302.75, 372.25, 354, 378),
+        ("9", 384, 396, 302.75, 372.25, 354, 378),
+        ("10", 396, 408, 401.75, 471.25, 453, 477),
+        ("11", 420, 432, 500.75, 570.25, 552, 576),
+        ("12", 432, 468, 500.75, 570.5, 552, 576),
+    ]
+    horizontal, vertical = page.axis_aligned_segments()
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right, word.bbox.bottom, word.text)
+             for word in page.of_kind("word")]
+    candidates = []
+    for line, top, bottom, x0, x1, divider, marker_x in specs:
+        anchors = [w for w in words if w[4] == line and abs(w[0] - marker_x) < 0.8
+                   and abs(w[1] - (bottom - 9)) < 2.5]
+        if len(anchors) != 1:
+            raise ValueError(f"T2203 PE(S2)MJ line {line} marker is not unique")
+        covered = x0
+        for left, right in sorted((left, right) for y, left, right in horizontal
+                                  if abs(y - bottom) < 0.2 and right >= x0 - 0.7 and left <= x1 + 0.7):
+            if left > covered + 0.8:
+                break
+            covered = max(covered, right)
+        if covered < x1 - 0.7 or not any(
+            abs(x - divider) < 0.2 and y0 - 0.2 <= top and y1 + 1.2 >= bottom
+            for x, y0, y1 in vertical
+        ):
+            raise ValueError(f"T2203 PE(S2)MJ line {line} cell geometry is missing")
+        candidates.append({
+            "field_id": f"T2203:{edition_id}:pes2mj:line:{line}:0:decimal",
+            "identifier_kind": "line", "printed_identifier": line, "occurrence": 0,
+            "value_type": "decimal", "description": f"Schedule PE(S2)MJ, line {line}: {labels[line]}.",
+            "page_index": 24, "bbox": [x0 + 0.5, top + 0.5, x1 - 0.5, bottom - 0.5],
+            "label_bbox": list(map(float, anchors[0][:4])),
+            "coordinate_space": page.coordinate_space,
+            "extraction_method": "t2203-pes2mj-page25-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+            "evidence": {"localized_line_marker": line, "localized_row_description": labels[line],
+                         "cell_rule_y": bottom, "cell_x": [x0, x1],
+                         "decimal_divider_x": divider, "source_page_index": 24},
+        })
+    if len(candidates) != 12:
+        raise ValueError("T2203 PE(S2)MJ must yield twelve reviewed amount cells")
+    return candidates
 
 
 def extract_t2203_pes2mj_rules(

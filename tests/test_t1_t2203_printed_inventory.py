@@ -907,7 +907,7 @@ def test_t2203_pes2mj_page25_cells_and_written_rules(language, suffix):
     assert len(fields) == 12 and len({field["field_id"] for field in fields}) == 12
     assert [field["printed_identifier"] for field in fields] == [str(i) for i in range(1, 13)]
     assert all(field["page_index"] == 24 and field["value_type"] == "decimal" for field in fields)
-    assert all(field["coordinate_space"] == "pymupdf_page_top_left_points" for field in fields)
+    assert all(field["coordinate_space"] == "page_top_left_points" for field in fields)
     assert [field["decimal_divider_x"] for field in fields] == [552, 552, 552, 552, 552, 453, 354, 354, 354, 453, 552, 552]
     assert len(rules) == 13 and all(rule["logic_status"] == "written_only" for rule in rules)
     by_line = {field["printed_identifier"]: field["field_id"] for field in fields}

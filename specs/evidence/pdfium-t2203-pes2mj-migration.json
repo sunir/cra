@@ -1,0 +1,20 @@
+{
+  "experiment": "[P6] Can the twelve T2203 PE(S2)MJ spouse-transfer amount cells use the intrinsic geometry model without changing their field contract?",
+  "date": "2026-12-01",
+  "hypothesis": "Positioned text and axis-aligned vector geometry from PageGeometry can preserve the twelve bilingual PE(S2)MJ cells and their written-rule inputs across PDFPlumber and PDFium.",
+  "method": "Compared all twelve candidates from PDFPlumber and PDFium for the English and French 2025 T2203 PDFs, then ran the existing localized candidate and rule assertions.",
+  "result": {
+    "language_cases": 2,
+    "fields_per_language": 12,
+    "field_ids_descriptions_and_writable_bboxes": "exact match",
+    "candidate_and_rule_tests": "3 passed",
+    "direct_production_pymupdf_opens_after_migration": 8
+  },
+  "decision": "Use PageGeometry for PE(S2)MJ extraction. Both readers return the same twelve cells and coordinates; axis-aligned segments cover the same printed cell rules.",
+  "tradeoff": "No field-map or writable-box change was measured. This experiment checked extraction and written-rule assertions but did not add a PE(S2)MJ-specific fill/readback test.",
+  "scope_limits": [
+    "This migration covers the twelve cells on T2203 page 25 only.",
+    "Eight production PyMuPDF open calls remain in static_layout.py; PyMuPDF is still a declared dependency.",
+    "This result does not establish repository-wide Apache-2.0 compliance."
+  ]
+}
