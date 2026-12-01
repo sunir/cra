@@ -12790,87 +12790,77 @@ def extract_t2203_final_credit_totals(
     codes = (("57890", 300.0, 396.0, 378.0, "NL"),
              ("57900", 396.0, 492.0, 474.0, "PE"),
              ("57910", 492.0, 588.0, 570.0, "NS"))
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
-        if len(document) < 5:
-            raise ValueError("T2203 Part 3 page is missing")
-        page = document[4]
-        page_text = " ".join(page.get_text("text").split())
-        marker = ("Total non-refundable tax credits Line B plus line C" if language == "en"
-                  else "Total des crédits non remboursables Ligne B plus ligne C")
-        if marker.casefold() not in page_text.casefold():
-            raise ValueError("T2203 Part 3 final-credit instruction does not match the selected language")
-        words = page.get_text("words")
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] != "l":
-                    continue
-                start, end = item[1], item[2]
-                if abs(start.y - end.y) < 0.1:
-                    left, right = sorted((float(start.x), float(end.x)))
-                    horizontal.append((float(start.y), left, right))
-                elif abs(start.x - end.x) < 0.1:
-                    top, bottom = sorted((float(start.y), float(end.y)))
-                    vertical.append((float(start.x), top, bottom))
-        descriptions = (
-            "Total non-refundable tax credits; line B plus line C" if language == "en"
-            else "Total des crédits d'impôt non remboursables; ligne B plus ligne C"
-        )
-        localized_jurisdictions = {
-            "NL": "Newfoundland and Labrador" if language == "en" else "Terre-Neuve-et-Labrador",
-            "PE": "Prince Edward Island" if language == "en" else "Île-du-Prince-Édouard",
-            "NS": "Nova Scotia" if language == "en" else "Nouvelle-Écosse",
-        }
-        candidates = []
-        for column, (code, col_left, col_right, divider, jurisdiction_code) in enumerate(codes, 1):
-            matches = [word for word in words if word[4] == code and col_left <= word[0] < col_right]
-            if len(matches) != 1:
-                raise ValueError(f"T2203 final-credit line {code} is not unique")
-            code_word = matches[0]
-            center_y = (float(code_word[1]) + float(code_word[3])) / 2
-            equals = [word for word in words if word[4] == "="
-                      and abs((word[0] + word[2]) / 2 - (col_left + 33.0)) < 3
-                      and word[1] <= center_y <= word[3]]
-            if len(equals) != 1:
-                raise ValueError(f"T2203 final-credit line {code} equals marker is not unique")
-            cell_left, cell_right = col_left + 38.75, col_right
-            bottom = float(code_word[3])
-            lower = [y for y, left, right in horizontal
-                     if abs(y - bottom) < 0.6 and abs(left - cell_left) < 0.7
-                     and abs(right - cell_right) < 0.7]
-            upper = [y for y, left, right in horizontal
-                     if y < center_y and abs(left - cell_left) < 0.7
-                     and abs(right - cell_right) < 0.7]
-            divider_matches = [1 for x, top, end in vertical
-                               if abs(x - divider) < 0.6 and top <= center_y <= end]
-            if len(lower) != 1 or not upper or not divider_matches:
-                raise ValueError(f"T2203 final-credit line {code} has incomplete amount-cell boundaries")
-            top = max(upper)
-            if top >= center_y:
-                raise ValueError(f"T2203 final-credit line {code} upper boundary is invalid")
-            part_label = "Part 3" if language == "en" else "Partie 3"
-            line_label = "line" if language == "en" else "ligne"
-            jurisdiction_label = "Jurisdiction" if language == "en" else "Administration"
-            candidates.append({
-                "field_id": f"T2203:{edition_id}:line_column:{code}.{column}:0:decimal",
-                "identifier_kind": "line_column", "printed_identifier": code,
-                "occurrence": 0, "value_type": "decimal",
-                "description": f"{part_label}, {line_label} {code}: {descriptions}. "
-                    f"{jurisdiction_label}: {localized_jurisdictions[jurisdiction_code]} ({jurisdiction_code}).",
-                "page_index": 4, "bbox": [max(cell_left, float(equals[0][2]) + 0.5),
-                                            top + 0.5, cell_right - 0.5, bottom - 0.5],
-                "label_bbox": [float(code_word[0]) - 1, float(code_word[1]) - 1,
-                               float(code_word[2]) + 1, float(code_word[3]) + 1],
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": "t2203-part3-final-credit-total-v1",
-                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                "evidence": {"row_code_bbox": list(code_word[:4]),
-                             "formula_text": marker, "jurisdiction_code": jurisdiction_code,
-                             "equals_bbox": list(equals[0][:4]), "top_rule_y": top,
-                             "bottom_rule_y": bottom, "decimal_divider_x": divider},
-            })
-        return candidates
+    from .pdf_geometry import read_pdf_geometry
+
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(4,))
+    if not pages:
+        raise ValueError("T2203 Part 3 page is missing")
+    page = pages[0]
+    page_text = " ".join(page.text.split())
+    marker = ("Total non-refundable tax credits Line B plus line C" if language == "en"
+              else "Total des crédits non remboursables Ligne B plus ligne C")
+    marker_tokens = set(re.findall(r"[^\W_]+", marker.casefold()))
+    page_tokens = set(re.findall(r"[^\W_]+", page_text.casefold()))
+    if not marker_tokens <= page_tokens:
+        raise ValueError("T2203 Part 3 final-credit instruction does not match the selected language")
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right, word.bbox.bottom, word.text)
+             for word in page.of_kind("word")]
+    horizontal, vertical = page.axis_aligned_segments()
+    descriptions = (
+        "Total non-refundable tax credits; line B plus line C" if language == "en"
+        else "Total des crédits d'impôt non remboursables; ligne B plus ligne C"
+    )
+    localized_jurisdictions = {
+        "NL": "Newfoundland and Labrador" if language == "en" else "Terre-Neuve-et-Labrador",
+        "PE": "Prince Edward Island" if language == "en" else "Île-du-Prince-Édouard",
+        "NS": "Nova Scotia" if language == "en" else "Nouvelle-Écosse",
+    }
+    candidates = []
+    for column, (code, col_left, col_right, divider, jurisdiction_code) in enumerate(codes, 1):
+        matches = [word for word in words if word[4] == code and col_left <= word[0] < col_right]
+        if len(matches) != 1:
+            raise ValueError(f"T2203 final-credit line {code} is not unique")
+        code_word = matches[0]
+        center_y = (float(code_word[1]) + float(code_word[3])) / 2
+        equals = [word for word in words if word[4] == "="
+                  and abs((word[0] + word[2]) / 2 - (col_left + 33.0)) < 3
+                  and word[1] <= center_y <= word[3]]
+        if len(equals) != 1:
+            raise ValueError(f"T2203 final-credit line {code} equals marker is not unique")
+        cell_left, cell_right = col_left + 38.75, col_right
+        boundaries = sorted({round(y, 2) for y, left, right in horizontal
+                                 if abs(left - cell_left) < 0.7 and abs(right - cell_right) < 0.7})
+        lower = [y for y in boundaries if y > center_y]
+        upper = [y for y in boundaries if y < center_y]
+        divider_matches = [1 for x, top, end in vertical
+                           if abs(x - divider) < 0.6 and top <= center_y <= end]
+        if not lower or not upper or not divider_matches:
+            raise ValueError(f"T2203 final-credit line {code} has incomplete amount-cell boundaries")
+        bottom, top = min(lower), max(upper)
+        if top >= center_y:
+            raise ValueError(f"T2203 final-credit line {code} upper boundary is invalid")
+        part_label = "Part 3" if language == "en" else "Partie 3"
+        line_label = "line" if language == "en" else "ligne"
+        jurisdiction_label = "Jurisdiction" if language == "en" else "Administration"
+        candidates.append({
+            "field_id": f"T2203:{edition_id}:line_column:{code}.{column}:0:decimal",
+            "identifier_kind": "line_column", "printed_identifier": code,
+            "occurrence": 0, "value_type": "decimal",
+            "description": f"{part_label}, {line_label} {code}: {descriptions}. "
+                f"{jurisdiction_label}: {localized_jurisdictions[jurisdiction_code]} ({jurisdiction_code}).",
+            "page_index": 4, "bbox": [max(cell_left, float(equals[0][2]) + 0.5),
+                                        top + 0.5, cell_right - 0.5, bottom - 0.5],
+            "label_bbox": [float(code_word[0]) - 1, float(code_word[1]) - 1,
+                           float(code_word[2]) + 1, float(code_word[3]) + 1],
+            "coordinate_space": page.coordinate_space,
+            "extraction_method": "t2203-part3-final-credit-total-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+            "evidence": {"row_code_bbox": list(code_word[:4]),
+                         "formula_text": marker, "jurisdiction_code": jurisdiction_code,
+                         "equals_bbox": list(equals[0][:4]), "top_rule_y": top,
+                         "bottom_rule_y": bottom, "decimal_divider_x": divider},
+        })
+    return candidates
 
 
 def extract_t2203_lettered_credit_fields(

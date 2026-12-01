@@ -1,0 +1,24 @@
+{
+  "experiment": "[P6] Can the three T2203 final-credit total extractors use intrinsic PDF geometry with unchanged writable boxes and fill behavior?",
+  "date": "2026-12-01",
+  "hypothesis": "The three line-D totals can be mapped from PageGeometry text and vector rules while preserving bilingual field identity, writable regions, and fill/readback behavior.",
+  "method": {
+    "backend_parity": "Compared English and French candidates from PDFPlumber and PDFium PageGeometry.",
+    "end_to_end": "Ran the existing bilingual final-credit totals ingest, fill, and visible readback checks with PdfiumBackend temporarily selected as the default geometry reader."
+  },
+  "result": {
+    "language_cases": 2,
+    "fields_per_language": 3,
+    "field_ids_descriptions_and_writable_bboxes": "exact match",
+    "pdfium_end_to_end_tests_passed": 2,
+    "pdfium_end_to_end_tests_failed": 0,
+    "backend_parity_tests": "1 passed"
+  },
+  "decision": "Use PageGeometry for the final-credit totals. Reading the source marker as a token set and deriving cell bounds from horizontal rules preserves the same geometry across both backends.",
+  "tradeoff": "No measured writable-box change in this bilingual sample.",
+  "scope_limits": [
+    "This migration covers the three T2203 Part 3 final-credit totals on page 5.",
+    "Nine production PyMuPDF open calls remain in static_layout.py; PyMuPDF is still a declared dependency.",
+    "This result does not establish repository-wide Apache-2.0 compliance."
+  ]
+}
