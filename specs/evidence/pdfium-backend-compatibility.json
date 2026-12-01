@@ -1,0 +1,26 @@
+{
+  "experiment": "[P6] Can PDFium replace pdfplumber as the geometry backend without changing migrated T2203 field maps?",
+  "date": "2026-12-01",
+  "measurement": {
+    "migrated_pages": [
+      "T2203 NT(S2)MJ page 95",
+      "T2203 NB(S2)MJ page 41",
+      "T2203 MB(S2)MJ page 60",
+      "T2203 MB428MJ page 62",
+      "T2203 MB428MJ page 63",
+      "T2203 MB(S11)MJ page 61",
+      "T2203 NB(S11)MJ page 42"
+    ],
+    "bilingual_candidate_cases": 14,
+    "candidate_ids_equal": "14/14",
+    "writable_boxes_equal": "14/14",
+    "maximum_label_bbox_drift_points": 2.07,
+    "scoped_end_to_end_fill_readback_cases": "4/4 passed on pages 61 and 94",
+    "global_backend_switch_ingest_cases": "4 failed before target-page fill, in the unconverted ON428MJ page 48 line 62 geometry extractor",
+    "pdf_geometry_test_suite": "5 passed"
+  },
+  "method": "Corrected PDFium's word grouping to ignore zero-area CR/LF glyphs whose x positions split visible words. Compared each migrated T2203 candidate extractor using pdfplumber and PDFium on English and French. Then ran existing ingest/fill/readback cases with PDFium scoped to the target pages, and attempted the same with a global PDFium reader override.",
+  "result": "PDFium returns identical IDs and writable boxes for all 14 language/page combinations. Label boxes differ by at most 2.07 points. Scoped page 61 and 94 fill/readback passes 4/4. A global override is not viable yet: ingest fails earlier in an unconverted page 48 extractor, so additional migrations/normalization are required before project-wide selection.",
+  "decision": "Keep pdfplumber as the default geometry backend for now. Retain PDFium as a tested alternative and as the rendering/OCR backend; do not switch globally until the remaining extractors pass the full ingest matrix.",
+  "scope_limit": "This covers seven migrated pages of T2203 and two scoped fill/readback pages only. It does not prove project-wide backend interchangeability or complete the Apache-2.0 dependency audit."
+}

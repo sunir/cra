@@ -3,6 +3,16 @@ from pathlib import Path
 from reportlab.pdfgen import canvas
 
 from cra_forms.pdf_geometry import PdfPlumberBackend, PdfiumBackend, Rect, read_pdf_geometry
+from cra_forms import pdf_geometry
+from cra_forms.static_layout import (
+    extract_t2203_mb428mj_page62_candidates,
+    extract_t2203_mb428mj_page63_candidates,
+    extract_t2203_mbs11mj_page61_candidates,
+    extract_t2203_mbs2mj_page60_candidates,
+    extract_t2203_nbs11mj_page42_candidates,
+    extract_t2203_nbs2mj_page41_candidates,
+    extract_t2203_nts2mj_page95_candidates,
+)
 from cra_forms.static_layout_pdfplumber import extract_t2203_part1_candidates
 
 
@@ -65,6 +75,45 @@ def test_pdfium_adapter_maps_same_page_contract():
     assert len(page.of_kind("curve")) == 2
     assert all(curve.values()["path"] for curve in page.of_kind("curve"))
     assert page.of_kind("glyph")[0].bbox.top < 50
+
+
+def test_pdfium_preserves_recent_t2203_field_maps(monkeypatch):
+    """PDFium and pdfplumber should agree on IDs and writable boxes for migrated pages."""
+    data_dir = Path(__file__).parents[1] / "data/sources/t1-t2203"
+    extractors = (
+        extract_t2203_nts2mj_page95_candidates,
+        extract_t2203_nbs2mj_page41_candidates,
+        extract_t2203_mbs2mj_page60_candidates,
+        extract_t2203_mb428mj_page62_candidates,
+        extract_t2203_mb428mj_page63_candidates,
+        extract_t2203_mbs11mj_page61_candidates,
+        extract_t2203_nbs11mj_page42_candidates,
+    )
+    previous_reader = pdf_geometry.read_pdf_geometry
+    pdfium_backend = PdfiumBackend()
+    for language, filename in (("en", "t2203-25e.pdf"), ("fr", "t2203-25f.pdf")):
+        pdf_bytes = (data_dir / filename).read_bytes()
+        for extractor in extractors:
+            baseline = extractor(pdf_bytes, "T2203-2025-printed", language)
+            with monkeypatch.context() as patcher:
+                patcher.setattr(
+                    pdf_geometry,
+                    "read_pdf_geometry",
+                    lambda data, backend=None, *, page_indices=None: previous_reader(
+                        data, backend=backend or pdfium_backend, page_indices=page_indices,
+                    ),
+                )
+                alternate = extractor(pdf_bytes, "T2203-2025-printed", language)
+            assert [field["field_id"] for field in alternate] == [
+                field["field_id"] for field in baseline
+            ]
+            assert [field["bbox"] for field in alternate] == [
+                field["bbox"] for field in baseline
+            ]
+            for expected, actual in zip(baseline, alternate, strict=True):
+                assert max(abs(a - b) for a, b in zip(
+                    expected["label_bbox"], actual["label_bbox"], strict=True,
+                )) <= 2.1
 
 
 def test_t2203_part1_pdfium_matches_pdfplumber_intrinsic_model():

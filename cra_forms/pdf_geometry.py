@@ -141,7 +141,11 @@ def _primitive_metadata(obj: dict[str, Any], excluded: set[str]) -> tuple[tuple[
 def _group_glyph_words(glyphs: list[PageObject], *, x_tolerance: float = 1.5, y_tolerance: float = 5.0) -> list[PageObject]:
     """Build positioned words from glyph boxes using the model's stable policy."""
     lines: list[list[PageObject]] = []
-    for glyph in sorted(glyphs, key=lambda item: (item.bbox.top, item.bbox.left, item.source_order)):
+    # PDFium reports CR/LF as zero-area glyphs at the end of the preceding
+    # text run. Their x positions can sort between visible characters and
+    # incorrectly split a single word (for example, the printed marker "11").
+    word_glyphs = [glyph for glyph in glyphs if glyph.text not in {"\r", "\n"}]
+    for glyph in sorted(word_glyphs, key=lambda item: (item.bbox.top, item.bbox.left, item.source_order)):
         if not glyph.text:
             continue
         line = next((candidate for candidate in lines
