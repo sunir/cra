@@ -1,0 +1,38 @@
+{
+  "hypothesis": "A small immutable page-geometry contract can isolate form extraction code from PDF library page objects while retaining text glyphs and vector primitives.",
+  "result": "The pdfplumber adapter produced the contract for both 106-page bilingual T2203 PDFs, retaining all glyph and vector records reported by pdfplumber. This validates adapter coverage and data shape, not cross-backend parity or existing-extractor migration.",
+  "backend": {
+    "name": "pdfplumber",
+    "version": "0.11.11"
+  },
+  "coordinate_space": "page_top_left_points",
+  "documents": [
+    {
+      "path": "data/sources/t1-t2203/t2203-25e.pdf",
+      "pages": 106,
+      "glyphs": 236056,
+      "lines": 11999,
+      "rectangles": 779,
+      "curves": 0
+    },
+    {
+      "path": "data/sources/t1-t2203/t2203-25f.pdf",
+      "pages": 106,
+      "glyphs": 283439,
+      "lines": 11886,
+      "rectangles": 830,
+      "curves": 0
+    }
+  ],
+  "focused_tests": {
+    "command": "uv run pytest -q tests/test_pdf_geometry.py",
+    "passed": 2,
+    "failed": 0
+  },
+  "scope_limits": [
+    "No second backend has been adapted to the page model yet.",
+    "No comparison was made against existing PyMuPDF extractor outputs in this experiment.",
+    "The model does not yet include AcroForm widgets, OCR tokens, rendered pixels, or writing operations.",
+    "pdfplumber does not expose reliable cross-type content-stream ordering; source order is retained within each object kind."
+  ]
+}
