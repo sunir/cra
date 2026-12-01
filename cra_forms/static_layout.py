@@ -6056,141 +6056,132 @@ def extract_t2203_on428_page48_candidates(
     """Map ON428MJ's foreign-tax, LIFT, donation, health-premium, and total cells."""
     if language not in {"en", "fr"}:
         raise ValueError("T2203 ON428MJ page-48 extraction requires an official language")
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as doc:
-        if len(doc) <= 47:
-            raise ValueError("T2203 ON428MJ page 48 is missing")
-        page = doc[47]
-        words = page.get_text("words")
-        text = " ".join(page.get_text("text").split())
-        heading = ("Ontario foreign tax credit" if language == "en"
-                   else "Crédit de l'Ontario pour impôt étranger")
-        if heading not in text or ("Ontario health premium" if language == "en"
-                                   else "Contribution-santé de l'Ontario") not in text:
-            raise ValueError("T2203 ON428MJ page-48 localized content does not match")
-        horizontals: list[tuple[float, float, float]] = []
-        verticals: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "re":
-                    rect = item[1]
-                    horizontals.extend(((float(rect.y0), float(rect.x0), float(rect.x1)),
-                                        (float(rect.y1), float(rect.x0), float(rect.x1))))
-                    verticals.extend(((float(rect.x0), float(rect.y0), float(rect.y1)),
-                                      (float(rect.x1), float(rect.y0), float(rect.y1))))
-                elif item[0] == "l":
-                    a, b = item[1], item[2]
-                    if abs(a.y - b.y) < .1:
-                        horizontals.append((float(a.y), *sorted((float(a.x), float(b.x)))))
-                    elif abs(a.x - b.x) < .1:
-                        verticals.append((float(a.x), *sorted((float(a.y), float(b.y)))))
-        en = language == "en"
-        descriptions = ({
-            "59": "Amount from line 58 of the previous page",
-            "60": "Ontario foreign tax credit (complete Form T2036)",
-            "61": 'Line 59 minus line 60 (if negative, enter "0")',
-            "62": "Low-income individuals and families tax (LIFT) credit (complete Schedule ON428–A MJ)",
-            "63": "Percentage from line 12",
-            "64": "Line 62 multiplied by the percentage from line 63",
-            "65": 'Line 61 minus line 64 (if negative, enter "0")',
-            "66donations": "Enter the amount of qualifying donations that have also been claimed as a charitable donation.",
-            "66": "Community food program donation tax credit for farmers",
-            "67": 'Line 65 minus line 66 (if negative, enter "0")',
-            "68": "Ontario health premium (use Worksheet ON428MJ)",
-            "69": "Line 67 plus line 68",
-        } if en else {
-            "59": "Montant de la ligne 58 de la page précédente",
-            "60": "Crédit de l'Ontario pour impôt étranger (remplissez le formulaire T2036)",
-            "61": 'Ligne 59 moins ligne 60 (si négatif, inscrivez « 0 »)',
-            "62": "Crédit d'impôt pour les personnes et les familles à faible revenu (CIPFR) (remplissez l'annexe ON428–A MJ)",
-            "63": "Pourcentage de la ligne 12",
-            "64": "Ligne 62 multipliée par le pourcentage de la ligne 63",
-            "65": 'Ligne 61 moins ligne 64 si négatif, inscrivez « 0 »',
-            "66donations": "Inscrivez le montant des dons admissibles qui ont aussi été demandés comme dons de bienfaisance.",
-            "66": "Crédit d'impôt aux agriculteurs pour dons à un programme alimentaire communautaire",
-            "67": 'Ligne 65 moins ligne 66 (si négatif, inscrivez « 0 »)',
-            "68": "Contribution-santé de l'Ontario (utilisez la feuille de travail ON428MJ)",
-            "69": "Ligne 67 plus ligne 68",
+    from .pdf_geometry import read_pdf_geometry
+
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(47,))
+    if not pages:
+        raise ValueError("T2203 ON428MJ page 48 is missing")
+    page = pages[0]
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right,
+              word.bbox.bottom, word.text) for word in page.of_kind("word")]
+    text = " ".join(page.text.split())
+    heading = ("Ontario foreign tax credit" if language == "en"
+               else "Crédit de l'Ontario pour impôt étranger")
+    health_heading = ("Ontario health premium" if language == "en"
+                      else "Contribution-santé de l'Ontario")
+    text_tokens = set(re.findall(r"[^\W_]+", text.casefold()))
+    if any(not set(re.findall(r"[^\W_]+", phrase.casefold())) <= text_tokens
+           for phrase in (heading, health_heading)):
+        raise ValueError("T2203 ON428MJ page-48 localized content does not match")
+    horizontals, verticals = page.axis_aligned_segments()
+    en = language == "en"
+    descriptions = ({
+        "59": "Amount from line 58 of the previous page",
+        "60": "Ontario foreign tax credit (complete Form T2036)",
+        "61": 'Line 59 minus line 60 (if negative, enter "0")',
+        "62": "Low-income individuals and families tax (LIFT) credit (complete Schedule ON428–A MJ)",
+        "63": "Percentage from line 12",
+        "64": "Line 62 multiplied by the percentage from line 63",
+        "65": 'Line 61 minus line 64 (if negative, enter "0")',
+        "66donations": "Enter the amount of qualifying donations that have also been claimed as a charitable donation.",
+        "66": "Community food program donation tax credit for farmers",
+        "67": 'Line 65 minus line 66 (if negative, enter "0")',
+        "68": "Ontario health premium (use Worksheet ON428MJ)",
+        "69": "Line 67 plus line 68",
+    } if en else {
+        "59": "Montant de la ligne 58 de la page précédente",
+        "60": "Crédit de l'Ontario pour impôt étranger (remplissez le formulaire T2036)",
+        "61": 'Ligne 59 moins ligne 60 (si négatif, inscrivez « 0 »)',
+        "62": "Crédit d'impôt pour les personnes et les familles à faible revenu (CIPFR) (remplissez l'annexe ON428–A MJ)",
+        "63": "Pourcentage de la ligne 12",
+        "64": "Ligne 62 multipliée par le pourcentage de la ligne 63",
+        "65": 'Ligne 61 moins ligne 64 si négatif, inscrivez « 0 »',
+        "66donations": "Inscrivez le montant des dons admissibles qui ont aussi été demandés comme dons de bienfaisance.",
+        "66": "Crédit d'impôt aux agriculteurs pour dons à un programme alimentaire communautaire",
+        "67": 'Ligne 65 moins ligne 66 (si négatif, inscrivez « 0 »)',
+        "68": "Contribution-santé de l'Ontario (utilisez la feuille de travail ON428MJ)",
+        "69": "Ligne 67 plus ligne 68",
+    })
+    # printed line, x0/x1/divider, row top/bottom, marker x/y, and operator gutter
+    specs = [
+        ("59", 488.8, 570.5, 552., 39., 51., 576., 42., False),
+        ("60", 488.8, 570.5, 552., 90., 102., 576., 93., True),
+        ("61", 488.8, 570.5, 552., 102., 114., 576., 105., True),
+        ("62", 380.8, 462.5, 444., 126., 138., 468., 129., False),
+        ("63", 380.8, 450.3, None, 138., 150., 468., 141., True),
+        ("64", 488.8, 570.5, 552., 150., 162., 576., 153., True),
+        ("65", 488.8, 570.5, 552., 162., 174., 576., 165., True),
+        ("66", 488.8, 570.5, 552., 198., 210., 576., 201., True),
+        ("67", 488.8, 570.5, 552., 210., 222., 576., 213., True),
+        ("68", 488.8, 570.5, 552., 222., 234., 576., 225., True),
+        ("69", 488.8, 570.5, 552., 234., 258., 576., 249., True),
+    ]
+    out: list[dict[str, Any]] = []
+
+    def add_field(field_id: str, identifier_kind: str, printed_identifier: str,
+                  occurrence: int, description_key: str, x0: float, x1: float,
+                  divider: float | None, top: float, bottom: float,
+                  marker: tuple[float, float] | None, operator_gutter: bool,
+                  value_type: str = "decimal") -> None:
+        markers = ([word for word in words if word[4] == printed_identifier
+                    and marker is not None and abs(word[0] - marker[0]) < .8
+                    and abs(word[1] - marker[1]) < .8])
+        covered = x0
+        for left, right in sorted((left, right) for y, left, right in horizontals
+                                  if abs(y - bottom) < .2 and right >= x0 - .7
+                                  and left <= x1 + .7):
+            if left > covered + .8:
+                break
+            covered = max(covered, right)
+        divider_found = (divider is None or any(
+            abs(x - divider) < .2 and y0 - .2 <= top and y1 + 1.2 >= bottom
+            for x, y0, y1 in verticals))
+        percent_found = (value_type != "percentage" or any(
+            word[4] == "%" and abs(word[1] - (top + 1.8)) < 1.5
+            and x1 < word[0] < x1 + 15 for word in words))
+        if ((marker is not None and len(markers) != 1) or covered < x1 - .7
+                or not divider_found or not percent_found):
+            raise ValueError(f"T2203 ON428MJ page-48 line {printed_identifier} cell geometry is missing")
+        out.append({
+            "field_id": field_id, "identifier_kind": identifier_kind,
+            "printed_identifier": printed_identifier, "section_id": "ON428MJ-ontario-tax",
+            "occurrence": occurrence, "value_type": value_type,
+            "description": f"ON428MJ {printed_identifier}: {descriptions[description_key]}",
+            "page_index": 47, "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
+            "label_bbox": (list(map(float, markers[0][:4])) if markers else [
+                356.1 if en else 296.1, 200., 378.9 if en else 318.9, 210.]),
+            "coordinate_space": page.coordinate_space,
+            "extraction_method": "t2203-on428mj-page48-tax-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+            "evidence": {"form_section": "ON428MJ Ontario tax", "printed_line": printed_identifier,
+                         "cell_rule_y": bottom, "cell_x": [x0, x1],
+                         "decimal_divider_x": divider,
+                         "operator_gutter_excluded": operator_gutter},
         })
-        # printed line, x0/x1/divider, row top/bottom, marker x/y, and operator gutter
-        specs = [
-            ("59", 488.8, 570.5, 552., 39., 51., 576., 42., False),
-            ("60", 488.8, 570.5, 552., 90., 102., 576., 93., True),
-            ("61", 488.8, 570.5, 552., 102., 114., 576., 105., True),
-            ("62", 380.8, 462.5, 444., 126., 138., 468., 129., False),
-            ("63", 380.8, 450.3, None, 138., 150., 468., 141., True),
-            ("64", 488.8, 570.5, 552., 150., 162., 576., 153., True),
-            ("65", 488.8, 570.5, 552., 162., 174., 576., 165., True),
-            ("66", 488.8, 570.5, 552., 198., 210., 576., 201., True),
-            ("67", 488.8, 570.5, 552., 210., 222., 576., 213., True),
-            ("68", 488.8, 570.5, 552., 222., 234., 576., 225., True),
-            ("69", 488.8, 570.5, 552., 234., 258., 576., 249., True),
-        ]
-        out: list[dict[str, Any]] = []
 
-        def add_field(field_id: str, identifier_kind: str, printed_identifier: str,
-                      occurrence: int, description_key: str, x0: float, x1: float,
-                      divider: float | None, top: float, bottom: float,
-                      marker: tuple[float, float] | None, operator_gutter: bool,
-                      value_type: str = "decimal") -> None:
-            markers = ([word for word in words if word[4] == printed_identifier
-                        and marker is not None and abs(word[0] - marker[0]) < .8
-                        and abs(word[1] - marker[1]) < .8])
-            covered = x0
-            for left, right in sorted((left, right) for y, left, right in horizontals
-                                      if abs(y - bottom) < .2 and right >= x0 - .7
-                                      and left <= x1 + .7):
-                if left > covered + .8:
-                    break
-                covered = max(covered, right)
-            divider_found = (divider is None or any(
-                abs(x - divider) < .2 and y0 - .2 <= top and y1 + 1.2 >= bottom
-                for x, y0, y1 in verticals))
-            percent_found = (value_type != "percentage" or any(
-                word[4] == "%" and abs(word[1] - (top + 1.8)) < 1.5
-                and x1 < word[0] < x1 + 15 for word in words))
-            if ((marker is not None and len(markers) != 1) or covered < x1 - .7
-                    or not divider_found or not percent_found):
-                raise ValueError(f"T2203 ON428MJ page-48 line {printed_identifier} cell geometry is missing")
-            out.append({
-                "field_id": field_id, "identifier_kind": identifier_kind,
-                "printed_identifier": printed_identifier, "section_id": "ON428MJ-ontario-tax",
-                "occurrence": occurrence, "value_type": value_type,
-                "description": f"ON428MJ {printed_identifier}: {descriptions[description_key]}",
-                "page_index": 47, "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
-                "label_bbox": (list(map(float, markers[0][:4])) if markers else [
-                    356.1 if en else 296.1, 200., 378.9 if en else 318.9, 210.]),
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": "t2203-on428mj-page48-tax-v1",
-                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                "evidence": {"form_section": "ON428MJ Ontario tax", "printed_line": printed_identifier,
-                             "cell_rule_y": bottom, "cell_x": [x0, x1],
-                             "decimal_divider_x": divider,
-                             "operator_gutter_excluded": operator_gutter},
-            })
-
-        for line, x0, x1, divider, top, bottom, marker_x, marker_y, gutter in specs:
-            x0 += 12. if gutter else 0.
-            value_type = "percentage" if line == "63" else "decimal"
-            add_field(f"T2203:{edition_id}:on428mj:page48:line:{line}:0:{value_type}",
-                      "line", line, 0, line, x0, x1, divider, top, bottom,
-                      (marker_x, marker_y), gutter, value_type)
-        donation_top, donation_bottom = 198., 210.
-        donation_x0, donation_x1, donation_divider = ((329.8, 411.5, 393.) if en
-                                                       else (320.8, 402.5, 384.))
-        donation_caption = descriptions["66donations"]
-        if donation_caption not in text:
-            raise ValueError("T2203 ON428MJ page-48 donation instruction is missing")
-        donation_code = [word for word in words if word[4] == "62150"
-                         and abs(word[1] - (200. if en else 200.)) < 20]
-        if len(donation_code) != 1:
-            raise ValueError("T2203 ON428MJ page-48 donation worksheet code is not unique")
-        add_field(f"T2203:{edition_id}:on428mj:page48:worksheet:62150-donations:0:decimal",
-                  "worksheet_step", "62150", 0, "66donations",
-                  donation_x0, donation_x1, donation_divider, donation_top, donation_bottom,
-                  None, False)
-        # The credit result has its own line-66 box; preserve the donation base separately.
-        out[-1]["label_bbox"] = list(map(float, donation_code[0][:4]))
-        return out
+    for line, x0, x1, divider, top, bottom, marker_x, marker_y, gutter in specs:
+        x0 += 12. if gutter else 0.
+        value_type = "percentage" if line == "63" else "decimal"
+        add_field(f"T2203:{edition_id}:on428mj:page48:line:{line}:0:{value_type}",
+                  "line", line, 0, line, x0, x1, divider, top, bottom,
+                  (marker_x, marker_y), gutter, value_type)
+    donation_top, donation_bottom = 198., 210.
+    donation_x0, donation_x1, donation_divider = ((329.8, 411.5, 393.) if en
+                                                   else (320.8, 402.5, 384.))
+    donation_caption = descriptions["66donations"]
+    if not set(re.findall(r"[^\W_]+", donation_caption.casefold())) <= text_tokens:
+        raise ValueError("T2203 ON428MJ page-48 donation instruction is missing")
+    donation_code = [word for word in words if word[4] == "62150"
+                     and abs(word[1] - (200. if en else 200.)) < 20]
+    if len(donation_code) != 1:
+        raise ValueError("T2203 ON428MJ page-48 donation worksheet code is not unique")
+    add_field(f"T2203:{edition_id}:on428mj:page48:worksheet:62150-donations:0:decimal",
+              "worksheet_step", "62150", 0, "66donations",
+              donation_x0, donation_x1, donation_divider, donation_top, donation_bottom,
+              None, False)
+    # The credit result has its own line-66 box; preserve the donation base separately.
+    out[-1]["label_bbox"] = list(map(float, donation_code[0][:4]))
+    return out
 
 
 def extract_t2203_on428_page48_rules(
