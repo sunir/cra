@@ -1817,6 +1817,7 @@ def test_t2203_on428_a_mj_page49_lift_cells_rules_and_fill_readback(tmp_path, la
     assert {field["printed_identifier"] for field in fields} == expected_lines
     assert not ({"4", "16", "18"} & {field["printed_identifier"] for field in fields})
     assert all(field["page_index"] == 48 and field["value_type"] == "decimal"
+               and field["coordinate_space"] == "page_top_left_points"
                and field["decimal_divider_x"] is not None for field in fields)
     assert all(rule["source_page_index"] == 48 and rule["logic_status"] == "written_only"
                and rule["rule_text"] in source for rule in rules)

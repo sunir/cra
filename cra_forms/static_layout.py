@@ -6263,103 +6263,92 @@ def extract_t2203_on428_a_mj_page49_candidates(
     if language not in {"en", "fr"}:
         raise ValueError("T2203 ON428-A MJ page-49 extraction requires an official language")
     en = language == "en"
-    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as doc:
-        if len(doc) <= 48:
-            raise ValueError("T2203 ON428-A MJ page 49 is missing")
-        page = doc[48]
-        text = " ".join(page.get_text("text").split())
-        title = ("Low-income Individuals and Families Tax (LIFT) Credit" if en else
-                 "Crédit d'impôt pour les personnes et les familles à faible revenu (CIPFR)")
-        if title not in text:
-            raise ValueError("T2203 ON428-A MJ page-49 localized title does not match")
-        words = page.get_text("words")
-        horizontals: list[tuple[float, float, float]] = []
-        verticals: list[tuple[float, float, float]] = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "re":
-                    rect = item[1]
-                    horizontals.extend(((float(rect.y0), float(rect.x0), float(rect.x1)),
-                                        (float(rect.y1), float(rect.x0), float(rect.x1))))
-                    verticals.extend(((float(rect.x0), float(rect.y0), float(rect.y1)),
-                                      (float(rect.x1), float(rect.y0), float(rect.y1))))
-                elif item[0] == "l":
-                    a, b = item[1], item[2]
-                    if abs(a.y - b.y) < .1:
-                        horizontals.append((float(a.y), *sorted((float(a.x), float(b.x)))))
-                    elif abs(a.x - b.x) < .1:
-                        verticals.append((float(a.x), *sorted((float(a.y), float(b.y)))))
-        specs = [
-            ("1",488.8,570.3,552.,135.,147.,576.,138.,False),
-            ("2",488.8,570.3,552.,147.,159.,576.,150.,True),
-            ("3",488.8,570.3,552.,159.,171.,576.,162.,True),
-            ("5",488.8,570.3,552.,183.,195.,576.,186.,True),
-            ("6",290.8,372.3,354.,231.,255.,378.,246.,False),
-            ("7",290.8,372.3,354.,255.,267.,378.,258.,True),
-            ("8",290.8,372.3,354.,279.,291.,378.,282.,True),
-            ("9",389.8,471.3,453.,291.,303.,477.,294.,False),
-            ("10",290.8,372.3,354.,312.,324.,378.,315.,False),
-            ("11",290.8,372.3,354.,336.,348.,378.,339.,True),
-            ("12",401.8,471.3,453.,348.,360.,477.,351.,True),
-            ("13",401.8,471.3,453.,360.,384.,477.,375.,True),
-            ("14",488.8,570.3,552.,477.,489.,576.,480.,False),
-            ("15",389.8,471.3,453.,489.,501.,477.,492.,False),
-            ("17",389.8,471.3,453.,513.,525.,477.,516.,True),
-            ("19",401.8,471.3,453.,537.,549.,576.,540.,True),
-            ("20",488.8,570.3,552.,549.,573.,576.,564.,True),
-        ]
-        shifts = ({line: 0 for line,*_ in specs} if en else {
-            "1":6,"2":6,"3":6,"5":6,"6":15,"7":15,"8":24,"9":24,
-            "10":24,"11":24,"12":24,"13":24,"14":30,"15":30,"17":30,
-            "19":30,"20":30})
-        descriptions = ({
-            "1":"Amount from line 10100 of your return", "2":"Amount from line 10400 of your return",
-            "3":"Line 1 plus line 2", "5":"Line 3 multiplied by the percentage from line 4 (maximum $875)",
-            "6":"Net income from line 23600 of your return (or the amount you would have entered if the instructions on line 23600 said \"if negative, show in brackets\")",
-            "7":"Amount from line 21300 of your return",
-            "8":"Amount of registered disability savings plan (RDSP) income repayment included on line 23200 of your return",
-            "9":"Add lines 6 to 8.", "10":"Amount from line 11700 of your return",
-            "11":"Amount of RDSP income included on line 12500 of your return", "12":"Line 10 plus line 11",
-            "13":'Your adjusted net income: Line 9 minus line 12 (if negative, enter "0")',
-            "14":"Amount from line 5 above (maximum $875)", "15":"Amount from line 13 above",
-            "17":'Line 15 minus line 16 (if negative, enter "0")',
-            "19":"Line 17 multiplied by the percentage from line 18",
-            "20":'Line 14 minus line 19 (if negative, enter "0"). Enter this amount on line 62140 of Form ON428MJ in Part 4 of your Form T2203.',
-        } if en else {
-            "1":"Montant de la ligne 10100 de votre déclaration", "2":"Montant de la ligne 10400 de votre déclaration",
-            "3":"Ligne 1 plus ligne 2", "5":"Ligne 3 multipliée par le pourcentage de la ligne 4 (maximum 875 $)",
-            "6":"Revenu net de la ligne 23600 de votre déclaration (ou le montant que vous auriez inscrit si les instructions à la ligne 23600 avaient été « si négatif, indiquez le montant entre parenthèses »)",
-            "7":"Montant de la ligne 21300 de votre déclaration",
-            "8":"Montant du remboursement d'un régime enregistré d'épargne-invalidité (REEI) inclus à la ligne 23200 de votre déclaration",
-            "9":"Additionnez les lignes 6 à 8.", "10":"Montant de la ligne 11700 de votre déclaration",
-            "11":"Montant du revenu d'un REEI inclus à la ligne 12500 de votre déclaration", "12":"Ligne 10 plus ligne 11",
-            "13":'Votre revenu net rajusté : Ligne 9 moins ligne 12 (si négatif, inscrivez « 0 »)',
-            "14":"Montant de la ligne 5 ci-dessus (maximum 875 $)", "15":"Montant de la ligne 13 ci-dessus",
-            "17":'Ligne 15 moins ligne 16 (si négatif, inscrivez « 0 »)',
-            "19":"Ligne 17 multipliée par le pourcentage de la ligne 18",
-            "20":'Ligne 14 moins ligne 19 (si négatif, inscrivez « 0 »). Inscrivez ce montant à la ligne 62140 du formulaire ON428MJ de la partie 4 de votre formulaire T2203.',
-        })
-        out=[]
-        for line,bx0,x1,divider,base_top,base_bottom,mx,my,gutter in specs:
-            shift=shifts[line]; x0=bx0+(12. if gutter else 0.); top=base_top+shift; bottom=base_bottom+shift
-            markers=[w for w in words if w[4]==line and abs(w[0]-mx)<.8 and abs(w[1]-(my+shift))<.8]
-            covered=x0
-            for left,right in sorted((left,right) for y,left,right in horizontals
-                                     if abs(y-bottom)<.2 and right>=x0-.7 and left<=x1+.7):
-                if left>covered+.8: break
-                covered=max(covered,right)
-            if len(markers)!=1 or covered<x1-.7 or not any(
-                    abs(x-divider)<.2 and y0-.2<=top and y1+1.2>=bottom for x,y0,y1 in verticals):
-                raise ValueError(f"T2203 ON428-A MJ page-49 line {line} geometry is missing")
-            out.append({"field_id":f"T2203:{edition_id}:on428-a-mj:page49:line:{line}:0:decimal",
-                "identifier_kind":"line","printed_identifier":line,"section_id":"ON428-A-MJ-LIFT",
-                "occurrence":0,"value_type":"decimal","description":f"ON428-A MJ line {line}: {descriptions[line]}",
-                "page_index":48,"bbox":[x0+.5,top+.5,x1-.5,bottom-.5],"label_bbox":list(map(float,markers[0][:4])),
-                "coordinate_space":"pymupdf_page_top_left_points","extraction_method":"t2203-on428-a-mj-page49-lift-v1",
-                "status":"geometry_candidate_review_required","decimal_divider_x":divider,
-                "evidence":{"form_section":"ON428-A MJ LIFT credit","printed_line":line,"cell_rule_y":bottom,
-                    "cell_x":[x0,x1],"decimal_divider_x":divider,"operator_gutter_excluded":gutter}})
-        return out
+    from .pdf_geometry import read_pdf_geometry
+
+    pages = read_pdf_geometry(pdf_bytes, page_indices=(48,))
+    if not pages:
+        raise ValueError("T2203 ON428-A MJ page 49 is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    title = ("Low-income Individuals and Families Tax (LIFT) Credit" if en else
+             "Crédit d'impôt pour les personnes et les familles à faible revenu (CIPFR)")
+    text_tokens = set(re.findall(r"[^\W_]+", text.casefold()))
+    if not set(re.findall(r"[^\W_]+", title.casefold())) <= text_tokens:
+        raise ValueError("T2203 ON428-A MJ page-49 localized title does not match")
+    words = [(word.bbox.left, word.bbox.top, word.bbox.right,
+              word.bbox.bottom, word.text) for word in page.of_kind("word")]
+    horizontals, verticals = page.axis_aligned_segments()
+    specs = [
+        ("1",488.8,570.3,552.,135.,147.,576.,138.,False),
+        ("2",488.8,570.3,552.,147.,159.,576.,150.,True),
+        ("3",488.8,570.3,552.,159.,171.,576.,162.,True),
+        ("5",488.8,570.3,552.,183.,195.,576.,186.,True),
+        ("6",290.8,372.3,354.,231.,255.,378.,246.,False),
+        ("7",290.8,372.3,354.,255.,267.,378.,258.,True),
+        ("8",290.8,372.3,354.,279.,291.,378.,282.,True),
+        ("9",389.8,471.3,453.,291.,303.,477.,294.,False),
+        ("10",290.8,372.3,354.,312.,324.,378.,315.,False),
+        ("11",290.8,372.3,354.,336.,348.,378.,339.,True),
+        ("12",401.8,471.3,453.,348.,360.,477.,351.,True),
+        ("13",401.8,471.3,453.,360.,384.,477.,375.,True),
+        ("14",488.8,570.3,552.,477.,489.,576.,480.,False),
+        ("15",389.8,471.3,453.,489.,501.,477.,492.,False),
+        ("17",389.8,471.3,453.,513.,525.,477.,516.,True),
+        ("19",401.8,471.3,453.,537.,549.,576.,540.,True),
+        ("20",488.8,570.3,552.,549.,573.,576.,564.,True),
+    ]
+    shifts = ({line: 0 for line,*_ in specs} if en else {
+        "1":6,"2":6,"3":6,"5":6,"6":15,"7":15,"8":24,"9":24,
+        "10":24,"11":24,"12":24,"13":24,"14":30,"15":30,"17":30,
+        "19":30,"20":30})
+    descriptions = ({
+        "1":"Amount from line 10100 of your return", "2":"Amount from line 10400 of your return",
+        "3":"Line 1 plus line 2", "5":"Line 3 multiplied by the percentage from line 4 (maximum $875)",
+        "6":"Net income from line 23600 of your return (or the amount you would have entered if the instructions on line 23600 said \"if negative, show in brackets\")",
+        "7":"Amount from line 21300 of your return",
+        "8":"Amount of registered disability savings plan (RDSP) income repayment included on line 23200 of your return",
+        "9":"Add lines 6 to 8.", "10":"Amount from line 11700 of your return",
+        "11":"Amount of RDSP income included on line 12500 of your return", "12":"Line 10 plus line 11",
+        "13":'Your adjusted net income: Line 9 minus line 12 (if negative, enter "0")',
+        "14":"Amount from line 5 above (maximum $875)", "15":"Amount from line 13 above",
+        "17":'Line 15 minus line 16 (if negative, enter "0")',
+        "19":"Line 17 multiplied by the percentage from line 18",
+        "20":'Line 14 minus line 19 (if negative, enter "0"). Enter this amount on line 62140 of Form ON428MJ in Part 4 of your Form T2203.',
+    } if en else {
+        "1":"Montant de la ligne 10100 de votre déclaration", "2":"Montant de la ligne 10400 de votre déclaration",
+        "3":"Ligne 1 plus ligne 2", "5":"Ligne 3 multipliée par le pourcentage de la ligne 4 (maximum 875 $)",
+        "6":"Revenu net de la ligne 23600 de votre déclaration (ou le montant que vous auriez inscrit si les instructions à la ligne 23600 avaient été « si négatif, indiquez le montant entre parenthèses »)",
+        "7":"Montant de la ligne 21300 de votre déclaration",
+        "8":"Montant du remboursement d'un régime enregistré d'épargne-invalidité (REEI) inclus à la ligne 23200 de votre déclaration",
+        "9":"Additionnez les lignes 6 à 8.", "10":"Montant de la ligne 11700 de votre déclaration",
+        "11":"Montant du revenu d'un REEI inclus à la ligne 12500 de votre déclaration", "12":"Ligne 10 plus ligne 11",
+        "13":'Votre revenu net rajusté : Ligne 9 moins ligne 12 (si négatif, inscrivez « 0 »)',
+        "14":"Montant de la ligne 5 ci-dessus (maximum 875 $)", "15":"Montant de la ligne 13 ci-dessus",
+        "17":'Ligne 15 moins ligne 16 (si négatif, inscrivez « 0 »)',
+        "19":"Ligne 17 multipliée par le pourcentage de la ligne 18",
+        "20":'Ligne 14 moins ligne 19 (si négatif, inscrivez « 0 »). Inscrivez ce montant à la ligne 62140 du formulaire ON428MJ de la partie 4 de votre formulaire T2203.',
+    })
+    out=[]
+    for line,bx0,x1,divider,base_top,base_bottom,mx,my,gutter in specs:
+        shift=shifts[line]; x0=bx0+(12. if gutter else 0.); top=base_top+shift; bottom=base_bottom+shift
+        markers=[w for w in words if w[4]==line and abs(w[0]-mx)<.8 and abs(w[1]-(my+shift))<.8]
+        covered=x0
+        for left,right in sorted((left,right) for y,left,right in horizontals
+                                 if abs(y-bottom)<.2 and right>=x0-.7 and left<=x1+.7):
+            if left>covered+.8: break
+            covered=max(covered,right)
+        if len(markers)!=1 or covered<x1-.7 or not any(
+                abs(x-divider)<.2 and y0-.2<=top and y1+1.2>=bottom for x,y0,y1 in verticals):
+            raise ValueError(f"T2203 ON428-A MJ page-49 line {line} geometry is missing")
+        out.append({"field_id":f"T2203:{edition_id}:on428-a-mj:page49:line:{line}:0:decimal",
+            "identifier_kind":"line","printed_identifier":line,"section_id":"ON428-A-MJ-LIFT",
+            "occurrence":0,"value_type":"decimal","description":f"ON428-A MJ line {line}: {descriptions[line]}",
+            "page_index":48,"bbox":[x0+.5,top+.5,x1-.5,bottom-.5],"label_bbox":list(map(float,markers[0][:4])),
+            "coordinate_space":page.coordinate_space,"extraction_method":"t2203-on428-a-mj-page49-lift-v1",
+            "status":"geometry_candidate_review_required","decimal_divider_x":divider,
+            "evidence":{"form_section":"ON428-A MJ LIFT credit","printed_line":line,"cell_rule_y":bottom,
+                "cell_x":[x0,x1],"decimal_divider_x":divider,"operator_gutter_excluded":gutter}})
+    return out
 
 
 def extract_t2203_on428_a_mj_page49_rules(
