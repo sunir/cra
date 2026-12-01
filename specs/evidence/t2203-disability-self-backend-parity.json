@@ -1,0 +1,21 @@
+{
+  "experiment": "[P6] Disability-for-self worksheet extraction uses intrinsic geometry across supported jurisdictions",
+  "inputs": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "backends": ["pdfplumber", "pdfium"],
+  "coverage": {
+    "jurisdictions": ["NL", "PE", "NS", "NB", "ON", "BC", "NU"],
+    "languages": ["en", "fr"],
+    "layout_variants": 14,
+    "fields_per_layout": 4
+  },
+  "result": {
+    "field_ids_descriptions_types_equal": true,
+    "writable_bbox_max_delta_points": 0,
+    "label_bbox_max_delta_points": 1.863014209,
+    "focused_parity_and_existing_regression_tests": "9 passed"
+  },
+  "tradeoff": "Writable cells are identical. Label glyph boxes vary by at most 1.864 pt."
+}
