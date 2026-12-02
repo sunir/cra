@@ -503,9 +503,12 @@ def extract_t2203_nls2mj_rules(
 
 def extract_t2203_nls11mj_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
-    """Use PDFPlumber for NL(S11)MJ student-amount cells."""
-    return _extract_t2203_nls11mj_pdfplumber(pdf_bytes, edition_id, language)
+    """Extract NL(S11)MJ amount cells through the intrinsic geometry backend."""
+    return _extract_t2203_nls11mj_pdfplumber(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 
 def extract_t2203_nls11mj_rules(

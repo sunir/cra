@@ -3566,7 +3566,7 @@ def _extract_t2203_nls2mj_pdfplumber(
 
 
 def _extract_t2203_nls11mj_pdfplumber(
-    pdf_bytes: bytes, edition_id: str, language: str,
+    pdf_bytes: bytes, edition_id: str, language: str, *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Extract the writable inputs and amounts on Schedule NL(S11)MJ."""
     if language not in {"en", "fr"}:
@@ -3595,73 +3595,70 @@ def _extract_t2203_nls11mj_pdfplumber(
           "14":"Montant de la ligne 5 ci-dessus","15":"Montant de la ligne 12 ci-dessus",
           "16":"Frais de scolarité et montant relatif aux études provinciaux inutilisés disponibles à transférer",
           "17":"Frais de scolarité et montant relatif aux études de Terre-Neuve-et-Labrador transférés"}
-    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
-        if len(document.pages) <= 17:
-            raise ValueError("T2203 Schedule NL(S11)MJ page is missing")
-        page=document.pages[17]; text=" ".join((page.extract_text() or "").split())
-        protected="Protected B" if language=="en" else "Protégé B"
-        if heading not in text or protected not in text:
-            raise ValueError("T2203 Schedule NL(S11)MJ localized heading does not match")
-        # Column reading order can vary, so check localized wording as an
-        # unordered token set; marker coordinates and cell geometry below bind rows.
-        if not _localized_label_tokens_present(list(labels.values()), text):
-            raise ValueError("T2203 Schedule NL(S11)MJ localized words do not match")
-        specs=[
-          ("1",0,"decimal",500.75,570.51,552.,234,246,576.),
-          ("2",0,"decimal",401.75,471.26,453.,246,258,477.),
-          ("3",0,"integer",284.75,312.26,None,306,318,477.),
-          ("3",1,"decimal",401.75,471.26,453.,306,318,477.),
-          ("4",0,"integer",284.75,312.26,None,318,330,477.),
-          ("4",1,"decimal",401.75,471.26,453.,318,330,477.),
-          ("5",0,"decimal",500.75,570.51,552.,330,342,576.),
-          ("6",0,"decimal",500.75,570.51,552.,342,354,576.),
-          ("7",0,"decimal",401.75,471.26,453.,393,405,477.),
-          ("8",0,"decimal",401.75,471.26,453.,405,417,477.),
-          ("9",0,"decimal",401.75,471.26,453.,417,429,477.),
-          ("10",0,"decimal",500.75,570.51,552.,441,453,576.),
-          ("11",0,"decimal",401.75,471.26,453.,453,465,477.),
-          ("12",0,"decimal",500.75,570.51,552.,477,489,576.),
-          ("13",0,"decimal",500.75,570.51,552.,489,513,576.),
-          ("14",0,"decimal",500.75,570.51,552.,558,570,576.),
-          ("15",0,"decimal",500.75,570.51,552.,570,582,576.),
-          ("16",0,"decimal",500.75,570.51,552.,582,606,576.),
-          ("17",0,"decimal",500.75,570.51,552.,612,642,576.)]
-        fr_offsets={"3":12,"4":12,"5":24,"6":24,"7":33,"8":45,"9":45,"10":45,"11":45,"12":45,"13":45,"14":48,"15":48,"16":48,"17":57}
-        hs,vs=[],[]
-        for edge in page.edges:
-            x0,x1=float(edge["x0"]),float(edge["x1"])
-            y0,y1=float(edge["top"]),float(edge["bottom"])
-            if abs(y0-y1)<.1: hs.append((y0,*sorted((x0,x1))))
-            elif abs(x0-x1)<.1: vs.append((x0,*sorted((y0,y1))))
-        words=page.extract_words(x_tolerance=1.5,y_tolerance=3); out=[]
-        for line,occ,typ,x0,x1,div,base_top,base_bot,mx in specs:
-            shift=fr_offsets.get(line,0) if language=="fr" else 0
-            top,bot=base_top+shift,base_bot+shift
-            if line=="17" and language=="fr": top,bot=657.,699.
-            marks=[w for w in words if w["text"]==line and abs(w["x0"]-mx)<.8 and abs(w["top"]-(bot-9))<.8]
-            if len(marks)!=1: raise ValueError(f"T2203 Schedule NL(S11)MJ line {line} marker is not unique")
-            covered=x0
-            for left,right in sorted((l,r) for y,l,r in hs if abs(y-bot)<.2 and r>=x0-.7 and l<=x1+.7):
-                if left>covered+.8: break
-                covered=max(covered,right)
-            if covered<x1-.7: raise ValueError(f"T2203 Schedule NL(S11)MJ line {line} lower cell rule is missing")
-            if div is not None and not any(abs(x-div)<.2 and y0-.2<=top and y1+1.2>=bot for x,y0,y1 in vs):
-                raise ValueError(f"T2203 Schedule NL(S11)MJ line {line} cents divider is missing")
-            desc=labels[line]; fixed_factor=None
-            if line in {"3","4"} and occ==1:
-                fixed_factor=("$60" if language=="en" else "60 $") if line=="3" else ("$200" if language=="en" else "200 $")
-                desc="Calculated amount from the month count." if language=="en" else "Montant calculé selon le nombre de mois."
-            out.append({"field_id":f"T2203:{edition_id}:nls11mj:line:{line}:{occ}:{typ}",
-              "identifier_kind":"line","printed_identifier":line,"occurrence":occ,"value_type":typ,
-              "description":f"Schedule NL(S11)MJ, line {line}: {desc}.","page_index":17,
-              "bbox":[x0+.5,top+.5,x1-.5,bot-.5],"label_bbox":[float(marks[0]["x0"]),float(marks[0]["top"]),float(marks[0]["x1"]),float(marks[0]["bottom"])],
-              "coordinate_space":"pymupdf_page_top_left_points","extraction_method":"t2203-nls11mj-page18-v1",
-              "status":"geometry_candidate_review_required","decimal_divider_x":div,
-              "evidence":{"localized_line_marker":line,"localized_row_description":labels[line],
-                "cell_rule_y":bot,"cell_x":[x0,x1],"decimal_divider_x":div,
-                "printed_fixed_factor":fixed_factor}})
-        if len(out)!=19: raise ValueError("T2203 Schedule NL(S11)MJ must yield 19 reviewed cells")
-        return out
+    pages = read_pdf_geometry(pdf_bytes, backend, page_indices=(17,))
+    if not pages:
+        raise ValueError("T2203 Schedule NL(S11)MJ page is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    protected = "Protected B" if language == "en" else "Protégé B"
+    if heading not in text or protected not in text:
+        raise ValueError("T2203 Schedule NL(S11)MJ localized heading does not match")
+    if not _localized_label_tokens_present(list(labels.values()), text):
+        raise ValueError("T2203 Schedule NL(S11)MJ localized words do not match")
+    specs=[
+      ("1",0,"decimal",500.75,570.51,552.,234,246,576.),
+      ("2",0,"decimal",401.75,471.26,453.,246,258,477.),
+      ("3",0,"integer",284.75,312.26,None,306,318,477.),
+      ("3",1,"decimal",401.75,471.26,453.,306,318,477.),
+      ("4",0,"integer",284.75,312.26,None,318,330,477.),
+      ("4",1,"decimal",401.75,471.26,453.,318,330,477.),
+      ("5",0,"decimal",500.75,570.51,552.,330,342,576.),
+      ("6",0,"decimal",500.75,570.51,552.,342,354,576.),
+      ("7",0,"decimal",401.75,471.26,453.,393,405,477.),
+      ("8",0,"decimal",401.75,471.26,453.,405,417,477.),
+      ("9",0,"decimal",401.75,471.26,453.,417,429,477.),
+      ("10",0,"decimal",500.75,570.51,552.,441,453,576.),
+      ("11",0,"decimal",401.75,471.26,453.,453,465,477.),
+      ("12",0,"decimal",500.75,570.51,552.,477,489,576.),
+      ("13",0,"decimal",500.75,570.51,552.,489,513,576.),
+      ("14",0,"decimal",500.75,570.51,552.,558,570,576.),
+      ("15",0,"decimal",500.75,570.51,552.,570,582,576.),
+      ("16",0,"decimal",500.75,570.51,552.,582,606,576.),
+      ("17",0,"decimal",500.75,570.51,552.,612,642,576.)]
+    fr_offsets={"3":12,"4":12,"5":24,"6":24,"7":33,"8":45,"9":45,"10":45,"11":45,"12":45,"13":45,"14":48,"15":48,"16":48,"17":57}
+    hs, vs = page.axis_aligned_segments()
+    words = [{"text": word.text or "", "x0": word.bbox.left, "top": word.bbox.top,
+              "x1": word.bbox.right, "bottom": word.bbox.bottom}
+             for word in page.of_kind("word")]
+    out=[]
+    for line,occ,typ,x0,x1,div,base_top,base_bot,mx in specs:
+        shift=fr_offsets.get(line,0) if language=="fr" else 0
+        top,bot=base_top+shift,base_bot+shift
+        if line=="17" and language=="fr": top,bot=657.,699.
+        marks=[w for w in words if w["text"]==line and abs(w["x0"]-mx)<.8 and abs(w["top"]-(bot-9))<.8]
+        if len(marks)!=1: raise ValueError(f"T2203 Schedule NL(S11)MJ line {line} marker is not unique")
+        covered=x0
+        for left,right in sorted((l,r) for y,l,r in hs if abs(y-bot)<.2 and r>=x0-.7 and l<=x1+.7):
+            if left>covered+.8: break
+            covered=max(covered,right)
+        if covered<x1-.7: raise ValueError(f"T2203 Schedule NL(S11)MJ line {line} lower cell rule is missing")
+        if div is not None and not any(abs(x-div)<.2 and y0-.2<=top and y1+1.2>=bot for x,y0,y1 in vs):
+            raise ValueError(f"T2203 Schedule NL(S11)MJ line {line} cents divider is missing")
+        desc=labels[line]; fixed_factor=None
+        if line in {"3","4"} and occ==1:
+            fixed_factor=("$60" if language=="en" else "60 $") if line=="3" else ("$200" if language=="en" else "200 $")
+            desc="Calculated amount from the month count." if language=="en" else "Montant calculé selon le nombre de mois."
+        out.append({"field_id":f"T2203:{edition_id}:nls11mj:line:{line}:{occ}:{typ}",
+          "identifier_kind":"line","printed_identifier":line,"occurrence":occ,"value_type":typ,
+          "description":f"Schedule NL(S11)MJ, line {line}: {desc}.","page_index":17,
+          "bbox":[x0+.5,top+.5,x1-.5,bot-.5],"label_bbox":[float(marks[0]["x0"]),float(marks[0]["top"]),float(marks[0]["x1"]),float(marks[0]["bottom"])],
+          "coordinate_space":page.coordinate_space,"extraction_method":"t2203-nls11mj-page18-v1",
+          "status":"geometry_candidate_review_required","decimal_divider_x":div,
+          "evidence":{"localized_line_marker":line,"localized_row_description":labels[line],
+            "cell_rule_y":bot,"cell_x":[x0,x1],"decimal_divider_x":div,
+            "printed_fixed_factor":fixed_factor}})
+    if len(out)!=19: raise ValueError("T2203 Schedule NL(S11)MJ must yield 19 reviewed cells")
+    return out
 
 
 def _extract_t2203_nl428_worksheet_page19_pdfplumber(
