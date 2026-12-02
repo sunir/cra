@@ -6039,6 +6039,7 @@ def _extract_t2203_on428mj_health_premium_pdfplumber(
 
 def _extract_t2203_sk428mj_tax_payable_pdfplumber(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Extract Saskatchewan Part 4 lines 33–46 from PDF page 67."""
     if language not in {"en", "fr"}:
@@ -6088,67 +6089,57 @@ def _extract_t2203_sk428mj_tax_payable_pdfplumber(
         "46": (576., 255. if en else 288.),
     }
     rows = en_rows if en else fr_rows
-    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
-        if len(doc.pages) <= 66:
-            raise ValueError("T2203 SK428MJ page 67 is missing")
-        page = doc.pages[66]
-        raw_words = page.extract_words(x_tolerance=1.5, y_tolerance=3)
-        words = [(w["x0"],w["top"],w["x1"],w["bottom"],w["text"],0,0,0) for w in raw_words]
-        text = " ".join(w["text"] for w in raw_words)
-        if not _localized_label_tokens_present(["SK428MJ", *labels.values()], text):
-            raise ValueError("T2203 SK428MJ page-67 localized sources are incomplete")
-        horizontals, verticals = [], []
-        def add_segment(x0,y0,x1,y1):
-            if abs(y0-y1)<.1: horizontals.append((float(y0),*sorted((float(x0),float(x1)))))
-            elif abs(x0-x1)<.1: verticals.append((float(x0),*sorted((float(y0),float(y1)))))
-        for line_item in page.lines:
-            add_segment(line_item["x0"],line_item["top"],line_item["x1"],line_item["bottom"])
-        for rect in page.rects:
-            x0,y0,x1,y1=(rect[key] for key in ("x0","top","x1","bottom"))
-            add_segment(x0,y0,x1,y0); add_segment(x1,y0,x1,y1)
-            add_segment(x1,y1,x0,y1); add_segment(x0,y1,x0,y0)
-        for curve in page.curves:
-            points=[(float(x),float(y)) for x,y in curve.get("pts",[])]
-            for (x0,y0),(x1,y1) in zip(points,points[1:]): add_segment(x0,y0,x1,y1)
+    pages = read_pdf_geometry(pdf_bytes, backend=backend, page_indices=(66,))
+    if not pages:
+        raise ValueError("T2203 SK428MJ page 67 is missing")
+    page = pages[0]
+    words = [
+        (word.bbox.left, word.bbox.top, word.bbox.right, word.bbox.bottom,
+         word.text or "", 0, 0, 0)
+        for row in page.word_rows(y_tolerance=3.0) for word in row
+    ]
+    text = page.text
+    if not _localized_label_tokens_present(["SK428MJ", *labels.values()], text):
+        raise ValueError("T2203 SK428MJ page-67 localized sources are incomplete")
+    horizontals, verticals = page.axis_aligned_segments()
 
-        def bottom_covers(y: float, x0: float, x1: float) -> bool:
-            spans = sorted((lo, hi) for yy, lo, hi in horizontals
-                           if abs(yy - y) < .3 and hi >= x0 - .6 and lo <= x1 + .6)
-            covered = x0
-            for lo, hi in spans:
-                if lo > covered + .8:
-                    break
-                covered = max(covered, hi)
-            return covered >= x1 - .8
+    def bottom_covers(y: float, x0: float, x1: float) -> bool:
+        spans = sorted((lo, hi) for yy, lo, hi in horizontals
+                       if abs(yy - y) < .3 and hi >= x0 - .6 and lo <= x1 + .6)
+        covered = x0
+        for lo, hi in spans:
+            if lo > covered + .8:
+                break
+            covered = max(covered, hi)
+        return covered >= x1 - .8
 
-        out = []
-        for line, (x0, top, x1, bottom, divider) in rows.items():
-            ax, ay = expected[line]
-            markers = [w for w in words if w[4] == line and abs(w[0] - ax) < 1.5 and abs(w[1] - ay) < 1.5]
-            if len(markers) != 1 or not bottom_covers(bottom, x0, x1):
-                raise ValueError(f"T2203 SK428MJ line {line} anchor or cell boundary is missing")
-            if not any(abs(x - divider) < .3 and y0 <= top + .3 and y1 >= bottom - .3
-                       for x, y0, y1 in verticals):
-                raise ValueError(f"T2203 SK428MJ line {line} cents divider is missing")
-            out.append({
-                "field_id": f"T2203:{edition_id}:sk428mj:tax-payable:line:{line}:0:decimal",
-                "identifier_kind": "line", "printed_identifier": line,
-                "section_id": "SK428MJ-tax-payable", "occurrence": 0, "value_type": "decimal",
-                "description": labels[line] + ".", "page_index": 66,
-                "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
-                "label_bbox": list(map(float, markers[0][:4])),
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": "t2203-sk428mj-tax-payable-page67-v1",
-                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                "evidence": {"form_section": "SK428MJ Saskatchewan tax payable",
-                             "printed_line": line, "box_number": {"34":"63554","39":"63557","43":"63640"}.get(line),
-                             "localized_source_text": labels[line], "cell_rule_y": bottom,
-                             "cell_x": [x0, x1], "decimal_divider_x": divider},
-            })
-        if len(out) != 14:
-            raise ValueError("T2203 SK428MJ tax payable must yield fourteen fields")
-        return out
-
+    out = []
+    for line, (x0, top, x1, bottom, divider) in rows.items():
+        ax, ay = expected[line]
+        markers = [w for w in words if w[4] == line and abs(w[0] - ax) < 1.5 and abs(w[1] - ay) < 1.5]
+        if len(markers) != 1 or not bottom_covers(bottom, x0, x1):
+            raise ValueError(f"T2203 SK428MJ line {line} anchor or cell boundary is missing")
+        if not any(abs(x - divider) < .3 and y0 <= top + .3 and y1 >= bottom - .3
+                   for x, y0, y1 in verticals):
+            raise ValueError(f"T2203 SK428MJ line {line} cents divider is missing")
+        out.append({
+            "field_id": f"T2203:{edition_id}:sk428mj:tax-payable:line:{line}:0:decimal",
+            "identifier_kind": "line", "printed_identifier": line,
+            "section_id": "SK428MJ-tax-payable", "occurrence": 0, "value_type": "decimal",
+            "description": labels[line] + ".", "page_index": 66,
+            "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
+            "label_bbox": list(map(float, markers[0][:4])),
+            "coordinate_space": page.coordinate_space,
+            "extraction_method": "t2203-sk428mj-tax-payable-page67-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+            "evidence": {"form_section": "SK428MJ Saskatchewan tax payable",
+                         "printed_line": line, "box_number": {"34":"63554","39":"63557","43":"63640"}.get(line),
+                         "localized_source_text": labels[line], "cell_rule_y": bottom,
+                         "cell_x": [x0, x1], "decimal_divider_x": divider},
+        })
+    if len(out) != 14:
+        raise ValueError("T2203 SK428MJ tax payable must yield fourteen fields")
+    return out
 
 def _extract_t2203_sk428mj_dependent_children_pdfplumber(
     pdf_bytes: bytes, edition_id: str, language: str,

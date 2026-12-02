@@ -1987,9 +1987,12 @@ def extract_t2203_sk428mj_tax_table_rules(
 
 def extract_t2203_sk428mj_tax_payable_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Extract Saskatchewan Part 4 lines 33–46 from PDF page 67."""
-    return _extract_t2203_sk428mj_tax_payable_pdfplumber(pdf_bytes, edition_id, language)
+    return _extract_t2203_sk428mj_tax_payable_pdfplumber(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 
 def extract_t2203_sk428mj_tax_payable_rules(
