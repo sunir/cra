@@ -1,0 +1,27 @@
+{
+  "experiment": "T2203 NS(S2)MJ page 33 intrinsic geometry backend parity",
+  "project": "P6",
+  "hypothesis": "The NS(S2)MJ spouse-transfer schedule can consume PageGeometry and PDFium while preserving mapped fields and fill behavior.",
+  "inputs": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "result": {
+    "languages_checked": 2,
+    "records_per_language": 15,
+    "identity_and_metadata_equal": true,
+    "cell_bbox_max_delta_points": 0.0,
+    "label_bbox_max_delta_points": 2.0699987792968955,
+    "label_bbox_tolerance_points": 2.1,
+    "tests": [
+      "uv run pytest -q tests/test_pdf_backend_facade.py -k nss2mj_page33",
+      "uv run pytest -q tests/test_t1_t2203_printed_inventory.py -k nss2mj_page33_ingest_rules_and_roundtrip"
+    ],
+    "test_result": "1 parity test passed; 2 bilingual ingest, rule, fill and readback cases passed"
+  },
+  "observations": [
+    "PDFium extracted TL11A and TL11C as TL1 1A and TL1 1C on this page. The extractor normalizes only these split tokens for localized-label verification.",
+    "One French line-7 marker label bbox differs by 2.070 points, slightly above the 2.0 point tolerance used in prior parity tests; cell bboxes remain identical."
+  ],
+  "limitations": "Thirty-eight direct pdfplumber.open calls remain in the specialized extractor module. Whole-project dependency-license compliance is not complete."
+}

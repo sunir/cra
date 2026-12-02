@@ -2876,6 +2876,7 @@ def _extract_t2203_ns428_page32_pdfplumber(
 
 def _extract_t2203_nss2mj_page33_pdfplumber(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Map Nova Scotia spouse-transfer Schedule NS(S2)MJ on page 33."""
     if language not in {"en", "fr"}:
@@ -2935,60 +2936,56 @@ def _extract_t2203_nss2mj_page33_pdfplumber(
         "7","8","9","10","11","12")]
     required.extend(["30,507" if language=="en" else "30 507",
                      "8.79%" if language=="en" else "8,79 %", "58640"])
-    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
-        if len(document.pages)<=32: raise ValueError("T2203 NS(S2)MJ page 33 is missing")
-        page=document.pages[32]
-        words=page.extract_words(x_tolerance=1.5,y_tolerance=3)
-        text=" ".join(word["text"] for word in words)
-        if not _localized_label_tokens_present(required,text):
-            raise ValueError("T2203 NS(S2)MJ page-33 localized content does not match")
-        horizontal=[];vertical=[]
-        def add_segment(x0,top,x1,bottom):
-            if abs(top-bottom)<.1: horizontal.append((float(top),min(float(x0),float(x1)),max(float(x0),float(x1))))
-            elif abs(x0-x1)<.1: vertical.append((float(x0),min(float(top),float(bottom)),max(float(top),float(bottom))))
-        for line in page.lines: add_segment(line["x0"],line["top"],line["x1"],line["bottom"])
-        for rect in page.rects:
-            x0,top,x1,bottom=(rect[key] for key in ("x0","top","x1","bottom"))
-            add_segment(x0,top,x1,top);add_segment(x1,top,x1,bottom)
-            add_segment(x1,bottom,x0,bottom);add_segment(x0,bottom,x0,top)
-        for curve in page.curves:
-            pts=[item[1] for item in curve.get("path",[]) if item[0] in {"m","l"}]
-            for (x0,y0),(x1,y1) in zip(pts,pts[1:]): add_segment(x0,y0,x1,y1)
-        candidates=[]
-        for line,occ,left,right,en_top,en_bottom,fr_top,fr_bottom,divider,marker_x,en_marker,operator,label_key in specs:
-            top,bottom=(fr_top,fr_bottom) if language=="fr" else (en_top,en_bottom)
-            marker_y=en_marker-(3. if language=="fr" and line not in {"1","2","3","4","5"} else 0.)
-            markers=[word for word in words if word["text"]==line and abs(word["x0"]-marker_x)<1.
-                     and abs(word["top"]-marker_y)<1.5]
-            if len(markers)!=1: raise ValueError(f"T2203 NS(S2)MJ line {line} marker is not unique")
-            if language=="fr" and line=="6" and occ==0: left,right,divider=221.75,303.25,288.
-            x0=left+(12. if operator else 0.)
-            covered=max((r for y,l,r in horizontal if abs(y-bottom)<.25 and l<=right+.7 and r>=x0-.7),default=0.)
-            has_divider=any(abs(x-divider)<.4 and y0-.25<=top and y1+.25>=bottom for x,y0,y1 in vertical)
-            if covered<right-.7 or not has_divider:
-                raise ValueError(f"T2203 NS(S2)MJ line {line} occurrence {occ} cell geometry is missing")
-            description=labels[label_key]
-            if line=="10" and occ==1:
-                description="Line 10 amount carried to the line-11 calculation" if language=="en" else "Montant de la ligne 10 reporté au calcul de la ligne 11"
-            if line=="11" and occ==1:
-                description="Line 11 amount carried to the line-12 calculation" if language=="en" else "Montant de la ligne 11 reporté au calcul de la ligne 12"
-            field_id=f"T2203:{edition_id}:nss2mj:line:{line}:{occ}:decimal"
-            candidates.append({
-                "field_id":field_id,"identifier_kind":"line","printed_identifier":line,
-                "section_id":"NS(S2)MJ","occurrence":occ,"value_type":"decimal","description":description,
-                "page_index":32,"bbox":[x0+.5,top+.5,right-.5,bottom-.5],
-                "label_bbox":[float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
-                "coordinate_space":"pymupdf_page_top_left_points","extraction_method":"t2203-nss2mj-page33-v1",
-                "status":"geometry_candidate_review_required","decimal_divider_x":divider,
-                "evidence":{"form_section":"Schedule NS(S2)MJ","printed_line":line,"occurrence":occ,
-                    "localized_source_text":description,"cell_x":[left,right],"cell_y":[top,bottom],
-                    "decimal_divider_x":divider,
-                    "source_line_reference":{"1":"58080","2":"58360","3":"58440","7":"58040","8":"20","9":"58560"}.get(line) if occ==0 else None,
-                    "fixed_constants":{"2":"$1,173 maximum","6":"$30,507 threshold and 8.79% divisor"}.get(line),
-                    "operator_excluded":operator},
-            })
-        if len(candidates)!=15: raise ValueError("T2203 NS(S2)MJ page 33 must yield 15 fields")
-        return candidates
+    pages = read_pdf_geometry(pdf_bytes, backend=backend, page_indices=(32,))
+    if not pages:
+        raise ValueError("T2203 NS(S2)MJ page 33 is missing")
+    page = pages[0]
+    words = [
+        {"text": word.text or "", "x0": word.bbox.left, "top": word.bbox.top,
+         "x1": word.bbox.right, "bottom": word.bbox.bottom}
+        for row in page.word_rows(y_tolerance=3.0) for word in row
+    ]
+    text = " ".join(word["text"] for word in words)
+    # PDFium occasionally separates the repeated 1 in TL11A/TL11C as "TL1 1A".
+    normalized_text = re.sub(r"\bTL1\s+1([AC])\b", r"TL11\1", text, flags=re.IGNORECASE)
+    if not _localized_label_tokens_present(required, normalized_text):
+        raise ValueError("T2203 NS(S2)MJ page-33 localized content does not match")
+    horizontal, vertical = page.axis_aligned_segments()
+    candidates=[]
+    for line,occ,left,right,en_top,en_bottom,fr_top,fr_bottom,divider,marker_x,en_marker,operator,label_key in specs:
+        top,bottom=(fr_top,fr_bottom) if language=="fr" else (en_top,en_bottom)
+        marker_y=en_marker-(3. if language=="fr" and line not in {"1","2","3","4","5"} else 0.)
+        markers=[word for word in words if word["text"]==line and abs(word["x0"]-marker_x)<1.
+                 and abs(word["top"]-marker_y)<1.5]
+        if len(markers)!=1: raise ValueError(f"T2203 NS(S2)MJ line {line} marker is not unique")
+        if language=="fr" and line=="6" and occ==0: left,right,divider=221.75,303.25,288.
+        x0=left+(12. if operator else 0.)
+        covered=max((r for y,l,r in horizontal if abs(y-bottom)<.25 and l<=right+.7 and r>=x0-.7),default=0.)
+        has_divider=any(abs(x-divider)<.4 and y0-.25<=top and y1+.25>=bottom for x,y0,y1 in vertical)
+        if covered<right-.7 or not has_divider:
+            raise ValueError(f"T2203 NS(S2)MJ line {line} occurrence {occ} cell geometry is missing")
+        description=labels[label_key]
+        if line=="10" and occ==1:
+            description="Line 10 amount carried to the line-11 calculation" if language=="en" else "Montant de la ligne 10 reporté au calcul de la ligne 11"
+        if line=="11" and occ==1:
+            description="Line 11 amount carried to the line-12 calculation" if language=="en" else "Montant de la ligne 11 reporté au calcul de la ligne 12"
+        field_id=f"T2203:{edition_id}:nss2mj:line:{line}:{occ}:decimal"
+        candidates.append({
+            "field_id":field_id,"identifier_kind":"line","printed_identifier":line,
+            "section_id":"NS(S2)MJ","occurrence":occ,"value_type":"decimal","description":description,
+            "page_index":32,"bbox":[x0+.5,top+.5,right-.5,bottom-.5],
+            "label_bbox":[float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
+            "coordinate_space":page.coordinate_space,"extraction_method":"t2203-nss2mj-page33-v1",
+            "status":"geometry_candidate_review_required","decimal_divider_x":divider,
+            "evidence":{"form_section":"Schedule NS(S2)MJ","printed_line":line,"occurrence":occ,
+                "localized_source_text":description,"cell_x":[left,right],"cell_y":[top,bottom],
+                "decimal_divider_x":divider,
+                "source_line_reference":{"1":"58080","2":"58360","3":"58440","7":"58040","8":"20","9":"58560"}.get(line) if occ==0 else None,
+                "fixed_constants":{"2":"$1,173 maximum","6":"$30,507 threshold and 8.79% divisor"}.get(line),
+                "operator_excluded":operator},
+        })
+    if len(candidates)!=15: raise ValueError("T2203 NS(S2)MJ page 33 must yield 15 fields")
+    return candidates
 
 
 def _f32(value: float) -> float:

@@ -7008,9 +7008,12 @@ def extract_t2203_ns428_page32_rules(
 
 def extract_t2203_nss2mj_page33_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Map Nova Scotia spouse-transfer Schedule NS(S2)MJ on page 33."""
-    return _extract_t2203_nss2mj_page33_pdfplumber(pdf_bytes, edition_id, language)
+    return _extract_t2203_nss2mj_page33_pdfplumber(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 
 
