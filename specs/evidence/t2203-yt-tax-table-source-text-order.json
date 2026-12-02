@@ -1,0 +1,15 @@
+{
+  "experiment": "[P6] Probe PDFium PageGeometry for Yukon tax-table source phrases",
+  "hypothesis": "PDFium-backed PageGeometry preserves exact bilingual rule phrase order for the T2203 Yukon tax table.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'yt428mj_tax_table_page89_cells_rules_and_roundtrip'",
+    "passed": 0,
+    "failed": 2,
+    "languages": ["en", "fr"],
+    "failure": "Both language cases failed exact rule_text substring assertions against PDFium PageGeometry.text.",
+    "decision": "Reverted this source text backend substitution and retained PyMuPDF for the exact phrase check.",
+    "assertions_weakened": false
+  },
+  "assessment": "Yukon tax-table text has the same multi-column ordering issue seen in PE, NS, and ON tax tables. PDFium remains unsuitable for this exact source phrase assertion as currently exposed by PageGeometry.",
+  "date": "2026-12-02"
+}
