@@ -916,17 +916,20 @@ def test_t2203_pe428_low_income_page24_cells_and_rules(language, suffix):
     assert dependent_credit["output_field_ids"] == [by_key["line42"]["field_id"]]
     part5_transfer = next(rule for rule in rules if rule["rule_id"].endswith(":line62-part5-transfer"))
     assert part5_transfer["output_field_ids"] == ["T2203:T2203-2025-printed:line:2:0:decimal"]
-    with pymupdf.open(pdf) as document:
-        source_text = " ".join(document[23].get_text("text").split())
-        operators = [word for word in document[23].get_text("words")
-                     if word[4] in {"+", "×", "=", "–", "-", "%"}]
+    source_page = read_pdf_geometry(
+        data, PdfiumBackend(), page_indices=(23,),
+    )[0]
+    source_text = " ".join(source_page.text.split())
+    operators = [word for word in source_page.of_kind("word")
+                 if word.text in {"+", "×", "=", "–", "-", "%"}]
     assert part5_transfer["rule_text"] in source_text
     assert all(rule["rule_text"] in source_text for rule in rules)
     for field in fields:
         x0, y0, x1, y1 = field["bbox"]
         assert x0 < x1 and y0 < y1
-        assert not any(x0 < (word[0] + word[2]) / 2 < x1
-                       and y0 < (word[1] + word[3]) / 2 < y1 for word in operators)
+        assert not any(x0 < (word.bbox.left + word.bbox.right) / 2 < x1
+                       and y0 < (word.bbox.top + word.bbox.bottom) / 2 < y1
+                       for word in operators)
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -1054,8 +1057,10 @@ def test_t2203_nl428mj_worksheet_page19_geometry_is_bilingual(language, suffix):
     rules = extract_t2203_nl428_worksheet_page19_rules(
         manifest["edition"], language, fields,
     )
-    with pymupdf.open(pdf) as document:
-        source_text = " ".join(document[18].get_text("text").split())
+    source_page = read_pdf_geometry(
+        pdf.read_bytes(), PdfiumBackend(), page_indices=(18,),
+    )[0]
+    source_text = " ".join(source_page.text.split())
     assert len(fields) == 21
     assert len(rules) == 25
     assert all(rule["logic_status"] == "written_only" for rule in rules)
@@ -1081,8 +1086,10 @@ def test_t2203_pe428mj_worksheet_page27_geometry_rules_and_roundtrip(
     rules = extract_t2203_nl428_worksheet_page19_rules(
         manifest["edition"], language, fields, jurisdiction="PE", related_candidates=part3,
     )
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[26].get_text("text").split())
+    source_page = read_pdf_geometry(
+        pdf.read_bytes(), PdfiumBackend(), page_indices=(26,),
+    )[0]
+    source = " ".join(source_page.text.split())
     assert len(fields) == 21 and len(rules) == 25
     assert {field["section_id"] for field in fields} == {"58080", "58120", "58160", "58200"}
     assert all(field["page_index"] == 26 and field["value_type"] == "decimal" for field in fields)
@@ -1133,8 +1140,10 @@ def test_t2203_nu428mj_worksheet_page104_rules_and_roundtrip(tmp_path, language,
     rules = extract_t2203_nl428_worksheet_page19_rules(
         manifest["edition"], language, fields, jurisdiction="NU", related_candidates=destinations,
     )
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[103].get_text("text").split())
+    source_page = read_pdf_geometry(
+        data, PdfiumBackend(), page_indices=(103,),
+    )[0]
+    source = " ".join(source_page.text.split())
     assert len(fields) == 21 and len(rules) == 25
     assert all(field["page_index"] == 103 and field["value_type"] == "decimal" for field in fields)
     assert all(field["field_id"].startswith(f"T2203:{manifest['edition']}:nu428mj-worksheet:")

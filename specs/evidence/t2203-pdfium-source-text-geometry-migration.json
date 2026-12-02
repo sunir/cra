@@ -1,0 +1,19 @@
+{
+  "experiment": "[P6] Replace T2203 source-page PyMuPDF text/word reads with PDFium PageGeometry",
+  "hypothesis": "The intrinsic PageGeometry text and positioned word model preserves bilingual source-rule evidence and operator-exclusion checks used by T2203 form-specific extractors.",
+  "result": {
+    "test_commands": [
+      "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'pe428_low_income_page24_cells_and_rules'",
+      "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'nl428mj_worksheet_page19_geometry_is_bilingual or pe428mj_worksheet_page27_geometry_rules_and_roundtrip or nu428mj_worksheet_page104_rules_and_roundtrip'"
+    ],
+    "passed": 8,
+    "failed": 0,
+    "deselected": 323,
+    "languages": ["en", "fr"],
+    "migrated_page_reads": 4,
+    "checks_preserved": ["localized rule phrases occur in source text", "positioned arithmetic operators remain outside value cells", "field identity, bboxes, rule links, and fill/readback behavior remain covered"],
+    "PyMuPDF_document_opens_removed": 4
+  },
+  "assessment": "All eight targeted bilingual cases passed with PDFium-backed PageGeometry. Source text and word positions are consumed from intrinsic geometry objects; the PE and Nunavut end-to-end roundtrips also pass.",
+  "date": "2026-12-02"
+}
