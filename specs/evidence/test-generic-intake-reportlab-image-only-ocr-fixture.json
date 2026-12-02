@@ -1,0 +1,20 @@
+{
+  "experiment": "[P6] Replace the PyMuPDF image-only OCR replay fixture",
+  "hypothesis": "A Pillow PNG embedded by ReportLab preserves the image-only page condition required to test same-hash OCR recovery.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_generic_intake.py -q -k same_hash_reingestion_upgrades_unavailable_ocr_page",
+    "passed": 1,
+    "failed": 0,
+    "deselected": 90,
+    "image_generation": "Pillow RGB 40x40 white PNG",
+    "pdf_fixture_writer": "ReportLab",
+    "coverage": [
+      "image-only page is marked OCR-required",
+      "unavailable diagnostic persists on first intake",
+      "same-hash replay records OCR text, span geometry, and resolved OCR status"
+    ]
+  },
+  "limitation": "OCR output is mocked in this state-transition test; OCR recognition accuracy is covered by separate integration tests.",
+  "assessment": "The image-only replay state test passes without PyMuPDF fixture generation.",
+  "date": "2026-12-02"
+}

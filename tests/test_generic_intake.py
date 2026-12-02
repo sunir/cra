@@ -1,5 +1,6 @@
 import json
 import hashlib
+from io import BytesIO
 import os
 import shutil
 import sqlite3
@@ -12,6 +13,8 @@ from pathlib import Path
 
 import pymupdf
 import pytest
+from PIL import Image
+from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen.canvas import Canvas
 from jsonschema import Draft202012Validator
 from pypdf import PdfReader, PdfWriter
@@ -2865,14 +2868,13 @@ def test_ocr_failure_diagnostic_is_persisted(tmp_path, monkeypatch):
 
 def test_same_hash_reingestion_upgrades_unavailable_ocr_page(tmp_path, monkeypatch):
     pdf = tmp_path / "replayable-scan.pdf"
-    pixmap = pymupdf.Pixmap(pymupdf.csRGB, pymupdf.IRect(0, 0, 40, 40), 0)
-    pixmap.clear_with(255)
-    image = pixmap.tobytes("png")
-    doc = pymupdf.open()
-    page = doc.new_page(width=612, height=792)
-    page.insert_image(page.rect, stream=image)
-    doc.save(pdf)
-    doc.close()
+    image_stream = BytesIO()
+    Image.new("RGB", (40, 40), "white").save(image_stream, format="PNG")
+    image_stream.seek(0)
+    canvas = Canvas(str(pdf), pagesize=(612, 792))
+    canvas.drawImage(ImageReader(image_stream), 0, 0, width=612, height=792)
+    canvas.showPage()
+    canvas.save()
     database = tmp_path / "replay.sqlite"
     monkeypatch.setattr(
         generic_intake, "_page_text_and_spans",

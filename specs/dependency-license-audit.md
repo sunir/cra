@@ -570,3 +570,9 @@ same `[300, 100, 390, 114]` widget rectangle and aligned text; its focused
 replay/type/description test passed 1/1. ReportLab supplies the accessible
 label as a tooltip rather than PyMuPDF's widget-label property. See [aligned
 row geometry migration evidence](evidence/test-generic-intake-reportlab-acroform-row-geometry.json).
+
+The image-only same-hash OCR replay fixture has now also moved to a Pillow PNG
+embedded by ReportLab. Its state-transition test passed 1/1. This supersedes
+the earlier statement that the image-only replay fixture remained on
+PyMuPDF. See [image-only OCR fixture migration
+evidence](evidence/test-generic-intake-reportlab-image-only-ocr-fixture.json).
