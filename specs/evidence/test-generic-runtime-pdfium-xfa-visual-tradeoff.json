@@ -1,0 +1,19 @@
+{
+  "experiment": "[P6] Test PDFium for runtime visual-difference checks and pypdf for XFA checkbox test setup",
+  "hypothesis": "PDFium raster crops can replace PyMuPDF visual checks for standard printed overlays, while pypdf can set the native widget state used by an XFA checkbox-read test.",
+  "result": {
+    "final_test_command": "uv run --extra test pytest tests/test_generic_runtime.py -q -k 'real_t1_standard_print_static_candidate_cli_roundtrip or manifest_free_t2_schedule524_corporation_identity_roundtrip'",
+    "final_passed": 4,
+    "final_failed": 0,
+    "deselected": 128,
+    "standard_t1_pdfium_visible_difference": "2/2 passed",
+    "t2_xfa_pypdf_widget_state_readback": "2/2 passed",
+    "coverage": [
+      "standard printed overlay raster crop differs before and after fill in English and French",
+      "T2 XFA native checkbox widget /AS and /V mutation reads back through the existing XFA runtime in English and French"
+    ]
+  },
+  "tradeoff": "A direct attempt to use PDFium for the T2 XFA visual-difference crops failed 2/2: both before and after crops were white and byte-identical because the installed PDFium build does not render these dynamic XFA appearances. The T2 XFA visual check therefore remains on PyMuPDF. PDFium replaces only the standard T1 overlay visual check; pypdf replaces fixture mutation for the XFA widget state test.",
+  "assessment": "PDFium is suitable for standard printed-overlay raster assertions in these cases, but is not an equivalent renderer for dynamic XFA appearances in the current build. Retaining PyMuPDF for the XFA appearance verification is necessary to preserve that test's quality until a renderer with XFA support is validated.",
+  "date": "2026-12-02"
+}

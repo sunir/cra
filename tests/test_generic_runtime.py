@@ -11,6 +11,7 @@ from pathlib import Path
 
 import pymupdf
 import pdfplumber
+import pypdfium2 as pdfium
 import pytest
 from jsonschema import Draft202012Validator
 from pypdf import PdfReader, PdfWriter
@@ -41,6 +42,21 @@ from cra_forms import __main__ as cli
 
 
 ROOT = Path(__file__).parents[1]
+
+
+def _pdfium_render_crop(path: Path, page_index: int, bbox: list[float], *, scale: float = 3):
+    """Render a page through PDFium and return a crop in canonical top-left points."""
+    document = pdfium.PdfDocument(path)
+    page = document[page_index]
+    bitmap = page.render(scale=scale)
+    image = bitmap.to_pil()
+    left, top, right, bottom = (round(float(value) * scale) for value in bbox)
+    crop = image.crop((left, top, right, bottom))
+    image.close()
+    bitmap.close()
+    page.close()
+    document.close()
+    return crop
 
 
 def _reportlab_static_cell_pdf(path: Path, *, cropped: bool = False) -> None:
@@ -776,16 +792,11 @@ def test_real_t1_standard_print_static_candidate_cli_roundtrip(tmp_path, languag
     assert fill_result["written"][0]["candidate_id"] == field["candidate_id"]
     assert fill_result["written"][0]["readback_value"] == value
     assert fill_result["written"][0]["mapping_review_status"] == "review_required"
-    with pymupdf.open(pdf) as original, pymupdf.open(output) as filled:
-        clip = pymupdf.Rect(*field["bbox"])
-        matrix = pymupdf.Matrix(3, 3)
-        original_pixels = original[field["page_index"]].get_pixmap(
-            matrix=matrix, clip=clip, alpha=False,
-        ).samples
-        filled_pixels = filled[field["page_index"]].get_pixmap(
-            matrix=matrix, clip=clip, alpha=False,
-        ).samples
-        assert filled_pixels != original_pixels
+    original_crop = _pdfium_render_crop(pdf, field["page_index"], field["bbox"])
+    filled_crop = _pdfium_render_crop(output, field["page_index"], field["bbox"])
+    assert filled_crop.tobytes() != original_crop.tobytes()
+    original_crop.close()
+    filled_crop.close()
 
     readback = subprocess.run(
         [sys.executable, "-m", "cra_forms", "read-intake", "--pdf", str(output),
@@ -1711,20 +1722,23 @@ def test_manifest_free_t2_schedule524_corporation_identity_roundtrip(
         assert len(field["state_options"]) == 2
 
     checked_pdf = tmp_path / f"t2sch524-{language}-checked-widget.pdf"
-    checked_doc = pymupdf.open(pdf)
+    checked_reader = PdfReader(pdf)
+    checked_writer = PdfWriter()
+    checked_writer.append(checked_reader)
     target_field = None
-    for page in checked_doc:
-        for widget in page.widgets() or []:
-            if widget.field_name.endswith("TypesBox_1[1]"):
-                widget.field_value = True
-                widget.update()
+    for page in checked_writer.pages:
+        for reference in page.get("/Annots", []):
+            widget = reference.get_object()
+            if str(widget.get("/T", "")).endswith("TypesBox_1[1]"):
+                widget[NameObject("/AS")] = NameObject("/2")
+                widget[NameObject("/V")] = NameObject("/2")
                 target_field = widget
                 break
         if target_field is not None:
             break
     assert target_field is not None
-    checked_doc.save(checked_pdf)
-    checked_doc.close()
+    with checked_pdf.open("wb") as stream:
+        checked_writer.write(stream)
     checked = read_intake_xfa_fields(
         checked_pdf, database, digest,
         [checkbox_by_option["02"]["candidate_id"]],

@@ -617,3 +617,11 @@ including field state, `/A` and `/B` options, filling, readback, and hash
 rejection. The removed manual checkbox-to-radio tree rewrite was fixture setup,
 not runtime behavior. See [shared AcroForm fixture migration
 evidence](evidence/test-generic-runtime-reportlab-shared-acroform.json).
+
+Runtime visual checks now use PDFium raster crops for the standard T1 printed
+overlay cases (2/2); pypdf also replaces PyMuPDF for changing a T2 XFA
+checkbox widget used by its readback test (2/2). PDFium was tested for the T2
+XFA visual check and failed 2/2 because both before/after crops were blank and
+identical in the installed build. PyMuPDF is retained for that XFA appearance
+check until an XFA-capable replacement is verified. Final selected-path tests
+passed 4/4. See [PDFium/XFA visual trade-off evidence](evidence/test-generic-runtime-pdfium-xfa-visual-tradeoff.json).
