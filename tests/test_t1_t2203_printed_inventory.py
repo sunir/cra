@@ -3737,8 +3737,7 @@ def test_t2203_yts2mj_page91_spouse_transfer_roundtrip(tmp_path, language, suffi
         "page_index": 10,
     }
     rules = extract_t2203_yts2mj_rules(manifest["edition"], language, fields, [*fields, target])
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[90].get_text("text").split())
+    source = _source_page_text(pdf.read_bytes(), 90)
     assert len(fields) == 14 and len(rules) == 14
     assert {field["printed_identifier"] for field in fields} == {
         "1", "2", "3", "4", "5", "6", "7-source", "7", "8", "9", "10", "11", "12", "13",
@@ -3832,8 +3831,7 @@ def test_t2203_yts11mj_page92_tuition_transfer_roundtrip(tmp_path, language, suf
     rules = extract_t2203_yts11mj_page92_rules(
         manifest["edition"], language, fields, [*fields, *related],
     )
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[91].get_text("text").split())
+    source = _source_page_text(pdf.read_bytes(), 91)
     assert len(fields) == 17 and len(rules) == 20
     assert all(field["page_index"] == 91 and field["value_type"] == "decimal"
                and field["coordinate_space"] == "page_top_left_points"
@@ -3884,8 +3882,7 @@ def test_t2203_yt428mj_page93_medical_roundtrip(tmp_path, language, suffix):
     rules = extract_t2203_yt428mj_page93_medical_rules(
         manifest["edition"], language, fields, [*fields, *destinations],
     )
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[92].get_text("text").split())
+    source = _source_page_text(pdf.read_bytes(), 92)
     assert len(fields) == 3 and len(rules) == 4
     assert all(field["page_index"] == 92 and field["value_type"] == "decimal"
                and field["decimal_divider_x"] is not None for field in fields)

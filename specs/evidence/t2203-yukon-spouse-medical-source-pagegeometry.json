@@ -1,0 +1,19 @@
+{
+  "experiment": "[P6] Probe and migrate Yukon spouse/tuition/medical worksheet source text",
+  "hypothesis": "PDFium-backed PageGeometry preserves source-text and bilingual roundtrip checks for Yukon continuation, spouse-transfer, tuition-transfer, and medical worksheets.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'yt428mj_page90_continuation_roundtrip or yts2mj_page91_spouse_transfer_roundtrip or yts11mj_page92_tuition_transfer_roundtrip or yt428mj_page93_medical_roundtrip'",
+    "passed": 6,
+    "failed": 2,
+    "deselected": 321,
+    "languages": ["en", "fr"],
+    "passed_families": ["YTS2MJ spouse transfer page 91", "YTS11MJ tuition transfer page 92", "YT428MJ medical page 93"],
+    "failed_family": "YT428MJ continuation page 90; both languages failed exact rule_text substring checks.",
+    "retained_backend_for_failed_family": "PyMuPDF",
+    "PyMuPDF_document_opens_removed": 3,
+    "assertions_weakened": false,
+    "duration_seconds": 381.51
+  },
+  "assessment": "The spouse, tuition, and medical worksheet migrations are retained. The continuation worksheet's rule phrase ordering is not equivalent under PDFium, so its PyMuPDF assertion remains.",
+  "date": "2026-12-02"
+}
