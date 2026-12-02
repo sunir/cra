@@ -26,7 +26,7 @@ PDFium exposed no line-indexed glyphs or classified line/rectangle vectors.
 See [the ingest backend comparison](evidence/ingest-backend-comparison.json).
 
 PyMuPDF remains an AGPL-3.0-or-commercial test dependency. The current test
-tree has 255 PyMuPDF/fitz text references across 6 Python modules (including
+tree has 240 PyMuPDF/fitz text references across 6 Python modules (including
 legacy coordinate-space labels), with executable imports in 3 modules. The
 full development/test environment is therefore not yet clear. Five fixture or
 geometry-test migrations to ReportLab or pypdf plus `PageGeometry` passed their
@@ -60,6 +60,11 @@ comparison, and preservation of the manifest-free widget bbox and label. This
 removes fixture dependence only; the module still has other PyMuPDF-backed
 tests. See [the generic-intake fixture migration](evidence/test-generic-intake-reportlab-fixtures.json)
 and [the ReportLab metadata follow-up](evidence/test-generic-intake-reportlab-metadata.json).
+Four additional generic-intake cases now use ReportLab or pypdf fixtures for
+rollback, stage-schema, reingest, and bilingual wrapped-rule coverage; all four
+focused cases pass. The wrapped-rule fixture uses the supported ASCII hyphen
+marker because ReportLab's built-in Helvetica encoded the bullet as an
+unrecognized glyph. See [the intake regression fixture follow-up](evidence/test-generic-intake-regression-fixtures.json).
 PyMuPDF's licensing terms are described in its
 [licensing statement](https://pymupdf.io/licensing) and
 [PyPI release metadata](https://pypi.org/project/PyMuPDF/1.28.2/).

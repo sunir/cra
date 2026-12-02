@@ -878,17 +878,10 @@ def test_real_french_t2_privacy_reference_is_a_review_only_rule_candidate(tmp_pa
 
 def test_failed_same_pdf_reingest_rolls_back_previous_catalog_snapshot(tmp_path, monkeypatch):
     pdf = tmp_path / "atomic-reingest.pdf"
-    doc = pymupdf.open()
-    page = doc.new_page(width=612, height=792)
-    page.insert_text((48, 48), "T4 Statement of Remuneration Paid")
-    widget = pymupdf.Widget()
-    widget.field_name = "employee.name"
-    widget.field_type = pymupdf.PDF_WIDGET_TYPE_TEXT
-    widget.field_label = "Employee name"
-    widget.rect = pymupdf.Rect(48, 110, 240, 132)
-    page.add_widget(widget)
-    doc.save(pdf)
-    doc.close()
+    _reportlab_form_pdf(
+        pdf, label="T4 Statement of Remuneration Paid", field_name="employee.name",
+        tooltip="Employee name",
+    )
 
     database = tmp_path / "atomic.sqlite"
     first = ingest_unclassified_pdf(pdf, database, source_title="Original title")
@@ -972,10 +965,10 @@ def test_failed_same_pdf_reingest_rolls_back_previous_catalog_snapshot(tmp_path,
 
 def test_stage_result_schema_migrates_to_accept_failed_outcomes(tmp_path):
     pdf = tmp_path / "stage-migration.pdf"
-    doc = pymupdf.open()
-    doc.new_page(width=612, height=792)
-    doc.save(pdf)
-    doc.close()
+    writer = PdfWriter()
+    writer.add_blank_page(width=612, height=792)
+    with pdf.open("wb") as stream:
+        writer.write(stream)
     database = tmp_path / "stage-migration.sqlite"
     first = ingest_unclassified_pdf(pdf, database)
 
@@ -1134,17 +1127,17 @@ def test_pdf_rule_printed_references_are_persisted_and_backfilled(tmp_path):
 
 def test_pdf_directive_rule_joins_wrapped_bilingual_paragraphs(tmp_path):
     pdf = tmp_path / "wrapped-pdf-rules.pdf"
-    doc = pymupdf.open()
-    page = doc.new_page(width=612, height=792)
-    page.insert_text((48, 60), "Enter the amount from your T4 slip")
-    page.insert_text((48, 74), "on line 10100 of your return.")
-    page.insert_text((48, 112), "Si vous produisez un revenu")
-    page.insert_text((48, 126), "inscrivez le montant à la ligne 15000.")
     # A nearby bullet starts a separate instruction and must not be absorbed.
-    page.insert_text((48, 180), "Use this guide for more information.")
-    page.insert_text((48, 194), "• Keep your receipts.")
-    doc.save(pdf)
-    doc.close()
+    _reportlab_form_pdf(
+        pdf, text_lines=(
+            ("Enter the amount from your T4 slip", 48, 60),
+            ("on line 10100 of your return.", 48, 74),
+            ("Si vous produisez un revenu", 48, 112),
+            ("inscrivez le montant à la ligne 15000.", 48, 126),
+            ("Use this guide for more information.", 48, 180),
+            ("- Keep your receipts.", 48, 194),
+        ),
+    )
 
     database = tmp_path / "wrapped-pdf-rules.sqlite"
     intake = ingest_unclassified_pdf(pdf, database)
@@ -1453,12 +1446,12 @@ def test_generic_intake_migrates_proposal_table_for_unprinted_field_keys(tmp_pat
 
 def test_reingest_invalidates_rows_that_reference_raw_candidates(tmp_path):
     pdf = tmp_path / "derived-intake.pdf"
-    doc = pymupdf.open()
-    page = doc.new_page()
-    page.insert_text((48, 60), "Enter the amount on line 101 of your return.")
-    page.insert_text((48, 100), "Inscrivez le montant à la ligne 15000 de votre déclaration.")
-    doc.save(pdf)
-    doc.close()
+    _reportlab_form_pdf(
+        pdf, text_lines=(
+            ("Enter the amount on line 101 of your return.", 48, 60),
+            ("Inscrivez le montant à la ligne 15000 de votre déclaration.", 48, 100),
+        ),
+    )
 
     database = tmp_path / "derived-intake.sqlite"
     intake = ingest_unclassified_pdf(pdf, database, source_language="en")

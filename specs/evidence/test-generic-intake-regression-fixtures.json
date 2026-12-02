@@ -1,0 +1,20 @@
+{
+  "experiment": "[P6] Replace four generic-intake regression fixtures with ReportLab and pypdf",
+  "hypothesis": "ReportLab can preserve the text, widget, and bilingual paragraph fixtures used by generic-intake rollback and rule-extraction regressions; pypdf can create the blank-page fixture.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_generic_intake.py -q -k 'failed_same_pdf_reingest_rolls_back or stage_result_schema_migrates or pdf_directive_rule_joins_wrapped or reingest_invalidates_rows_that_reference_raw_candidates'",
+    "passed": 4,
+    "failed": 0,
+    "deselected": 87,
+    "PyMuPDF_text_references_removed": 7,
+    "coverage": [
+      "transaction rollback retains the original catalog snapshot after injected failure",
+      "blank PDF stage-result schema migration",
+      "wrapped English and French instruction extraction with a separate adjacent instruction",
+      "reingest invalidates derived rows that reference raw candidates"
+    ]
+  },
+  "limitation": "ReportLab's built-in Helvetica exposed the bullet glyph as an unrecognized character to the text extractor; the fixture now uses an ASCII hyphen, which the existing assertion explicitly accepts and strips before checking instruction separation.",
+  "assessment": "The selected regressions pass using permissively licensed fixture writers. The rest of test_generic_intake.py still uses PyMuPDF and needs additional migration work.",
+  "date": "2026-12-02"
+}
