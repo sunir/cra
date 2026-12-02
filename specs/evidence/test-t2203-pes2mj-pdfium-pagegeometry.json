@@ -1,0 +1,19 @@
+{
+  "experiment": "[P6] Use PDFium-backed PageGeometry for the PES2MJ exact source text check",
+  "hypothesis": "The PDFium adapter's intrinsic text order preserves exact T2203 PES2MJ rule phrases and operator bbox checks better than the PDFPlumber adapter.",
+  "result": {
+    "backend_phrase_probe": {
+      "pdfplumber": {"en": "12/13", "fr": "11/13"},
+      "pypdfium2": {"en": "13/13", "fr": "13/13"}
+    },
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'pes2mj_page25_cells_and_written_rules'",
+    "passed": 2,
+    "failed": 0,
+    "deselected": 327,
+    "languages": ["en", "fr"],
+    "PyMuPDF_references_removed": 4,
+    "assertions_preserved": ["all 13 full rule phrases occur in normalized source text", "no arithmetic operator word center falls inside any of 12 amount boxes"]
+  },
+  "assessment": "The test now uses the same PageGeometry interface with an explicitly selected PDFium backend. PDFium preserved all source phrase and positioned-word assertions for this page; PDFPlumber's order did not. This demonstrates a backend choice can be made without changing the form-level assertion's geometry model.",
+  "date": "2026-12-02"
+}

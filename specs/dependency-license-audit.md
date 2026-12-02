@@ -641,7 +641,10 @@ The T2203 PE young-children worksheet test now reads source text from
 in place, and both language cases passed (2/2). See [young-children
 PageGeometry migration evidence](evidence/test-t2203-pagegeometry-young-children.json).
 
-A PES2MJ page 25 migration probe failed in both languages: the exact full-rule
-phrase assertion was not preserved by `PageGeometry.text` (0/2 passed), so the
-test still uses PyMuPDF. Its later arithmetic-symbol-in-cell checks were not
-reached. See [PES2MJ text-order experiment](evidence/test-t2203-pes2mj-pagegeometry-text-order.json).
+The first PES2MJ page 25 probe using the default PDFPlumber backend failed to
+preserve every full-rule phrase. Comparing both selectable adapters showed
+PDFium retained all 13 phrases in English and French, while PDFPlumber retained
+12/13 and 11/13. The test now selects PDFium through `PageGeometry`; exact phrase
+and arithmetic-symbol-in-cell assertions pass in both languages (2/2). See the
+[ordering probe](evidence/test-t2203-pes2mj-pagegeometry-text-order.json) and
+[PDFium-backed migration](evidence/test-t2203-pes2mj-pdfium-pagegeometry.json).

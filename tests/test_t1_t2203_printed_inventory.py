@@ -924,15 +924,17 @@ def test_t2203_pes2mj_page25_cells_and_written_rules(language, suffix):
     assert ("$33,328" if language == "en" else "33 328 $") in next(
         rule["condition_text"] for rule in rules if rule["rule_id"].endswith(":line6")
     )
-    with pymupdf.open(pdf) as document:
-        source_text = " ".join(document[24].get_text("text").split())
-        operators = [word for word in document[24].get_text("words") if word[4] in {"+", "÷", "=", "–", "-", "%"}]
+    geometry = read_pdf_geometry(data, PdfiumBackend(), page_indices=(24,))[0]
+    source_text = " ".join(geometry.text.split())
+    operators = [word for word in geometry.of_kind("word")
+                 if word.text in {"+", "÷", "=", "–", "-", "%"}]
     assert all(rule["rule_text"] in source_text for rule in rules)
     for field in fields:
         x0, y0, x1, y1 = field["bbox"]
         assert x0 < x1 and y0 < y1
-        assert not any(x0 < (word[0] + word[2]) / 2 < x1
-                       and y0 < (word[1] + word[3]) / 2 < y1 for word in operators)
+        assert not any(x0 < (word.bbox.left + word.bbox.right) / 2 < x1
+                       and y0 < (word.bbox.top + word.bbox.bottom) / 2 < y1
+                       for word in operators)
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
