@@ -12330,11 +12330,12 @@ def extract_t2203_pes2mj_rules(
 def extract_t2203_central_s11mj_subtotals(
     pdf_bytes: bytes, edition_id: str, language: str,
     preceding_candidates: Sequence[Mapping[str, Any]],
-    *, page_index: int = 4,
+    *, page_index: int = 4, backend: PdfGeometryBackend | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Map Part 3 S11 subtotal cells and written sums for a three-column jurisdiction block."""
     return _extract_t2203_central_s11mj_subtotals_pdfplumber(
         pdf_bytes, edition_id, language, preceding_candidates, page_index=page_index,
+        backend=backend,
     )
 
 

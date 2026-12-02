@@ -1413,6 +1413,7 @@ def _extract_t2203_credit_rate_bases_geometry(
 def _extract_t2203_central_s11mj_subtotals_pdfplumber(
     pdf_bytes: bytes, edition_id: str, language: str,
     preceding_candidates: Sequence[Mapping[str, Any]], *, page_index: int = 4,
+    backend: PdfGeometryBackend | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Map Part 3 S11 subtotal cells and written sums for a jurisdiction block."""
     if language not in {"en", "fr"}:
@@ -1432,105 +1433,88 @@ def _extract_t2203_central_s11mj_subtotals_pdfplumber(
         raise ValueError("T2203 central S11 subtotal extraction supports pages 5, 7, and 11")
     jurisdictions = jurisdiction_sets[page_index]
     label = "Subtotal (S11)MJ" if language == "en" else "Total partiel (S11)MJ"
-    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
-        if len(document.pages) <= page_index:
-            raise ValueError("T2203 central Part 3 page is missing")
-        page = document.pages[page_index]
-        pattern = r"\s*".join(re.escape(part) for part in label.split())
-        label_rects = [[float(match[key]) for key in ("x0", "top", "x1", "bottom")]
-                       for match in page.search(pattern, regex=True, case=False, return_chars=False)]
-        if len(label_rects) != 1:
-            raise ValueError("T2203 localized S11 subtotal label is not unique")
-        label_bbox = label_rects[0]
-        label_center = (label_bbox[1] + label_bbox[3]) / 2
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-
-        def add_segment(x0: float, y0: float, x1: float, y1: float) -> None:
-            if abs(y0 - y1) < .1:
-                horizontal.append((float(y0), *sorted((float(x0), float(x1)))))
-            elif abs(x0 - x1) < .1:
-                vertical.append((float(x0), *sorted((float(y0), float(y1)))))
-
-        for line in page.lines:
-            add_segment(line["x0"], line["top"], line["x1"], line["bottom"])
-        for rect in page.rects:
-            x0, top, x1, bottom = (rect[key] for key in ("x0", "top", "x1", "bottom"))
-            add_segment(x0, top, x1, top); add_segment(x1, top, x1, bottom)
-            add_segment(x1, bottom, x0, bottom); add_segment(x0, bottom, x0, top)
-        for curve in page.curves:
-            points = [(float(x), float(y)) for x, y in curve.get("pts", [])]
-            for (x0, y0), (x1, y1) in zip(points, points[1:]):
-                add_segment(x0, y0, x1, y1)
-        words = page.extract_words(x_tolerance=1.5, y_tolerance=3)
-        fields: list[dict[str, Any]] = []
-        rules: list[dict[str, Any]] = []
-        for column, code, jurisdiction, col_left, col_right, divider in jurisdictions:
-            equals = [word for word in words if word["text"] == "="
-                      and col_left <= word["x0"] < col_left + 14
-                      and abs((word["top"] + word["bottom"]) / 2 - label_center) < 1.5]
-            if len(equals) != 1:
-                raise ValueError(f"T2203 S11 subtotal equals marker for {code} is not unique")
-            center = (equals[0]["top"] + equals[0]["bottom"]) / 2
-            cell_left, cell_right = col_left + 12.0, col_right
-            divider_matches = {(round(y0, 2), round(y1, 2)) for x, y0, y1 in vertical
-                               if abs(x - divider) < .7 and y0 <= center <= y1}
-            if len(divider_matches) != 1:
-                raise ValueError(f"T2203 S11 subtotal divider for {code} is not unique")
-            top, bottom = next(iter(divider_matches))
-            bottom_rules = {round(y, 2) for y, left, right in horizontal
-                            if abs(y - bottom) < .7 and left <= cell_left + .5
-                            and right >= cell_right - .5}
-            row_words = [word for word in words if word["x0"] >= 24 and word["x1"] <= 326
-                         and word["top"] >= top and word["bottom"] <= bottom]
-            localized_row = " ".join(word["text"] for word in row_words)
-            if not bottom_rules or not _localized_label_tokens_present([label], localized_row):
-                raise ValueError(f"T2203 S11 subtotal cell for {code} lacks verified bounds or label: "
-                                 f"top={top}, bottom={bottom}, dividers={divider_matches}, label={localized_row!r}")
-            field_id = f"T2203:{edition_id}:worksheet_result:subtotal_s11mj.{column}:0:decimal"
-            fields.append({
-                "field_id": field_id, "identifier_kind": "worksheet_result",
-                "printed_identifier": label, "occurrence": 0, "value_type": "decimal",
-                "description": (f"Part 3, {label}: amount subtotal for {jurisdiction} ({code})." if language == "en"
-                               else f"Partie 3, {label} : montant partiel pour {jurisdiction} ({code})."),
-                "page_index": page_index,
-                "bbox": [cell_left + .5, top + .5, cell_right - .5, bottom - .5],
-                "label_bbox": label_bbox,
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": "t2203-part3-central-s11-subtotal-v1",
-                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                "evidence": {"localized_output_label": localized_row,
-                    "localized_output_label_bbox": label_bbox,
-                    "equals_marker_bbox": [float(equals[0][key]) for key in ("x0", "top", "x1", "bottom")],
-                    "jurisdiction_code": code, "jurisdiction": jurisdiction,
-                    "row_top_rule_y": top, "row_bottom_rule_y": bottom,
-                    "cell_border_x": [cell_left, cell_right], "decimal_divider_x": divider,
-                    "source_page_index": page_index},
-            })
-            inputs = [str(candidate["field_id"]) for candidate in preceding_candidates
-                      if candidate.get("page_index") == page_index and candidate.get("value_type") == "decimal"
-                      and candidate.get("bbox", [0, 0, 0, 0])[0] >= cell_left - .8
-                      and candidate.get("bbox", [0, 0, 0, 0])[2] <= cell_right + .8
-                      and 100 <= candidate.get("bbox", [0, 0, 0, 0])[1]
-                      and candidate.get("bbox", [0, 0, 0, 0])[3] <= top + .6]
-            if not inputs:
-                raise ValueError(f"T2203 S11 subtotal for {code} has no mapped amount inputs")
-            rule_text = (
-                f"Add the amount fields above in the {jurisdiction} column to calculate Subtotal (S11)MJ."
-                if language == "en" else
-                f"Additionnez les montants ci-dessus dans la colonne {code} pour calculer le total partiel (S11)MJ."
-            )
-            rules.append({
-                "rule_id": f"T2203:{edition_id}:part3:central-s11-subtotal:{code.lower()}",
-                "rule_kind": "calculation_instruction", "rule_text": rule_text,
-                "logic_status": "written_only", "extraction_method": "t2203-part3-central-s11-subtotal-v1",
-                "source_page_index": page_index, "input_field_ids": inputs, "output_field_ids": [field_id],
-                "condition_text": None,
-                "evidence": {"localized_source_label": localized_row,
-                    "plus_operators_indicate_addition": True, "jurisdiction_code": code,
-                    "source_page_index": page_index},
-            })
-        return fields, rules
+    pages = read_pdf_geometry(pdf_bytes, backend, page_indices=(page_index,))
+    if not pages:
+        raise ValueError("T2203 central Part 3 page is missing")
+    page = pages[0]
+    pattern = r"\s+".join(re.escape(part) for part in label.split())
+    label_rects = [[rect.left, rect.top, rect.right, rect.bottom]
+                   for rect in page.find_word_pattern(pattern, flags=re.IGNORECASE, y_tolerance=3)]
+    if len(label_rects) != 1:
+        raise ValueError("T2203 localized S11 subtotal label is not unique")
+    label_bbox = label_rects[0]
+    label_center = (label_bbox[1] + label_bbox[3]) / 2
+    horizontal, vertical = page.axis_aligned_segments()
+    words = page.of_kind("word")
+    fields: list[dict[str, Any]] = []
+    rules: list[dict[str, Any]] = []
+    for column, code, jurisdiction, col_left, col_right, divider in jurisdictions:
+        equals = [word for word in words if word.text == "="
+                  and col_left <= word.bbox.left < col_left + 14
+                  and abs((word.bbox.top + word.bbox.bottom) / 2 - label_center) < 1.5]
+        if len(equals) != 1:
+            raise ValueError(f"T2203 S11 subtotal equals marker for {code} is not unique")
+        center = (equals[0].bbox.top + equals[0].bbox.bottom) / 2
+        cell_left, cell_right = col_left + 12.0, col_right
+        divider_matches = {(round(y0, 2), round(y1, 2)) for x, y0, y1 in vertical
+                           if abs(x - divider) < .7 and y0 <= center <= y1}
+        if len(divider_matches) != 1:
+            raise ValueError(f"T2203 S11 subtotal divider for {code} is not unique")
+        top, bottom = next(iter(divider_matches))
+        bottom_rules = {round(y, 2) for y, left, right in horizontal
+                        if abs(y - bottom) < .7 and left <= cell_left + .5
+                        and right >= cell_right - .5}
+        row_words = [word for word in words if word.bbox.left >= 24 and word.bbox.right <= 326
+                     and word.bbox.top >= top and word.bbox.bottom <= bottom]
+        localized_row = " ".join(word.text or "" for word in sorted(row_words, key=lambda w: w.bbox.left))
+        if not bottom_rules or not _localized_label_tokens_present([label], localized_row):
+            raise ValueError(f"T2203 S11 subtotal cell for {code} lacks verified bounds or label: "
+                             f"top={top}, bottom={bottom}, dividers={divider_matches}, label={localized_row!r}")
+        field_id = f"T2203:{edition_id}:worksheet_result:subtotal_s11mj.{column}:0:decimal"
+        fields.append({
+            "field_id": field_id, "identifier_kind": "worksheet_result",
+            "printed_identifier": label, "occurrence": 0, "value_type": "decimal",
+            "description": (f"Part 3, {label}: amount subtotal for {jurisdiction} ({code})." if language == "en"
+                           else f"Partie 3, {label} : montant partiel pour {jurisdiction} ({code})."),
+            "page_index": page_index,
+            "bbox": [cell_left + .5, top + .5, cell_right - .5, bottom - .5],
+            "label_bbox": label_bbox,
+            "coordinate_space": page.coordinate_space,
+            "extraction_method": "t2203-part3-central-s11-subtotal-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+            "evidence": {"localized_output_label": localized_row,
+                "localized_output_label_bbox": label_bbox,
+                "equals_marker_bbox": [equals[0].bbox.left, equals[0].bbox.top,
+                                       equals[0].bbox.right, equals[0].bbox.bottom],
+                "jurisdiction_code": code, "jurisdiction": jurisdiction,
+                "row_top_rule_y": top, "row_bottom_rule_y": bottom,
+                "cell_border_x": [cell_left, cell_right], "decimal_divider_x": divider,
+                "source_page_index": page_index},
+        })
+        inputs = [str(candidate["field_id"]) for candidate in preceding_candidates
+                  if candidate.get("page_index") == page_index and candidate.get("value_type") == "decimal"
+                  and candidate.get("bbox", [0, 0, 0, 0])[0] >= cell_left - .8
+                  and candidate.get("bbox", [0, 0, 0, 0])[2] <= cell_right + .8
+                  and 100 <= candidate.get("bbox", [0, 0, 0, 0])[1]
+                  and candidate.get("bbox", [0, 0, 0, 0])[3] <= top + .6]
+        if not inputs:
+            raise ValueError(f"T2203 S11 subtotal for {code} has no mapped amount inputs")
+        rule_text = (
+            f"Add the amount fields above in the {jurisdiction} column to calculate Subtotal (S11)MJ."
+            if language == "en" else
+            f"Additionnez les montants ci-dessus dans la colonne {code} pour calculer le total partiel (S11)MJ."
+        )
+        rules.append({
+            "rule_id": f"T2203:{edition_id}:part3:central-s11-subtotal:{code.lower()}",
+            "rule_kind": "calculation_instruction", "rule_text": rule_text,
+            "logic_status": "written_only", "extraction_method": "t2203-part3-central-s11-subtotal-v1",
+            "source_page_index": page_index, "input_field_ids": inputs, "output_field_ids": [field_id],
+            "condition_text": None,
+            "evidence": {"localized_source_label": localized_row,
+                "plus_operators_indicate_addition": True, "jurisdiction_code": code,
+                "source_page_index": page_index},
+        })
+    return fields, rules
 
 
 def _extract_t2203_western_subtotals_pdfplumber(

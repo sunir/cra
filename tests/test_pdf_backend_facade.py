@@ -985,3 +985,39 @@ def test_t2203_nss2mj_page33_preserves_backend_parity():
             assert max(abs(a - b) for a, b in zip(
                 baseline["label_bbox"], alternate["label_bbox"], strict=True,
             )) <= 2.1
+
+
+def test_t2203_central_s11_subtotals_use_intrinsic_geometry_backends():
+    from cra_forms.static_layout import extract_t2203_central_s11mj_subtotals
+
+    data_dir = Path(__file__).parents[1] / "data/sources/t1-t2203"
+    backend = PdfiumBackend()
+    page_columns = {
+        4: ((1, "NL", 338.75, 396.5), (2, "PE", 434.75, 492.5), (3, "NS", 530.75, 588.5)),
+        6: ((7, "NB", 338.75, 396.5), (8, "ON", 434.75, 492.5), (9, "MB", 530.75, 588.5)),
+        10: ((10, "YT", 338.75, 396.5), (11, "NT", 434.75, 492.5), (12, "NU", 530.75, 588.5)),
+    }
+    for language, filename in (("en", "t2203-25e.pdf"), ("fr", "t2203-25f.pdf")):
+        pdf_bytes = (data_dir / filename).read_bytes()
+        for page_index, columns in page_columns.items():
+            preceding = [{
+                "field_id": f"fixture:{code}:amount", "page_index": page_index,
+                "value_type": "decimal", "bbox": [left + 1, 120, right - 1, 132],
+            } for _, code, left, right in columns]
+            expected = extract_t2203_central_s11mj_subtotals(
+                pdf_bytes, "t2203-2025", language, preceding, page_index=page_index,
+            )
+            actual = extract_t2203_central_s11mj_subtotals(
+                pdf_bytes, "t2203-2025", language, preceding, page_index=page_index,
+                backend=backend,
+            )
+            assert len(expected[0]) == len(actual[0]) == 3
+            assert [rule["rule_text"] for rule in actual[1]] == [rule["rule_text"] for rule in expected[1]]
+            for baseline, alternate in zip(expected[0], actual[0], strict=True):
+                assert alternate["field_id"] == baseline["field_id"]
+                assert alternate["description"] == baseline["description"]
+                assert alternate["bbox"] == baseline["bbox"]
+                assert alternate["coordinate_space"] == "page_top_left_points"
+                assert max(abs(a - b) for a, b in zip(
+                    baseline["label_bbox"], alternate["label_bbox"], strict=True,
+                )) <= 2.0
