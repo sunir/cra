@@ -4475,7 +4475,7 @@ def test_t2203_sks12mj_page70_receipt_grid_and_credit_roundtrip(
     assert {field["value_type"] for field in receipt_fields} == {"text", "decimal"}
     assert {field["evidence"]["row"] for field in receipt_fields} == set(range(1, row_count + 1))
     assert all(field["page_index"] == 69 and field["label_bbox"]
-               and field["coordinate_space"] == "pymupdf_page_top_left_points" for field in fields)
+               and field["coordinate_space"] == "page_top_left_points" for field in fields)
     assert all(text not in {"+", "−", "–", "="} for text in visible)
     assert len(rules) == 9 and all(rule["logic_status"] == "written_only" for rule in rules)
     assert all(rule["rule_text"] in source for rule in rules)
@@ -4546,7 +4546,7 @@ def test_t2203_sk428mj_page71_worksheets_roundtrip_bilingually(tmp_path, languag
         (step, occurrence) for step in ("2", "3", "4", "5") for occurrence in range(3)
     } | {("6", 0)}
     assert all(field["page_index"] == 70 and field["label_bbox"]
-               and field["coordinate_space"] == "pymupdf_page_top_left_points" for field in fields)
+               and field["coordinate_space"] == "page_top_left_points" for field in fields)
     assert all(text not in {"+", "−", "–", "×", "="} for text in visible)
     assert all(rule["rule_text"] in source and rule["logic_status"] == "written_only" for rule in rules)
     assert {rule["output_field_ids"][0] for rule in rules if rule["rule_id"].endswith("transfer")} == {

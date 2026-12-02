@@ -6382,6 +6382,7 @@ def _extract_t2203_sks2mj_page68_pdfplumber(
 
 def _extract_t2203_sks12mj_page70_pdfplumber(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Map the receipt grid and writable amounts on Saskatchewan Schedule SK(S12)MJ."""
     if language not in {"en", "fr"}:
@@ -6424,246 +6425,227 @@ def _extract_t2203_sks12mj_page70_pdfplumber(
         "date": (24., 96.), "supplier": (96., 225.), "gst_hst": (225., 303.),
         "description": (303., 489.), "amount": (489., 570.),
     }
-    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
-        if len(doc.pages) <= 69:
-            raise ValueError("T2203 SK(S12)MJ page 70 is missing")
-        page = doc.pages[69]
-        raw_words=page.extract_words(x_tolerance=1.5,y_tolerance=3)
-        words=[(w["x0"],w["top"],w["x1"],w["bottom"],w["text"],0,0,0) for w in raw_words]
-        text=" ".join(w["text"] for w in raw_words)
-        required=[title,headers["date"].split()[0],headers["description"],labels["1"],labels["3"],"58340","5,000" if en else "5 000"]
-        if not _localized_label_tokens_present(required,text):
-            raise ValueError("T2203 SK(S12)MJ page-70 localized text does not match")
-        horizontals: list[tuple[float,float,float]]=[]
-        verticals: list[tuple[float,float,float]]=[]
-        def add_segment(x0,y0,x1,y1):
-            if abs(y0-y1)<.1: horizontals.append((float(y0),*sorted((float(x0),float(x1)))))
-            elif abs(x0-x1)<.1: verticals.append((float(x0),*sorted((float(y0),float(y1)))))
-        for line_item in page.lines:
-            add_segment(line_item["x0"],line_item["top"],line_item["x1"],line_item["bottom"])
-        for rect in page.rects:
-            x0,y0,x1,y1=(rect[key] for key in ("x0","top","x1","bottom"))
-            add_segment(x0,y0,x1,y0); add_segment(x1,y0,x1,y1)
-            add_segment(x1,y1,x0,y1); add_segment(x0,y1,x0,y0)
-        for curve in page.curves:
-            points=[(float(x),float(y)) for x,y in curve.get("pts",[])]
-            for (x0,y0),(x1,y1) in zip(points,points[1:]): add_segment(x0,y0,x1,y1)
+    pages = read_pdf_geometry(pdf_bytes, backend=backend, page_indices=(69,))
+    if not pages:
+        raise ValueError("T2203 SK(S12)MJ page 70 is missing")
+    page = pages[0]
+    words = [
+        (word.bbox.left, word.bbox.top, word.bbox.right, word.bbox.bottom,
+         word.text or "", 0, 0, 0)
+        for row in page.word_rows(y_tolerance=3.0) for word in row
+    ]
+    text = page.text
+    required=[title,headers["date"].split()[0],headers["description"],labels["1"],labels["3"],"58340","5,000" if en else "5 000"]
+    if not _localized_label_tokens_present(required,text):
+        raise ValueError("T2203 SK(S12)MJ page-70 localized text does not match")
+    horizontals, verticals = page.axis_aligned_segments()
 
-        def header_bbox(key: str) -> list[float]:
+    def header_bbox(key: str) -> list[float]:
+        left, right = column_ranges[key]
+        selected = [w for w in words if 165. <= w[1] < table_top and
+                    w[0] >= left - .1 and w[2] <= right + .1]
+        if not selected:
+            raise ValueError(f"T2203 SK(S12)MJ {key} column heading is missing")
+        return [min(w[0] for w in selected), min(w[1] for w in selected),
+                max(w[2] for w in selected), max(w[3] for w in selected)]
+
+    label_boxes = {key: header_bbox(key) for key in headers}
+    anchor_labels = ({"date": "Date", "supplier": "Name", "gst_hst": "GST/HST",
+                      "description": "Description", "amount": "Amount paid"} if en else
+                     {"date": "Date", "supplier": "Nom", "gst_hst": "TPS/TVH",
+                      "description": "Description", "amount": "Montant payé"})
+    # Check each actual row rule and amount cents divider before emitting any cells.
+    for row in range(row_count + 1):
+        y = table_top + 12. * row
+        for left, right in ((24., 96.), (96., 225.), (225., 303.), (303., 489.), (489., 570.)):
+            covered = max((hi for yy, lo, hi in horizontals
+                           if abs(yy - y) < .35 and lo <= left + .5 and hi >= right - .5), default=0.)
+            if covered < right - .5:
+                raise ValueError(f"T2203 SK(S12)MJ receipt row boundary {row} is missing")
+    plus_words = [w for w in words if w[4] == "+" and abs(w[0] - 491.8) < 1.]
+    if len(plus_words) != row_count - 1:
+        raise ValueError("T2203 SK(S12)MJ receipt-row count differs from the localized PDF")
+    fields: list[dict[str, Any]] = []
+    method = "t2203-sks12mj-page70-v1"
+    for row in range(row_count):
+        top = table_top + 12. * row
+        bottom = top + 12.
+        for key in ("date", "supplier", "gst_hst", "description", "amount"):
             left, right = column_ranges[key]
-            selected = [w for w in words if 165. <= w[1] < table_top and
-                        w[0] >= left - .1 and w[2] <= right + .1]
-            if not selected:
-                raise ValueError(f"T2203 SK(S12)MJ {key} column heading is missing")
-            return [min(w[0] for w in selected), min(w[1] for w in selected),
-                    max(w[2] for w in selected), max(w[3] for w in selected)]
-
-        label_boxes = {key: header_bbox(key) for key in headers}
-        anchor_labels = ({"date": "Date", "supplier": "Name", "gst_hst": "GST/HST",
-                          "description": "Description", "amount": "Amount paid"} if en else
-                         {"date": "Date", "supplier": "Nom", "gst_hst": "TPS/TVH",
-                          "description": "Description", "amount": "Montant payé"})
-        # Check each actual row rule and amount cents divider before emitting any cells.
-        for row in range(row_count + 1):
-            y = table_top + 12. * row
-            for left, right in ((24., 96.), (96., 225.), (225., 303.), (303., 489.), (489., 570.)):
-                covered = max((hi for yy, lo, hi in horizontals
-                               if abs(yy - y) < .35 and lo <= left + .5 and hi >= right - .5), default=0.)
-                if covered < right - .5:
-                    raise ValueError(f"T2203 SK(S12)MJ receipt row boundary {row} is missing")
-        plus_words = [w for w in words if w[4] == "+" and abs(w[0] - 491.8) < 1.]
-        if len(plus_words) != row_count - 1:
-            raise ValueError("T2203 SK(S12)MJ receipt-row count differs from the localized PDF")
-        fields: list[dict[str, Any]] = []
-        method = "t2203-sks12mj-page70-v1"
-        for row in range(row_count):
-            top = table_top + 12. * row
-            bottom = top + 12.
-            for key in ("date", "supplier", "gst_hst", "description", "amount"):
-                left, right = column_ranges[key]
-                if key == "amount" and row:
-                    left = 500.75
-                if key == "amount":
-                    divider_ok = any(abs(x - 552.) < .35 and y0 <= top + .5 and y1 >= bottom - .5
-                                     for x, y0, y1 in verticals)
-                    if not divider_ok:
-                        raise ValueError(f"T2203 SK(S12)MJ receipt amount row {row + 1} has no cents divider")
-                field_type = "decimal" if key == "amount" else "text"
-                row_no = row + 1
-                description = (f"Receipt row {row_no}: {headers[key]}." if en else
-                               f"Ligne de reçu {row_no} : {headers[key]}.")
-                fields.append({
-                    "field_id": f"T2203:{edition_id}:sks12mj:page70:receipt:row:{row_no:02d}:{key}:0:{field_type}",
-                    "identifier_kind": "table_cell", "printed_identifier": f"receipt-row-{row_no:02d}-{key}",
-                    "section_id": "SK(S12)MJ-receipts", "occurrence": 0,
-                    "value_type": field_type, "description": description,
-                    "page_index": 69, "bbox": [left + .5, top + .5, right - .5, bottom - .5],
-                    "label_bbox": label_boxes[key], "coordinate_space": "pymupdf_page_top_left_points",
-                    "extraction_method": method, "status": "geometry_candidate_review_required",
-                    "decimal_divider_x": 552. if key == "amount" else None,
-                    "evidence": {"form_section": "Schedule SK(S12)MJ eligible renovation receipts",
-                                 "localized_source_text": headers[key], "runtime_anchor_text": anchor_labels[key],
-                                 "row": row_no,
-                                 "row_count": row_count, "cell_x": [left, right],
-                                 "cell_y": [top, bottom], "decimal_divider_x": 552. if key == "amount" else None,
-                                 "operator_excluded": key == "amount" and row > 0},
-                })
-        line_labels = {
-            "1": "Total eligible expenses" if en else "Total des dépenses admissibles",
-            "3": "Line 1 minus line 2" if en else "Ligne 1 moins ligne 2",
-            "4": labels["4"],
-            "5": "Line 3 minus line 4 (if negative, enter \"0\")" if en else
-                 "Ligne 3 moins ligne 4 (si négatif, inscrivez « 0 »)",
-        }
-        for line, top, bottom, marker_y in calc_specs:
-            markers = [w for w in words if w[4] == line and abs(w[0] - 576.) < 1.
-                       and abs(w[1] - marker_y) < 1.5]
-            right = 570.25 if en else 570.5
-            left = 500.75
-            if len(markers) != 1 or not any(abs(y - bottom) < .35 and lo <= left + .1 and hi >= right - .5
-                                            for y, lo, hi in horizontals):
-                raise ValueError(f"T2203 SK(S12)MJ line {line} cell or marker is missing")
-            if not any(abs(x - 552.) < .35 and y0 <= top + .5 and y1 >= bottom - .5
-                       for x, y0, y1 in verticals):
-                raise ValueError(f"T2203 SK(S12)MJ line {line} cents divider is missing")
+            if key == "amount" and row:
+                left = 500.75
+            if key == "amount":
+                divider_ok = any(abs(x - 552.) < .35 and y0 <= top + .5 and y1 >= bottom - .5
+                                 for x, y0, y1 in verticals)
+                if not divider_ok:
+                    raise ValueError(f"T2203 SK(S12)MJ receipt amount row {row + 1} has no cents divider")
+            field_type = "decimal" if key == "amount" else "text"
+            row_no = row + 1
+            description = (f"Receipt row {row_no}: {headers[key]}." if en else
+                           f"Ligne de reçu {row_no} : {headers[key]}.")
             fields.append({
-                "field_id": f"T2203:{edition_id}:sks12mj:page70:line:{line}:0:decimal",
-                "identifier_kind": "line", "printed_identifier": line,
-                "section_id": "SK(S12)MJ-renovation-credit", "occurrence": 0,
-                "value_type": "decimal", "description": f"SK(S12)MJ line {line}: {line_labels[line]}.",
+                "field_id": f"T2203:{edition_id}:sks12mj:page70:receipt:row:{row_no:02d}:{key}:0:{field_type}",
+                "identifier_kind": "table_cell", "printed_identifier": f"receipt-row-{row_no:02d}-{key}",
+                "section_id": "SK(S12)MJ-receipts", "occurrence": 0,
+                "value_type": field_type, "description": description,
                 "page_index": 69, "bbox": [left + .5, top + .5, right - .5, bottom - .5],
-                "label_bbox": list(map(float, markers[0][:4])),
-                "coordinate_space": "pymupdf_page_top_left_points",
+                "label_bbox": label_boxes[key], "coordinate_space": page.coordinate_space,
                 "extraction_method": method, "status": "geometry_candidate_review_required",
-                "decimal_divider_x": 552.,
-                "evidence": {"form_section": "Schedule SK(S12)MJ Saskatchewan home renovation tax credit",
-                             "printed_line": line, "localized_source_text": line_labels[line],
-                             "cell_x": [left, right], "cell_y": [top, bottom],
-                             "decimal_divider_x": 552., "operator_excluded": True,
-                             "fixed_constants": (["$5,000 standard maximum", "$6,000 if all eligible family members are age 65+", "$1,000 base amount"] if en else
-                                                 ["maximum standard de 5 000 $", "maximum de 6 000 $ si tous les membres admissibles ont 65 ans ou plus", "montant de base de 1 000 $"]) if line in {"1", "3", "5"} else []},
+                "decimal_divider_x": 552. if key == "amount" else None,
+                "evidence": {"form_section": "Schedule SK(S12)MJ eligible renovation receipts",
+                             "localized_source_text": headers[key], "runtime_anchor_text": anchor_labels[key],
+                             "row": row_no,
+                             "row_count": row_count, "cell_x": [left, right],
+                             "cell_y": [top, bottom], "decimal_divider_x": 552. if key == "amount" else None,
+                             "operator_excluded": key == "amount" and row > 0},
             })
-        if len(fields) != row_count * 5 + 4:
-            raise ValueError("T2203 SK(S12)MJ page 70 candidate count is inconsistent")
-        return fields
-
+    line_labels = {
+        "1": "Total eligible expenses" if en else "Total des dépenses admissibles",
+        "3": "Line 1 minus line 2" if en else "Ligne 1 moins ligne 2",
+        "4": labels["4"],
+        "5": "Line 3 minus line 4 (if negative, enter \"0\")" if en else
+             "Ligne 3 moins ligne 4 (si négatif, inscrivez « 0 »)",
+    }
+    for line, top, bottom, marker_y in calc_specs:
+        markers = [w for w in words if w[4] == line and abs(w[0] - 576.) < 1.
+                   and abs(w[1] - marker_y) < 1.5]
+        right = 570.25 if en else 570.5
+        left = 500.75
+        if len(markers) != 1 or not any(abs(y - bottom) < .35 and lo <= left + .1 and hi >= right - .5
+                                        for y, lo, hi in horizontals):
+            raise ValueError(f"T2203 SK(S12)MJ line {line} cell or marker is missing")
+        if not any(abs(x - 552.) < .35 and y0 <= top + .5 and y1 >= bottom - .5
+                   for x, y0, y1 in verticals):
+            raise ValueError(f"T2203 SK(S12)MJ line {line} cents divider is missing")
+        fields.append({
+            "field_id": f"T2203:{edition_id}:sks12mj:page70:line:{line}:0:decimal",
+            "identifier_kind": "line", "printed_identifier": line,
+            "section_id": "SK(S12)MJ-renovation-credit", "occurrence": 0,
+            "value_type": "decimal", "description": f"SK(S12)MJ line {line}: {line_labels[line]}.",
+            "page_index": 69, "bbox": [left + .5, top + .5, right - .5, bottom - .5],
+            "label_bbox": list(map(float, markers[0][:4])),
+            "coordinate_space": page.coordinate_space,
+            "extraction_method": method, "status": "geometry_candidate_review_required",
+            "decimal_divider_x": 552.,
+            "evidence": {"form_section": "Schedule SK(S12)MJ Saskatchewan home renovation tax credit",
+                         "printed_line": line, "localized_source_text": line_labels[line],
+                         "cell_x": [left, right], "cell_y": [top, bottom],
+                         "decimal_divider_x": 552., "operator_excluded": True,
+                         "fixed_constants": (["$5,000 standard maximum", "$6,000 if all eligible family members are age 65+", "$1,000 base amount"] if en else
+                                             ["maximum standard de 5 000 $", "maximum de 6 000 $ si tous les membres admissibles ont 65 ans ou plus", "montant de base de 1 000 $"]) if line in {"1", "3", "5"} else []},
+        })
+    if len(fields) != row_count * 5 + 4:
+        raise ValueError("T2203 SK(S12)MJ page 70 candidate count is inconsistent")
+    return fields
 
 def _extract_t2203_sk428mj_page71_pdfplumber(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Map writable age, spouse, dependant, and infirm-dependant cells on SK428MJ."""
     if language not in {"en", "fr"}:
         raise ValueError("T2203 SK428MJ page 71 requires an official language")
     en = language == "en"
-    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
-        if len(doc.pages) <= 70:
-            raise ValueError("T2203 SK428MJ worksheet page 71 is missing")
-        page = doc.pages[70]
-        raw_words=page.extract_words(x_tolerance=1.5,y_tolerance=3)
-        text=" ".join(word["text"] for word in raw_words)
-        required = (("Worksheet SK428MJ", "Age amount", "Spouse or common-law partner amount",
-                     "Amount for an eligible dependant", "Amount for infirm dependants age 18 or older",
-                     "58080", "58120", "58160", "58200") if en else
-                    ("Feuille de travail SK428MJ", "Montant en raison de l'âge",
-                     "Montant pour époux ou conjoint de fait", "Montant pour une personne à charge admissible",
-                     "personnes à charge âgées de 18 ans ou plus ayant une déficience",
-                     "58080", "58120", "58160", "58200"))
-        if not _localized_label_tokens_present(list(required),text):
-            raise ValueError("T2203 SK428MJ page 71 localized worksheet text does not match")
+    pages = read_pdf_geometry(pdf_bytes, backend=backend, page_indices=(70,))
+    if not pages:
+        raise ValueError("T2203 SK428MJ worksheet page 71 is missing")
+    page = pages[0]
+    raw_words = [
+        {"text": word.text or "", "x0": word.bbox.left, "top": word.bbox.top,
+         "x1": word.bbox.right, "bottom": word.bbox.bottom}
+        for row in page.word_rows(y_tolerance=3.0) for word in row
+    ]
+    text = " ".join(word["text"] for word in raw_words)
+    required = (("Worksheet SK428MJ", "Age amount", "Spouse or common-law partner amount",
+                 "Amount for an eligible dependant", "Amount for infirm dependants age 18 or older",
+                 "58080", "58120", "58160", "58200") if en else
+                ("Feuille de travail SK428MJ", "Montant en raison de l'âge",
+                 "Montant pour époux ou conjoint de fait", "Montant pour une personne à charge admissible",
+                 "personnes à charge âgées de 18 ans ou plus ayant une déficience",
+                 "58080", "58120", "58160", "58200"))
+    if not _localized_label_tokens_present(list(required),text):
+        raise ValueError("T2203 SK428MJ page 71 localized worksheet text does not match")
 
-        # Each tuple is section, printed step, occurrence, box, cents divider,
-        # lower rule, and printed step marker. Fixed printed amounts/rates are
-        # deliberately excluded. French rows are measured independently.
-        rows: list[tuple[str, str, int, tuple[float,float,float,float], float, float, float]] = []
-        def add(section, step, occurrence, box, divider, bottom, marker_y):
-            rows.append((section, step, occurrence, box, divider, bottom, marker_y))
-        age = [
-            ("2", (389.75,198.,471.25,210.),453.),
-            ("4", (401.75,222.,471.25,234.),453.),
-            ("6", (500.75,246.,570.25,258.),552.),
-            ("7", (500.75,258.,570.5,282.),552.),
-        ]
-        for step, box, divider in age:
-            dy = -3. if not en else 0.
-            add("58080", step, 0, (box[0],box[1]+dy,box[2],box[3]+dy), divider, box[3]+dy,
-                {"2":205.5,"4":229.5,"6":253.5,"7":277.5}[step] + dy)
-        for section, top in (("58120",330.),("58160",414.)):
-            dy = -3. if not en else 0.
-            for step, box, divider in (
-                ("2",(500.75,top,570.25,top+12),552.),
-                ("3",(500.75,top+12,570.5,top+36),552.),
-            ):
-                add(section,step,0,(box[0],box[1]+dy,box[2],box[3]+dy),divider,box[3]+dy,
-                (top+7.5 if step=="2" else top+31.5)+dy)
-        dep_rows = (("2",525.,549.,544.5),("3",549.,573.,568.5),
-                    ("4",573.,597.,592.5),("5",597.,621.,616.5)) if not en else (
-                    ("2",531.,543.,538.5),("3",543.,564.,559.5),
-                    ("4",564.,585.,580.5),("5",585.,606.,601.5))
-        dep_boxes = [(290.75,372.25,354.),(389.75,471.25,453.),(488.75,570.25,552.)]
-        for occurrence,(x0,x1,divider) in enumerate(dep_boxes):
-            for step, y0, y1, marker_y in dep_rows:
-                add("58200",step,occurrence,(x0+12.,y0,x1,y1),divider,y1,marker_y)
-        total = (488.5,606. if en else 621.,570.5,630. if en else 645.)
-        add("58200","6",0,total,552.,total[3],625.5 if en else 640.5)
+    # Each tuple is section, printed step, occurrence, box, cents divider,
+    # lower rule, and printed step marker. Fixed printed amounts/rates are
+    # deliberately excluded. French rows are measured independently.
+    rows: list[tuple[str, str, int, tuple[float,float,float,float], float, float, float]] = []
+    def add(section, step, occurrence, box, divider, bottom, marker_y):
+        rows.append((section, step, occurrence, box, divider, bottom, marker_y))
+    age = [
+        ("2", (389.75,198.,471.25,210.),453.),
+        ("4", (401.75,222.,471.25,234.),453.),
+        ("6", (500.75,246.,570.25,258.),552.),
+        ("7", (500.75,258.,570.5,282.),552.),
+    ]
+    for step, box, divider in age:
+        dy = -3. if not en else 0.
+        add("58080", step, 0, (box[0],box[1]+dy,box[2],box[3]+dy), divider, box[3]+dy,
+            {"2":205.5,"4":229.5,"6":253.5,"7":277.5}[step] + dy)
+    for section, top in (("58120",330.),("58160",414.)):
+        dy = -3. if not en else 0.
+        for step, box, divider in (
+            ("2",(500.75,top,570.25,top+12),552.),
+            ("3",(500.75,top+12,570.5,top+36),552.),
+        ):
+            add(section,step,0,(box[0],box[1]+dy,box[2],box[3]+dy),divider,box[3]+dy,
+            (top+7.5 if step=="2" else top+31.5)+dy)
+    dep_rows = (("2",525.,549.,544.5),("3",549.,573.,568.5),
+                ("4",573.,597.,592.5),("5",597.,621.,616.5)) if not en else (
+                ("2",531.,543.,538.5),("3",543.,564.,559.5),
+                ("4",564.,585.,580.5),("5",585.,606.,601.5))
+    dep_boxes = [(290.75,372.25,354.),(389.75,471.25,453.),(488.75,570.25,552.)]
+    for occurrence,(x0,x1,divider) in enumerate(dep_boxes):
+        for step, y0, y1, marker_y in dep_rows:
+            add("58200",step,occurrence,(x0+12.,y0,x1,y1),divider,y1,marker_y)
+    total = (488.5,606. if en else 621.,570.5,630. if en else 645.)
+    add("58200","6",0,total,552.,total[3],625.5 if en else 640.5)
 
-        horizontal: list[tuple[float,float,float]] = []
-        vertical: list[tuple[float,float,float]] = []
-        def add_segment(x0,y0,x1,y1):
-            if abs(y0-y1)<.1: horizontal.append((float(y0),*sorted((float(x0),float(x1)))))
-            elif abs(x0-x1)<.1: vertical.append((float(x0),*sorted((float(y0),float(y1)))))
-        for line_item in page.lines:
-            add_segment(line_item["x0"],line_item["top"],line_item["x1"],line_item["bottom"])
-        for rect in page.rects:
-            x0,y0,x1,y1=(rect[key] for key in ("x0","top","x1","bottom"))
-            add_segment(x0,y0,x1,y0); add_segment(x1,y0,x1,y1)
-            add_segment(x1,y1,x0,y1); add_segment(x0,y1,x0,y0)
-        for curve in page.curves:
-            points=[(float(x),float(y)) for x,y in curve.get("pts",[])]
-            for (x0,y0),(x1,y1) in zip(points,points[1:]): add_segment(x0,y0,x1,y1)
-        words=[(w["x0"],w["top"],w["x1"],w["bottom"],w["text"],0,0,0) for w in raw_words]
-        out=[]
-        for section,step,occurrence,box,divider,bottom,marker_y in rows:
-            x0,y0,x1,y1=box
-            matching=sorted((left,right) for y,left,right in horizontal if abs(y-bottom)<.2)
-            covered=x0+.5
-            for left,right in matching:
-                if left<=covered+.2:
-                    covered=max(covered,right)
-            if covered < x1-.5:
-                raise ValueError(f"T2203 SK428MJ {section} step {step} occurrence {occurrence} lower edge is missing")
-            if not any(abs(x-divider)<.2 and a<=y1+.2 and b>=y1-.2 for x,a,b in vertical):
-                # The final result cells have a separate vertical decimal divider.
-                raise ValueError(f"T2203 SK428MJ {section} step {step} decimal divider is missing")
-            marker_x = (477. if section=="58080" and step in {"2","4"} else 576.)
-            marker = [w for w in words if w[4]==step and abs((w[1]+w[3])/2-marker_y)<4
-                      and (w[0]>=marker_x-3 if section != "58200" else abs(w[0]-marker_x)<12)]
-            # Repeated table rows share printed step numbers across columns;
-            # row identity and column occurrence are preserved independently.
-            if not marker and section == "58200":
-                marker = [w for w in words if w[4]==step and abs((w[1]+w[3])/2-marker_y)<4]
-            if not marker:
-                raise ValueError(f"T2203 SK428MJ {section} step {step} printed marker is missing")
-            label=list(map(float,marker[0][:4]))
-            descriptions = {
-                "58080": (f"SK428MJ age amount worksheet step {step}." if en else f"Étape {step} du calcul du montant en raison de l'âge du SK428MJ."),
-                "58120": (f"SK428MJ spouse amount worksheet step {step}." if en else f"Étape {step} du calcul du montant pour époux du SK428MJ."),
-                "58160": (f"SK428MJ eligible dependant worksheet step {step}." if en else f"Étape {step} du calcul du montant pour personne à charge admissible du SK428MJ."),
-                "58200": (f"SK428MJ infirm dependant {occurrence+1}, worksheet step {step}." if en else f"Personne à charge ayant une déficience {occurrence+1}, étape {step}, du SK428MJ."),
-            }
-            out.append({
-                "field_id":f"T2203:{edition_id}:sk428mj-page71:{section}:{step}:{occurrence}:decimal",
-                "identifier_kind":"worksheet_step","printed_identifier":step,"section_id":section,
-                "occurrence":occurrence,"value_type":"decimal","description":descriptions[section],
-                "page_index":70,"bbox":[x0+.5,y0+.5,x1-.5,y1-.5],"label_bbox":label,
-                "coordinate_space":"pymupdf_page_top_left_points","decimal_divider_x":divider,
-                "extraction_method":"t2203-sk428mj-page71-v1","status":"geometry_candidate_review_required",
-                "evidence":{"form_section":section,"worksheet_step":step,"localized_source_text":text,
-                    "cell_bounds":[x0,y0,x1,y1],"decimal_divider_x":divider,"fixed_values_excluded":True,
-                    "occurrence_context":f"dependant_{occurrence+1}" if section=="58200" else None},
-            })
-        if len(out)!=21:
-            raise ValueError(f"T2203 SK428MJ page 71 expected 21 writable values, found {len(out)}")
-        return out
+    horizontal, vertical = page.axis_aligned_segments()
+    words=[(w["x0"],w["top"],w["x1"],w["bottom"],w["text"],0,0,0) for w in raw_words]
+    out=[]
+    for section,step,occurrence,box,divider,bottom,marker_y in rows:
+        x0,y0,x1,y1=box
+        matching=sorted((left,right) for y,left,right in horizontal if abs(y-bottom)<.2)
+        covered=x0+.5
+        for left,right in matching:
+            if left<=covered+.2:
+                covered=max(covered,right)
+        if covered < x1-.5:
+            raise ValueError(f"T2203 SK428MJ {section} step {step} occurrence {occurrence} lower edge is missing")
+        if not any(abs(x-divider)<.2 and a<=y1+.2 and b>=y1-.2 for x,a,b in vertical):
+            # The final result cells have a separate vertical decimal divider.
+            raise ValueError(f"T2203 SK428MJ {section} step {step} decimal divider is missing")
+        marker_x = (477. if section=="58080" and step in {"2","4"} else 576.)
+        marker = [w for w in words if w[4]==step and abs((w[1]+w[3])/2-marker_y)<4
+                  and (w[0]>=marker_x-3 if section != "58200" else abs(w[0]-marker_x)<12)]
+        # Repeated table rows share printed step numbers across columns;
+        # row identity and column occurrence are preserved independently.
+        if not marker and section == "58200":
+            marker = [w for w in words if w[4]==step and abs((w[1]+w[3])/2-marker_y)<4]
+        if not marker:
+            raise ValueError(f"T2203 SK428MJ {section} step {step} printed marker is missing")
+        label=list(map(float,marker[0][:4]))
+        descriptions = {
+            "58080": (f"SK428MJ age amount worksheet step {step}." if en else f"Étape {step} du calcul du montant en raison de l'âge du SK428MJ."),
+            "58120": (f"SK428MJ spouse amount worksheet step {step}." if en else f"Étape {step} du calcul du montant pour époux du SK428MJ."),
+            "58160": (f"SK428MJ eligible dependant worksheet step {step}." if en else f"Étape {step} du calcul du montant pour personne à charge admissible du SK428MJ."),
+            "58200": (f"SK428MJ infirm dependant {occurrence+1}, worksheet step {step}." if en else f"Personne à charge ayant une déficience {occurrence+1}, étape {step}, du SK428MJ."),
+        }
+        out.append({
+            "field_id":f"T2203:{edition_id}:sk428mj-page71:{section}:{step}:{occurrence}:decimal",
+            "identifier_kind":"worksheet_step","printed_identifier":step,"section_id":section,
+            "occurrence":occurrence,"value_type":"decimal","description":descriptions[section],
+            "page_index":70,"bbox":[x0+.5,y0+.5,x1-.5,y1-.5],"label_bbox":label,
+            "coordinate_space":page.coordinate_space,"decimal_divider_x":divider,
+            "extraction_method":"t2203-sk428mj-page71-v1","status":"geometry_candidate_review_required",
+            "evidence":{"form_section":section,"worksheet_step":step,"localized_source_text":text,
+                "cell_bounds":[x0,y0,x1,y1],"decimal_divider_x":divider,"fixed_values_excluded":True,
+                "occurrence_context":f"dependant_{occurrence+1}" if section=="58200" else None},
+        })
+    if len(out)!=21:
+        raise ValueError(f"T2203 SK428MJ page 71 expected 21 writable values, found {len(out)}")
+    return out
 
 
 def _extract_t2203_sk428mj_page72_pdfplumber(
