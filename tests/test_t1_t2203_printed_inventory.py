@@ -2278,7 +2278,7 @@ def test_t2203_mb428mj_tax_table_page56_cells_rules_and_fill_readback(
                        for bracket in range(3) ), ("9", 0),
     ]
     assert all(field["page_index"] == 55 and field["value_type"] == "decimal"
-               and field["coordinate_space"] == "pymupdf_page_top_left_points"
+               and field["coordinate_space"] == "page_top_left_points"
                and field["decimal_divider_x"] is not None for field in fields)
     assert all(rule["source_page_index"] == 55 and rule["logic_status"] == "written_only"
                and rule["rule_text"] in source for rule in rules)

@@ -4268,125 +4268,124 @@ def _extract_t2203_on428_tax_table_pdfplumber(
 
 
 def _extract_t2203_mb428mj_tax_table_pdfplumber(
-    pdf_bytes: bytes, edition_id: str, language: str,
+    pdf_bytes: bytes, edition_id: str, language: str, *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Extract the Manitoba three-bracket taxable-income calculation on PDF page 56."""
     if language not in {"en", "fr"}:
         raise ValueError("T2203 MB428MJ tax table requires an official language")
-    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
-        if len(doc.pages) <= 55:
-            raise ValueError("T2203 MB428MJ page 56 is missing")
-        page=doc.pages[55]; text=" ".join((page.extract_text() or "").split()); words=page.extract_words(x_tolerance=1.5,y_tolerance=3)
-        heading=("Part 4 – Manitoba Tax (multiple jurisdictions)" if language=="en" else
-                 "Partie 4 – Impôt du Manitoba (administrations multiples)")
-        line1_source=("Enter your taxable income from line 26000 of your return." if language=="en" else
-                      "Inscrivez votre revenu imposable selon la ligne 26000 de votre déclaration.")
-        if not _localized_label_tokens_present([heading,line1_source,"MB428MJ"], text):
-            raise ValueError("T2203 MB428MJ tax-table localized source is missing")
-        branches=(
-            ["Line 1 is $47,000 or less",
-             "Line 1 is more than $47,000 but not more than $100,000",
-             "Line 1 is more than $100,000"] if language=="en" else
-            ["La ligne 1 est de 47 000 $ ou moins",
-             "La ligne 1 est plus de 47 000 $ mais pas plus que 100 000 $",
-             "La ligne 1 est plus de 100 000 $"])
-        if not _localized_label_tokens_present(branches, text):
-            raise ValueError("T2203 MB428MJ tax-table branch headings do not match")
-        horizontals=[];verticals=[]
-        for edge in page.edges:
-            x0,x1=float(edge["x0"]),float(edge["x1"])
-            y0,y1=float(edge["top"]),float(edge["bottom"])
-            if abs(y0-y1)<.1: horizontals.append((y0,*sorted((x0,x1))))
-            elif abs(x0-x1)<.1: verticals.append((x0,*sorted((y0,y1))))
-        def horizontal_cell(y: float, x0: float, x1: float) -> bool:
-            covered=x0
-            for left,right in sorted((l,r) for yy,l,r in horizontals
-                                     if abs(yy-y)<.2 and r>=x0-.7 and l<=x1+.7):
-                if left>covered+.8: break
-                covered=max(covered,right)
-            return covered>=x1-.7
-        def divider_cell(x: float, top: float, bottom: float) -> bool:
-            return any(abs(xx-x)<.2 and y0<=top+.2 and y1>=bottom-.2
-                       for xx,y0,y1 in verticals)
-        # The top taxable-income amount and line 9 destination are cents-split
-        # underlines; the bracket cells share the same three measured columns.
-        top_line=(488.75,99.,570.51,111.,552.)
-        y_offset=6. if language=="fr" else 0.
-        destination_line=(488.75,270.+y_offset,570.51,282.+y_offset,552.)
-        for x0,top,x1,bottom,divider in (top_line,destination_line):
-            marker_number="1" if top==99. else "9"
-            marker_y=102. if top==99. else 273.+y_offset
-            if not horizontal_cell(bottom,x0,x1) or not divider_cell(divider,top,bottom) or len([
-                w for w in words if w["text"]==marker_number and abs(w["x0"]-576.)<1.5
-                and abs(w["top"]-marker_y)<2
-            ])!=1:
-                raise ValueError(f"T2203 MB428MJ line {marker_number} geometry is missing")
-        columns=[(284.75,354.51,336.),(392.75,462.51,444.),(500.75,570.51,552.)]
-        steps=(("2",165.,177.,168.),("4",189.,201.,192.),
-               ("6",213.,225.,216.),("8",237.,261.,252.))
-        out=[]
-        top_marker=[w for w in words if w["text"]=="1" and abs(w["x0"]-576.)<1.5 and abs(w["top"]-102.)<2]
-        out.append({"field_id":f"T2203:{edition_id}:mb428mj:tax-table:line:1:0:decimal",
-            "identifier_kind":"worksheet_step","printed_identifier":"1","section_id":"MB428MJ-tax-table",
-            "occurrence":0,"value_type":"decimal","description":line1_source,
-            "page_index":55,"bbox":[top_line[0]+.5,top_line[1]+.5,top_line[2]-.5,top_line[3]-.5],
-            "label_bbox":[float(top_marker[0]["x0"]),float(top_marker[0]["top"]),float(top_marker[0]["x1"]),float(top_marker[0]["bottom"])],"coordinate_space":"pymupdf_page_top_left_points",
-            "extraction_method":"t2203-mb428mj-tax-table-page56-v1",
-            "status":"geometry_candidate_review_required","decimal_divider_x":top_line[4],
-            "evidence":{"form_section":"MB428MJ Manitoba tax on taxable income","printed_line":"1",
-                "worksheet_role":"taxable_income","localized_heading":heading,
-                "localized_source_text":line1_source,"cell_rule_y":top_line[3],
-                "cell_x":[top_line[0],top_line[2]],"decimal_divider_x":top_line[4]}})
-        descriptions=(
-            {"2":"Amount from line 1","4":"Line 2 minus line 3 (cannot be negative)",
-             "6":"Line 4 multiplied by the percentage from line 5","8":"Line 6 plus line 7"}
-            if language=="en" else
-            {"2":"Montant de la ligne 1","4":"Ligne 2 moins ligne 3 (ne peut pas être négatif)",
-             "6":"Ligne 4 multipliée par le pourcentage de la ligne 5","8":"Ligne 6 plus ligne 7"})
-        for step,base_top,base_bottom,base_marker in steps:
-            top=base_top+y_offset; bottom=base_bottom+y_offset; marker_y=base_marker+y_offset
-            for occurrence,(x0,x1,divider) in enumerate(columns):
-                markers=[w for w in words if w["text"]==step and abs(w["x0"]-576.)<1.5
-                         and abs(w["top"]-marker_y)<2]
-                if len(markers)!=1 or not horizontal_cell(bottom,x0-.25,x1) \
-                        or not divider_cell(divider,top,bottom):
-                    raise ValueError(f"T2203 MB428MJ step {step}, bracket {occurrence+1} geometry is missing")
-                out.append({"field_id":f"T2203:{edition_id}:mb428mj:tax-table:line:{step}:{occurrence}:decimal",
-                    "identifier_kind":"worksheet_step","printed_identifier":step,"section_id":"MB428MJ-tax-table",
-                    "occurrence":occurrence,"value_type":"decimal",
-                    "description":f"MB428MJ line {step}, {branches[occurrence]}: {descriptions[step]}.",
-                    "page_index":55,"bbox":[x0,top+.5,x1-.5,bottom-.5],
-                    "label_bbox":[float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
-                    "coordinate_space":"pymupdf_page_top_left_points",
-                    "extraction_method":"t2203-mb428mj-tax-table-page56-v1",
-                    "status":"geometry_candidate_review_required","decimal_divider_x":divider,
-                    "evidence":{"form_section":"MB428MJ Manitoba tax on taxable income",
-                        "printed_line":step,"worksheet_role":f"bracket{occurrence+1}-line{step}",
-                        "localized_heading":heading,"localized_branch_heading":branches[occurrence],
-                        "localized_source_text":descriptions[step],"cell_rule_y":bottom,
-                        "cell_x":[x0,x1],"decimal_divider_x":divider}})
-        destination_marker=[w for w in words if w["text"]=="9" and abs(w["x0"]-576.)<1.5
-                            and abs(w["top"]-(273.+y_offset))<2]
-        if len(destination_marker)!=1:
-            raise ValueError("T2203 MB428MJ line-9 marker is missing")
-        out.append({"field_id":f"T2203:{edition_id}:mb428mj:tax-table:line:9:0:decimal",
-            "identifier_kind":"line","printed_identifier":"9","section_id":"MB428MJ-tax-table",
-            "occurrence":0,"value_type":"decimal",
-            "description":("Manitoba tax on taxable income from line 8" if language=="en" else
-                           "Impôt du Manitoba sur le revenu imposable selon la ligne 8"),
-            "page_index":55,"bbox":[destination_line[0]+.5,destination_line[1]+.5,
-                                      destination_line[2]-.5,destination_line[3]-.5],
-            "label_bbox":[float(destination_marker[0]["x0"]),float(destination_marker[0]["top"]),float(destination_marker[0]["x1"]),float(destination_marker[0]["bottom"])],
-            "coordinate_space":"pymupdf_page_top_left_points",
-            "extraction_method":"t2203-mb428mj-tax-table-page56-v1",
-            "status":"geometry_candidate_review_required","decimal_divider_x":destination_line[4],
-            "evidence":{"form_section":"MB428MJ Manitoba tax on taxable income",
-                "printed_line":"9","worksheet_role":"selected_bracket_tax",
-                "localized_heading":heading,"anchor_text":"9","cell_rule_y":destination_line[3],
-                "cell_x":[destination_line[0],destination_line[2]],
-                "decimal_divider_x":destination_line[4]}})
-        if len(out)!=14: raise ValueError("T2203 MB428MJ tax table must yield 14 cells")
-        return out
+    pages = read_pdf_geometry(pdf_bytes, backend, page_indices=(55,))
+    if not pages:
+        raise ValueError("T2203 MB428MJ page 56 is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    words = [{"text": word.text or "", "x0": word.bbox.left, "top": word.bbox.top,
+              "x1": word.bbox.right, "bottom": word.bbox.bottom}
+             for word in page.of_kind("word")]
+    heading=("Part 4 – Manitoba Tax (multiple jurisdictions)" if language=="en" else
+             "Partie 4 – Impôt du Manitoba (administrations multiples)")
+    line1_source=("Enter your taxable income from line 26000 of your return." if language=="en" else
+                  "Inscrivez votre revenu imposable selon la ligne 26000 de votre déclaration.")
+    if not _localized_label_tokens_present([heading,line1_source,"MB428MJ"], text):
+        raise ValueError("T2203 MB428MJ tax-table localized source is missing")
+    branches=(
+        ["Line 1 is $47,000 or less",
+         "Line 1 is more than $47,000 but not more than $100,000",
+         "Line 1 is more than $100,000"] if language=="en" else
+        ["La ligne 1 est de 47 000 $ ou moins",
+         "La ligne 1 est plus de 47 000 $ mais pas plus que 100 000 $",
+         "La ligne 1 est plus de 100 000 $"])
+    if not _localized_label_tokens_present(branches, text):
+        raise ValueError("T2203 MB428MJ tax-table branch headings do not match")
+    horizontals, verticals = page.axis_aligned_segments()
+    def horizontal_cell(y: float, x0: float, x1: float) -> bool:
+        covered=x0
+        for left,right in sorted((l,r) for yy,l,r in horizontals
+                                 if abs(yy-y)<.2 and r>=x0-.7 and l<=x1+.7):
+            if left>covered+.8: break
+            covered=max(covered,right)
+        return covered>=x1-.7
+    def divider_cell(x: float, top: float, bottom: float) -> bool:
+        return any(abs(xx-x)<.2 and y0<=top+.2 and y1>=bottom-.2
+                   for xx,y0,y1 in verticals)
+    # The top taxable-income amount and line 9 destination are cents-split
+    # underlines; the bracket cells share the same three measured columns.
+    top_line=(488.75,99.,570.51,111.,552.)
+    y_offset=6. if language=="fr" else 0.
+    destination_line=(488.75,270.+y_offset,570.51,282.+y_offset,552.)
+    for x0,top,x1,bottom,divider in (top_line,destination_line):
+        marker_number="1" if top==99. else "9"
+        marker_y=102. if top==99. else 273.+y_offset
+        if not horizontal_cell(bottom,x0,x1) or not divider_cell(divider,top,bottom) or len([
+            w for w in words if w["text"]==marker_number and abs(w["x0"]-576.)<1.5
+            and abs(w["top"]-marker_y)<2
+        ])!=1:
+            raise ValueError(f"T2203 MB428MJ line {marker_number} geometry is missing")
+    columns=[(284.75,354.51,336.),(392.75,462.51,444.),(500.75,570.51,552.)]
+    steps=(("2",165.,177.,168.),("4",189.,201.,192.),
+           ("6",213.,225.,216.),("8",237.,261.,252.))
+    out=[]
+    top_marker=[w for w in words if w["text"]=="1" and abs(w["x0"]-576.)<1.5 and abs(w["top"]-102.)<2]
+    out.append({"field_id":f"T2203:{edition_id}:mb428mj:tax-table:line:1:0:decimal",
+        "identifier_kind":"worksheet_step","printed_identifier":"1","section_id":"MB428MJ-tax-table",
+        "occurrence":0,"value_type":"decimal","description":line1_source,
+        "page_index":55,"bbox":[top_line[0]+.5,top_line[1]+.5,top_line[2]-.5,top_line[3]-.5],
+        "label_bbox":[float(top_marker[0]["x0"]),float(top_marker[0]["top"]),float(top_marker[0]["x1"]),float(top_marker[0]["bottom"])],"coordinate_space":page.coordinate_space,
+        "extraction_method":"t2203-mb428mj-tax-table-page56-v1",
+        "status":"geometry_candidate_review_required","decimal_divider_x":top_line[4],
+        "evidence":{"form_section":"MB428MJ Manitoba tax on taxable income","printed_line":"1",
+            "worksheet_role":"taxable_income","localized_heading":heading,
+            "localized_source_text":line1_source,"cell_rule_y":top_line[3],
+            "cell_x":[top_line[0],top_line[2]],"decimal_divider_x":top_line[4]}})
+    descriptions=(
+        {"2":"Amount from line 1","4":"Line 2 minus line 3 (cannot be negative)",
+         "6":"Line 4 multiplied by the percentage from line 5","8":"Line 6 plus line 7"}
+        if language=="en" else
+        {"2":"Montant de la ligne 1","4":"Ligne 2 moins ligne 3 (ne peut pas être négatif)",
+         "6":"Ligne 4 multipliée par le pourcentage de la ligne 5","8":"Ligne 6 plus ligne 7"})
+    for step,base_top,base_bottom,base_marker in steps:
+        top=base_top+y_offset; bottom=base_bottom+y_offset; marker_y=base_marker+y_offset
+        for occurrence,(x0,x1,divider) in enumerate(columns):
+            markers=[w for w in words if w["text"]==step and abs(w["x0"]-576.)<1.5
+                     and abs(w["top"]-marker_y)<2]
+            if len(markers)!=1 or not horizontal_cell(bottom,x0-.25,x1) \
+                    or not divider_cell(divider,top,bottom):
+                raise ValueError(f"T2203 MB428MJ step {step}, bracket {occurrence+1} geometry is missing")
+            out.append({"field_id":f"T2203:{edition_id}:mb428mj:tax-table:line:{step}:{occurrence}:decimal",
+                "identifier_kind":"worksheet_step","printed_identifier":step,"section_id":"MB428MJ-tax-table",
+                "occurrence":occurrence,"value_type":"decimal",
+                "description":f"MB428MJ line {step}, {branches[occurrence]}: {descriptions[step]}.",
+                "page_index":55,"bbox":[x0,top+.5,x1-.5,bottom-.5],
+                "label_bbox":[float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
+                "coordinate_space":page.coordinate_space,
+                "extraction_method":"t2203-mb428mj-tax-table-page56-v1",
+                "status":"geometry_candidate_review_required","decimal_divider_x":divider,
+                "evidence":{"form_section":"MB428MJ Manitoba tax on taxable income",
+                    "printed_line":step,"worksheet_role":f"bracket{occurrence+1}-line{step}",
+                    "localized_heading":heading,"localized_branch_heading":branches[occurrence],
+                    "localized_source_text":descriptions[step],"cell_rule_y":bottom,
+                    "cell_x":[x0,x1],"decimal_divider_x":divider}})
+    destination_marker=[w for w in words if w["text"]=="9" and abs(w["x0"]-576.)<1.5
+                        and abs(w["top"]-(273.+y_offset))<2]
+    if len(destination_marker)!=1:
+        raise ValueError("T2203 MB428MJ line-9 marker is missing")
+    out.append({"field_id":f"T2203:{edition_id}:mb428mj:tax-table:line:9:0:decimal",
+        "identifier_kind":"line","printed_identifier":"9","section_id":"MB428MJ-tax-table",
+        "occurrence":0,"value_type":"decimal",
+        "description":("Manitoba tax on taxable income from line 8" if language=="en" else
+                       "Impôt du Manitoba sur le revenu imposable selon la ligne 8"),
+        "page_index":55,"bbox":[destination_line[0]+.5,destination_line[1]+.5,
+                                  destination_line[2]-.5,destination_line[3]-.5],
+        "label_bbox":[float(destination_marker[0]["x0"]),float(destination_marker[0]["top"]),float(destination_marker[0]["x1"]),float(destination_marker[0]["bottom"])],
+        "coordinate_space":page.coordinate_space,
+        "extraction_method":"t2203-mb428mj-tax-table-page56-v1",
+        "status":"geometry_candidate_review_required","decimal_divider_x":destination_line[4],
+        "evidence":{"form_section":"MB428MJ Manitoba tax on taxable income",
+            "printed_line":"9","worksheet_role":"selected_bracket_tax",
+            "localized_heading":heading,"anchor_text":"9","cell_rule_y":destination_line[3],
+            "cell_x":[destination_line[0],destination_line[2]],
+            "decimal_divider_x":destination_line[4]}})
+    if len(out)!=14: raise ValueError("T2203 MB428MJ tax table must yield 14 cells")
+    return out
 
 
 def _extract_t2203_sk428mj_tax_table_pdfplumber(
