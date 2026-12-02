@@ -1,0 +1,16 @@
+{
+  "experiment": "[P6] Test intrinsic PageGeometry against exact PES2MJ rule text",
+  "hypothesis": "PageGeometry normalized text and word bboxes preserve exact bilingual source phrase assertions for T2203 PES2MJ page 25.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'pes2mj_page25_cells_and_written_rules'",
+    "passed": 0,
+    "failed": 2,
+    "deselected": 327,
+    "languages": ["en", "fr"],
+    "failure": "In both languages at least one full rule_text phrase was not a contiguous substring of PageGeometry.text.",
+    "operator_bbox_check": "The run did not reach the subsequent arithmetic-operator-in-cell assertions.",
+    "migration_kept": false
+  },
+  "assessment": "The exact ordered-text assertion cannot be replaced with PageGeometry.text for this multi-column worksheet without changing what is checked. The attempted migration was reverted. The current PyMuPDF text and word-box checks remain until an equivalent intrinsic ordering strategy is demonstrated.",
+  "date": "2026-12-02"
+}

@@ -640,3 +640,8 @@ The T2203 PE young-children worksheet test now reads source text from
 `PageGeometry` rather than PyMuPDF. The exact source-phrase assertion remains
 in place, and both language cases passed (2/2). See [young-children
 PageGeometry migration evidence](evidence/test-t2203-pagegeometry-young-children.json).
+
+A PES2MJ page 25 migration probe failed in both languages: the exact full-rule
+phrase assertion was not preserved by `PageGeometry.text` (0/2 passed), so the
+test still uses PyMuPDF. Its later arithmetic-symbol-in-cell checks were not
+reached. See [PES2MJ text-order experiment](evidence/test-t2203-pes2mj-pagegeometry-text-order.json).
