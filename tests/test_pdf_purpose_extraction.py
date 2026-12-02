@@ -5,7 +5,7 @@ import json
 import sqlite3
 from pathlib import Path
 
-import pymupdf
+from pypdf import PdfReader
 import pytest
 
 from cra_forms.catalog import describe_form
@@ -163,8 +163,7 @@ def test_all_pinned_t2_indexed_pdfs_have_hash_verified_purpose_coverage():
         form_id = manifest["form_id"]
         pdf_path = manifest_path.with_suffix("").with_suffix(".pdf")
         assert hashlib.sha256(pdf_path.read_bytes()).hexdigest() == manifest["sha256"]
-        with pymupdf.open(pdf_path) as document:
-            page_text = document[0].get_text("text")
+        page_text = PdfReader(pdf_path).pages[0].extract_text()
         pdf_purpose, method = _pdf_document_purpose_candidate(pdf_path, page_text, language)
         purpose = manifest.get("purpose") or pdf_purpose
         if not purpose:
@@ -181,8 +180,7 @@ def test_all_pinned_t2_indexed_pdfs_have_hash_verified_purpose_coverage():
 
 def test_t2sch360_french_pdf_purpose_fallback_reads_standalone_bullet():
     pdf = next((ROOT / "data/sources/t2-indexed/T2SCH360/fr").glob("*.pdf"))
-    with pymupdf.open(pdf) as document:
-        candidate = _pdf_purpose_candidate(document[0].get_text("text"), "fr")
+    candidate = _pdf_purpose_candidate(PdfReader(pdf).pages[0].extract_text(), "fr")
 
     assert candidate
     assert candidate.startswith(
@@ -198,8 +196,7 @@ def test_t2sch360_french_pdf_purpose_fallback_reads_standalone_bullet():
 def test_t2sch444_claim_and_file_bullet_is_a_sourced_purpose_candidate(language, expected):
     source = json.loads((ROOT / "data/sources/t2-indexed/T2SCH444/source.json").read_text())
     pdf = ROOT / source["languages"][language]["pdf_path"]
-    with pymupdf.open(pdf) as document:
-        page_text = document[0].get_text("text")
+    page_text = PdfReader(pdf).pages[0].extract_text()
 
     candidate = _pdf_purpose_candidate(page_text, language)
 

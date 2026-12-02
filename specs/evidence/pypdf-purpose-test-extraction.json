@@ -1,0 +1,13 @@
+{
+  "experiment": "Use pypdf instead of PyMuPDF for purpose extraction tests",
+  "project": "P6",
+  "hypothesis": "pypdf page text extraction preserves the purpose-classification coverage in tests without requiring the AGPL/commercial PyMuPDF package for these tests.",
+  "scope": "tests/test_pdf_purpose_extraction.py only",
+  "result": {
+    "library_replaced": "PyMuPDF",
+    "library_used": "pypdf",
+    "test_result": "41 passed",
+    "purpose_extraction_behavior_changed": false
+  },
+  "limitations": "PyMuPDF remains used by 17 other test modules and in the optional test dependency. This does not establish whole-project license compliance."
+}
