@@ -1,0 +1,17 @@
+{
+  "experiment": "[P6] Replace PyMuPDF overlay searches with a shared PageGeometry bbox assertion helper",
+  "hypothesis": "PDFium-backed PageGeometry plus an exact digit-sequence matcher can preserve post-fill numeric bbox checks across Part 3 and territorial T2203 forms, including integer-only fields.",
+  "result": {
+    "first_test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'part3_worksheet_rows_roundtrip_bilingually or part3_month_count_is_an_integer_input or territorial_young_children_count_roundtrips_bilingually'",
+    "second_test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'repeated_dependant_income_occurrences_roundtrip_bilingually or part3_exception_credit_cells_roundtrip_bilingually or part3_final_credit_totals_roundtrip_bilingually'",
+    "passed": 12,
+    "failed": 0,
+    "deselected_per_run": [323, 323],
+    "languages": ["en", "fr"],
+    "test_cases": ["Part 3 rows", "Part 3 month count", "territorial child count", "repeated dependant income", "Part 3 exception credits", "Part 3 final credit totals"],
+    "assertions_preserved": ["whole/cents split around decimal divider", "integer value fully contained in candidate field", "repeated field page and occurrence geometry", "readback equality", "invalid decimals still rejected for whole-number controls"],
+    "PyMuPDF_document_opens_removed": 6
+  },
+  "assessment": "Six bilingual end-to-end tests now use a shared helper over PageGeometry and the PDFium backend for visible text bbox checks. All exact-digit and field-containment assertions passed. Integer-only controls use one exact digit-sequence query within the full candidate bbox.",
+  "date": "2026-12-02"
+}

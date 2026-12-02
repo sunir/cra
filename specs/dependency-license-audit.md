@@ -26,8 +26,9 @@ PDFium exposed no line-indexed glyphs or classified line/rectangle vectors.
 See [the ingest backend comparison](evidence/ingest-backend-comparison.json).
 
 PyMuPDF remains an AGPL-3.0-or-commercial test dependency. The current test
-tree has 209 PyMuPDF/fitz text references across 6 Python modules (including
-legacy coordinate-space labels), with executable imports in 2 modules. The
+tree currently has 181 PyMuPDF/fitz references across source, tests, and lock
+files. Six test modules contain 153 references (including legacy coordinate
+space labels); only `test_t1_t2203_printed_inventory.py` imports PyMuPDF. The
 full development/test environment is therefore not yet clear. The complete
 generic-intake test module now passes without importing PyMuPDF (89 passed,
 2 opt-in OCR skips), and its bilingual real-OCR checks passed separately. The
@@ -681,3 +682,8 @@ for decimal and percentage values. All 10 fields per language passed their
 whole/cents or full-percent bbox assertions, in addition to read/fill/readback
 (2/2). Part 1 and Part 5 were also rerun after adding digit-token-boundary
 handling; both passed both languages (4/4). See [Part 2 overlay evidence](evidence/test-t2203-part2-overlay-pagegeometry.json).
+Six further post-fill checks now use the shared helper: Part 3 rows, month
+count, territorial child count, repeated dependant income, exception credits,
+and final credit totals. All 12 English/French cases passed with exact digit
+and candidate-bbox checks, including integer validation. See [Part 3 overlay
+helper evidence](evidence/test-t2203-part3-overlay-helper-pagegeometry.json).

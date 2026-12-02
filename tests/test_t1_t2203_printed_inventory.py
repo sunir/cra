@@ -248,6 +248,24 @@ def _digit_sequence_pattern(value: str) -> str:
     return r"\s*".join(value)
 
 
+def _assert_overlay_value(page, field: dict, value: str) -> None:
+    """Assert rendered numeric text stays inside its catalogued field geometry."""
+    x0, y0, x1, y1 = (field[key] for key in ("x0", "y0", "x1", "y1"))
+    divider = field.get("decimal_divider_x")
+    if divider is None:
+        matches = page.find_word_pattern(rf"\b{_digit_sequence_pattern(value)}\b")
+        assert sum(x0 <= rect.left < rect.right <= x1
+                   and y0 <= rect.top < rect.bottom <= y1 for rect in matches) == 1
+        return
+    whole, cents = value.split(".")
+    whole_rects = page.find_word_pattern(rf"\b{_digit_sequence_pattern(whole)}\b")
+    cents_rects = page.find_word_pattern(rf"\b{_digit_sequence_pattern(cents)}\b")
+    assert sum(x0 <= rect.left < rect.right < divider
+               and y0 <= rect.top < rect.bottom <= y1 for rect in whole_rects) == 1
+    assert sum(divider < rect.left < rect.right <= x1
+               and y0 <= rect.top < rect.bottom <= y1 for rect in cents_rects) == 1
+
+
 def _review_static_candidates(pdf: Path, database: Path, field_ids: list[str]) -> None:
     """Exercise the explicit approval gate before static fields become writable."""
     source_sha256 = hashlib.sha256(pdf.read_bytes()).hexdigest()
@@ -8485,15 +8503,11 @@ def test_t2203_part3_worksheet_rows_roundtrip_bilingually(tmp_path, language, su
         output, database, "T2203", "T2203-2025-printed", language, list(values),
     )
     assert {field["field_id"]: field["value"] for field in readback["fields"]} == values
-    with pymupdf.open(output) as completed:
-        for field in fields.values():
-            whole, cents = values[field["field_id"]].split(".")
-            assert sum(field["x0"] <= rect.x0 < rect.x1 < field["decimal_divider_x"]
-                       and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
-                       for rect in completed[4].search_for(whole)) == 1
-            assert sum(field["decimal_divider_x"] < rect.x0 < rect.x1 <= field["x1"]
-                and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
-                for rect in completed[4].search_for(cents)) == 1
+    completed_page = read_pdf_geometry(
+        output.read_bytes(), PdfiumBackend(), page_indices=(4,),
+    )[0]
+    for field in fields.values():
+        _assert_overlay_value(completed_page, field, values[field["field_id"]])
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -8537,12 +8551,11 @@ def test_t2203_part3_month_count_is_an_integer_input(tmp_path, language, suffix)
     assert {item["field_id"]: item["value"] for item in read_static_form(
         output, database, "T2203", "T2203-2025-printed", language, [field["field_id"]],
     )["fields"]} == {field["field_id"]: "7"}
-    with pymupdf.open(output) as completed:
-        for candidate in [field, *amount_fields]:
-            visible = [rect for rect in completed[4].search_for(value[candidate["field_id"]])
-                       if candidate["x0"] <= rect.x0 < rect.x1 <= candidate["x1"]
-                       and candidate["y0"] <= rect.y0 < rect.y1 <= candidate["y1"]]
-            assert len(visible) == 1
+    completed_page = read_pdf_geometry(
+        output.read_bytes(), PdfiumBackend(), page_indices=(4,),
+    )[0]
+    for candidate in [field, *amount_fields]:
+        _assert_overlay_value(completed_page, candidate, value[candidate["field_id"]])
     for index, candidate in enumerate([field, *amount_fields]):
         with pytest.raises(ValueError, match="whole number"):
             fill_static_form(
@@ -8596,12 +8609,11 @@ def test_t2203_territorial_young_children_count_roundtrips_bilingually(tmp_path,
         output, database, "T2203", "T2203-2025-printed", language, list(values),
     )
     assert {field["field_id"]: field["value"] for field in readback["fields"]} == values
-    with pymupdf.open(output) as completed:
-        for candidate in candidates:
-            visible = [rect for rect in completed[10].search_for(values[candidate["field_id"]])
-                       if candidate["x0"] <= rect.x0 < rect.x1 <= candidate["x1"]
-                       and candidate["y0"] <= rect.y0 < rect.y1 <= candidate["y1"]]
-            assert len(visible) == 1
+    completed_page = read_pdf_geometry(
+        output.read_bytes(), PdfiumBackend(), page_indices=(10,),
+    )[0]
+    for candidate in candidates:
+        _assert_overlay_value(completed_page, candidate, values[candidate["field_id"]])
     with pytest.raises(ValueError, match="whole number"):
         fill_static_form(
             pdf, {count_field["field_id"]: "2.5"}, tmp_path / "invalid-child-count.pdf",
@@ -8639,16 +8651,15 @@ def test_t2203_repeated_dependant_income_occurrences_roundtrip_bilingually(tmp_p
         output, database, "T2203", "T2203-2025-printed", language, list(values),
     )
     assert {field["field_id"]: field["value"] for field in readback["fields"]} == values
-    with pymupdf.open(output) as completed:
-        for field in fields:
-            whole, cents = values[field["field_id"]].split(".")
-            page = completed[field["page_index"]]
-            assert sum(field["x0"] <= rect.x0 < rect.x1 < field["decimal_divider_x"]
-                       and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
-                       for rect in page.search_for(whole)) == 1
-            assert sum(field["decimal_divider_x"] < rect.x0 < rect.x1 <= field["x1"]
-                       and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
-                       for rect in page.search_for(cents)) == 1
+    completed_pages = {
+        page.page_index: page for page in read_pdf_geometry(
+            output.read_bytes(), PdfiumBackend(), page_indices=(8, 10),
+        )
+    }
+    for field in fields:
+        _assert_overlay_value(
+            completed_pages[field["page_index"]], field, values[field["field_id"]],
+        )
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -8693,15 +8704,11 @@ def test_t2203_part3_exception_credit_cells_roundtrip_bilingually(tmp_path, lang
         output, database, "T2203", "T2203-2025-printed", language, list(values),
     )
     assert {field["field_id"]: field["value"] for field in readback["fields"]} == values
-    with pymupdf.open(output) as completed:
-        for field in candidates:
-            whole, cents = values[field["field_id"]].split(".")
-            assert sum(field["x0"] <= rect.x0 < rect.x1 < field["decimal_divider_x"]
-                       and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
-                       for rect in completed[4].search_for(whole)) == 1
-            assert sum(field["decimal_divider_x"] < rect.x0 < rect.x1 <= field["x1"]
-                       and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
-                for rect in completed[4].search_for(cents)) == 1
+    completed_page = read_pdf_geometry(
+        output.read_bytes(), PdfiumBackend(), page_indices=(4,),
+    )[0]
+    for field in candidates:
+        _assert_overlay_value(completed_page, field, values[field["field_id"]])
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -8732,15 +8739,11 @@ def test_t2203_part3_final_credit_totals_roundtrip_bilingually(tmp_path, languag
         pdf, values, output, database, "T2203", "T2203-2025-printed", language,
     )
     assert {field["field_id"]: field["value"] for field in report["fields"]} == values
-    with pymupdf.open(output) as completed:
-        for field in candidates:
-            whole, cents = values[field["field_id"]].split(".")
-            assert sum(field["x0"] <= rect.x0 < rect.x1 < field["decimal_divider_x"]
-                       and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
-                       for rect in completed[4].search_for(whole)) == 1
-            assert sum(field["decimal_divider_x"] < rect.x0 < rect.x1 <= field["x1"]
-                       and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
-                       for rect in completed[4].search_for(cents)) == 1
+    completed_page = read_pdf_geometry(
+        output.read_bytes(), PdfiumBackend(), page_indices=(4,),
+    )[0]
+    for field in candidates:
+        _assert_overlay_value(completed_page, field, values[field["field_id"]])
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
