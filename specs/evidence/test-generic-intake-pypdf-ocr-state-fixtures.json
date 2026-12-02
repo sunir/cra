@@ -1,0 +1,19 @@
+{
+  "experiment": "[P6] Replace PyMuPDF blank-page fixtures in OCR state tests",
+  "hypothesis": "pypdf blank-page generation is sufficient for the generic-intake OCR persistence and failure-diagnostic tests, without changing their mocked OCR outcomes.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_generic_intake.py -q -k 'ocr_text_and_geometry_are_persisted_and_described or ocr_failure_diagnostic_is_persisted or same_hash_reingestion_upgrades_unavailable_ocr_page'",
+    "passed": 3,
+    "failed": 0,
+    "deselected": 88,
+    "fixtures_migrated_to_pypdf": 2,
+    "coverage": [
+      "OCR text and positioned spans persist and validate against the output schema",
+      "OCR unavailable diagnostic is persisted",
+      "same-hash OCR replay upgrades unavailable page state"
+    ]
+  },
+  "limitation": "Two cases use blank pages with mocked OCR output; the same-hash upgrade case retains an embedded image fixture and continues to require a PDF image producer.",
+  "assessment": "The changed tests no longer need PyMuPDF solely to create blank pages, and all three focused OCR state checks pass.",
+  "date": "2026-12-02"
+}

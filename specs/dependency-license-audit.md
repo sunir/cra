@@ -559,3 +559,8 @@ The wrong-source-language French AcroForm regression also now uses ReportLab;
 its focused test passed 1/1 while preserving all language-precedence
 assertions. See [language override fixture migration
 evidence](evidence/test-generic-intake-reportlab-language-override.json).
+
+Two generic-intake OCR persistence fixtures now use pypdf blank pages; the
+text/span persistence, unavailable diagnostic, and same-hash OCR replay checks
+passed 3/3. The replay case retains its image-only fixture. See [pypdf OCR state
+fixture migration evidence](evidence/test-generic-intake-pypdf-ocr-state-fixtures.json).

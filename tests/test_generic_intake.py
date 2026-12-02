@@ -2813,10 +2813,10 @@ def test_ocr_unavailable_is_reported_for_image_only_pages():
 
 def test_ocr_text_and_geometry_are_persisted_and_described(tmp_path, monkeypatch):
     pdf = tmp_path / "scanned-form.pdf"
-    doc = pymupdf.open()
-    doc.new_page(width=612, height=792)
-    doc.save(pdf)
-    doc.close()
+    writer = PdfWriter()
+    writer.add_blank_page(width=612, height=792)
+    with pdf.open("wb") as stream:
+        writer.write(stream)
     monkeypatch.setattr(
         generic_intake, "_page_text_and_spans",
         lambda page, **_kwargs: ("1\nForm T2202\nRecipient name", "ocr_augmented", [
@@ -2845,10 +2845,10 @@ def test_ocr_text_and_geometry_are_persisted_and_described(tmp_path, monkeypatch
 
 def test_ocr_failure_diagnostic_is_persisted(tmp_path, monkeypatch):
     pdf = tmp_path / "ocr-unavailable.pdf"
-    doc = pymupdf.open()
-    doc.new_page(width=612, height=792)
-    doc.save(pdf)
-    doc.close()
+    writer = PdfWriter()
+    writer.add_blank_page(width=612, height=792)
+    with pdf.open("wb") as stream:
+        writer.write(stream)
     monkeypatch.setattr(
         generic_intake, "_page_text_and_spans",
         lambda page, **_kwargs: ("", "ocr_unavailable", [], "RuntimeError: Tesseract is not installed"),
