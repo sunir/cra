@@ -1,0 +1,21 @@
+{
+  "experiment": "[P6] Replace PyMuPDF aligned-row AcroForm fixture with ReportLab",
+  "hypothesis": "ReportLab field placement and page text can preserve the aligned-row currency, printed-number, bbox, and replay regression without PyMuPDF.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_generic_intake.py -q -k acroform_candidates_use_aligned_row_evidence_and_refresh_on_replay",
+    "passed": 1,
+    "failed": 0,
+    "deselected": 90,
+    "fixture_writer": "ReportLab",
+    "field_rectangle_points": [300, 100, 390, 114],
+    "coverage": [
+      "capital-gains label and currency marker alignment",
+      "printed number to the right of the field",
+      "AcroForm bbox and type/description inference",
+      "same-hash replay refreshes derived candidates"
+    ]
+  },
+  "limitation": "ReportLab creates an AcroForm field with a tooltip rather than PyMuPDF's widget field-label property; the candidate inference and resulting geometry assertions pass.",
+  "assessment": "The aligned-row field geometry and ingestion assertions pass with a permissively licensed fixture writer.",
+  "date": "2026-12-02"
+}

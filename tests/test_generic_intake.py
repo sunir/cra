@@ -35,6 +35,8 @@ def _reportlab_form_pdf(
     title: str | None = None, text_lines: tuple[tuple[str, float, float], ...] = (),
 ) -> None:
     """Create a compact AcroForm fixture without a PDF-library test dependency."""
+    field_x: float = 48, field_top: float = 110,
+    field_width: float = 192, field_height: float = 22,
     canvas = Canvas(str(path), pagesize=(612, 792))
     if title:
         canvas.setTitle(title)
@@ -49,7 +51,8 @@ def _reportlab_form_pdf(
         if read_only:
             options["fieldFlags"] = "readOnly"
         canvas.acroForm.textfield(
-            name=field_name, tooltip=tooltip, x=48, y=792 - 132, width=192, height=22,
+            name=field_name, tooltip=tooltip, x=field_x,
+            y=792 - field_top - field_height, width=field_width, height=field_height,
             **options,
         )
     canvas.showPage()
@@ -2408,18 +2411,16 @@ def test_bilingual_pdf_fields_are_localized_from_field_text_without_language_hin
 
 def test_acroform_candidates_use_aligned_row_evidence_and_refresh_on_replay(tmp_path):
     pdf = tmp_path / "row-labelled-form.pdf"
-    doc = pymupdf.open()
-    page = doc.new_page(width=612, height=792)
-    page.insert_text((30, 110), "Capital gains pool opening balance (line 5)")
-    page.insert_text((290, 110), "$")
-    widget = pymupdf.Widget()
-    widget.field_name = "amount_1"
-    widget.field_type = pymupdf.PDF_WIDGET_TYPE_TEXT
-    widget.rect = pymupdf.Rect(300, 100, 390, 114)
-    page.add_widget(widget)
-    page.insert_text((396, 110), "1")
-    doc.save(pdf)
-    doc.close()
+    _reportlab_form_pdf(
+        pdf,
+        text_lines=(
+            ("Capital gains pool opening balance (line 5)", 30, 110),
+            ("$", 290, 110),
+            ("1", 396, 110),
+        ),
+        field_name="amount_1", field_x=300, field_top=100,
+        field_width=90, field_height=14,
+    )
 
     database = tmp_path / "row-labelled.sqlite"
     result = ingest_unclassified_pdf(pdf, database, source_language="en")
