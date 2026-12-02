@@ -1,0 +1,16 @@
+{
+  "experiment": "[P6] Migrate T2203 bilingual worksheet source-text checks to PageGeometry",
+  "hypothesis": "The intrinsic PDFium-backed text model preserves localized source phrase checks across caregiver, disability, medical, dividend, and political worksheet rules.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'caregiver_worksheet_repeated_fields_and_rules or disability_self_worksheet_inputs_and_rules or disability_transfer_worksheet_steps_and_conditions or medical_worksheets_bilingual_fields_rules_and_transfer or pe_medical_worksheets_bilingual_fields_rules_and_transfer or dividend_worksheet_bilingual_fields_rules_and_transfer or political_credit_worksheet_bilingual_branches_and_transfer or pe_dividend_worksheet_bilingual_rates_and_line13_transfer or pe_political_worksheet_branches_and_line57_transfer'",
+    "passed": 18,
+    "failed": 0,
+    "deselected": 311,
+    "languages": ["en", "fr"],
+    "test_families": ["caregiver", "disability self", "disability transfer", "medical", "PE medical", "dividend", "political credit", "PE dividend", "PE political"],
+    "PyMuPDF_document_opens_removed": 9,
+    "assertions_preserved": ["localized rule text remains present on its source page", "field identifiers and rule relationships remain intact", "bilingual rates and transfer destinations remain covered"]
+  },
+  "assessment": "All eighteen bilingual cases passed after routing test source-page text through the shared PageGeometry abstraction. Existing form-specific semantic and source-text assertions remain active.",
+  "date": "2026-12-02"
+}

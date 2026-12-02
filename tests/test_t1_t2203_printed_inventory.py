@@ -272,6 +272,14 @@ def _assert_overlay_value(page, field: dict, value: str) -> None:
                and y0 <= rect.top < rect.bottom <= y1 for rect in cents_rects) == 1
 
 
+def _source_page_text(pdf_bytes: bytes, page_index: int) -> str:
+    """Read normalized source text through the backend-neutral geometry model."""
+    page = read_pdf_geometry(
+        pdf_bytes, PdfiumBackend(), page_indices=(page_index,),
+    )[0]
+    return " ".join(page.text.split())
+
+
 def _review_static_candidates(pdf: Path, database: Path, field_ids: list[str]) -> None:
     """Exercise the explicit approval gate before static fields become writable."""
     source_sha256 = hashlib.sha256(pdf.read_bytes()).hexdigest()
@@ -1452,8 +1460,7 @@ def test_t2203_caregiver_worksheet_repeated_fields_and_rules(language, suffix):
     manifest=json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
     fields=extract_t2203_nl428_caregiver_candidates(pdf.read_bytes(),manifest["edition"],language)
     rules=extract_t2203_nl428_caregiver_rules(manifest["edition"],language,fields)
-    with pymupdf.open(pdf) as document:
-        source=" ".join(document[19].get_text("text").split())
+    source = _source_page_text(pdf.read_bytes(), 19)
     assert len(fields)==13 and len(rules)==14
     assert {f["occurrence"] for f in fields if f["printed_identifier"]!="6"}=={0,1,2}
     assert all(rule["logic_status"]=="written_only" for rule in rules)
@@ -1466,8 +1473,7 @@ def test_t2203_disability_self_worksheet_inputs_and_rules(language, suffix):
     manifest=json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
     fields=extract_t2203_nl428_disability_self_candidates(pdf.read_bytes(),manifest["edition"],language)
     rules=extract_t2203_nl428_disability_self_rules(manifest["edition"],language,fields)
-    with pymupdf.open(pdf) as document:
-        source=" ".join(document[19].get_text("text").split())
+    source = _source_page_text(pdf.read_bytes(), 19)
     assert len(fields)==4 and {f["printed_identifier"] for f in fields}=={"3","5","6","7"}
     assert len(rules)==5
     assert all(rule["logic_status"]=="written_only" for rule in rules)
@@ -1480,8 +1486,7 @@ def test_t2203_disability_transfer_worksheet_steps_and_conditions(language, suff
     manifest=json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
     fields=extract_t2203_nl428_disability_transfer_candidates(pdf.read_bytes(),manifest["edition"],language)
     rules=extract_t2203_nl428_disability_transfer_rules(manifest["edition"],language,fields)
-    with pymupdf.open(pdf) as document:
-        source=" ".join(document[19].get_text("text").split())
+    source = _source_page_text(pdf.read_bytes(), 19)
     assert len(fields)==9 and {f["printed_identifier"] for f in fields}=={"3","5","6","7","8","9","10","11","12"}
     assert all(f["occurrence"]==0 for f in fields)
     assert len(rules)==10 and all(r["logic_status"]=="written_only" for r in rules)
@@ -1498,8 +1503,7 @@ def test_t2203_medical_worksheets_bilingual_fields_rules_and_transfer(language, 
     me_destination=f"T2203:{manifest['edition']}:line_column:ME.1:0:decimal"
     rules=extract_t2203_nl428_medical_rules(manifest["edition"],language,fields,
         [*fields,{"field_id":destination},{"field_id":me_destination}])
-    with pymupdf.open(pdf) as document:
-        source=" ".join(document[20].get_text("text").split())
+    source = _source_page_text(pdf.read_bytes(), 20)
     assert len(fields)==13 and len(rules)==15
     assert {f["section_id"] for f in fields}=={"ME","58729"}
     assert {f["occurrence"] for f in fields if f["section_id"]=="58729"}=={0,1,2}
@@ -1523,8 +1527,7 @@ def test_t2203_pe_medical_worksheets_bilingual_fields_rules_and_transfer(languag
         manifest["edition"], language, fields,
         [*fields, {"field_id": destination}, {"field_id": me_destination}], jurisdiction="PE",
     )
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[28].get_text("text").split())
+    source = _source_page_text(pdf.read_bytes(), 28)
     assert len(fields) == 13 and len(rules) == 15
     assert all(field["page_index"] == 28 and field["field_id"].startswith(
         f"T2203:{manifest['edition']}:pe428mj-medical:") for field in fields)
@@ -1547,8 +1550,7 @@ def test_t2203_dividend_worksheet_bilingual_fields_rules_and_transfer(language, 
     rules = extract_t2203_nl428_dividend_rules(
         manifest["edition"], language, fields, [*fields, {"field_id": destination}],
     )
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[20].get_text("text").split())
+    source = _source_page_text(pdf.read_bytes(), 20)
     assert len(fields) == 6
     assert {field["printed_identifier"] for field in fields} == {"A", "B", "C", "1", "2", "3"}
     assert all(field["value_type"] == "decimal" and field["page_index"] == 20 for field in fields)
@@ -1605,8 +1607,7 @@ def test_t2203_pe_dividend_worksheet_bilingual_rates_and_line13_transfer(languag
         manifest["edition"], language, fields, [*fields, {"field_id": destination}],
         jurisdiction="PE",
     )
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[28].get_text("text").split())
+    source = _source_page_text(pdf.read_bytes(), 28)
     assert len(fields) == 6 and len(rules) == 7
     assert {field["printed_identifier"] for field in fields} == {"A", "B", "C", "1", "2", "3"}
     assert all(field["page_index"] == 28 and field["value_type"] == "decimal"
@@ -1629,8 +1630,7 @@ def test_t2203_pe_political_worksheet_branches_and_line57_transfer(language, suf
     rules = extract_t2203_nl428_political_rules(
         manifest["edition"], language, fields, jurisdiction="PE",
     )
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[28].get_text("text").split())
+    source = _source_page_text(pdf.read_bytes(), 28)
     destination = f"T2203:{manifest['edition']}:pe428mj:line:57:0:decimal"
     assert len(fields) == 12 and len(rules) == 17
     assert {field["occurrence"] for field in fields} == {0, 1, 2}
