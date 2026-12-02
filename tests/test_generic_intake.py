@@ -12,6 +12,7 @@ from pathlib import Path
 
 import pymupdf
 import pytest
+from reportlab.pdfgen.canvas import Canvas
 from jsonschema import Draft202012Validator
 from pypdf import PdfReader, PdfWriter
 from pypdf.errors import PdfReadError
@@ -25,6 +26,28 @@ from cra_forms.generic_runtime import (
 )
 from cra_forms.intake_coverage import intake_coverage_report
 from cra_forms.schema_validation import validate_contract
+
+
+def _reportlab_form_pdf(
+    path: Path, *, label: str | None = None, field_name: str | None = None,
+    tooltip: str | None = None, max_length: int | None = None, read_only: bool = False,
+) -> None:
+    """Create a compact AcroForm fixture without a PDF-library test dependency."""
+    canvas = Canvas(str(path), pagesize=(612, 792))
+    if label:
+        canvas.drawString(48, 792 - 90, label)
+    if field_name:
+        options = {}
+        if max_length is not None:
+            options["maxlen"] = max_length
+        if read_only:
+            options["fieldFlags"] = "readOnly"
+        canvas.acroForm.textfield(
+            name=field_name, tooltip=tooltip, x=48, y=792 - 124, width=172, height=24,
+            **options,
+        )
+    canvas.showPage()
+    canvas.save()
 
 
 @pytest.mark.parametrize(("label", "expected"), [
@@ -74,10 +97,10 @@ def test_image_page_ocr_is_serialized_across_harvest_workers():
 
 def test_prior_generic_intake_version_is_not_reused_as_current(tmp_path):
     pdf = tmp_path / "versioned-intake.pdf"
-    doc = pymupdf.open()
-    doc.new_page().insert_text((48, 48), "T4 Statement of Remuneration Paid")
-    doc.save(pdf)
-    doc.close()
+    canvas = Canvas(str(pdf), pagesize=(612, 792))
+    canvas.drawString(48, 792 - 48, "T4 Statement of Remuneration Paid")
+    canvas.showPage()
+    canvas.save()
 
     database = tmp_path / "versioned-intake.sqlite"
     result = ingest_unclassified_pdf(pdf, database)
@@ -176,18 +199,9 @@ def test_encrypted_pdf_is_recorded_as_failed_without_promoting_document(tmp_path
 
 def test_acroform_max_length_is_exposed_and_checked_before_writing(tmp_path):
     pdf = tmp_path / "max-length.pdf"
-    doc = pymupdf.open()
-    page = doc.new_page(width=612, height=792)
-    page.insert_text((48, 90), "Short label")
-    widget = pymupdf.Widget()
-    widget.field_name = "short_note"
-    widget.field_type = pymupdf.PDF_WIDGET_TYPE_TEXT
-    widget.field_label = "Short note"
-    widget.text_maxlen = 5
-    widget.rect = pymupdf.Rect(48, 100, 220, 124)
-    page.add_widget(widget)
-    doc.save(pdf)
-    doc.close()
+    _reportlab_form_pdf(
+        pdf, label="Short label", field_name="short_note", tooltip="Short note", max_length=5,
+    )
 
     database = tmp_path / "max-length.sqlite"
     intake = ingest_unclassified_pdf(pdf, database, source_language="en")
@@ -213,16 +227,7 @@ def test_acroform_max_length_is_exposed_and_checked_before_writing(tmp_path):
         ).fetchone() == (5,)
 
     unrestricted_pdf = tmp_path / "unrestricted-with-same-layout.pdf"
-    unrestricted = pymupdf.open()
-    unrestricted_page = unrestricted.new_page(width=612, height=792)
-    unrestricted_widget = pymupdf.Widget()
-    unrestricted_widget.field_name = "short_note"
-    unrestricted_widget.field_type = pymupdf.PDF_WIDGET_TYPE_TEXT
-    unrestricted_widget.field_label = "Short note"
-    unrestricted_widget.rect = pymupdf.Rect(48, 100, 220, 124)
-    unrestricted_page.add_widget(unrestricted_widget)
-    unrestricted.save(unrestricted_pdf)
-    unrestricted.close()
+    _reportlab_form_pdf(unrestricted_pdf, field_name="short_note", tooltip="Short note")
     assert generic_intake.acroform_structure_sha256(pdf) != generic_intake.acroform_structure_sha256(
         unrestricted_pdf,
     )
@@ -243,18 +248,10 @@ def test_acroform_max_length_is_exposed_and_checked_before_writing(tmp_path):
 
 def test_readonly_acroform_candidate_is_described_and_not_filled(tmp_path):
     pdf = tmp_path / "read-only.pdf"
-    doc = pymupdf.open()
-    page = doc.new_page(width=612, height=792)
-    page.insert_text((48, 90), "Calculated amount")
-    widget = pymupdf.Widget()
-    widget.field_name = "calculated_amount"
-    widget.field_type = pymupdf.PDF_WIDGET_TYPE_TEXT
-    widget.field_label = "Calculated amount"
-    widget.field_flags = 1
-    widget.rect = pymupdf.Rect(48, 100, 220, 124)
-    page.add_widget(widget)
-    doc.save(pdf)
-    doc.close()
+    _reportlab_form_pdf(
+        pdf, label="Calculated amount", field_name="calculated_amount",
+        tooltip="Calculated amount", read_only=True,
+    )
 
     database = tmp_path / "read-only.sqlite"
     intake = ingest_unclassified_pdf(pdf, database, source_language="en")
@@ -274,16 +271,9 @@ def test_readonly_acroform_candidate_is_described_and_not_filled(tmp_path):
     assert not output.exists()
 
     editable_pdf = tmp_path / "editable-with-same-layout.pdf"
-    editable = pymupdf.open()
-    editable_page = editable.new_page(width=612, height=792)
-    editable_widget = pymupdf.Widget()
-    editable_widget.field_name = "calculated_amount"
-    editable_widget.field_type = pymupdf.PDF_WIDGET_TYPE_TEXT
-    editable_widget.field_label = "Calculated amount"
-    editable_widget.rect = pymupdf.Rect(48, 100, 220, 124)
-    editable_page.add_widget(editable_widget)
-    editable.save(editable_pdf)
-    editable.close()
+    _reportlab_form_pdf(
+        editable_pdf, field_name="calculated_amount", tooltip="Calculated amount",
+    )
     assert generic_intake.acroform_structure_sha256(pdf) != generic_intake.acroform_structure_sha256(
         editable_pdf,
     )

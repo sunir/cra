@@ -1,0 +1,23 @@
+{
+  "experiment": "[P6] Replace generic-intake synthetic PyMuPDF fixtures with ReportLab",
+  "hypothesis": "ReportLab's BSD-licensed canvas and AcroForm writer can generate the text and widget fixtures needed by generic-intake tests without relying on PyMuPDF.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_generic_intake.py -q -k 'prior_generic_intake_version or acroform_max_length_is_exposed or readonly_acroform_candidate_is_described'",
+    "passed": 3,
+    "failed": 0,
+    "deselected": 88,
+    "generated_text_only_fixtures": 1,
+    "generated_acroform_fixtures": 4,
+    "checks": [
+      "prior intake-stage version invalidation",
+      "maximum-length metadata and pre-write rejection",
+      "editable versus read-only access detection",
+      "layout fingerprint changes when field constraints or access flags differ",
+      "Unicode value fill and readback"
+    ],
+    "PyMuPDF_text_references_removed": 17
+  },
+  "implementation_note": "ReportLab requires a page to be finalized even when it contains only a widget. Adding Canvas.showPage() fixed forward-reference errors for otherwise blank widget fixtures.",
+  "assessment": "The focused checks pass with ReportLab-generated AcroForm widgets; the full test module remains PyMuPDF-dependent.",
+  "date": "2026-12-02"
+}

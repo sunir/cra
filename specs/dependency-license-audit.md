@@ -26,7 +26,7 @@ PDFium exposed no line-indexed glyphs or classified line/rectangle vectors.
 See [the ingest backend comparison](evidence/ingest-backend-comparison.json).
 
 PyMuPDF remains an AGPL-3.0-or-commercial test dependency. The current test
-tree has 272 PyMuPDF/fitz text references across 6 Python modules (including
+tree has 255 PyMuPDF/fitz text references across 6 Python modules (including
 legacy coordinate-space labels), with executable imports in 3 modules. The
 full development/test environment is therefore not yet clear. Five fixture or
 geometry-test migrations to ReportLab or pypdf plus `PageGeometry` passed their
@@ -53,6 +53,11 @@ contiguous source-phrase checks in both languages, so that assertion retains
 PyMuPDF until an equivalent ordered-text check is available. See [the T2203
 geometry test migration](evidence/test-t2203-pagegeometry-migration.json) and
 [the NS worksheet follow-up](evidence/test-t2203-ns-pagegeometry-migration.json).
+Three generic-intake tests now create their text-only and AcroForm fixtures
+with ReportLab rather than PyMuPDF; all three focused cases pass, including
+maximum-length enforcement, read-only handling, and editable-layout fingerprint
+comparison. This removes fixture dependence only; the module still has other
+PyMuPDF-backed tests. See [the generic-intake fixture migration](evidence/test-generic-intake-reportlab-fixtures.json).
 PyMuPDF's licensing terms are described in its
 [licensing statement](https://pymupdf.io/licensing) and
 [PyPI release metadata](https://pypi.org/project/PyMuPDF/1.28.2/).
