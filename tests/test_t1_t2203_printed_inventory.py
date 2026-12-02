@@ -1660,8 +1660,7 @@ def test_t2203_nb_political_worksheet_geometry_branches_and_line57_transfer(lang
     rules = extract_t2203_nl428_political_rules(
         manifest["edition"], language, fields, jurisdiction="NB",
     )
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[44].get_text("text").split())
+    source = _source_page_text(pdf.read_bytes(), 44)
     assert len(fields) == 12 and len(rules) == 17
     assert {field["occurrence"] for field in fields} == {0, 1, 2}
     assert {field["printed_identifier"] for field in fields} == {"1", "3", "5", "7"}
@@ -1776,8 +1775,7 @@ def test_t2203_on428_page47_surtax_cells_geometry_rules_and_constants(tmp_path, 
     manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
     fields = extract_t2203_on428_page47_candidates(pdf.read_bytes(), manifest["edition"], language)
     rules = extract_t2203_on428_page47_rules(manifest["edition"], language, fields)
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[46].get_text("text").split())
+    source = _source_page_text(pdf.read_bytes(), 46)
     assert len(fields) == len(rules) == 17
     assert {field["printed_identifier"] for field in fields} == {str(n) for n in range(30, 47)}
     assert all(field["page_index"] == 46 and field["value_type"] == "decimal"
@@ -1816,8 +1814,7 @@ def test_t2203_on428_page48_tax_cells_rules_and_fill_readback(tmp_path, language
     manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
     fields = extract_t2203_on428_page48_candidates(pdf.read_bytes(), manifest["edition"], language)
     rules = extract_t2203_on428_page48_rules(manifest["edition"], language, fields)
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[47].get_text("text").split())
+    source = _source_page_text(pdf.read_bytes(), 47)
     assert len(fields) == 12 and len(rules) == 13
     assert {field["printed_identifier"] for field in fields
             if field["identifier_kind"] == "line"} == {str(n) for n in range(59, 70)}
@@ -1856,8 +1853,7 @@ def test_t2203_on428_a_mj_page49_lift_cells_rules_and_fill_readback(tmp_path, la
     manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
     fields = extract_t2203_on428_a_mj_page49_candidates(pdf.read_bytes(), manifest["edition"], language)
     rules = extract_t2203_on428_a_mj_page49_rules(manifest["edition"], language, fields)
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[48].get_text("text").split())
+    source = _source_page_text(pdf.read_bytes(), 48)
     expected_lines = {"1", "2", "3", "5", "6", "7", "8", "9", "10", "11", "12", "13",
                       "14", "15", "17", "19", "20"}
     assert len(fields) == 17 and len(rules) == 24
@@ -1892,8 +1888,7 @@ def test_t2203_on428_a_mj_page50_spouse_credit_cells_rules_and_fill_readback(tmp
     manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
     fields = extract_t2203_on428_a_mj_page50_candidates(pdf.read_bytes(), manifest["edition"], language)
     rules = extract_t2203_on428_a_mj_page50_rules(manifest["edition"], language, fields)
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[49].get_text("text").split())
+    source = _source_page_text(pdf.read_bytes(), 49)
     expected_lines = {"21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "32",
                       "33", "34", "35", "37", "38", "40", "41"}
     assert len(fields) == 18 and len(rules) == 22
@@ -1936,8 +1931,7 @@ def test_t2203_on_s2_mj_page51_spouse_transfer_cells_rules_and_fill_readback(tmp
     manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
     fields = extract_t2203_on_s2_mj_page51_candidates(pdf.read_bytes(), manifest["edition"], language)
     rules = extract_t2203_on_s2_mj_page51_rules(manifest["edition"], language, fields)
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[50].get_text("text").split())
+    source = _source_page_text(pdf.read_bytes(), 50)
     assert len(fields) == 11 and len(rules) == 12
     assert {field["printed_identifier"] for field in fields} == {str(n) for n in range(1, 12)}
     assert all(field["page_index"] == 50 and field["value_type"] == "decimal"

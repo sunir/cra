@@ -1,0 +1,19 @@
+{
+  "experiment": "[P6] Probe PDFium PageGeometry for T2203 NB political and Ontario provincial worksheet source text",
+  "hypothesis": "The intrinsic PDFium text model can preserve bilingual source-text checks for NB political rules and Ontario provincial worksheet rules while replacing PyMuPDF page text reads.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'nb_political_worksheet_geometry_branches_and_line57_transfer or pe428_tax_table_bilingual_brackets_and_written_rules or ns428_tax_table_bilingual_brackets_and_written_rules or on428_tax_table_bilingual_brackets_and_written_rules or on428_page47_surtax_cells_geometry_rules_and_constants or on428_page48_tax_cells_rules_and_fill_readback or on428_a_mj_page49_lift_cells_rules_and_fill_readback or on428_a_mj_page50_spouse_credit_cells_rules_and_fill_readback or on_s2_mj_page51_spouse_transfer_cells_rules_and_fill_readback'",
+    "passed": 12,
+    "failed": 6,
+    "deselected": 311,
+    "languages": ["en", "fr"],
+    "passed_families": ["NB political worksheet", "Ontario page 47 surtax", "Ontario page 48 tax", "Ontario page 49 lift", "Ontario page 50 spouse credit", "Ontario page 51 spouse transfer"],
+    "failed_families": ["PE tax table", "NS tax table", "ON tax table"],
+    "failure_reason": "PDFium PageGeometry text ordering does not preserve exact localized table-rule phrase substrings; all six language cases failed those source phrase assertions.",
+    "retained_backend_for_failed_families": "PyMuPDF",
+    "PyMuPDF_document_opens_removed": 6,
+    "duration_seconds": 614.72
+  },
+  "assessment": "The six passing worksheet substitutions are retained. The PE, NS, and ON tax-table substitutions were reverted to preserve the exact bilingual source-text assertions; current PDFium ordering is not an equivalent replacement for those checks. No assertion was weakened.",
+  "date": "2026-12-02"
+}
