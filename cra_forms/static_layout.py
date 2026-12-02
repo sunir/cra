@@ -1134,9 +1134,12 @@ def extract_t2203_nl428_medical_rules(
 
 def extract_t2203_nl428_dividend_candidates(
     pdf_bytes: bytes, edition_id: str, language: str, *, jurisdiction: str = "NL",
+    backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
-    """Use PDFPlumber for multi-jurisdiction dividend worksheet cells."""
-    return _extract_t2203_nl428_dividend_pdfplumber(pdf_bytes, edition_id, language, jurisdiction=jurisdiction)
+    """Extract multi-jurisdiction dividend worksheet cells through intrinsic geometry."""
+    return _extract_t2203_nl428_dividend_pdfplumber(
+        pdf_bytes, edition_id, language, jurisdiction=jurisdiction, backend=backend,
+    )
 
 
 

@@ -5487,6 +5487,7 @@ def _extract_t2203_nl428_medical_pdfplumber(
 
 def _extract_t2203_nl428_dividend_pdfplumber(
     pdf_bytes: bytes, edition_id: str, language: str, *, jurisdiction: str = "NL",
+    backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Extract writable dividend-credit worksheet cells for a mapped jurisdiction."""
     if language not in {"en", "fr"}:
@@ -5509,142 +5510,141 @@ def _extract_t2203_nl428_dividend_pdfplumber(
                 "Ligne 20 – Crédit d'impôt de la Colombie-Britannique pour dividendes" if jurisdiction == "BC" else
                 "Ligne 13 – Crédit d'impôt du Manitoba pour dividendes" if jurisdiction == "MB" else
                 "Ligne 13 – Crédit d'impôt de l'Île-du-Prince-Édouard pour dividendes"))
-    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
-        if len(doc.pages) <= page_index:
-            raise ValueError("T2203 dividend worksheet page is missing")
-        page = doc.pages[page_index]
-        words = page.extract_words(x_tolerance=1.5,y_tolerance=3)
-        text = " ".join(word["text"] for word in words)
-        if not _localized_label_tokens_present([heading], text):
-            raise ValueError("T2203 dividend worksheet localized heading does not match")
-        h, v = [], []
-        for edge in page.edges:
-            x0,x1=float(edge["x0"]),float(edge["x1"]); y0,y1=float(edge["top"]),float(edge["bottom"])
-            if abs(y0-y1)<.1: h.append((y0,*sorted((x0,x1))))
-            elif abs(x0-x1)<.1: v.append((x0,*sorted((y0,y1))))
-        # Printed identifiers A/B/C and 1/2/3 identify the six writable amounts;
-        # fixed percentages and arithmetic symbols are deliberately excluded.
-        if jurisdiction == "BC":
-            specs = [
-                ("A", "source_amount", 290.75, 372.51, 354., 255., 267., 258.),
-                ("B", "source_amount", 302.75, 372.51, 354., 267., 279., 270.),
-                ("C", "worksheet_step", 302.75, 372.51, 354., 279., 291., 282.),
-                ("1", "worksheet_step", 488.75, 570.51, 552., 267., 279., 270.),
-                ("2", "worksheet_step", 500.75, 570.51, 552., 279., 291., 282.),
-                ("3", "worksheet_step", 500.75, 570.50, 552., 291., 315., 306.),
-            ]
-        elif jurisdiction == "MB":
-            base = [
-                ("A", "source_amount", 290.75, 372.51, 354., 273., 285., 276.),
-                ("B", "source_amount", 302.75, 372.51, 354., 285., 297., 288.),
-                ("C", "worksheet_step", 302.75, 372.51, 354., 297., 309., 300.),
-                ("1", "worksheet_step", 488.75, 570.51, 552., 285., 297., 288.),
-                ("2", "worksheet_step", 500.75, 570.51, 552., 297., 309., 300.),
-                ("3", "worksheet_step", 500.75, 570.50, 552., 309., 333., 324.),
-            ]
-            specs = [(identifier, kind, x0, x1, divider, top + (30. if language == "fr" else 0.),
-                      bottom + (30. if language == "fr" else 0.), marker_y + (30. if language == "fr" else 0.))
-                     for identifier, kind, x0, x1, divider, top, bottom, marker_y in base]
-        elif jurisdiction == "ON":
-            specs = ([
-                ("A", "source_amount", 290.75, 372.51, 354., 303., 315., 306.),
-                ("B", "source_amount", 302.75, 372.51, 354., 315., 327., 318.),
-                ("C", "worksheet_step", 302.75, 372.51, 354., 327., 339., 330.),
-                ("1", "worksheet_step", 488.75, 570.51, 552., 315., 327., 318.),
-                ("2", "worksheet_step", 500.75, 570.51, 552., 327., 339., 330.),
-                ("3", "worksheet_step", 500.75, 570.50, 552., 339., 363., 354.),
-            ] if language == "en" else [
-                ("A", "source_amount", 290.75, 372.51, 354., 354., 366., 357.),
-                ("B", "source_amount", 302.75, 372.51, 354., 366., 378., 369.),
-                ("C", "worksheet_step", 302.75, 372.51, 354., 378., 390., 381.),
-                ("1", "worksheet_step", 488.75, 570.51, 552., 366., 378., 369.),
-                ("2", "worksheet_step", 500.75, 570.51, 552., 378., 390., 381.),
-                ("3", "worksheet_step", 500.75, 570.50, 552., 390., 414., 405.),
-            ])
-        else:
-            specs = ([
-            ("A", "source_amount", 290.75, 372.51, 354., 297., 309., 300.),
-            ("B", "source_amount", 302.75, 372.51, 354., 309., 321., 312.),
-            ("C", "worksheet_step", 302.75, 372.51, 354., 321., 333., 324.),
-            ("1", "worksheet_step", 488.75, 570.51, 552., 309., 321., 312.),
-            # The plus sign before line 2 is outside its writable amount cell.
-            ("2", "worksheet_step", 500.75, 570.51, 552., 321., 333., 324.),
-            # The equals sign sits in the left gutter of the result row; exclude
-            # it so readback sees only the monetary value.
-            ("3", "worksheet_step", 500.75, 570.50, 552., 333., 357., 348.),
-        ] if jurisdiction in {"NL", "NB"} else ([
-            ("A", "source_amount", 290.75, 372.51, 354., 285., 297., 288.),
-            ("B", "source_amount", 302.75, 372.51, 354., 297., 309., 300.),
-            ("C", "worksheet_step", 302.75, 372.51, 354., 309., 321., 312.),
-            ("1", "worksheet_step", 488.75, 570.51, 552., 297., 309., 300.),
-            ("2", "worksheet_step", 500.75, 570.51, 552., 309., 321., 312.),
-            ("3", "worksheet_step", 500.75, 570.50, 552., 321., 345., 336.),
-        ] if jurisdiction == "NS" else [
-            ("A", "source_amount", 290.75, 372.51, 354., 288., 300., 291.),
-            ("B", "source_amount", 302.75, 372.51, 354., 300., 312., 303.),
-            ("C", "worksheet_step", 302.75, 372.51, 354., 312., 324., 315.),
-            ("1", "worksheet_step", 488.75, 570.51, 552., 300., 312., 303.),
-            ("2", "worksheet_step", 500.75, 570.51, 552., 312., 324., 315.),
-            ("3", "worksheet_step", 500.75, 570.50, 552., 324., 348., 336.),
-        ]))
-        y_shift = (12. if jurisdiction == "NB" else 9.) if language == "fr" and jurisdiction not in {"ON", "MB"} else 0.
-        out = []
-        for identifier, kind, x0, x1, divider, top, bottom, marker_y in specs:
-            top += y_shift
-            bottom += y_shift
-            marker_y += y_shift
-            if jurisdiction == "PE" and language == "fr" and identifier == "3":
-                marker_y += 3.
-            if jurisdiction == "BC" and language == "fr" and identifier == "3":
-                marker_y -= 12.
-            marker_x = ((380.8 if language == "fr" else 378.) if jurisdiction == "NL" else 378.) if identifier in {"A", "B", "C"} else (
-                579.5 if language == "fr" and jurisdiction == "NL" else 576.
-            )
-            markers = [w for w in words if w["text"] == identifier and abs(w["x0"] - marker_x) < 1.
-                       and abs(w["top"] - marker_y) < 1.]
-            if len(markers) != 1:
-                raise ValueError(f"T2203 dividend worksheet marker {identifier} is not unique")
-            covered = x0
-            for left, right in sorted((l, r) for y, l, r in h
-                                      if abs(y - bottom) < .2 and r >= x0 - .7 and l <= x1 + .7):
-                if left > covered + .8:
-                    break
-                covered = max(covered, right)
-            if (covered < x1 - .7 or not any(abs(x - divider) < .2
-                    and y0 - .2 <= top and y1 + 1.2 >= bottom for x, y0, y1 in v)):
-                raise ValueError(f"T2203 dividend worksheet cell {identifier} geometry is missing")
-            descriptions = {
-                "A": ("Amount from line 12000 of your return" if language == "en"
-                      else "Montant de la ligne 12000 de votre déclaration"),
-                "B": ("Amount from line 12010 of your return" if language == "en"
-                      else "Montant de la ligne 12010 de votre déclaration"),
-                "C": ("Amount A minus amount B" if language == "en"
-                      else "Montant A moins montant B"),
-                "1": (("Dividend tax credit at 2.9863%" if jurisdiction == "ON" else "Dividend tax credit at 3.2%" if jurisdiction == "NL" else "Dividend tax credit at 1.5%" if jurisdiction == "NS" else "Dividend tax credit at 2.75%" if jurisdiction == "NB" else "Dividend tax credit at 0.7835%" if jurisdiction == "MB" else "Dividend tax credit at 1.96%" if jurisdiction == "BC" else "Dividend tax credit at 1.30%") if language == "en"
-                      else ("Crédit d'impôt pour dividendes à 2,9863 %" if jurisdiction == "ON" else "Crédit d'impôt pour dividendes à 3,2 %" if jurisdiction == "NL" else "Crédit d'impôt pour dividendes à 1,5 %" if jurisdiction == "NS" else "Crédit d'impôt pour dividendes à 2,75 %" if jurisdiction == "NB" else "Crédit d'impôt pour dividendes à 0,7835 %" if jurisdiction == "MB" else "Crédit d'impôt pour dividendes à 1,96 %" if jurisdiction == "BC" else "Crédit d'impôt pour dividendes à 1,30 %")),
-                "2": (("Dividend tax credit at 10%" if jurisdiction == "ON" else "Dividend tax credit at 6.3%" if jurisdiction == "NL" else "Dividend tax credit at 8.85%" if jurisdiction == "NS" else "Dividend tax credit at 14%" if jurisdiction == "NB" else "Dividend tax credit at 8%" if jurisdiction == "MB" else "Dividend tax credit at 12%" if jurisdiction == "BC" else "Dividend tax credit at 10.5%") if language == "en"
-                      else ("Crédit d'impôt pour dividendes à 10 %" if jurisdiction == "ON" else "Crédit d'impôt pour dividendes à 6,3 %" if jurisdiction == "NL" else "Crédit d'impôt pour dividendes à 8,85 %" if jurisdiction == "NS" else "Crédit d'impôt pour dividendes à 14 %" if jurisdiction == "NB" else "Crédit d'impôt pour dividendes à 8 %" if jurisdiction == "MB" else "Crédit d'impôt pour dividendes à 12 %" if jurisdiction == "BC" else "Crédit d'impôt pour dividendes à 10,5 %")),
-                "3": ("Line 1 plus line 2" if language == "en"
-                      else "Ligne 1 plus ligne 2"),
-            }
-            out.append({
-                "field_id": f"T2203:{edition_id}:{jurisdiction.lower()}428mj-dividend:line{line}:{identifier}:0:decimal",
-                "identifier_kind": kind, "printed_identifier": identifier,
-                "section_id": f"{jurisdiction}428MJ-line{line}", "occurrence": 0, "value_type": "decimal",
-                "description": f"{jurisdiction}428MJ line {line} dividend worksheet, {identifier}: {descriptions[identifier]}.",
-                "page_index": page_index, "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
-                "label_bbox": [float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": f"t2203-{jurisdiction.lower()}428mj-dividend-page{page_index + 1}-v1",
-                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                "evidence": {"printed_line": str(line), "worksheet_step": identifier,
-                             "localized_heading": heading, "cell_rule_y": bottom,
-                             "cell_x": [x0, x1], "decimal_divider_x": divider},
-            })
-        if len(out) != 6:
-            raise ValueError("T2203 dividend worksheet must yield six writable cells")
-        return out
-
+    pages = read_pdf_geometry(pdf_bytes, backend=backend, page_indices=(page_index,))
+    if not pages:
+        raise ValueError("T2203 dividend worksheet page is missing")
+    page = pages[0]
+    words = [
+        {"text": word.text or "", "x0": word.bbox.left, "top": word.bbox.top,
+         "x1": word.bbox.right, "bottom": word.bbox.bottom}
+        for row in page.word_rows(y_tolerance=3.0) for word in row
+    ]
+    text = " ".join(word["text"] for word in words)
+    if not _localized_label_tokens_present([heading], text):
+        raise ValueError("T2203 dividend worksheet localized heading does not match")
+    h, v = page.axis_aligned_segments()
+    # Printed identifiers A/B/C and 1/2/3 identify the six writable amounts;
+    # fixed percentages and arithmetic symbols are deliberately excluded.
+    if jurisdiction == "BC":
+        specs = [
+            ("A", "source_amount", 290.75, 372.51, 354., 255., 267., 258.),
+            ("B", "source_amount", 302.75, 372.51, 354., 267., 279., 270.),
+            ("C", "worksheet_step", 302.75, 372.51, 354., 279., 291., 282.),
+            ("1", "worksheet_step", 488.75, 570.51, 552., 267., 279., 270.),
+            ("2", "worksheet_step", 500.75, 570.51, 552., 279., 291., 282.),
+            ("3", "worksheet_step", 500.75, 570.50, 552., 291., 315., 306.),
+        ]
+    elif jurisdiction == "MB":
+        base = [
+            ("A", "source_amount", 290.75, 372.51, 354., 273., 285., 276.),
+            ("B", "source_amount", 302.75, 372.51, 354., 285., 297., 288.),
+            ("C", "worksheet_step", 302.75, 372.51, 354., 297., 309., 300.),
+            ("1", "worksheet_step", 488.75, 570.51, 552., 285., 297., 288.),
+            ("2", "worksheet_step", 500.75, 570.51, 552., 297., 309., 300.),
+            ("3", "worksheet_step", 500.75, 570.50, 552., 309., 333., 324.),
+        ]
+        specs = [(identifier, kind, x0, x1, divider, top + (30. if language == "fr" else 0.),
+                  bottom + (30. if language == "fr" else 0.), marker_y + (30. if language == "fr" else 0.))
+                 for identifier, kind, x0, x1, divider, top, bottom, marker_y in base]
+    elif jurisdiction == "ON":
+        specs = ([
+            ("A", "source_amount", 290.75, 372.51, 354., 303., 315., 306.),
+            ("B", "source_amount", 302.75, 372.51, 354., 315., 327., 318.),
+            ("C", "worksheet_step", 302.75, 372.51, 354., 327., 339., 330.),
+            ("1", "worksheet_step", 488.75, 570.51, 552., 315., 327., 318.),
+            ("2", "worksheet_step", 500.75, 570.51, 552., 327., 339., 330.),
+            ("3", "worksheet_step", 500.75, 570.50, 552., 339., 363., 354.),
+        ] if language == "en" else [
+            ("A", "source_amount", 290.75, 372.51, 354., 354., 366., 357.),
+            ("B", "source_amount", 302.75, 372.51, 354., 366., 378., 369.),
+            ("C", "worksheet_step", 302.75, 372.51, 354., 378., 390., 381.),
+            ("1", "worksheet_step", 488.75, 570.51, 552., 366., 378., 369.),
+            ("2", "worksheet_step", 500.75, 570.51, 552., 378., 390., 381.),
+            ("3", "worksheet_step", 500.75, 570.50, 552., 390., 414., 405.),
+        ])
+    else:
+        specs = ([
+        ("A", "source_amount", 290.75, 372.51, 354., 297., 309., 300.),
+        ("B", "source_amount", 302.75, 372.51, 354., 309., 321., 312.),
+        ("C", "worksheet_step", 302.75, 372.51, 354., 321., 333., 324.),
+        ("1", "worksheet_step", 488.75, 570.51, 552., 309., 321., 312.),
+        # The plus sign before line 2 is outside its writable amount cell.
+        ("2", "worksheet_step", 500.75, 570.51, 552., 321., 333., 324.),
+        # The equals sign sits in the left gutter of the result row; exclude
+        # it so readback sees only the monetary value.
+        ("3", "worksheet_step", 500.75, 570.50, 552., 333., 357., 348.),
+    ] if jurisdiction in {"NL", "NB"} else ([
+        ("A", "source_amount", 290.75, 372.51, 354., 285., 297., 288.),
+        ("B", "source_amount", 302.75, 372.51, 354., 297., 309., 300.),
+        ("C", "worksheet_step", 302.75, 372.51, 354., 309., 321., 312.),
+        ("1", "worksheet_step", 488.75, 570.51, 552., 297., 309., 300.),
+        ("2", "worksheet_step", 500.75, 570.51, 552., 309., 321., 312.),
+        ("3", "worksheet_step", 500.75, 570.50, 552., 321., 345., 336.),
+    ] if jurisdiction == "NS" else [
+        ("A", "source_amount", 290.75, 372.51, 354., 288., 300., 291.),
+        ("B", "source_amount", 302.75, 372.51, 354., 300., 312., 303.),
+        ("C", "worksheet_step", 302.75, 372.51, 354., 312., 324., 315.),
+        ("1", "worksheet_step", 488.75, 570.51, 552., 300., 312., 303.),
+        ("2", "worksheet_step", 500.75, 570.51, 552., 312., 324., 315.),
+        ("3", "worksheet_step", 500.75, 570.50, 552., 324., 348., 336.),
+    ]))
+    y_shift = (12. if jurisdiction == "NB" else 9.) if language == "fr" and jurisdiction not in {"ON", "MB"} else 0.
+    out = []
+    for identifier, kind, x0, x1, divider, top, bottom, marker_y in specs:
+        top += y_shift
+        bottom += y_shift
+        marker_y += y_shift
+        if jurisdiction == "PE" and language == "fr" and identifier == "3":
+            marker_y += 3.
+        if jurisdiction == "BC" and language == "fr" and identifier == "3":
+            marker_y -= 12.
+        marker_x = ((380.8 if language == "fr" else 378.) if jurisdiction == "NL" else 378.) if identifier in {"A", "B", "C"} else (
+            579.5 if language == "fr" and jurisdiction == "NL" else 576.
+        )
+        markers = [w for w in words if w["text"] == identifier and abs(w["x0"] - marker_x) < 1.
+                   and abs(w["top"] - marker_y) < 1.]
+        if len(markers) != 1:
+            raise ValueError(f"T2203 dividend worksheet marker {identifier} is not unique")
+        covered = x0
+        for left, right in sorted((l, r) for y, l, r in h
+                                  if abs(y - bottom) < .2 and r >= x0 - .7 and l <= x1 + .7):
+            if left > covered + .8:
+                break
+            covered = max(covered, right)
+        if (covered < x1 - .7 or not any(abs(x - divider) < .2
+                and y0 - .2 <= top and y1 + 1.2 >= bottom for x, y0, y1 in v)):
+            raise ValueError(f"T2203 dividend worksheet cell {identifier} geometry is missing")
+        descriptions = {
+            "A": ("Amount from line 12000 of your return" if language == "en"
+                  else "Montant de la ligne 12000 de votre déclaration"),
+            "B": ("Amount from line 12010 of your return" if language == "en"
+                  else "Montant de la ligne 12010 de votre déclaration"),
+            "C": ("Amount A minus amount B" if language == "en"
+                  else "Montant A moins montant B"),
+            "1": (("Dividend tax credit at 2.9863%" if jurisdiction == "ON" else "Dividend tax credit at 3.2%" if jurisdiction == "NL" else "Dividend tax credit at 1.5%" if jurisdiction == "NS" else "Dividend tax credit at 2.75%" if jurisdiction == "NB" else "Dividend tax credit at 0.7835%" if jurisdiction == "MB" else "Dividend tax credit at 1.96%" if jurisdiction == "BC" else "Dividend tax credit at 1.30%") if language == "en"
+                  else ("Crédit d'impôt pour dividendes à 2,9863 %" if jurisdiction == "ON" else "Crédit d'impôt pour dividendes à 3,2 %" if jurisdiction == "NL" else "Crédit d'impôt pour dividendes à 1,5 %" if jurisdiction == "NS" else "Crédit d'impôt pour dividendes à 2,75 %" if jurisdiction == "NB" else "Crédit d'impôt pour dividendes à 0,7835 %" if jurisdiction == "MB" else "Crédit d'impôt pour dividendes à 1,96 %" if jurisdiction == "BC" else "Crédit d'impôt pour dividendes à 1,30 %")),
+            "2": (("Dividend tax credit at 10%" if jurisdiction == "ON" else "Dividend tax credit at 6.3%" if jurisdiction == "NL" else "Dividend tax credit at 8.85%" if jurisdiction == "NS" else "Dividend tax credit at 14%" if jurisdiction == "NB" else "Dividend tax credit at 8%" if jurisdiction == "MB" else "Dividend tax credit at 12%" if jurisdiction == "BC" else "Dividend tax credit at 10.5%") if language == "en"
+                  else ("Crédit d'impôt pour dividendes à 10 %" if jurisdiction == "ON" else "Crédit d'impôt pour dividendes à 6,3 %" if jurisdiction == "NL" else "Crédit d'impôt pour dividendes à 8,85 %" if jurisdiction == "NS" else "Crédit d'impôt pour dividendes à 14 %" if jurisdiction == "NB" else "Crédit d'impôt pour dividendes à 8 %" if jurisdiction == "MB" else "Crédit d'impôt pour dividendes à 12 %" if jurisdiction == "BC" else "Crédit d'impôt pour dividendes à 10,5 %")),
+            "3": ("Line 1 plus line 2" if language == "en"
+                  else "Ligne 1 plus ligne 2"),
+        }
+        out.append({
+            "field_id": f"T2203:{edition_id}:{jurisdiction.lower()}428mj-dividend:line{line}:{identifier}:0:decimal",
+            "identifier_kind": kind, "printed_identifier": identifier,
+            "section_id": f"{jurisdiction}428MJ-line{line}", "occurrence": 0, "value_type": "decimal",
+            "description": f"{jurisdiction}428MJ line {line} dividend worksheet, {identifier}: {descriptions[identifier]}.",
+            "page_index": page_index, "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
+            "label_bbox": [float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
+            "coordinate_space": page.coordinate_space,
+            "extraction_method": f"t2203-{jurisdiction.lower()}428mj-dividend-page{page_index + 1}-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+            "evidence": {"printed_line": str(line), "worksheet_step": identifier,
+                         "localized_heading": heading, "cell_rule_y": bottom,
+                         "cell_x": [x0, x1], "decimal_divider_x": divider},
+        })
+    if len(out) != 6:
+        raise ValueError("T2203 dividend worksheet must yield six writable cells")
+    return out
 
 def _extract_t2203_ns428mj_dividend_destination_pdfplumber(
     pdf_bytes: bytes, edition_id: str, language: str,

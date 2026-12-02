@@ -28,6 +28,7 @@ from cra_forms.static_layout import (
     extract_t2203_nb428_tax_table_candidates,
     extract_t2203_nb428mj_page43_candidates,
     extract_t2203_ns428mj_page35_candidates,
+    extract_t2203_nl428_dividend_candidates,
     extract_t2203_western_table_candidates,
     extract_t2203_western_credit_block,
     extract_t2203_lettered_credit_fields,
@@ -291,6 +292,29 @@ def test_t2203_ns428mj_page35_uses_intrinsic_geometry_backends():
             assert max(abs(a - b) for a, b in zip(
                 baseline["label_bbox"], alternate["label_bbox"], strict=True,
             )) <= 2.0
+
+
+def test_t2203_dividend_worksheets_preserve_parity_across_jurisdictions():
+    data_dir = Path(__file__).parents[1] / "data/sources/t1-t2203"
+    backend = PdfiumBackend()
+    for language, filename in (("en", "t2203-25e.pdf"), ("fr", "t2203-25f.pdf")):
+        pdf_bytes = (data_dir / filename).read_bytes()
+        for jurisdiction in ("NL", "PE", "NS", "NB", "ON", "MB", "BC"):
+            expected = extract_t2203_nl428_dividend_candidates(
+                pdf_bytes, "t2203-2025", language, jurisdiction=jurisdiction,
+            )
+            actual = extract_t2203_nl428_dividend_candidates(
+                pdf_bytes, "t2203-2025", language, jurisdiction=jurisdiction,
+                backend=backend,
+            )
+            assert len(actual) == len(expected) == 6, (language, jurisdiction)
+            for baseline, alternate in zip(expected, actual, strict=True):
+                assert alternate["field_id"] == baseline["field_id"]
+                assert alternate["description"] == baseline["description"]
+                assert alternate["bbox"] == baseline["bbox"]
+                assert max(abs(a - b) for a, b in zip(
+                    baseline["label_bbox"], alternate["label_bbox"], strict=True,
+                )) <= 2.0
 
 
 def test_t2203_nl428_continuation_public_facade_preserves_backend_parity():
