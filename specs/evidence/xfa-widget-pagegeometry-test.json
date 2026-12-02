@@ -1,0 +1,12 @@
+{
+  "experiment": "P6",
+  "hypothesis": "PyMuPDF is required to compare native XFA widget rectangles with nearby printed labels in CRA PDFs.",
+  "result": "Rejected. pypdf provides native widget rectangles, while PageGeometry provides the printed label boxes in the same page-relative coordinate space.",
+  "verification": {
+    "test": "tests/test_xfa_mapping_draft.py::test_employer_summary_amount_enclosed_is_cra_only_layout_metadata",
+    "cra_pdf_variants": 4,
+    "passed": 4
+  },
+  "quality": "The checks still require one matching widget and one matching printed label, verify the label lies above the widget within 12 points, and confirm horizontal overlap.",
+  "replacement": ["pypdf", "cra_forms.pdf_geometry.PageGeometry"]
+}
