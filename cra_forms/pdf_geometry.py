@@ -176,6 +176,33 @@ class PageGeometry:
                         current = endpoint
         return tuple(horizontal), tuple(vertical)
 
+    def closed_axis_aligned_rectangles(self, *, tolerance: float = 0.1) -> tuple[Rect, ...]:
+        """Return rectangles normalized from rect objects and closed vector paths."""
+        rectangles = [obj.bbox for obj in self.of_kind("rect")]
+        for obj in self.of_kind("curve"):
+            path = dict(obj.metadata).get("path", ())
+            points: list[tuple[float, float]] = []
+            for operator, value in path:
+                if operator == "m":
+                    points = [tuple(map(float, value))]
+                elif operator == "l" and points:
+                    points.append(tuple(map(float, value)))
+                elif operator == "h" and len(points) >= 4:
+                    polygon = points[:-1] if all(
+                        abs(a - c) <= tolerance and abs(b - d) <= tolerance
+                        for (a, b), (c, d) in zip(points[0:1], points[-1:])
+                    ) else points
+                    xs = sorted({point[0] for point in polygon})
+                    ys = sorted({point[1] for point in polygon})
+                    if (len(xs) == 2 and len(ys) == 2
+                            and all(abs(x1 - x0) <= tolerance or abs(y1 - y0) <= tolerance
+                                    for (x0, y0), (x1, y1) in zip(
+                                        polygon, (*polygon[1:], polygon[0]),
+                                    ))):
+                        rectangles.append(Rect(xs[0], ys[0], xs[1], ys[1]))
+                    points = []
+        return tuple(rectangles)
+
 
 class PdfGeometryBackend(Protocol):
     name: str

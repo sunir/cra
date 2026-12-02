@@ -1759,9 +1759,12 @@ def extract_t2203_on428mj_minimum_tax_rules(
 
 def extract_t2203_on428mj_health_premium_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Extract the line-68 Ontario health-premium chart cells on PDF page 55."""
-    return _extract_t2203_on428mj_health_premium_pdfplumber(pdf_bytes, edition_id, language)
+    return _extract_t2203_on428mj_health_premium_pdfplumber(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 
 def extract_t2203_on428mj_health_premium_rules(

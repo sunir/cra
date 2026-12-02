@@ -2217,7 +2217,7 @@ def test_t2203_on428mj_health_premium_page55_cells_rules_and_fill_readback(
     assert sum(field["identifier_kind"] == "worksheet_step" for field in fields) == 1
     assert sum(field["identifier_kind"] == "worksheet_cell" for field in fields) == 19
     assert all(field["page_index"] == 54 and field["value_type"] == "decimal"
-               and field["coordinate_space"] == "pymupdf_page_top_left_points"
+               and field["coordinate_space"] == "page_top_left_points"
                for field in fields)
     assert all(field["evidence"]["anchor_text"] in source for field in fields)
     assert all(field["bbox"][0] < field["bbox"][2]
