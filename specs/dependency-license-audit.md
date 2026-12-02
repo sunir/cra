@@ -655,3 +655,7 @@ The NT428MJ page 98 roundtrip likewise migrated successfully in both languages,
 preserving all 30 rule phrases and operator-box checks. The adjacent page 99
 probe failed the exact phrase check in both languages and was reverted; no
 assertion was relaxed. See [NT428MJ backend comparison](evidence/test-t2203-nt428mj-pdfium-pagegeometry.json).
+An NB428 backend probe was mixed: only one of four language/page cases passed
+its unchanged exact phrase assertion under PDFium. All four migrations were
+reverted; source-order behavior depends on the individual layout. See [NB428
+PDFium probe](evidence/test-t2203-nb428-pdfium-pagegeometry.json).

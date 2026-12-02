@@ -1,0 +1,16 @@
+{
+  "experiment": "[P6] Probe PDFium-backed PageGeometry for NB428 pages 39 and 40",
+  "hypothesis": "PDFium-backed PageGeometry can preserve exact bilingual rule phrases and operator bbox checks for adjacent NB428 worksheets.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'nb428_low_income_page39_geometry_and_rules or nb428_tax_payable_page40_geometry_rules_and_part5_transfer'",
+    "passed": 1,
+    "failed": 3,
+    "deselected": 325,
+    "passed_case": "NB428 low-income page 39 French",
+    "failed_cases": ["NB428 low-income page 39 English", "NB428 tax-payable page 40 English", "NB428 tax-payable page 40 French"],
+    "failure_stage": "Exact rule_text substring checks failed before operator-box checks.",
+    "migration_kept": false
+  },
+  "assessment": "PDFium text order did not preserve complete rule phrases for three of the four cases. The migration was reverted without weakening source-text or bbox checks. Backend success on adjacent T2203 pages cannot be generalized across layouts.",
+  "date": "2026-12-02"
+}
