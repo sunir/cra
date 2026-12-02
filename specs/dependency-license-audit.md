@@ -687,3 +687,7 @@ count, territorial child count, repeated dependant income, exception credits,
 and final credit totals. All 12 English/French cases passed with exact digit
 and candidate-bbox checks, including integer validation. See [Part 3 overlay
 helper evidence](evidence/test-t2203-part3-overlay-helper-pagegeometry.json).
+The helper now also covers lettered credit rows, Western, central, and
+territorial worksheets. All eight bilingual cases passed, checking 132 fields
+per language (528 whole/cents bbox assertions total). See [table overlay helper
+evidence](evidence/test-t2203-table-overlay-helper-pagegeometry.json).

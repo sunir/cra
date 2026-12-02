@@ -1,0 +1,18 @@
+{
+  "experiment": "[P6] Migrate T2203 lettered, western, central, and territorial overlay checks to PageGeometry",
+  "hypothesis": "The shared PDFium-backed PageGeometry helper preserves whole/cents bbox checks for high-density multi-jurisdiction T2203 amount tables.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'lettered_credit_rows_and_rules_roundtrip_bilingually or western_worksheet_rows_roundtrip_bilingually or central_worksheet_rows_roundtrip_bilingually or territorial_worksheet_rows_roundtrip_bilingually'",
+    "passed": 8,
+    "failed": 0,
+    "deselected": 321,
+    "languages": ["en", "fr"],
+    "test_families": ["lettered credit rows", "Western worksheet rows", "central worksheet rows", "territorial worksheet rows"],
+    "fields_checked_per_language": 132,
+    "whole_and_cents_bbox_assertions_total": 528,
+    "assertions_preserved": ["each whole number is contained left of its decimal divider", "each cents segment is contained right of its divider", "all fills retain existing readback checks where present"],
+    "PyMuPDF_document_opens_removed": 4
+  },
+  "assessment": "All eight bilingual end-to-end cases passed after replacing PyMuPDF search_for with one shared PageGeometry helper. The exact digit sequence and field-specific bounding-box checks remain active across 264 field values.",
+  "date": "2026-12-02"
+}
