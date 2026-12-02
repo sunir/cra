@@ -4627,7 +4627,7 @@ def test_t2203_sk428mj_page72_caregiver_and_disability_roundtrip_bilingually(
     assert sum(field["section_id"] == "58440" for field in fields) == 4
     assert sum(field["section_id"] == "58480" for field in fields) == 9
     assert all(field["page_index"] == 71 and field["value_type"] == "decimal"
-               and field["coordinate_space"] == "pymupdf_page_top_left_points"
+               and field["coordinate_space"] == "page_top_left_points"
                and field["label_bbox"] and field["decimal_divider_x"] is not None
                for field in fields)
     assert all(text not in {"–", "−", "=", "+", "Ż"} for text in visible)
