@@ -10777,9 +10777,12 @@ def extract_t2203_nss11mj_page34_rules(
 
 def extract_t2203_ns428mj_page35_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
-    """Use PDFPlumber for the Nova Scotia worksheet on page 35."""
-    return _extract_t2203_ns428mj_page35_pdfplumber(pdf_bytes, edition_id, language)
+    """Extract the Nova Scotia worksheet on page 35 through intrinsic geometry."""
+    return _extract_t2203_ns428mj_page35_pdfplumber(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 
 
