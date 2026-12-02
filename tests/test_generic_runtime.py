@@ -26,7 +26,7 @@ from cra_forms import generic_runtime as generic_runtime_module
 from cra_forms.ingest import ingest_pdf
 from cra_forms.intake_coverage import intake_coverage_report
 from cra_forms.geometry import pdf_rect_to_canonical_top_left
-from cra_forms.pdf_geometry import PdfiumBackend, use_pdf_backend
+from cra_forms.pdf_geometry import PdfiumBackend, Rect, read_pdf_geometry, use_pdf_backend
 from cra_forms.generic_runtime import (
     _xfa_choice_list_pdf_mapping, fill_intake_cells, fill_intake_fields,
     read_intake_cells, read_intake_document, read_intake_fields, read_intake_xfa_fields,
@@ -630,12 +630,12 @@ def test_generic_t1259_capability_routed_cli_roundtrip(tmp_path, language, sha25
 
 def test_generic_static_cell_cli_fill_readback_without_semantic_mapping(tmp_path):
     pdf = tmp_path / "cra-static-form.pdf"
-    doc = pymupdf.open()
-    page = doc.new_page(width=300, height=200)
-    page.insert_text((20, 101), "Amount")
-    page.draw_rect(pymupdf.Rect(100, 85, 200, 110), color=(0, 0, 0), width=0.7)
-    doc.save(pdf)
-    doc.close()
+    canvas = Canvas(str(pdf), pagesize=(300, 200))
+    canvas.drawString(20, 200 - 101, "Amount")
+    canvas.setLineWidth(0.7)
+    canvas.rect(100, 200 - 110, 100, 25, stroke=1, fill=0)
+    canvas.showPage()
+    canvas.save()
     database = tmp_path / "intake.sqlite"
     intake = subprocess.run(
         [sys.executable, "-m", "cra_forms", "intake-pdf", "--pdf", str(pdf),
@@ -683,8 +683,8 @@ def test_generic_static_cell_cli_fill_readback_without_semantic_mapping(tmp_path
     assert result["semantic_mapping_status"] == "review_required"
     assert result["written"][0]["readback_value"] == "42.75"
     assert result["written"][0]["evidence"][0]["bbox"] == candidate["bbox"]
-    with pymupdf.open(output) as filled:
-        assert "42.75" in filled[0].get_textbox(pymupdf.Rect(*candidate["bbox"]))
+    (filled_page,) = read_pdf_geometry(output.read_bytes(), page_indices=[0])
+    assert "42.75" in filled_page.text_in_rect(Rect(*candidate["bbox"]))
     read = subprocess.run(
         [sys.executable, "-m", "cra_forms", "read-intake-cells", "--pdf", str(output),
          "--database", str(database), "--template-sha256", intake["sha256"],

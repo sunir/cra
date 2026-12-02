@@ -595,3 +595,8 @@ The bilingual real T1 OCR cases have separate PDFium/ReportLab evidence above.
 ReportLab now creates the six-page bilingual AcroForm fixture and the static
 layout fixture; their typing and exact rectangle assertions pass. See [full
 generic-intake module migration evidence](evidence/test-generic-intake-reportlab-pypdf-suite.json).
+
+A static-cell CLI roundtrip test in `test_generic_runtime.py` now uses a
+ReportLab vector fixture and verifies the filled value with
+`PageGeometry.text_in_rect`; the exact candidate-bbox and CLI readback
+assertions passed 1/1. See [PageGeometry static-cell roundtrip evidence](evidence/test-generic-runtime-pagegeometry-static-cell-roundtrip.json).

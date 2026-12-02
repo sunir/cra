@@ -1,0 +1,21 @@
+{
+  "experiment": "[P6] Replace PyMuPDF static-cell fixture and visible-text readback",
+  "hypothesis": "ReportLab can draw the static cell geometry and the intrinsic PageGeometry rectangle query can verify visible fill text without PyMuPDF.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_generic_runtime.py -q -k generic_static_cell_cli_fill_readback_without_semantic_mapping",
+    "passed": 1,
+    "failed": 0,
+    "deselected": 131,
+    "fixture_writer": "ReportLab",
+    "output_text_reader": "PageGeometry via PDFPlumber",
+    "coverage": [
+      "static cell rectangle discovered and kept review-only",
+      "CLI writes requested value without semantic mapping",
+      "filled value is visible inside the exact candidate bbox",
+      "read-intake-cells readback remains 42.75"
+    ]
+  },
+  "limitation": "The migrated fixture is synthetic and does not raster-compare the visual appearance of overlay text.",
+  "assessment": "The public CLI fill/readback test passes while using only the intrinsic geometry API for visible text verification.",
+  "date": "2026-12-02"
+}
