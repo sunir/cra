@@ -594,9 +594,11 @@ def test_generic_acroform_runtime_rejects_wrong_hash_and_bad_decimal_before_writ
         fill_intake_fields(pdf, database, result["sha256"], {amount["candidate_id"]: "1,234.50"}, output)
     assert not output.exists()
     changed = tmp_path / "changed.pdf"
-    with pymupdf.open(pdf) as doc:
-        doc.set_metadata({"title": "different source"})
-        doc.save(changed)
+    writer = PdfWriter()
+    writer.append(PdfReader(pdf))
+    writer.add_metadata({"/Title": "different source"})
+    with changed.open("wb") as stream:
+        writer.write(stream)
     with pytest.raises(ValueError, match="exact hash-pinned blank template"):
         fill_intake_fields(changed, database, result["sha256"], {amount["candidate_id"]: "2.00"}, output)
     assert not output.exists()

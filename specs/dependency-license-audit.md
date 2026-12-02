@@ -605,3 +605,7 @@ Three more generic-runtime static-cell tests now use a shared ReportLab vector
 fixture with pypdf metadata and crop transforms. Hash rejection, cropped-cell
 fill/readback, and OCR candidate-box tests passed 3/3. See [static-cell fixture
 migration evidence](evidence/test-generic-runtime-reportlab-static-cell-fixtures.json).
+
+The generic-runtime invalid-decimal/hash-pinning test now uses pypdf to alter
+metadata; its expected rejection and no-output assertions passed 1/1. See
+[pypdf hash-mismatch evidence](evidence/test-generic-runtime-pypdf-metadata-hash-rejection.json).

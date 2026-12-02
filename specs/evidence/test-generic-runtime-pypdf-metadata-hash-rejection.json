@@ -1,0 +1,19 @@
+{
+  "experiment": "[P6] Replace PyMuPDF metadata mutation in generic-runtime hash test",
+  "hypothesis": "pypdf metadata mutation preserves the changed-PDF condition used to verify hash-pinned fill rejection.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_generic_runtime.py -q -k generic_acroform_runtime_rejects_wrong_hash_and_bad_decimal_before_write",
+    "passed": 1,
+    "failed": 0,
+    "deselected": 131,
+    "metadata_writer": "pypdf",
+    "coverage": [
+      "invalid decimal is rejected before output",
+      "metadata-modified PDF is rejected as not the hash-pinned blank template",
+      "no output PDF is left behind"
+    ]
+  },
+  "limitation": "This test changes document metadata only and makes no visual-rendering claim.",
+  "assessment": "The hash rejection path passes after replacing PyMuPDF metadata editing with pypdf.",
+  "date": "2026-12-02"
+}
