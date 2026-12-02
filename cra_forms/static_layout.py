@@ -444,9 +444,12 @@ def extract_t2203_nl428_third_page_rules(
 
 def extract_t2203_nls2mj_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
-    """Use PDFPlumber for NL(S2)MJ amount cells."""
-    return _extract_t2203_nls2mj_pdfplumber(pdf_bytes, edition_id, language)
+    """Extract NL(S2)MJ amount cells through the intrinsic geometry backend."""
+    return _extract_t2203_nls2mj_pdfplumber(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 
 def extract_t2203_nls2mj_rules(

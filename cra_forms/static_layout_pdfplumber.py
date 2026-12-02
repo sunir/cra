@@ -3478,7 +3478,7 @@ def _extract_t2203_nl428_third_page_pdfplumber(
 
 
 def _extract_t2203_nls2mj_pdfplumber(
-    pdf_bytes: bytes, edition_id: str, language: str,
+    pdf_bytes: bytes, edition_id: str, language: str, *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Extract the 12 reviewed amount cells on Schedule NL(S2)MJ."""
     if language not in {"en", "fr"}:
@@ -3497,78 +3497,72 @@ def _extract_t2203_nls2mj_pdfplumber(
         "11": "Spouse's or common-law partner's adjusted taxable income" if language == "en" else "Revenu imposable rajusté de votre époux ou conjoint de fait",
         "12": "Newfoundland and Labrador amounts transferred" if language == "en" else "Montants de Terre-Neuve-et-Labrador transférés",
     }
-    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
-        if len(document.pages) <= 16:
-            raise ValueError("T2203 Schedule NL(S2)MJ page is missing")
-        page = document.pages[16]
-        text = " ".join((page.extract_text() or "").split())
-        if ("Schedule NL(S2)MJ" if language == "en" else "Annexe NL(S2)MJ") not in text:
-            raise ValueError("T2203 Schedule NL(S2)MJ heading is missing")
-        protected = "Protected B" if language == "en" else "Protégé B"
-        if protected not in text:
-            raise ValueError("T2203 Schedule NL(S2)MJ localized heading does not match")
-        # Column reading order can vary, so check localized wording as an
-        # unordered token set; marker coordinates and cell geometry below bind rows.
-        if not _localized_label_tokens_present(list(labels.values()), text):
-            raise ValueError("T2203 Schedule NL(S2)MJ localized words do not match")
-        specs = [
-            ("1", 228, 240, 500.75, 570.51, 552.0, 576.0),
-            ("2", 252, 264, 500.75, 570.51, 552.0, 576.0),
-            ("3", 276, 288, 500.75, 570.51, 552.0, 576.0),
-            ("4", 321, 333, 500.75, 570.51, 552.0, 576.0),
-            ("5", 333, 345, 500.75, 570.51, 552.0, 576.0),
-            ("6", 396, 408, 389.75, 471.26, 453.0, 477.0),
-            ("7", 408, 420, 290.75, 372.26, 354.0, 378.0),
-            ("8", 420, 432, 302.75, 372.26, 354.0, 378.0),
-            ("9", 432, 444, 302.75, 372.26, 354.0, 378.0),
-            ("10", 444, 456, 401.75, 471.26, 453.0, 477.0),
-            ("11", 468, 480, 500.75, 570.51, 552.0, 576.0),
-            ("12", 489, 513, 500.75, 570.51, 552.0, 576.0),
-        ]
-        horizontal, vertical = [], []
-        for edge in page.edges:
-            x0, x1 = float(edge["x0"]), float(edge["x1"])
-            y0, y1 = float(edge["top"]), float(edge["bottom"])
-            if abs(y0-y1) < 0.1:
-                horizontal.append((y0, *sorted((x0, x1))))
-            elif abs(x0-x1) < 0.1:
-                vertical.append((x0, *sorted((y0, y1))))
-        words, candidates = page.extract_words(x_tolerance=1.5, y_tolerance=3), []
-        for line, base_top, base_bottom, x0, x1, divider, marker_x in specs:
-            shift = -6.0 if language == "fr" else 0.0
-            top, bottom = base_top+shift, base_bottom+shift
-            if line == "12" and language == "fr":
-                top, bottom = 475.0, 507.0
-            markers = [w for w in words if w["text"] == line and abs(w["x0"]-marker_x) < 0.8
-                       and abs(w["top"]-(bottom-9)) < 0.8]
-            if len(markers) != 1:
-                raise ValueError(f"T2203 Schedule NL(S2)MJ line {line} marker is not unique")
-            covered = x0
-            for left, right in sorted((left, right) for y, left, right in horizontal
-                                      if abs(y-bottom) < 0.2 and right >= x0-0.7 and left <= x1+0.7):
-                if left > covered+0.8:
-                    break
-                covered = max(covered, right)
-            if covered < x1-0.7 or not any(
-                abs(x-divider) < 0.2 and y0-0.2 <= top and y1+1.2 >= bottom
-                for x, y0, y1 in vertical
-            ):
-                raise ValueError(f"T2203 Schedule NL(S2)MJ line {line} cell geometry is missing")
-            candidates.append({
-                "field_id": f"T2203:{edition_id}:nls2mj:line:{line}:0:decimal",
-                "identifier_kind": "line", "printed_identifier": line, "occurrence": 0,
-                "value_type": "decimal", "description": f"Schedule NL(S2)MJ, line {line}: {labels[line]}.",
-                "page_index": 16, "bbox": [x0+0.5, top+0.5, x1-0.5, bottom-0.5],
-                "label_bbox": [float(markers[0]["x0"]), float(markers[0]["top"]), float(markers[0]["x1"]), float(markers[0]["bottom"])],
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": "t2203-nls2mj-page17-v1",
-                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                "evidence": {"localized_line_marker": line, "localized_row_description": labels[line],
-                             "cell_rule_y": bottom, "cell_x": [x0, x1], "decimal_divider_x": divider},
-            })
-        if len(candidates) != 12:
-            raise ValueError("T2203 Schedule NL(S2)MJ must yield 12 reviewed cells")
-        return candidates
+    pages = read_pdf_geometry(pdf_bytes, backend, page_indices=(16,))
+    if not pages:
+        raise ValueError("T2203 Schedule NL(S2)MJ page is missing")
+    page = pages[0]
+    text = page.text
+    if ("Schedule NL(S2)MJ" if language == "en" else "Annexe NL(S2)MJ") not in text:
+        raise ValueError("T2203 Schedule NL(S2)MJ heading is missing")
+    protected = "Protected B" if language == "en" else "Protégé B"
+    if protected not in text:
+        raise ValueError("T2203 Schedule NL(S2)MJ localized heading does not match")
+    if not _localized_label_tokens_present(list(labels.values()), text):
+        raise ValueError("T2203 Schedule NL(S2)MJ localized words do not match")
+    specs = [
+        ("1", 228, 240, 500.75, 570.51, 552.0, 576.0),
+        ("2", 252, 264, 500.75, 570.51, 552.0, 576.0),
+        ("3", 276, 288, 500.75, 570.51, 552.0, 576.0),
+        ("4", 321, 333, 500.75, 570.51, 552.0, 576.0),
+        ("5", 333, 345, 500.75, 570.51, 552.0, 576.0),
+        ("6", 396, 408, 389.75, 471.26, 453.0, 477.0),
+        ("7", 408, 420, 290.75, 372.26, 354.0, 378.0),
+        ("8", 420, 432, 302.75, 372.26, 354.0, 378.0),
+        ("9", 432, 444, 302.75, 372.26, 354.0, 378.0),
+        ("10", 444, 456, 401.75, 471.26, 453.0, 477.0),
+        ("11", 468, 480, 500.75, 570.51, 552.0, 576.0),
+        ("12", 489, 513, 500.75, 570.51, 552.0, 576.0),
+    ]
+    horizontal, vertical = page.axis_aligned_segments()
+    words = [{"text": word.text or "", "x0": word.bbox.left, "top": word.bbox.top,
+              "x1": word.bbox.right, "bottom": word.bbox.bottom}
+             for word in page.of_kind("word")]
+    candidates = []
+    for line, base_top, base_bottom, x0, x1, divider, marker_x in specs:
+        shift = -6.0 if language == "fr" else 0.0
+        top, bottom = base_top+shift, base_bottom+shift
+        if line == "12" and language == "fr":
+            top, bottom = 475.0, 507.0
+        markers = [w for w in words if w["text"] == line and abs(w["x0"]-marker_x) < 0.8
+                   and abs(w["top"]-(bottom-9)) < 0.8]
+        if len(markers) != 1:
+            raise ValueError(f"T2203 Schedule NL(S2)MJ line {line} marker is not unique")
+        covered = x0
+        for left, right in sorted((left, right) for y, left, right in horizontal
+                                  if abs(y-bottom) < 0.2 and right >= x0-0.7 and left <= x1+0.7):
+            if left > covered+0.8:
+                break
+            covered = max(covered, right)
+        if covered < x1-0.7 or not any(
+            abs(x-divider) < 0.2 and y0-0.2 <= top and y1+1.2 >= bottom
+            for x, y0, y1 in vertical
+        ):
+            raise ValueError(f"T2203 Schedule NL(S2)MJ line {line} cell geometry is missing")
+        candidates.append({
+            "field_id": f"T2203:{edition_id}:nls2mj:line:{line}:0:decimal",
+            "identifier_kind": "line", "printed_identifier": line, "occurrence": 0,
+            "value_type": "decimal", "description": f"Schedule NL(S2)MJ, line {line}: {labels[line]}.",
+            "page_index": 16, "bbox": [x0+0.5, top+0.5, x1-0.5, bottom-0.5],
+            "label_bbox": [float(markers[0]["x0"]), float(markers[0]["top"]), float(markers[0]["x1"]), float(markers[0]["bottom"])],
+            "coordinate_space": page.coordinate_space,
+            "extraction_method": "t2203-nls2mj-page17-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+            "evidence": {"localized_line_marker": line, "localized_row_description": labels[line],
+                         "cell_rule_y": bottom, "cell_x": [x0, x1], "decimal_divider_x": divider},
+        })
+    if len(candidates) != 12:
+        raise ValueError("T2203 Schedule NL(S2)MJ must yield 12 reviewed cells")
+    return candidates
 
 
 def _extract_t2203_nls11mj_pdfplumber(
