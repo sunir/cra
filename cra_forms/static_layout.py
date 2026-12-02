@@ -6929,9 +6929,12 @@ def extract_t2203_ns428_low_income_rules(
 
 def extract_t2203_ns428_page32_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Map NS428MJ Part 4 credit inputs and results on PDF page 32."""
-    return _extract_t2203_ns428_page32_pdfplumber(pdf_bytes, edition_id, language)
+    return _extract_t2203_ns428_page32_pdfplumber(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 
 def extract_t2203_ns428_page32_rules(

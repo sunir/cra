@@ -1,0 +1,22 @@
+{
+  "experiment": "T2203 NS428MJ page 32 intrinsic geometry backend parity",
+  "project": "P6",
+  "hypothesis": "All NS428MJ page-32 credit rows can use PageGeometry and PDFium while preserving pdfplumber field geometry and fill/readback behavior.",
+  "inputs": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "result": {
+    "languages_checked": 2,
+    "records_per_language": 18,
+    "identity_and_metadata_equal": true,
+    "cell_bbox_max_delta_points": 0.0,
+    "label_bbox_max_delta_points": 1.701040527343821,
+    "tests": [
+      "uv run pytest -q tests/test_pdf_backend_facade.py -k ns428_page32",
+      "uv run pytest -q tests/test_t1_t2203_printed_inventory.py -k ns428_page32_fields_ingest_and_roundtrip"
+    ],
+    "test_result": "1 parity test passed; 2 bilingual ingest and fill/readback cases passed"
+  },
+  "limitations": "This experiment covers NS428MJ page 32 only. Thirty-nine direct pdfplumber.open calls remain in the specialized extractor module and the optional test dependency set is not fully license-compliant."
+}

@@ -2742,6 +2742,7 @@ def _extract_t2203_ns428_low_income_pdfplumber(
 
 def _extract_t2203_ns428_page32_pdfplumber(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Map NS428MJ Part 4 credit inputs and results on page 32."""
     if language not in {"en", "fr"}:
@@ -2816,67 +2817,61 @@ def _extract_t2203_ns428_page32_pdfplumber(
     ]
     required = [labels[key] for key in ("heading","54","55_input","56","57_input","58",
         "59_input","60","61","62","63","64","65","66","67","68","resident","transfer")]
-    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
-        if len(document.pages)<=31: raise ValueError("T2203 NS428MJ page 32 is missing")
-        page=document.pages[31]
-        words=page.extract_words(x_tolerance=1.5,y_tolerance=3)
-        text=" ".join(word["text"] for word in words)
-        if not _localized_label_tokens_present(required,text):
-            raise ValueError("T2203 NS428MJ page-32 localized labels do not match")
-        horizontal=[];vertical=[]
-        def add_segment(x0,top,x1,bottom):
-            if abs(top-bottom)<.1: horizontal.append((float(top),min(float(x0),float(x1)),max(float(x0),float(x1))))
-            elif abs(x0-x1)<.1: vertical.append((float(x0),min(float(top),float(bottom)),max(float(top),float(bottom))))
-        for line in page.lines: add_segment(line["x0"],line["top"],line["x1"],line["bottom"])
-        for rect in page.rects:
-            x0,top,x1,bottom=(rect[key] for key in ("x0","top","x1","bottom"))
-            add_segment(x0,top,x1,top);add_segment(x1,top,x1,bottom)
-            add_segment(x1,bottom,x0,bottom);add_segment(x0,bottom,x0,top)
-        for curve in page.curves:
-            pts=[item[1] for item in curve.get("path",[]) if item[0] in {"m","l"}]
-            for (x0,y0),(x1,y1) in zip(pts,pts[1:]): add_segment(x0,y0,x1,y1)
-        found=[]
-        for line,occ,left,right,en_top,en_bottom,fr_top,fr_bottom,divider,en_marker,fr_marker,operator in rows:
-            top,bottom=(fr_top,fr_bottom) if language=="fr" else (en_top,en_bottom)
-            marker_y=fr_marker if language=="fr" else en_marker
-            if language=="fr" and line in {"55","57","59"} and occ==0:
-                left+=3.;right+=3.;divider+=3.
-            markers=[word for word in words if word["text"]==line and abs(word["x0"]-576.)<1.
-                     and abs(word["top"]-marker_y)<1.]
-            if len(markers)!=1: raise ValueError(f"T2203 NS428MJ page-32 line {line} marker is not unique")
-            x0=left+(12. if operator else 0.)
-            covered=max((r for y,l,r in horizontal if abs(y-bottom)<.2 and l<=right+.7 and r>=x0-.7),default=0.)
-            if covered<right-.7 or not any(abs(x-divider)<.35 and y0-.2<=top and y1+.2>=bottom for x,y0,y1 in vertical):
-                raise ValueError(f"T2203 NS428MJ page-32 line {line} cell geometry is missing")
-            if line in {"55","57","59"} and occ==0:
-                cell_top=63. if line=="55" else (120. if line=="57" else 156.)
-                cell_bottom=75. if line=="55" else (132. if line=="57" else 168.)
-                description={"55":labels["55_input"],"57":labels["57_input"],"59":labels["59_input"]}[line]
-                bbox=[left+.5,cell_top+.5,right-.5,cell_bottom-.5]
-                box_number={"55":"62100","57":"62150","59":None}[line]
-                fixed_constant=None
-            else:
-                description=labels[line]
-                bbox=[x0+.5,top+.5,right-.5,bottom-.5]
-                box_number={"55":"62100","57":"62150","59":"62180"}.get(line)
-                fixed_constant={"55":"75% and $750 maximum","57":"25%",
-                    "59":"20% and $2,000 maximum","67":"$1,000"}.get(line)
-            field_id=f"T2203:{edition_id}:ns428mj:line:{line}:{occ}:decimal"
-            found.append({
-                "field_id":field_id,"identifier_kind":"line","printed_identifier":line,
-                "section_id":"NS428MJ","occurrence":occ,"value_type":"decimal",
-                "description":description,"page_index":31,"bbox":bbox,
-                "label_bbox":[float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
-                "coordinate_space":"pymupdf_page_top_left_points",
-                "extraction_method":"t2203-ns428mj-page32-v1",
-                "status":"geometry_candidate_review_required","decimal_divider_x":divider,
-                "evidence":{"form_section":"NS428MJ Part 4","printed_line":line,
-                    "localized_source_text":description,"cell_x":[left,right],"cell_y":[top,bottom],
-                    "decimal_divider_x":divider,"printed_box_number":box_number,
-                    "fixed_constants":fixed_constant,"operator_excluded":operator},
-            })
-        if len(found)!=18: raise ValueError("T2203 NS428MJ page 32 must yield 18 fields")
-        return found
+    pages = read_pdf_geometry(pdf_bytes, backend=backend, page_indices=(31,))
+    if not pages:
+        raise ValueError("T2203 NS428MJ page 32 is missing")
+    page = pages[0]
+    words = [
+        {"text": word.text or "", "x0": word.bbox.left, "top": word.bbox.top,
+         "x1": word.bbox.right, "bottom": word.bbox.bottom}
+        for row in page.word_rows(y_tolerance=3.0) for word in row
+    ]
+    text = " ".join(word["text"] for word in words)
+    if not _localized_label_tokens_present(required, text):
+        raise ValueError("T2203 NS428MJ page-32 localized labels do not match")
+    horizontal, vertical = page.axis_aligned_segments()
+    found=[]
+    for line,occ,left,right,en_top,en_bottom,fr_top,fr_bottom,divider,en_marker,fr_marker,operator in rows:
+        top,bottom=(fr_top,fr_bottom) if language=="fr" else (en_top,en_bottom)
+        marker_y=fr_marker if language=="fr" else en_marker
+        if language=="fr" and line in {"55","57","59"} and occ==0:
+            left+=3.;right+=3.;divider+=3.
+        markers=[word for word in words if word["text"]==line and abs(word["x0"]-576.)<1.
+                 and abs(word["top"]-marker_y)<1.]
+        if len(markers)!=1: raise ValueError(f"T2203 NS428MJ page-32 line {line} marker is not unique")
+        x0=left+(12. if operator else 0.)
+        covered=max((r for y,l,r in horizontal if abs(y-bottom)<.2 and l<=right+.7 and r>=x0-.7),default=0.)
+        if covered<right-.7 or not any(abs(x-divider)<.35 and y0-.2<=top and y1+.2>=bottom for x,y0,y1 in vertical):
+            raise ValueError(f"T2203 NS428MJ page-32 line {line} cell geometry is missing")
+        if line in {"55","57","59"} and occ==0:
+            cell_top=63. if line=="55" else (120. if line=="57" else 156.)
+            cell_bottom=75. if line=="55" else (132. if line=="57" else 168.)
+            description={"55":labels["55_input"],"57":labels["57_input"],"59":labels["59_input"]}[line]
+            bbox=[left+.5,cell_top+.5,right-.5,cell_bottom-.5]
+            box_number={"55":"62100","57":"62150","59":None}[line]
+            fixed_constant=None
+        else:
+            description=labels[line]
+            bbox=[x0+.5,top+.5,right-.5,bottom-.5]
+            box_number={"55":"62100","57":"62150","59":"62180"}.get(line)
+            fixed_constant={"55":"75% and $750 maximum","57":"25%",
+                "59":"20% and $2,000 maximum","67":"$1,000"}.get(line)
+        field_id=f"T2203:{edition_id}:ns428mj:line:{line}:{occ}:decimal"
+        found.append({
+            "field_id":field_id,"identifier_kind":"line","printed_identifier":line,
+            "section_id":"NS428MJ","occurrence":occ,"value_type":"decimal",
+            "description":description,"page_index":31,"bbox":bbox,
+            "label_bbox":[float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
+            "coordinate_space":page.coordinate_space,
+            "extraction_method":"t2203-ns428mj-page32-v1",
+            "status":"geometry_candidate_review_required","decimal_divider_x":divider,
+            "evidence":{"form_section":"NS428MJ Part 4","printed_line":line,
+                "localized_source_text":description,"cell_x":[left,right],"cell_y":[top,bottom],
+                "decimal_divider_x":divider,"printed_box_number":box_number,
+                "fixed_constants":fixed_constant,"operator_excluded":operator},
+        })
+    if len(found)!=18: raise ValueError("T2203 NS428MJ page 32 must yield 18 fields")
+    return found
 
 
 def _extract_t2203_nss2mj_page33_pdfplumber(
