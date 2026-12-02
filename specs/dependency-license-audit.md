@@ -672,3 +672,7 @@ language and both sides of each decimal divider passed (2/2). PDFium splits
 1,100 and 1,200 across adjacent tokens, so the query accepts whitespace between
 the leading thousands digit and last three digits while retaining exact digits
 and bbox checks. See [Part 5 overlay evidence](evidence/test-t2203-part5-overlay-pagegeometry.json).
+The Part 1 allocation roundtrip was migrated the same way: all 28 fields per
+language had whole and cents fragments checked against the correct side of the
+divider, and English/French passed (2/2). See [Part 1 overlay
+evidence](evidence/test-t2203-part1-allocation-overlay-pagegeometry.json).

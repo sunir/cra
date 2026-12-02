@@ -1,0 +1,16 @@
+{
+  "experiment": "[P6] Replace PyMuPDF search_for with PageGeometry on T2203 Part 1 allocation overlays",
+  "hypothesis": "PDFium-backed PageGeometry text matching can preserve the separate whole-number and cents bbox checks for all allocation cells after filling.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'part1_allocation_cells_roundtrip_bilingually'",
+    "passed": 2,
+    "failed": 0,
+    "deselected": 327,
+    "languages": ["en", "fr"],
+    "fields_checked_per_language": 28,
+    "whole_and_cents_segments_checked_per_language": 56,
+    "assertions_preserved": ["each whole amount occurs exactly once left of its decimal divider", "each cents amount occurs exactly once right of its decimal divider", "each amount remains inside its field's page bbox"]
+  },
+  "assessment": "The end-to-end Part 1 allocation test now uses PageGeometry.find_word_pattern with the PDFium backend instead of PyMuPDF.search_for. It keeps the same exact numeric fragments and field-side bbox requirements; both languages passed.",
+  "date": "2026-12-02"
+}

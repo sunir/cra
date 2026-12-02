@@ -8338,19 +8338,23 @@ def test_t2203_part1_allocation_cells_roundtrip_bilingually(tmp_path, language, 
         output, database, "T2203", "T2203-2025-printed", language, list(values),
     )
     assert {field["field_id"]: field["value"] for field in readback["fields"]} == values
-    with pymupdf.open(output) as completed:
-        for field in fields.values():
-            whole, cents = values[field["field_id"]].split(".")
-            assert sum(
-                field["x0"] <= rect.x0 < rect.x1 < field["decimal_divider_x"]
-                and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
-                for rect in completed[2].search_for(whole)
-            ) == 1
-            assert sum(
-                field["decimal_divider_x"] < rect.x0 < rect.x1 <= field["x1"]
-                and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
-                for rect in completed[2].search_for(cents)
-            ) == 1
+    completed_page = read_pdf_geometry(
+        output.read_bytes(), PdfiumBackend(), page_indices=(2,),
+    )[0]
+    for field in fields.values():
+        whole, cents = values[field["field_id"]].split(".")
+        whole_rects = completed_page.find_word_pattern(rf"\b{whole}\b")
+        cents_rects = completed_page.find_word_pattern(rf"\b{cents}\b")
+        assert sum(
+            field["x0"] <= rect.left < rect.right < field["decimal_divider_x"]
+            and field["y0"] <= rect.top < rect.bottom <= field["y1"]
+            for rect in whole_rects
+        ) == 1
+        assert sum(
+            field["decimal_divider_x"] < rect.left < rect.right <= field["x1"]
+            and field["y0"] <= rect.top < rect.bottom <= field["y1"]
+            for rect in cents_rects
+        ) == 1
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
