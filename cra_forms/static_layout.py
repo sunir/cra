@@ -6767,9 +6767,12 @@ def extract_t2203_on_s2_mj_page51_rules(
 
 def extract_t2203_nb428_tax_table_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
-    """Use PDFPlumber for NB428MJ's bracket table and credit input."""
-    return _extract_t2203_nb428_tax_table_pdfplumber(pdf_bytes, edition_id, language)
+    """Extract NB428MJ's bracket table through intrinsic geometry."""
+    return _extract_t2203_nb428_tax_table_pdfplumber(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 
 def extract_t2203_nb428_tax_table_rules(

@@ -4530,6 +4530,7 @@ def _extract_t2203_sk428mj_tax_table_pdfplumber(
 
 def _extract_t2203_nb428_tax_table_pdfplumber(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Map NB428MJ's taxable-income input and four bracket calculation columns."""
     if language not in {"en", "fr"}:
@@ -4552,132 +4553,129 @@ def _extract_t2203_nb428_tax_table_pdfplumber(
              else ["9,40 %", "14 %", "16 %", "19,50 %"])
     base = (["0.00", "4,822.76", "12,005.88", "25,997.24"] if language == "en"
             else ["0,00", "4 822,76", "12 005,88", "25 997,24"])
-    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
-        if len(doc.pages) <= 37:
-            raise ValueError("T2203 NB428MJ page 38 is missing")
-        page = doc.pages[37]
-        text = " ".join((page.extract_text() or "").split())
-        if not _localized_label_tokens_present([title, *branches], text):
-            raise ValueError("T2203 NB428MJ tax table localized labels do not match")
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        for edge in page.edges:
-            x0,x1=float(edge["x0"]),float(edge["x1"])
-            y0,y1=float(edge["top"]),float(edge["bottom"])
-            if abs(y0-y1)<.1: horizontal.append((y0,*sorted((x0,x1))))
-            elif abs(x0-x1)<.1: vertical.append((x0,*sorted((y0,y1))))
-        words = page.extract_words(x_tolerance=1.5,y_tolerance=3)
-        columns = ((218.5, 300.5, 282.), (308.5, 390.5, 372.),
-                   (398.5, 480.5, 462.), (488.5, 570.5, 552.))
-        rows = {"2": (171., 183., 174., False), "4": (195., 207., 198., True),
-                "6": (219., 231., 222., True), "8": (243., 267., 258., True)}
-        descriptions = {
-            "2": "Amount from line 1" if language == "en" else "Montant de la ligne 1",
-            "4": "Line 2 minus line 3 (cannot be negative)" if language == "en" else
-                 "Ligne 2 moins ligne 3 (ne peut pas être négatif)",
-            "6": "Line 4 multiplied by the percentage from line 5" if language == "en" else
-                 "Ligne 4 multipliée par le pourcentage de la ligne 5",
-            "8": "Line 6 plus line 7" if language == "en" else "Ligne 6 plus ligne 7",
-        }
-        candidates: list[dict[str, Any]] = []
-        yshift = 3. if language == "fr" else 0.
-        for step, (top0, bottom0, marker0, after_operator) in rows.items():
-            top, bottom, marker_y = top0+yshift, bottom0+yshift, marker0+yshift
-            for col, (left, right, divider) in enumerate(columns):
-                x0 = left + (12. if after_operator else 0.)
-                markers = [w for w in words if w["text"] == step and abs(w["x0"]-576.) < 1.
-                           and abs(w["top"]-marker_y) < 1.]
-                covered = x0
-                for seg_left, seg_right in sorted((l, r) for y, l, r in horizontal
-                        if abs(y-bottom) < .2 and r >= x0-.7 and l <= right+.7):
-                    if seg_left > covered+.8:
-                        break
-                    covered = max(covered, seg_right)
-                if (len(markers) != 1 or covered < right-.7
-                        or not any(abs(x-divider)<.2 and y0-.2<=top and y1+1.2>=bottom
-                                   for x,y0,y1 in vertical)):
-                    raise ValueError(f"T2203 NB428MJ step {step} column {col+1} geometry is missing")
-                candidates.append({
-                    "field_id": f"T2203:{edition_id}:nb428mj:table:line:{step}:column:{col+1}:decimal",
-                    "identifier_kind": "worksheet_step", "printed_identifier": step,
-                    "section_id": f"NB428MJ-tax-table-bracket-{col+1}", "occurrence": col,
-                    "value_type": "decimal",
-                    "description": f"NB428MJ taxable-income tax table, bracket {col+1}, step {step}: {descriptions[step]}.",
-                    "page_index": 37, "bbox": [x0+.5, top+.5, right-.5, bottom-.5],
-                    "label_bbox": [float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
-                    "coordinate_space": "pymupdf_page_top_left_points",
-                    "extraction_method": "t2203-nb428mj-tax-table-page38-v1",
-                    "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                    "evidence": {"form_section": "NB428MJ Part 4", "worksheet_step": step,
-                                 "bracket_occurrence": col, "localized_branch_heading": branches[col],
-                                 "fixed_threshold": thresholds[col], "fixed_rate": rates[col],
-                                 "fixed_base_tax": base[col], "cell_rule_y": bottom,
-                                 "cell_x": [x0, right], "decimal_divider_x": divider},
-                })
-        line1_marker = [w for w in words if w["text"] == "1" and abs(w["x0"]-576.)<1 and abs(w["top"]-102.)<1]
-        if (len(line1_marker) != 1 or not any(abs(y-111.)<.2 and l<=488.8 and r>=570.
-                                               for y,l,r in horizontal)
-                or not any(abs(x-552.)<.2 and y0<=99.2 and y1>=110.8
-                           for x,y0,y1 in vertical)):
-            raise ValueError("T2203 NB428MJ taxable-income line 1 geometry is missing")
-        candidates.append({
-            "field_id": f"T2203:{edition_id}:nb428mj:line:1:0:decimal",
-            "identifier_kind": "line", "printed_identifier": "1", "section_id": "NB428MJ",
-            "occurrence": 0, "value_type": "decimal",
-            "description": ("NB428MJ line 1: Enter your taxable income from line 26000 of your return."
-                            if language == "en" else "NB428MJ ligne 1 : Inscrivez votre revenu imposable selon la ligne 26000 de votre déclaration."),
-            "page_index": 37, "bbox": [489.3, 99.5, 570., 110.5],
-            "label_bbox": [float(line1_marker[0]["x0"]),float(line1_marker[0]["top"]),float(line1_marker[0]["x1"]),float(line1_marker[0]["bottom"])],
-            "coordinate_space": "pymupdf_page_top_left_points",
-            "extraction_method": "t2203-nb428mj-tax-table-page38-v1",
-            "status": "geometry_candidate_review_required", "decimal_divider_x": 552.,
-            "evidence": {"form_section": "NB428MJ Part 4", "printed_line": "1",
-                         "localized_source_text": ("Enter your taxable income from line 26000 of your return."
-                                                    if language == "en" else
-                                                    "Inscrivez votre revenu imposable selon la ligne 26000 de votre déclaration."),
-                         "cell_rule_y": 111.,
-                         "cell_x": [488.8, 570.5], "decimal_divider_x": 552.},
-        })
-        dividend_heading = ("New Brunswick dividend tax credit (use Worksheet NB428MJ)" if language == "en"
-                            else "Crédit d'impôt du Nouveau-Brunswick pour dividendes (utilisez la feuille de travail NB428MJ)")
-        if not _localized_label_tokens_present([dividend_heading], text):
-            raise ValueError("T2203 NB428MJ dividend-credit heading is missing")
-        line13_y = 363. if language == "fr" else 351.
-        line13_top, line13_bottom = (339., 372.) if language == "fr" else (336., 360.)
-        line13_marker = [w for w in words if w["text"] == "13" and abs(w["x0"] - 468.) < 1.
-                         and abs(w["top"] - line13_y) < 1.]
-        cell_left, cell_right, divider = 392.8, 462.5, 444.
-        covered = cell_left
-        for left, right in sorted((l, r) for y, l, r in horizontal
-                                  if abs(y - line13_bottom) < .2 and r >= cell_left - .7
-                                  and l <= cell_right + .7):
-            if left > covered + .8:
-                break
-            covered = max(covered, right)
-        if (len(line13_marker) != 1 or covered < cell_right - .7
-                or not any(abs(x - divider) < .2 and y0 - .2 <= line13_top
-                           and y1 + 1.2 >= line13_bottom for x, y0, y1 in vertical)):
-            raise ValueError("T2203 NB428MJ dividend-credit line 13 geometry is missing")
-        candidates.append({
-            "field_id": f"T2203:{edition_id}:nb428mj:line:13:0:decimal",
-            "identifier_kind": "line", "printed_identifier": "13", "section_id": "NB428MJ",
-            "occurrence": 0, "value_type": "decimal",
-            "description": ("NB428MJ line 13: New Brunswick dividend tax credit from Worksheet NB428MJ."
-                            if language == "en" else
-                            "NB428MJ ligne 13 : Crédit d'impôt du Nouveau-Brunswick pour dividendes selon la feuille de travail NB428MJ."),
-            "page_index": 37, "bbox": [cell_left + .5, line13_top + .5, cell_right - .5, line13_bottom - .5],
-            "label_bbox": [float(line13_marker[0]["x0"]),float(line13_marker[0]["top"]),float(line13_marker[0]["x1"]),float(line13_marker[0]["bottom"])],
-            "coordinate_space": "pymupdf_page_top_left_points",
-            "extraction_method": "t2203-nb428mj-tax-table-page38-v1",
-            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-            "evidence": {"form_section": "NB428MJ Part 4", "printed_line": "13",
-                         "localized_source_text": dividend_heading, "cell_rule_y": line13_bottom,
-                         "cell_x": [cell_left, cell_right], "decimal_divider_x": divider},
-        })
-        if len(candidates) != 18:
-            raise ValueError("T2203 NB428MJ tax table must yield 17 bracket cells, line 1, and line 13")
-        return candidates
-
+    pages = read_pdf_geometry(pdf_bytes, backend=backend, page_indices=(37,))
+    if not pages:
+        raise ValueError("T2203 NB428MJ page 38 is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    if not _localized_label_tokens_present([title, *branches], text):
+        raise ValueError("T2203 NB428MJ tax table localized labels do not match")
+    horizontal, vertical = page.axis_aligned_segments()
+    words = [
+        {"text": word.text or "", "x0": word.bbox.left, "top": word.bbox.top,
+         "x1": word.bbox.right, "bottom": word.bbox.bottom}
+        for row in page.word_rows(y_tolerance=3.0) for word in row
+    ]
+    columns = ((218.5, 300.5, 282.), (308.5, 390.5, 372.),
+               (398.5, 480.5, 462.), (488.5, 570.5, 552.))
+    rows = {"2": (171., 183., 174., False), "4": (195., 207., 198., True),
+            "6": (219., 231., 222., True), "8": (243., 267., 258., True)}
+    descriptions = {
+        "2": "Amount from line 1" if language == "en" else "Montant de la ligne 1",
+        "4": "Line 2 minus line 3 (cannot be negative)" if language == "en" else
+             "Ligne 2 moins ligne 3 (ne peut pas être négatif)",
+        "6": "Line 4 multiplied by the percentage from line 5" if language == "en" else
+             "Ligne 4 multipliée par le pourcentage de la ligne 5",
+        "8": "Line 6 plus line 7" if language == "en" else "Ligne 6 plus ligne 7",
+    }
+    candidates: list[dict[str, Any]] = []
+    yshift = 3. if language == "fr" else 0.
+    for step, (top0, bottom0, marker0, after_operator) in rows.items():
+        top, bottom, marker_y = top0+yshift, bottom0+yshift, marker0+yshift
+        for col, (left, right, divider) in enumerate(columns):
+            x0 = left + (12. if after_operator else 0.)
+            markers = [w for w in words if w["text"] == step and abs(w["x0"]-576.) < 1.
+                       and abs(w["top"]-marker_y) < 1.]
+            covered = x0
+            for seg_left, seg_right in sorted((l, r) for y, l, r in horizontal
+                    if abs(y-bottom) < .2 and r >= x0-.7 and l <= right+.7):
+                if seg_left > covered+.8:
+                    break
+                covered = max(covered, seg_right)
+            if (len(markers) != 1 or covered < right-.7
+                    or not any(abs(x-divider)<.2 and y0-.2<=top and y1+1.2>=bottom
+                               for x,y0,y1 in vertical)):
+                raise ValueError(f"T2203 NB428MJ step {step} column {col+1} geometry is missing")
+            candidates.append({
+                "field_id": f"T2203:{edition_id}:nb428mj:table:line:{step}:column:{col+1}:decimal",
+                "identifier_kind": "worksheet_step", "printed_identifier": step,
+                "section_id": f"NB428MJ-tax-table-bracket-{col+1}", "occurrence": col,
+                "value_type": "decimal",
+                "description": f"NB428MJ taxable-income tax table, bracket {col+1}, step {step}: {descriptions[step]}.",
+                "page_index": 37, "bbox": [x0+.5, top+.5, right-.5, bottom-.5],
+                "label_bbox": [float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
+                "coordinate_space": page.coordinate_space,
+                "extraction_method": "t2203-nb428mj-tax-table-page38-v1",
+                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+                "evidence": {"form_section": "NB428MJ Part 4", "worksheet_step": step,
+                             "bracket_occurrence": col, "localized_branch_heading": branches[col],
+                             "fixed_threshold": thresholds[col], "fixed_rate": rates[col],
+                             "fixed_base_tax": base[col], "cell_rule_y": bottom,
+                             "cell_x": [x0, right], "decimal_divider_x": divider},
+            })
+    line1_marker = [w for w in words if w["text"] == "1" and abs(w["x0"]-576.)<1 and abs(w["top"]-102.)<1]
+    if (len(line1_marker) != 1 or not any(abs(y-111.)<.2 and l<=488.8 and r>=570.
+                                           for y,l,r in horizontal)
+            or not any(abs(x-552.)<.2 and y0<=99.2 and y1>=110.8
+                       for x,y0,y1 in vertical)):
+        raise ValueError("T2203 NB428MJ taxable-income line 1 geometry is missing")
+    candidates.append({
+        "field_id": f"T2203:{edition_id}:nb428mj:line:1:0:decimal",
+        "identifier_kind": "line", "printed_identifier": "1", "section_id": "NB428MJ",
+        "occurrence": 0, "value_type": "decimal",
+        "description": ("NB428MJ line 1: Enter your taxable income from line 26000 of your return."
+                        if language == "en" else "NB428MJ ligne 1 : Inscrivez votre revenu imposable selon la ligne 26000 de votre déclaration."),
+        "page_index": 37, "bbox": [489.3, 99.5, 570., 110.5],
+        "label_bbox": [float(line1_marker[0]["x0"]),float(line1_marker[0]["top"]),float(line1_marker[0]["x1"]),float(line1_marker[0]["bottom"])],
+        "coordinate_space": page.coordinate_space,
+        "extraction_method": "t2203-nb428mj-tax-table-page38-v1",
+        "status": "geometry_candidate_review_required", "decimal_divider_x": 552.,
+        "evidence": {"form_section": "NB428MJ Part 4", "printed_line": "1",
+                     "localized_source_text": ("Enter your taxable income from line 26000 of your return."
+                                                if language == "en" else
+                                                "Inscrivez votre revenu imposable selon la ligne 26000 de votre déclaration."),
+                     "cell_rule_y": 111.,
+                     "cell_x": [488.8, 570.5], "decimal_divider_x": 552.},
+    })
+    dividend_heading = ("New Brunswick dividend tax credit (use Worksheet NB428MJ)" if language == "en"
+                        else "Crédit d'impôt du Nouveau-Brunswick pour dividendes (utilisez la feuille de travail NB428MJ)")
+    if not _localized_label_tokens_present([dividend_heading], text):
+        raise ValueError("T2203 NB428MJ dividend-credit heading is missing")
+    line13_y = 363. if language == "fr" else 351.
+    line13_top, line13_bottom = (339., 372.) if language == "fr" else (336., 360.)
+    line13_marker = [w for w in words if w["text"] == "13" and abs(w["x0"] - 468.) < 1.
+                     and abs(w["top"] - line13_y) < 1.]
+    cell_left, cell_right, divider = 392.8, 462.5, 444.
+    covered = cell_left
+    for left, right in sorted((l, r) for y, l, r in horizontal
+                              if abs(y - line13_bottom) < .2 and r >= cell_left - .7
+                              and l <= cell_right + .7):
+        if left > covered + .8:
+            break
+        covered = max(covered, right)
+    if (len(line13_marker) != 1 or covered < cell_right - .7
+            or not any(abs(x - divider) < .2 and y0 - .2 <= line13_top
+                       and y1 + 1.2 >= line13_bottom for x, y0, y1 in vertical)):
+        raise ValueError("T2203 NB428MJ dividend-credit line 13 geometry is missing")
+    candidates.append({
+        "field_id": f"T2203:{edition_id}:nb428mj:line:13:0:decimal",
+        "identifier_kind": "line", "printed_identifier": "13", "section_id": "NB428MJ",
+        "occurrence": 0, "value_type": "decimal",
+        "description": ("NB428MJ line 13: New Brunswick dividend tax credit from Worksheet NB428MJ."
+                        if language == "en" else
+                        "NB428MJ ligne 13 : Crédit d'impôt du Nouveau-Brunswick pour dividendes selon la feuille de travail NB428MJ."),
+        "page_index": 37, "bbox": [cell_left + .5, line13_top + .5, cell_right - .5, line13_bottom - .5],
+        "label_bbox": [float(line13_marker[0]["x0"]),float(line13_marker[0]["top"]),float(line13_marker[0]["x1"]),float(line13_marker[0]["bottom"])],
+        "coordinate_space": page.coordinate_space,
+        "extraction_method": "t2203-nb428mj-tax-table-page38-v1",
+        "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+        "evidence": {"form_section": "NB428MJ Part 4", "printed_line": "13",
+                     "localized_source_text": dividend_heading, "cell_rule_y": line13_bottom,
+                     "cell_x": [cell_left, cell_right], "decimal_divider_x": divider},
+    })
+    if len(candidates) != 18:
+        raise ValueError("T2203 NB428MJ tax table must yield 17 bracket cells, line 1, and line 13")
+    return candidates
 
 def _extract_t2203_yt428mj_tax_table_pdfplumber(
     pdf_bytes: bytes, edition_id: str, language: str,
