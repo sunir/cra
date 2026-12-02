@@ -542,3 +542,7 @@ passed. The fixtures cover bilingual printed-reference extraction and a local
 AcroForm identity. This removes two more PyMuPDF fixture-generation sites and
 three backend-specific real-PDF text reads. See [the generic-intake fixture and
 geometry migration evidence](evidence/test-generic-intake-reportlab-and-geometry-migration.json).
+
+The bilingual rule-classifier regression fixture was also migrated from
+PyMuPDF to ReportLab; its focused check passed 1/1 for English and French rule
+classification. See [rule-classifier fixture migration evidence](evidence/test-generic-intake-reportlab-rule-classifier.json).

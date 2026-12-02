@@ -1,0 +1,19 @@
+{
+  "experiment": "[P6] Replace the generic-intake bilingual rule-classifier PyMuPDF fixture",
+  "hypothesis": "ReportLab text placement preserves the English and French instruction classification distinctions in the synthetic rule-classifier regression.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_generic_intake.py -q -k rule_classifier_distinguishes_calculation_nouns_from_verbs",
+    "passed": 1,
+    "failed": 0,
+    "deselected": 90,
+    "fixture_writer": "ReportLab",
+    "coverage": [
+      "English transfer instruction versus calculation instruction",
+      "French transfer instruction versus calculation instruction",
+      "rule candidates remain review-required and text-only"
+    ]
+  },
+  "limitation": "This synthetic test does not establish PDF backend parity for XFA widgets or runtime fill/read behavior.",
+  "assessment": "All existing assertions pass with the permissively licensed fixture writer.",
+  "date": "2026-12-02"
+}
