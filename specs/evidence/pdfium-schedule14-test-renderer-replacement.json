@@ -1,0 +1,16 @@
+{
+  "experiment": "Replace PyMuPDF visual assertions with form-aware PDFium rendering",
+  "project": "P6",
+  "hypothesis": "PDFium can replace PyMuPDF in the Schedule 14 visual fill check while still rendering changed appearance in every populated widget crop.",
+  "scope": "T2 Schedule 14 English and French; 108 semantic fields per language",
+  "result": {
+    "library_replaced": "PyMuPDF",
+    "library_used": "pypdfium2/PDFium",
+    "form_aware_rendering": "PdfDocument.init_forms(), page.render(draw_annots=True)",
+    "unchanged_widget_crops": 0,
+    "total_widget_crops_checked": 216,
+    "test": "uv run pytest -q tests/test_t2_schedule14.py",
+    "test_result": "1 passed"
+  },
+  "limitations": "This replaces the renderer for one end-to-end test module. Other test modules and the optional test extra still depend on PyMuPDF. PDFium form rendering must initialize the form environment and enable annotations to preserve the former check."
+}

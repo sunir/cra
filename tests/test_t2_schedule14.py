@@ -9,7 +9,11 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-import pymupdf
+from importlib.metadata import version
+
+import pypdfium2 as pdfium
+
+from cra_forms.pdf_raster import RasterPage
 from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).parents[1]
@@ -33,6 +37,32 @@ def _cli(*args):
     )
 
 
+def _render_form_pages(pdf_bytes: bytes, page_indices: set[int], scale: int) -> dict[int, RasterPage]:
+    document = pdfium.PdfDocument(pdf_bytes)
+    document.init_forms()
+    rendered = {}
+    try:
+        for page_index in sorted(page_indices):
+            page = document[page_index]
+            try:
+                bitmap = page.render(scale=scale, grayscale=True, draw_annots=True)
+                try:
+                    image = bitmap.to_pil().convert("L")
+                    width_points, height_points = page.get_size()
+                    rendered[page_index] = RasterPage(
+                        page_index, float(width_points), float(height_points),
+                        image.width, image.height, image.tobytes(), float(scale),
+                        "pypdfium2", version("pypdfium2"),
+                    )
+                finally:
+                    bitmap.close()
+            finally:
+                page.close()
+    finally:
+        document.close()
+    return rendered
+
+
 def _value(field: dict, index: int) -> str:
     value_type = field["value_type"]
     if value_type == "decimal":
@@ -48,16 +78,14 @@ def _value(field: dict, index: int) -> str:
     return f"Corporation {index + 1}"
 
 
-def _widget_pixels(pixmap, widget: dict, scale: int) -> bytes:
-    x0 = max(0, round(widget["canonical_x0"] * scale) - pixmap.x)
-    y0 = max(0, round(widget["canonical_y0"] * scale) - pixmap.y)
-    x1 = min(pixmap.width, round(widget["canonical_x1"] * scale) - pixmap.x)
-    y1 = min(pixmap.height, round(widget["canonical_y1"] * scale) - pixmap.y)
-    stride = pixmap.width * pixmap.n
-    return b"".join(
-        pixmap.samples[y * stride + x0 * pixmap.n:y * stride + x1 * pixmap.n]
-        for y in range(y0, y1)
-    )
+def _widget_pixels(raster, widget: dict, scale: int) -> bytes:
+    x0 = max(0, round(widget["canonical_x0"] * scale))
+    y0 = max(0, round(widget["canonical_y0"] * scale))
+    x1 = min(raster.pixel_width, round(widget["canonical_x1"] * scale))
+    y1 = min(raster.pixel_height, round(widget["canonical_y1"] * scale))
+    stride = raster.pixel_width
+    return b"".join(raster.grayscale[y * stride + x0:y * stride + x1]
+                    for y in range(y0, y1))
 
 
 def test_schedule14_bilingual_full_field_roundtrip(tmp_path):
@@ -169,12 +197,9 @@ def test_schedule14_bilingual_full_field_roundtrip(tmp_path):
         assert len(observed["excluded_controls"]) == 2
 
         scale = 2
-        matrix = pymupdf.Matrix(scale, scale)
-        with pymupdf.open(pdf_path) as source_doc, pymupdf.open(output) as filled_doc:
-            blank_pages = [page.get_pixmap(matrix=matrix, annots=True, alpha=False)
-                           for page in source_doc]
-            filled_pages = [page.get_pixmap(matrix=matrix, annots=True, alpha=False)
-                            for page in filled_doc]
+        page_indices = {widget["page_index"] for field in fields for widget in field["widgets"]}
+        blank_pages = _render_form_pages(pdf_path.read_bytes(), page_indices, scale)
+        filled_pages = _render_form_pages(output.read_bytes(), page_indices, scale)
         unchanged = [
             field["field_id"] for field in fields
             if not any(
