@@ -1,0 +1,17 @@
+{
+  "experiment": "Use pypdf and pdfplumber instead of PyMuPDF for XFA widget-layout test inspection",
+  "project": "P6",
+  "hypothesis": "pypdf annotation fields and rectangles plus pdfplumber positioned text can preserve the widget-label relationship assertions currently implemented with PyMuPDF.",
+  "scope": "Four T4/T4A Summary English and French PDF samples",
+  "result": {
+    "library_replaced": "PyMuPDF",
+    "libraries_used": ["pypdf", "pdfplumber"],
+    "samples_checked": 4,
+    "widget_field_paths_equal": true,
+    "cra_internal_use_classification_preserved": true,
+    "label_widget_geometry_assertions_passed": true,
+    "test": "uv run pytest -q tests/test_pdf_backend_facade.py -k pypdf_and_pdfplumber_replace_pymupdf",
+    "test_result": "1 passed"
+  },
+  "limitations": "This replaces one narrow test inspection path; PyMuPDF remains in 17 other test modules and in the optional test extra."
+}

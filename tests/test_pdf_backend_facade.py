@@ -1,5 +1,9 @@
+import pdfplumber
+from pypdf import PdfReader
+
 from pathlib import Path
 
+from cra_forms.catalog import _field_accounting_reason
 from cra_forms.pdf_geometry import PdfiumBackend
 from cra_forms.static_layout import (
     extract_t2203_nl428_first_page_candidates,
@@ -514,3 +518,47 @@ def test_t2203_western_special_rows_preserve_backend_parity():
             assert max(abs(a - b) for a, b in zip(
                 baseline["label_bbox"], alternate["label_bbox"], strict=True,
             )) <= 2.0
+
+
+
+def test_pypdf_and_pdfplumber_replace_pymupdf_widget_label_inspection():
+    root = Path(__file__).parents[1]
+    cases = (
+        ("t4sum", "en", "t4sum-fill-26e.pdf",
+         "form1.Page1.Border.MiddleFields.AmountEnclosed.AmountEnclosed", "Internal use only"),
+        ("t4sum", "fr", "t4sum-fill-26f.pdf",
+         "form1.Page1.Border.MiddleFields.AmountEnclosed.AmountEnclosed", "Internal use only"),
+        ("t4asum", "en", "t4asum-fill-25e.pdf",
+         "form1.Page1.Totals.AmountEnclosed.AmountEnclosed", "Agency use only"),
+        ("t4asum", "fr", "t4asum-fill-25f.pdf",
+         "form1.Page1.Totals.AmountEnclosed.AmountEnclosed", "Agency use only"),
+    )
+    for form_id, language, filename, expected_path, printed_label in cases:
+        pdf_path = root / "data/sources/t1-inputs" / form_id / language / filename
+        reader = PdfReader(pdf_path)
+        page = reader.pages[0]
+        matches = []
+        for annotation_ref in page.get("/Annots", []):
+            annotation = annotation_ref.get_object()
+            parts = []
+            current = annotation
+            while current is not None:
+                if current.get("/T") is not None:
+                    parts.append(str(current["/T"]).split("[")[0])
+                parent = current.get("/Parent")
+                current = parent.get_object() if parent is not None else None
+            field_path = ".".join(reversed(parts))
+            if "AmountEnclosed" in field_path:
+                matches.append((field_path, tuple(float(value) for value in annotation["/Rect"])))
+        assert len(matches) == 1
+        field_path, (x0, y0, x1, y1) = matches[0]
+        assert field_path == expected_path
+        assert _field_accounting_reason(field_path) == "cra_internal_use_not_taxpayer_input"
+        widget_top = float(page.mediabox.height) - y1
+        with pdfplumber.open(pdf_path) as document:
+            labels = document.pages[0].search(printed_label, regex=False)
+        assert len(labels) == 1
+        label = labels[0]
+        assert label["bottom"] <= widget_top
+        assert widget_top - label["bottom"] <= 12
+        assert label["x1"] > x0 and label["x0"] < x1
