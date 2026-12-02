@@ -7752,40 +7752,13 @@ def test_t2203_standard_print_pdf_is_catalogued_without_claiming_fillable_suppor
     )
     assert zero_report["fields"][0]["value_status"] == "present"
     assert zero_report["fields"][0]["value"] == "0.00"
-    with pymupdf.open(output_pdf) as output_document:
-        visible_whole = output_document[4].search_for("1234")
-        visible_fraction = [
-            rect for rect in output_document[4].search_for("56")
-            if static_field["decimal_divider_x"] < rect.x0 < rect.x1 <= static_field["x1"]
-            and static_field["y0"] <= rect.y0 < rect.y1 <= static_field["y1"]
-        ]
-        continuation_whole = [
-            rect for rect in output_document[14].search_for("6789")
-            if continuation_field["x0"] <= rect.x0 < rect.x1 < continuation_field["decimal_divider_x"]
-            and continuation_field["y0"] <= rect.y0 < rect.y1 <= continuation_field["y1"]
-        ]
-        continuation_fraction = [
-            rect for rect in output_document[14].search_for("01")
-            if continuation_field["decimal_divider_x"] < rect.x0 < rect.x1 <= continuation_field["x1"]
-            and continuation_field["y0"] <= rect.y0 < rect.y1 <= continuation_field["y1"]
-        ]
-        low_income_whole = [
-            rect for rect in output_document[15].search_for("2468")
-            if low_income_field["x0"] <= rect.x0 < rect.x1 < low_income_field["decimal_divider_x"]
-            and low_income_field["y0"] <= rect.y0 < rect.y1 <= low_income_field["y1"]
-        ]
-        low_income_fraction = [
-            rect for rect in output_document[15].search_for("02")
-            if low_income_field["decimal_divider_x"] < rect.x0 < rect.x1 <= low_income_field["x1"]
-            and low_income_field["y0"] <= rect.y0 < rect.y1 <= low_income_field["y1"]
-        ]
-    assert len(visible_whole) == len(visible_fraction) == 1
-    assert static_field["x0"] <= visible_whole[0].x0 < visible_whole[0].x1 < static_field["decimal_divider_x"]
-    assert static_field["decimal_divider_x"] < visible_fraction[0].x0 < visible_fraction[0].x1 <= static_field["x1"]
-    assert static_field["y0"] <= visible_whole[0].y0 < visible_whole[0].y1 <= static_field["y1"]
-    assert static_field["y0"] <= visible_fraction[0].y0 < visible_fraction[0].y1 <= static_field["y1"]
-    assert len(continuation_whole) == len(continuation_fraction) == 1
-    assert len(low_income_whole) == len(low_income_fraction) == 1
+    output_pages = read_pdf_geometry(
+        output_pdf.read_bytes(), PdfiumBackend(), page_indices=(4, 14, 15),
+    )
+    page_by_index = {page.page_index: page for page in output_pages}
+    _assert_overlay_value(page_by_index[4], static_field, "1234.56")
+    _assert_overlay_value(page_by_index[14], continuation_field, "6789.01")
+    _assert_overlay_value(page_by_index[15], low_income_field, "2468.02")
 
     rejected_output = tmp_path / f"invalid-t2203-overlay-{language}.pdf"
     with pytest.raises(ValueError, match="at most two fractional digits"):

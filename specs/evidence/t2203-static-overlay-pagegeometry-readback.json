@@ -1,0 +1,14 @@
+{
+  "experiment": "[P6] Replace the last PyMuPDF text searches in T2203 overlay readback",
+  "hypothesis": "PDFium-backed PageGeometry can verify the three bilingual T2203 CLI overlay values within the same whole/cents bboxes previously checked by PyMuPDF search_for.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'standard_print_pdf_is_catalogued_without_claiming_fillable_support'",
+    "test_cases": 2,
+    "later_end_to_end_failures": 2,
+    "geometry_assertion_execution": "Both en and fr cases passed the three new PageGeometry bbox assertions and proceeded to the later all-fields fill/readback gate.",
+    "later_failure": "Existing all-fields fill/readback rejected BC percentage fields T2203:T2203-2025-printed:bc428mj-page82:bc-tax-summary:26:0:percentage and T2203:T2203-2025-printed:bc428mj-page83:bc-tax-reduction:46:0:percentage before reaching test completion.",
+    "PyMuPDF_search_for_calls_remaining_in_module": 0
+  },
+  "assessment": "The replacement geometry assertions ran successfully in both languages and retain field-bbox and decimal-divider checks. The enclosing test is not green: both language cases fail later in unrelated all-fields OCR readback for two mapped percentage fields. This failure is retained as a regression signal and must be diagnosed before claiming the end-to-end test passes.",
+  "date": "2026-12-02"
+}
