@@ -582,10 +582,11 @@ def extract_t2203_nls11mj_rules(
 
 def extract_t2203_nl428_worksheet_page19_candidates(
     pdf_bytes: bytes, edition_id: str, language: str, *, jurisdiction: str = "NL",
+    backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
-    """Use PDFPlumber for NL/PE/NU428MJ worksheet candidates."""
+    """Extract NL/PE/NU428MJ worksheet candidates through intrinsic geometry."""
     return _extract_t2203_nl428_worksheet_page19_pdfplumber(
-        pdf_bytes, edition_id, language, jurisdiction=jurisdiction,
+        pdf_bytes, edition_id, language, jurisdiction=jurisdiction, backend=backend,
     )
 
 

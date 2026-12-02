@@ -3663,6 +3663,7 @@ def _extract_t2203_nls11mj_pdfplumber(
 
 def _extract_t2203_nl428_worksheet_page19_pdfplumber(
     pdf_bytes: bytes, edition_id: str, language: str, *, jurisdiction: str = "NL",
+    backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Extract bounded age/dependant worksheet cells for NL, PE, or NU428MJ."""
     if language not in {"en", "fr"}:
@@ -3677,104 +3678,102 @@ def _extract_t2203_nl428_worksheet_page19_pdfplumber(
                  ("58120", "Montant pour époux ou conjoint de fait"),
                  ("58160", "Montant pour une personne à charge admissible"),
                  ("58200", "Montant pour personnes à charge âgées de 18 ans ou plus ayant une déficience")])
-    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
-        page_index = {"NL": 18, "PE": 26, "NU": 103}[jurisdiction]
-        if len(doc.pages) <= page_index:
-            raise ValueError(f"T2203 {jurisdiction}428MJ worksheet page is missing")
-        page = doc.pages[page_index]
-        text = " ".join((page.extract_text() or "").split())
-        heading_name = f"{jurisdiction}428MJ"
-        heading = f"Worksheet {heading_name}" if language == "en" else f"Feuille de travail {heading_name}"
-        if heading not in text or "2025" not in text or not _localized_label_tokens_present([title for _, title in sections], text):
-            raise ValueError("T2203 NL428MJ worksheet localized page text does not match")
-        # Each tuple is (section, worksheet step, occurrence, type, x0, x1, divider, top, bottom, marker x).
-        specs = []
-        def add(section, step, occ, typ, x0, x1, div, top, bottom, marker):
-            specs.append((section, str(step), occ, typ, x0, x1, div, top, bottom, marker))
-        # Age amount, worksheet lines 1–7.
-        age_rows = ([(2,389.8,471.3,453.,198.,210.,477.),
-                     (4,401.8,471.3,453.,222.,234.,477.),
-                     (6,500.8,570.5,552.,246.,258.,576.),
-                     (7,500.8,570.5,552.,258.,282.,576.)] if jurisdiction == "NU" else
-                    [(2,389.8,471.3,453.,201.,213.,477.),
-                     (4,401.8,471.3,453.,225.,237.,477.),
-                     (6,500.8,570.5,552.,249.,261.,576.),
-                     (7,500.8,570.5,552.,273.,285.,576.)])
-        for step, x0, x1, div, top, bot, marker in age_rows:
-            add("58080",step,0,"decimal",x0,x1,div,top,bot,marker)
-        # Spouse and eligible-dependant calculations, three amount cells each.
-        section_ys = {
-            "NL": (("58120", ((2,348.),(3,372.))), ("58160", ((2,435.),(3,459.)))),
-            "PE": (("58120", ((2,348.),(3,372.))), ("58160", ((2,435.),(3,459.)))),
-            "NU": (("58120", ((2,339.),(3,363.))), ("58160", ((2,420.),(3,444.)))),
-        }
-        for section, ys in section_ys[jurisdiction]:
-            if jurisdiction == "PE":
-                ys = tuple((step, bot-(3. if section == "58120" else 6.)) for step, bot in ys)
-            for step, bot in ys:
-                x0,x1,div,marker=(500.8,570.5,552.,576.)
-                add(section,step,0,"decimal",x0,x1,div,bot-12,bot,marker)
-        # Infirm-dependant table: 3 dependants × 4 steps, then total step 6.
-        table_rows = ((552.,576.,600.,624.) if jurisdiction == "NL" else
-                      (549.,573.,597.,621.) if jurisdiction == "PE" else
-                      (534.,558.,582.,606.))
-        for col,(x0,x1,div,marker) in enumerate(((302.8,372.3,354.,576.),
-                                                  (401.8,471.3,453.,576.),
-                                                  (500.8,570.5,552.,576.)),1):
-            for step,bot in enumerate(table_rows,2):
-                add("58200",step,col-1,"decimal",x0,x1,div,bot-12,bot,marker)
-        total_top, total_bottom = ((621.,645.) if jurisdiction == "PE" else
-                                   (609.,633.) if jurisdiction == "NU" else (627.,651.))
-        add("58200",6,0,"decimal",500.8,570.5,552.,total_top,total_bottom,576.)
-        words=page.extract_words(x_tolerance=1.5,y_tolerance=3); hlines=[]; vlines=[]
-        for edge in page.edges:
-            x0,x1=float(edge["x0"]),float(edge["x1"])
-            y0,y1=float(edge["top"]),float(edge["bottom"])
-            if abs(y0-y1)<.1: hlines.append((y0,*sorted((x0,x1))))
-            elif abs(x0-x1)<.1: vlines.append((x0,*sorted((y0,y1))))
-        out=[]
-        for section,step,occ,typ,x0,x1,divider,top,bottom,marker_x in specs:
-            # French worksheet cells use a measured language-specific vertical offset.
-            shift = 0.
-            if language == "fr":
-                if jurisdiction == "NL" and section == "58200": shift = 15.
-                elif jurisdiction == "PE" and section == "58200": shift = 9.
-                elif jurisdiction == "NU" and section in {"58080", "58120", "58160"}: shift = 3.
-                elif jurisdiction == "NU" and section in {"58200", "58200-total"}: shift = 15.
-            top+=shift; bottom+=shift
-            if section=="58080" and step in {"2","4"}:
-                marker_x=(480.5 if language=="fr" else 477.) if jurisdiction == "NL" else 477.
-            else:
-                marker_x=(579.5 if language=="fr" else 576.) if jurisdiction == "NL" else 576.
-            markers=[w for w in words if w["text"]==step and abs(w["x0"]-marker_x)<.8
-                     and abs(w["top"]-(bottom-9))<5.]
-            if len(markers)!=1:
-                raise ValueError(f"T2203 worksheet {section} step {step} marker is not unique")
-            covered=x0
-            for left,right in sorted((l,r) for y,l,r in hlines if abs(y-bottom)<.2 and r>=x0-.7 and l<=x1+.7):
-                if left>covered+.8: break
-                covered=max(covered,right)
-            if covered<x1-.7 or (divider is not None and not any(
-                abs(x-divider)<.2 and y0-.2<=top and y1+1.2>=bottom for x,y0,y1 in vlines
-            )):
-                raise ValueError(f"T2203 worksheet {section} step {step} cell geometry is missing")
-            title=dict(sections)[section]
-            out.append({"field_id":f"T2203:{edition_id}:{jurisdiction.lower()}428mj-worksheet:{section}:step:{step}:{occ}:{typ}",
-                "identifier_kind":"worksheet_step","printed_identifier":step,"section_id":section,
-                "occurrence":occ,"value_type":typ,
-                "description":(f"{heading_name} worksheet, line {section}, step {step}, occurrence {occ+1}: {title}."
-                    if language == "en" else
-                    f"Feuille de travail {heading_name}, ligne {section}, étape {step}, occurrence {occ+1} : {title}."),
-                "page_index":page_index,"bbox":[x0+.5,top+.5,x1-.5,bottom-.5],
-                "label_bbox":[float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
-                "coordinate_space":"pymupdf_page_top_left_points",
-                "extraction_method":"t2203-nl428mj-worksheet-page19-v1",
-                "status":"geometry_candidate_review_required","decimal_divider_x":divider,
-                "evidence":{"section_line":section,"worksheet_step":step,"occurrence":occ,
-                    "localized_section_title":title,"cell_rule_y":bottom,"cell_x":[x0,x1],
-                    "decimal_divider_x":divider}})
-        if len(out)!=21: raise ValueError(f"T2203 {jurisdiction}428MJ worksheet must yield 21 reviewed cells")
-        return out
+    page_index = {"NL": 18, "PE": 26, "NU": 103}[jurisdiction]
+    pages = read_pdf_geometry(pdf_bytes, backend, page_indices=(page_index,))
+    if not pages:
+        raise ValueError(f"T2203 {jurisdiction}428MJ worksheet page is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    heading_name = f"{jurisdiction}428MJ"
+    heading = f"Worksheet {heading_name}" if language == "en" else f"Feuille de travail {heading_name}"
+    if heading not in text or "2025" not in text or not _localized_label_tokens_present([title for _, title in sections], text):
+        raise ValueError("T2203 NL428MJ worksheet localized page text does not match")
+    # Each tuple is (section, worksheet step, occurrence, type, x0, x1, divider, top, bottom, marker x).
+    specs = []
+    def add(section, step, occ, typ, x0, x1, div, top, bottom, marker):
+        specs.append((section, str(step), occ, typ, x0, x1, div, top, bottom, marker))
+    # Age amount, worksheet lines 1–7.
+    age_rows = ([(2,389.8,471.3,453.,198.,210.,477.),
+                 (4,401.8,471.3,453.,222.,234.,477.),
+                 (6,500.8,570.5,552.,246.,258.,576.),
+                 (7,500.8,570.5,552.,258.,282.,576.)] if jurisdiction == "NU" else
+                [(2,389.8,471.3,453.,201.,213.,477.),
+                 (4,401.8,471.3,453.,225.,237.,477.),
+                 (6,500.8,570.5,552.,249.,261.,576.),
+                 (7,500.8,570.5,552.,273.,285.,576.)])
+    for step, x0, x1, div, top, bot, marker in age_rows:
+        add("58080",step,0,"decimal",x0,x1,div,top,bot,marker)
+    # Spouse and eligible-dependant calculations, three amount cells each.
+    section_ys = {
+        "NL": (("58120", ((2,348.),(3,372.))), ("58160", ((2,435.),(3,459.)))),
+        "PE": (("58120", ((2,348.),(3,372.))), ("58160", ((2,435.),(3,459.)))),
+        "NU": (("58120", ((2,339.),(3,363.))), ("58160", ((2,420.),(3,444.)))),
+    }
+    for section, ys in section_ys[jurisdiction]:
+        if jurisdiction == "PE":
+            ys = tuple((step, bot-(3. if section == "58120" else 6.)) for step, bot in ys)
+        for step, bot in ys:
+            x0,x1,div,marker=(500.8,570.5,552.,576.)
+            add(section,step,0,"decimal",x0,x1,div,bot-12,bot,marker)
+    # Infirm-dependant table: 3 dependants × 4 steps, then total step 6.
+    table_rows = ((552.,576.,600.,624.) if jurisdiction == "NL" else
+                  (549.,573.,597.,621.) if jurisdiction == "PE" else
+                  (534.,558.,582.,606.))
+    for col,(x0,x1,div,marker) in enumerate(((302.8,372.3,354.,576.),
+                                              (401.8,471.3,453.,576.),
+                                              (500.8,570.5,552.,576.)),1):
+        for step,bot in enumerate(table_rows,2):
+            add("58200",step,col-1,"decimal",x0,x1,div,bot-12,bot,marker)
+    total_top, total_bottom = ((621.,645.) if jurisdiction == "PE" else
+                               (609.,633.) if jurisdiction == "NU" else (627.,651.))
+    add("58200",6,0,"decimal",500.8,570.5,552.,total_top,total_bottom,576.)
+    hlines, vlines = page.axis_aligned_segments()
+    words = [{"text": word.text or "", "x0": word.bbox.left, "top": word.bbox.top,
+              "x1": word.bbox.right, "bottom": word.bbox.bottom}
+             for word in page.of_kind("word")]
+    out=[]
+    for section,step,occ,typ,x0,x1,divider,top,bottom,marker_x in specs:
+        # French worksheet cells use a measured language-specific vertical offset.
+        shift = 0.
+        if language == "fr":
+            if jurisdiction == "NL" and section == "58200": shift = 15.
+            elif jurisdiction == "PE" and section == "58200": shift = 9.
+            elif jurisdiction == "NU" and section in {"58080", "58120", "58160"}: shift = 3.
+            elif jurisdiction == "NU" and section in {"58200", "58200-total"}: shift = 15.
+        top+=shift; bottom+=shift
+        if section=="58080" and step in {"2","4"}:
+            marker_x=(480.5 if language=="fr" else 477.) if jurisdiction == "NL" else 477.
+        else:
+            marker_x=(579.5 if language=="fr" else 576.) if jurisdiction == "NL" else 576.
+        markers=[w for w in words if w["text"]==step and abs(w["x0"]-marker_x)<.8
+                 and abs(w["top"]-(bottom-9))<5.]
+        if len(markers)!=1:
+            raise ValueError(f"T2203 worksheet {section} step {step} marker is not unique")
+        covered=x0
+        for left,right in sorted((l,r) for y,l,r in hlines if abs(y-bottom)<.2 and r>=x0-.7 and l<=x1+.7):
+            if left>covered+.8: break
+            covered=max(covered,right)
+        if covered<x1-.7 or (divider is not None and not any(
+            abs(x-divider)<.2 and y0-.2<=top and y1+1.2>=bottom for x,y0,y1 in vlines
+        )):
+            raise ValueError(f"T2203 worksheet {section} step {step} cell geometry is missing")
+        title=dict(sections)[section]
+        out.append({"field_id":f"T2203:{edition_id}:{jurisdiction.lower()}428mj-worksheet:{section}:step:{step}:{occ}:{typ}",
+            "identifier_kind":"worksheet_step","printed_identifier":step,"section_id":section,
+            "occurrence":occ,"value_type":typ,
+            "description":(f"{heading_name} worksheet, line {section}, step {step}, occurrence {occ+1}: {title}."
+                if language == "en" else
+                f"Feuille de travail {heading_name}, ligne {section}, étape {step}, occurrence {occ+1} : {title}."),
+            "page_index":page_index,"bbox":[x0+.5,top+.5,x1-.5,bottom-.5],
+            "label_bbox":[float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
+            "coordinate_space":page.coordinate_space,
+            "extraction_method":"t2203-nl428mj-worksheet-page19-v1",
+            "status":"geometry_candidate_review_required","decimal_divider_x":divider,
+            "evidence":{"section_line":section,"worksheet_step":step,"occurrence":occ,
+                "localized_section_title":title,"cell_rule_y":bottom,"cell_x":[x0,x1],
+                "decimal_divider_x":divider}})
+    if len(out)!=21: raise ValueError(f"T2203 {jurisdiction}428MJ worksheet must yield 21 reviewed cells")
+    return out
 
 
 
