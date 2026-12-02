@@ -587,3 +587,10 @@ wraps the raster with ReportLab; both English and French T1 cases passed with
 actual Tesseract `eng+fra` data (2/2). OCR titles, word bbox bounds, schema,
 and SQLite integrity checks remain covered. See [PDFium/ReportLab real OCR
 evidence](evidence/test-generic-intake-pdfium-reportlab-real-ocr.json).
+
+The generic-intake test module no longer imports PyMuPDF. Its complete current
+worktree run passed 89 tests with 2 opt-in real-OCR cases skipped (469.86 s).
+The bilingual real T1 OCR cases have separate PDFium/ReportLab evidence above.
+ReportLab now creates the six-page bilingual AcroForm fixture and the static
+layout fixture; their typing and exact rectangle assertions pass. See [full
+generic-intake module migration evidence](evidence/test-generic-intake-reportlab-pypdf-suite.json).

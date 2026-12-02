@@ -11,7 +11,6 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-import pymupdf
 import pytest
 from PIL import Image
 import pypdfium2 as pdfium
@@ -2498,22 +2497,20 @@ def test_acroform_candidates_use_aligned_row_evidence_and_refresh_on_replay(tmp_
 
 def test_manifest_free_intake_types_bilingual_identifiers_and_counts(tmp_path):
     pdf = tmp_path / "bilingual-identifiers.pdf"
-    doc = pymupdf.open()
     labels = (
         "Social insurance number", "Numéro d’assurance sociale",
         "Number of employees", "Nombre d’employés",
         "Tax rate", "Taux d’imposition",
     )
+    canvas = Canvas(str(pdf), pagesize=(612, 792))
     for page_index, label in enumerate(labels):
-        page = doc.new_page(width=612, height=792)
-        page.insert_text((30, 110), label)
-        widget = pymupdf.Widget()
-        widget.field_name = f"identifier_{page_index}"
-        widget.field_type = pymupdf.PDF_WIDGET_TYPE_TEXT
-        widget.rect = pymupdf.Rect(300, 100, 390, 114)
-        page.add_widget(widget)
-    doc.save(pdf)
-    doc.close()
+        canvas.drawString(30, 792 - 110, label)
+        canvas.acroForm.textfield(
+            name=f"identifier_{page_index}", tooltip=label,
+            x=300, y=792 - 114, width=90, height=14,
+        )
+        canvas.showPage()
+    canvas.save()
 
     database = tmp_path / "bilingual-identifiers.sqlite"
     result = ingest_unclassified_pdf(pdf, database)
@@ -2919,12 +2916,12 @@ def test_same_hash_reingestion_upgrades_unavailable_ocr_page(tmp_path, monkeypat
 
 def test_intake_cli_can_include_review_only_static_layout_candidates(tmp_path):
     pdf = tmp_path / "static-cra-form.pdf"
-    doc = pymupdf.open()
-    page = doc.new_page(width=612, height=792)
-    page.insert_text((30, 98), "Net income on line 23600")
-    page.draw_rect(pymupdf.Rect(200, 83, 280, 107), color=(0, 0, 0), width=.5)
-    doc.save(pdf)
-    doc.close()
+    canvas = Canvas(str(pdf), pagesize=(612, 792))
+    canvas.drawString(30, 792 - 98, "Net income on line 23600")
+    canvas.setLineWidth(.5)
+    canvas.rect(200, 792 - 107, 80, 24, stroke=1, fill=0)
+    canvas.showPage()
+    canvas.save()
     database = tmp_path / "unified-intake.sqlite"
 
     completed = subprocess.run(

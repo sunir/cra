@@ -1,0 +1,19 @@
+{
+  "experiment": "[P6] Remove PyMuPDF from generic-intake tests using ReportLab and pypdf fixtures",
+  "hypothesis": "ReportLab multi-page AcroForms and vector drawing plus pypdf can preserve generic-intake bilingual typing and static-layout geometry behavior without any PyMuPDF import in this test module.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_generic_intake.py -q",
+    "passed": 89,
+    "failed": 0,
+    "skipped": 2,
+    "duration_seconds": 469.86,
+    "direct_pymupdf_imports_after_migration": 0,
+    "coverage": [
+      "English/French identifier, count, and percentage typing across six AcroForm pages",
+      "static layout rectangle discovery and review-only CLI output",
+      "all generic-intake extraction, replay, persistence, and contract tests in the module"
+    ]
+  },
+  "assessment": "The complete generic-intake test module passes after removing its PyMuPDF import. The two skipped tests are opt-in real OCR integrations; the bilingual CRA T1 raster/OCR integration was separately run and passed 2/2 with PDFium and ReportLab.",
+  "date": "2026-12-02"
+}
