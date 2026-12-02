@@ -1,0 +1,26 @@
+{
+  "category": "P6",
+  "experiment": "Move the T2203 NL/PE/NS Schedule 9 rate-base extractor to PageGeometry",
+  "fixtures": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "results": {
+    "fields_per_language": 6,
+    "rules_per_language": 6,
+    "pdfium_field_id_rule_description_parity": "exact",
+    "pdfium_writable_bbox_max_drift_points": 0.0,
+    "pdfium_label_bbox_max_drift_points": 1.701,
+    "pdfium_printed_rate_bbox_max_drift_points": 1.701,
+    "legacy_writable_bbox_max_drift_points": 0.191,
+    "legacy_label_and_rate_bbox_parity": "exact",
+    "backend_parity_test": "1 passed",
+    "bilingual_ingest_fill_render_roundtrip": "2 passed",
+    "coordinate_space": "page_top_left_points"
+  },
+  "tradeoffs_and_limits": [
+    "The intrinsic implementation derives cell edges from the divider segment rather than a text-glyph offset, moving legacy writable box edges by at most 0.191 points onto the printed cell boundary.",
+    "PDFium groups the printed 21.8% rate as separate word fragments; the rate search tolerates whitespace between glyph fragments and still requires one match within the jurisdiction column.",
+    "The T2203 specialized static module still contains 31 direct pdfplumber.open calls."
+  ]
+}

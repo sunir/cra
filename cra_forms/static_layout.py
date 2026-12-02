@@ -46,7 +46,7 @@ from .static_layout_pdfplumber import _extract_t2203_central_58600_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_western_special_rows_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_western_credit_block_geometry
 from .static_layout_pdfplumber import _extract_t2203_lettered_credit_fields_geometry
-from .static_layout_pdfplumber import _extract_t2203_credit_rate_bases_pdfplumber
+from .static_layout_pdfplumber import _extract_t2203_credit_rate_bases_geometry
 from .static_layout_pdfplumber import _extract_t2203_central_s11mj_subtotals_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_western_subtotals_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_central_58040_pdfplumber
@@ -12922,9 +12922,12 @@ def extract_t2203_lettered_credit_fields(
 
 def extract_t2203_credit_rate_bases(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """Use PDFPlumber to extract the six inputs used for amounts A and B."""
-    return _extract_t2203_credit_rate_bases_pdfplumber(pdf_bytes, edition_id, language)
+    """Extract six inputs used for amounts A and B from intrinsic geometry."""
+    return _extract_t2203_credit_rate_bases_geometry(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 def extract_t2203_western_credit_block(
     pdf_bytes: bytes, edition_id: str, language: str,

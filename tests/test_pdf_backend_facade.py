@@ -28,6 +28,7 @@ from cra_forms.static_layout import (
     extract_t2203_western_table_candidates,
     extract_t2203_western_credit_block,
     extract_t2203_lettered_credit_fields,
+    extract_t2203_credit_rate_bases,
 )
 
 
@@ -158,6 +159,43 @@ def test_t2203_lettered_credit_fields_use_intrinsic_geometry_backends():
                 expected["evidence"]["operator_bbox"],
                 actual["evidence"]["operator_bbox"], strict=True,
             )) <= 4.44
+
+
+def test_t2203_credit_rate_bases_use_intrinsic_geometry_backends():
+    data_dir = Path(__file__).parents[1] / "data/sources/t1-t2203"
+    backend = PdfiumBackend()
+
+    for language, filename in (("en", "t2203-25e.pdf"), ("fr", "t2203-25f.pdf")):
+        pdf_bytes = (data_dir / filename).read_bytes()
+        expected_fields, expected_rules = extract_t2203_credit_rate_bases(
+            pdf_bytes, "T2203-2025-printed", language,
+        )
+        actual_fields, actual_rules = extract_t2203_credit_rate_bases(
+            pdf_bytes, "T2203-2025-printed", language, backend=backend,
+        )
+
+        assert len(expected_fields) == len(actual_fields) == 6
+        assert len(expected_rules) == len(actual_rules) == 6
+        assert [field["field_id"] for field in actual_fields] == [
+            field["field_id"] for field in expected_fields
+        ]
+        assert [rule["rule_id"] for rule in actual_rules] == [
+            rule["rule_id"] for rule in expected_rules
+        ]
+        assert [rule["rule_text"] for rule in actual_rules] == [
+            rule["rule_text"] for rule in expected_rules
+        ]
+        for expected, actual in zip(expected_fields, actual_fields, strict=True):
+            assert actual["description"] == expected["description"]
+            assert actual["bbox"] == expected["bbox"]
+            assert actual["coordinate_space"] == "page_top_left_points"
+            assert max(abs(a - b) for a, b in zip(
+                expected["label_bbox"], actual["label_bbox"], strict=True,
+            )) <= 1.71
+            assert max(abs(a - b) for a, b in zip(
+                expected["evidence"]["printed_rate_bbox"],
+                actual["evidence"]["printed_rate_bbox"], strict=True,
+            )) <= 1.71
 
 
 def test_t2203_nl428_summary_public_facade_preserves_backend_parity():
