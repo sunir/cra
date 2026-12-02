@@ -1,0 +1,21 @@
+{
+  "experiment": "[P6] Replace the shared generic-runtime PyMuPDF AcroForm fixture",
+  "hypothesis": "ReportLab native text, checkbox, choice, and grouped-radio widgets plus pypdf field-option metadata preserve the shared fixture behavior across generic runtime roundtrip and hash tests.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_generic_runtime.py -q -k 'generic_acroform_cli_intake_read_fill_readback or generic_acroform_runtime_rejects_wrong_hash_and_bad_decimal_before_write'",
+    "passed": 2,
+    "failed": 0,
+    "deselected": 130,
+    "fixture_writer": "ReportLab",
+    "field_tree_and_options": "ReportLab radio groups plus pypdf option metadata",
+    "coverage": [
+      "text, checkbox, combo-box, and two-child radio widgets",
+      "Alberta/British Columbia choice export labels",
+      "radio /A and /B state options and checked-state readback",
+      "CLI fill/read roundtrip and hash-pinned rejection"
+    ]
+  },
+  "tradeoff": "The fixture now uses ReportLab's native radio-group generation instead of manually converting same-name checkbox widgets into a radio tree. Existing assertions for child widgets, /A and /B states, /Opt exports, fill, and readback all pass; the test no longer covers that manual PDF-tree rewrite, which was fixture setup rather than product behavior.",
+  "assessment": "The shared fixture and both consumers pass without PyMuPDF. The pypdf setup preserves blank combo-box state and bilingual option labels.",
+  "date": "2026-12-02"
+}

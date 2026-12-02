@@ -14,7 +14,7 @@ import pdfplumber
 import pytest
 from jsonschema import Draft202012Validator
 from pypdf import PdfReader, PdfWriter
-from pypdf.generic import ArrayObject, DictionaryObject, NameObject, NumberObject, TextStringObject
+from pypdf.generic import ArrayObject, NameObject, TextStringObject
 from reportlab.pdfgen.canvas import Canvas
 
 from cra_forms.catalog import describe_form
@@ -289,93 +289,42 @@ def test_xfa_choice_list_requires_exact_ordered_native_exports():
 
 
 def _make_text_form(path: Path) -> None:
-    doc = pymupdf.open()
-    page = doc.new_page(width=612, height=792)
-    page.insert_text((30, 110), "Total amount")
-    page.insert_text((329, 110), "$")
-    amount = pymupdf.Widget()
-    amount.field_name = "amount_1"
-    amount.field_type = pymupdf.PDF_WIDGET_TYPE_TEXT
-    amount.rect = pymupdf.Rect(340, 100, 420, 114)
-    page.add_widget(amount)
-    page.insert_text((426, 110), "1")
-    page.insert_text((30, 150), "Recipient name")
-    name = pymupdf.Widget()
-    name.field_name = "recipient_name"
-    name.field_type = pymupdf.PDF_WIDGET_TYPE_TEXT
-    name.rect = pymupdf.Rect(150, 140, 280, 154)
-    page.add_widget(name)
-    page.insert_text((30, 190), "I certify this return")
-    certify = pymupdf.Widget()
-    certify.field_name = "certify"
-    certify.field_type = pymupdf.PDF_WIDGET_TYPE_CHECKBOX
-    certify.rect = pymupdf.Rect(20, 175, 30, 185)
-    page.add_widget(certify)
-    province = pymupdf.Widget()
-    province.field_name = "province"
-    province.field_type = pymupdf.PDF_WIDGET_TYPE_COMBOBOX
-    province.rect = pymupdf.Rect(150, 175, 230, 190)
-    province.choice_values = ["AB", "BC"]
-    page.add_widget(province)
-    page.insert_text((250, 190), "Residency status")
-    for index in range(2):
-        radio = pymupdf.Widget()
-        radio.field_name = "residency_status"
-        radio.field_type = pymupdf.PDF_WIDGET_TYPE_CHECKBOX
-        radio.rect = pymupdf.Rect(250 + index * 20, 175, 260 + index * 20, 185)
-        page.add_widget(radio)
-    doc.save(path)
-    doc.close()
+    canvas = Canvas(str(path), pagesize=(612, 792))
+    for text, x, top in (
+        ("Total amount", 30, 110), ("$", 329, 110), ("1", 426, 110),
+        ("Recipient name", 30, 150), ("I certify this return", 30, 190),
+        ("Residency status", 250, 190),
+    ):
+        canvas.drawString(x, 792 - top, text)
+    form = canvas.acroForm
+    form.textfield(name="amount_1", x=340, y=792 - 114, width=80, height=14)
+    form.textfield(name="recipient_name", x=150, y=792 - 154, width=130, height=14)
+    form.checkbox(name="certify", x=20, y=792 - 185, size=10)
+    form.choice(name="province", x=150, y=792 - 190, width=80, height=15,
+                value="AB", options=[("Alberta", "AB"), ("British Columbia", "BC")],
+                fieldFlags="combo")
+    form.radio(name="residency_status", value="A", x=250, y=792 - 185, size=10)
+    form.radio(name="residency_status", value="B", x=270, y=792 - 185, size=10)
+    canvas.setLineWidth(0.7)
+    canvas.rect(450, 792 - 525, 100, 25, stroke=1, fill=0)
+    canvas.showPage()
+    canvas.save()
+
     reader = PdfReader(path)
     writer = PdfWriter()
     writer.append(reader)
     province_field = (writer.get_fields() or {})["province"].indirect_reference.get_object()
-    province_field[NameObject("/Opt")] = ArrayObject([
+    province_field.pop(NameObject("/V"), None)
+    province_field.pop(NameObject("/I"), None)
+    radio_field = (writer.get_fields() or {})["residency_status"].indirect_reference.get_object()
+    radio_field[NameObject("/V")] = NameObject("/Off")
+    radio_field[NameObject("/Opt")] = ArrayObject([
         ArrayObject([TextStringObject("AB"), TextStringObject("Alberta")]),
         ArrayObject([TextStringObject("BC"), TextStringObject("British Columbia")]),
     ])
-    acroform = writer._root_object["/AcroForm"].get_object()
-    radio_widgets = []
-    for page_object in writer.pages:
-        for reference in page_object.get("/Annots", []):
-            annotation = reference.get_object()
-            if annotation.get("/T") == "residency_status":
-                radio_widgets.append(reference)
-    assert len(radio_widgets) == 2
-    acroform[NameObject("/Fields")] = ArrayObject([
-        reference for reference in acroform["/Fields"]
-        if reference.get_object().get("/T") != "residency_status"
-    ])
-    radio_parent = DictionaryObject({
-        NameObject("/FT"): NameObject("/Btn"),
-        NameObject("/Ff"): NumberObject(1 << 15),
-        NameObject("/T"): TextStringObject("residency_status"),
-        NameObject("/Opt"): ArrayObject([
-            ArrayObject([TextStringObject("AB"), TextStringObject("Alberta")]),
-            ArrayObject([TextStringObject("BC"), TextStringObject("British Columbia")]),
-        ]),
-        NameObject("/V"): NameObject("/Off"),
-        NameObject("/Kids"): ArrayObject(radio_widgets),
-    })
-    radio_parent_ref = writer._add_object(radio_parent)
-    for index, reference in enumerate(radio_widgets):
-        kid = reference.get_object()
-        for key in ("/T", "/FT", "/Ff", "/V", "/AS", "/_States_"):
-            kid.pop(NameObject(key), None)
-        kid[NameObject("/Parent")] = radio_parent_ref
-        normal = kid["/AP"].get_object()["/N"].get_object()
-        on_state = next(key for key in normal.keys() if str(key) != "/Off")
-        on_stream = normal.pop(on_state)
-        normal[NameObject("/A" if index == 0 else "/B")] = on_stream
-    acroform["/Fields"].append(radio_parent_ref)
     paired_options = path.with_name(path.stem + "-paired.pdf")
     writer.write(paired_options)
     paired_options.replace(path)
-    redrawn = path.with_name(path.stem + "-redrawn.pdf")
-    with pymupdf.open(path) as finalized:
-        finalized[0].draw_rect(pymupdf.Rect(450, 500, 550, 525), color=(0, 0, 0), width=0.7)
-        finalized.save(redrawn, garbage=4, deflate=True)
-    redrawn.replace(path)
 
 
 def test_generic_acroform_cli_intake_read_fill_readback(tmp_path):

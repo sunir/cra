@@ -609,3 +609,11 @@ migration evidence](evidence/test-generic-runtime-reportlab-static-cell-fixtures
 The generic-runtime invalid-decimal/hash-pinning test now uses pypdf to alter
 metadata; its expected rejection and no-output assertions passed 1/1. See
 [pypdf hash-mismatch evidence](evidence/test-generic-runtime-pypdf-metadata-hash-rejection.json).
+
+The shared generic-runtime AcroForm fixture no longer uses PyMuPDF. ReportLab
+creates text, checkbox, combo, and grouped radio controls; pypdf supplies radio
+export labels and blank defaults. Both tests using the fixture passed 2/2,
+including field state, `/A` and `/B` options, filling, readback, and hash
+rejection. The removed manual checkbox-to-radio tree rewrite was fixture setup,
+not runtime behavior. See [shared AcroForm fixture migration
+evidence](evidence/test-generic-runtime-reportlab-shared-acroform.json).
