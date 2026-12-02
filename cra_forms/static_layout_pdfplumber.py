@@ -1745,6 +1745,7 @@ def _extract_t2203_central_58040_pdfplumber(
 
 def _extract_t2203_political_candidates_pdfplumber(
     pdf_bytes: bytes, edition_id: str, language: str, *, jurisdiction: str = "NL",
+    backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Extract NL/PE/NB/BC political-contribution worksheet cells."""
     if language not in {"en", "fr"}:
@@ -1820,88 +1821,72 @@ def _extract_t2203_political_candidates_pdfplumber(
     if jurisdiction == "BC" and language == "fr":
         rows = {"1": (426., 447., 438.), "3": (459., 471., 462.),
                 "5": (483., 495., 486.), "7": (507., 540., 531.)}
-    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
-        if len(document.pages) <= page_index:
-            raise ValueError("T2203 political-contribution worksheet page is missing")
-        page = document.pages[page_index]
-        words = page.extract_words(x_tolerance=1.5, y_tolerance=3)
-        page_text = " ".join(word["text"] for word in words)
-        if not _localized_label_tokens_present([heading, *branch_headings], page_text):
-            raise ValueError("T2203 political-contribution worksheet localized labels do not match")
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
+    pages = read_pdf_geometry(pdf_bytes, backend, page_indices=(page_index,))
+    if not pages:
+        raise ValueError("T2203 political-contribution worksheet page is missing")
+    page = pages[0]
+    words = [{"text": word.text or "", "x0": word.bbox.left, "top": word.bbox.top,
+              "x1": word.bbox.right, "bottom": word.bbox.bottom}
+             for word in page.of_kind("word")]
+    page_text = " ".join(word["text"] for word in words)
+    if not _localized_label_tokens_present([heading, *branch_headings], page_text):
+        raise ValueError("T2203 political-contribution worksheet localized labels do not match")
+    horizontal, vertical = page.axis_aligned_segments()
 
-        def add_segment(x0: float, top: float, x1: float, bottom: float) -> None:
-            if abs(top - bottom) < .1:
-                horizontal.append((float(top), *sorted((float(x0), float(x1)))))
-            elif abs(x0 - x1) < .1:
-                vertical.append((float(x0), *sorted((float(top), float(bottom)))))
-
-        for line_shape in page.lines:
-            add_segment(line_shape["x0"], line_shape["top"], line_shape["x1"], line_shape["bottom"])
-        for rect in page.rects:
-            x0, top, x1, bottom = (rect[key] for key in ("x0", "top", "x1", "bottom"))
-            add_segment(x0, top, x1, top); add_segment(x1, top, x1, bottom)
-            add_segment(x1, bottom, x0, bottom); add_segment(x0, bottom, x0, top)
-        for curve in page.curves:
-            points = [(float(x), float(y)) for x, y in curve.get("pts", [])]
-            for (x0, y0), (x1, y1) in zip(points, points[1:]):
-                add_segment(x0, y0, x1, y1)
-
-        out: list[dict[str, Any]] = []
-        for occurrence, (branch, base_x0, x1, divider, label, fixed_constants) in enumerate(columns):
-            for step in ("1", "3", "5", "7"):
-                top, bottom, marker_y = rows[step]
-                if jurisdiction not in {"NB", "BC"}:
-                    shift = 12. if language == "fr" and jurisdiction == "NL" else 9. if language == "fr" else 0.
-                    top += shift + (6. if language == "fr" and jurisdiction == "PE" and step == "7" else 0.)
-                    bottom += shift + (6. if language == "fr" and step == "7" else 0.)
-                    marker_y += (18. if language == "fr" and jurisdiction == "NL" and step == "7" else
-                                 15. if language == "fr" and jurisdiction == "PE" and step == "7" else shift)
-                x0 = base_x0 if step == "1" else base_x0 + 12.
-                marker_x = 579.5 if language == "fr" and jurisdiction == "NL" else 576.
-                markers = [word for word in words if word["text"] == step and abs(word["x0"] - marker_x) < 1.
-                           and abs(word["top"] - marker_y) < 1.]
-                if len(markers) != 1:
-                    raise ValueError(f"T2203 political worksheet step {step} marker is not unique")
-                covered = x0
-                for left, right in sorted((left, right) for y, left, right in horizontal
-                                          if abs(y - bottom) < .2 and right >= x0 - .7 and left <= x1 + .7):
-                    if left > covered + .8:
-                        break
-                    covered = max(covered, right)
-                if covered < x1 - .7 or not any(abs(x - divider) < .2 and y0 - .2 <= top and y1 + 1.2 >= bottom
-                                                for x, y0, y1 in vertical):
-                    raise ValueError(f"T2203 political worksheet step {step} column {occurrence + 1} geometry is missing")
-                step_text = {
-                    "1": (f"Total political contributions from line {printed_box}" if language == "en"
-                          else f"Total des contributions politiques selon la ligne {printed_box}"),
-                    "3": ("Line 1 minus line 2" if language == "en" else "Ligne 1 moins ligne 2"),
-                    "5": ("Line 3 multiplied by the percentage from line 4" if language == "en"
-                          else "Ligne 3 multipliée par le pourcentage de la ligne 4"),
-                    "7": ("Line 5 plus line 6" if language == "en" else "Ligne 5 plus ligne 6"),
-                }[step]
-                marker = markers[0]
-                out.append({
-                    "field_id": f"T2203:{edition_id}:{jurisdiction.lower()}428mj-political:line{line}:{branch}:step:{step}:decimal",
-                    "identifier_kind": "worksheet_step", "printed_identifier": step,
-                    "section_id": f"{jurisdiction}428MJ-line{line}-{branch}", "occurrence": occurrence,
-                    "value_type": "decimal",
-                    "description": f"{jurisdiction}428MJ political-contribution worksheet ({label}), step {step}: {step_text}.",
-                    "page_index": page_index, "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
-                    "label_bbox": [float(marker[key]) for key in ("x0", "top", "x1", "bottom")],
-                    "coordinate_space": "pymupdf_page_top_left_points",
-                    "extraction_method": f"t2203-{jurisdiction.lower()}428mj-political-page{page_index + 1}-v1",
-                    "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                    "evidence": {"printed_line": str(line), "worksheet_step": step,
-                        "branch_id": branch, "localized_branch_heading": label,
-                        "localized_heading": heading, "cell_rule_y": bottom,
-                        "cell_x": [x0, x1], "decimal_divider_x": divider,
-                        "branch_fixed_constants": fixed_constants},
-                })
-        if len(out) != 12:
-            raise ValueError("T2203 political-contribution worksheet must yield twelve writable cells")
-        return out
+    out: list[dict[str, Any]] = []
+    for occurrence, (branch, base_x0, x1, divider, label, fixed_constants) in enumerate(columns):
+        for step in ("1", "3", "5", "7"):
+            top, bottom, marker_y = rows[step]
+            if jurisdiction not in {"NB", "BC"}:
+                shift = 12. if language == "fr" and jurisdiction == "NL" else 9. if language == "fr" else 0.
+                top += shift + (6. if language == "fr" and jurisdiction == "PE" and step == "7" else 0.)
+                bottom += shift + (6. if language == "fr" and step == "7" else 0.)
+                marker_y += (18. if language == "fr" and jurisdiction == "NL" and step == "7" else
+                             15. if language == "fr" and jurisdiction == "PE" and step == "7" else shift)
+            x0 = base_x0 if step == "1" else base_x0 + 12.
+            marker_x = 579.5 if language == "fr" and jurisdiction == "NL" else 576.
+            markers = [word for word in words if word["text"] == step and abs(word["x0"] - marker_x) < 1.
+                       and abs(word["top"] - marker_y) < 1.]
+            if len(markers) != 1:
+                raise ValueError(f"T2203 political worksheet step {step} marker is not unique")
+            covered = x0
+            for left, right in sorted((left, right) for y, left, right in horizontal
+                                      if abs(y - bottom) < .2 and right >= x0 - .7 and left <= x1 + .7):
+                if left > covered + .8:
+                    break
+                covered = max(covered, right)
+            if covered < x1 - .7 or not any(abs(x - divider) < .2 and y0 - .2 <= top and y1 + 1.2 >= bottom
+                                            for x, y0, y1 in vertical):
+                raise ValueError(f"T2203 political worksheet step {step} column {occurrence + 1} geometry is missing")
+            step_text = {
+                "1": (f"Total political contributions from line {printed_box}" if language == "en"
+                      else f"Total des contributions politiques selon la ligne {printed_box}"),
+                "3": ("Line 1 minus line 2" if language == "en" else "Ligne 1 moins ligne 2"),
+                "5": ("Line 3 multiplied by the percentage from line 4" if language == "en"
+                      else "Ligne 3 multipliée par le pourcentage de la ligne 4"),
+                "7": ("Line 5 plus line 6" if language == "en" else "Ligne 5 plus ligne 6"),
+            }[step]
+            marker = markers[0]
+            out.append({
+                "field_id": f"T2203:{edition_id}:{jurisdiction.lower()}428mj-political:line{line}:{branch}:step:{step}:decimal",
+                "identifier_kind": "worksheet_step", "printed_identifier": step,
+                "section_id": f"{jurisdiction}428MJ-line{line}-{branch}", "occurrence": occurrence,
+                "value_type": "decimal",
+                "description": f"{jurisdiction}428MJ political-contribution worksheet ({label}), step {step}: {step_text}.",
+                "page_index": page_index, "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
+                "label_bbox": [float(marker[key]) for key in ("x0", "top", "x1", "bottom")],
+                "coordinate_space": page.coordinate_space,
+                "extraction_method": f"t2203-{jurisdiction.lower()}428mj-political-page{page_index + 1}-v1",
+                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+                "evidence": {"printed_line": str(line), "worksheet_step": step,
+                    "branch_id": branch, "localized_branch_heading": label,
+                    "localized_heading": heading, "cell_rule_y": bottom,
+                    "cell_x": [x0, x1], "decimal_divider_x": divider,
+                    "branch_fixed_constants": fixed_constants},
+            })
+    if len(out) != 12:
+        raise ValueError("T2203 political-contribution worksheet must yield twelve writable cells")
+    return out
 
 
 def _extract_t2203_on428_line23_destination_pdfplumber(

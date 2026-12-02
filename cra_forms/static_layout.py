@@ -1277,10 +1277,11 @@ def extract_t2203_bc428mj_donations_rules(
 
 def extract_t2203_nl428_political_candidates(
     pdf_bytes: bytes, edition_id: str, language: str, *, jurisdiction: str = "NL",
+    backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Extract political-contribution worksheet cells for NL, PE, NB, or BC."""
     return _extract_t2203_political_candidates_pdfplumber(
-        pdf_bytes, edition_id, language, jurisdiction=jurisdiction,
+        pdf_bytes, edition_id, language, jurisdiction=jurisdiction, backend=backend,
     )
 
 
