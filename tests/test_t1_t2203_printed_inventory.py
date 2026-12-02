@@ -7045,7 +7045,7 @@ def test_t2203_nss2mj_page33_ingest_rules_and_roundtrip(tmp_path, language, suff
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
-def test_t2203_nss11mj_page34_pdfplumber_ingest_fill_readback(tmp_path, language, suffix):
+def test_t2203_nss11mj_page34_geometry_ingest_fill_readback(tmp_path, language, suffix):
     pdf = SOURCES / f"t2203-25{suffix}.pdf"
     manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
     extracted = extract_t2203_nss11mj_page34_candidates(

@@ -1,0 +1,21 @@
+{
+  "category": "P6",
+  "experiment": "Migrate T2203 Schedule NS(S11)MJ page 34 to injected intrinsic page geometry",
+  "fixtures": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "results": {
+    "english_fields": 21,
+    "french_fields": 21,
+    "field_ids_descriptions_and_value_types_match": true,
+    "maximum_cell_bbox_drift_points": 0.0,
+    "maximum_label_bbox_drift_points": 1.8631,
+    "backend_parity_test": "1 bilingual test passed",
+    "sqlite_fill_readback_test": "2 bilingual cases passed"
+  },
+  "tradeoffs_and_limits": [
+    "PDFium label boxes differ by up to 1.8631 points because of backend font metrics; writable cell boxes are identical.",
+    "This removes one direct PDFPlumber open from the specialized static layout extractors. 34 direct opens and the test-only PyMuPDF dependency remain."
+  ]
+}

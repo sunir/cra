@@ -4934,6 +4934,7 @@ def _extract_t2203_yt428mj_tax_table_pdfplumber(
 
 def _extract_t2203_nss11mj_page34_pdfplumber(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Map the Nova Scotia tuition and education schedule on PDF page 34."""
     if language not in {"en", "fr"}:
@@ -5005,57 +5006,54 @@ def _extract_t2203_nss11mj_page34_pdfplumber(
         ("16",0,"decimal",488.75,570.25,561,585,618,642,552,576,575.96,True,"16"),
         ("17",0,"decimal",488.75,570.25,600,624,657,681,552,576,614.96,False,"17"),
     ]
-    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
-        if len(doc.pages) <= 33:
-            raise ValueError("T2203 NS(S11)MJ page 34 is missing")
-        page = doc.pages[33]
-        words = page.extract_words(x_tolerance=1.5, y_tolerance=3)
-        text = " ".join(word["text"] for word in words)
-        required = [labels["title"], labels["3in"], "58600", "58560",
-                    "30,507" if language == "en" else "30 507",
-                    "8.79%" if language == "en" else "8,79 %"]
-        if not _localized_label_tokens_present(required, text):
-            raise ValueError("T2203 NS(S11)MJ page-34 localized content does not match")
-        horizontal, vertical = [], []
-        for edge in page.edges:
-            x0, x1 = float(edge["x0"]), float(edge["x1"])
-            y0, y1 = float(edge["top"]), float(edge["bottom"])
-            if abs(y0-y1) < .1:
-                horizontal.append((y0, *sorted((x0,x1))))
-            elif abs(x0-x1) < .1:
-                vertical.append((x0, *sorted((y0,y1))))
-        candidates=[]
-        for line,occ,value_type,left,right,et,eb,ft,fb,divider,mx,my,operator,key in specs:
-            top,bottom=(ft,fb) if language=="fr" else (et,eb)
-            if language=="fr" and line=="7" and occ==0:
-                divider=294
-            marker_y=my+(12 if language=="fr" and line in {"1","2"} else
-                        24 if language=="fr" and line in {"3","4"} else
-                        36 if language=="fr" and line in {"5","6"} else
-                        33 if language=="fr" and line=="7" else
-                        45 if language=="fr" and line in {"8","9"} else
-                        54 if language=="fr" and line in {"10","11","12","13"} else
-                        57 if language=="fr" and line in {"14","15","16","17"} else 0)
-            marker=[w for w in words if w["text"]==line and abs(w["x0"]-mx)<1 and abs(w["top"]-marker_y)<1.5]
-            if len(marker)!=1:
-                raise ValueError(f"T2203 NS(S11)MJ line {line} marker is not unique")
-            x0=left+(12 if operator else 0)
-            covered=max((r for y,l,r in horizontal if abs(y-bottom)<.3 and l<=right+.8 and r>=x0-.8),default=0)
-            has_divider=(divider is None or any(abs(x-divider)<.4 and y0-.3<=top and y1+.3>=bottom for x,y0,y1 in vertical))
-            if covered<right-.8 or not has_divider:
-                raise ValueError(f"T2203 NS(S11)MJ line {line} occurrence {occ} cell geometry is missing")
-            fid=f"T2203:{edition_id}:nss11mj:line:{line}:{occ}:{value_type}"
-            candidates.append({"field_id":fid,"page_index":33,"identifier_kind":"line",
-                "printed_identifier":line,"occurrence":occ,"value_type":value_type,
-                "description":labels[key],"bbox":[x0+.5,top+.5,right-.5,bottom-.5],
-                "label_bbox":[float(marker[0]["x0"]),float(marker[0]["top"]),float(marker[0]["x1"]),float(marker[0]["bottom"])],
-                "decimal_divider_x":divider,
-                "coordinate_space":"pymupdf_page_top_left_points","extraction_method":"t2203-nss11mj-page34-v1",
-                "status":"geometry_candidate_review_required","evidence":{"form_section":"Schedule NS(S11)MJ",
-                "printed_line":line,"occurrence":occ,"localized_source_text":labels[key],
-                "cell_x":[left,right],"cell_y":[top,bottom],"decimal_divider_x":divider,
-                "fixed_constants":{"3":"$60 per month","4":"$200 per month","7":"$30,507 and 8.79%",
-                    "14":"$5,000 maximum"}.get(line),"operator_excluded":operator}})
+    pages = read_pdf_geometry(pdf_bytes, backend=backend, page_indices=(33,))
+    if not pages:
+        raise ValueError("T2203 NS(S11)MJ page 34 is missing")
+    page = pages[0]
+    words = [
+        {"text": word.text or "", "x0": word.bbox.left, "top": word.bbox.top,
+         "x1": word.bbox.right, "bottom": word.bbox.bottom}
+        for row in page.word_rows(y_tolerance=3.0) for word in row
+    ]
+    text = " ".join(word["text"] for word in words)
+    required = [labels["title"], labels["3in"], "58600", "58560",
+                "30,507" if language == "en" else "30 507",
+                "8.79%" if language == "en" else "8,79 %"]
+    if not _localized_label_tokens_present(required, text):
+        raise ValueError("T2203 NS(S11)MJ page-34 localized content does not match")
+    horizontal, vertical = page.axis_aligned_segments()
+    candidates=[]
+    for line,occ,value_type,left,right,et,eb,ft,fb,divider,mx,my,operator,key in specs:
+        top,bottom=(ft,fb) if language=="fr" else (et,eb)
+        if language=="fr" and line=="7" and occ==0:
+            divider=294
+        marker_y=my+(12 if language=="fr" and line in {"1","2"} else
+                    24 if language=="fr" and line in {"3","4"} else
+                    36 if language=="fr" and line in {"5","6"} else
+                    33 if language=="fr" and line=="7" else
+                    45 if language=="fr" and line in {"8","9"} else
+                    54 if language=="fr" and line in {"10","11","12","13"} else
+                    57 if language=="fr" and line in {"14","15","16","17"} else 0)
+        marker=[w for w in words if w["text"]==line and abs(w["x0"]-mx)<1 and abs(w["top"]-marker_y)<1.5]
+        if len(marker)!=1:
+            raise ValueError(f"T2203 NS(S11)MJ line {line} marker is not unique")
+        x0=left+(12 if operator else 0)
+        covered=max((r for y,l,r in horizontal if abs(y-bottom)<.3 and l<=right+.8 and r>=x0-.8),default=0)
+        has_divider=(divider is None or any(abs(x-divider)<.4 and y0-.3<=top and y1+.3>=bottom for x,y0,y1 in vertical))
+        if covered<right-.8 or not has_divider:
+            raise ValueError(f"T2203 NS(S11)MJ line {line} occurrence {occ} cell geometry is missing")
+        fid=f"T2203:{edition_id}:nss11mj:line:{line}:{occ}:{value_type}"
+        candidates.append({"field_id":fid,"page_index":33,"identifier_kind":"line",
+            "printed_identifier":line,"occurrence":occ,"value_type":value_type,
+            "description":labels[key],"bbox":[x0+.5,top+.5,right-.5,bottom-.5],
+            "label_bbox":[float(marker[0]["x0"]),float(marker[0]["top"]),float(marker[0]["x1"]),float(marker[0]["bottom"])],
+            "decimal_divider_x":divider,
+            "coordinate_space":page.coordinate_space,"extraction_method":"t2203-nss11mj-page34-v1",
+            "status":"geometry_candidate_review_required","evidence":{"form_section":"Schedule NS(S11)MJ",
+            "printed_line":line,"occurrence":occ,"localized_source_text":labels[key],
+            "cell_x":[left,right],"cell_y":[top,bottom],"decimal_divider_x":divider,
+            "fixed_constants":{"3":"$60 per month","4":"$200 per month","7":"$30,507 and 8.79%",
+                "14":"$5,000 maximum"}.get(line),"operator_excluded":operator}})
     if len(candidates)!=21:
         raise ValueError("T2203 NS(S11)MJ page 34 must yield 21 fields")
     return candidates
