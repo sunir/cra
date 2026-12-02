@@ -1,0 +1,32 @@
+{
+  "experiment": "P6",
+  "hypothesis": "PDFium can replace PDFPlumber as the geometry source for standard-print CRA ingestion without losing extraction features.",
+  "result": "Not supported for the current ingestion contract. The intrinsic PageGeometry adapter now isolates ingestion from the library, and PDFPlumber remains the selected backend for this workload because it retains line associations and classified vector primitives.",
+  "source_pdf": "data/sources/t1-national/5000-r-25e.pdf",
+  "page_count": 8,
+  "measurements": {
+    "pdfplumber": {
+      "glyphs": 19592,
+      "glyphs_with_line_index": 17025,
+      "words": 3531,
+      "lines": 1637,
+      "rectangles": 706
+    },
+    "pypdfium2": {
+      "glyphs": 21087,
+      "glyphs_with_line_index": 0,
+      "words": 3587,
+      "lines": 0,
+      "rectangles": 0
+    }
+  },
+  "verification": {
+    "tests": [
+      "tests/test_ingest_tree.py::test_ingest_tree_cli_builds_and_replays_bilingual_family_catalog",
+      "tests/test_static_crosswalk.py"
+    ],
+    "passed": 4
+  },
+  "quality_tradeoff": "PDFium returns more glyph and word objects for this PDF, but the current adapter does not classify its vector paths into the line and rectangle inventory or attach glyph line positions. Using it for this ingest mode would lose information required by existing layout extraction.",
+  "architecture": "cra_forms.ingest consumes PageGeometry objects. Backend-specific PDF access is confined to cra_forms.pdf_geometry; PdfPlumberBackend remains the default geometry backend."
+}
