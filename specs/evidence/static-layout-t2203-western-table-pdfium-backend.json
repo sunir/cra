@@ -1,0 +1,22 @@
+{
+  "category": "P6",
+  "experiment": "Expose the backend-neutral T2203 western worksheet extractor through the injected geometry backend",
+  "fixtures": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "results": {
+    "english_fields": 30,
+    "french_fields": 30,
+    "field_ids_descriptions_and_value_types_match": true,
+    "maximum_cell_bbox_drift_points": 0.00002881,
+    "maximum_label_bbox_drift_points": 1.8901,
+    "backend_parity_test": "1 bilingual test passed",
+    "sqlite_fill_readback_test": "2 bilingual cases passed"
+  },
+  "tradeoffs_and_limits": [
+    "Cell coordinates differ from PDFPlumber by at most 0.00002881 points due to floating point conversion; this is below 0.001 points.",
+    "Label bounds differ by up to 1.8901 points due to backend font metrics.",
+    "This enables PdfiumBackend for the western worksheet family; the 37 remaining direct pdfplumber.open calls and the test-only PyMuPDF extra are still under audit."
+  ]
+}

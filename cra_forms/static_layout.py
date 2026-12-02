@@ -12922,8 +12922,9 @@ def extract_t2203_western_credit_block(
 
 def extract_t2203_western_table_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
-    """Extract the shared SK/AB/BC Part 3 rows with PDFPlumber."""
+    """Extract the shared SK/AB/BC Part 3 rows through intrinsic geometry."""
     if language not in {"en", "fr"}:
         raise ValueError("T2203 western table extraction requires an official language")
     rows = {
@@ -12949,6 +12950,7 @@ def extract_t2203_western_table_candidates(
         section_marker="Part 3" if language == "en" else "Partie 3",
         rows=rows, jurisdictions=jurisdictions,
         extraction_method="t2203-part3-western-table-v1", require_plus_markers=True,
+        backend=backend,
     )
 
 def _extract_t2203_three_column_table_candidates(
