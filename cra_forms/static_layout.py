@@ -13107,9 +13107,12 @@ def extract_t2203_central_58185_candidate(
 
 def extract_t2203_central_58600_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
-    """Use PDFPlumber to map the two central Part 3 line-58600 cells."""
-    return _extract_t2203_central_58600_pdfplumber(pdf_bytes, edition_id, language)
+    """Map the two central Part 3 line-58600 cells through intrinsic geometry."""
+    return _extract_t2203_central_58600_pdfplumber(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 def extract_t2203_central_58200_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,

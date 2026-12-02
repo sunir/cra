@@ -766,6 +766,7 @@ def _attach_t2203_territorial_optional_aliases_pdfplumber(
 
 def _extract_t2203_central_58600_pdfplumber(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Map the NB and MB line-58600 cells on the central Part 3 page."""
     if language not in {"en", "fr"}:
@@ -777,67 +778,55 @@ def _extract_t2203_central_58600_pdfplumber(
     label = ("NB and MB: Total provincial amounts designated to you by a student"
              if language == "en" else
              "NB et MB : Total des montants provinciaux désignés à vous par un étudiant")
-    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
-        if len(document.pages) <= 6:
-            raise ValueError("T2203 central Part 3 page is missing")
-        page = document.pages[6]
-        words = page.extract_words(x_tolerance=1.5, y_tolerance=3)
-        page_text = " ".join(word["text"] for word in words)
-        if not _localized_label_tokens_present([label], page_text):
-            raise ValueError("T2203 line 58600 localized description is missing")
-        anchors = [word for word in words if word["text"] == "58600" and 250 < word["x0"] < 300]
-        if len(anchors) != 1:
-            raise ValueError("T2203 central line 58600 marker is not unique")
-        marker = anchors[0]
-        center = (marker["top"] + marker["bottom"]) / 2
-        top, bottom = (438.0, 462.0) if language == "en" else (474.0, 498.0)
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-
-        def add_segment(x0: float, y0: float, x1: float, y1: float) -> None:
-            if abs(y0 - y1) < .1:
-                horizontal.append((float(y0), *sorted((float(x0), float(x1)))))
-            elif abs(x0 - x1) < .1:
-                vertical.append((float(x0), *sorted((float(y0), float(y1)))))
-
-        for line in page.lines:
-            add_segment(line["x0"], line["top"], line["x1"], line["bottom"])
-        for rect in page.rects:
-            x0, y0, x1, y1 = (rect[key] for key in ("x0", "top", "x1", "bottom"))
-            add_segment(x0, y0, x1, y0); add_segment(x1, y0, x1, y1)
-            add_segment(x1, y1, x0, y1); add_segment(x0, y1, x0, y0)
-        for curve in page.curves:
-            points = [(float(x), float(y)) for x, y in curve.get("pts", [])]
-            for (x0, y0), (x1, y1) in zip(points, points[1:]):
-                add_segment(x0, y0, x1, y1)
-        fields: list[dict[str, Any]] = []
-        for column, code, name, left, right, divider in jurisdictions:
-            cell_left, cell_right = left + 12.0, right
-            if not any(abs(x - divider) < .6 and y0 <= center <= y1
-                       for x, y0, y1 in vertical):
-                raise ValueError(f"T2203 line 58600 {code} cents divider is missing")
-            if not any(abs(y - bottom) < .6 and x0 <= cell_left + .5 and x1 >= cell_right - .5
-                       for y, x0, x1 in horizontal):
-                raise ValueError(f"T2203 line 58600 {code} lower rule is missing")
-            fields.append({
-                "field_id": f"T2203:{edition_id}:line_column:58600.{column}:0:decimal",
-                "identifier_kind": "line_column", "printed_identifier": "58600", "occurrence": 0,
-                "value_type": "decimal",
-                "description": (f"Part 3, line 58600: {label}. Jurisdiction: {name} ({code})."
-                               if language == "en" else
-                               f"Partie 3, ligne 58600 : {label}. Administration : {name} ({code})."),
-                "page_index": 6, "bbox": [cell_left + .5, top + .5, cell_right - .5, bottom - .5],
-                "label_bbox": [float(marker[key]) for key in ("x0", "top", "x1", "bottom")],
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": "t2203-part3-central-58600-v1",
-                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                "evidence": {"source_row_label": label, "jurisdiction_code": code,
-                    "jurisdiction": name, "row_top_rule_y": top, "row_bottom_rule_y": bottom,
-                    "cell_border_x": [cell_left, cell_right], "decimal_divider_x": divider,
-                    "source_page_index": 6,
-                    "printed_box_number": "59350" if code == "NB" else "56900"},
-            })
-        return fields
+    pages = read_pdf_geometry(pdf_bytes, backend=backend, page_indices=(6,))
+    if not pages:
+        raise ValueError("T2203 central Part 3 page is missing")
+    page = pages[0]
+    words = [
+        {"text": word.text or "", "x0": word.bbox.left, "top": word.bbox.top,
+         "x1": word.bbox.right, "bottom": word.bbox.bottom}
+        for row in page.word_rows(y_tolerance=3.0) for word in row
+    ]
+    page_text = " ".join(word["text"] for word in words)
+    if not _localized_label_tokens_present([label], page_text):
+        raise ValueError("T2203 line 58600 localized description is missing")
+    anchors = [word for word in words if word["text"] == "58600" and 250 < word["x0"] < 300]
+    if len(anchors) != 1:
+        raise ValueError("T2203 central line 58600 marker is not unique")
+    marker = anchors[0]
+    center = (marker["top"] + marker["bottom"]) / 2
+    top, bottom = (438.0, 462.0) if language == "en" else (474.0, 498.0)
+    raw_horizontal, raw_vertical = page.axis_aligned_segments()
+    horizontal = [(float(y), float(x0), float(x1)) for y, x0, x1 in raw_horizontal]
+    vertical = [(float(x), float(y0), float(y1)) for x, y0, y1 in raw_vertical]
+    fields: list[dict[str, Any]] = []
+    for column, code, name, left, right, divider in jurisdictions:
+        cell_left, cell_right = left + 12.0, right
+        if not any(abs(x - divider) < .6 and y0 <= center <= y1
+                   for x, y0, y1 in vertical):
+            raise ValueError(f"T2203 line 58600 {code} cents divider is missing")
+        if not any(abs(y - bottom) < .6 and x0 <= cell_left + .5 and x1 >= cell_right - .5
+                   for y, x0, x1 in horizontal):
+            raise ValueError(f"T2203 line 58600 {code} lower rule is missing")
+        fields.append({
+            "field_id": f"T2203:{edition_id}:line_column:58600.{column}:0:decimal",
+            "identifier_kind": "line_column", "printed_identifier": "58600", "occurrence": 0,
+            "value_type": "decimal",
+            "description": (f"Part 3, line 58600: {label}. Jurisdiction: {name} ({code})."
+                           if language == "en" else
+                           f"Partie 3, ligne 58600 : {label}. Administration : {name} ({code})."),
+            "page_index": 6, "bbox": [cell_left + .5, top + .5, cell_right - .5, bottom - .5],
+            "label_bbox": [float(marker[key]) for key in ("x0", "top", "x1", "bottom")],
+            "coordinate_space": page.coordinate_space,
+            "extraction_method": "t2203-part3-central-58600-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+            "evidence": {"source_row_label": label, "jurisdiction_code": code,
+                "jurisdiction": name, "row_top_rule_y": top, "row_bottom_rule_y": bottom,
+                "cell_border_x": [cell_left, cell_right], "decimal_divider_x": divider,
+                "source_page_index": 6,
+                "printed_box_number": "59350" if code == "NB" else "56900"},
+        })
+    return fields
 
 
 def _extract_t2203_western_special_rows_pdfplumber(

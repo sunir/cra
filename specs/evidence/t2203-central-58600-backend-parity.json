@@ -1,0 +1,22 @@
+{
+  "experiment": "T2203 central Part 3 line 58600 intrinsic geometry backend parity",
+  "project": "P6",
+  "hypothesis": "The two jurisdiction line-58600 cells can use PageGeometry and PDFium without changing pdfplumber field semantics or cell geometry.",
+  "inputs": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "result": {
+    "languages_checked": 2,
+    "records_per_language": 2,
+    "identity_and_metadata_equal": true,
+    "cell_bbox_max_delta_points": 0.0,
+    "label_bbox_max_delta_points": 1.8900144042968918,
+    "tests": [
+      "uv run pytest -q tests/test_pdf_backend_facade.py -k central_58600",
+      "uv run pytest -q tests/test_t1_t2203_printed_inventory.py -k mbs11mj_page61_fields_rules_ingest_and_roundtrip"
+    ],
+    "test_result": "1 parity test passed; 2 bilingual ingest, rule and fill/readback cases passed"
+  },
+  "limitations": "This experiment covers one extractor only. The module still has direct pdfplumber usage elsewhere, and complete dependency-license compliance has not been established."
+}
