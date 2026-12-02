@@ -4162,7 +4162,7 @@ def _extract_t2203_ns428_tax_table_pdfplumber(
 
 
 def _extract_t2203_on428_tax_table_pdfplumber(
-    pdf_bytes: bytes, edition_id: str, language: str,
+    pdf_bytes: bytes, edition_id: str, language: str, *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Map ON428MJ's taxable-income input and five bracket calculation columns."""
     if language not in {"en", "fr"}:
@@ -4192,81 +4192,79 @@ def _extract_t2203_on428_tax_table_pdfplumber(
               else "Ligne 4 multipliée par le pourcentage de la ligne 5"),
         "8": ("Line 6 plus line 7" if language == "en" else "Ligne 6 plus ligne 7"),
     }
-    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
-        if len(doc.pages) <= 45:
-            raise ValueError("T2203 ON428MJ page 46 is missing")
-        page = doc.pages[45]
-        text = " ".join((page.extract_text() or "").split())
-        if not _localized_label_tokens_present([title, *branches], text):
-            raise ValueError("T2203 ON428MJ tax table localized labels do not match")
-        horizontal, vertical, words = [], [], page.extract_words(x_tolerance=1.5,y_tolerance=3)
-        for edge in page.edges:
-            x0,x1=float(edge["x0"]),float(edge["x1"])
-            y0,y1=float(edge["top"]),float(edge["bottom"])
-            if abs(y0-y1)<.1: horizontal.append((y0,*sorted((x0,x1))))
-            elif abs(x0-x1)<.1: vertical.append((x0,*sorted((y0,y1))))
-        columns = ((140.75, 222.51, 204.), (227.75, 309.51, 291.),
-                   (314.75, 396.51, 378.), (401.75, 483.51, 465.),
-                   (488.75, 570.51, 552.))
-        rows = {"2": (171., 183., 174., False), "4": (195., 207., 198., True),
-                "6": (219., 231., 222., True), "8": (243., 267., 258., True)}
-        out = []
-        for step, (top, bottom, marker_y, after_operator) in rows.items():
-            for col, (left, right, divider) in enumerate(columns):
-                x0 = left + (12. if after_operator else 0.)
-                markers = [w for w in words if w["text"] == step and abs(w["x0"] - 576.) < 1.
-                           and abs(w["top"] - marker_y) < 1.]
-                covered = x0
-                for l, r in sorted((l, r) for y, l, r in horizontal
-                                   if abs(y - bottom) < .2 and r >= x0 - .7 and l <= right + .7):
-                    if l > covered + .8:
-                        break
-                    covered = max(covered, r)
-                if (len(markers) != 1 or covered < right - .7
-                        or not any(abs(x - divider) < .2 and y0 - .2 <= top and y1 + 1.2 >= bottom
-                                   for x, y0, y1 in vertical)):
-                    raise ValueError(f"T2203 ON428MJ step {step} column {col + 1} geometry is missing")
-                out.append({
-                    "field_id": f"T2203:{edition_id}:on428mj:table:line:{step}:column:{col + 1}:decimal",
-                    "identifier_kind": "worksheet_step", "printed_identifier": step,
-                    "section_id": f"ON428MJ-tax-table-bracket-{col + 1}", "occurrence": col,
-                    "value_type": "decimal",
-                    "description": f"ON428MJ taxable-income tax table, bracket {col + 1}, step {step}: {step_text[step]}.",
-                    "page_index": 45, "bbox": [x0 + .5, top + .5, right - .5, bottom - .5],
-                    "label_bbox": [float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
-                    "coordinate_space": "pymupdf_page_top_left_points",
-                    "extraction_method": "t2203-on428mj-tax-table-page46-v1",
-                    "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                    "evidence": {"form_section": "ON428MJ Part 4", "worksheet_step": step,
-                                 "bracket_occurrence": col, "localized_branch_heading": branches[col],
-                                 "fixed_threshold": thresholds[col], "fixed_rate": rates[col],
-                                 "fixed_base_tax": base[col], "cell_rule_y": bottom,
-                                 "cell_x": [x0, right], "decimal_divider_x": divider},
-                })
-        source = ("Enter your taxable income from line 26000 of your return." if language == "en"
-                  else "Inscrivez votre revenu imposable de la ligne 26000 de votre déclaration.")
-        marker = [w for w in words if w["text"] == "1" and abs(w["x0"] - 576.) < 1. and abs(w["top"] - 102.) < 1.]
-        if (len(marker) != 1 or not any(abs(y - 111.) < .2 and l <= 488.8 and r >= 570.
-                                         for y, l, r in horizontal)
-                or not any(abs(x - 552.) < .2 and y0 <= 99.2 and y1 >= 110.8
-                           for x, y0, y1 in vertical)):
-            raise ValueError("T2203 ON428MJ taxable-income line 1 geometry is missing")
-        out.append({
-            "field_id": f"T2203:{edition_id}:on428mj:line:1:0:decimal",
-            "identifier_kind": "line", "printed_identifier": "1", "section_id": "ON428MJ",
-            "occurrence": 0, "value_type": "decimal",
-            "description": f"ON428MJ line 1: {source}", "page_index": 45,
-            "bbox": [489.3, 99.5, 570., 110.5], "label_bbox": [float(marker[0]["x0"]),float(marker[0]["top"]),float(marker[0]["x1"]),float(marker[0]["bottom"])],
-            "coordinate_space": "pymupdf_page_top_left_points",
-            "extraction_method": "t2203-on428mj-tax-table-page46-v1",
-            "status": "geometry_candidate_review_required", "decimal_divider_x": 552.,
-            "evidence": {"form_section": "ON428MJ Part 4", "printed_line": "1",
-                         "localized_source_text": source, "cell_rule_y": 111.,
-                         "cell_x": [488.8, 570.5], "decimal_divider_x": 552.},
-        })
-        if len(out) != 21:
-            raise ValueError("T2203 ON428MJ tax table must yield 21 writable cells")
-        return out
+    pages = read_pdf_geometry(pdf_bytes, backend, page_indices=(45,))
+    if not pages:
+        raise ValueError("T2203 ON428MJ page 46 is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    if not _localized_label_tokens_present([title, *branches], text):
+        raise ValueError("T2203 ON428MJ tax table localized labels do not match")
+    horizontal, vertical = page.axis_aligned_segments()
+    words = [{"text": word.text or "", "x0": word.bbox.left, "top": word.bbox.top,
+              "x1": word.bbox.right, "bottom": word.bbox.bottom}
+             for word in page.of_kind("word")]
+    columns = ((140.75, 222.51, 204.), (227.75, 309.51, 291.),
+               (314.75, 396.51, 378.), (401.75, 483.51, 465.),
+               (488.75, 570.51, 552.))
+    rows = {"2": (171., 183., 174., False), "4": (195., 207., 198., True),
+            "6": (219., 231., 222., True), "8": (243., 267., 258., True)}
+    out = []
+    for step, (top, bottom, marker_y, after_operator) in rows.items():
+        for col, (left, right, divider) in enumerate(columns):
+            x0 = left + (12. if after_operator else 0.)
+            markers = [w for w in words if w["text"] == step and abs(w["x0"] - 576.) < 1.
+                       and abs(w["top"] - marker_y) < 1.]
+            covered = x0
+            for l, r in sorted((l, r) for y, l, r in horizontal
+                               if abs(y - bottom) < .2 and r >= x0 - .7 and l <= right + .7):
+                if l > covered + .8:
+                    break
+                covered = max(covered, r)
+            if (len(markers) != 1 or covered < right - .7
+                    or not any(abs(x - divider) < .2 and y0 - .2 <= top and y1 + 1.2 >= bottom
+                               for x, y0, y1 in vertical)):
+                raise ValueError(f"T2203 ON428MJ step {step} column {col + 1} geometry is missing")
+            out.append({
+                "field_id": f"T2203:{edition_id}:on428mj:table:line:{step}:column:{col + 1}:decimal",
+                "identifier_kind": "worksheet_step", "printed_identifier": step,
+                "section_id": f"ON428MJ-tax-table-bracket-{col + 1}", "occurrence": col,
+                "value_type": "decimal",
+                "description": f"ON428MJ taxable-income tax table, bracket {col + 1}, step {step}: {step_text[step]}.",
+                "page_index": 45, "bbox": [x0 + .5, top + .5, right - .5, bottom - .5],
+                "label_bbox": [float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
+                "coordinate_space": page.coordinate_space,
+                "extraction_method": "t2203-on428mj-tax-table-page46-v1",
+                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+                "evidence": {"form_section": "ON428MJ Part 4", "worksheet_step": step,
+                             "bracket_occurrence": col, "localized_branch_heading": branches[col],
+                             "fixed_threshold": thresholds[col], "fixed_rate": rates[col],
+                             "fixed_base_tax": base[col], "cell_rule_y": bottom,
+                             "cell_x": [x0, right], "decimal_divider_x": divider},
+            })
+    source = ("Enter your taxable income from line 26000 of your return." if language == "en"
+              else "Inscrivez votre revenu imposable de la ligne 26000 de votre déclaration.")
+    marker = [w for w in words if w["text"] == "1" and abs(w["x0"] - 576.) < 1. and abs(w["top"] - 102.) < 1.]
+    if (len(marker) != 1 or not any(abs(y - 111.) < .2 and l <= 488.8 and r >= 570.
+                                     for y, l, r in horizontal)
+            or not any(abs(x - 552.) < .2 and y0 <= 99.2 and y1 >= 110.8
+                       for x, y0, y1 in vertical)):
+        raise ValueError("T2203 ON428MJ taxable-income line 1 geometry is missing")
+    out.append({
+        "field_id": f"T2203:{edition_id}:on428mj:line:1:0:decimal",
+        "identifier_kind": "line", "printed_identifier": "1", "section_id": "ON428MJ",
+        "occurrence": 0, "value_type": "decimal",
+        "description": f"ON428MJ line 1: {source}", "page_index": 45,
+        "bbox": [489.3, 99.5, 570., 110.5], "label_bbox": [float(marker[0]["x0"]),float(marker[0]["top"]),float(marker[0]["x1"]),float(marker[0]["bottom"])],
+        "coordinate_space": page.coordinate_space,
+        "extraction_method": "t2203-on428mj-tax-table-page46-v1",
+        "status": "geometry_candidate_review_required", "decimal_divider_x": 552.,
+        "evidence": {"form_section": "ON428MJ Part 4", "printed_line": "1",
+                     "localized_source_text": source, "cell_rule_y": 111.,
+                     "cell_x": [488.8, 570.5], "decimal_divider_x": 552.},
+    })
+    if len(out) != 21:
+        raise ValueError("T2203 ON428MJ tax table must yield 21 writable cells")
+    return out
 
 
 def _extract_t2203_mb428mj_tax_table_pdfplumber(
