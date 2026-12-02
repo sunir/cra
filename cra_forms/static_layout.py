@@ -10815,9 +10815,12 @@ def extract_t2203_ns428mj_page35_rules(
 
 def extract_t2203_ns428_family_income_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Map the two-column NS428MJ adjusted-family-income worksheet."""
-    return _extract_t2203_ns428_family_income_pdfplumber(pdf_bytes, edition_id, language)
+    return _extract_t2203_ns428_family_income_pdfplumber(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 
 def extract_t2203_ns428_family_income_rules(
