@@ -1,0 +1,20 @@
+{
+  "experiment": "[P6] Extend T2203 PyMuPDF test migration to Nova Scotia worksheets and probe PE rule wording",
+  "hypothesis": "PageGeometry text and word rows can preserve bilingual worksheet source-text and bbox assertions when the source content is read in visual order.",
+  "result": {
+    "verification_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'age_dependants_and_infirm_dependants or medical_worksheet_and_part3_destinations or dividend_credit_and_line13_transfer or ns428mj_page37_medical_fields_rules_and_geometry or ns428mj_page37_dividend_fields_rates_and_transfer'",
+    "passed": 10,
+    "failed": 0,
+    "deselected": 319,
+    "languages": ["en", "fr"],
+    "field_boxes_checked_across_migrated_t2203_tests": 92,
+    "migrated_pyMuPDF_references_in_this_follow_up": 4,
+    "PE_low_income_phrase_migration_attempt": {
+      "failed_languages": ["en", "fr"],
+      "reason": "pdfplumber visual reading order interleaves printed widget IDs and overlapping worksheet labels inside expected rule phrases",
+      "action": "reverted that assertion to PyMuPDF pending an equivalent ordered-text check"
+    }
+  },
+  "assessment": "The NS checks migrated cleanly using PageGeometry.text_in_rect and visual word rows. The PE experiment found an actual ordering difference that breaks the original contiguous phrase assertions; loosening the check to unordered token presence would weaken coverage, so that migration was rejected.",
+  "date": "2026-12-02"
+}

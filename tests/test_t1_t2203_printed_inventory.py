@@ -762,11 +762,11 @@ def test_t2203_ns428mj_page37_medical_fields_rules_and_geometry(language, suffix
     assert f"T2203:{manifest['edition']}:line_column:ME.3:0:decimal" in outputs
     assert f"T2203:{manifest['edition']}:line_column:58729.3:0:decimal" in outputs
     assert all(rule["logic_status"] == "written_only" for rule in rules)
-    with pymupdf.open(pdf) as doc:
-        for field in candidates:
-            if field["section_id"] == "58729" and field["printed_identifier"] in {"2", "3"}:
-                cell_text = " ".join(doc[36].get_textbox(pymupdf.Rect(*field["bbox"])).split())
-                assert cell_text not in {"–", "="}
+    (page36,) = read_pdf_geometry(data, page_indices=(36,))
+    for field in candidates:
+        if field["section_id"] == "58729" and field["printed_identifier"] in {"2", "3"}:
+            cell_text = " ".join(page36.text_in_rect(Rect(*field["bbox"])).split())
+            assert cell_text not in {"–", "="}
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -795,13 +795,13 @@ def test_t2203_ns428mj_page37_dividend_fields_rates_and_transfer(language, suffi
     assert rules[-1]["output_field_ids"] == [
         f"T2203:{manifest['edition']}:ns428mj:line:13:0:decimal",
     ]
-    with pymupdf.open(pdf) as doc:
-        printed = " ".join(doc[36].get_text().split())
-        assert all(rule["rule_text"] in printed for rule in rules)
-        for field in fields:
-            if field["printed_identifier"] in {"B", "C", "2", "3"}:
-                text = " ".join(doc[36].get_textbox(pymupdf.Rect(*field["bbox"])).split())
-                assert text not in {"–", "=", "+"}
+    (page36,) = read_pdf_geometry(data, page_indices=(36,))
+    printed = " ".join(page36.text.split())
+    assert all(rule["rule_text"] in printed for rule in rules)
+    for field in fields:
+        if field["printed_identifier"] in {"B", "C", "2", "3"}:
+            text = " ".join(page36.text_in_rect(Rect(*field["bbox"])).split())
+            assert text not in {"–", "=", "+"}
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
