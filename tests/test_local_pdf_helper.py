@@ -8,9 +8,9 @@ import sys
 from pathlib import Path
 
 import pytest
-import pymupdf
 
 from cra_forms.intake_coverage import intake_coverage_report
+from cra_forms.pdf_geometry import read_pdf_geometry
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -154,8 +154,13 @@ def test_inspect_local_pdf_helper_fills_static_cell_on_standard_print_t1(tmp_pat
     )
     assert fill.returncode == 0, fill.stderr
     assert json.loads(fill.stdout)["written"][0]["readback_value"] == "1234.56"
-    with pymupdf.open(output) as filled:
-        assert filled[2].get_textbox(pymupdf.Rect(*candidate["bbox"])).strip() == "1234.56"
+    page = read_pdf_geometry(output.read_bytes(), page_indices=(2,))[0]
+    left, top, right, bottom = candidate["bbox"]
+    assert any(
+        match.left < right and match.right > left
+        and match.top < bottom and match.bottom > top
+        for match in page.find_word_pattern(r"1234\.56")
+    )
 
     read = subprocess.run(
         [sys.executable, "-m", "cra_forms", "read-intake", "--pdf", str(output),

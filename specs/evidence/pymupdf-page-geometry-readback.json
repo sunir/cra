@@ -1,0 +1,16 @@
+{
+  "category": "P6",
+  "experiment": "Replace PyMuPDF text-box readback in local PDF helper tests with backend-neutral PageGeometry",
+  "results": {
+    "PyMuPDF_importing_test_modules_before": 13,
+    "PyMuPDF_importing_test_modules_after": 12,
+    "PyMuPDF_usages_removed_from_module": 3,
+    "geometry_readback_assertions_passed": 3,
+    "full_module_summary": "3 passed, 2 failed",
+    "unrelated_failures": "standard-print T1 fill CLI output rejected by current dirty generic-intake schema because appearance_status is text_readback_only"
+  },
+  "tradeoffs_and_limits": [
+    "Text matching is backend-neutral and bbox intersection uses canonical page-top-left points.",
+    "The optional test extra still includes PyMuPDF; 12 test modules still import it."
+  ]
+}
