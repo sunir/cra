@@ -44,11 +44,12 @@ def _extract_t2203_three_column_table_geometry(
     extraction_method: str,
     require_plus_markers: bool = False,
     anchor_aliases: dict[str, str] | None = None,
+    backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Extract three-column amount grids from backend-neutral page geometry."""
     if language not in {"en", "fr"}:
         raise ValueError("T2203 Part 3 table extraction requires an official language")
-    pages = read_pdf_geometry(pdf_bytes, page_indices=(page_index,))
+    pages = read_pdf_geometry(pdf_bytes, backend=backend, page_indices=(page_index,))
     if not pages:
         raise ValueError(f"T2203 {table_name} Part 3 page is missing")
     page = pages[0]
@@ -733,12 +734,17 @@ def _extract_t2203_nu428mj_page100_pdfplumber(
 
 def _attach_t2203_territorial_optional_aliases_pdfplumber(
     pdf_bytes: bytes, candidates: list[dict[str, Any]],
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Validate the secondary printed identifiers sharing two optional cells."""
-    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
-        if len(document.pages) <= 10:
-            raise ValueError("T2203 territorial Part 3 page is missing")
-        words = document.pages[10].extract_words(x_tolerance=1.5, y_tolerance=3)
+    pages = read_pdf_geometry(pdf_bytes, backend=backend, page_indices=(10,))
+    if not pages:
+        raise ValueError("T2203 territorial Part 3 page is missing")
+    words = [
+        {"text": word.text or "", "x0": word.bbox.left, "top": word.bbox.top,
+         "x1": word.bbox.right, "bottom": word.bbox.bottom}
+        for row in pages[0].word_rows(y_tolerance=3.0) for word in row
+    ]
     aliases = {"NT": "56760", "NU": "56770"}
     for candidate in candidates:
         if candidate["printed_identifier"] != "58200":

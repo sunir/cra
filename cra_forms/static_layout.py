@@ -12940,13 +12940,14 @@ def _extract_t2203_three_column_table_candidates(
     extraction_method: str,
     require_plus_markers: bool = False,
     anchor_aliases: Mapping[str, str] | None = None,
+    backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
-    """Extract a verified three-column amount grid using PDFPlumber."""
+    """Extract a verified three-column amount grid from intrinsic geometry."""
     return _extract_t2203_three_column_table_geometry(
         pdf_bytes, edition_id, language, page_index=page_index, table_name=table_name,
         section_marker=section_marker, rows=rows, jurisdictions=jurisdictions,
         extraction_method=extraction_method, require_plus_markers=require_plus_markers,
-        anchor_aliases=anchor_aliases,
+        anchor_aliases=anchor_aliases, backend=backend,
     )
 
 def extract_t2203_nb428mj_page43_candidates(
@@ -13230,6 +13231,7 @@ def extract_t2203_territorial_table_candidates(
 
 def extract_t2203_territorial_optional_rows(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Extract YT-only and NT/NU shared Part 3 rows with bounded cell grids."""
     if language not in {"en", "fr"}:
@@ -13270,6 +13272,7 @@ def extract_t2203_territorial_optional_rows(
         extraction_method="t2203-part3-territorial-yukon-row-v1",
         require_plus_markers=True,
         anchor_aliases={"ME": "FM" if language == "fr" else "ME"},
+        backend=backend,
     )
     northwest_and_nunavut = _extract_t2203_three_column_table_candidates(
         pdf_bytes, edition_id, language, page_index=10, table_name="territorial-nt-nu",
@@ -13282,9 +13285,12 @@ def extract_t2203_territorial_optional_rows(
         extraction_method="t2203-part3-territorial-nt-nu-row-v1",
         require_plus_markers=True,
         anchor_aliases={"ME": "FM" if language == "fr" else "ME"},
+        backend=backend,
     )
     # Preserve secondary box IDs without creating duplicate value destinations.
-    _attach_t2203_territorial_optional_aliases_pdfplumber(pdf_bytes, northwest_and_nunavut)
+    _attach_t2203_territorial_optional_aliases_pdfplumber(
+        pdf_bytes, northwest_and_nunavut, backend=backend,
+    )
     return [*yukon, *northwest_and_nunavut]
 
 

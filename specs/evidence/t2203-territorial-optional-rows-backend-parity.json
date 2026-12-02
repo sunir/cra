@@ -1,0 +1,22 @@
+{
+  "experiment": "T2203 territorial optional rows intrinsic geometry backend parity",
+  "project": "P6",
+  "hypothesis": "Yukon and Northwest Territories/Nunavut optional Part 3 rows, including shared secondary box aliases, can use PageGeometry and PDFium while preserving pdfplumber field mapping quality.",
+  "inputs": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "result": {
+    "languages_checked": 2,
+    "records_per_language": 13,
+    "identity_and_metadata_equal": true,
+    "cell_bbox_max_delta_points": 0.00002384185791015625,
+    "label_bbox_max_delta_points": 1.8900366210938273,
+    "tests": [
+      "uv run pytest -q tests/test_pdf_backend_facade.py -k territorial_optional_rows",
+      "uv run pytest -q tests/test_t1_t2203_printed_inventory.py -k territorial_optional_rows_roundtrip_bilingually"
+    ],
+    "test_result": "1 parity test passed; 2 bilingual roundtrip cases passed"
+  },
+  "limitations": "This experiment covers one optional-row extraction family. The module still contains 46 direct pdfplumber.open calls, and complete dependency-license compliance has not been established."
+}
