@@ -13,7 +13,8 @@
     "maximum_label_bbox_drift_points": 1.8631,
     "backend_parity_test": "1 bilingual test passed",
     "localized_rule_source_test": "2 bilingual cases passed",
-    "full_catalog_ingestion_test": "2 bilingual catalog cases passed after accepting the measured 0.1679-point label-box drift for field 59200"
+    "full_catalog_ingestion_test": "2 bilingual catalog cases passed after accepting the measured 0.1679-point label-box drift for field 59200",
+    "reviewed_fill_readback_visual_test": "2 bilingual cases passed for a page-15 field and the existing page-5 field"
   },
   "tradeoffs_and_limits": [
     "PDFium label bounds differ by up to 1.8631 points because of backend font metrics; writable cells are identical.",

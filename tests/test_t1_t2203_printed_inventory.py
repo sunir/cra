@@ -7585,6 +7585,10 @@ def test_t2203_standard_print_pdf_is_catalogued_without_claiming_fillable_suppor
     line48_page15_rule = next(rule for rule in nl_page15_rules if rule["rule_id"].endswith("line48"))
     assert "61750" in line48_page15_rule["condition_text"]
     assert "61820" in line48_page15_rule["condition_text"]
+    continuation_field = next(
+        field for field in nl_page15
+        if field["printed_identifier"] == "29" and field["occurrence"] == 0
+    )
     part1_fields = [
         field for field in artifact["static_field_candidates"]
         if field["identifier_kind"] == "line_column" and field["page_index"] == 2
@@ -7616,7 +7620,9 @@ def test_t2203_standard_print_pdf_is_catalogued_without_claiming_fillable_suppor
     )
     assert [static_field[key] for key in ("x0", "y0", "x1", "y1")] == pytest.approx(region["bbox"])
 
-    _review_static_candidates(pdf, database, [static_field["field_id"]])
+    _review_static_candidates(pdf, database, [
+        static_field["field_id"], continuation_field["field_id"],
+    ])
     blank = read_static_form(
         pdf, database, "T2203", "T2203-2025-printed", language, [static_field["field_id"]],
     )
@@ -7647,7 +7653,11 @@ def test_t2203_standard_print_pdf_is_catalogued_without_claiming_fillable_suppor
 
     output_pdf = tmp_path / f"t2203-overlay-{language}.pdf"
     values_path = tmp_path / f"values-{language}.json"
-    values_path.write_text(json.dumps({static_field["field_id"]: "1234.56"}), encoding="utf-8")
+    fill_values = {
+        static_field["field_id"]: "1234.56",
+        continuation_field["field_id"]: "6789.01",
+    }
+    values_path.write_text(json.dumps(fill_values), encoding="utf-8")
     filled_process = subprocess.run(
         [sys.executable, "-m", "cra_forms", "fill-static", "--template", str(pdf),
          "--values", str(values_path), "--output", str(output_pdf), "--form", "T2203",
@@ -7658,22 +7668,26 @@ def test_t2203_standard_print_pdf_is_catalogued_without_claiming_fillable_suppor
     assert filled_process.returncode == 0, filled_process.stderr
     filled = json.loads(filled_process.stdout)
     assert filled["status"] == "partial"
-    assert filled["fields"][0]["value_status"] == "present"
-    assert filled["fields"][0]["value"] == "1234.56"
-    assert filled["fields"][0]["evidence"][0]["decimal_divider_x"] == pytest.approx(570.0)
+    filled_by_id = {field["field_id"]: field for field in filled["fields"]}
+    assert set(filled_by_id) == set(fill_values)
+    assert all(field["value_status"] == "present" for field in filled_by_id.values())
+    assert {field_id: field["value"] for field_id, field in filled_by_id.items()} == fill_values
+    assert filled_by_id[static_field["field_id"]]["evidence"][0]["decimal_divider_x"] == pytest.approx(570.0)
     assert filled["document"]["template_sha256"] == result["sha256"]
     assert filled["document"]["output_sha256"] != result["sha256"]
     read_process = subprocess.run(
         [sys.executable, "-m", "cra_forms", "read-static", "--pdf", str(output_pdf),
          "--form", "T2203", "--edition", "T2203-2025-printed", "--language", language,
-         "--database", str(database), "--field", static_field["field_id"]],
+         "--database", str(database), "--field", static_field["field_id"],
+         "--field", continuation_field["field_id"]],
         cwd=ROOT, capture_output=True, text=True, check=False,
         env=offline_env,
     )
     assert read_process.returncode == 0, read_process.stderr
     read_report = json.loads(read_process.stdout)
-    assert read_report["fields"][0]["value"] == "1234.56"
-    assert read_report["fields"][0]["value_status"] == "present"
+    read_by_id = {field["field_id"]: field for field in read_report["fields"]}
+    assert {field_id: field["value"] for field_id, field in read_by_id.items()} == fill_values
+    assert all(field["value_status"] == "present" for field in read_by_id.values())
     assert hashlib.sha256(pdf.read_bytes()).hexdigest() == result["sha256"]
     zero_pdf = tmp_path / f"t2203-zero-{language}.pdf"
     zero_report = fill_static_form(
@@ -7689,11 +7703,22 @@ def test_t2203_standard_print_pdf_is_catalogued_without_claiming_fillable_suppor
             if static_field["decimal_divider_x"] < rect.x0 < rect.x1 <= static_field["x1"]
             and static_field["y0"] <= rect.y0 < rect.y1 <= static_field["y1"]
         ]
+        continuation_whole = [
+            rect for rect in output_document[14].search_for("6789")
+            if continuation_field["x0"] <= rect.x0 < rect.x1 < continuation_field["decimal_divider_x"]
+            and continuation_field["y0"] <= rect.y0 < rect.y1 <= continuation_field["y1"]
+        ]
+        continuation_fraction = [
+            rect for rect in output_document[14].search_for("01")
+            if continuation_field["decimal_divider_x"] < rect.x0 < rect.x1 <= continuation_field["x1"]
+            and continuation_field["y0"] <= rect.y0 < rect.y1 <= continuation_field["y1"]
+        ]
     assert len(visible_whole) == len(visible_fraction) == 1
     assert static_field["x0"] <= visible_whole[0].x0 < visible_whole[0].x1 < static_field["decimal_divider_x"]
     assert static_field["decimal_divider_x"] < visible_fraction[0].x0 < visible_fraction[0].x1 <= static_field["x1"]
     assert static_field["y0"] <= visible_whole[0].y0 < visible_whole[0].y1 <= static_field["y1"]
     assert static_field["y0"] <= visible_fraction[0].y0 < visible_fraction[0].y1 <= static_field["y1"]
+    assert len(continuation_whole) == len(continuation_fraction) == 1
 
     rejected_output = tmp_path / f"invalid-t2203-overlay-{language}.pdf"
     with pytest.raises(ValueError, match="at most two fractional digits"):
