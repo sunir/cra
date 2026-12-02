@@ -1021,3 +1021,36 @@ def test_t2203_central_s11_subtotals_use_intrinsic_geometry_backends():
                 assert max(abs(a - b) for a, b in zip(
                     baseline["label_bbox"], alternate["label_bbox"], strict=True,
                 )) <= 2.0
+
+
+def test_t2203_western_subtotals_use_intrinsic_geometry_backends():
+    from cra_forms.static_layout import (
+        extract_t2203_western_additional_inputs,
+        extract_t2203_western_subtotals,
+        extract_t2203_western_table_candidates,
+    )
+
+    data_dir = Path(__file__).parents[1] / "data/sources/t1-t2203"
+    backend = PdfiumBackend()
+    for language, filename in (("en", "t2203-25e.pdf"), ("fr", "t2203-25f.pdf")):
+        pdf_bytes = (data_dir / filename).read_bytes()
+        table = extract_t2203_western_table_candidates(pdf_bytes, "t2203-2025", language)
+        additional, _ = extract_t2203_western_additional_inputs(pdf_bytes, "t2203-2025", language)
+        expected = extract_t2203_western_subtotals(
+            pdf_bytes, "t2203-2025", language, [*table, *additional],
+        )
+        actual = extract_t2203_western_subtotals(
+            pdf_bytes, "t2203-2025", language, [*table, *additional], backend=backend,
+        )
+        assert len(expected[0]) == len(actual[0]) == 6
+        assert len(expected[1]) == len(actual[1]) == 6
+        assert [rule["rule_id"] for rule in actual[1]] == [rule["rule_id"] for rule in expected[1]]
+        assert [rule["rule_text"] for rule in actual[1]] == [rule["rule_text"] for rule in expected[1]]
+        for baseline, alternate in zip(expected[0], actual[0], strict=True):
+            assert alternate["field_id"] == baseline["field_id"]
+            assert alternate["description"] == baseline["description"]
+            assert alternate["bbox"] == baseline["bbox"]
+            assert alternate["coordinate_space"] == "page_top_left_points"
+            assert max(abs(a - b) for a, b in zip(
+                baseline["label_bbox"], alternate["label_bbox"], strict=True,
+            )) <= 2.0

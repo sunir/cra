@@ -13609,10 +13609,11 @@ def extract_t2203_western_subtotals(
     edition_id: str,
     language: str,
     preceding_candidates: list[dict[str, Any]],
+    *, backend: PdfGeometryBackend | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Map both printed western-grid subtotal outputs and their written directions."""
     return _extract_t2203_western_subtotals_pdfplumber(
-        pdf_bytes, edition_id, language, preceding_candidates,
+        pdf_bytes, edition_id, language, preceding_candidates, backend=backend,
     )
 
 
