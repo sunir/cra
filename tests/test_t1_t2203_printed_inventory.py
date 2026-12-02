@@ -7589,6 +7589,13 @@ def test_t2203_standard_print_pdf_is_catalogued_without_claiming_fillable_suppor
         field for field in nl_page15
         if field["printed_identifier"] == "29" and field["occurrence"] == 0
     )
+    nl_page16 = [field for field in artifact["static_field_candidates"]
+                 if field["page_index"] == 15
+                 and field["extraction_method"] == "t2203-nl428mj-page16-v1"]
+    assert len(nl_page16) == 27
+    low_income_field = next(
+        field for field in nl_page16 if field["printed_identifier"] == "72"
+    )
     part1_fields = [
         field for field in artifact["static_field_candidates"]
         if field["identifier_kind"] == "line_column" and field["page_index"] == 2
@@ -7621,7 +7628,7 @@ def test_t2203_standard_print_pdf_is_catalogued_without_claiming_fillable_suppor
     assert [static_field[key] for key in ("x0", "y0", "x1", "y1")] == pytest.approx(region["bbox"])
 
     _review_static_candidates(pdf, database, [
-        static_field["field_id"], continuation_field["field_id"],
+        static_field["field_id"], continuation_field["field_id"], low_income_field["field_id"],
     ])
     blank = read_static_form(
         pdf, database, "T2203", "T2203-2025-printed", language, [static_field["field_id"]],
@@ -7656,6 +7663,7 @@ def test_t2203_standard_print_pdf_is_catalogued_without_claiming_fillable_suppor
     fill_values = {
         static_field["field_id"]: "1234.56",
         continuation_field["field_id"]: "6789.01",
+        low_income_field["field_id"]: "2468.02",
     }
     values_path.write_text(json.dumps(fill_values), encoding="utf-8")
     filled_process = subprocess.run(
@@ -7679,7 +7687,8 @@ def test_t2203_standard_print_pdf_is_catalogued_without_claiming_fillable_suppor
         [sys.executable, "-m", "cra_forms", "read-static", "--pdf", str(output_pdf),
          "--form", "T2203", "--edition", "T2203-2025-printed", "--language", language,
          "--database", str(database), "--field", static_field["field_id"],
-         "--field", continuation_field["field_id"]],
+             "--field", continuation_field["field_id"],
+             "--field", low_income_field["field_id"]],
         cwd=ROOT, capture_output=True, text=True, check=False,
         env=offline_env,
     )
@@ -7713,12 +7722,23 @@ def test_t2203_standard_print_pdf_is_catalogued_without_claiming_fillable_suppor
             if continuation_field["decimal_divider_x"] < rect.x0 < rect.x1 <= continuation_field["x1"]
             and continuation_field["y0"] <= rect.y0 < rect.y1 <= continuation_field["y1"]
         ]
+        low_income_whole = [
+            rect for rect in output_document[15].search_for("2468")
+            if low_income_field["x0"] <= rect.x0 < rect.x1 < low_income_field["decimal_divider_x"]
+            and low_income_field["y0"] <= rect.y0 < rect.y1 <= low_income_field["y1"]
+        ]
+        low_income_fraction = [
+            rect for rect in output_document[15].search_for("02")
+            if low_income_field["decimal_divider_x"] < rect.x0 < rect.x1 <= low_income_field["x1"]
+            and low_income_field["y0"] <= rect.y0 < rect.y1 <= low_income_field["y1"]
+        ]
     assert len(visible_whole) == len(visible_fraction) == 1
     assert static_field["x0"] <= visible_whole[0].x0 < visible_whole[0].x1 < static_field["decimal_divider_x"]
     assert static_field["decimal_divider_x"] < visible_fraction[0].x0 < visible_fraction[0].x1 <= static_field["x1"]
     assert static_field["y0"] <= visible_whole[0].y0 < visible_whole[0].y1 <= static_field["y1"]
     assert static_field["y0"] <= visible_fraction[0].y0 < visible_fraction[0].y1 <= static_field["y1"]
     assert len(continuation_whole) == len(continuation_fraction) == 1
+    assert len(low_income_whole) == len(low_income_fraction) == 1
 
     rejected_output = tmp_path / f"invalid-t2203-overlay-{language}.pdf"
     with pytest.raises(ValueError, match="at most two fractional digits"):

@@ -3488,6 +3488,7 @@ def _extract_t2203_nl428_second_page_pdfplumber(
 
 def _extract_t2203_nl428_third_page_pdfplumber(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Extract the reviewed low-income-reduction cells on NL428MJ page 16."""
     if language not in {"en", "fr"}:
@@ -3516,102 +3517,97 @@ def _extract_t2203_nl428_third_page_pdfplumber(
         "71": "Amount from line 49 of the previous page" if language == "en" else "Montant de la ligne 49 à la page précédente",
         "72": "Line 70 minus line 71 (if negative, enter \"0\")" if language == "en" else 'Ligne 70 moins ligne 71 (si négatif, inscrivez « 0 »)',
     }
-    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
-        if len(document.pages) <= 15:
-            raise ValueError("T2203 NL428MJ low-income page is missing")
-        page = document.pages[15]
-        text = " ".join((page.extract_text() or "").split())
-        protected = "Protected B" if language == "en" else "Protégé B"
-        heading = "Newfoundland and Labrador low-income tax reduction" if language == "en" else "Réduction de l'impôt pour les personnes à faible revenu"
-        if protected not in text or heading not in text:
-            raise ValueError("T2203 NL428MJ low-income page heading is missing")
-        # PDFPlumber may interleave adjacent columns. Check all localized label
-        # words without relying on their page-wide order; exact marker positions
-        # and vector-cell geometry below bind the candidates to the intended rows.
-        if not _localized_label_tokens_present(list(labels.values()), text):
-            raise ValueError("T2203 NL428MJ low-income page localized words do not match")
-        # line, occurrence, x0, x1, divider, top, bottom, right-edge marker x
-        specs = []
-        for line, top, bottom, x0, x1, divider, marker_x, occurrences in [
-            ("50", 135, 147, 500.75, 570.51, 552.0, 576.0, 1),
-            ("51", 147, 159, 500.75, 570.51, 552.0, 576.0, 1),
-            ("52", 243, 255, 380.75, 462.51, 444.0, 573.0, 2),
-            ("53", 276, 288, 392.75, 462.51, 444.0, 573.0, 2),
-            ("54", 288, 300, 392.75, 462.51, 444.0, 573.0, 2),
-            ("55", 312, 324, 392.75, 462.51, 444.0, 573.0, 2),
-            ("56", 324, 336, 392.75, 462.51, 444.0, 573.0, 2),
-            ("57", 348, 360, 488.75, 570.51, 552.0, 573.0, 1),
-            ("58", 381, 393, 500.75, 570.51, 552.0, 576.0, 1),
-            ("59", 393, 405, 392.75, 462.51, 444.0, 468.0, 1),
-            ("60", 405, 417, 392.75, 462.51, 444.0, 468.0, 1),
-            ("61", 417, 429, 392.75, 462.51, 444.0, 468.0, 1),
-            ("62", 429, 441, 392.75, 462.51, 444.0, 468.0, 1),
-            ("63", 462, 474, 272.75, 354.51, 336.0, 360.0, 1),
-            ("64", 486, 498, 284.75, 354.51, 336.0, 360.0, 1),
-            ("65", 498, 510, 284.75, 354.51, 336.0, 360.0, 1),
-            ("67", 522, 534, 392.75, 462.51, 444.0, 468.0, 1),
-            ("68", 546, 558, 500.75, 570.51, 552.0, 576.0, 1),
-            ("69", 558, 582, 500.75, 570.51, 552.0, 576.0, 1),
-            ("70", 612, 624, 488.75, 570.51, 552.0, 574.0, 1),
-            ("71", 624, 636, 500.75, 570.51, 552.0, 574.0, 1),
-            ("72", 636, 648, 500.75, 570.51, 552.0, 574.0, 1),
-        ]:
-            for occurrence in range(occurrences):
-                column_shift = 108.0 if occurrences == 2 and occurrence == 1 else 0.0
-                specs.append((line, occurrence, x0+column_shift, x1+column_shift,
-                              divider+column_shift, top, bottom, marker_x))
-        french_offsets = {"52": 9, "53": 9, "54": 9, "55": 9, "56": 9, "57": 9,
-                          "58": 12, "59": 12, "60": 12, "61": 24, "62": 24,
-                          "63": 24, "64": 24, "65": 24, "67": 24, "68": 24,
-                          "69": 24, "70": 30, "71": 30, "72": 30}
-        words = page.extract_words(x_tolerance=1.5, y_tolerance=3)
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        for edge in page.edges:
-            x0, x1 = float(edge["x0"]), float(edge["x1"])
-            y0, y1 = float(edge["top"]), float(edge["bottom"])
-            if abs(y0-y1) < 0.1:
-                horizontal.append((y0, *sorted((x0, x1))))
-            elif abs(x0-x1) < 0.1:
-                vertical.append((x0, *sorted((y0, y1))))
-        candidates = []
-        for line, occurrence, x0, x1, divider, base_top, base_bottom, marker_x in specs:
-            shift = french_offsets.get(line, 0) if language == "fr" else 0
-            top, bottom = base_top + shift, base_bottom + shift
-            markers = [w for w in words if w["text"] == line and abs(w["x0"]-marker_x) < 0.8
-                       and abs(w["top"]-(bottom-9)) < 0.8]
-            if len(markers) != 1:
-                raise ValueError(f"T2203 NL428MJ low-income line {line} marker is not unique")
-            marker = markers[0]
-            segments = sorted((left, right) for y, left, right in horizontal
-                              if abs(y-bottom) < 0.2 and right >= x0-0.7 and left <= x1+0.7)
-            covered = x0
-            for left, right in segments:
-                if left > covered+0.8:
-                    break
-                covered = max(covered, right)
-            if covered < x1-0.7:
-                raise ValueError(f"T2203 NL428MJ low-income line {line} cell boundary is missing")
-            if not any(abs(x-divider) < 0.2 and y0-0.2 <= top and y1+0.2 >= bottom
-                       for x, y0, y1 in vertical):
-                raise ValueError(f"T2203 NL428MJ low-income line {line} cents divider is missing")
-            field_id = f"T2203:{edition_id}:nl428mj-page16:line:{line}:{occurrence}:decimal"
-            candidates.append({
-                "field_id": field_id, "identifier_kind": "line", "printed_identifier": line,
-                "occurrence": occurrence, "value_type": "decimal",
-                "description": f"NL428MJ line {line}: {labels[line]}.", "page_index": 15,
-                "bbox": [x0+0.5, top+0.5, x1-0.5, bottom-0.5],
-                "label_bbox": [float(marker["x0"]), float(marker["top"]), float(marker["x1"]), float(marker["bottom"])],
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": "t2203-nl428mj-page16-v1",
-                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                "evidence": {"localized_line_marker": line, "localized_row_description": labels[line],
-                             "cell_rule_y": bottom, "cell_x": [x0, x1],
-                             "decimal_divider_x": divider},
-            })
-        if len(candidates) != 27:
-            raise ValueError("T2203 NL428MJ low-income page must yield 27 reviewed cells")
-        return candidates
+    pages = read_pdf_geometry(pdf_bytes, backend=backend, page_indices=(15,))
+    if not pages:
+        raise ValueError("T2203 NL428MJ low-income page is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    protected = "Protected B" if language == "en" else "Protégé B"
+    heading = "Newfoundland and Labrador low-income tax reduction" if language == "en" else "Réduction de l'impôt pour les personnes à faible revenu"
+    if protected not in text or heading not in text:
+        raise ValueError("T2203 NL428MJ low-income page heading is missing")
+    # PDFium may interleave adjacent columns. Check all localized label words
+    # independently; exact marker positions and vector geometry bind fields.
+    if not _localized_label_tokens_present(list(labels.values()), text):
+        raise ValueError("T2203 NL428MJ low-income page localized words do not match")
+    # line, occurrence, x0, x1, divider, top, bottom, right-edge marker x
+    specs = []
+    for line, top, bottom, x0, x1, divider, marker_x, occurrences in [
+        ("50", 135, 147, 500.75, 570.51, 552.0, 576.0, 1),
+        ("51", 147, 159, 500.75, 570.51, 552.0, 576.0, 1),
+        ("52", 243, 255, 380.75, 462.51, 444.0, 573.0, 2),
+        ("53", 276, 288, 392.75, 462.51, 444.0, 573.0, 2),
+        ("54", 288, 300, 392.75, 462.51, 444.0, 573.0, 2),
+        ("55", 312, 324, 392.75, 462.51, 444.0, 573.0, 2),
+        ("56", 324, 336, 392.75, 462.51, 444.0, 573.0, 2),
+        ("57", 348, 360, 488.75, 570.51, 552.0, 573.0, 1),
+        ("58", 381, 393, 500.75, 570.51, 552.0, 576.0, 1),
+        ("59", 393, 405, 392.75, 462.51, 444.0, 468.0, 1),
+        ("60", 405, 417, 392.75, 462.51, 444.0, 468.0, 1),
+        ("61", 417, 429, 392.75, 462.51, 444.0, 468.0, 1),
+        ("62", 429, 441, 392.75, 462.51, 444.0, 468.0, 1),
+        ("63", 462, 474, 272.75, 354.51, 336.0, 360.0, 1),
+        ("64", 486, 498, 284.75, 354.51, 336.0, 360.0, 1),
+        ("65", 498, 510, 284.75, 354.51, 336.0, 360.0, 1),
+        ("67", 522, 534, 392.75, 462.51, 444.0, 468.0, 1),
+        ("68", 546, 558, 500.75, 570.51, 552.0, 576.0, 1),
+        ("69", 558, 582, 500.75, 570.51, 552.0, 576.0, 1),
+        ("70", 612, 624, 488.75, 570.51, 552.0, 574.0, 1),
+        ("71", 624, 636, 500.75, 570.51, 552.0, 574.0, 1),
+        ("72", 636, 648, 500.75, 570.51, 552.0, 574.0, 1),
+    ]:
+        for occurrence in range(occurrences):
+            column_shift = 108.0 if occurrences == 2 and occurrence == 1 else 0.0
+            specs.append((line, occurrence, x0+column_shift, x1+column_shift,
+                          divider+column_shift, top, bottom, marker_x))
+    french_offsets = {"52": 9, "53": 9, "54": 9, "55": 9, "56": 9, "57": 9,
+                      "58": 12, "59": 12, "60": 12, "61": 24, "62": 24,
+                      "63": 24, "64": 24, "65": 24, "67": 24, "68": 24,
+                      "69": 24, "70": 30, "71": 30, "72": 30}
+    words = [
+        {"text": word.text or "", "x0": word.bbox.left, "top": word.bbox.top,
+         "x1": word.bbox.right, "bottom": word.bbox.bottom}
+        for row in page.word_rows(y_tolerance=3.0) for word in row
+    ]
+    horizontal, vertical = page.axis_aligned_segments()
+    candidates = []
+    for line, occurrence, x0, x1, divider, base_top, base_bottom, marker_x in specs:
+        shift = french_offsets.get(line, 0) if language == "fr" else 0
+        top, bottom = base_top + shift, base_bottom + shift
+        markers = [w for w in words if w["text"] == line and abs(w["x0"]-marker_x) < 0.8
+                   and abs(w["top"]-(bottom-9)) < 0.8]
+        if len(markers) != 1:
+            raise ValueError(f"T2203 NL428MJ low-income line {line} marker is not unique")
+        marker = markers[0]
+        segments = sorted((left, right) for y, left, right in horizontal
+                          if abs(y-bottom) < 0.2 and right >= x0-0.7 and left <= x1+0.7)
+        covered = x0
+        for left, right in segments:
+            if left > covered+0.8:
+                break
+            covered = max(covered, right)
+        if covered < x1-0.7:
+            raise ValueError(f"T2203 NL428MJ low-income line {line} cell boundary is missing")
+        if not any(abs(x-divider) < 0.2 and y0-0.2 <= top and y1+0.2 >= bottom
+                   for x, y0, y1 in vertical):
+            raise ValueError(f"T2203 NL428MJ low-income line {line} cents divider is missing")
+        field_id = f"T2203:{edition_id}:nl428mj-page16:line:{line}:{occurrence}:decimal"
+        candidates.append({
+            "field_id": field_id, "identifier_kind": "line", "printed_identifier": line,
+            "occurrence": occurrence, "value_type": "decimal",
+            "description": f"NL428MJ line {line}: {labels[line]}.", "page_index": 15,
+            "bbox": [x0+0.5, top+0.5, x1-0.5, bottom-0.5],
+            "label_bbox": [float(marker["x0"]), float(marker["top"]), float(marker["x1"]), float(marker["bottom"])],
+            "coordinate_space": page.coordinate_space,
+            "extraction_method": "t2203-nl428mj-page16-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+            "evidence": {"localized_line_marker": line, "localized_row_description": labels[line],
+                         "cell_rule_y": bottom, "cell_x": [x0, x1],
+                         "decimal_divider_x": divider},
+        })
+    if len(candidates) != 27:
+        raise ValueError("T2203 NL428MJ low-income page must yield 27 reviewed cells")
+    return candidates
 
 
 def _extract_t2203_nls2mj_pdfplumber(

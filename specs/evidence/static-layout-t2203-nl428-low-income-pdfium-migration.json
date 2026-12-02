@@ -1,0 +1,23 @@
+{
+  "category": "P6",
+  "experiment": "Migrate the T2203 NL428MJ low-income page to injected intrinsic geometry",
+  "fixtures": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "results": {
+    "english_fields": 27,
+    "french_fields": 27,
+    "field_ids_descriptions_and_value_types_match": true,
+    "maximum_cell_bbox_drift_points": 0.0,
+    "maximum_label_bbox_drift_points": 1.8631,
+    "backend_parity_tests": "1 bilingual page-15 test and 1 bilingual page-16 test passed",
+    "localized_rule_test": "2 bilingual cases passed",
+    "full_catalog_review_fill_readback_test": "2 bilingual cases passed, including visible decimal placement on pages 15 and 16"
+  },
+  "tradeoffs_and_limits": [
+    "PDFium label boxes differ by up to 1.8631 points because of backend font metrics; writable cell boxes are identical.",
+    "The full catalog test permits the separately measured 0.1679-point label-box variance between backend-neutral static discovery and legacy PyMuPDF reference spans for field 59200.",
+    "35 direct pdfplumber.open calls remain in the static layout module, and PyMuPDF remains in the optional test extra; repository-wide license compatibility is incomplete."
+  ]
+}

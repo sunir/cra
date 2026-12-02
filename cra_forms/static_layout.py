@@ -360,9 +360,12 @@ def extract_t2203_nl428_second_page_rules(
 
 def extract_t2203_nl428_third_page_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
-    """Use PDFPlumber for NL428MJ low-income-reduction cells."""
-    return _extract_t2203_nl428_third_page_pdfplumber(pdf_bytes, edition_id, language)
+    """Extract NL428MJ low-income cells through intrinsic page geometry."""
+    return _extract_t2203_nl428_third_page_pdfplumber(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 
 def extract_t2203_nl428_third_page_rules(
