@@ -1853,17 +1853,13 @@ def test_language_guess_preserves_bilingual_t4_and_replay_updates_metadata(tmp_p
 
 def test_wrong_source_language_does_not_override_clear_french_field_evidence(tmp_path):
     pdf = tmp_path / "french-form-mistagged-english.pdf"
-    doc = pymupdf.open()
-    page = doc.new_page(width=612, height=792)
-    page.insert_text((48, 48), "Agence du revenu du Canada. Numéro d’assurance sociale. Nom de famille.")
-    widget = pymupdf.Widget()
-    widget.field_name = "social_insurance_number"
-    widget.field_type = pymupdf.PDF_WIDGET_TYPE_TEXT
-    widget.field_label = "Numéro d’assurance sociale"
-    widget.rect = pymupdf.Rect(48, 100, 240, 122)
-    page.add_widget(widget)
-    doc.save(pdf)
-    doc.close()
+    _reportlab_form_pdf(
+        pdf,
+        text_lines=((
+            "Agence du revenu du Canada. Numéro d’assurance sociale. Nom de famille.", 48, 48,
+        ),),
+        field_name="social_insurance_number", tooltip="Numéro d’assurance sociale",
+    )
 
     database = tmp_path / "mistagged-language.sqlite"
     result = ingest_unclassified_pdf(pdf, database, source_language="en")

@@ -554,3 +554,8 @@ synthetic continuation was moved to the next visual line because PDFPlumber
 and PyMuPDF group adjacent same-baseline text objects differently; same-line
 fragment joining is no longer covered by this fixture. See [rule geometry
 migration evidence](evidence/test-generic-intake-reportlab-rule-geometry.json).
+
+The wrong-source-language French AcroForm regression also now uses ReportLab;
+its focused test passed 1/1 while preserving all language-precedence
+assertions. See [language override fixture migration
+evidence](evidence/test-generic-intake-reportlab-language-override.json).

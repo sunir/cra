@@ -1,0 +1,19 @@
+{
+  "experiment": "[P6] Replace the wrong-source-language PyMuPDF AcroForm fixture",
+  "hypothesis": "ReportLab can preserve the French field label and widget metadata needed to verify that source-language hints do not override clear French evidence.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_generic_intake.py -q -k wrong_source_language_does_not_override_clear_french_field_evidence",
+    "passed": 1,
+    "failed": 0,
+    "deselected": 90,
+    "fixture_writer": "ReportLab",
+    "coverage": [
+      "French page text and AcroForm tooltip",
+      "English source-language metadata remains recorded",
+      "detected language and field localization remain French"
+    ]
+  },
+  "limitation": "This fixture does not verify PDF-specific widget appearance rendering.",
+  "assessment": "The existing language precedence assertions pass with ReportLab fixture generation.",
+  "date": "2026-12-02"
+}
