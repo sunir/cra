@@ -2150,7 +2150,7 @@ def _extract_t2203_nb428_family_income_pdfplumber(
 
 
 def _extract_t2203_nb428_low_income_pdfplumber(
-    pdf_bytes: bytes, edition_id: str, language: str,
+    pdf_bytes: bytes, edition_id: str, language: str, *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Map NB428MJ page 39 carryover and tax-reduction fields."""
     if language not in {"en", "fr"}:
@@ -2202,72 +2202,55 @@ def _extract_t2203_nb428_low_income_pdfplumber(
         ("50", 488.75, 570.51, (645.,657.), (675.,687.), 576., (647.96,677.96), 552., True),
         ("51", 488.75, 570.51, (657.,669.), (687.,699.), 576., (659.96,689.96), 552., True),
     ]
-    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
-        if len(document.pages) <= 38:
-            raise ValueError("T2203 NB428MJ page 39 is missing")
-        page = document.pages[38]
-        words = page.extract_words(x_tolerance=1.5, y_tolerance=3)
-        text = " ".join(word["text"] for word in words)
-        if not _localized_label_tokens_present(list(labels.values()), text):
-            raise ValueError("T2203 NB428MJ low-income localized labels do not match")
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-
-        def add_segment(x0: float, top: float, x1: float, bottom: float) -> None:
-            if abs(top - bottom) < .1:
-                horizontal.append((float(top), min(float(x0), float(x1)), max(float(x0), float(x1))))
-            elif abs(x0 - x1) < .1:
-                vertical.append((float(x0), min(float(top), float(bottom)), max(float(top), float(bottom))))
-
-        for line in page.lines:
-            add_segment(line["x0"], line["top"], line["x1"], line["bottom"])
-        for rect in page.rects:
-            x0, top, x1, bottom = (rect[key] for key in ("x0", "top", "x1", "bottom"))
-            add_segment(x0, top, x1, top); add_segment(x1, top, x1, bottom)
-            add_segment(x1, bottom, x0, bottom); add_segment(x0, bottom, x0, top)
-        for curve in page.curves:
-            points = [item[1] for item in curve.get("path", []) if item[0] in {"m", "l"}]
-            for (x0, y0), (x1, y1) in zip(points, points[1:]):
-                add_segment(x0, y0, x1, y1)
-        found = []
-        for line, left, right, en_y, fr_y, marker_x, marker_ys, divider, exclude in rows:
-            top, bottom = fr_y if language == "fr" else en_y
-            marker_y = marker_ys[1] if language == "fr" else marker_ys[0]
-            markers = [word for word in words if word["text"] == line
-                       and abs(word["x0"] - marker_x) < 1.
-                       and abs(word["top"] - marker_y) < 1.]
-            x0 = left + (12. if exclude else 0.)
-            covered = max((r for y, l, r in horizontal if abs(y - bottom) < .2
-                           and l <= right + .7 and r >= x0 - .7), default=0.)
-            if len(markers) != 1 or covered < right - .7 or not any(
-                abs(x - divider) < .35 and y0 - .2 <= top and y1 + .2 >= bottom
-                for x, y0, y1 in vertical
-            ):
-                raise ValueError(f"T2203 NB428MJ line {line} cell geometry is missing")
-            found.append({
-                "field_id": f"T2203:{edition_id}:nb428mj:line:{line}:0:decimal",
-                "identifier_kind": "line", "printed_identifier": line,
-                "section_id": "NB428MJ-low-income-tax-reduction", "occurrence": 0,
-                "value_type": "decimal", "description": labels[line], "page_index": 38,
-                "bbox": [x0 + .5, top + .5, right - .5, bottom - .5],
-                "label_bbox": [float(markers[0]["x0"]), float(markers[0]["top"]),
-                               float(markers[0]["x1"]), float(markers[0]["bottom"])],
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": "t2203-nb428mj-low-income-page39-v1",
-                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                "evidence": {
-                    "form_section": "NB428MJ low-income tax reduction", "printed_line": line,
-                    "localized_source_text": labels[line], "cell_x": [x0, right],
-                    "cell_y": [top, bottom], "decimal_divider_x": divider,
-                    "printed_box_number": {"41":"61570", "42":"61580", "43":"61590"}.get(line),
-                    "fixed_constants": {"41":"$802", "42":"$802", "43":"$802",
-                        "44":"$1,604 maximum", "47":"$21,920.00", "49":"3%"}.get(line),
-                    "operator_excluded": exclude,
-                },
-            })
-        if len(found) != 13:
-            raise ValueError("T2203 NB428MJ low-income extraction must yield 13 cells")
-        return found
+    pages = read_pdf_geometry(pdf_bytes, backend, page_indices=(38,))
+    if not pages:
+        raise ValueError("T2203 NB428MJ page 39 is missing")
+    page = pages[0]
+    words = [{"text": word.text or "", "x0": word.bbox.left, "top": word.bbox.top,
+              "x1": word.bbox.right, "bottom": word.bbox.bottom}
+             for word in page.of_kind("word")]
+    if not _localized_label_tokens_present(list(labels.values()), page.text):
+        raise ValueError("T2203 NB428MJ low-income localized labels do not match")
+    horizontal, vertical = page.axis_aligned_segments()
+    found = []
+    for line, left, right, en_y, fr_y, marker_x, marker_ys, divider, exclude in rows:
+        top, bottom = fr_y if language == "fr" else en_y
+        marker_y = marker_ys[1] if language == "fr" else marker_ys[0]
+        markers = [word for word in words if word["text"] == line
+                   and abs(word["x0"] - marker_x) < 1.
+                   and abs(word["top"] - marker_y) < 1.]
+        x0 = left + (12. if exclude else 0.)
+        covered = max((r for y, l, r in horizontal if abs(y - bottom) < .2
+                       and l <= right + .7 and r >= x0 - .7), default=0.)
+        if len(markers) != 1 or covered < right - .7 or not any(
+            abs(x - divider) < .35 and y0 - .2 <= top and y1 + .2 >= bottom
+            for x, y0, y1 in vertical
+        ):
+            raise ValueError(f"T2203 NB428MJ line {line} cell geometry is missing")
+        found.append({
+            "field_id": f"T2203:{edition_id}:nb428mj:line:{line}:0:decimal",
+            "identifier_kind": "line", "printed_identifier": line,
+            "section_id": "NB428MJ-low-income-tax-reduction", "occurrence": 0,
+            "value_type": "decimal", "description": labels[line], "page_index": 38,
+            "bbox": [x0 + .5, top + .5, right - .5, bottom - .5],
+            "label_bbox": [float(markers[0]["x0"]), float(markers[0]["top"]),
+                           float(markers[0]["x1"]), float(markers[0]["bottom"])],
+            "coordinate_space": page.coordinate_space,
+            "extraction_method": "t2203-nb428mj-low-income-page39-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+            "evidence": {
+                "form_section": "NB428MJ low-income tax reduction", "printed_line": line,
+                "localized_source_text": labels[line], "cell_x": [x0, right],
+                "cell_y": [top, bottom], "decimal_divider_x": divider,
+                "printed_box_number": {"41":"61570", "42":"61580", "43":"61590"}.get(line),
+                "fixed_constants": {"41":"$802", "42":"$802", "43":"$802",
+                    "44":"$1,604 maximum", "47":"$21,920.00", "49":"3%"}.get(line),
+                "operator_excluded": exclude,
+            },
+        })
+    if len(found) != 13:
+        raise ValueError("T2203 NB428MJ low-income extraction must yield 13 cells")
+    return found
 
 
 def _extract_t2203_nb428_tax_payable_pdfplumber(

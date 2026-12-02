@@ -10910,9 +10910,12 @@ def extract_t2203_nb428_family_income_rules(
 
 def extract_t2203_nb428_low_income_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Map NB428MJ page-39 carryover and low-income tax-reduction cells."""
-    return _extract_t2203_nb428_low_income_pdfplumber(pdf_bytes, edition_id, language)
+    return _extract_t2203_nb428_low_income_pdfplumber(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 
 def extract_t2203_nb428_low_income_rules(
