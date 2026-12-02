@@ -2035,7 +2035,7 @@ def _extract_t2203_on428_page47_pdfplumber(
 
 
 def _extract_t2203_nb428_family_income_pdfplumber(
-    pdf_bytes: bytes, edition_id: str, language: str,
+    pdf_bytes: bytes, edition_id: str, language: str, *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Map NB428MJ's bilingual two-column family-income worksheet."""
     if language not in {"en", "fr"}:
@@ -2057,113 +2057,96 @@ def _extract_t2203_nb428_family_income_pdfplumber(
         },
     }[language]
     page_index = 38
-    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
-        if len(document.pages) <= page_index:
-            raise ValueError("T2203 NB428MJ page 39 is missing")
-        page = document.pages[page_index]
-        words = page.extract_words(x_tolerance=1.5, y_tolerance=3)
-        text = " ".join(word["text"] for word in words)
-        if not _localized_label_tokens_present(list(labels.values()), text):
-            raise ValueError("T2203 NB428MJ localized family-income labels do not match")
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
+    pages = read_pdf_geometry(pdf_bytes, backend, page_indices=(page_index,))
+    if not pages:
+        raise ValueError("T2203 NB428MJ page 39 is missing")
+    page = pages[0]
+    words = [{"text": word.text or "", "x0": word.bbox.left, "top": word.bbox.top,
+              "x1": word.bbox.right, "bottom": word.bbox.bottom}
+             for word in page.of_kind("word")]
+    if not _localized_label_tokens_present(list(labels.values()), page.text):
+        raise ValueError("T2203 NB428MJ localized family-income labels do not match")
+    horizontal, vertical = page.axis_aligned_segments()
 
-        def add_segment(x0: float, top: float, x1: float, bottom: float) -> None:
-            if abs(top - bottom) < .1:
-                horizontal.append((float(top), min(float(x0), float(x1)), max(float(x0), float(x1))))
-            elif abs(x0 - x1) < .1:
-                vertical.append((float(x0), min(float(top), float(bottom)), max(float(top), float(bottom))))
-
-        for line in page.lines:
-            add_segment(line["x0"], line["top"], line["x1"], line["bottom"])
-        for rect in page.rects:
-            x0, top, x1, bottom = (rect[key] for key in ("x0", "top", "x1", "bottom"))
-            add_segment(x0, top, x1, top); add_segment(x1, top, x1, bottom)
-            add_segment(x1, bottom, x0, bottom); add_segment(x0, bottom, x0, top)
-        for curve in page.curves:
-            points = [item[1] for item in curve.get("path", []) if item[0] in {"m", "l"}]
-            for (x0, y0), (x1, y1) in zip(points, points[1:]):
-                add_segment(x0, y0, x1, y1)
-
-        row_geometry = {
-            "34": ((333., 357.), (363., 396.), False),
-            "35": ((357., 390.), (396., 429.), True),
-            "36": ((390., 402.), (429., 441.), True),
-            "37": ((402., 426.), (441., 465.), True),
-            "38": ((426., 438.), (465., 477.), True),
-        }
-        columns = ((380.75, 462.25, 444.), (488.75, 570.25, 552.))
-        candidates: list[dict[str, Any]] = []
-        marker_y = {"34": 347.96, "35": 380.96, "36": 392.96,
-                    "37": 416.96, "38": 428.96}
-        for line, (en_geometry, fr_geometry, after_operator) in row_geometry.items():
-            top, bottom = fr_geometry if language == "fr" else en_geometry
-            expected_y = marker_y[line] + (39. if language == "fr" else 0.)
-            markers = [word for word in words if word["text"] == line
-                       and word["x0"] > 570 and abs(word["top"] - expected_y) < 1.]
-            if len(markers) != 1:
-                raise ValueError(f"T2203 NB428MJ line {line} marker is not unique")
-            for occurrence, (left, right, divider) in enumerate(columns):
-                x0 = left + (12. if after_operator else 0.)
-                covered = x0
-                for seg_left, seg_right in sorted((l, r) for y, l, r in horizontal
-                                                  if abs(y - bottom) < .2 and r >= x0 - .7 and l <= right + .7):
-                    if seg_left > covered + .8:
-                        break
-                    covered = max(covered, seg_right)
-                if covered < right - .7 or not any(
-                    abs(x - divider) < .35 and y0 - .2 <= top and y1 + .2 >= bottom
-                    for x, y0, y1 in vertical
-                ):
-                    raise ValueError(f"T2203 NB428MJ line {line} column {occurrence + 1} geometry is missing")
-                candidates.append({
-                    "field_id": f"T2203:{edition_id}:nb428mj:family-income:line:{line}:{occurrence}:decimal",
-                    "identifier_kind": "line", "printed_identifier": line,
-                    "section_id": "NB428MJ-adjusted-family-income", "occurrence": occurrence,
-                    "value_type": "decimal", "description": labels[line], "page_index": page_index,
-                    "bbox": [x0 + .5, top + .5, right - .5, bottom - .5],
-                    "label_bbox": [float(markers[0]["x0"]), float(markers[0]["top"]),
-                                   float(markers[0]["x1"]), float(markers[0]["bottom"])],
-                    "coordinate_space": "pymupdf_page_top_left_points",
-                    "extraction_method": "t2203-nb428mj-family-income-page39-v1",
-                    "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                    "evidence": {"form_section": "NB428MJ low-income tax reduction",
-                                 "printed_line": line, "column": occurrence + 1,
-                                 "localized_source_text": labels[line], "cell_rule_y": bottom,
-                                 "cell_x": [x0, right], "decimal_divider_x": divider},
-                })
-        line = "39"
-        top, bottom = (438., 462.) if language == "en" else (477., 501.)
-        expected_y = 452.96 + (39. if language == "fr" else 0.)
-        markers = [word for word in words if word["text"] == line and word["x0"] > 570
-                   and abs(word["top"] - expected_y) < 1.]
-        left, right, divider = columns[1]
-        covered = max((r for y, l, r in horizontal if abs(y - bottom) < .2
-                       and l <= right + .7 and r >= left - .7), default=0.)
-        if len(markers) != 1 or covered < right - .7 or not any(
-            abs(x - divider) < .35 and y0 - .2 <= top and y1 + .2 >= bottom
-            for x, y0, y1 in vertical
-        ):
-            raise ValueError("T2203 NB428MJ line 39 geometry is missing")
-        candidates.append({
-            "field_id": f"T2203:{edition_id}:nb428mj:family-income:line:39:0:decimal",
-            "identifier_kind": "line", "printed_identifier": "39",
-            "section_id": "NB428MJ-adjusted-family-income", "occurrence": 0,
-            "value_type": "decimal", "description": labels["39"], "page_index": page_index,
-            "bbox": [left + .5, top + .5, right - .5, bottom - .5],
-            "label_bbox": [float(markers[0]["x0"]), float(markers[0]["top"]),
-                           float(markers[0]["x1"]), float(markers[0]["bottom"])],
-            "coordinate_space": "pymupdf_page_top_left_points",
-            "extraction_method": "t2203-nb428mj-family-income-page39-v1",
-            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-            "evidence": {"form_section": "NB428MJ adjusted-family-income calculation",
-                         "printed_line": line, "localized_source_text": labels[line],
-                         "cell_rule_y": bottom, "cell_x": [left, right],
-                         "decimal_divider_x": divider},
-        })
-        if len(candidates) != 11:
-            raise ValueError("T2203 NB428MJ family-income worksheet must yield 11 cells")
-        return candidates
+    row_geometry = {
+        "34": ((333., 357.), (363., 396.), False),
+        "35": ((357., 390.), (396., 429.), True),
+        "36": ((390., 402.), (429., 441.), True),
+        "37": ((402., 426.), (441., 465.), True),
+        "38": ((426., 438.), (465., 477.), True),
+    }
+    columns = ((380.75, 462.25, 444.), (488.75, 570.25, 552.))
+    candidates: list[dict[str, Any]] = []
+    marker_y = {"34": 347.96, "35": 380.96, "36": 392.96,
+                "37": 416.96, "38": 428.96}
+    for line, (en_geometry, fr_geometry, after_operator) in row_geometry.items():
+        top, bottom = fr_geometry if language == "fr" else en_geometry
+        expected_y = marker_y[line] + (39. if language == "fr" else 0.)
+        markers = [word for word in words if word["text"] == line
+                   and word["x0"] > 570 and abs(word["top"] - expected_y) < 1.]
+        if len(markers) != 1:
+            raise ValueError(f"T2203 NB428MJ line {line} marker is not unique")
+        for occurrence, (left, right, divider) in enumerate(columns):
+            x0 = left + (12. if after_operator else 0.)
+            covered = x0
+            for seg_left, seg_right in sorted((l, r) for y, l, r in horizontal
+                                              if abs(y - bottom) < .2 and r >= x0 - .7 and l <= right + .7):
+                if seg_left > covered + .8:
+                    break
+                covered = max(covered, seg_right)
+            if covered < right - .7 or not any(
+                abs(x - divider) < .35 and y0 - .2 <= top and y1 + .2 >= bottom
+                for x, y0, y1 in vertical
+            ):
+                raise ValueError(f"T2203 NB428MJ line {line} column {occurrence + 1} geometry is missing")
+            candidates.append({
+                "field_id": f"T2203:{edition_id}:nb428mj:family-income:line:{line}:{occurrence}:decimal",
+                "identifier_kind": "line", "printed_identifier": line,
+                "section_id": "NB428MJ-adjusted-family-income", "occurrence": occurrence,
+                "value_type": "decimal", "description": labels[line], "page_index": page_index,
+                "bbox": [x0 + .5, top + .5, right - .5, bottom - .5],
+                "label_bbox": [float(markers[0]["x0"]), float(markers[0]["top"]),
+                               float(markers[0]["x1"]), float(markers[0]["bottom"])],
+                "coordinate_space": page.coordinate_space,
+                "extraction_method": "t2203-nb428mj-family-income-page39-v1",
+                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+                "evidence": {"form_section": "NB428MJ low-income tax reduction",
+                             "printed_line": line, "column": occurrence + 1,
+                             "localized_source_text": labels[line], "cell_rule_y": bottom,
+                             "cell_x": [x0, right], "decimal_divider_x": divider},
+            })
+    line = "39"
+    top, bottom = (438., 462.) if language == "en" else (477., 501.)
+    expected_y = 452.96 + (39. if language == "fr" else 0.)
+    markers = [word for word in words if word["text"] == line and word["x0"] > 570
+               and abs(word["top"] - expected_y) < 1.]
+    left, right, divider = columns[1]
+    covered = max((r for y, l, r in horizontal if abs(y - bottom) < .2
+                   and l <= right + .7 and r >= left - .7), default=0.)
+    if len(markers) != 1 or covered < right - .7 or not any(
+        abs(x - divider) < .35 and y0 - .2 <= top and y1 + .2 >= bottom
+        for x, y0, y1 in vertical
+    ):
+        raise ValueError("T2203 NB428MJ line 39 geometry is missing")
+    candidates.append({
+        "field_id": f"T2203:{edition_id}:nb428mj:family-income:line:39:0:decimal",
+        "identifier_kind": "line", "printed_identifier": "39",
+        "section_id": "NB428MJ-adjusted-family-income", "occurrence": 0,
+        "value_type": "decimal", "description": labels["39"], "page_index": page_index,
+        "bbox": [left + .5, top + .5, right - .5, bottom - .5],
+        "label_bbox": [float(markers[0]["x0"]), float(markers[0]["top"]),
+                       float(markers[0]["x1"]), float(markers[0]["bottom"])],
+        "coordinate_space": page.coordinate_space,
+        "extraction_method": "t2203-nb428mj-family-income-page39-v1",
+        "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+        "evidence": {"form_section": "NB428MJ adjusted-family-income calculation",
+                     "printed_line": line, "localized_source_text": labels[line],
+                     "cell_rule_y": bottom, "cell_x": [left, right],
+                     "decimal_divider_x": divider},
+    })
+    if len(candidates) != 11:
+        raise ValueError("T2203 NB428MJ family-income worksheet must yield 11 cells")
+    return candidates
 
 
 def _extract_t2203_nb428_low_income_pdfplumber(

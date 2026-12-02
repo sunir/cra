@@ -1079,3 +1079,25 @@ def test_t2203_political_worksheets_use_intrinsic_geometry_backends():
                 assert max(abs(a - b) for a, b in zip(
                     baseline["label_bbox"], alternate["label_bbox"], strict=True,
                 )) <= 2.0
+
+
+def test_t2203_nb428_family_income_uses_intrinsic_geometry_backends():
+    from cra_forms.static_layout import extract_t2203_nb428_family_income_candidates
+
+    data_dir = Path(__file__).parents[1] / "data/sources/t1-t2203"
+    backend = PdfiumBackend()
+    for language, filename in (("en", "t2203-25e.pdf"), ("fr", "t2203-25f.pdf")):
+        pdf_bytes = (data_dir / filename).read_bytes()
+        expected = extract_t2203_nb428_family_income_candidates(pdf_bytes, "t2203-2025", language)
+        actual = extract_t2203_nb428_family_income_candidates(
+            pdf_bytes, "t2203-2025", language, backend=backend,
+        )
+        assert len(expected) == len(actual) == 11
+        for baseline, alternate in zip(expected, actual, strict=True):
+            assert alternate["field_id"] == baseline["field_id"]
+            assert alternate["description"] == baseline["description"]
+            assert alternate["bbox"] == baseline["bbox"]
+            assert alternate["coordinate_space"] == "page_top_left_points"
+            assert max(abs(a - b) for a, b in zip(
+                baseline["label_bbox"], alternate["label_bbox"], strict=True,
+            )) <= 2.0
