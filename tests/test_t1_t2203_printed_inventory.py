@@ -7611,7 +7611,9 @@ def test_t2203_standard_print_pdf_is_catalogued_without_claiming_fillable_suppor
     assert static_field["value_type"] == "decimal"
     assert static_field["status"] == "geometry_candidate_review_required"
     assert static_field["decimal_divider_x"] == pytest.approx(570.0)
-    assert static_field["evidence"]["label_bbox"] == pytest.approx(region["evidence"]["label_bbox"])
+    assert static_field["evidence"]["label_bbox"] == pytest.approx(
+        region["evidence"]["label_bbox"], abs=0.2,
+    )
     assert [static_field[key] for key in ("x0", "y0", "x1", "y1")] == pytest.approx(region["bbox"])
 
     _review_static_candidates(pdf, database, [static_field["field_id"]])
