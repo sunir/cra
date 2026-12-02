@@ -877,6 +877,32 @@ def test_real_french_t2_privacy_reference_is_a_review_only_rule_candidate(tmp_pa
     assert candidate["bbox"]
 
 
+
+def test_rule_classifier_distinguishes_calculation_nouns_from_verbs(tmp_path):
+    pdf = tmp_path / "bilingual-calculation-title.pdf"
+    _reportlab_form_pdf(
+        pdf, text_lines=(
+            ("Enter the amount from line 106 on line 474 of Schedule 5, Tax Calculation Supplementary - Corporations.", 36, 100),
+            ("Calculate the amount from line 106 using the rate.", 36, 140),
+            ("Inscrivez le montant de la ligne 106 à la ligne 474 de l'annexe 5, Calcul supplémentaire de l'impôt - Sociétés.", 36, 180),
+            ("Calculez le montant à partir de la ligne 106.", 36, 220),
+        ),
+    )
+
+    database = tmp_path / "calculation-title.sqlite"
+    intake = ingest_unclassified_pdf(pdf, database)
+    described = describe_intake(database, sha256=intake["sha256"])
+    rules = described["documents"][0]["pdf_rule_candidates"]
+
+    english_transfer = next(rule for rule in rules if rule["text"].startswith("Enter the amount"))
+    english_calculate = next(rule for rule in rules if rule["text"].startswith("Calculate the amount"))
+    french_transfer = next(rule for rule in rules if rule["text"].startswith("Inscrivez le montant"))
+    french_calculate = next(rule for rule in rules if rule["text"].startswith("Calculez le montant"))
+    assert english_transfer["kind_candidate"] == french_transfer["kind_candidate"] == "form_instruction"
+    assert english_calculate["kind_candidate"] == french_calculate["kind_candidate"] == "calculation_instruction"
+    assert all(rule["review_status"] == "review_required" and rule["logic_status"] == "text_only"
+               for rule in rules)
+
 def test_failed_same_pdf_reingest_rolls_back_previous_catalog_snapshot(tmp_path, monkeypatch):
     pdf = tmp_path / "atomic-reingest.pdf"
     _reportlab_form_pdf(
@@ -1260,32 +1286,6 @@ def test_pinned_bilingual_t2_directive_candidates_run_without_llm(tmp_path):
         assert all(reference["role_candidate"] == "unspecified"
                    for reference in merged_rule["printed_reference_candidates"])
         line_reference = next(
-def test_rule_classifier_distinguishes_calculation_nouns_from_verbs(tmp_path):
-    pdf = tmp_path / "bilingual-calculation-title.pdf"
-    _reportlab_form_pdf(
-        pdf, text_lines=(
-            ("Enter the amount from line 106 on line 474 of Schedule 5, Tax Calculation Supplementary - Corporations.", 36, 100),
-            ("Calculate the amount from line 106 using the rate.", 36, 140),
-            ("Inscrivez le montant de la ligne 106 à la ligne 474 de l'annexe 5, Calcul supplémentaire de l'impôt - Sociétés.", 36, 180),
-            ("Calculez le montant à partir de la ligne 106.", 36, 220),
-        ),
-    )
-
-    database = tmp_path / "calculation-title.sqlite"
-    intake = ingest_unclassified_pdf(pdf, database)
-    described = describe_intake(database, sha256=intake["sha256"])
-    rules = described["documents"][0]["pdf_rule_candidates"]
-
-    english_transfer = next(rule for rule in rules if rule["text"].startswith("Enter the amount"))
-    english_calculate = next(rule for rule in rules if rule["text"].startswith("Calculate the amount"))
-    french_transfer = next(rule for rule in rules if rule["text"].startswith("Inscrivez le montant"))
-    french_calculate = next(rule for rule in rules if rule["text"].startswith("Calculez le montant"))
-    assert english_transfer["kind_candidate"] == french_transfer["kind_candidate"] == "form_instruction"
-    assert english_calculate["kind_candidate"] == french_calculate["kind_candidate"] == "calculation_instruction"
-    assert all(rule["review_status"] == "review_required" and rule["logic_status"] == "text_only"
-               for rule in rules)
-
-
             reference for rule in rules for reference in rule["printed_reference_candidates"]
             if "430" in reference["identifiers"]
         )
