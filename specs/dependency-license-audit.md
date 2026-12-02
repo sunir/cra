@@ -581,3 +581,9 @@ The generic-runtime rotated/cropped AcroForm test now creates its widget with
 ReportLab while retaining pypdf crop/rotation transforms. The raw widget and
 canonical display geometry assertions passed 1/1. See [crop/rotation geometry
 migration evidence](evidence/test-generic-runtime-reportlab-crop-rotation-geometry.json).
+
+The real bilingual T1 OCR integration now rasterizes with PDFium at 200 dpi and
+wraps the raster with ReportLab; both English and French T1 cases passed with
+actual Tesseract `eng+fra` data (2/2). OCR titles, word bbox bounds, schema,
+and SQLite integrity checks remain covered. See [PDFium/ReportLab real OCR
+evidence](evidence/test-generic-intake-pdfium-reportlab-real-ocr.json).

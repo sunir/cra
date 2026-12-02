@@ -1,0 +1,23 @@
+{
+  "experiment": "[P6] Replace PyMuPDF rasterization in real CRA T1 OCR integration",
+  "hypothesis": "PDFium raster output embedded by ReportLab preserves the real English/French T1 OCR content, OCR span geometry, and database validation currently checked through a PyMuPDF-generated raster PDF.",
+  "result": {
+    "test_command": "CRA_REAL_PDF_OCR=1 uv run --extra test pytest tests/test_generic_intake.py -q -k real_cra_t1_raster_page_ocr_persists_text_and_geometry",
+    "passed": 2,
+    "failed": 0,
+    "deselected": 89,
+    "input_forms": ["5006-R English 2025", "5006-R French 2025"],
+    "rasterizer": "pypdfium2 at 200 dpi",
+    "raster_pdf_writer": "ReportLab",
+    "ocr_engine": "Tesseract 5 with eng+fra trained data",
+    "coverage": [
+      "recognized CRA T1 return title in both languages",
+      "OCR word spans persist with valid page-point geometry",
+      "generic intake result schema validation",
+      "SQLite integrity and foreign-key checks"
+    ]
+  },
+  "limitation": "This verifies the existing title and span-bound checks, not full-page character-level OCR equality against the original PDF.",
+  "assessment": "The bilingual real OCR integration passes with the permissively licensed PDFium and ReportLab path.",
+  "date": "2026-12-02"
+}

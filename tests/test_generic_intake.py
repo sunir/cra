@@ -14,6 +14,7 @@ from pathlib import Path
 import pymupdf
 import pytest
 from PIL import Image
+import pypdfium2 as pdfium
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen.canvas import Canvas
 from jsonschema import Draft202012Validator
@@ -2690,17 +2691,20 @@ def test_real_cra_t1_raster_page_ocr_persists_text_and_geometry(
         f"available: {sorted(available_languages)}"
     )
     source = Path(__file__).parents[1] / f"data/sources/t1-ontario/{edition}"
-    with pymupdf.open(source) as source_doc:
-        source_page = source_doc[0]
-        pixmap = source_page.get_pixmap(dpi=200, alpha=False)
-        raster_pdf = pymupdf.open()
-        raster_page = raster_pdf.new_page(
-            width=source_page.rect.width, height=source_page.rect.height,
-        )
-        raster_page.insert_image(raster_page.rect, stream=pixmap.tobytes("png"))
-        raster_path = tmp_path / "cra-t1-page-as-image.pdf"
-        raster_pdf.save(raster_path)
-        raster_pdf.close()
+    source_document = pdfium.PdfDocument(source)
+    source_page = source_document[0]
+    width, height = source_page.get_size()
+    bitmap = source_page.render(scale=200 / 72)
+    image = bitmap.to_pil()
+    raster_path = tmp_path / "cra-t1-page-as-image.pdf"
+    raster_canvas = Canvas(str(raster_path), pagesize=(width, height))
+    raster_canvas.drawImage(ImageReader(image), 0, 0, width=width, height=height)
+    raster_canvas.showPage()
+    raster_canvas.save()
+    image.close()
+    bitmap.close()
+    source_page.close()
+    source_document.close()
 
     database = tmp_path / "cra-t1-ocr.sqlite"
     result = ingest_unclassified_pdf(
