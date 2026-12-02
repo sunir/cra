@@ -1,0 +1,19 @@
+{
+  "category": "P6",
+  "experiment": "Replace PyMuPDF raster checks in the bilingual BC 5010-R runtime tests with the PDFium raster adapter",
+  "results": {
+    "PyMuPDF_importing_test_modules_before": 11,
+    "PyMuPDF_importing_test_modules_after": 10,
+    "PyMuPDF_usages_removed_from_module": 6,
+    "edition_languages_checked": ["en", "fr"],
+    "writable_fields_per_language": 253,
+    "writable_field_regions_with_pixel_changes": 253,
+    "module_tests": "4 passed",
+    "annotation_rendering_required": true
+  },
+  "tradeoffs_and_limits": [
+    "PDFium include_annotations=true is needed to render the interactive field appearances; default raster output omits them.",
+    "The check preserves the prior per-widget pixel-change criterion but does not claim pixel-for-pixel equality between renderers.",
+    "PyMuPDF remains in the optional test extra and 10 test modules still import it."
+  ]
+}

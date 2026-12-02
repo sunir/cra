@@ -7,16 +7,28 @@ from pathlib import Path
 import subprocess
 import sys
 
-import pymupdf
 import pytest
 
 from cra_forms.catalog import describe_form
 from cra_forms.ingest import _validate_declared_capability_scope, ingest_pdf
+from cra_forms.pdf_raster import RasterPage, render_pdf_raster
 from cra_forms.runtime import fill_form, read_form
 
 
 ROOT = Path(__file__).parents[1]
 EDITION = "5010-R-2025-BC"
+
+
+def _widget_pixels(raster: RasterPage, widget: dict, scale: float) -> bytes:
+    x0 = max(0, round(widget["canonical_x0"] * scale))
+    y0 = max(0, round(widget["canonical_y0"] * scale))
+    x1 = min(raster.pixel_width, round(widget["canonical_x1"] * scale))
+    y1 = min(raster.pixel_height, round(widget["canonical_y1"] * scale))
+    stride = raster.pixel_width
+    return b"".join(
+        raster.grayscale[y * stride + x0:y * stride + x1]
+        for y in range(y0, y1)
+    )
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -61,27 +73,16 @@ def test_bc_5010r_line_10100_reads_fills_and_renders_with_scoped_capability(
     assert populated["fields"][0]["value_status"] == "present"
 
     widget = field["widgets"][0]
-    scale = 2
-    with pymupdf.open(blank_pdf) as source, pymupdf.open(output) as result:
-        blank_page = source[widget["page_index"]].get_pixmap(
-            matrix=pymupdf.Matrix(scale, scale), annots=True, alpha=False,
-        )
-        filled_page = result[widget["page_index"]].get_pixmap(
-            matrix=pymupdf.Matrix(scale, scale), annots=True, alpha=False,
-        )
-
-    def widget_pixels(pixmap):
-        x0 = max(0, round(widget["canonical_x0"] * scale) - pixmap.x)
-        y0 = max(0, round(widget["canonical_y0"] * scale) - pixmap.y)
-        x1 = min(pixmap.width, round(widget["canonical_x1"] * scale) - pixmap.x)
-        y1 = min(pixmap.height, round(widget["canonical_y1"] * scale) - pixmap.y)
-        stride = pixmap.width * pixmap.n
-        return b"".join(
-            pixmap.samples[y * stride + x0 * pixmap.n:y * stride + x1 * pixmap.n]
-            for y in range(y0, y1)
-        )
-
-    assert widget_pixels(blank_page) != widget_pixels(filled_page)
+    scale = 2.0
+    blank_page = render_pdf_raster(
+        blank_pdf.read_bytes(), widget["page_index"], scale=scale,
+        include_annotations=True,
+    )
+    filled_page = render_pdf_raster(
+        output.read_bytes(), widget["page_index"], scale=scale,
+        include_annotations=True,
+    )
+    assert _widget_pixels(blank_page, widget, scale) != _widget_pixels(filled_page, widget, scale)
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -246,28 +247,30 @@ def test_bc_5010r_all_mapped_writable_fields_roundtrip_and_render(tmp_path, lang
             alternate_output, database, "5010-R", EDITION, language, [field["field_id"]],
         )["fields"][0]["value"] == alternate_value
 
-    scale = 2
-    matrix = pymupdf.Matrix(scale, scale)
-    with pymupdf.open(blank_pdf) as source, pymupdf.open(output) as result:
-        blank_pages = [page.get_pixmap(matrix=matrix, annots=True, alpha=False) for page in source]
-        filled_pages = [page.get_pixmap(matrix=matrix, annots=True, alpha=False) for page in result]
-
-    def widget_pixels(pixmap, widget):
-        x0 = max(0, round(widget["canonical_x0"] * scale) - pixmap.x)
-        y0 = max(0, round(widget["canonical_y0"] * scale) - pixmap.y)
-        x1 = min(pixmap.width, round(widget["canonical_x1"] * scale) - pixmap.x)
-        y1 = min(pixmap.height, round(widget["canonical_y1"] * scale) - pixmap.y)
-        stride = pixmap.width * pixmap.n
-        return b"".join(
-            pixmap.samples[y * stride + x0 * pixmap.n:y * stride + x1 * pixmap.n]
-            for y in range(y0, y1)
+    scale = 2.0
+    page_indices = sorted({
+        widget["page_index"] for field in writable for widget in field["widgets"]
+    })
+    blank_bytes = blank_pdf.read_bytes()
+    output_bytes = output.read_bytes()
+    blank_pages = {
+        page_index: render_pdf_raster(
+            blank_bytes, page_index, scale=scale, include_annotations=True,
         )
+        for page_index in page_indices
+    }
+    filled_pages = {
+        page_index: render_pdf_raster(
+            output_bytes, page_index, scale=scale, include_annotations=True,
+        )
+        for page_index in page_indices
+    }
 
     unchanged = []
     for field in writable:
         if not any(
-            widget_pixels(blank_pages[widget["page_index"]], widget)
-            != widget_pixels(filled_pages[widget["page_index"]], widget)
+            _widget_pixels(blank_pages[widget["page_index"]], widget, scale)
+            != _widget_pixels(filled_pages[widget["page_index"]], widget, scale)
             for widget in field["widgets"]
         ):
             unchanged.append(field["field_id"])
