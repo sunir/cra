@@ -26,11 +26,14 @@ PDFium exposed no line-indexed glyphs or classified line/rectangle vectors.
 See [the ingest backend comparison](evidence/ingest-backend-comparison.json).
 
 PyMuPDF remains an AGPL-3.0-or-commercial test dependency. The current test
-tree has 340 PyMuPDF/fitz references across 9 Python modules, so the full
-development/test environment is not yet clear. Three fixture migrations to
-ReportLab or pypdf plus `PageGeometry` have passed focused checks. The
-remaining tests need equivalent coverage before removing the extra. See
-[the XFA widget geometry comparison](evidence/xfa-widget-pagegeometry-test.json).
+tree has 323 PyMuPDF/fitz text references across 8 Python modules (including
+legacy coordinate-space labels), with executable imports in 5 modules, so the full
+development/test environment is not yet clear. Four fixture/test migrations
+to ReportLab or pypdf plus `PageGeometry` have passed focused checks. The
+harvest module run reported 68 passed and one unrelated inventory-count
+failure. The remaining tests need equivalent coverage before removing the
+extra. See [the XFA widget geometry comparison](evidence/xfa-widget-pagegeometry-test.json)
+and [the harvest fixture migration](evidence/harvest-reportlab-fixture-migration.json).
 PyMuPDF's licensing terms are described in its
 [licensing statement](https://pymupdf.io/licensing) and
 [PyPI release metadata](https://pypi.org/project/PyMuPDF/1.28.2/).
