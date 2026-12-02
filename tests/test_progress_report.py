@@ -2,7 +2,8 @@ import json
 import sqlite3
 from pathlib import Path
 
-import pymupdf
+from jsonschema import Draft202012Validator
+from reportlab.pdfgen import canvas
 
 from cra_forms.generic_intake import ingest_unclassified_pdf
 from cra_forms.ingest import ingest_pdf
@@ -50,18 +51,14 @@ def test_raw_generic_intake_is_reported_separately_from_semantic_catalog(tmp_pat
     database = tmp_path / "raw-intake.sqlite"
     for language, label in (("en", "First name"), ("fr", "Prénom")):
         pdf = tmp_path / f"t183-{language}.pdf"
-        document = pymupdf.open()
-        page = document.new_page(width=612, height=792)
-        page.insert_text((48, 48), "T183 Information Return")
-        page.insert_text((48, 100), label)
-        widget = pymupdf.Widget()
-        widget.field_name = "taxpayer.first_name"
-        widget.field_type = pymupdf.PDF_WIDGET_TYPE_TEXT
-        widget.field_label = label
-        widget.rect = pymupdf.Rect(48, 110, 240, 132)
-        page.add_widget(widget)
-        document.save(pdf)
-        document.close()
+        document = canvas.Canvas(str(pdf), pagesize=(612, 792))
+        document.drawString(48, 744, "T183 Information Return")
+        document.drawString(48, 692, label)
+        document.acroForm.textfield(
+            name="taxpayer.first_name", tooltip=label,
+            x=48, y=660, width=192, height=22, value="",
+        )
+        document.save()
         ingest_unclassified_pdf(
             pdf, database, source_form_id="T183", source_language=language,
         )
