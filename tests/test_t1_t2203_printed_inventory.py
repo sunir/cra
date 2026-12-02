@@ -3387,20 +3387,21 @@ def test_t2203_nt428mj_page98_caregiver_disability_roundtrip(tmp_path, language,
         transfer = by_rule[{"58400": "caregiver-transfer", "58440": "disability-self-transfer",
                             "58480": "disability-dependant-transfer"}[line]]
         assert f"T2203:{manifest['edition']}:line_column:{line}.11:0:decimal" in transfer["output_field_ids"]
-    with pymupdf.open(pdf) as document:
-        page = document[97]
-        source = " ".join(page.get_text("text").split())
-        assert all(rule["rule_text"] in source for rule in rules)
-        assert all(("feuille de travail" in field["description"].casefold()) if language == "fr"
-                   else ("worksheet" in field["description"].casefold()) for field in fields)
-        operators = [word for word in page.get_text("words") if word[4] in {"–", "-", "=", "+", "×"}]
-        for field in fields:
-            x0, y0, x1, y1 = field["bbox"]
-            assert x0 < x1 and y0 < y1
-            assert not any(x0 < (word[0] + word[2]) / 2 < x1
-                           and y0 < (word[1] + word[3]) / 2 < y1 for word in operators)
-        assert ("Line 58480 – Disability amount transferred from a dependant" if language == "en"
-                else "Ligne 58480 – Montant pour personnes handicapées transféré d'une personne à charge") in source
+    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(97,))[0]
+    source = " ".join(page.text.split())
+    assert all(rule["rule_text"] in source for rule in rules)
+    assert all(("feuille de travail" in field["description"].casefold()) if language == "fr"
+               else ("worksheet" in field["description"].casefold()) for field in fields)
+    operators = [word for word in page.of_kind("word")
+                 if word.text in {"–", "-", "=", "+", "×"}]
+    for field in fields:
+        x0, y0, x1, y1 = field["bbox"]
+        assert x0 < x1 and y0 < y1
+        assert not any(x0 < (word.bbox.left + word.bbox.right) / 2 < x1
+                       and y0 < (word.bbox.top + word.bbox.bottom) / 2 < y1
+                       for word in operators)
+    assert ("Line 58480 – Disability amount transferred from a dependant" if language == "en"
+            else "Ligne 58480 – Montant pour personnes handicapées transféré d'une personne à charge") in source
 
     database = tmp_path / f"t2203-nt428mj-page98-{language}.sqlite"
     ingest_pdf(pdf, manifest, database)

@@ -651,3 +651,7 @@ and arithmetic-symbol-in-cell assertions pass in both languages (2/2). See the
 The adjacent PES11MJ page 26 test also now uses PDFium-backed `PageGeometry`;
 its 13 exact rule phrases and operator-box checks passed in both languages
 (2/2). See [PES11MJ migration evidence](evidence/test-t2203-pes11mj-pdfium-pagegeometry.json).
+The NT428MJ page 98 roundtrip likewise migrated successfully in both languages,
+preserving all 30 rule phrases and operator-box checks. The adjacent page 99
+probe failed the exact phrase check in both languages and was reverted; no
+assertion was relaxed. See [NT428MJ backend comparison](evidence/test-t2203-nt428mj-pdfium-pagegeometry.json).

@@ -1,0 +1,17 @@
+{
+  "experiment": "[P6] Probe PDFium-backed PageGeometry for NT428MJ pages 98 and 99",
+  "hypothesis": "PDFium-backed PageGeometry preserves exact bilingual rule text and operator bbox checks across adjacent NT428MJ pages.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'nt428mj_page98_caregiver_disability_roundtrip or nt428mj_page99_medical_dividend_political_roundtrip'",
+    "passed": 2,
+    "failed": 2,
+    "passed_test": "nt428mj_page98_caregiver_disability_roundtrip (English and French)",
+    "failed_test": "nt428mj_page99_medical_dividend_political_roundtrip (English and French); full rule_text presence check failed",
+    "deselected": 325,
+    "assertions_on_page98": "All 30 full rule phrases, printed heading, and operator word bbox exclusions passed; end-to-end read/fill/readback also passed.",
+    "page99_migration_kept": false,
+    "PyMuPDF_references_removed_on_page98": 5
+  },
+  "assessment": "PDFium-backed PageGeometry is adequate for the page 98 source assertions with no check weakened. Page 99 preserves a different overlapping text order, so its original PyMuPDF assertions were restored. The full roundtrip test retained for page 98 shows an engine choice can be localized to assertions that need a particular text ordering.",
+  "date": "2026-12-02"
+}
