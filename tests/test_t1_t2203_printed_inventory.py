@@ -3313,8 +3313,7 @@ def test_t2203_nt428mj_page97_age_dependant_roundtrip(tmp_path, language, suffix
     rules = extract_t2203_nt428mj_page97_rules(
         manifest["edition"], language, fields, [*fields, *targets],
     )
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[96].get_text("text").split())
+    source = _source_page_text(pdf.read_bytes(), 96)
     assert len(fields) == 21 and len(rules) == 27
     assert all(field["page_index"] == 96 and field["value_type"] == "decimal" and
                field["coordinate_space"] == "page_top_left_points" and

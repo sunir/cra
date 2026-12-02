@@ -1,0 +1,15 @@
+{
+  "experiment": "[P6] Migrate NT428MJ page 97 age/dependant source text check to PageGeometry",
+  "hypothesis": "PDFium-backed PageGeometry retains the bilingual fixed-constant evidence and field/rule roundtrip behavior for the Northwest Territories age and dependant worksheet.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'nt428mj_page97_age_dependant_roundtrip'",
+    "passed": 2,
+    "failed": 0,
+    "deselected": 327,
+    "languages": ["en", "fr"],
+    "PyMuPDF_document_opens_removed": 1,
+    "assertions_preserved": ["localized threshold constant", "field identities and transfer destinations", "database ingest, fill, and readback"]
+  },
+  "assessment": "Both bilingual cases pass after replacing the source-page PyMuPDF read with PageGeometry. No assertion was weakened.",
+  "date": "2026-12-02"
+}
