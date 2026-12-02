@@ -6021,9 +6021,12 @@ def extract_t2203_on428_line23_destination_candidate(
 
 def extract_t2203_on428_page47_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Map ON428MJ's page-47 amount cells for the Ontario surtax calculation."""
-    return _extract_t2203_on428_page47_pdfplumber(pdf_bytes, edition_id, language)
+    return _extract_t2203_on428_page47_pdfplumber(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 
 def extract_t2203_on428_page47_rules(

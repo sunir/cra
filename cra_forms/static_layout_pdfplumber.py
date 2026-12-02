@@ -2018,105 +2018,94 @@ def _extract_t2203_on428_line23_destination_pdfplumber(
 
 def _extract_t2203_on428_page47_pdfplumber(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Map ON428MJ page 47's amount cells for the Ontario surtax calculation."""
     if language not in {"en", "fr"}:
         raise ValueError("T2203 ON428MJ page-47 extraction requires an official language")
-    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
-        if len(document.pages) <= 46:
-            raise ValueError("T2203 ON428MJ page 47 is missing")
-        page = document.pages[46]
-        words = page.extract_words(x_tolerance=1.5, y_tolerance=3)
-        heading = "Ontario surtax:" if language == "en" else "Surtaxe de l'Ontario :"
-        if not _localized_label_tokens_present([heading], " ".join(word["text"] for word in words)):
-            raise ValueError("T2203 ON428MJ page-47 localized section heading does not match")
-        horizontals: list[tuple[float, float, float]] = []
-        verticals: list[tuple[float, float, float]] = []
-
-        def add_segment(ax: float, ay: float, bx: float, by: float) -> None:
-            if abs(ay - by) < .1:
-                horizontals.append((float(ay), *sorted((float(ax), float(bx)))))
-            elif abs(ax - bx) < .1:
-                verticals.append((float(ax), *sorted((float(ay), float(by)))))
-
-        for line in page.lines:
-            add_segment(line["x0"], line["top"], line["x1"], line["bottom"])
-        for rect in page.rects:
-            x0, top, x1, bottom = (rect[key] for key in ("x0", "top", "x1", "bottom"))
-            add_segment(x0, top, x1, top); add_segment(x1, top, x1, bottom)
-            add_segment(x1, bottom, x0, bottom); add_segment(x0, bottom, x0, top)
-        for curve in page.curves:
-            points = [(float(x), float(y)) for x, y in curve.get("pts", [])]
-            for (ax, ay), (bx, by) in zip(points, points[1:]):
-                add_segment(ax, ay, bx, by)
-        specs = [
-            ("30",488.8,570.5,552.,33.,45.,576.,36.,False),("31",380.8,462.5,444.,63.,75.,468.,66.,False),
-            ("32",272.8,354.5,336.,81.,93.,360.,84.,False),("33",284.8,354.5,336.,93.,105.,360.,96.,False),
-            ("34",284.8,354.5,336.,105.,117.,360.,108.,False),("35",272.8,354.5,336.,123.,135.,360.,126.,False),
-            ("36",380.8,462.5,444.,141.,153.,468.,144.,True),("37",380.8,462.5,444.,153.,165.,468.,156.,True),
-            ("38",380.8,462.5,444.,201.,213.,468.,204.,False),("39",380.8,462.5,444.,213.,225.,468.,216.,False),
-            ("40",380.8,462.5,444.,225.,237.,468.,228.,True),("41",488.8,570.5,552.,243.,255.,576.,246.,True),
-            ("42",488.8,570.5,552.,255.,267.,576.,258.,True),("43",488.8,570.5,552.,267.,291.,576.,282.,True),
-            ("44",488.8,570.5,552.,291.,303.,576.,294.,True),("45",488.8,570.5,552.,303.,339.,576.,330.,True),
-            ("46",488.8,570.5,552.,339.,351.,576.,342.,True),
-        ]
-        english = {
-            "30":"Amount from line 29 of the previous page","31":"Amount from line 11 of the previous page",
-            "32":"Amount from line 11 of the previous page","33":"Amount from line 23 of the previous page",
-            "34":'Line 32 minus line 33 (if negative, enter "0")',"35":"Amount from line 25 of the previous page",
-            "36":"Enter whichever is less: amount from line 34 or line 35.","37":"Line 31 minus line 36",
-            "38":'(Line 37 – $5,710) × 20% (if negative, enter "0")',
-            "39":'(Line 37 – $7,307) × 36% (if negative, enter "0")',"40":"Line 38 plus line 39",
-            "41":"Line 40 × percentage from line 12","42":"Line 30 plus line 41",
-            "43":"Residents of Ontario only: Ontario dividend tax credit from line 23 of the previous page",
-            "44":'Line 42 minus line 43 (if negative, enter "0")',
-            "45":"Ontario additional tax for minimum tax purposes: If you entered an amount on line 11 of Part 5 of Form T691, use Worksheet ON428MJ to calculate your additional tax for minimum tax purposes.",
-            "46":"Line 44 plus line 45"}
-        french = {
-            "30":"Montant de la ligne 29 de la page précédente","31":"Montant de la ligne 11 de la page précédente",
-            "32":"Montant de la ligne 11 de la page précédente","33":"Montant de la ligne 23 de la page précédente",
-            "34":'Ligne 32 moins ligne 33 (si négatif, inscrivez « 0 »)',"35":"Montant de la ligne 25 de la page précédente",
-            "36":"Inscrivez le montant le moins élevé : ligne 34 ou ligne 35.","37":"Ligne 31 moins ligne 36",
-            "38":'(Ligne 37 – 5 710 $) × 20 % (si négatif, inscrivez « 0 »)',
-            "39":'(Ligne 37 – 7 307 $) × 36 % (si négatif, inscrivez « 0 »)',"40":"Ligne 38 plus ligne 39",
-            "41":"Ligne 40 × pourcentage de la ligne 12","42":"Ligne 30 plus ligne 41",
-            "43":"Résidents de l'Ontario seulement : Crédit d'impôt de l'Ontario pour dividendes selon la ligne 23 de la page précédente",
-            "44":'Ligne 42 moins ligne 43 (si négatif, inscrivez « 0 »)',
-            "45":"Impôt supplémentaire de l'Ontario relatif à l'impôt minimum : Si vous avez inscrit un montant à la ligne 11 de la partie 5 du formulaire T691, utilisez la feuille de travail ON428MJ pour calculer votre impôt supplémentaire relatif à l'impôt minimum.",
-            "46":"Ligne 44 plus ligne 45"}
-        descriptions = english if language == "en" else french
-        fields: list[dict[str, Any]] = []
-        for line, base_x0, x1, divider, base_top, base_bottom, marker_x, marker_y, operator_gutter in specs:
-            shift = 3. if language == "fr" and int(line) <= 37 else 0.
-            top, bottom, expected_marker_y = base_top + shift, base_bottom + shift, marker_y + shift
-            x0 = base_x0 + (12. if operator_gutter else 0.)
-            markers = [word for word in words if word["text"] == line and abs(word["x0"] - marker_x) < .8
-                       and abs(word["top"] - expected_marker_y) < .8]
-            covered = x0
-            for left, right in sorted((left, right) for y, left, right in horizontals
-                                      if abs(y - bottom) < .2 and right >= x0 - .7 and left <= x1 + .7):
-                if left > covered + .8:
-                    break
-                covered = max(covered, right)
-            if (len(markers) != 1 or covered < x1 - .7 or not any(
-                    abs(x - divider) < .2 and y0 - .2 <= top and y1 + 1.2 >= bottom
-                    for x, y0, y1 in verticals)):
-                raise ValueError(f"T2203 ON428MJ line {line} amount-cell geometry is missing")
-            marker = markers[0]
-            fields.append({
-                "field_id": f"T2203:{edition_id}:on428mj:page47:line:{line}:0:decimal",
-                "identifier_kind": "line", "printed_identifier": line,
-                "section_id": "ON428MJ-ontario-surtax", "occurrence": 0, "value_type": "decimal",
-                "description": f"ON428MJ line {line}: {descriptions[line]}", "page_index": 46,
-                "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
-                "label_bbox": [float(marker[key]) for key in ("x0", "top", "x1", "bottom")],
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": "t2203-on428mj-page47-surtax-v1",
-                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                "evidence": {"form_section": "ON428MJ Ontario surtax", "printed_line": line,
-                    "cell_rule_y": bottom, "cell_x": [x0, x1], "decimal_divider_x": divider,
-                    "operator_gutter_excluded": operator_gutter}})
-        return fields
+    pages = read_pdf_geometry(pdf_bytes, backend=backend, page_indices=(46,))
+    if not pages:
+        raise ValueError("T2203 ON428MJ page 47 is missing")
+    page = pages[0]
+    words = [
+        {"text": word.text or "", "x0": word.bbox.left, "top": word.bbox.top,
+         "x1": word.bbox.right, "bottom": word.bbox.bottom}
+        for row in page.word_rows(y_tolerance=3.0) for word in row
+    ]
+    heading = "Ontario surtax:" if language == "en" else "Surtaxe de l'Ontario :"
+    if not _localized_label_tokens_present([heading], " ".join(word["text"] for word in words)):
+        raise ValueError("T2203 ON428MJ page-47 localized section heading does not match")
+    raw_horizontals, raw_verticals = page.axis_aligned_segments()
+    horizontals = [(float(y), float(left), float(right)) for y, left, right in raw_horizontals]
+    verticals = [(float(x), float(top), float(bottom)) for x, top, bottom in raw_verticals]
+    specs = [
+        ("30",488.8,570.5,552.,33.,45.,576.,36.,False),("31",380.8,462.5,444.,63.,75.,468.,66.,False),
+        ("32",272.8,354.5,336.,81.,93.,360.,84.,False),("33",284.8,354.5,336.,93.,105.,360.,96.,False),
+        ("34",284.8,354.5,336.,105.,117.,360.,108.,False),("35",272.8,354.5,336.,123.,135.,360.,126.,False),
+        ("36",380.8,462.5,444.,141.,153.,468.,144.,True),("37",380.8,462.5,444.,153.,165.,468.,156.,True),
+        ("38",380.8,462.5,444.,201.,213.,468.,204.,False),("39",380.8,462.5,444.,213.,225.,468.,216.,False),
+        ("40",380.8,462.5,444.,225.,237.,468.,228.,True),("41",488.8,570.5,552.,243.,255.,576.,246.,True),
+        ("42",488.8,570.5,552.,255.,267.,576.,258.,True),("43",488.8,570.5,552.,267.,291.,576.,282.,True),
+        ("44",488.8,570.5,552.,291.,303.,576.,294.,True),("45",488.8,570.5,552.,303.,339.,576.,330.,True),
+        ("46",488.8,570.5,552.,339.,351.,576.,342.,True),
+    ]
+    english = {
+        "30":"Amount from line 29 of the previous page","31":"Amount from line 11 of the previous page",
+        "32":"Amount from line 11 of the previous page","33":"Amount from line 23 of the previous page",
+        "34":'Line 32 minus line 33 (if negative, enter "0")',"35":"Amount from line 25 of the previous page",
+        "36":"Enter whichever is less: amount from line 34 or line 35.","37":"Line 31 minus line 36",
+        "38":'(Line 37 – $5,710) × 20% (if negative, enter "0")',
+        "39":'(Line 37 – $7,307) × 36% (if negative, enter "0")',"40":"Line 38 plus line 39",
+        "41":"Line 40 × percentage from line 12","42":"Line 30 plus line 41",
+        "43":"Residents of Ontario only: Ontario dividend tax credit from line 23 of the previous page",
+        "44":'Line 42 minus line 43 (if negative, enter "0")',
+        "45":"Ontario additional tax for minimum tax purposes: If you entered an amount on line 11 of Part 5 of Form T691, use Worksheet ON428MJ to calculate your additional tax for minimum tax purposes.",
+        "46":"Line 44 plus line 45"}
+    french = {
+        "30":"Montant de la ligne 29 de la page précédente","31":"Montant de la ligne 11 de la page précédente",
+        "32":"Montant de la ligne 11 de la page précédente","33":"Montant de la ligne 23 de la page précédente",
+        "34":'Ligne 32 moins ligne 33 (si négatif, inscrivez « 0 »)',"35":"Montant de la ligne 25 de la page précédente",
+        "36":"Inscrivez le montant le moins élevé : ligne 34 ou ligne 35.","37":"Ligne 31 moins ligne 36",
+        "38":'(Ligne 37 – 5 710 $) × 20 % (si négatif, inscrivez « 0 »)',
+        "39":'(Ligne 37 – 7 307 $) × 36 % (si négatif, inscrivez « 0 »)',"40":"Ligne 38 plus ligne 39",
+        "41":"Ligne 40 × pourcentage de la ligne 12","42":"Ligne 30 plus ligne 41",
+        "43":"Résidents de l'Ontario seulement : Crédit d'impôt de l'Ontario pour dividendes selon la ligne 23 de la page précédente",
+        "44":'Ligne 42 moins ligne 43 (si négatif, inscrivez « 0 »)',
+        "45":"Impôt supplémentaire de l'Ontario relatif à l'impôt minimum : Si vous avez inscrit un montant à la ligne 11 de la partie 5 du formulaire T691, utilisez la feuille de travail ON428MJ pour calculer votre impôt supplémentaire relatif à l'impôt minimum.",
+        "46":"Ligne 44 plus ligne 45"}
+    descriptions = english if language == "en" else french
+    fields: list[dict[str, Any]] = []
+    for line, base_x0, x1, divider, base_top, base_bottom, marker_x, marker_y, operator_gutter in specs:
+        shift = 3. if language == "fr" and int(line) <= 37 else 0.
+        top, bottom, expected_marker_y = base_top + shift, base_bottom + shift, marker_y + shift
+        x0 = base_x0 + (12. if operator_gutter else 0.)
+        markers = [word for word in words if word["text"] == line and abs(word["x0"] - marker_x) < .8
+                   and abs(word["top"] - expected_marker_y) < .8]
+        covered = x0
+        for left, right in sorted((left, right) for y, left, right in horizontals
+                                  if abs(y - bottom) < .2 and right >= x0 - .7 and left <= x1 + .7):
+            if left > covered + .8:
+                break
+            covered = max(covered, right)
+        if (len(markers) != 1 or covered < x1 - .7 or not any(
+                abs(x - divider) < .2 and y0 - .2 <= top and y1 + 1.2 >= bottom
+                for x, y0, y1 in verticals)):
+            raise ValueError(f"T2203 ON428MJ line {line} amount-cell geometry is missing")
+        marker = markers[0]
+        fields.append({
+            "field_id": f"T2203:{edition_id}:on428mj:page47:line:{line}:0:decimal",
+            "identifier_kind": "line", "printed_identifier": line,
+            "section_id": "ON428MJ-ontario-surtax", "occurrence": 0, "value_type": "decimal",
+            "description": f"ON428MJ line {line}: {descriptions[line]}", "page_index": 46,
+            "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
+            "label_bbox": [float(marker[key]) for key in ("x0", "top", "x1", "bottom")],
+            "coordinate_space": page.coordinate_space,
+            "extraction_method": "t2203-on428mj-page47-surtax-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+            "evidence": {"form_section": "ON428MJ Ontario surtax", "printed_line": line,
+                "cell_rule_y": bottom, "cell_x": [x0, x1], "decimal_divider_x": divider,
+                "operator_gutter_excluded": operator_gutter}})
+    return fields
 
 
 def _extract_t2203_nb428_family_income_pdfplumber(

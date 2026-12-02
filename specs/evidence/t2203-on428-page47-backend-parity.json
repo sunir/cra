@@ -1,0 +1,22 @@
+{
+  "experiment": "T2203 ON428MJ page 47 intrinsic geometry backend parity",
+  "project": "P6",
+  "hypothesis": "All 17 Ontario surtax amount cells can use PageGeometry and PDFium while preserving the pdfplumber mappings and written-rule source references.",
+  "inputs": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "result": {
+    "languages_checked": 2,
+    "records_per_language": 17,
+    "identity_and_metadata_equal": true,
+    "cell_bbox_max_delta_points": 0.0,
+    "label_bbox_max_delta_points": 1.863027832031321,
+    "tests": [
+      "uv run pytest -q tests/test_pdf_backend_facade.py -k on428_page47_candidates",
+      "uv run pytest -q tests/test_t1_t2203_printed_inventory.py -k on428_page47_surtax_cells_geometry_rules_and_constants"
+    ],
+    "test_result": "1 parity test passed; 2 bilingual rules and constants cases passed"
+  },
+  "limitations": "This experiment covers the ON428MJ page 47 extractor. Forty-three direct pdfplumber.open calls remain in the specialized extractor module; project-wide compatibility is not complete."
+}
