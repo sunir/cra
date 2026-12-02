@@ -2189,9 +2189,12 @@ def extract_t2203_sks2mj_page68_rules(
 
 def extract_t2203_sks11mj_page69_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Map Saskatchewan tuition Schedule SK(S11)MJ on printed PDF page 69."""
-    return _extract_t2203_sks11mj_page69_pdfplumber(pdf_bytes, edition_id, language)
+    return _extract_t2203_sks11mj_page69_pdfplumber(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 def extract_t2203_sks11mj_page69_rules(
     edition_id: str, language: str, candidates: Sequence[Mapping[str, Any]],

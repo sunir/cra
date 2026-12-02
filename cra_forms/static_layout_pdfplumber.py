@@ -6912,6 +6912,7 @@ def _extract_t2203_sk428mj_page73_pdfplumber(
 
 def _extract_t2203_sks11mj_page69_pdfplumber(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Map Saskatchewan tuition SK(S11)MJ writable cells from PDF page 69."""
     if language not in {"en", "fr"}:
@@ -6951,76 +6952,61 @@ def _extract_t2203_sks11mj_page69_pdfplumber(
             ("4", 0, 389.75, 471.25, 453., 285., 297., 477., 288., True),
             ("5", 0, 489., 570., 552., 303., 327., 576., 318., False),
         ]
-    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
-        if len(doc.pages) <= 68:
-            raise ValueError("T2203 SK(S11)MJ page 69 is missing")
-        page = doc.pages[68]
-        words = page.extract_words(x_tolerance=1.5, y_tolerance=3)
-        text = " ".join(word["text"] for word in words)
-        required = [title, "53,463" if en else "53 463", "10.5%" if en else "10,5 %", "58560"]
-        if any(fragment.casefold() not in text.casefold() for fragment in required):
-            raise ValueError("T2203 SK(S11)MJ page-69 localized title, threshold, rate, or destination is missing")
-        if any(key != "2" and not _localized_label_tokens_present([value], text)
-               for key, value in labels.items()):
-            raise ValueError("T2203 SK(S11)MJ page-69 localized labels do not match")
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-
-        def add_segment(x0: float, y0: float, x1: float, y1: float) -> None:
-            if abs(y0 - y1) < .1:
-                horizontal.append((float(y0), *sorted((float(x0), float(x1)))))
-            elif abs(x0 - x1) < .1:
-                vertical.append((float(x0), *sorted((float(y0), float(y1)))))
-
-        for line in page.lines:
-            add_segment(line["x0"], line["top"], line["x1"], line["bottom"])
-        for rect in page.rects:
-            x0, y0, x1, y1 = (float(rect[key]) for key in ("x0", "top", "x1", "bottom"))
-            for segment in ((x0, y0, x1, y0), (x1, y0, x1, y1),
-                            (x1, y1, x0, y1), (x0, y1, x0, y0)):
-                add_segment(*segment)
-        for curve in page.curves:
-            points = [(float(x), float(y)) for x, y in curve.get("pts", [])]
-            for (x0, y0), (x1, y1) in zip(points, points[1:]):
-                add_segment(x0, y0, x1, y1)
-        fields: list[dict[str, Any]] = []
-        for line, occurrence, left, right, divider, top, bottom, marker_x, marker_y, operator in specs:
-            x0 = left + (12. if operator else 0.)
-            anchors = [word for word in words if word["text"] == line
-                       and abs(word["x0"] - marker_x) < 1.
-                       and abs(word["top"] - marker_y) < 1.5]
-            covered = x0
-            for lo, hi in sorted((lo, hi) for y, lo, hi in horizontal
-                                 if abs(y - bottom) < .35 and hi >= x0 - .8 and lo <= right + .8):
-                if lo > covered + .8:
-                    break
-                covered = max(covered, hi)
-            has_divider = any(abs(x - divider) < .35 and y0 - .4 <= top and y1 + 1.3 >= bottom
-                              for x, y0, y1 in vertical)
-            if len(anchors) != 1 or covered < right - .8 or not has_divider:
-                raise ValueError(f"T2203 SK(S11)MJ line {line} occurrence {occurrence} geometry is missing")
-            key = "2source" if line == "2" and occurrence == 0 else line
-            fields.append({
-                "field_id": f"T2203:{edition_id}:sks11mj:page69:line:{line}:{occurrence}:decimal",
-                "identifier_kind": "line", "printed_identifier": line,
-                "section_id": "SK(S11)MJ-tuition", "occurrence": occurrence,
-                "value_type": "decimal", "description": f"SK(S11)MJ line {line}: {labels[key]}.",
-                "page_index": 68, "bbox": [x0 + .5, top + .5, right - .5, bottom - .5],
-                "label_bbox": [float(anchors[0][key]) for key in ("x0", "top", "x1", "bottom")],
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": "t2203-sks11mj-page69-v1",
-                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                "evidence": {"form_section": "Schedule SK(S11)MJ Saskatchewan tuition and education",
-                    "printed_line": line, "occurrence": occurrence, "localized_source_text": labels[key],
-                    "cell_x": [left, right], "cell_y": [top, bottom], "decimal_divider_x": divider,
-                    "operator_excluded": operator,
-                    "branch_role": "high_income_source_amount" if key == "2source" else None,
-                    "fixed_constants": {"2": ["$53,463 threshold", "10.5% divisor"] if en else
-                                        ["seuil de 53 463 $", "diviseur de 10,5 %"]}.get(line, [])},
-            })
-        if len(fields) != 6:
-            raise ValueError("T2203 SK(S11)MJ page 69 must yield six amount cells")
-        return fields
+    pages = read_pdf_geometry(pdf_bytes, backend=backend, page_indices=(68,))
+    if not pages:
+        raise ValueError("T2203 SK(S11)MJ page 69 is missing")
+    page = pages[0]
+    words = [
+        {"text": word.text or "", "x0": word.bbox.left, "top": word.bbox.top,
+         "x1": word.bbox.right, "bottom": word.bbox.bottom}
+        for row in page.word_rows(y_tolerance=3.0) for word in row
+    ]
+    text = " ".join(word["text"] for word in words)
+    required = [title, "53,463" if en else "53 463", "10.5%" if en else "10,5 %", "58560"]
+    if any(fragment.casefold() not in text.casefold() for fragment in required):
+        raise ValueError("T2203 SK(S11)MJ page-69 localized title, threshold, rate, or destination is missing")
+    if any(key != "2" and not _localized_label_tokens_present([value], text)
+           for key, value in labels.items()):
+        raise ValueError("T2203 SK(S11)MJ page-69 localized labels do not match")
+    horizontal, vertical = page.axis_aligned_segments()
+    fields: list[dict[str, Any]] = []
+    for line, occurrence, left, right, divider, top, bottom, marker_x, marker_y, operator in specs:
+        x0 = left + (12. if operator else 0.)
+        anchors = [word for word in words if word["text"] == line
+                   and abs(word["x0"] - marker_x) < 1.
+                   and abs(word["top"] - marker_y) < 1.5]
+        covered = x0
+        for lo, hi in sorted((lo, hi) for y, lo, hi in horizontal
+                             if abs(y - bottom) < .35 and hi >= x0 - .8 and lo <= right + .8):
+            if lo > covered + .8:
+                break
+            covered = max(covered, hi)
+        has_divider = any(abs(x - divider) < .35 and y0 - .4 <= top and y1 + 1.3 >= bottom
+                          for x, y0, y1 in vertical)
+        if len(anchors) != 1 or covered < right - .8 or not has_divider:
+            raise ValueError(f"T2203 SK(S11)MJ line {line} occurrence {occurrence} geometry is missing")
+        key = "2source" if line == "2" and occurrence == 0 else line
+        fields.append({
+            "field_id": f"T2203:{edition_id}:sks11mj:page69:line:{line}:{occurrence}:decimal",
+            "identifier_kind": "line", "printed_identifier": line,
+            "section_id": "SK(S11)MJ-tuition", "occurrence": occurrence,
+            "value_type": "decimal", "description": f"SK(S11)MJ line {line}: {labels[key]}.",
+            "page_index": 68, "bbox": [x0 + .5, top + .5, right - .5, bottom - .5],
+            "label_bbox": [float(anchors[0][key]) for key in ("x0", "top", "x1", "bottom")],
+            "coordinate_space": page.coordinate_space,
+            "extraction_method": "t2203-sks11mj-page69-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+            "evidence": {"form_section": "Schedule SK(S11)MJ Saskatchewan tuition and education",
+                "printed_line": line, "occurrence": occurrence, "localized_source_text": labels[key],
+                "cell_x": [left, right], "cell_y": [top, bottom], "decimal_divider_x": divider,
+                "operator_excluded": operator,
+                "branch_role": "high_income_source_amount" if key == "2source" else None,
+                "fixed_constants": {"2": ["$53,463 threshold", "10.5% divisor"] if en else
+                                    ["seuil de 53 463 $", "diviseur de 10,5 %"]}.get(line, [])},
+        })
+    if len(fields) != 6:
+        raise ValueError("T2203 SK(S11)MJ page 69 must yield six amount cells")
+    return fields
 
 
 def _extract_t2203_sk428mj_page66_dividend_pdfplumber(
