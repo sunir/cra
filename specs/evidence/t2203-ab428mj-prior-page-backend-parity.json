@@ -1,0 +1,22 @@
+{
+  "experiment": "T2203 AB428MJ prior-page intrinsic geometry backend parity",
+  "project": "P6",
+  "hypothesis": "The three Alberta carry-forward cells on printed page 74 can use PageGeometry and PDFium while preserving pdfplumber's field mappings and fill geometry.",
+  "inputs": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "result": {
+    "languages_checked": 2,
+    "records_per_language": 3,
+    "identity_and_metadata_equal": true,
+    "cell_bbox_max_delta_points": 0.0,
+    "label_bbox_max_delta_points": 1.8630095703124425,
+    "tests": [
+      "uv run pytest -q tests/test_pdf_backend_facade.py -k ab428mj_prior_page",
+      "uv run pytest -q tests/test_t1_t2203_printed_inventory.py -k ab428mj_page75_adjustments_roundtrip_bilingually"
+    ],
+    "test_result": "1 parity test passed; 2 bilingual fill/readback and visibility cases passed"
+  },
+  "limitations": "This experiment covers three Alberta carry-forward cells only. Forty-one direct pdfplumber.open calls remain in the specialized extractor module, and whole-project license compliance is incomplete."
+}

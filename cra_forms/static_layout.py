@@ -2832,9 +2832,12 @@ def extract_t2203_ab428mj_page74_rules(
 
 def extract_t2203_ab428mj_prior_page_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Map the three Alberta carry-forward cells consumed by page 75."""
-    return _extract_t2203_ab428mj_prior_page_pdfplumber(pdf_bytes, edition_id, language)
+    return _extract_t2203_ab428mj_prior_page_pdfplumber(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 def extract_t2203_ab428mj_page75_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
