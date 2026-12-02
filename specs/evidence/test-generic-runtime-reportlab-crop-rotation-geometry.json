@@ -1,0 +1,21 @@
+{
+  "experiment": "[P6] Replace the generic-runtime crop/rotation PyMuPDF widget fixture",
+  "hypothesis": "A ReportLab AcroForm widget at the equivalent PDF user-space rectangle preserves the crop-relative rotated display-bbox result calculated and checked with pypdf.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_generic_runtime.py -q -k rotated_generic_acroform_exposes_crop_relative_display_geometry",
+    "passed": 1,
+    "failed": 0,
+    "deselected": 131,
+    "fixture_writer": "ReportLab",
+    "pdf_user_rectangle_points": [100, 652, 220, 672],
+    "transform": "pypdf crop box [20, 30, 580, 750] and 90 degree rotation",
+    "coverage": [
+      "raw widget rectangle is preserved",
+      "crop-relative top-left rotated display bbox matches the coordinate transform",
+      "backend-independent generic intake geometry remains unchanged"
+    ]
+  },
+  "limitation": "The widget appearance is not visually raster-compared in this geometry test.",
+  "assessment": "The geometry assertions pass with ReportLab fixture creation and pypdf transformation.",
+  "date": "2026-12-02"
+}

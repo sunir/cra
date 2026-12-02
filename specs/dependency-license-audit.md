@@ -576,3 +576,8 @@ embedded by ReportLab. Its state-transition test passed 1/1. This supersedes
 the earlier statement that the image-only replay fixture remained on
 PyMuPDF. See [image-only OCR fixture migration
 evidence](evidence/test-generic-intake-reportlab-image-only-ocr-fixture.json).
+
+The generic-runtime rotated/cropped AcroForm test now creates its widget with
+ReportLab while retaining pypdf crop/rotation transforms. The raw widget and
+canonical display geometry assertions passed 1/1. See [crop/rotation geometry
+migration evidence](evidence/test-generic-runtime-reportlab-crop-rotation-geometry.json).

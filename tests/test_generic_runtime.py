@@ -15,6 +15,7 @@ import pytest
 from jsonschema import Draft202012Validator
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import ArrayObject, DictionaryObject, NameObject, NumberObject, TextStringObject
+from reportlab.pdfgen.canvas import Canvas
 
 from cra_forms.catalog import describe_form
 from cra_forms import generic_intake as generic_intake_module
@@ -176,15 +177,13 @@ def test_read_intake_cli_rejects_schema_invalid_runtime_result(tmp_path, monkeyp
 
 def test_rotated_generic_acroform_exposes_crop_relative_display_geometry(tmp_path):
     source = tmp_path / "rotated-source.pdf"
-    doc = pymupdf.open()
-    page = doc.new_page(width=612, height=792)
-    widget = pymupdf.Widget()
-    widget.field_name = "account_number"
-    widget.field_type = pymupdf.PDF_WIDGET_TYPE_TEXT
-    widget.rect = pymupdf.Rect(100, 120, 220, 140)
-    page.add_widget(widget)
-    doc.save(source)
-    doc.close()
+    canvas = Canvas(str(source), pagesize=(612, 792))
+    canvas.acroForm.textfield(
+        name="account_number", tooltip="Account number",
+        x=100, y=652, width=120, height=20,
+    )
+    canvas.showPage()
+    canvas.save()
 
     reader = PdfReader(source)
     reader.pages[0].cropbox.lower_left = (20, 30)
