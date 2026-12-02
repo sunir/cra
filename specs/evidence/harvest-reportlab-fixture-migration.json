@@ -1,0 +1,15 @@
+{
+  "experiment": "P6",
+  "hypothesis": "ReportLab can replace PyMuPDF for the synthetic PDFs used by harvest-index tests without changing harvest results or PDF byte-identity behavior.",
+  "result": "Fixture migration passed its focused behavior checks. The full module reported 68 passed and 1 failed; the failure is an unrelated index inventory assertion because the dirty worktree inventory has 1265 entries while the test expects 1267.",
+  "verification": {
+    "command": ".venv/bin/python -m pytest -q tests/test_harvest_index.py",
+    "passed": 68,
+    "failed": 1,
+    "duration_seconds": 403.30,
+    "failure": "tests/test_harvest_index.py::test_page_form_id_candidates_cover_the_pinned_bilingual_cra_index_exactly"
+  },
+  "replacement": "Deterministic ReportLab fixtures (invariant=1), with pypdf used for text extraction.",
+  "coverage": "Synthetic text, vector rectangles, and AcroForm fields; identical-content PDF hash equality; distinct-content PDF hash inequality.",
+  "quality_tradeoff": "None observed in the 68 passing module cases. The remaining module failure does not exercise PDF generation and requires reconciling the modified form-index inventory with its expected count."
+}
