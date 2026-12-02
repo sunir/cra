@@ -1968,8 +1968,7 @@ def test_t2203_on428mj_worksheet_page52_cells_rules_and_fill_readback(tmp_path, 
     destination = extract_t2203_central_58185_candidate(
         pdf.read_bytes(), manifest["edition"], language,
     )
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[51].get_text("text").split())
+    source = _source_page_text(pdf.read_bytes(), 51)
     assert len(fields) == 21
     assert len(destination) == 1 and destination[0]["field_id"].endswith("line_column:58185.8:0:decimal")
     assert all(field["page_index"] == 51 and field["value_type"] == "decimal"
@@ -2040,8 +2039,7 @@ def test_t2203_on428mj_disability_self_page53_cells_rules_and_fill_readback(
     rules = extract_t2203_nl428_disability_self_rules(
         manifest["edition"], language, fields, jurisdiction="ON", related_candidates=related,
     )
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[52].get_text("text").split())
+    source = _source_page_text(pdf.read_bytes(), 52)
     assert len(fields) == 4
     assert {field["printed_identifier"] for field in fields} == {"3", "5", "6", "7"}
     assert all(field["page_index"] == 52 and field["value_type"] == "decimal"
@@ -2086,8 +2084,7 @@ def test_t2203_on428mj_medical_page54_cells_rules_and_fill_readback(tmp_path, la
     rules = extract_t2203_nl428_medical_rules(
         manifest["edition"], language, fields, related, jurisdiction="ON",
     )
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[53].get_text("text").split())
+    source = _source_page_text(pdf.read_bytes(), 53)
     assert len(fields) == 10 and len(rules) == 12
     assert {(field["printed_identifier"], field["occurrence"]) for field in fields} == (
         {(step, dependant) for step in ("1", "2", "3") for dependant in range(3)} | {("4", 0)}
@@ -2136,9 +2133,8 @@ def test_t2203_on428mj_dividend_page54_cells_rules_and_fill_readback(tmp_path, l
     rules = extract_t2203_nl428_dividend_rules(
         manifest["edition"], language, fields, [*fields, *destination], jurisdiction="ON",
     )
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[53].get_text("text").split())
-        target_source = " ".join(document[45].get_text("text").split())
+    source = _source_page_text(pdf.read_bytes(), 53)
+    target_source = _source_page_text(pdf.read_bytes(), 45)
     assert len(fields) == 6 and len(destination) == 1 and len(rules) == 7
     assert {field["printed_identifier"] for field in fields} == {"A", "B", "C", "1", "2", "3"}
     assert all(field["page_index"] == 53 and field["value_type"] == "decimal"
@@ -2186,8 +2182,7 @@ def test_t2203_on428mj_minimum_tax_page54_cells_rules_and_fill_readback(
     rules = extract_t2203_on428mj_minimum_tax_rules(
         manifest["edition"], language, fields, related,
     )
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[53].get_text("text").split())
+    source = _source_page_text(pdf.read_bytes(), 53)
     assert len(fields) == 18 and len(rules) == 21
     assert {field["evidence"]["worksheet_role"] for field in fields} == {
         "t691_amount", "step1_result", "step2_percent", "step3_result", "step4_amount",
@@ -2250,8 +2245,7 @@ def test_t2203_on428mj_health_premium_page55_cells_rules_and_fill_readback(
     rules = extract_t2203_on428mj_health_premium_rules(
         manifest["edition"], language, fields, related,
     )
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[54].get_text("text").split())
+    source = _source_page_text(pdf.read_bytes(), 54)
     assert len(fields) == 20 and len(rules) == 32
     assert sum(field["identifier_kind"] == "worksheet_step" for field in fields) == 1
     assert sum(field["identifier_kind"] == "worksheet_cell" for field in fields) == 19
@@ -2309,8 +2303,7 @@ def test_t2203_mb428mj_tax_table_page56_cells_rules_and_fill_readback(
     data = pdf.read_bytes()
     fields = extract_t2203_mb428mj_tax_table_candidates(data, manifest["edition"], language)
     rules = extract_t2203_mb428mj_tax_table_rules(manifest["edition"], language, fields)
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[55].get_text("text").split())
+    source = _source_page_text(pdf.read_bytes(), 55)
     assert len(fields) == 14 and len(rules) == 17
     assert [(field["printed_identifier"], field["occurrence"]) for field in fields] == [
         ("1", 0), *( (step, bracket) for step in ("2", "4", "6", "8")

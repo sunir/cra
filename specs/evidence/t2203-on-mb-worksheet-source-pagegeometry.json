@@ -1,0 +1,16 @@
+{
+  "experiment": "[P6] Replace Ontario and Manitoba T2203 worksheet source text reads with PageGeometry",
+  "hypothesis": "PDFium-backed PageGeometry preserves bilingual source-text validation for the remaining Ontario worksheets and Manitoba tax table while retaining the existing fill/readback checks.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'on428mj_worksheet_page52_cells_rules_and_fill_readback or on428mj_disability_self_page53_cells_rules_and_fill_readback or on428mj_medical_page54_cells_rules_and_fill_readback or on428mj_dividend_page54_cells_rules_and_fill_readback or on428mj_minimum_tax_page54_cells_rules_and_fill_readback or on428mj_health_premium_page55_cells_rules_and_fill_readback or mb428mj_tax_table_page56_cells_rules_and_fill_readback'",
+    "passed": 14,
+    "failed": 0,
+    "deselected": 315,
+    "languages": ["en", "fr"],
+    "test_families": ["Ontario worksheet page 52", "Ontario disability self", "Ontario medical", "Ontario dividend", "Ontario minimum tax", "Ontario health premium", "Manitoba tax table"],
+    "PyMuPDF_document_opens_removed": 7,
+    "assertions_preserved": ["localized source phrase and anchor checks", "rule text, condition, and fixed constant checks", "existing bilingual field and fill/readback checks"]
+  },
+  "assessment": "All fourteen bilingual end-to-end cases passed using PageGeometry for source-page text. Existing rule evidence, field mapping, and static form fill/readback assertions remain active.",
+  "date": "2026-12-02"
+}
