@@ -1,0 +1,16 @@
+{
+  "experiment": "[P6] Migrate Nunavut spouse and tuition schedule source text to PageGeometry",
+  "hypothesis": "PDFium-backed PageGeometry preserves exact bilingual source text and roundtrip behavior for Nunavut spouse-transfer and tuition schedules.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'nus2mj_page101_spouse_transfer_roundtrip or nus11mj_page102_tuition_schedule_roundtrip or nus11mj_page103_transfer_schedule_roundtrip'",
+    "passed": 6,
+    "failed": 0,
+    "deselected": 323,
+    "languages": ["en", "fr"],
+    "test_families": ["NUS2MJ spouse transfer page 101", "NUS11MJ tuition page 102", "NUS11MJ transfer page 103"],
+    "PyMuPDF_document_opens_removed": 3,
+    "assertions_preserved": ["localized rule phrase checks", "fixed constants and transfer semantics", "bilingual ingest, fill, and readback"]
+  },
+  "assessment": "All six bilingual cases passed after switching source-page reads to PageGeometry. No source evidence or roundtrip assertion was weakened.",
+  "date": "2026-12-02"
+}

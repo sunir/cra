@@ -3053,8 +3053,7 @@ def test_t2203_nus2mj_page101_spouse_transfer_roundtrip(tmp_path, language, suff
     fields = extract_t2203_nus2mj_page101_candidates(pdf.read_bytes(), manifest["edition"], language)
     target = {"field_id": f"T2203:{manifest['edition']}:line_column:58640.12:0:decimal", "page_index": 10}
     rules = extract_t2203_nus2mj_page101_rules(manifest["edition"], language, fields, [*fields, target])
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[100].get_text("text").split())
+    source = _source_page_text(pdf.read_bytes(), 100)
     assert len(fields) == 14 and len(rules) == 15
     assert {field["printed_identifier"] for field in fields} == {
         "1", "2", "3", "4", "5", "6", "7-source", "7", "8", "9", "10", "11", "12", "13",
@@ -3093,8 +3092,7 @@ def test_t2203_nus11mj_page102_tuition_schedule_roundtrip(tmp_path, language, su
     manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
     fields = extract_t2203_nus11mj_page102_candidates(pdf.read_bytes(), manifest["edition"], language)
     rules = extract_t2203_nus11mj_page102_rules(manifest["edition"], language, fields)
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[101].get_text("text").split())
+    source = _source_page_text(pdf.read_bytes(), 101)
     assert len(fields) == 14 and len(rules) == 11
     assert {field["printed_identifier"] for field in fields if field["printed_identifier"] is not None} == {
         "1", "2", "3", "4", "5", "6", "7", "8", "9", "10",
@@ -3137,8 +3135,7 @@ def test_t2203_nus11mj_page103_transfer_schedule_roundtrip(tmp_path, language, s
     fields = extract_t2203_nus11mj_page103_candidates(pdf.read_bytes(), manifest["edition"], language)
     all_candidates.extend(fields)
     rules = extract_t2203_nus11mj_page103_rules(manifest["edition"], language, all_candidates)
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[102].get_text("text").split())
+    source = _source_page_text(pdf.read_bytes(), 102)
     assert len(fields) == 12 and len(rules) == 11
     assert len([field for field in fields if field["printed_identifier"] is not None]) == 11
     assert sum(field["printed_identifier"] is None for field in fields) == 1
