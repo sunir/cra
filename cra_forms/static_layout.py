@@ -44,7 +44,7 @@ from .static_layout_pdfplumber import _extract_t2203_three_column_table_geometry
 from .static_layout_pdfplumber import _attach_t2203_territorial_optional_aliases_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_central_58600_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_western_special_rows_pdfplumber
-from .static_layout_pdfplumber import _extract_t2203_western_credit_block_pdfplumber
+from .static_layout_pdfplumber import _extract_t2203_western_credit_block_geometry
 from .static_layout_pdfplumber import _extract_t2203_lettered_credit_fields_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_credit_rate_bases_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_central_s11mj_subtotals_pdfplumber
@@ -12925,9 +12925,12 @@ def extract_t2203_credit_rate_bases(
 
 def extract_t2203_western_credit_block(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """Use PDFPlumber for western Part 3 calculation cells and rules."""
-    return _extract_t2203_western_credit_block_pdfplumber(pdf_bytes, edition_id, language)
+    """Extract western Part 3 calculation cells using intrinsic page geometry."""
+    return _extract_t2203_western_credit_block_geometry(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 def extract_t2203_western_table_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,

@@ -1,0 +1,28 @@
+{
+  "category": "P6",
+  "experiment": "Move the T2203 western credit block extractor from direct PDFPlumber page objects to PageGeometry",
+  "fixtures": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "results": {
+    "fields_per_language": 17,
+    "rules_per_language": 9,
+    "pdfium_field_id_parity": "exact",
+    "pdfium_rule_id_and_text_parity": "exact",
+    "pdfium_description_parity": "exact",
+    "pdfium_writable_bbox_max_drift_points": 0.0,
+    "pdfium_label_bbox_max_drift_points": 1.891,
+    "pdfium_rate_bbox_max_drift_points": 1.702,
+    "legacy_pdfplumber_writable_bbox_parity": "exact",
+    "legacy_pdfplumber_label_bbox_parity": "exact",
+    "legacy_pdfplumber_description_and_rules_parity": "exact",
+    "backend_parity_test": "1 passed",
+    "bilingual_ingest_fill_roundtrip": "2 passed",
+    "coordinate_space": "page_top_left_points"
+  },
+  "tradeoffs_and_limits": [
+    "PDFium label/rate text bounds differ slightly from PDFPlumber (under 1.9 points); numeric writable cell boxes are unchanged.",
+    "The rest of the specialized static layout module still has 33 direct PDFPlumber opens."
+  ]
+}

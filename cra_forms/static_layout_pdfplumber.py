@@ -929,240 +929,226 @@ def _extract_t2203_western_special_rows_pdfplumber(
     return candidates
 
 
-def _extract_t2203_western_credit_block_pdfplumber(
+def _extract_t2203_western_credit_block_geometry(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """Extract western Part 3 calculation cells and rules using PDFPlumber."""
+    """Extract western Part 3 cells from backend-neutral page geometry."""
     if language not in {"en", "fr"}:
         raise ValueError("T2203 western credit extraction requires an official language")
-    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
-        if len(document.pages) < 10:
-            raise ValueError("T2203 western Part 3 page is missing")
-        page = document.pages[9]
-        words = page.extract_words(x_tolerance=1.5, y_tolerance=3)
-        page_text = " ".join(word["text"] for word in words)
-        labels = {
-            "subtotal": ('Amount from "Subtotal" at the end of the previous page'
-                         if language == "en" else
-                         'Montant du « Total partiel » à la fin de la page précédente'),
-            "line13": ("AB: Amount from line 13 of Schedule 9" if language == "en"
-                       else "AB : Montant de la ligne 13 de l'annexe 9"),
-            "line14": ("SK and AB: Amount from line 14 of Schedule 9" if language == "en"
-                       else "SK et AB : Montant de la ligne 14 de l'annexe 9"),
-            "bc58969": ("BC: Amount from line 58969 of Worksheet BC428MJ" if language == "en"
-                        else "BC : Montant de la ligne 58969 de la feuille de travail BC428MJ"),
-            "bc58980": ("British Columbia farmers' food donation tax credit" if language == "en"
-                        else "Crédit d'impôt aux agriculteurs pour dons alimentaires de la Colombie-Britannique"),
-        }
-        if any(not _localized_label_tokens_present([label], page_text) for label in labels.values()):
-            raise ValueError("T2203 western calculation source text does not match the selected language")
-        label_rects = {
-            key: [[float(match[k]) for k in ("x0", "top", "x1", "bottom")]
-                  for match in page.search(label, regex=False, case=False, return_chars=False)]
-            for key, label in labels.items()
-        }
-        if any(not rects for rects in label_rects.values()):
-            raise ValueError("T2203 western calculation source label has no text bounds")
-        for key in ("subtotal", "line13", "line14", "bc58969"):
-            if len(label_rects[key]) != 1:
-                raise ValueError(f"T2203 western source label {key} is not unique")
-        label_rects["bc58980"] = [min(label_rects["bc58980"], key=lambda r: abs(r[1] - 155))]
+    pages = read_pdf_geometry(pdf_bytes, backend, page_indices=(9,))
+    if not pages:
+        raise ValueError("T2203 western Part 3 page is missing")
+    page = pages[0]
+    words = page.of_kind("word")
+    page_text = page.text
 
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-
-        def add_segment(x0: float, top: float, x1: float, bottom: float) -> None:
-            if abs(top - bottom) < .1:
-                horizontal.append((float(top), *sorted((float(x0), float(x1)))))
-            elif abs(x0 - x1) < .1:
-                vertical.append((float(x0), *sorted((float(top), float(bottom)))))
-
-        for line in page.lines:
-            add_segment(line["x0"], line["top"], line["x1"], line["bottom"])
-        for rect in page.rects:
-            x0, top, x1, bottom = (rect[key] for key in ("x0", "top", "x1", "bottom"))
-            add_segment(x0, top, x1, top); add_segment(x1, top, x1, bottom)
-            add_segment(x1, bottom, x0, bottom); add_segment(x0, bottom, x0, top)
-        for curve in page.curves:
-            points = [(float(x), float(y)) for x, y in curve.get("pts", [])]
-            for (x0, y0), (x1, y1) in zip(points, points[1:]):
-                add_segment(x0, y0, x1, y1)
-        word_tuples = [(float(w["x0"]), float(w["top"]), float(w["x1"]),
-                        float(w["bottom"]), w["text"]) for w in words]
-        jurisdictions = (
-            (4, "SK", "Saskatchewan", 326.75, 396.5, 378.0,
-             "10.5%" if language == "en" else "10,5 %", "14.5%" if language == "en" else "14,5 %"),
-            (5, "AB", "Alberta", 422.75, 492.5, 474.0,
-             "8%" if language == "en" else "8 %", "21%" if language == "en" else "21 %"),
-            (6, "BC", "British Columbia" if language == "en" else "Colombie-Britannique",
-             518.75, 588.5, 570.0, "5.06%" if language == "en" else "5,06 %", None),
+    def search(text: str, *, regex: bool = False) -> list[list[float]]:
+        pattern = text if regex else r"\s*".join(
+            re.escape(part) for part in re.split(r"\s+", text.strip())
         )
-        candidates: list[dict[str, Any]] = []
-        rules: list[dict[str, Any]] = []
+        return [
+            [match.left, match.top, match.right, match.bottom]
+            for match in page.find_word_pattern(pattern, flags=re.IGNORECASE, y_tolerance=3)
+        ]
 
-        def search(text: str) -> list[list[float]]:
-            return [[float(match[k]) for k in ("x0", "top", "x1", "bottom")]
-                    for match in page.search(text, regex=False, case=False, return_chars=False)]
+    labels = {
+        "subtotal": ('Amount from "Subtotal" at the end of the previous page'
+                     if language == "en" else
+                     'Montant du « Total partiel » à la fin de la page précédente'),
+        "line13": ("AB: Amount from line 13 of Schedule 9" if language == "en"
+                   else "AB : Montant de la ligne 13 de l'annexe 9"),
+        "line14": ("SK and AB: Amount from line 14 of Schedule 9" if language == "en"
+                   else "SK et AB : Montant de la ligne 14 de l'annexe 9"),
+        "bc58969": ("BC: Amount from line 58969 of Worksheet BC428MJ" if language == "en"
+                    else "BC : Montant de la ligne 58969 de la feuille de travail BC428MJ"),
+        "bc58980": ("British Columbia farmers' food donation tax credit" if language == "en"
+                    else "Crédit d'impôt aux agriculteurs pour dons alimentaires de la Colombie-Britannique"),
+    }
+    if any(not _localized_label_tokens_present([label], page_text) for label in labels.values()):
+        raise ValueError("T2203 western calculation source text does not match the selected language")
+    label_rects = {key: search(label) for key, label in labels.items()}
+    if any(not rects for rects in label_rects.values()):
+        raise ValueError("T2203 western calculation source label has no text bounds")
+    for key in ("subtotal", "line13", "line14", "bc58969"):
+        if len(label_rects[key]) != 1:
+            raise ValueError(f"T2203 western source label {key} is not unique")
+    label_rects["bc58980"] = [min(label_rects["bc58980"], key=lambda r: abs(r[1] - 155))]
 
-        def add(field_id: str, kind: str, printed: str, description: str, code: str, name: str,
-                left: float, right: float, divider: float, top: float, bottom: float,
-                label_key: str, source_text: str, output: str | None = None,
-                rate: str | None = None, require_top: bool = False) -> None:
-            dividers = sorted({(round(y0, 2), round(y1, 2)) for x, y0, y1 in vertical
-                               if abs(x - divider) < .6 and y0 <= (top + bottom) / 2 <= y1})
-            lower = sorted({round(y, 2) for y, x0, x1 in horizontal
-                            if abs(y - bottom) < .6 and x0 <= left + .7 and abs(x1 - right) < .7})
-            upper = sorted({round(y, 2) for y, x0, x1 in horizontal
-                            if abs(y - top) < .6 and abs(x0 - left) < .7 and abs(x1 - right) < .7})
-            if (len(dividers) != 1 or len(lower) != 1 or abs(dividers[0][0] - top) >= .6
-                    or abs(dividers[0][1] - bottom) >= .6 or (require_top and len(upper) != 1)):
-                raise ValueError(f"T2203 western field {field_id} has incomplete cell bounds")
-            rate_bbox = None
-            if rate:
-                rate_pattern = r"\s*".join(re.escape(part) for part in rate.split())
-                spans = [[float(match[k]) for k in ("x0", "top", "x1", "bottom")]
-                         for match in page.search(rate_pattern, regex=True, case=False, return_chars=False)]
-                if len(spans) != 1 or not left <= spans[0][0] < spans[0][2] <= right:
-                    raise ValueError(f"T2203 western rate {rate} is not verified")
-                rate_bbox = spans[0]
-            label = label_rects[label_key][0]
-            if printed in {"58969", "58980"}:
-                markers = [word for word in word_tuples
-                           if word[4] == printed and word[0] > 480 and word[1] < 190]
-                if len(markers) != 1:
-                    raise ValueError(f"T2203 western printed line {printed} is not unique")
-                label = list(markers[0][:4])
-            candidates.append({
-                "field_id": field_id, "identifier_kind": kind, "printed_identifier": printed,
-                "occurrence": 0, "value_type": "decimal", "description": description,
-                "page_index": 9, "bbox": [left + .5, top + .5, right - .5, bottom - .5],
-                "label_bbox": label, "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": "t2203-part3-western-calculation-v1",
-                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                "evidence": {"source_label": source_text, "source_label_bbox": label,
-                    "jurisdiction_code": code, "jurisdiction": name, "output_letter": output,
-                    "printed_rate": rate, "printed_rate_bbox": rate_bbox,
-                    "top_rule_y": top, "bottom_rule_y": lower[0], "decimal_divider_x": divider},
-            })
+    horizontal, vertical = page.axis_aligned_segments(tolerance=.1)
+    word_tuples = [
+        (word.bbox.left, word.bbox.top, word.bbox.right, word.bbox.bottom, word.text or "")
+        for word in words
+    ]
+    jurisdictions = (
+        (4, "SK", "Saskatchewan", 326.75, 396.5, 378.0,
+         "10.5%" if language == "en" else "10,5 %", "14.5%" if language == "en" else "14,5 %"),
+        (5, "AB", "Alberta", 422.75, 492.5, 474.0,
+         "8%" if language == "en" else "8 %", "21%" if language == "en" else "21 %"),
+        (6, "BC", "British Columbia" if language == "en" else "Colombie-Britannique",
+         518.75, 588.5, 570.0, "5.06%" if language == "en" else "5,06 %", None),
+    )
+    candidates: list[dict[str, Any]] = []
+    rules: list[dict[str, Any]] = []
 
-        def rule(rule_id: str, text: str, inputs: list[str], outputs: list[str]) -> None:
-            rules.append({"rule_id": f"T2203:{edition_id}:part3:western-{rule_id}",
-                "rule_kind": "calculation", "rule_text": text, "logic_status": "written_only",
-                "extraction_method": "t2203-part3-western-calculation-v1",
-                "source_page_index": 9, "input_field_ids": inputs, "output_field_ids": outputs})
+    def add(field_id: str, kind: str, printed: str, description: str, code: str, name: str,
+            left: float, right: float, divider: float, top: float, bottom: float,
+            label_key: str, source_text: str, output: str | None = None,
+            rate: str | None = None, require_top: bool = False) -> None:
+        dividers = sorted({(round(y0, 2), round(y1, 2)) for x, y0, y1 in vertical
+                           if abs(x - divider) < .6 and y0 <= (top + bottom) / 2 <= y1})
+        lower = sorted({round(y, 2) for y, x0, x1 in horizontal
+                        if abs(y - bottom) < .6 and x0 <= left + .7 and abs(x1 - right) < .7})
+        upper = sorted({round(y, 2) for y, x0, x1 in horizontal
+                        if abs(y - top) < .6 and abs(x0 - left) < .7 and abs(x1 - right) < .7})
+        if (len(dividers) != 1 or len(lower) != 1 or abs(dividers[0][0] - top) >= .6
+                or abs(dividers[0][1] - bottom) >= .6 or (require_top and len(upper) != 1)):
+            raise ValueError(f"T2203 western field {field_id} has incomplete cell bounds")
+        rate_bbox = None
+        if rate:
+            rate_pattern = r"\s*".join(re.escape(part) for part in rate.split())
+            spans = search(rate_pattern, regex=True)
+            if len(spans) != 1 or not left <= spans[0][0] < spans[0][2] <= right:
+                raise ValueError(f"T2203 western rate {rate} is not verified")
+            rate_bbox = spans[0]
+        label = label_rects[label_key][0]
+        if printed in {"58969", "58980"}:
+            markers = [word for word in word_tuples
+                       if word[4] == printed and word[0] > 480 and word[1] < 190]
+            if len(markers) != 1:
+                raise ValueError(f"T2203 western printed line {printed} is not unique")
+            label = list(markers[0][:4])
+        candidates.append({
+            "field_id": field_id, "identifier_kind": kind, "printed_identifier": printed,
+            "occurrence": 0, "value_type": "decimal", "description": description,
+            "page_index": 9, "bbox": [left + .5, top + .5, right - .5, bottom - .5],
+            "label_bbox": label, "coordinate_space": page.coordinate_space,
+            "extraction_method": "t2203-part3-western-calculation-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+            "evidence": {"source_label": source_text, "source_label_bbox": label,
+                "jurisdiction_code": code, "jurisdiction": name, "output_letter": output,
+                "printed_rate": rate, "printed_rate_bbox": rate_bbox,
+                "top_rule_y": top, "bottom_rule_y": lower[0], "decimal_divider_x": divider},
+        })
 
-        a_ids: dict[str, str] = {}
-        b_ids: dict[str, str] = {}
-        for col, code, name, x0, x1, div, rate_a, rate_b in jurisdictions:
-            left, right = x0 + 12, x1
-            top = 36 if language == "en" else 33
-            base = f"T2203:{edition_id}:calculation_input:western-subtotal.{col}:0:decimal"
-            a_id = f"T2203:{edition_id}:letter_column:A.{col}:0:decimal"
-            aw = [w for w in word_tuples if w[4] == "A" and 275 <= w[0] < 300
-                  and top + 24 <= w[1] <= top + 29]
-            if len(aw) != 1:
-                raise ValueError(f"T2203 western A marker is not unique for {code}")
-            label_rects[f"letter-A-{code}"] = [list(aw[0][:4])]
-            add(base, "calculation_input", labels["subtotal"],
-                f"Part 3 previous-page subtotal used to calculate A for {name} ({code})." if language == "en" else
-                f"Total partiel de la page précédente utilisé pour calculer A pour {name} ({code}).",
-                code, name, left, right, div, top, top + 12, "subtotal", labels["subtotal"], "A", rate_a)
-            add(a_id, "letter_column", "A",
-                f"Part 3 amount A for {name} ({code})." if language == "en" else
-                f"Partie 3 montant A pour {name} ({code}).",
-                code, name, left, right, div, top + 24, top + 36, f"letter-A-{code}",
-                labels["subtotal"], "A", rate_a, True)
-            a_ids[code] = a_id
-            rule(f"line-a-rate:{code}",
-                 f"Subtotal × {rate_a} = A" if language == "en" else f"Total partiel × {rate_a} = A",
-                 [base], [a_id])
+    def rule(rule_id: str, text: str, inputs: list[str], outputs: list[str]) -> None:
+        rules.append({"rule_id": f"T2203:{edition_id}:part3:western-{rule_id}",
+            "rule_kind": "calculation", "rule_text": text, "logic_status": "written_only",
+            "extraction_method": "t2203-part3-western-calculation-v1",
+            "source_page_index": 9, "input_field_ids": inputs, "output_field_ids": outputs})
 
-        col, code, name, x0, x1, div, _, _ = jurisdictions[1]
+    a_ids: dict[str, str] = {}
+    b_ids: dict[str, str] = {}
+    for col, code, name, x0, x1, div, rate_a, rate_b in jurisdictions:
         left, right = x0 + 12, x1
-        top = 72 if language == "en" else 69
-        a1_input = f"T2203:{edition_id}:calculation_input:western-schedule9-line13.{col}:0:decimal"
-        a1_output = f"T2203:{edition_id}:letter_column:A1.{col}:0:decimal"
-        a1word = [w for w in word_tuples if w[4] == "A1" and 275 <= w[0] < 300]
-        if len(a1word) != 1:
-            raise ValueError("T2203 western A1 marker is not unique")
-        label_rects["letter-A1"] = [list(a1word[0][:4])]
-        add(a1_input, "calculation_input", labels["line13"],
-            "Part 3 Schedule 9 line 13 amount used to calculate Alberta A1." if language == "en" else
-            "Montant de la ligne 13 de l'annexe 9 utilisé pour calculer A1 en Alberta.",
-            code, name, left, right, div, top, top + 12, "line13", labels["line13"])
-        rate60 = "60%" if language == "en" else "60 %"
-        add(a1_output, "letter_column", "A1", "Part 3 additional amount A1 for Alberta (AB)." if language == "en" else
-            "Montant supplémentaire A1 de la partie 3 pour l'Alberta (AB).",
-            code, name, left, right, div, top + 24, top + 36, "letter-A1", labels["line13"], "A1", rate60, True)
-        rule("line-a1-rate:AB",
-             "Amount from line 13 of Schedule 9 × 60% = A1" if language == "en" else
-             "Montant de la ligne 13 de l'annexe 9 × 60 % = A1", [a1_input], [a1_output])
+        top = 36 if language == "en" else 33
+        base = f"T2203:{edition_id}:calculation_input:western-subtotal.{col}:0:decimal"
+        a_id = f"T2203:{edition_id}:letter_column:A.{col}:0:decimal"
+        aw = [w for w in word_tuples if w[4] == "A" and 275 <= w[0] < 300
+              and top + 24 <= w[1] <= top + 29]
+        if len(aw) != 1:
+            raise ValueError(f"T2203 western A marker is not unique for {code}")
+        label_rects[f"letter-A-{code}"] = [list(aw[0][:4])]
+        add(base, "calculation_input", labels["subtotal"],
+            f"Part 3 previous-page subtotal used to calculate A for {name} ({code})." if language == "en" else
+            f"Total partiel de la page précédente utilisé pour calculer A pour {name} ({code}).",
+            code, name, left, right, div, top, top + 12, "subtotal", labels["subtotal"], "A", rate_a)
+        add(a_id, "letter_column", "A",
+            f"Part 3 amount A for {name} ({code})." if language == "en" else
+            f"Partie 3 montant A pour {name} ({code}).",
+            code, name, left, right, div, top + 24, top + 36, f"letter-A-{code}",
+            labels["subtotal"], "A", rate_a, True)
+        a_ids[code] = a_id
+        rule(f"line-a-rate:{code}",
+             f"Subtotal × {rate_a} = A" if language == "en" else f"Total partiel × {rate_a} = A",
+             [base], [a_id])
 
-        for col, code, name, x0, x1, div, _, rate_b in jurisdictions[:2]:
-            left, right = x0 + 12, x1
-            top = 108 if language == "en" else 105
-            source = f"T2203:{edition_id}:calculation_input:western-schedule9-line14.{col}:0:decimal"
-            output = f"T2203:{edition_id}:letter_column:B.{col}:0:decimal"
-            bw = [w for w in word_tuples if w[4] == "B" and 275 <= w[0] < 300
-                  and top + 24 <= w[1] <= top + 29]
-            if len(bw) != 1:
-                raise ValueError(f"T2203 western B marker is not unique for {code}")
-            label_rects[f"letter-B-{code}"] = [list(bw[0][:4])]
-            add(source, "calculation_input", labels["line14"],
-                f"Part 3 Schedule 9 line 14 amount used to calculate B for {name} ({code})." if language == "en" else
-                f"Montant de la ligne 14 de l'annexe 9 utilisé pour calculer B pour {name} ({code}).",
-                code, name, left, right, div, top, top + 12, "line14", labels["line14"])
-            add(output, "letter_column", "B", f"Part 3 amount B for {name} ({code})." if language == "en" else
-                f"Partie 3 montant B pour {name} ({code}).",
-                code, name, left, right, div, top + 24, top + 36, f"letter-B-{code}",
-                labels["line14"], "B", rate_b, True)
-            b_ids[code] = output
-            rule(f"line-b-rate:{code}",
-                 f"Amount from line 14 of Schedule 9 × {rate_b} = B" if language == "en" else
-                 f"Montant de la ligne 14 de l'annexe 9 × {rate_b} = B", [source], [output])
+    col, code, name, x0, x1, div, _, _ = jurisdictions[1]
+    left, right = x0 + 12, x1
+    top = 72 if language == "en" else 69
+    a1_input = f"T2203:{edition_id}:calculation_input:western-schedule9-line13.{col}:0:decimal"
+    a1_output = f"T2203:{edition_id}:letter_column:A1.{col}:0:decimal"
+    a1word = [w for w in word_tuples if w[4] == "A1" and 275 <= w[0] < 300]
+    if len(a1word) != 1:
+        raise ValueError("T2203 western A1 marker is not unique")
+    label_rects["letter-A1"] = [list(a1word[0][:4])]
+    add(a1_input, "calculation_input", labels["line13"],
+        "Part 3 Schedule 9 line 13 amount used to calculate Alberta A1." if language == "en" else
+        "Montant de la ligne 13 de l'annexe 9 utilisé pour calculer A1 en Alberta.",
+        code, name, left, right, div, top, top + 12, "line13", labels["line13"])
+    rate60 = "60%" if language == "en" else "60 %"
+    add(a1_output, "letter_column", "A1", "Part 3 additional amount A1 for Alberta (AB)." if language == "en" else
+        "Montant supplémentaire A1 de la partie 3 pour l'Alberta (AB).",
+        code, name, left, right, div, top + 24, top + 36, "letter-A1", labels["line13"], "A1", rate60, True)
+    rule("line-a1-rate:AB",
+         "Amount from line 13 of Schedule 9 × 60% = A1" if language == "en" else
+         "Montant de la ligne 13 de l'annexe 9 × 60 % = A1", [a1_input], [a1_output])
 
-        bc_col, bc_code, bc_name, bc_x0, bc_x1, bc_div, _, _ = jurisdictions[2]
-        bc_left, bc_right = bc_x0 + 12, bc_x1
-        bc_inputs = []
-        for line, key, top, bottom in (("58969", "bc58969", 144 if language == "en" else 141,
-                                        156 if language == "en" else 153),
-                                       ("58980", "bc58980", 156 if language == "en" else 153,
-                                        180 if language == "en" else 177)):
-            field_id = f"T2203:{edition_id}:line_column:{line}.{bc_col}:0:decimal"
-            add(field_id, "line_column", line,
-                f"Part 3 British Columbia credit amount, line {line}." if language == "en" else
-                f"Montant du crédit de la Colombie-Britannique, ligne {line}, partie 3.",
-                bc_code, bc_name, bc_left, bc_right, bc_div, top, bottom, key, labels[key])
-            bc_inputs.append(field_id)
+    for col, code, name, x0, x1, div, _, rate_b in jurisdictions[:2]:
+        left, right = x0 + 12, x1
+        top = 108 if language == "en" else 105
+        source = f"T2203:{edition_id}:calculation_input:western-schedule9-line14.{col}:0:decimal"
+        output = f"T2203:{edition_id}:letter_column:B.{col}:0:decimal"
+        bw = [w for w in word_tuples if w[4] == "B" and 275 <= w[0] < 300
+              and top + 24 <= w[1] <= top + 29]
+        if len(bw) != 1:
+            raise ValueError(f"T2203 western B marker is not unique for {code}")
+        label_rects[f"letter-B-{code}"] = [list(bw[0][:4])]
+        add(source, "calculation_input", labels["line14"],
+            f"Part 3 Schedule 9 line 14 amount used to calculate B for {name} ({code})." if language == "en" else
+            f"Montant de la ligne 14 de l'annexe 9 utilisé pour calculer B pour {name} ({code}).",
+            code, name, left, right, div, top, top + 12, "line14", labels["line14"])
+        add(output, "letter_column", "B", f"Part 3 amount B for {name} ({code})." if language == "en" else
+            f"Partie 3 montant B pour {name} ({code}).",
+            code, name, left, right, div, top + 24, top + 36, f"letter-B-{code}",
+            labels["line14"], "B", rate_b, True)
+        b_ids[code] = output
+        rule(f"line-b-rate:{code}",
+             f"Amount from line 14 of Schedule 9 × {rate_b} = B" if language == "en" else
+             f"Montant de la ligne 14 de l'annexe 9 × {rate_b} = B", [source], [output])
 
-        for line, col, jurisdiction in (("57930", 4, jurisdictions[0]),
-                                        ("57940", 5, jurisdictions[1]),
-                                        ("57950", 6, jurisdictions[2])):
-            _, code, name, x0, x1, div, _, _ = jurisdiction
-            marks = [w for w in word_tuples if w[4] == line and w[1] < 240]
-            if len(marks) != 1:
-                raise ValueError(f"T2203 western total line {line} is not unique")
-            total_top, total_bottom = ((192, 225) if language == "en" else (183, 222))
-            field_id = f"T2203:{edition_id}:line_column:{line}.{col}:0:decimal"
-            label_rects[f"total-{code}"] = [list(marks[0][:4])]
-            instruction = (
-                "SK: Line A plus line B." if language == "en" and code == "SK" else
-                "AB: Add lines A, A1, and B." if language == "en" and code == "AB" else
-                "BC: Add line A, and lines 58969 and 58980." if language == "en" else
-                "SK : Ligne A plus ligne B." if code == "SK" else
-                "AB : Additionnez les lignes A, A1 et B." if code == "AB" else
-                "BC : Additionnez la ligne A et les lignes 58969 et 58980."
-            )
-            sources = ([a_ids[code], *bc_inputs] if code == "BC" else
-                       [a_ids[code], *([a1_output] if code == "AB" else []), b_ids[code]])
-            rule(f"line-c-sum:{code}", instruction, sources, [field_id])
-            add(field_id, "line_column", line,
-                f"Part 3 total non-refundable tax credits for {name} ({code})." if language == "en" else
-                f"Total des crédits d'impôt non remboursables pour {name} ({code}), partie 3.",
-                code, name, x0 + 12, x1, div, total_top, total_bottom, f"total-{code}", instruction)
-        if len(candidates) != 17 or len(rules) != 9:
-            raise ValueError("T2203 western credit extraction did not produce all expected fields and rules")
-        return candidates, rules
+    bc_col, bc_code, bc_name, bc_x0, bc_x1, bc_div, _, _ = jurisdictions[2]
+    bc_left, bc_right = bc_x0 + 12, bc_x1
+    bc_inputs = []
+    for line, key, top, bottom in (("58969", "bc58969", 144 if language == "en" else 141,
+                                    156 if language == "en" else 153),
+                                   ("58980", "bc58980", 156 if language == "en" else 153,
+                                    180 if language == "en" else 177)):
+        field_id = f"T2203:{edition_id}:line_column:{line}.{bc_col}:0:decimal"
+        add(field_id, "line_column", line,
+            f"Part 3 British Columbia credit amount, line {line}." if language == "en" else
+            f"Montant du crédit de la Colombie-Britannique, ligne {line}, partie 3.",
+            bc_code, bc_name, bc_left, bc_right, bc_div, top, bottom, key, labels[key])
+        bc_inputs.append(field_id)
+
+    for line, col, jurisdiction in (("57930", 4, jurisdictions[0]),
+                                    ("57940", 5, jurisdictions[1]),
+                                    ("57950", 6, jurisdictions[2])):
+        _, code, name, x0, x1, div, _, _ = jurisdiction
+        marks = [w for w in word_tuples if w[4] == line and w[1] < 240]
+        if len(marks) != 1:
+            raise ValueError(f"T2203 western total line {line} is not unique")
+        total_top, total_bottom = ((192, 225) if language == "en" else (183, 222))
+        field_id = f"T2203:{edition_id}:line_column:{line}.{col}:0:decimal"
+        label_rects[f"total-{code}"] = [list(marks[0][:4])]
+        instruction = (
+            "SK: Line A plus line B." if language == "en" and code == "SK" else
+            "AB: Add lines A, A1, and B." if language == "en" and code == "AB" else
+            "BC: Add line A, and lines 58969 and 58980." if language == "en" else
+            "SK : Ligne A plus ligne B." if code == "SK" else
+            "AB : Additionnez les lignes A, A1 et B." if code == "AB" else
+            "BC : Additionnez la ligne A et les lignes 58969 et 58980."
+        )
+        sources = ([a_ids[code], *bc_inputs] if code == "BC" else
+                   [a_ids[code], *([a1_output] if code == "AB" else []), b_ids[code]])
+        rule(f"line-c-sum:{code}", instruction, sources, [field_id])
+        add(field_id, "line_column", line,
+            f"Part 3 total non-refundable tax credits for {name} ({code})." if language == "en" else
+            f"Total des crédits d'impôt non remboursables pour {name} ({code}), partie 3.",
+            code, name, x0 + 12, x1, div, total_top, total_bottom, f"total-{code}", instruction)
+    if len(candidates) != 17 or len(rules) != 9:
+        raise ValueError("T2203 western credit extraction did not produce all expected fields and rules")
+    return candidates, rules
 
 
 def _extract_t2203_lettered_credit_fields_pdfplumber(
