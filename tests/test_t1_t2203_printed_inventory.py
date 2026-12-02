@@ -2800,8 +2800,7 @@ def test_t2203_mb428mj_medical_page65_cells_rules_and_roundtrip(tmp_path, langua
     rules = extract_t2203_nl428_medical_rules(
         manifest["edition"], language, fields, [*fields, *part3], jurisdiction="MB",
     )
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[64].get_text("text").split())
+    source = _source_page_text(pdf.read_bytes(), 64)
     assert len(fields) == 13 and len(rules) == 15
     assert all(field["page_index"] == 64 and field["value_type"] == "decimal"
                and field["decimal_divider_x"] is not None for field in fields)
@@ -2849,8 +2848,7 @@ def test_t2203_mb428mj_dividend_page65_cells_rules_and_roundtrip(tmp_path, langu
     rules = extract_t2203_nl428_dividend_rules(
         manifest["edition"], language, fields, adjustment, jurisdiction="MB",
     )
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[64].get_text("text").split())
+    source = _source_page_text(pdf.read_bytes(), 64)
     assert len(fields) == 6 and len(rules) == 7
     assert all(field["page_index"] == 64 and field["value_type"] == "decimal"
                and field["decimal_divider_x"] is not None for field in fields)
@@ -2887,8 +2885,7 @@ def test_t2203_sk428mj_tax_table_page66_cells_rules_and_roundtrip(tmp_path, lang
     data = pdf.read_bytes()
     fields = extract_t2203_sk428mj_tax_table_candidates(data, manifest["edition"], language)
     rules = extract_t2203_sk428mj_tax_table_rules(manifest["edition"], language, fields)
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[65].get_text("text").split())
+    source = _source_page_text(pdf.read_bytes(), 65)
     assert len(fields) == 14 and len(rules) == 17
     assert sum(field["printed_identifier"] == "1" for field in fields) == 1
     assert sum(field["printed_identifier"] == "9" for field in fields) == 1

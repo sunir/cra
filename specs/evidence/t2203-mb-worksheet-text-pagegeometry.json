@@ -1,0 +1,16 @@
+{
+  "experiment": "[P6] Migrate Manitoba caregiver, medical, and dividend source text checks to PageGeometry",
+  "hypothesis": "PDFium-backed PageGeometry preserves bilingual rule phrase checks on the Manitoba caregiver, medical, and dividend worksheet pages.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'mb428mj_caregiver_page64_cells_rules_and_roundtrip or mb428mj_medical_page65_cells_rules_and_roundtrip or mb428mj_dividend_page65_cells_rules_and_roundtrip'",
+    "passed": 6,
+    "failed": 0,
+    "deselected": 323,
+    "languages": ["en", "fr"],
+    "test_families": ["Manitoba caregiver page 64", "Manitoba medical page 65", "Manitoba dividend page 65"],
+    "PyMuPDF_document_opens_removed": 3,
+    "assertions_preserved": ["localized source phrases", "field and rule mapping", "existing bilingual ingestion and roundtrip checks"]
+  },
+  "assessment": "All six bilingual cases passed after switching source-page text to PageGeometry. No assertions were weakened.",
+  "date": "2026-12-02"
+}
