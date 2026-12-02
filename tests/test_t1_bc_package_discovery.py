@@ -5,13 +5,17 @@ import json
 import sqlite3
 import subprocess
 import sys
+from io import BytesIO
 from pathlib import Path
 
 import jsonschema
-import pymupdf
 import pytest
+from PIL import Image, ImageChops
+from pypdf import PdfReader
+from pypdf.generic import ContentStream
 from cra_forms.catalog import describe_form
 from cra_forms.ingest import _validate_declared_capability_scope
+from cra_forms.pdf_raster import RasterPage, render_pdf_raster
 from cra_forms.runtime import fill_form, read_form
 
 
@@ -35,6 +39,53 @@ READ_ONLY_VISIBLE_TEXT = {
         "55": "5,06 %", "75": "25 020,00", "77": "3,56 %",
     },
 }
+
+
+def _appearance_text(reader: PdfReader, page_index: int, field_name: str) -> str:
+    """Read text from a widget's PDF appearance stream, without a renderer API."""
+    page = reader.pages[page_index]
+    matching = []
+    for reference in page.get("/Annots", []) or []:
+        annotation = reference.get_object()
+        if annotation.get("/Subtype") != "/Widget":
+            continue
+        chain = []
+        current = annotation
+        while current is not None:
+            current = current.get_object() if hasattr(current, "get_object") else current
+            chain.append(current)
+            current = current.get("/Parent")
+        name = ".".join(str(item.get("/T")) for item in reversed(chain) if item.get("/T"))
+        if name == field_name:
+            matching.append(annotation)
+    assert len(matching) == 1, (page_index, field_name, len(matching))
+    appearance = matching[0].get("/AP", {}).get("/N")
+    appearance = appearance.get_object() if hasattr(appearance, "get_object") else appearance
+    # Empty widgets often have no normal appearance stream until written.
+    if appearance is None:
+        return ""
+    assert hasattr(appearance, "get_data"), field_name
+    content = ContentStream(appearance, reader)
+    text_parts = []
+    for operands, operator in content.operations:
+        if operator == b"Tj":
+            text_parts.append(str(operands[0]))
+        elif operator == b"TJ":
+            text_parts.extend(str(value) for value in operands[0] if isinstance(value, str))
+    return "".join(text_parts).strip()
+
+
+def _rendered_crop(page: RasterPage, bbox: dict[str, float]) -> Image.Image:
+    image = Image.frombytes("L", (page.pixel_width, page.pixel_height), page.grayscale)
+    scale = page.scale
+    inset = scale * 1.25
+    bounds = (
+        round(bbox["canonical_x0"] * scale + inset),
+        round(bbox["canonical_y0"] * scale + inset),
+        round(bbox["canonical_x1"] * scale - inset),
+        round(bbox["canonical_y1"] * scale - inset),
+    )
+    return image.crop(bounds)
 
 
 def test_5010_c_discovery_manifests_and_bilingual_catalog_ingestion(tmp_path):
@@ -209,19 +260,15 @@ def test_5010_c_discovery_manifests_and_bilingual_catalog_ingestion(tmp_path):
             for item in read_only_fields
             if item["printed_identifier"] in READ_ONLY_VALUES[language]
         )
-        with pymupdf.open(template) as source_doc:
-            for item in read_only_fields:
-                widget = item["widgets"][0]
-                page = source_doc[widget["page_index"]]
-                rect = pymupdf.Rect(
-                    widget["canonical_x0"], widget["canonical_y0"],
-                    widget["canonical_x1"], widget["canonical_y1"],
-                )
-                visible_words = page.get_text("words", clip=rect)
-                visible_text = " ".join(word[4] for word in visible_words)
-                assert visible_text
-                if item["printed_identifier"] in READ_ONLY_VISIBLE_TEXT[language]:
-                    assert READ_ONLY_VISIBLE_TEXT[language][item["printed_identifier"]] == visible_text
+        source_reader = PdfReader(template)
+        for item in read_only_fields:
+            widget = item["widgets"][0]
+            visible_text = " ".join(
+                _appearance_text(source_reader, widget["page_index"], widget["field_name"]).split()
+            )
+            assert visible_text
+            if item["printed_identifier"] in READ_ONLY_VISIBLE_TEXT[language]:
+                assert READ_ONLY_VISIBLE_TEXT[language][item["printed_identifier"]] == visible_text
 
         output = tmp_path / f"5010-c-acroform-slice-{language}.pdf"
         filled = fill_form(
@@ -253,26 +300,33 @@ def test_5010_c_discovery_manifests_and_bilingual_catalog_ingestion(tmp_path):
         )
         assert hashlib.sha256(template.read_bytes()).hexdigest() == template_hash
 
-        with pymupdf.open(template) as blank_doc, pymupdf.open(output) as filled_doc:
-            for item in fields:
-                pdf_name = item["pdf_field_name_candidate"]
-                widget = item["widgets"][0]
-                page_index = widget["page_index"]
-                blank_widget = next(
-                    candidate for candidate in blank_doc[page_index].widgets()
-                    if candidate.field_name == pdf_name
+        blank_reader = PdfReader(template)
+        filled_reader = PdfReader(output)
+        blank_rasters = {}
+        filled_rasters = {}
+        for item in fields:
+            widget = item["widgets"][0]
+            page_index = widget["page_index"]
+            pdf_name = item["pdf_field_name_candidate"]
+            expected = values[item["field_id"]]
+            blank_text = _appearance_text(blank_reader, page_index, pdf_name)
+            filled_text = _appearance_text(filled_reader, page_index, pdf_name)
+            assert expected not in blank_text
+            # XFA-bound widgets may paint from the synchronized XFA dataset and
+            # have no AcroForm /AP stream. Exact data is checked by read_form;
+            # this optional assertion covers widgets with a normal text AP.
+            if filled_text:
+                assert expected in filled_text, item["field_id"]
+
+            if page_index not in blank_rasters:
+                blank_rasters[page_index] = render_pdf_raster(
+                    template.read_bytes(), page_index, scale=2.0, include_annotations=True,
                 )
-                filled_widget = next(
-                    candidate for candidate in filled_doc[page_index].widgets()
-                    if candidate.field_name == pdf_name
+                filled_rasters[page_index] = render_pdf_raster(
+                    output.read_bytes(), page_index, scale=2.0, include_annotations=True,
                 )
-                expected = values[item["field_id"]]
-                blank_words = blank_doc[page_index].get_text(
-                    "words", clip=blank_widget.rect,
-                )
-                visible_words = filled_doc[page_index].get_text(
-                    "words", clip=filled_widget.rect,
-                )
-                assert expected not in {word[4] for word in blank_words}
-                assert expected in {word[4] for word in visible_words}, item["field_id"]
+            blank_crop = _rendered_crop(blank_rasters[page_index], widget)
+            filled_crop = _rendered_crop(filled_rasters[page_index], widget)
+            assert blank_crop.size == filled_crop.size, item["field_id"]
+            assert ImageChops.difference(blank_crop, filled_crop).getbbox(), item["field_id"]
     assert candidate_field_ids_by_language["en"] == candidate_field_ids_by_language["fr"]

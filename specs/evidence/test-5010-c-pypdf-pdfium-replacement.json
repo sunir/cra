@@ -1,0 +1,24 @@
+{
+  "experiment": "[P6] Replace PyMuPDF widget text checks with pypdf appearance parsing and PDFium raster comparison",
+  "hypothesis": "pypdf can preserve exact widget text assertions for static appearances, while the PDFium raster abstraction can verify visible changes on XFA-backed widgets without importing PyMuPDF",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_bc_package_discovery.py -q",
+    "test_result": "1 passed",
+    "languages": ["en", "fr"],
+    "semantic_fields_filled_per_language": 112,
+    "read_only_appearance_text_values_checked_per_language": 27,
+    "filled_widget_crops_with_pixel_changes": 224,
+    "pymupdf_imports_remaining_in_this_test_module": 0
+  },
+  "method": {
+    "text": "pypdf parses widget normal appearance streams and checks exact strings where an appearance stream exists; runtime readback continues to check exact submitted values.",
+    "render": "The project's pypdfium2 adapter renders annotations at 2x. Crops use catalogued canonical widget coordinates with a 1.25-point inset; every filled crop differs from its blank source crop."
+  },
+  "limitations": [
+    "XFA-bound editable widgets can have no AcroForm normal appearance stream. Their exact values are validated through runtime readback, while raster comparison only proves the widget crop changed.",
+    "A separate Tesseract sample recognized 136 of 220 numeric widget values exactly (61.8%) at the tested crop/render settings. Tiny values, including leading digits, were often misrecognized, so OCR is not an adequate replacement for exact per-widget visible-text assertions on this form.",
+    "The bundled PDFium build reports that it lacks XFA scripting support. The passing raster comparisons establish crop changes for this output and library build, not full Acrobat XFA rendering equivalence."
+  ],
+  "assessment": "The replacement removes one test module's executable PyMuPDF dependency and preserves exact stored-value checks plus rendered-change checks. It does not yet preserve exact visible text extraction for all XFA-bound fields; this is a documented quality tradeoff and the test dependency cannot be removed until remaining test modules and the XFA text-verification gap are addressed.",
+  "date": "2026-12-02"
+}

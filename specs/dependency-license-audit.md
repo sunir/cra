@@ -26,14 +26,22 @@ PDFium exposed no line-indexed glyphs or classified line/rectangle vectors.
 See [the ingest backend comparison](evidence/ingest-backend-comparison.json).
 
 PyMuPDF remains an AGPL-3.0-or-commercial test dependency. The current test
-tree has 287 PyMuPDF/fitz text references across 7 Python modules (including
-legacy coordinate-space labels), with executable imports in 4 modules. The
+tree has 283 PyMuPDF/fitz text references across 6 Python modules (including
+legacy coordinate-space labels), with executable imports in 3 modules. The
 full development/test environment is therefore not yet clear. Five fixture or
 geometry-test migrations to ReportLab or pypdf plus `PageGeometry` passed their
 focused checks. The harvest module reported 68 passed and one unrelated
 inventory-count failure; static discovery reported 38 passed and two known
 T1CSB candidate-count mismatches. The remaining tests need equivalent coverage
-before removing the extra. See [the XFA widget geometry comparison](evidence/xfa-widget-pagegeometry-test.json),
+before removing the extra. The bilingual 5010-C end-to-end test now uses pypdf
+appearance-stream inspection plus PDFium raster comparison and passes for both
+languages. Exact readback remains checked through the CRA runtime; raster
+comparison covers XFA widgets whose filled text is painted from XFA data
+without an AcroForm appearance stream. This does not prove exact visible text
+for those XFA widgets: Tesseract recognized only 136 of 220 numeric widget
+values exactly (61.8%) at the tested settings. That quality gap remains open.
+See [the 5010-C test migration evidence](evidence/test-5010-c-pypdf-pdfium-replacement.json),
+[the XFA widget geometry comparison](evidence/xfa-widget-pagegeometry-test.json),
 [the harvest fixture migration](evidence/harvest-reportlab-fixture-migration.json),
 and [the static-discovery fixture migration](evidence/static-discovery-reportlab-pdfium-fixtures.json).
 PyMuPDF's licensing terms are described in its
