@@ -127,6 +127,15 @@ def test_pdfium_adapter_maps_same_page_contract():
     assert page.of_kind("glyph")[0].bbox.top < 50
 
 
+def test_text_in_rect_uses_backend_neutral_positioned_words():
+    pdf = _pdf()
+    rect = Rect(25, 30, 110, 60)
+    for backend in (PdfPlumberBackend(), PdfiumBackend()):
+        (page,) = read_pdf_geometry(pdf, backend)
+        assert page.text_in_rect(rect) == "CRA field"
+        assert page.text_in_rect(Rect(200, 200, 250, 240)) == ""
+
+
 def test_pdfium_preserves_recent_t2203_field_maps():
     """PDFium and pdfplumber should agree on IDs and writable boxes for migrated pages."""
     data_dir = Path(__file__).parents[1] / "data/sources/t1-t2203"

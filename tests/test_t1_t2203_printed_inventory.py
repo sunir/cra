@@ -15,6 +15,7 @@ from jsonschema import Draft202012Validator
 
 from cra_forms.catalog import describe_form
 from cra_forms.ingest import ingest_pdf
+from cra_forms.pdf_geometry import Rect, read_pdf_geometry
 from cra_forms.package_runtime import fill_package
 from cra_forms.static_layout import (
     extract_t2203_nl428_first_page_candidates,
@@ -324,10 +325,10 @@ def test_t2203_nbs2mj_page41_bilingual_geometry_rules_and_part3_transfer(languag
     assert transfer["input_field_ids"] == [by_line["12"][0]]
     assert transfer["output_field_ids"] == [f"T2203:{manifest['edition']}:line_column:58640.7:0:decimal"]
     assert any(f["field_id"] == transfer["output_field_ids"][0] for f in part3)
-    with pymupdf.open(pdf) as doc:
-        for field in fields:
-            box_text = " ".join(doc[40].get_textbox(pymupdf.Rect(*field["bbox"])).split())
-            assert box_text not in {"+", "=", "−", "–"}
+    (page,) = read_pdf_geometry(data, page_indices=(40,))
+    for field in fields:
+        box_text = " ".join(page.text_in_rect(Rect(*field["bbox"])).split())
+        assert box_text not in {"+", "=", "−", "–"}
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])

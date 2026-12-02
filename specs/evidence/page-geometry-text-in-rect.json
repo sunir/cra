@@ -1,0 +1,14 @@
+{
+  "category": "P6",
+  "experiment": "Add backend-neutral positioned text lookup for a page-space rectangle",
+  "results": {
+    "backends_checked": ["pdfplumber", "pypdfium2"],
+    "synthetic_fixture_inside_and_outside_region_assertions": "passed",
+    "real_bilingual_t2203_page41_regression": "2 passed",
+    "remaining_PyMuPDF_test_modules": 9
+  },
+  "tradeoffs_and_limits": [
+    "text_in_rect returns whole positioned words with positive-area overlap, grouped by visual row; it does not clip glyphs at the rectangle edge like a renderer-specific text-box API.",
+    "A T2203 geometry assertion now uses PageGeometry, but other tests in its large module still import PyMuPDF for text, rendered pages, and shifted-page fixtures."
+  ]
+}

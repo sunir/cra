@@ -94,6 +94,24 @@ class PageGeometry:
     def of_kind(self, kind: str) -> tuple[PageObject, ...]:
         return tuple(obj for obj in self.objects if obj.kind == kind)
 
+    def text_in_rect(self, rect: Rect, *, y_tolerance: float = 2.0) -> str:
+        """Return positioned words intersecting a page-space rectangle.
+
+        The result uses the model's visual row order and top-left page-point
+        coordinates, independent of the PDF backend's native page objects.
+        A word is included when its bounding box has positive-area overlap with
+        ``rect``.
+        """
+        lines: list[str] = []
+        for row in self.word_rows(y_tolerance=y_tolerance):
+            selected = [word for word in row if (
+                word.bbox.left < rect.right and word.bbox.right > rect.left
+                and word.bbox.top < rect.bottom and word.bbox.bottom > rect.top
+            )]
+            if selected:
+                lines.append(" ".join(word.text or "" for word in selected))
+        return "\n".join(lines)
+
     def word_rows(self, *, y_tolerance: float = 2.0) -> tuple[tuple[PageObject, ...], ...]:
         """Group positioned words into visual rows, independent of backend order."""
         rows: list[list[PageObject]] = []
