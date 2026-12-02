@@ -1,0 +1,15 @@
+{
+  "experiment": "[P6] Replace PyMuPDF page text read with intrinsic PageGeometry",
+  "hypothesis": "PageGeometry text preserves the exact source-phrase assertion for the T2203 PE young-children worksheet.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'young_children_grid_geometry_and_written_rules'",
+    "passed": 2,
+    "failed": 0,
+    "deselected": 327,
+    "languages": ["en", "fr"],
+    "PyMuPDF_references_removed": 2,
+    "assertion_preserved": "The complete rule evidence source phrase still occurs in the normalized page text."
+  },
+  "assessment": "The read-only source-text assertion now uses the backend-neutral PageGeometry model and passes for English and French without weakening the phrase match.",
+  "date": "2026-12-02"
+}

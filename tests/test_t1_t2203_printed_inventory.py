@@ -855,8 +855,7 @@ def test_t2203_pe428_young_children_grid_geometry_and_written_rules(language, su
     assert rules[0]["output_field_ids"] == [fields[-1]["field_id"]]
     assert rules[1]["input_field_ids"] == [fields[-1]["field_id"]]
     assert rules[1]["output_field_ids"] == [count_fields[0]["field_id"]]
-    with pymupdf.open(pdf) as document:
-        source_text = " ".join(document[22].get_text("text").split())
+    source_text = " ".join(read_pdf_geometry(data, page_indices=(22,))[0].text.split())
     assert rules[1]["evidence"]["source_text"] in source_text
 
 

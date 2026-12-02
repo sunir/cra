@@ -635,3 +635,8 @@ and related shared libraries; unpacking those packages under `/tmp` enabled the
 validation without changing system or repository dependencies. CI and developer
 hosts running this check need Chromium's OS shared libraries. See [PDF.js XFA
 replacement evidence](evidence/test-generic-runtime-pdfjs-xfa-visual-environment.json).
+
+The T2203 PE young-children worksheet test now reads source text from
+`PageGeometry` rather than PyMuPDF. The exact source-phrase assertion remains
+in place, and both language cases passed (2/2). See [young-children
+PageGeometry migration evidence](evidence/test-t2203-pagegeometry-young-children.json).
