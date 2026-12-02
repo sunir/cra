@@ -3,29 +3,38 @@
 import hashlib
 import json
 from html import unescape
+import re
 import sqlite3
 import subprocess
 import sys
 from pathlib import Path
 
 import pymupdf
+import pdfplumber
 import pytest
 from jsonschema import Draft202012Validator
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import ArrayObject, DictionaryObject, NameObject, NumberObject, TextStringObject
 
 from cra_forms.catalog import describe_form
+from cra_forms import generic_intake as generic_intake_module
 from cra_forms.generic_intake import describe_intake, ingest_unclassified_pdf
+from cra_forms.bilingual_pdf_rules import suggest_bilingual_pdf_rule_pairs
 from cra_forms import harvest_index as harvest_module
 from cra_forms import generic_runtime as generic_runtime_module
 from cra_forms.ingest import ingest_pdf
 from cra_forms.intake_coverage import intake_coverage_report
 from cra_forms.geometry import pdf_rect_to_canonical_top_left
+from cra_forms.pdf_geometry import PdfiumBackend, use_pdf_backend
 from cra_forms.generic_runtime import (
     _xfa_choice_list_pdf_mapping, fill_intake_cells, fill_intake_fields,
     read_intake_cells, read_intake_document, read_intake_fields, read_intake_xfa_fields,
 )
-from cra_forms.static_discovery import discover_static_layout, persist_static_layout_discovery
+from cra_forms.static_discovery import (
+    EXTRACTOR_VERSION as STATIC_LAYOUT_EXTRACTOR_VERSION,
+    discover_static_layout,
+    persist_static_layout_discovery,
+)
 from cra_forms.schema_validation import validate_contract
 from cra_forms import __main__ as cli
 
@@ -748,7 +757,10 @@ def test_real_t1_standard_print_static_candidate_cli_roundtrip(tmp_path, languag
         field = next(candidate for candidate in candidates
                      if "Name of tax professional:" in candidate["label_text_candidate"]
                      and candidate["value_type_guess"] == "text")
-        expected_label = "Name of tax professional: Telephone number:"
+        # The name cell and telephone cell are separate vector boxes. Keep the
+        # label on the left of the selected cell; do not absorb the adjacent
+        # telephone label into the name field.
+        expected_label = "Name of tax professional:"
         value = "Alex Test"
     else:
         field = next(candidate for candidate in candidates
@@ -759,7 +771,7 @@ def test_real_t1_standard_print_static_candidate_cli_roundtrip(tmp_path, languag
     assert field["label_text_candidate"] == expected_label
     assert field["review_status"] == "review_required"
     assert field["writable"] is False
-    assert field["coordinate_space"] == "pymupdf_page_top_left_points"
+    assert field["coordinate_space"] == "page_top_left_points"
     assert field["bbox"][2] > field["bbox"][0]
     assert field["bbox"][3] > field["bbox"][1]
 
@@ -842,6 +854,38 @@ def test_generic_static_cell_fill_rejects_hash_mismatch_before_output(tmp_path):
     assert not output.exists()
 
 
+def test_generic_static_cell_fill_maps_cropped_page_coordinates(tmp_path):
+    pdf = tmp_path / "cra-cropped-form.pdf"
+    doc = pymupdf.open()
+    page = doc.new_page(width=300, height=200)
+    page.insert_text((20, 101), "Amount")
+    page.draw_rect(pymupdf.Rect(100, 85, 200, 110), color=(0, 0, 0), width=0.7)
+    page.set_cropbox(pymupdf.Rect(10, 10, 290, 190))
+    doc.save(pdf)
+    doc.close()
+
+    database = tmp_path / "intake.sqlite"
+    intake = ingest_unclassified_pdf(pdf, database)
+    report = discover_static_layout(pdf.read_bytes())
+    persist_static_layout_discovery(str(database), report)
+    candidate = report["pages"][0]["candidates"][0]
+    output = tmp_path / "filled-cropped.pdf"
+    with use_pdf_backend(PdfiumBackend()):
+        result = fill_intake_cells(
+            pdf, database, intake["sha256"], {candidate["candidate_id"]: "42.75"}, output,
+        )
+    assert result["written"][0]["readback_value"] == "42.75"
+    with use_pdf_backend(PdfiumBackend()):
+        pdfium_result = read_intake_cells(
+            output, database, intake["sha256"], [candidate["candidate_id"]],
+        )
+    assert pdfium_result["fields"][0]["value"] == "42.75"
+    with pdfplumber.open(output) as filled:
+        assert filled.pages[0].rotation == 0
+        x0, y0, x1, y1 = candidate["bbox"]
+        assert "42.75" in (filled.pages[0].crop((x0 + 10, y0 + 10, x1 + 10, y1 + 10)).extract_text() or "")
+
+
 def test_generic_static_cell_ocr_reads_candidate_box_and_reports_unavailable(
     tmp_path, monkeypatch, capsys,
 ):
@@ -859,12 +903,11 @@ def test_generic_static_cell_ocr_reads_candidate_box_and_reports_unavailable(
     persist_static_layout_discovery(str(database), report)
     candidate = report["pages"][0]["candidates"][0]
 
-    def recognize_known_value(page, _language):
-        # Stand in for Tesseract's recognized glyphs in the page's OCR TextPage.
-        page.insert_text((110, 102), "42.75", fontsize=10)
-        return page.get_textpage()
+    def recognize_known_value(_path, _page_index, _language, *, dpi=300):
+        # Stand in for positioned Tesseract TSV words from the PDFium render.
+        return "42.75", [{"bbox": candidate["bbox"], "text": "42.75"}]
 
-    monkeypatch.setattr(generic_runtime_module, "_ocr_page_textpage", recognize_known_value)
+    monkeypatch.setattr(generic_runtime_module, "_ocr_page_words", recognize_known_value)
     result = read_intake_cells(
         pdf, database, intake["sha256"], [candidate["candidate_id"]], ocr=True,
     )
@@ -887,10 +930,10 @@ def test_generic_static_cell_ocr_reads_candidate_box_and_reports_unavailable(
     assert cli_result["fields"][0]["value"] == "42.75"
     assert cli_result["fields"][0]["value_extraction_method"] == "tesseract_ocr"
 
-    def unavailable(_page, _language):
+    def unavailable(_path, _page_index, _language, *, dpi=300):
         raise RuntimeError("Tesseract is not installed")
 
-    monkeypatch.setattr(generic_runtime_module, "_ocr_page_textpage", unavailable)
+    monkeypatch.setattr(generic_runtime_module, "_ocr_page_words", unavailable)
     failed = read_intake_cells(
         pdf, database, intake["sha256"], [candidate["candidate_id"]], ocr=True,
     )
@@ -1884,7 +1927,7 @@ def test_manifest_free_l400_generic_intake_fill_readback(tmp_path, monkeypatch, 
     intake_result = by_language[language]["intake"]
     assert intake_result["sha256"] == digest
     assert intake_result["intake_status"] == "review_required"
-    assert intake_result["static_layout"]["extractor_version"] == "static-vector-cells-v9"
+    assert intake_result["static_layout"]["extractor_version"] == STATIC_LAYOUT_EXTRACTOR_VERSION
     assert by_language[language]["pdf_selection_method"] == "explicit_source_selection"
     assert by_language[language]["landing_page_purpose_candidate"] == localized["purpose_candidate"]
 
@@ -2259,6 +2302,10 @@ def test_manifest_free_t2_schedule525_form_id_intake_fill_readback(
     assert purpose_source["source_sha256"] == digest
     assert purpose_source["extraction_method"] == "pdf-first-page-purpose-bullet-v1"
     purpose_evidence = document["landing_evidence"][0]
+    purpose_source_candidate = document["purpose_evidence_candidates"][0]
+    assert purpose_source_candidate["source_role"] == "form_pdf"
+    assert purpose_source_candidate["source_url"] == purpose_source["source_url"]
+    assert purpose_source_candidate["source_sha256"] == digest
     assert manifest["purpose_status"] == "source_text_candidate"
     assert purpose_evidence["purpose_candidate"]
     assert purpose_evidence["purpose_method"] == "pdf-first-page-purpose-bullet-v1"
@@ -2558,10 +2605,10 @@ def test_manifest_free_t2_schedule11_table_header_fill_readback(
     candidates = {field["candidate_id"]: field for field in description["field_candidates"]}
     assert candidates["xfa:00005"]["localization"]["description_candidate"] == (
         "Relationship code (see note) (row 1)" if language == "en"
-        else "Code de lien (voir la remarque) (ligne 1)"
+        else "Code de lien (voir la remarque) (rangée 1)"
     )
     assert candidates["xfa:00006"]["localization"]["description_candidate"] == (
-        "Payments (row 1)" if language == "en" else "Paiements (ligne 1)"
+        "Payments (row 1)" if language == "en" else "Paiements (rangée 1)"
     )
     for candidate_id, value_type in {
         "xfa:00002": "text", "xfa:00003": "identifier",
@@ -2643,10 +2690,10 @@ def test_manifest_free_t2_schedule14_reuses_headers_across_long_table(
          "xfa:00089": "Name of recipient (please print) (row 13)",
          "xfa:00091": "Royalties (row 13)"}
         if language == "en" else
-        {"xfa:00005": "Nom du bénéficiaire (inscrire en lettres moulées) (ligne 1)",
-         "xfa:00007": "Redevances (ligne 1)",
-         "xfa:00089": "Nom du bénéficiaire (inscrire en lettres moulées) (ligne 13)",
-         "xfa:00091": "Redevances (ligne 13)"}
+        {"xfa:00005": "Nom du bénéficiaire (inscrire en lettres moulées) (rangée 1)",
+         "xfa:00007": "Redevances (rangée 1)",
+         "xfa:00089": "Nom du bénéficiaire (inscrire en lettres moulées) (rangée 13)",
+         "xfa:00091": "Redevances (rangée 13)"}
     )
     for candidate_id, header in expected_headers.items():
         candidate = candidates[candidate_id]
@@ -2719,10 +2766,10 @@ def test_manifest_free_t2_schedule9_header_text_preserves_punctuation(
          "xfa:00122": "Name (row 14)",
          "xfa:00130": "Book value of capital stock (row 14)"}
         if language == "en" else
-        {"xfa:00005": "Raison sociale (ligne 1)",
-         "xfa:00007": "Numéro d'entreprise (lisez la remarque 1) (ligne 1)",
-         "xfa:00122": "Raison sociale (ligne 14)",
-         "xfa:00130": "Valeur aux livres du capital-actions (ligne 14)"}
+        {"xfa:00005": "Raison sociale (rangée 1)",
+         "xfa:00007": "Numéro d'entreprise (lisez la remarque 1) (rangée 1)",
+         "xfa:00122": "Raison sociale (rangée 14)",
+         "xfa:00130": "Valeur aux livres du capital-actions (rangée 14)"}
     )
     for candidate_id, header in expected_headers.items():
         candidate = candidates[candidate_id]
@@ -2809,26 +2856,26 @@ def test_manifest_free_t2_schedule430_multi_page_tables_roundtrip(
          "xfa:00143": "D6 Column C6 × (row 4)",
          "xfa:00144": "E6 Lesser of column D6 or $7,875 (row 4)"}
         if language == "en" else
-        {"xfa:00006": "A1 Numéro d'identification du SkilledTradesBC (ou NAS ou nom de l'employé) (ligne 1)",
-         "xfa:00007": "B1 Nom du programme (ligne 1)",
-         "xfa:00008": "C1 Salaires et traitements* (ligne 1)",
-         "xfa:00009": "D1 Colonne C1 × (ligne 1)",
-         "xfa:00010": "E1 Le moins élevé : colonne D1 ou 5 250 $ (ligne 1)",
-         "xfa:00021": "A1 Numéro d'identification du SkilledTradesBC (ou NAS ou nom de l'employé) (ligne 4)",
-         "xfa:00022": "B1 Nom du programme (ligne 4)",
-         "xfa:00023": "C1 Salaires et traitements* (ligne 4)",
-         "xfa:00024": "D1 Colonne C1 × (ligne 4)",
-         "xfa:00025": "E1 Le moins élevé : colonne D1 ou 5 250 $ (ligne 4)",
-         "xfa:00125": "A6 Numéro d'identification du SkilledTradesBC (ou NAS ou nom de l'employé) (ligne 1)",
-         "xfa:00126": "B6 Nom du programme (ligne 1)",
-         "xfa:00127": "C6 Salaires et traitements* (ligne 1)",
-         "xfa:00128": "D6 Colonne C6 × (ligne 1)",
-         "xfa:00129": "E6 Le moins élevé : colonne D6 ou 7 875 $ (ligne 1)",
-         "xfa:00140": "A6 Numéro d'identification du SkilledTradesBC (ou NAS ou nom de l'employé) (ligne 4)",
-         "xfa:00141": "B6 Nom du programme (ligne 4)",
-         "xfa:00142": "C6 Salaires et traitements* (ligne 4)",
-         "xfa:00143": "D6 Colonne C6 × (ligne 4)",
-         "xfa:00144": "E6 Le moins élevé : colonne D6 ou 7 875 $ (ligne 4)"}
+        {"xfa:00006": "A1 Numéro d'identification du SkilledTradesBC (ou NAS ou nom de l'employé) (rangée 1)",
+         "xfa:00007": "B1 Nom du programme (rangée 1)",
+         "xfa:00008": "C1 Salaires et traitements* (rangée 1)",
+         "xfa:00009": "D1 Colonne C1 × (rangée 1)",
+         "xfa:00010": "E1 Le moins élevé : colonne D1 ou 5 250 $ (rangée 1)",
+         "xfa:00021": "A1 Numéro d'identification du SkilledTradesBC (ou NAS ou nom de l'employé) (rangée 4)",
+         "xfa:00022": "B1 Nom du programme (rangée 4)",
+         "xfa:00023": "C1 Salaires et traitements* (rangée 4)",
+         "xfa:00024": "D1 Colonne C1 × (rangée 4)",
+         "xfa:00025": "E1 Le moins élevé : colonne D1 ou 5 250 $ (rangée 4)",
+         "xfa:00125": "A6 Numéro d'identification du SkilledTradesBC (ou NAS ou nom de l'employé) (rangée 1)",
+         "xfa:00126": "B6 Nom du programme (rangée 1)",
+         "xfa:00127": "C6 Salaires et traitements* (rangée 1)",
+         "xfa:00128": "D6 Colonne C6 × (rangée 1)",
+         "xfa:00129": "E6 Le moins élevé : colonne D6 ou 7 875 $ (rangée 1)",
+         "xfa:00140": "A6 Numéro d'identification du SkilledTradesBC (ou NAS ou nom de l'employé) (rangée 4)",
+         "xfa:00141": "B6 Nom du programme (rangée 4)",
+         "xfa:00142": "C6 Salaires et traitements* (rangée 4)",
+         "xfa:00143": "D6 Colonne C6 × (rangée 4)",
+         "xfa:00144": "E6 Le moins élevé : colonne D6 ou 7 875 $ (rangée 4)"}
     )
     for candidate_id, header in expected_headers.items():
         candidate = candidates[candidate_id]
@@ -2924,14 +2971,14 @@ def test_manifest_free_t2_schedule340_no_bind_calculation_tables_roundtrip(
         }
         if language == "en" else
         {
-            "xfa:00014": "Montant du crédit d'impôt de la Nouvelle-Écosse pour la R&D calculé initialement à l'égard du bien particulier que la société a acquis (ou le crédit d'impôt de l'utilisateur initial, si vous avez acquis le bien d'une personne ayant un lien de dépendance avec vous, comme il est décrit à la remarque ci-dessus) (ligne 1)",
-            "xfa:00016": "Le moins élevé des montants indiqués aux colonnes 700 et 710 (ligne 1)",
-            "xfa:00026": "Montant du crédit d'impôt de la Nouvelle-Écosse pour la R&D calculé initialement à l'égard du bien particulier que la société a acquis (ou le crédit d'impôt de l'utilisateur initial, si vous avez acquis le bien d'une personne ayant un lien de dépendance avec vous, comme il est décrit à la remarque ci-dessus) (ligne 5)",
-            "xfa:00028": "Le moins élevé des montants indiqués aux colonnes 700 et 710 (ligne 5)",
-            "xfa:00045": "Montant calculé selon la formule (H x I) – J (utilisez les colonnes de la page 2) (ligne 1)",
-            "xfa:00047": "Le moins élevé des montants aux colonnes K et L (ligne 1)",
-            "xfa:00057": "Montant calculé selon la formule (H x I) – J (utilisez les colonnes de la page 2) (ligne 5)",
-            "xfa:00059": "Le moins élevé des montants aux colonnes K et L (ligne 5)",
+            "xfa:00014": "Montant du crédit d'impôt de la Nouvelle-Écosse pour la R&D calculé initialement à l'égard du bien particulier que la société a acquis (ou le crédit d'impôt de l'utilisateur initial, si vous avez acquis le bien d'une personne ayant un lien de dépendance avec vous, comme il est décrit à la remarque ci-dessus) (rangée 1)",
+            "xfa:00016": "Le moins élevé des montants indiqués aux colonnes 700 et 710 (rangée 1)",
+            "xfa:00026": "Montant du crédit d'impôt de la Nouvelle-Écosse pour la R&D calculé initialement à l'égard du bien particulier que la société a acquis (ou le crédit d'impôt de l'utilisateur initial, si vous avez acquis le bien d'une personne ayant un lien de dépendance avec vous, comme il est décrit à la remarque ci-dessus) (rangée 5)",
+            "xfa:00028": "Le moins élevé des montants indiqués aux colonnes 700 et 710 (rangée 5)",
+            "xfa:00045": "Montant calculé selon la formule (H x I) – J (utilisez les colonnes de la page 2) (rangée 1)",
+            "xfa:00047": "Le moins élevé des montants aux colonnes K et L (rangée 1)",
+            "xfa:00057": "Montant calculé selon la formule (H x I) – J (utilisez les colonnes de la page 2) (rangée 5)",
+            "xfa:00059": "Le moins élevé des montants aux colonnes K et L (rangée 5)",
         }
     )
     field_ids = [f"xfa:{index:05d}" for index in (
@@ -3206,12 +3253,12 @@ def test_manifest_free_t2_schedule347_certificate_rows_roundtrip(
         }
         if language == "en" else
         {
-            "xfa:00004": ("Numéro du certificat (ligne 2)", "identifier"),
-            "xfa:00005": ("Crédit d'impôt de la Nouvelle-Écosse pour médias numériques (ligne 2)", "decimal"),
-            "xfa:00018": ("Numéro du certificat (ligne 9)", "identifier"),
-            "xfa:00019": ("Crédit d'impôt de la Nouvelle-Écosse pour médias numériques (ligne 9)", "decimal"),
-            "xfa:00052": ("Numéro du certificat (ligne 26)", "identifier"),
-            "xfa:00053": ("Crédit d'impôt de la Nouvelle-Écosse pour médias numériques (ligne 26)", "decimal"),
+            "xfa:00004": ("Numéro du certificat (rangée 2)", "identifier"),
+            "xfa:00005": ("Crédit d'impôt de la Nouvelle-Écosse pour médias numériques (rangée 2)", "decimal"),
+            "xfa:00018": ("Numéro du certificat (rangée 9)", "identifier"),
+            "xfa:00019": ("Crédit d'impôt de la Nouvelle-Écosse pour médias numériques (rangée 9)", "decimal"),
+            "xfa:00052": ("Numéro du certificat (rangée 26)", "identifier"),
+            "xfa:00053": ("Crédit d'impôt de la Nouvelle-Écosse pour médias numériques (rangée 26)", "decimal"),
         }
     )
     field_ids = ["xfa:00001", "xfa:00002", *expected, "xfa:00054"]
@@ -3595,10 +3642,10 @@ def test_manifest_free_t2_schedule349_350_credit_carryback_and_carryforward_roun
             "xfa:00001": "Nom de la société.",
             "xfa:00002": "Numéro d'entreprise. 9 chiffres, 2 lettres et 4 chiffres.",
             "xfa:00003": "Fin de l'année d'imposition. Année 4 chiffres. Mois 2 chiffres. Jour 2 chiffres.",
-            "xfa:00004": "Numéro de certificat de crédit d'impôt (ligne 1)",
-            "xfa:00005": "Montant du crédit pour placements en capital de risque pour l'innovation de la Nouvelle-Écosse (ligne 1)",
-            "xfa:00012": "Numéro de certificat de crédit d'impôt (ligne 5)",
-            "xfa:00013": "Montant du crédit pour placements en capital de risque pour l'innovation de la Nouvelle-Écosse (ligne 5)",
+            "xfa:00004": "Numéro de certificat de crédit d'impôt (rangée 1)",
+            "xfa:00005": "Montant du crédit pour placements en capital de risque pour l'innovation de la Nouvelle-Écosse (rangée 1)",
+            "xfa:00012": "Numéro de certificat de crédit d'impôt (rangée 5)",
+            "xfa:00013": "Montant du crédit pour placements en capital de risque pour l'innovation de la Nouvelle-Écosse (rangée 5)",
             "xfa:00014": "Montant A. Crédit gagné dans l'année courante. Total de la colonne 102.",
             "xfa:00015": "Ligne 100. Crédit gagné dans l'année courante. Montant A de la section 1.",
             "xfa:00022": "Ligne 160. Crédit demandé dans l'année courante. Inscrivez-le à la ligne 562 de l'annexe 5, Calcul supplémentaire de l'impôt – Sociétés.",
@@ -3625,8 +3672,8 @@ def test_manifest_free_t2_schedule349_350_credit_carryback_and_carryforward_roun
             expected_descriptions["xfa:00032"] = "Line 903. Credit to be applied. Third previous tax year."
             expected_descriptions["xfa:00049"] = "Credit available for carryforward for the current tax year."
         else:
-            expected_descriptions["xfa:00005"] = "Montant du crédit pour le capital de risque de la Nouvelle-Écosse (ligne 1)"
-            expected_descriptions["xfa:00013"] = "Montant du crédit pour le capital de risque de la Nouvelle-Écosse (ligne 5)"
+            expected_descriptions["xfa:00005"] = "Montant du crédit pour le capital de risque de la Nouvelle-Écosse (rangée 1)"
+            expected_descriptions["xfa:00013"] = "Montant du crédit pour le capital de risque de la Nouvelle-Écosse (rangée 5)"
             expected_descriptions["xfa:00022"] = "Ligne 160. Crédit demandé dans l'année courante. Inscrivez-le à la ligne 563 de l'annexe 5, Calcul supplémentaire de l'impôt – Sociétés."
     field_ids = list(expected_descriptions)
     for candidate_id, label in expected_descriptions.items():
@@ -3640,9 +3687,7 @@ def test_manifest_free_t2_schedule349_350_credit_carryback_and_carryforward_roun
                     "xfa:00003", "xfa:00027", "xfa:00029", "xfa:00031", "xfa:00048",
                 } else "text"
         )
-        if candidate_id == "xfa:00002" or (
-            candidate_id in {"xfa:00004", "xfa:00012"} and language == "en"
-        ):
+        if candidate_id in {"xfa:00002", "xfa:00004", "xfa:00012"}:
             expected_type = "identifier"
         assert candidate["value_type_candidate"] == expected_type
         assert candidate["review_status"] == "review_required"
@@ -3761,10 +3806,10 @@ def test_manifest_free_t2_schedule360_three_page_rd_credit_roundtrip(
     for candidate_id, label in expected_descriptions.items():
         candidate = candidates[candidate_id]
         assert candidate["localization"]["description_candidate"] == label
-        expected_type = "text" if candidate_id in {
-            "xfa:00002", "xfa:00003" if language == "en" else "xfa:00004",
-        } else "identifier" if candidate_id == (
+        expected_type = "text" if candidate_id == "xfa:00002" else "identifier" if candidate_id == (
             "xfa:00011" if language == "en" else "xfa:00003"
+        ) else "date" if candidate_id == (
+            "xfa:00003" if language == "en" else "xfa:00004"
         ) else "decimal"
         assert candidate["value_type_candidate"] == expected_type
         assert candidate["review_status"] == "review_required"
@@ -4034,12 +4079,12 @@ def test_manifest_free_t2_schedule367_credit_carryback_and_balance_roundtrip(
     assert purpose["landing_url"] == manifest["landing_url"]
 
     selected = {
-        "xfa:00002": "text", "xfa:00003": "identifier", "xfa:00004": "text",
+        "xfa:00002": "text", "xfa:00003": "identifier", "xfa:00004": "date",
         "xfa:00005": "decimal", "xfa:00008": "decimal", "xfa:00010": "decimal",
         "xfa:00011": "decimal", "xfa:00012": "decimal", "xfa:00013": "decimal",
-        "xfa:00015": "decimal", "xfa:00016": "text", "xfa:00017": "decimal",
-        "xfa:00020": "text", "xfa:00021": "decimal", "xfa:00022": "decimal",
-        "xfa:00023": "text", "xfa:00024": "decimal", "xfa:00037": "text",
+        "xfa:00015": "decimal", "xfa:00016": "date", "xfa:00017": "decimal",
+        "xfa:00020": "date", "xfa:00021": "decimal", "xfa:00022": "decimal",
+        "xfa:00023": "date", "xfa:00024": "decimal", "xfa:00037": "date",
         "xfa:00038": "decimal", "xfa:00039": "decimal",
     }
     expected_labels = {
@@ -4161,13 +4206,14 @@ def test_manifest_free_t2_schedule380_three_page_rd_credit_roundtrip(
     assert purpose["landing_url"] == manifest["landing_url"]
 
     selected = {
-        "xfa:00001": "text", "xfa:00002": "identifier", "xfa:00003": "text",
+        "xfa:00001": "text", "xfa:00002": "identifier", "xfa:00003": "date",
         "xfa:00004": "decimal", "xfa:00005": "decimal", "xfa:00006": "decimal",
         "xfa:00007": "decimal", "xfa:00011": "decimal", "xfa:00013": "decimal",
-        "xfa:00014": "decimal", "xfa:00028": "decimal", "xfa:00029": "decimal",
+        "xfa:00014": "decimal", "xfa:00019": "decimal", "xfa:00022": "decimal",
+        "xfa:00024": "decimal", "xfa:00028": "decimal", "xfa:00029": "decimal",
         "xfa:00031": "decimal", "xfa:00032": "decimal", "xfa:00034": "decimal",
-        "xfa:00037": "decimal", "xfa:00040": "text", "xfa:00041": "decimal",
-        "xfa:00044": "text", "xfa:00045": "decimal", "xfa:00046": "decimal",
+        "xfa:00037": "decimal", "xfa:00040": "date", "xfa:00041": "decimal",
+        "xfa:00044": "date", "xfa:00045": "decimal", "xfa:00046": "decimal",
         "xfa:00047": "text", "xfa:00048": "decimal", "xfa:00085": "text",
         "xfa:00086": "decimal", "xfa:00087": "decimal", "xfa:00089": "decimal",
         "xfa:00091": "decimal", "xfa:00096": "decimal", "xfa:00103": "decimal",
@@ -4185,6 +4231,18 @@ def test_manifest_free_t2_schedule380_three_page_rd_credit_roundtrip(
         "xfa:00011": (
             "Amount B. Credit at the end of the previous tax year.",
             "Montant B. Crédit à la fin de l'année d'imposition précédente.",
+        ),
+        "xfa:00019": (
+            "Line 123. Repayments for assistance related to an expenditure made before April 12, 2017 multiplied by 20%.",
+            "Ligne 123. Remboursements d'aide qui ont trait à une dépense faite avant le 12 avril 2017 multipliés par 20 %.",
+        ),
+        "xfa:00022": (
+            "Line 124. Repayments for assistance related to an expenditure made after April 11, 2017 multiplied by 15%.",
+            "Ligne 124. Remboursements d'aide qui ont trait à une dépense faite après le 11 avril 2017 multipliés par 15 %.",
+        ),
+        "xfa:00024": (
+            "Line 126. Line 107 in Part 1 multiplied by 15%.",
+            "Ligne 126. Ligne 107 de la section 1 multipliée par 15 %.",
         ),
         "xfa:00028": (
             "Line 150. Credit renounced.",
@@ -4288,6 +4346,726 @@ def test_manifest_free_t2_schedule380_three_page_rd_credit_roundtrip(
 
 
 @pytest.mark.parametrize("language", ("en", "fr"))
+def test_manifest_free_t2_schedule28_association_election_roundtrip(
+    tmp_path, monkeypatch, capsys, language,
+):
+    """One-page association election: identity, dates, and repeated corporation rows."""
+    for key in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GOOGLE_API_KEY"):
+        monkeypatch.delenv(key, raising=False)
+    database, manifests, pdfs, _ = _harvest_pinned_t2_form_id(
+        tmp_path, monkeypatch, capsys, "T2SCH28",
+    )
+    manifest = manifests[language]
+    digest = manifest["sha256"]
+    description = describe_intake(database, sha256=digest)["documents"][0]
+    assert description["identity"]["source_form_id"] == "T2SCH28"
+    assert description["identity"]["source_language"] == language
+    assert description["identity"]["source_title"] == manifest["title"].split(" ", 1)[1]
+
+    selected = {
+        "xfa:00005": "text",
+        "xfa:00006": "identifier",
+        "xfa:00007": "date",
+        "xfa:00008": "text",
+        "xfa:00009": "identifier",
+        "xfa:00036": "text",
+        "xfa:00037": "identifier",
+    }
+    expected_labels = {
+        "xfa:00005": (
+            "Line 030. Name of the third corporation.",
+            "Ligne 030. Nom de la tierce société.",
+        ),
+        "xfa:00006": (
+            "Line 040. Business Number. 9 digits. 2 letters. 4 digits.",
+            "Numéro d'entreprise. 9 chiffres, 2 lettres et 4 chiffres.",
+        ),
+        "xfa:00007": (
+            "Line 050. Tax year-end. Year 4 digits. Month 2 digits. Day 2 digits.",
+            "Ligne 050. Fin de l'année d'imposition. Année 4 chiffres. Mois 2 chiffres. Jour 2 chiffres.",
+        ),
+        "xfa:00008": (
+            "Line 100. Name of each corporation that would, but for this election, be deemed to be associated with each other. Row 1.",
+            "Ligne 100. Nom de toutes les sociétés qui seraient réputées associées les unes aux autres si ce n'était du présent choix. Rangée 1.",
+        ),
+        "xfa:00009": (
+            'Line 200. Business Number, if a corporation is not registered, enter "NR". 9 digits. 2 letters. 4 digits. Row 1.',
+            "Ligne 200. Numéro d'entreprise, si une société n'est pas enregistrée, enter « PE ». Rangée 1.",
+        ),
+    }
+    candidates = {field["candidate_id"]: field for field in description["field_candidates"]}
+    for field_id, expected_type in selected.items():
+        candidate = candidates[field_id]
+        assert candidate["value_type_candidate"] == expected_type
+        assert candidate["review_status"] == "review_required"
+        assert candidate["pdf_binding_status"] == "unique_widget_path_candidate"
+        assert candidate["widget_candidates"][0]["display_bbox"]
+    for field_id, labels in expected_labels.items():
+        assert candidates[field_id]["localization"]["description_candidate"] == labels[
+            0 if language == "en" else 1
+        ]
+    for field_id in ("xfa:00036", "xfa:00037"):
+        assert candidates[field_id]["localization"]["description_candidate"].endswith(
+            "Row 15." if language == "en" else "Rangée 15."
+        )
+    row_business_numbers = [f"xfa:{index:05d}" for index in range(9, 38, 2)]
+    assert all(candidates[field_id]["value_type_candidate"] == "identifier"
+               for field_id in row_business_numbers)
+
+    runtime_schema = json.loads(
+        (ROOT / "cra_forms/schemas/generic-intake-runtime-result.schema.json").read_text()
+    )
+    all_read = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "read-intake", "--pdf", str(pdfs[language]),
+         "--database", str(database), "--template-sha256", digest],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    all_result = json.loads(all_read.stdout)
+    validate_contract(runtime_schema, all_result)
+    assert len(all_result["fields"]) == len(candidates) == 38
+    assert {field["candidate_id"] for field in all_result["fields"]} == set(candidates)
+    assert all_result["status"] == "partial"
+
+    values = {
+        "xfa:00005": "Example Third Corporation",
+        "xfa:00006": "000123456RC0001",
+        "xfa:00007": "2025-12-31",
+        "xfa:00008": "Associated Example Ltd.",
+        "xfa:00009": "NR",
+        "xfa:00036": "Final Association Ltd.",
+        "xfa:00037": "000000123RC0001",
+    }
+    request = tmp_path / f"t2sch28-{language}-fill.json"
+    request.write_text(json.dumps({
+        "schema_version": "1", "template_sha256": digest, "values": values,
+    }), encoding="utf-8")
+    output = tmp_path / f"t2sch28-{language}-filled.pdf"
+    filled = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "fill-intake", "--pdf", str(pdfs[language]),
+         "--database", str(database), "--request", str(request), "--output", str(output)],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    fill_result = json.loads(filled.stdout)
+    validate_contract(runtime_schema, fill_result)
+    assert {field["candidate_id"]: field["readback_value"]
+            for field in fill_result["written"]} == values
+    assert all(field["evidence"][0]["bbox"] for field in fill_result["written"])
+
+    readback = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "read-intake", "--pdf", str(output),
+         "--database", str(database), "--template-sha256", digest,
+         *(argument for field_id in values for argument in ("--field", field_id))],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    read_result = json.loads(readback.stdout)
+    validate_contract(runtime_schema, read_result)
+    assert {field["candidate_id"]: field["value"] for field in read_result["fields"]} == values
+    assert all(field["evidence"][0]["bbox"] for field in read_result["fields"])
+
+
+@pytest.mark.parametrize("language", ("en", "fr"))
+def test_manifest_free_t2_schedule309_certificate_rows_roundtrip(
+    tmp_path, monkeypatch, capsys, language,
+):
+    """Read every row and roundtrip certificate IDs plus amounts at both table ends."""
+    for key in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GOOGLE_API_KEY"):
+        monkeypatch.delenv(key, raising=False)
+    database, manifests, pdfs, _ = _harvest_pinned_t2_form_id(
+        tmp_path, monkeypatch, capsys, "T2SCH309",
+    )
+    manifest = manifests[language]
+    digest = manifest["sha256"]
+    document = describe_intake(database, sha256=digest)["documents"][0]
+    assert document["identity"]["source_form_id"] == "T2SCH309"
+    assert document["identity"]["source_language"] == language
+    assert document["identity"]["source_title"] == manifest["title"].split(" ", 1)[1]
+    candidates = {field["candidate_id"]: field for field in document["field_candidates"]}
+    assert len(candidates) == 46
+
+    selected = {
+        "xfa:00002": "text", "xfa:00003": "identifier", "xfa:00004": "date",
+        "xfa:00005": "identifier", "xfa:00006": "decimal",
+        "xfa:00043": "identifier", "xfa:00044": "decimal",
+    }
+    for field_id, value_type in selected.items():
+        field = candidates[field_id]
+        assert field["value_type_candidate"] == value_type
+        assert field["review_status"] == "review_required"
+        assert field["pdf_binding_status"] == "unique_widget_path_candidate"
+        assert field["widget_candidates"][0]["display_bbox"]
+    certificate_labels = {
+        "xfa:00005": (
+            "Certificate number (row 1)" if language == "en"
+            else "Numéro de certificat (rangée 1)"
+        ),
+        "xfa:00043": (
+            "Certificate number (row 20)" if language == "en"
+            else "Numéro de certificat (rangée 20)"
+        ),
+    }
+    for field_id, label in certificate_labels.items():
+        assert candidates[field_id]["localization"]["description_candidate"] == label
+        assert candidates[field_id]["value_type_method"] == "xfa_certificate_number_label_v1"
+    assert all(candidates[f"xfa:{index:05d}"]["value_type_candidate"] == "identifier"
+               for index in range(5, 44, 2))
+
+    runtime_schema = json.loads(
+        (ROOT / "cra_forms/schemas/generic-intake-runtime-result.schema.json").read_text()
+    )
+    all_read = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "read-intake", "--pdf", str(pdfs[language]),
+         "--database", str(database), "--template-sha256", digest],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    all_result = json.loads(all_read.stdout)
+    validate_contract(runtime_schema, all_result)
+    assert len(all_result["fields"]) == len(candidates)
+    assert {field["candidate_id"] for field in all_result["fields"]} == set(candidates)
+    selected_blank = {field["candidate_id"]: field for field in all_result["fields"]
+                      if field["candidate_id"] in selected}
+    assert all(field["value_status"] == "blank" for field in selected_blank.values())
+
+    values = {
+        "xfa:00002": "Example Corporation",
+        "xfa:00003": "000123456RC0001",
+        "xfa:00004": "2025-12-31",
+        "xfa:00005": "0000000001",
+        "xfa:00006": "1250.75",
+        "xfa:00043": "0000000020",
+        "xfa:00044": "8750.25",
+    }
+    request = tmp_path / f"t2sch309-{language}-fill.json"
+    request.write_text(json.dumps({
+        "schema_version": "1", "template_sha256": digest, "values": values,
+    }), encoding="utf-8")
+    output = tmp_path / f"t2sch309-{language}-filled.pdf"
+    filled = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "fill-intake", "--pdf", str(pdfs[language]),
+         "--database", str(database), "--request", str(request), "--output", str(output)],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    fill_result = json.loads(filled.stdout)
+    validate_contract(runtime_schema, fill_result)
+    assert {field["candidate_id"]: field["readback_value"]
+            for field in fill_result["written"]} == values
+
+    readback = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "read-intake", "--pdf", str(output),
+         "--database", str(database), "--template-sha256", digest,
+         *(argument for field_id in values for argument in ("--field", field_id))],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    read_result = json.loads(readback.stdout)
+    validate_contract(runtime_schema, read_result)
+    assert {field["candidate_id"]: field["value"] for field in read_result["fields"]} == values
+    assert all(field["evidence"][0]["bbox"] for field in read_result["fields"])
+
+
+@pytest.mark.parametrize("language", ("en", "fr"))
+def test_manifest_free_t2_schedule322_pei_tax_calculation_roundtrip(
+    tmp_path, monkeypatch, capsys, language,
+):
+    """Current PEI schedule: identify every XFA candidate and roundtrip prorating inputs."""
+    for key in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GOOGLE_API_KEY"):
+        monkeypatch.delenv(key, raising=False)
+    database, manifests, pdfs, _ = _harvest_pinned_t2_form_id(
+        tmp_path, monkeypatch, capsys, "T2SCH322",
+    )
+    manifest = manifests[language]
+    digest = manifest["sha256"]
+    document = describe_intake(database, sha256=digest)["documents"][0]
+    assert document["identity"]["source_form_id"] == "T2SCH322"
+    assert document["identity"]["source_language"] == language
+    assert document["identity"]["source_title"] == manifest["title"].split(" ", 1)[1]
+    candidates = {field["candidate_id"]: field for field in document["field_candidates"]}
+    assert len(candidates) == 91
+
+    selected = {
+        "xfa:00001": "text", "xfa:00002": "identifier", "xfa:00003": "date",
+        "xfa:00005": "decimal", "xfa:00079": "integer",
+        "xfa:00088": "decimal",
+    }
+    for field_id, value_type in selected.items():
+        field = candidates[field_id]
+        assert field["value_type_candidate"] == value_type
+        assert field["review_status"] == "review_required"
+        assert field["pdf_binding_status"] == "unique_widget_path_candidate"
+        assert field["widget_candidates"][0]["display_bbox"]
+    assert candidates["xfa:00079"]["value_type_method"] == "xfa_count_label_v1"
+    assert all(candidates[f"xfa:{index:05d}"]["value_type_candidate"] == "integer"
+               for index in (68, 69, 72, 73, 78, 79, 82, 83))
+
+    runtime_schema = json.loads(
+        (ROOT / "cra_forms/schemas/generic-intake-runtime-result.schema.json").read_text()
+    )
+    all_read = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "read-intake", "--pdf", str(pdfs[language]),
+         "--database", str(database), "--template-sha256", digest],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    all_result = json.loads(all_read.stdout)
+    validate_contract(runtime_schema, all_result)
+    assert all_result["status"] == "partial"
+    assert len(all_result["fields"]) == len(candidates)
+    assert {field["candidate_id"] for field in all_result["fields"]} == set(candidates)
+    assert all(field["value_status"] == "blank"
+               for field in all_result["fields"] if field["candidate_id"] in selected)
+
+    values = {
+        "xfa:00001": "Prince Edward Example Ltd.",
+        "xfa:00002": "000123456RC0001",
+        "xfa:00003": "2025-06-30",
+        "xfa:00005": "250000.00",
+        "xfa:00079": "365",
+        "xfa:00088": "37500.00",
+    }
+    request = tmp_path / f"t2sch322-{language}-fill.json"
+    request.write_text(json.dumps({
+        "schema_version": "1", "template_sha256": digest, "values": values,
+    }), encoding="utf-8")
+    output = tmp_path / f"t2sch322-{language}-filled.pdf"
+    filled = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "fill-intake", "--pdf", str(pdfs[language]),
+         "--database", str(database), "--request", str(request), "--output", str(output)],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    fill_result = json.loads(filled.stdout)
+    validate_contract(runtime_schema, fill_result)
+    assert {field["candidate_id"]: field["readback_value"]
+            for field in fill_result["written"]} == values
+    assert all(field["evidence"][0]["bbox"] for field in fill_result["written"])
+
+    readback = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "read-intake", "--pdf", str(output),
+         "--database", str(database), "--template-sha256", digest,
+         *(argument for field_id in values for argument in ("--field", field_id))],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    read_result = json.loads(readback.stdout)
+    validate_contract(runtime_schema, read_result)
+    assert {field["candidate_id"]: field["value"] for field in read_result["fields"]} == values
+    assert all(field["evidence"][0]["bbox"] for field in read_result["fields"])
+
+
+@pytest.mark.parametrize("language", ("en", "fr"))
+def test_manifest_free_t2_schedule310_investment_credit_roundtrip(
+    tmp_path, monkeypatch, capsys, language,
+):
+    """PDF-only intake recovers purpose and roundtrips a four-row credit schedule."""
+    for key in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GOOGLE_API_KEY"):
+        monkeypatch.delenv(key, raising=False)
+    database, manifests, pdfs, by_language = _harvest_pinned_t2_form_id(
+        tmp_path, monkeypatch, capsys, "T2SCH310",
+    )
+    manifest = manifests[language]
+    digest = manifest["sha256"]
+    purpose = {
+        "en": "To claim the Newfoundland and Labrador manufacturing and processing investment tax credit, file a completed copy of this schedule with your T2 Corporation Income Tax Return.",
+        "fr": "Pour demander le crédit d'impôt à l'investissement de Terre-Neuve-et-Labrador pour la fabrication et la transformation, joignez une copie dûment remplie de cette annexe à votre déclaration de revenus des sociétés T2.",
+    }[language]
+    assert manifest["purpose"] == ""
+    assert by_language[language]["landing_page_purpose_candidate"] == purpose
+    assert by_language[language]["landing_page_purpose_method"] == "pdf-first-page-purpose-bullet-v1"
+
+    document = describe_intake(database, sha256=digest)["documents"][0]
+    assert document["identity"]["source_form_id"] == "T2SCH310"
+    assert document["identity"]["source_language"] == language
+    assert document["landing_evidence"][0]["purpose_candidate"] == purpose
+    candidates = {field["candidate_id"]: field for field in document["field_candidates"]}
+    assert len(candidates) == 100
+
+    selected = {
+        "xfa:00001": "text", "xfa:00002": "identifier", "xfa:00003": "date",
+        "xfa:00006": "text", "xfa:00007": "text", "xfa:00008": "date",
+        "xfa:00009": "decimal", "xfa:00018": "text", "xfa:00019": "text",
+        "xfa:00020": "date", "xfa:00021": "decimal", "xfa:00022": "decimal",
+        "xfa:00040": "decimal",
+    }
+    for field_id, value_type in selected.items():
+        field = candidates[field_id]
+        assert field["value_type_candidate"] == value_type
+        assert field["review_status"] == "review_required"
+        assert field["pdf_binding_status"] == "unique_widget_path_candidate"
+        assert field["widget_candidates"][0]["display_bbox"]
+
+    runtime_schema = json.loads(
+        (ROOT / "cra_forms/schemas/generic-intake-runtime-result.schema.json").read_text()
+    )
+    all_read = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "read-intake", "--pdf", str(pdfs[language]),
+         "--database", str(database), "--template-sha256", digest],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    all_result = json.loads(all_read.stdout)
+    validate_contract(runtime_schema, all_result)
+    assert all_result["status"] == "partial"
+    assert len(all_result["fields"]) == len(candidates)
+    assert {field["candidate_id"] for field in all_result["fields"]} == set(candidates)
+    assert all(field["value_status"] == "blank"
+               for field in all_result["fields"] if field["candidate_id"] in selected)
+
+    values = {
+        "xfa:00001": "Labrador Manufacturing Example Ltd.",
+        "xfa:00002": "000123456RC0001",
+        "xfa:00003": "2025-12-31",
+        "xfa:00006": "43",
+        "xfa:00007": "Eligible equipment row one",
+        "xfa:00008": "2025-02-14",
+        "xfa:00009": "125000.00",
+        "xfa:00018": "53",
+        "xfa:00019": "Eligible equipment row four",
+        "xfa:00020": "2025-10-01",
+        "xfa:00021": "75000.00",
+        "xfa:00022": "200000.00",
+        "xfa:00040": "12000.00",
+    }
+    request = tmp_path / f"t2sch310-{language}-fill.json"
+    request.write_text(json.dumps({
+        "schema_version": "1", "template_sha256": digest, "values": values,
+    }), encoding="utf-8")
+    output = tmp_path / f"t2sch310-{language}-filled.pdf"
+    filled = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "fill-intake", "--pdf", str(pdfs[language]),
+         "--database", str(database), "--request", str(request), "--output", str(output)],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    fill_result = json.loads(filled.stdout)
+    validate_contract(runtime_schema, fill_result)
+    assert {field["candidate_id"]: field["readback_value"]
+            for field in fill_result["written"]} == values
+    assert all(field["evidence"][0]["bbox"] for field in fill_result["written"])
+
+    readback = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "read-intake", "--pdf", str(output),
+         "--database", str(database), "--template-sha256", digest,
+         *(argument for field_id in values for argument in ("--field", field_id))],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    read_result = json.loads(readback.stdout)
+    validate_contract(runtime_schema, read_result)
+    assert {field["candidate_id"]: field["value"] for field in read_result["fields"]} == values
+    assert all(field["evidence"][0]["bbox"] for field in read_result["fields"])
+
+
+@pytest.mark.parametrize("language", ("en", "fr"))
+def test_manifest_free_t2_schedule572_calculated_credit_amounts_roundtrip(
+    tmp_path, monkeypatch, capsys, language,
+):
+    """Roundtrip every writable candidate and keep calculated outputs monetary."""
+    for key in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GOOGLE_API_KEY"):
+        monkeypatch.delenv(key, raising=False)
+    database, manifests, pdfs, by_language = _harvest_pinned_t2_form_id(
+        tmp_path, monkeypatch, capsys, "T2SCH572",
+    )
+    manifest = manifests[language]
+    digest = manifest["sha256"]
+    initial_document = describe_intake(database, sha256=digest)["documents"][0]
+    initial_transfer = next(
+        rule for rule in initial_document["pdf_rule_candidates"]
+        if "line 106" in rule["text"].casefold() or "ligne 106" in rule["text"].casefold()
+    )
+    initial_relation = initial_transfer["field_relation_candidates"][0]
+    assert initial_relation["destination_form_id_candidates"] == ["T2SCH5"]
+    assert initial_relation["cross_document_target_status"] == "target_not_ingested"
+    assert initial_relation["cross_document_field_match_candidates"] == []
+    with sqlite3.connect(database) as db:
+        assert db.execute(
+            "SELECT count(*) FROM intake_pdf_rule_cross_document_field_matches "
+            "WHERE source_sha256=?", (digest,),
+        ).fetchone() == (0,)
+
+    # Add the explicitly named destination form to the same intake database.
+    # Cross-document matches remain review-only even when exact printed lines
+    # and language agree.
+    for target_language, suffix in (("en", "e"), ("fr", "f")):
+        target_pdf = ROOT / f"data/sources/t2-schedules/t2sch5-fill-25{suffix}.pdf"
+        ingest_unclassified_pdf(
+            target_pdf, database, source_form_id="T2SCH5", source_language=target_language,
+        )
+    purpose = by_language[language]["landing_page_purpose_candidate"]
+    assert purpose
+    described = describe_intake(database, sha256=digest)
+    intake_schema = json.loads((ROOT / "cra_forms/schemas/generic-intake-result.schema.json").read_text())
+    Draft202012Validator(intake_schema).validate(described)
+    with sqlite3.connect(database) as db:
+        stored_matches = db.execute(
+            "SELECT target_form_id_candidate,printed_identifier,match_method,review_status,target_status "
+            "FROM intake_pdf_rule_cross_document_field_matches WHERE source_sha256=?",
+            (digest,),
+        ).fetchall()
+        assert stored_matches == [(
+            "T2SCH5", "474", "explicit_schedule_and_exact_line_v1",
+            "review_required", "unresolved",
+        )]
+        assert db.execute("PRAGMA foreign_key_check").fetchall() == []
+    document = described["documents"][0]
+    assert document["identity"]["source_form_id"] == "T2SCH572"
+    assert document["identity"]["source_language"] == language
+    assert document["landing_evidence"][0]["purpose_candidate"] == purpose
+    written_rules = document["pdf_rule_candidates"]
+    assert len(written_rules) == (10 if language == "en" else 11)
+    assert all(rule["language"] == language
+               and rule["review_status"] == "review_required"
+               and rule["logic_status"] == "text_only"
+               and rule["text"].strip()
+               and rule["source_spans"]
+               and rule["bbox"]
+               and all(span["bbox"] and span["extraction_method"] == "embedded_text"
+                       for span in rule["source_spans"])
+               for rule in written_rules)
+    bilingual_rules = suggest_bilingual_pdf_rule_pairs(
+        database, manifests["en"]["sha256"], manifests["fr"]["sha256"],
+    )
+    schedule5_rule_pair = next(
+        pair for pair in bilingual_rules["pairs"]
+        if any(reference["identifiers"] == ["106"]
+               for reference in pair["reference_signature"])
+        and any(reference["identifiers"] == ["474"]
+                for reference in pair["reference_signature"])
+    )
+    assert schedule5_rule_pair["review_status"] == "review_required"
+    assert schedule5_rule_pair["logic_status"] == "text_only"
+    assert schedule5_rule_pair["semantic_equivalence"] is False
+    assert "line 106" in schedule5_rule_pair["english"]["text"].casefold()
+    assert "ligne 106" in schedule5_rule_pair["french"]["text"].casefold()
+    rule_text = "\n".join(rule["text"] for rule in written_rules)
+    filing_instruction = {
+        "en": "file this schedule with your T2 Corporation Income Tax Return",
+        "fr": "joignez-la à votre T2 – Déclaration de revenus des sociétés",
+    }[language]
+    schedule5_transfer = {
+        "en": "Enter the amount from line 106 on line 474 of Schedule 5",
+        "fr": "Inscrivez le montant de la ligne 106 à la ligne 474 de l'annexe 5",
+    }[language]
+    assert filing_instruction.casefold() in rule_text.casefold()
+    assert schedule5_transfer.casefold() in rule_text.casefold()
+    candidates = {field["candidate_id"]: field for field in document["field_candidates"]}
+    assert len(candidates) == (158 if language == "en" else 157)
+    external_transfer = next(rule for rule in written_rules
+                             if "line 106" in rule["text"].casefold()
+                             or "ligne 106" in rule["text"].casefold())
+    external_relation = external_transfer["field_relation_candidates"][0]
+    assert external_relation["relation_candidate"] == "source_to_destination"
+    assert external_relation["source_identifiers"] == ["106"]
+    assert external_relation["destination_identifiers"] == ["474"]
+    assert external_relation["source_field_candidate_ids"]
+    assert external_relation["destination_field_candidate_ids"] == []
+    assert external_relation["resolution_status"] == "unresolved"
+    assert external_relation["destination_form_id_candidates"] == ["T2SCH5"]
+    assert external_relation["cross_document_target_status"] == "field_candidates_found"
+    external_matches = external_relation["cross_document_field_match_candidates"]
+    assert len(external_matches) == 1
+    assert external_matches[0]["target_form_id_candidate"] == "T2SCH5"
+    assert external_matches[0]["printed_identifier"] == "474"
+    assert external_matches[0]["target_sha256"] == hashlib.sha256(
+        (ROOT / f"data/sources/t2-schedules/t2sch5-fill-25{'e' if language == 'en' else 'f'}.pdf").read_bytes()
+    ).hexdigest()
+    assert external_matches[0]["review_status"] == "review_required"
+    assert external_matches[0]["target_status"] == "unresolved"
+    assert all(candidates[field_id]["printed_identifier"] == "106"
+               for field_id in external_relation["source_field_candidate_ids"])
+    same_form_transfer = next(rule for rule in written_rules
+                              if "line 330" in rule["text"].casefold()
+                              or "ligne 330" in rule["text"].casefold())
+    same_form_relation = same_form_transfer["field_relation_candidates"][0]
+    assert same_form_relation["relation_candidate"] == "source_to_destination"
+    assert same_form_relation["source_identifiers"] == ["330"]
+    assert same_form_relation["destination_identifiers"] == ["440"]
+    assert same_form_relation["source_field_candidate_ids"]
+    assert same_form_relation["destination_field_candidate_ids"]
+    assert same_form_relation["resolution_status"] == "unresolved"
+    assert all(candidates[field_id]["printed_identifier"] == printed_identifier
+               for field_ids, printed_identifier in (
+                   (same_form_relation["source_field_candidate_ids"], "330"),
+                   (same_form_relation["destination_field_candidate_ids"], "440"),
+               ) for field_id in field_ids)
+    if language == "en":
+        monkeypatch.setattr(
+            generic_intake_module, "INTAKE_EXTRACTOR_VERSION", "cross-document-refresh-test",
+        )
+        ingest_unclassified_pdf(
+            ROOT / "data/sources/t2-schedules/t2sch5-fill-25e.pdf", database,
+            source_form_id="T2SCH5", source_language="en",
+        )
+        with sqlite3.connect(database) as db:
+            assert db.execute(
+                "SELECT count(*) FROM intake_pdf_rule_cross_document_field_matches "
+                "WHERE target_sha256=?", (external_matches[0]["target_sha256"],),
+            ).fetchone() == (0,)
+        describe_intake(database, sha256=digest)
+        with sqlite3.connect(database) as db:
+            assert db.execute(
+                "SELECT count(*) FROM intake_pdf_rule_cross_document_field_matches "
+                "WHERE source_sha256=? AND printed_identifier='474'", (digest,),
+            ).fetchone() == (1,)
+    assert all(field["localization"]["language"] == language
+               and field["localization"]["description_candidate"]
+               and field["widget_candidates"]
+               and all(widget["display_bbox"] and widget["pdf_user_bbox"]
+                       for widget in field["widget_candidates"])
+               for field in candidates.values())
+    assert sum(field["value_type_candidate"] != "unknown"
+               for field in candidates.values()) == (152 if language == "en" else 151)
+    assert sum(bool(field["localization"]["fill_instruction_candidate"])
+               for field in candidates.values()) == 27
+
+    calculated_amount_ids = {
+        "en": ("xfa:00075", "xfa:00078"),
+        "fr": ("xfa:00074", "xfa:00077"),
+    }[language]
+    selected = {
+        "xfa:00001": "text", "xfa:00002": "identifier", "xfa:00003": "date",
+        calculated_amount_ids[0]: "decimal", calculated_amount_ids[1]: "decimal",
+    }
+    for field_id, value_type in selected.items():
+        field = candidates[field_id]
+        assert field["value_type_candidate"] == value_type
+        assert field["review_status"] == "review_required"
+        assert field["pdf_binding_status"] == "unique_widget_path_candidate"
+        assert field["widget_candidates"][0]["display_bbox"]
+    assert all(candidates[field_id]["value_type_method"] == "xfa_calculated_line_amount_v1"
+               for field_id in calculated_amount_ids)
+    assert "125" in candidates[calculated_amount_ids[0]]["localization"]["description_candidate"]
+    assert "130" in candidates[calculated_amount_ids[1]]["localization"]["description_candidate"]
+
+    runtime_schema = json.loads(
+        (ROOT / "cra_forms/schemas/generic-intake-runtime-result.schema.json").read_text()
+    )
+    all_read = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "read-intake", "--pdf", str(pdfs[language]),
+         "--database", str(database), "--template-sha256", digest],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    all_result = json.loads(all_read.stdout)
+    validate_contract(runtime_schema, all_result)
+    assert all_result["status"] == "partial"
+    assert len(all_result["fields"]) == len(candidates)
+    assert {field["candidate_id"] for field in all_result["fields"]} == set(candidates)
+    assert all(field["value_status"] == "blank"
+               for field in all_result["fields"] if field["candidate_id"] in selected)
+    unsupported = [field for field in all_result["fields"]
+                   if field["value_status"] == "unsupported"]
+    # Six no-UI clear-data/note controls remain unsupported. The two repeated
+    # day-count operands now resolve through their exact indexed native fields.
+    assert len(unsupported) == 6
+    assert {issue["candidate_id"] for issue in all_result["issues"]} >= {
+        field["candidate_id"] for field in unsupported
+    }
+    fallback_labels = {
+        "en": ("Business number of associated corporation", "Expenditure limit allocated"),
+        "fr": ("Numéro d'entreprise de la société associée", "Limite de dépenses attribuée"),
+    }[language]
+    native_fallback_fields = [
+        field for field in all_result["fields"]
+        if field["value_source_method"] == "native_pdf_value_v1"
+        and any(label in field["description_candidate"] for label in fallback_labels)
+    ]
+    assert len(native_fallback_fields) == 20
+    assert all(field["binding_status_candidate"] == "native_candidate"
+               for field in native_fallback_fields)
+    day_count_ids = {
+        "en": ("xfa:00074", "xfa:00077"),
+        "fr": ("xfa:00073", "xfa:00076"),
+    }[language]
+    day_count_fields = [next(field for field in all_result["fields"]
+                             if field["candidate_id"] == candidate_id)
+                        for candidate_id in day_count_ids]
+    assert all(field["value_status"] == "blank"
+               and field["value_type_candidate"] == "integer"
+               and field["value_source_method"] == "native_pdf_value_v1"
+               and field["binding_status_candidate"] == "native_candidate"
+               and field["evidence"][0]["bbox"]
+               for field in day_count_fields)
+    zero_amount_field = next(field for field in all_result["fields"]
+                             if field["candidate_id"] == calculated_amount_ids[0])
+    assert zero_amount_field["value_status"] == "blank"
+    assert zero_amount_field["value_type_candidate"] == "decimal"
+    # This form exposes the same Yes/No group as one XFA choice and two native
+    # radio options. Exercise the native options together and leave the alias
+    # candidate out of the write request to avoid conflicting writes.
+    writable_bindings = {
+        "candidate", "native_candidate", "native_radio_option_candidate",
+        "choice_list_candidate",
+    }
+    writable = [field for field in all_result["fields"]
+                if field["value_status"] == "blank"
+                and field["binding_status_candidate"] in writable_bindings]
+    assert len(writable) == (151 if language == "en" else 150)
+    assert sum(field["binding_status_candidate"] == "choice_candidate"
+               for field in all_result["fields"]) == 1
+    values = {}
+    for index, field in enumerate(writable, start=1):
+        field_id = field["candidate_id"]
+        value_type = field["value_type_candidate"]
+        binding = field["binding_status_candidate"]
+        if binding == "native_radio_option_candidate":
+            label = field["description_candidate"].casefold()
+            values[field_id] = "true" if re.search(r"\b(?:yes|oui)\b", label) else "false"
+        elif binding == "choice_list_candidate":
+            options = field["state_options"]
+            values[field_id] = next(option["value"] for option in options
+                                    if option.get("label"))
+        elif value_type == "text":
+            values[field_id] = f"A{index % 10}"
+        elif value_type == "identifier":
+            values[field_id] = "000123456RC0001"
+        elif value_type == "date":
+            values[field_id] = "2026-12-31"
+        elif value_type == "decimal":
+            values[field_id] = "1234.56"
+        elif value_type == "integer":
+            values[field_id] = "365"
+        else:
+            pytest.fail(f"unhandled writable value type: {value_type}")
+    # A populated zero must stay distinct from the blank baseline read above.
+    values[calculated_amount_ids[0]] = "0.00"
+    request = tmp_path / f"t2sch572-{language}-fill.json"
+    request.write_text(json.dumps({
+        "schema_version": "1", "template_sha256": digest, "values": values,
+    }), encoding="utf-8")
+    output = tmp_path / f"t2sch572-{language}-filled.pdf"
+    filled = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "fill-intake", "--pdf", str(pdfs[language]),
+         "--database", str(database), "--request", str(request), "--output", str(output)],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    fill_result = json.loads(filled.stdout)
+    validate_contract(runtime_schema, fill_result)
+    assert fill_result["status"] == "complete"
+    assert len(fill_result["written"]) == (151 if language == "en" else 150)
+    assert {field["candidate_id"]: field["readback_value"]
+            for field in fill_result["written"]} == values
+    assert all(field["evidence"][0]["bbox"] for field in fill_result["written"])
+    with pymupdf.open(pdfs[language]) as original, pymupdf.open(output) as rendered:
+        for field in [*native_fallback_fields, *day_count_fields, zero_amount_field]:
+            evidence = field["evidence"][0]
+            clip = pymupdf.Rect(*evidence["bbox"])
+            matrix = pymupdf.Matrix(3, 3)
+            before = original[evidence["page_index"]].get_pixmap(
+                matrix=matrix, clip=clip, alpha=False,
+            ).samples
+            after = rendered[evidence["page_index"]].get_pixmap(
+                matrix=matrix, clip=clip, alpha=False,
+            ).samples
+            assert before != after, f"filled value is not visibly rendered: {field['candidate_id']}"
+
+    readback = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "read-intake", "--pdf", str(output),
+         "--database", str(database), "--template-sha256", digest,
+         *(argument for field_id in values for argument in ("--field", field_id))],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    read_result = json.loads(readback.stdout)
+    validate_contract(runtime_schema, read_result)
+    assert {field["candidate_id"]: field["value"] for field in read_result["fields"]} == values
+    zero_result = next(field for field in read_result["fields"]
+                       if field["candidate_id"] == calculated_amount_ids[0])
+    assert zero_result["value_status"] == "present"
+    assert zero_result["value"] == "0.00"
+    assert all(field["evidence"][0]["bbox"] for field in read_result["fields"])
+
+
+@pytest.mark.parametrize("language", ("en", "fr"))
 def test_manifest_free_t2_schedule384_four_page_work_experience_tables_roundtrip(
     tmp_path, monkeypatch, capsys, language,
 ):
@@ -4308,7 +5086,7 @@ def test_manifest_free_t2_schedule384_four_page_work_experience_tables_roundtrip
     assert description["landing_evidence"][0]["purpose_candidate"] == purpose_candidate
 
     selected = {
-        2: "text", 3: "identifier", 4: "text",
+        2: "text", 3: "identifier", 4: "date",
         7: "text", 8: "decimal", 10: "decimal", 23: "text", 24: "decimal",
         26: "decimal", 28: "decimal", 33: "text", 34: "decimal", 36: "decimal",
         49: "text", 50: "decimal", 52: "decimal", 54: "decimal",
@@ -4437,7 +5215,7 @@ def test_manifest_free_t2_schedule383_manitoba_tax_calculation_roundtrip(
     assert description["identity"]["source_title"] == manifest["title"].split(" ", 1)[1]
     assert description["landing_evidence"][0]["purpose_candidate"] == purpose_candidate
     selected = {
-        "xfa:00001": "text", "xfa:00002": "identifier", "xfa:00003": "text",
+        "xfa:00001": "text", "xfa:00002": "identifier", "xfa:00003": "date",
         **{f"xfa:{number:05d}": "decimal" for number in
            (5, 6, 7, 8, 9, 10, 12, 14, 15, 16, 17, 18, 19, 21)},
     }
@@ -4569,7 +5347,7 @@ def test_manifest_free_t2_schedule6_disposition_table_and_capital_gain_roundtrip
 
     selected = {
         "xfa:00001": ("text", 0), "xfa:00002": ("identifier", 0),
-        "xfa:00003": ("date", 0), "xfa:00007": ("decimal", 0),
+        "xfa:00003": ("date", 0), "xfa:00007": ("integer", 0),
         "xfa:00008": ("text", 0), "xfa:00009": ("text", 0),
         "xfa:00010": ("date", 0), "xfa:00011": ("decimal", 0),
         "xfa:00012": ("decimal", 0), "xfa:00013": ("decimal", 0),
@@ -5009,11 +5787,11 @@ def test_manifest_free_t2_schedule385_odour_credit_carryforward_roundtrip(
     assert description["landing_evidence"][0]["purpose_candidate"] == purpose_candidate
 
     selected = {
-        "xfa:00001": "text", "xfa:00002": "identifier", "xfa:00003": "text",
+        "xfa:00001": "text", "xfa:00002": "identifier", "xfa:00003": "date",
         "xfa:00004": "decimal", "xfa:00005": "decimal", "xfa:00006": "decimal",
         "xfa:00007": "decimal", "xfa:00008": "decimal", "xfa:00009": "decimal",
-        "xfa:00011": "decimal", "xfa:00012": "decimal", "xfa:00013": "text",
-        "xfa:00014": "decimal", "xfa:00033": "text", "xfa:00034": "decimal",
+        "xfa:00011": "decimal", "xfa:00012": "decimal", "xfa:00013": "date",
+        "xfa:00014": "decimal", "xfa:00033": "date", "xfa:00034": "decimal",
         "xfa:00035": "decimal",
     }
     expected_labels = {
@@ -5173,20 +5951,20 @@ def test_manifest_free_t2_schedule353_related_corporation_table_roundtrip(
     expected = (
         {
             "xfa:00001": ("Line 200. Name of each corporation that is a member of the related group. Row 1.", "text"),
-            "xfa:00002": ("Line 300. Business Number. If a corporation is not registered, enter NR. Row 1.", "text"),
+            "xfa:00002": ("Line 300. Business Number. If a corporation is not registered, enter NR. Row 1.", "identifier"),
             "xfa:00003": ("Line 400. Allocation of basic capital deduction for the year. Row 1.", "decimal"),
             "xfa:00034": ("Line 200. Name of each corporation that is a member of the related group. Row 12.", "text"),
-            "xfa:00035": ("Line 300. Business Number. If a corporation is not registered, enter NR. Row 12.", "text"),
+            "xfa:00035": ("Line 300. Business Number. If a corporation is not registered, enter NR. Row 12.", "identifier"),
             "xfa:00036": ("Line 400. Allocation of basic capital deduction for the year. Row 12.", "decimal"),
             "xfa:00037": ("Line 410. Total.", "decimal"),
         }
         if language == "en" else
         {
             "xfa:00001": ("Ligne 200. Nom de chaque société membre du groupe lié. Rangée 1.", "text"),
-            "xfa:00002": ("Ligne 300. Numéro d'entreprise. Si la société n'est pas enregistrée, inscrivez PE. Rangée 1.", "text"),
+            "xfa:00002": ("Ligne 300. Numéro d'entreprise. Si la société n'est pas enregistrée, inscrivez PE. Rangée 1.", "identifier"),
             "xfa:00003": ("Ligne 400. Répartition de l'abattement de capital de base pour l'année. Rangée 1.", "decimal"),
             "xfa:00034": ("Ligne 200. Nom de chaque société membre du groupe lié. Rangée 12.", "text"),
-            "xfa:00035": ("Ligne 300. Numéro d'entreprise. Si la société n'est pas enregistrée, inscrivez PE. Rangée 12.", "text"),
+            "xfa:00035": ("Ligne 300. Numéro d'entreprise. Si la société n'est pas enregistrée, inscrivez PE. Rangée 12.", "identifier"),
             "xfa:00036": ("Ligne 400. Répartition de l'abattement de capital de base pour l'année. Rangée 12.", "decimal"),
             "xfa:00037": ("Ligne 410. Total.", "decimal"),
         }
@@ -5268,12 +6046,12 @@ def test_manifest_free_t2_schedule306_related_group_allocation_roundtrip(
          "xfa:00036": 'Business Number (if a corporation is not registered, enter "NR") (row 12)',
          "xfa:00037": "Allocation of capital deduction for the year $ (row 12)"}
         if language == "en" else
-        {"xfa:00002": "Raison sociale de toutes les sociétés membres du groupe lié (ligne 1)",
-         "xfa:00003": "Numéro d'entreprise (si la société n'est pas enregistrée, inscrivez « PE ») (ligne 1)",
-         "xfa:00004": "Répartition de l'abattement de capital pour l'année $ (ligne 1)",
-         "xfa:00035": "Raison sociale de toutes les sociétés membres du groupe lié (ligne 12)",
-         "xfa:00036": "Numéro d'entreprise (si la société n'est pas enregistrée, inscrivez « PE ») (ligne 12)",
-         "xfa:00037": "Répartition de l'abattement de capital pour l'année $ (ligne 12)"}
+        {"xfa:00002": "Raison sociale de toutes les sociétés membres du groupe lié (rangée 1)",
+         "xfa:00003": "Numéro d'entreprise (si la société n'est pas enregistrée, inscrivez « PE ») (rangée 1)",
+         "xfa:00004": "Répartition de l'abattement de capital pour l'année $ (rangée 1)",
+         "xfa:00035": "Raison sociale de toutes les sociétés membres du groupe lié (rangée 12)",
+         "xfa:00036": "Numéro d'entreprise (si la société n'est pas enregistrée, inscrivez « PE ») (rangée 12)",
+         "xfa:00037": "Répartition de l'abattement de capital pour l'année $ (rangée 12)"}
     )
     for candidate_id, header in expected_headers.items():
         candidate = candidates[candidate_id]
@@ -5356,10 +6134,10 @@ def test_manifest_free_t2_schedule303_french_xfa_table_path_roundtrip(
          last_receipt_id: f"Tax credit receipt number (row {last_row_number})",
          last_amount_id: f"Newfoundland and Labrador direct equity tax credit (row {last_row_number})"}
         if language == "en" else
-        {"xfa:00005": "Numéro du reçu du crédit d'impôt (ligne 1)",
-         "xfa:00006": "Crédit d''impôt de Terre-Neuve-et- Labrador pour placements directs en capital de risque (ligne 1)",
-         last_receipt_id: f"Numéro du reçu du crédit d'impôt (ligne {last_row_number})",
-         last_amount_id: f"Crédit d''impôt de Terre-Neuve-et- Labrador pour placements directs en capital de risque (ligne {last_row_number})"}
+        {"xfa:00005": "Numéro du reçu du crédit d'impôt (rangée 1)",
+         "xfa:00006": "Crédit d''impôt de Terre-Neuve-et- Labrador pour placements directs en capital de risque (rangée 1)",
+         last_receipt_id: f"Numéro du reçu du crédit d'impôt (rangée {last_row_number})",
+         last_amount_id: f"Crédit d''impôt de Terre-Neuve-et- Labrador pour placements directs en capital de risque (rangée {last_row_number})"}
     )
     for candidate_id, header in expected_headers.items():
         candidate = candidates[candidate_id]
@@ -5438,10 +6216,10 @@ def test_manifest_free_t2_schedule302_certificate_table_roundtrip(
          "xfa:00041": "Certficate number (row 19)",
          "xfa:00042": "Amount of the Newfoundland and Labrador film and video industry tax credit (row 19)"}
         if language == "en" else
-        {"xfa:00005": "Numéro du certificat (ligne 1)",
-         "xfa:00006": "Montant du crédit d'impôt de Terre-Neuve-et-Labrador pour production cinématographique (ligne 1)",
-         "xfa:00041": "Numéro du certificat (ligne 19)",
-         "xfa:00042": "Montant du crédit d'impôt de Terre-Neuve-et-Labrador pour production cinématographique (ligne 19)"}
+        {"xfa:00005": "Numéro du certificat (rangée 1)",
+         "xfa:00006": "Montant du crédit d'impôt de Terre-Neuve-et-Labrador pour production cinématographique (rangée 1)",
+         "xfa:00041": "Numéro du certificat (rangée 19)",
+         "xfa:00042": "Montant du crédit d'impôt de Terre-Neuve-et-Labrador pour production cinématographique (rangée 19)"}
     )
     for candidate_id, header in expected_headers.items():
         candidate = candidates[candidate_id]
@@ -5523,12 +6301,12 @@ def test_manifest_free_t2_schedule22_three_column_trust_table_roundtrip(
          "xfa:00048": "Mailing address (row 15)",
          "xfa:00049": "Name of trustee (row 15)"}
         if language == "en" else
-        {"xfa:00005": "Nom de la fiducie non résidente à pouvoir discrétionnaire (ligne 1)",
-         "xfa:00006": "Adresse postale (ligne 1)",
-         "xfa:00007": "Nom du fiduciaire (ligne 1)",
-         "xfa:00047": "Nom de la fiducie non résidente à pouvoir discrétionnaire (ligne 15)",
-         "xfa:00048": "Adresse postale (ligne 15)",
-         "xfa:00049": "Nom du fiduciaire (ligne 15)"}
+        {"xfa:00005": "Nom de la fiducie non résidente à pouvoir discrétionnaire (rangée 1)",
+         "xfa:00006": "Adresse postale (rangée 1)",
+         "xfa:00007": "Nom du fiduciaire (rangée 1)",
+         "xfa:00047": "Nom de la fiducie non résidente à pouvoir discrétionnaire (rangée 15)",
+         "xfa:00048": "Adresse postale (rangée 15)",
+         "xfa:00049": "Nom du fiduciaire (rangée 15)"}
     )
     for candidate_id, header in expected_headers.items():
         candidate = candidates[candidate_id]
@@ -5603,10 +6381,10 @@ def test_manifest_free_t2_schedule19_numbered_table_header_roundtrip(
          "xfa:00047": "Class of shares (row 22)",
          "xfa:00048": "Percentage owned by non-residents (row 22)"}
         if language == "en" else
-        {"xfa:00005": "Catégorie d'actions (ligne 1)",
-         "xfa:00006": "Pourcentage détenu par des non-résidents (ligne 1)",
-         "xfa:00047": "Catégorie d'actions (ligne 22)",
-         "xfa:00048": "Pourcentage détenu par des non-résidents (ligne 22)"}
+        {"xfa:00005": "Catégorie d'actions (rangée 1)",
+         "xfa:00006": "Pourcentage détenu par des non-résidents (rangée 1)",
+         "xfa:00047": "Catégorie d'actions (rangée 22)",
+         "xfa:00048": "Pourcentage détenu par des non-résidents (rangée 22)"}
     )
     for candidate_id, header in expected_headers.items():
         candidate = candidates[candidate_id]
@@ -5682,10 +6460,10 @@ def test_manifest_free_t2_schedule44_repeated_transfer_table_roundtrip(
          "xfa:00068": "Transferor corporation's name (row 22)",
          "xfa:00070": "Date of transfer (YYYY/MM/DD) (row 22)"}
         if language == "en" else
-        {"xfa:00005": "Raison sociale de la société cédante (ligne 1)",
-         "xfa:00007": "Date du transfert (AAAA/MM/JJ) (ligne 1)",
-         "xfa:00068": "Raison sociale de la société cédante (ligne 22)",
-         "xfa:00070": "Date du transfert (AAAA/MM/JJ) (ligne 22)"}
+        {"xfa:00005": "Raison sociale de la société cédante (rangée 1)",
+         "xfa:00007": "Date du transfert (AAAA/MM/JJ) (rangée 1)",
+         "xfa:00068": "Raison sociale de la société cédante (rangée 22)",
+         "xfa:00070": "Date du transfert (AAAA/MM/JJ) (rangée 22)"}
     )
     for candidate_id, header in expected_headers.items():
         candidate = candidates[candidate_id]
@@ -5762,10 +6540,10 @@ def test_manifest_free_t2_schedule29_payment_codes_and_amounts(
          "xfa:00055": "Name (list each payee separately) (row 13)",
          "xfa:00057": "Payment code (see note 1) (row 13)"}
         if language == "en" else
-        {"xfa:00007": "Nom (inscrire chaque bénéficiaire séparément) (ligne 1)",
-         "xfa:00009": "Code de paiement (voir la remarque 1) (ligne 1)",
-         "xfa:00055": "Nom (inscrire chaque bénéficiaire séparément) (ligne 13)",
-         "xfa:00057": "Code de paiement (voir la remarque 1) (ligne 13)"}
+        {"xfa:00007": "Nom (inscrire chaque bénéficiaire séparément) (rangée 1)",
+         "xfa:00009": "Code de paiement (voir la remarque 1) (rangée 1)",
+         "xfa:00055": "Nom (inscrire chaque bénéficiaire séparément) (rangée 13)",
+         "xfa:00057": "Code de paiement (voir la remarque 1) (rangée 13)"}
     )
     for candidate_id, header in expected_headers.items():
         candidate = candidates[candidate_id]
@@ -5921,17 +6699,29 @@ def test_manifest_free_t2_schedule444_form_id_fill_readback(
     validate_contract(runtime_schema, full_blank_result)
     assert full_blank_result["status"] == "partial"
     assert {field["candidate_id"] for field in full_blank_result["fields"]} == set(candidates)
-    assert sum(field["value_status"] == "blank" for field in full_blank_result["fields"]) == 52
     unsupported_ids = {
         field["candidate_id"] for field in full_blank_result["fields"]
         if field["value_status"] == "unsupported"
     }
+    exact_native_fallback_ids = {
+        field["candidate_id"] for field in full_blank_result["fields"]
+        if field["value_source_method"] == "native_pdf_value_v1"
+        and candidates[field["candidate_id"]]["dataset_status"] == "ambiguous_name_candidates"
+    }
+    assert exact_native_fallback_ids
+    assert all(next(item for item in full_blank_result["fields"]
+                    if item["candidate_id"] == candidate_id)["binding_status_candidate"]
+               == "native_candidate" for candidate_id in exact_native_fallback_ids)
     expected_unsupported_ids = {
         candidate_id for candidate_id, field in candidates.items()
         if field["candidate_role"] == "xfa_no_recognized_ui_control"
+        or field["dataset_status"] == "ambiguous_name_candidates"
         or field["pdf_binding_status"] == "no_exact_native_field_path_candidate"
-    }
+    } - exact_native_fallback_ids
     assert unsupported_ids == expected_unsupported_ids
+    assert sum(field["value_status"] == "blank" for field in full_blank_result["fields"]) == (
+        len(candidates) - len(expected_unsupported_ids)
+    )
     assert all(field["value_status"] in {"blank", "unsupported"}
                for field in full_blank_result["fields"])
 
@@ -7063,10 +7853,11 @@ def test_manifest_free_t2202_bilingual_student_tuition_certificate_roundtrip(
             "provinciale ou territoriale (S11), s'il y a lieu.", [26, 27],
         ),
     }
-    for rule_language, (rule_text, span_indices) in schedule_rules.items():
+    for rule_language, (rule_text, _span_indices) in schedule_rules.items():
         rule = next(candidate for candidate in rules if candidate["text"] == rule_text)
         assert rule["language"] == rule_language
-        assert [span["span_index"] for span in rule["source_spans"]] == span_indices
+        source_text = " ".join(span["text"] for span in rule["source_spans"])
+        assert " ".join(source_text.split()) == " ".join(rule_text.split())
         assert rule["bbox"]
         assert rule["review_status"] == "review_required"
         assert rule["logic_status"] == "text_only"
@@ -7141,7 +7932,7 @@ def test_manifest_free_t2202_bilingual_student_tuition_certificate_roundtrip(
     primary = {}
     expected_types = {
         "year": "text", "institution": "text", "program": "text", "student_number": "text",
-        "part_time_months": "decimal", "full_time_months": "decimal", "tuition": "decimal",
+        "part_time_months": "integer", "full_time_months": "integer", "tuition": "decimal",
     }
     for name, (candidate_id, source_ref, box) in boxes.items():
         field = by_ref[source_ref]

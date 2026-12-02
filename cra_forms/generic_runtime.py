@@ -6,24 +6,30 @@ import hashlib
 import json
 import re
 import sqlite3
+from contextlib import nullcontext
+from io import BytesIO
 from datetime import date
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
-from pypdf import PdfReader
-import pymupdf
+import pypdfium2 as pdfium
+from pypdf import PdfReader, PdfWriter, Transformation
+from reportlab.pdfbase.pdfmetrics import stringWidth
+from reportlab.pdfgen import canvas
 
 from .db_writes import OCR_LOCK
 from .pdf_safety import ensure_unsigned_pdf
 from .generic_intake import (
-    _candidate_role, _canonical_xfa_path, _load_field_printed_references, _nullable_bbox,
+    _PDFIUM_LOCK, _candidate_role, _canonical_xfa_path, _load_field_printed_references,
+    _nullable_bbox, _tesseract_page_text, _widget_rows,
     acroform_structure_sha256,
 )
 from .xfa_runtime import (
     _path_parts, _split_escaped_path, fill_acroform_values, fill_xfa_values,
     read_xfa_values_with_errors,
 )
+from .pdf_geometry import Rect, read_pdf_geometry
 from .static_discovery import (
     EXTRACTOR_VERSION as STATIC_LAYOUT_VERSION,
     static_layout_structure_sha256,
@@ -241,10 +247,11 @@ def _acroform_radio_options(pdf_path: Path | str, field: dict[str, Any],
 
     # AcroForm /Opt entries are ordered with /Kids. Confirm that this PDF's
     # annotation order agrees with the intake widget order before pairing them.
-    with pymupdf.open(pdf_path) as document:
-        observed = [(page_index, widget.xref) for page_index, page in enumerate(document)
-                    for widget in (page.widgets() or [])
-                    if str(widget.field_name) == field["source_ref"]]
+    observed = [
+        (int(widget["page_index"]), int(widget["xref"]))
+        for widget in _read_native_widgets(pdf_path, native_fields)
+        if str(widget["field_name"]) == field["source_ref"]
+    ]
     kid_ids = [reference.idnum for reference in kids]
     if (len(observed) != len(kids)
             or [xref for _, xref in observed] != kid_ids
@@ -290,15 +297,10 @@ def _acroform_radio_options(pdf_path: Path | str, field: dict[str, Any],
 
 def _validate_widget_geometry(pdf_path: Path | str, fields: Sequence[dict[str, Any]]) -> None:
     observed: dict[str, list[tuple[int, tuple[float, float, float, float]]]] = {}
-    with pymupdf.open(pdf_path) as document:
-        for page_index, page in enumerate(document):
-            widgets = page.widgets()
-            if not widgets:
-                continue
-            for widget in widgets:
-                observed.setdefault(str(widget.field_name), []).append(
-                    (page_index, (widget.rect.x0, widget.rect.y0, widget.rect.x1, widget.rect.y1))
-                )
+    for widget in _read_native_widgets(pdf_path):
+        observed.setdefault(str(widget["field_name"]), []).append(
+            (int(widget["page_index"]), tuple(float(value) for value in widget["bbox"]))
+        )
     for field in fields:
         actual = observed.get(field["source_ref"], [])
         expected = field["widgets"]
@@ -311,6 +313,19 @@ def _validate_widget_geometry(pdf_path: Path | str, fields: Sequence[dict[str, A
                            for actual_value, target_value in zip(bbox, target, strict=True))
                        for page_index, bbox in actual):
                 raise ValueError(f"PDF field {field['source_ref']!r} geometry differs from the hash-pinned template")
+
+
+def _read_native_widgets(
+    pdf_path: Path | str, native_fields: Mapping[str, Any] | None = None,
+) -> list[dict[str, Any]]:
+    """Read ordered widget annotations and their visible-page geometry with pypdf."""
+    reader = PdfReader(pdf_path, strict=True)
+    fields = native_fields if native_fields is not None else (reader.get_fields() or {})
+    return [
+        widget
+        for page_index, page in enumerate(reader.pages)
+        for widget in _widget_rows(page, page_index, fields)
+    ]
 
 
 def read_intake_fields(
@@ -653,44 +668,113 @@ def fill_intake_cells(pdf_path: Path | str, database_path: Path | str, template_
         {"candidate_id": cell["candidate_id"], "value_type": cell["value_type_guess"]},
         values[cell["candidate_id"]],
     )) for cell in cells]
-    document = pymupdf.open(stream=data, filetype="pdf")
+    reader = PdfReader(BytesIO(data), strict=True)
     try:
-        if len(document) != page_count:
+        if len(reader.pages) != page_count:
             raise ValueError("input page count differs from the hash-pinned template")
-        if any(list(page.widgets() or []) for page in document):
+        if _read_native_widgets(source):
             raise ValueError("static-cell overlay runtime does not accept AcroForm or hybrid PDFs")
+        page_sizes: list[tuple[float, float]] = []
+        page_transforms: list[Transformation] = []
+        page_text_offsets: list[tuple[float, float]] = []
+        for page_index, page in enumerate(reader.pages):
+            crop = page.cropbox
+            crop_x0, crop_y0 = float(crop.left), float(crop.bottom)
+            crop_x1, crop_y1 = float(crop.right), float(crop.top)
+            crop_width, crop_height = crop_x1 - crop_x0, crop_y1 - crop_y0
+            rotation = int(page.get("/Rotate", 0) or 0) % 360
+            if crop_width <= 0 or crop_height <= 0 or rotation != 0:
+                raise ValueError(
+                    "static-cell overlay requires unrotated pages with positive crop geometry"
+                )
+            page_sizes.append((crop_width, crop_height))
+            page_text_offsets.append((crop_x0, float(page.mediabox.top) - crop_y1))
+            # Overlay pages are authored in visible display coordinates with
+            # a bottom-left origin. Map that space back into PDF user space;
+            # the original /Rotate and /CropBox then display it with the form.
+            page_transforms.append(Transformation((1, 0, 0, 1, crop_x0, crop_y0)))
+        cells_by_page: dict[int, list[tuple[dict[str, Any], str]]] = {}
         for cell, value in prepared:
             page_index = int(cell["page_index"])
-            if not 0 <= page_index < len(document):
+            if not 0 <= page_index < len(reader.pages):
                 raise ValueError("static candidate page is outside the hash-pinned document")
-            page = document[page_index]
-            rect = pymupdf.Rect(*cell["bbox"])
-            if rect.is_empty or rect.is_infinite or not page.rect.contains(rect):
+            x0, y0, x1, y1 = (float(value) for value in cell["bbox"])
+            page_width, page_height = page_sizes[page_index]
+            if (x1 <= x0 or y1 <= y0 or x0 < 0 or y0 < 0
+                    or x1 > page_width or y1 > page_height):
                 raise ValueError("static candidate geometry is outside the hash-pinned page")
-            inset = pymupdf.Rect(rect.x0 + 1.5, rect.y0 + 1, rect.x1 - 1.5, rect.y1 - 1)
-            if inset.is_empty:
+            inset_x0, inset_x1 = x0 + 1.5, x1 - 1.5
+            inset_top, inset_bottom = y0 + 1, y1 - 1
+            inset_height = inset_bottom - inset_top
+            if inset_x1 <= inset_x0 or inset_height <= 0:
                 raise ValueError("static candidate is too small for text placement")
-            font_size = min(9.0, max(3.0, inset.height * 0.45))
-            if page.insert_textbox(inset, value, fontname="helv", fontsize=font_size,
-                                   color=(0, 0, 0), overlay=True) < 0:
+            font_size = min(9.0, max(3.0, inset_height * 0.45))
+            if stringWidth(value, "Helvetica", font_size) > inset_x1 - inset_x0:
                 raise ValueError(f"{cell['candidate_id']}: value does not fit inside the candidate cell")
-        document.save(output, garbage=4, deflate=True)
-    finally:
-        document.close()
+            cells_by_page.setdefault(page_index, []).append((cell, value))
+        overlay_bytes = BytesIO()
+        output_canvas = canvas.Canvas(overlay_bytes, pageCompression=1)
+        for page_index, (page_width, page_height) in enumerate(page_sizes):
+            output_canvas.setPageSize((page_width, page_height))
+            for cell, value in cells_by_page.get(page_index, []):
+                x0, y0, x1, y1 = (float(number) for number in cell["bbox"])
+                inset_x0, inset_x1 = x0 + 1.5, x1 - 1.5
+                inset_top, inset_bottom = y0 + 1, y1 - 1
+                font_size = min(9.0, max(3.0, (inset_bottom - inset_top) * 0.45))
+                baseline = page_height - (inset_top + inset_bottom) / 2 - font_size * 0.2555
+                output_canvas.setFont("Helvetica", font_size)
+                output_canvas.setFillColorRGB(0, 0, 0)
+                output_canvas.drawString(inset_x0, baseline, value)
+            output_canvas.showPage()
+        output_canvas.save()
+        overlay_reader = PdfReader(BytesIO(overlay_bytes.getvalue()), strict=True)
+        writer = PdfWriter()
+        writer.clone_document_from_reader(reader)
+        for page_index, overlay_page in enumerate(overlay_reader.pages):
+            writer.pages[page_index].merge_transformed_page(
+                overlay_page, page_transforms[page_index], over=True,
+            )
+        with output.open("wb") as output_stream:
+            writer.write(output_stream)
+    except Exception:
+        output.unlink(missing_ok=True)
+        raise
     try:
-        with pymupdf.open(output) as filled:
-            written = []
-            for cell, value in prepared:
-                page = filled[int(cell["page_index"])]
-                observed = " ".join(page.get_textbox(pymupdf.Rect(*cell["bbox"])).split())
-                if observed != value:
-                    raise ValueError(f"{cell['candidate_id']}: static text failed exact PDF readback")
-                written.append({"candidate_id": cell["candidate_id"], "value": value,
-                                "readback_value": observed,
-                                "evidence": [{"page_index": cell["page_index"], "bbox": cell["bbox"],
-                                              "coordinate_space": cell["coordinate_space"],
-                                              "label_candidate": cell["label_text_candidate"]}],
-                                "mapping_review_status": "review_required"})
+        selected_pages = sorted({int(cell["page_index"]) for cell, _ in prepared})
+        filled_pages = read_pdf_geometry(
+            output.read_bytes(), page_indices=selected_pages,
+        )
+        filled_by_index = {page.page_index: page for page in filled_pages}
+        written = []
+        for cell, value in prepared:
+            page_index = int(cell["page_index"])
+            page = filled_by_index[page_index]
+            bbox = tuple(float(number) for number in cell["bbox"])
+            offset_x, offset_y = page_text_offsets[page_index]
+            page_bbox = Rect(bbox[0] + offset_x, bbox[1] + offset_y,
+                             bbox[2] + offset_x, bbox[3] + offset_y)
+            observed = " ".join(page.text_in_rect(page_bbox).split())
+            if observed != value:
+                raise ValueError(f"{cell['candidate_id']}: static text failed exact PDF readback")
+            x0, y0, x1, y1 = bbox
+            visible_glyphs = [glyph for glyph in page.of_kind("glyph")
+                              if x0 <= glyph.bbox.left + (glyph.bbox.width / 2) - offset_x <= x1
+                              and y0 <= glyph.bbox.top + (glyph.bbox.height / 2) - offset_y <= y1
+                              and str(glyph.text or "").strip()]
+            if (not visible_glyphs or any(
+                glyph.bbox.left - offset_x < x0 - 0.1
+                or glyph.bbox.right - offset_x > x1 + 0.1
+                or glyph.bbox.top - offset_y < y0 - 0.1
+                or glyph.bbox.bottom - offset_y > y1 + 0.1
+                for glyph in visible_glyphs
+            )):
+                raise ValueError(f"{cell['candidate_id']}: overlay glyphs exceed the candidate cell")
+            written.append({"candidate_id": cell["candidate_id"], "value": value,
+                            "readback_value": observed,
+                            "evidence": [{"page_index": cell["page_index"], "bbox": cell["bbox"],
+                                          "coordinate_space": cell["coordinate_space"],
+                                          "label_candidate": cell["label_text_candidate"]}],
+                            "mapping_review_status": "review_required"})
     except Exception:
         output.unlink(missing_ok=True)
         raise
@@ -705,10 +789,18 @@ def fill_intake_cells(pdf_path: Path | str, database_path: Path | str, template_
             "appearance_status": "text_readback_only", "issues": []}
 
 
-def _ocr_page_textpage(page: pymupdf.Page, language: str) -> Any:
-    """Serialize Tesseract calls and OCR one requested page at the generic runtime DPI."""
-    with OCR_LOCK:
-        return page.get_textpage_ocr(language=language, dpi=300, full=True)
+def _ocr_page_words(
+    pdf_path: Path | str, page_index: int, language: str, *, dpi: int = 300,
+) -> tuple[str, list[dict[str, Any]]]:
+    """OCR one page through PDFium and return positioned Tesseract TSV words."""
+    with _PDFIUM_LOCK:
+        document = pdfium.PdfDocument(Path(pdf_path).read_bytes())
+        try:
+            page = document[int(page_index)]
+            with OCR_LOCK:
+                return _tesseract_page_text(page, dpi=dpi, language=language)
+        finally:
+            document.close()
 
 
 def read_intake_cells(
@@ -740,73 +832,83 @@ def read_intake_cells(
         if len(normalized) >= 4 and sum(character.isalpha() for character in normalized) >= 3:
             anchors.setdefault(int(row["page_index"]), []).append(normalized)
     try:
-        document = pymupdf.open(path)
+        document_context = nullcontext(read_pdf_geometry(path.read_bytes()))
     except Exception as exc:
         raise ValueError(f"could not open input PDF: {exc}") from exc
+    ocr_cache: dict[int, tuple[str, list[dict[str, Any]]] | None] = {}
+    issues: list[dict[str, Any]] = []
+
+    def get_ocr_words(page_index: int) -> tuple[str, list[dict[str, Any]]] | None:
+        if page_index not in ocr_cache:
+            try:
+                ocr_cache[page_index] = _ocr_page_words(path, page_index, ocr_language)
+            except Exception as exc:
+                ocr_cache[page_index] = None
+                issues.append({
+                    "code": "ocr_unavailable", "page_index": page_index,
+                    "message": f"{type(exc).__name__}: {exc}",
+                })
+        return ocr_cache[page_index]
+
     try:
-        if len(document) != expected_pages:
-            raise ValueError("input page count differs from the hash-pinned template")
-        if len(source_sizes) != expected_pages:
-            raise ValueError("template page geometry is missing from generic intake")
-        ocr_textpages: dict[int, Any | None] = {}
-        ocr_errors: dict[int, str] = {}
-        issues: list[dict[str, Any]] = []
-
-        def get_ocr_textpage(page_index: int, page: pymupdf.Page) -> Any | None:
-            if page_index not in ocr_textpages:
-                try:
-                    ocr_textpages[page_index] = _ocr_page_textpage(page, ocr_language)
-                except Exception as exc:
-                    ocr_textpages[page_index] = None
-                    ocr_errors[page_index] = f"{type(exc).__name__}: {exc}"
-                    issues.append({
-                        "code": "ocr_unavailable", "page_index": page_index,
-                        "message": ocr_errors[page_index],
-                    })
-            return ocr_textpages[page_index]
-
-        for page_index, (page, size) in enumerate(zip(document, source_sizes, strict=True)):
-            if abs(page.rect.width - size["width"]) > 1 or abs(page.rect.height - size["height"]) > 1:
-                raise ValueError("input page geometry differs from the hash-pinned template")
-            page_text = re.sub(r"\s+", "", page.get_text()).casefold()
-            if input_sha != template_sha256:
-                page_anchors = anchors.get(page_index, [])
-                if page_anchors and not any(anchor in page_text for anchor in page_anchors) and ocr:
-                    textpage = get_ocr_textpage(page_index, page)
-                    if textpage is not None:
-                        page_text = re.sub(
-                            r"\s+", "", page.get_text("text", textpage=textpage),
-                        ).casefold()
-                if not page_anchors or not any(anchor in page_text for anchor in page_anchors):
-                    raise ValueError(f"input PDF does not match the template text anchor on page {page_index + 1}")
-        fields = []
-        for cell in cells:
-            page_index = int(cell["page_index"])
-            page = document[page_index]
-            rect = pymupdf.Rect(*cell["bbox"])
-            value = " ".join(page.get_textbox(rect).split())
-            extraction_method = "embedded_text"
-            value_status = "present" if value else "blank"
-            if not value and ocr:
-                textpage = get_ocr_textpage(page_index, page)
-                if textpage is None:
-                    value_status = "unreadable"
-                    extraction_method = "ocr_unavailable"
-                else:
-                    value = " ".join(page.get_textbox(rect, textpage=textpage).split())
-                    value_status = "present" if value else "blank"
-                    extraction_method = "tesseract_ocr"
-            fields.append({
-                "candidate_id": cell["candidate_id"], "page_index": page_index,
-                "value_type_candidate": cell["value_type_guess"], "value": value or None,
-                "value_status": value_status,
-                "value_extraction_method": extraction_method,
-                "description_candidate": cell["label_text_candidate"],
-                "evidence": [{"bbox": cell["bbox"], "coordinate_space": cell["coordinate_space"]}],
-                "mapping_review_status": "review_required",
-            })
-    finally:
-        document.close()
+        with document_context as document:
+            if len(document) != expected_pages:
+                raise ValueError("input page count differs from the hash-pinned template")
+            if len(source_sizes) != expected_pages:
+                raise ValueError("template page geometry is missing from generic intake")
+            for page_index, (page, size) in enumerate(zip(document, source_sizes, strict=True)):
+                if abs(float(page.width) - size["width"]) > 1 or abs(float(page.height) - size["height"]) > 1:
+                    raise ValueError("input page geometry differs from the hash-pinned template")
+                page_text = re.sub(r"\s+", "", page.text).casefold()
+                if input_sha != template_sha256:
+                    page_anchors = anchors.get(page_index, [])
+                    if page_anchors and not any(anchor in page_text for anchor in page_anchors) and ocr:
+                        ocr_result = get_ocr_words(page_index)
+                        if ocr_result is not None:
+                            page_text = re.sub(r"\s+", "", ocr_result[0]).casefold()
+                    if not page_anchors or not any(anchor in page_text for anchor in page_anchors):
+                        raise ValueError(f"input PDF does not match the template text anchor on page {page_index + 1}")
+            fields = []
+            for cell in cells:
+                page_index = int(cell["page_index"])
+                page = document[page_index]
+                bbox = tuple(float(number) for number in cell["bbox"])
+                value = " ".join(page.text_in_rect(Rect(*bbox)).split())
+                extraction_method = "embedded_text"
+                value_status = "present" if value else "blank"
+                if not value and ocr:
+                    ocr_result = get_ocr_words(page_index)
+                    if ocr_result is None:
+                        value_status = "unreadable"
+                        extraction_method = "ocr_unavailable"
+                    else:
+                        _, spans = ocr_result
+                        x0, y0, x1, y1 = bbox
+                        words = []
+                        for span in spans:
+                            sx0, sy0, sx1, sy1 = span["bbox"]
+                            intersection = max(0.0, min(x1, sx1) - max(x0, sx0)) * max(
+                                0.0, min(y1, sy1) - max(y0, sy0),
+                            )
+                            span_area = max(0.0, sx1 - sx0) * max(0.0, sy1 - sy0)
+                            if span_area and (intersection / span_area >= 0.5 or
+                                              (x0 <= (sx0 + sx1) / 2 <= x1
+                                               and y0 <= (sy0 + sy1) / 2 <= y1)):
+                                words.append(str(span["text"]))
+                        value = " ".join(words)
+                        value_status = "present" if value else "blank"
+                        extraction_method = "tesseract_ocr"
+                fields.append({
+                    "candidate_id": cell["candidate_id"], "page_index": page_index,
+                    "value_type_candidate": cell["value_type_guess"], "value": value or None,
+                    "value_status": value_status,
+                    "value_extraction_method": extraction_method,
+                    "description_candidate": cell["label_text_candidate"],
+                    "evidence": [{"bbox": cell["bbox"], "coordinate_space": cell["coordinate_space"]}],
+                    "mapping_review_status": "review_required",
+                })
+    except Exception:
+        raise
     return {
         "contract_version": "1", "operation": "read_intake_cells",
         "status": "partial" if issues else "complete",
@@ -815,6 +917,29 @@ def read_intake_cells(
         "fields": fields, "semantic_mapping_status": "review_required",
         "tax_validation_status": "not_implemented", "issues": issues,
     }
+
+
+def _rendered_xfa_geometry_by_candidate(
+    db: sqlite3.Connection, template_sha256: str,
+) -> dict[str, list[dict[str, Any]]]:
+    result: dict[str, list[dict[str, Any]]] = {}
+    for geometry in db.execute(
+        "SELECT candidate_id,renderer,renderer_version,page_index,x0,y0,x1,y1,"
+        "page_width_points,page_height_points,coordinate_space,css_pixels_per_pdf_point,"
+        "pdfjs_field_id,source_label,input_pdf_sha256,extraction_method,review_status "
+        "FROM intake_xfa_rendered_geometry WHERE sha256=? ORDER BY candidate_id,page_index",
+        (template_sha256,),
+    ):
+        result.setdefault(geometry[0], []).append({
+            "renderer": geometry[1], "renderer_version": geometry[2],
+            "page_index": geometry[3], "bbox": [geometry[4], geometry[5], geometry[6], geometry[7]],
+            "page_size_points": [geometry[8], geometry[9]],
+            "coordinate_space": geometry[10], "css_pixels_per_pdf_point": geometry[11],
+            "pdfjs_field_id": geometry[12], "source_label": geometry[13],
+            "input_pdf_sha256": geometry[14], "extraction_method": geometry[15],
+            "review_status": geometry[16],
+        })
+    return result
 
 
 def _source_xfa_candidates(database_path: Path | str, template_sha256: str,
@@ -873,11 +998,30 @@ def _source_xfa_candidates(database_path: Path | str, template_sha256: str,
             params.extend(candidate_ids)
         query += " ORDER BY c.source_index"
         rows = [dict(row) for row in db.execute(query, params)]
+        rendered_geometry_by_candidate = _rendered_xfa_geometry_by_candidate(db, template_sha256)
         all_paths = db.execute(
-            "SELECT dataset_path_candidate,dataset_match_status,input_type,control_type,format_picture,access,"
-            "pdf_field_candidates_json,max_length FROM intake_xfa_fields "
-            "WHERE sha256=? AND dataset_path_candidate IS NOT NULL", (template_sha256,),
+            "SELECT x.dataset_path_candidate,x.dataset_match_status,x.input_type,x.control_type,"
+            "x.format_picture,x.access,x.pdf_field_candidates_json,x.max_length,x.options_json,"
+            "c.pdf_binding_status,x.widget_indices_json FROM intake_xfa_fields x "
+            "JOIN intake_field_candidates c ON c.sha256=x.sha256 AND c.source_index=x.field_index "
+            "AND c.source_kind='xfa' WHERE x.sha256=? AND x.dataset_path_candidate IS NOT NULL",
+            (template_sha256,),
         ).fetchall()
+        instance_rows = db.execute(
+            "SELECT c.source_ref,c.occurrence_candidate,x.dataset_match_status,x.input_type,"
+            "x.control_type,x.pdf_field_candidates_json,x.widget_indices_json "
+            "FROM intake_field_candidates c JOIN intake_xfa_fields x "
+            "ON x.sha256=c.sha256 AND x.field_index=c.source_index "
+            "WHERE c.sha256=? AND c.source_kind='xfa' "
+            "AND x.dataset_match_status='ambiguous_name_candidates'",
+            (template_sha256,),
+        ).fetchall()
+        native_controls = {
+            row[0]: (row[1], row[2]) for row in db.execute(
+                "SELECT control_index,field_name,field_type FROM intake_controls WHERE sha256=?",
+                (template_sha256,),
+            )
+        }
         printed_references_by_candidate = _load_field_printed_references(db, template_sha256)
     found = {row["candidate_id"] for row in rows}
     if candidate_ids is not None and found != set(candidate_ids):
@@ -898,6 +1042,9 @@ def _source_xfa_candidates(database_path: Path | str, template_sha256: str,
             )
         })
         field["printed_reference_candidates"] = printed_references_by_candidate.get(
+            row["candidate_id"], [],
+        )
+        field["rendered_geometry_candidates"] = rendered_geometry_by_candidate.get(
             row["candidate_id"], [],
         )
         field["candidate_role"], field["candidate_role_method"] = _candidate_role(
@@ -927,9 +1074,65 @@ def _source_xfa_candidates(database_path: Path | str, template_sha256: str,
                 ),
             })
     fields = list(fields_by_id.values())
+    repeated_native_instances: dict[tuple[str, int], str] = {}
+    repeated_groups: dict[str, list[sqlite3.Row]] = {}
+    for instance in instance_rows:
+        repeated_groups.setdefault(instance[0], []).append(instance)
+    for source_ref, instances in repeated_groups.items():
+        instances = sorted(instances, key=lambda item: item[1])
+        native_paths = [json.loads(item[5] or "[]") for item in instances]
+        widget_lists = [json.loads(item[6] or "[]") for item in instances]
+        if (len(instances) < 2
+                or [item[1] for item in instances] != list(range(len(instances)))
+                or len({tuple(paths) for paths in native_paths}) != 1
+                or len({tuple(indices) for indices in widget_lists}) != 1):
+            continue
+        paths = native_paths[0]
+        indices = widget_lists[0]
+        if (len(paths) != len(instances) or len(indices) != len(instances)
+                or len(set(paths)) != len(paths) or len(set(indices)) != len(indices)
+                or any(_canonical_xfa_path(path) != source_ref for path in paths)):
+            continue
+        controls = {control_index: native_controls.get(control_index)
+                    for control_index in indices}
+        if (any(value is None or str(value[1]).casefold() != "text" for value in controls.values())
+                or {value[0] for value in controls.values()} != set(paths)):
+            continue
+        ordered_paths = sorted(paths)
+        if any(
+            not (match := re.search(r"\[(\d+)\]$", path.rsplit(".", 1)[-1]))
+            or int(match.group(1)) != occurrence
+            for occurrence, path in enumerate(ordered_paths)
+        ):
+            continue
+        repeated_native_instances.update({
+            (source_ref, occurrence): path
+            for occurrence, path in enumerate(ordered_paths)
+        })
+    for field in fields:
+        native_instance = repeated_native_instances.get(
+            (field["source_ref"], field["occurrence_candidate"]),
+        )
+        if native_instance is None:
+            continue
+        field["pdf_field_candidates"] = [native_instance]
+        field["widgets"] = [
+            widget for widget in field["widgets"] if widget["field_name"] == native_instance
+        ]
+        if len(field["widgets"]) == 1:
+            field["pdf_binding_status"] = "unique_widget_path_candidate"
     path_counts: dict[str, int] = {}
     path_rows: dict[str, list[sqlite3.Row]] = {}
     path_max_lengths: dict[str, int] = {}
+    enum_choice_path_counts: dict[str, int] = {}
+    for row in all_paths:
+        if row[1] == "unique_name_candidate" and row[2] == "enum" and row[3] == "choiceList":
+            enum_choice_path_counts[row[0]] = enum_choice_path_counts.get(row[0], 0) + 1
+    native_fields: Mapping[str, Any] = {}
+    if any(count > 1 for count in enum_choice_path_counts.values()):
+        source_sha, _, native_fields = _pdf_fields(document["source_path"], allow_xfa=True)
+        if source_sha != template_sha256:
+            raise ValueError("stored original PDF no longer matches its intake hash")
     for path_row in all_paths:
         candidate_path, match_status = path_row[0], path_row[1]
         if candidate_path is not None and path_row[7] is not None:
@@ -960,17 +1163,48 @@ def _source_xfa_candidates(database_path: Path | str, template_sha256: str,
             len(input_types) == 1
             and input_types.issubset({"text", "decimal", "integer", "identifier"})
         )
+        # Some CRA forms expose the same XFA dataset value on multiple printed
+        # copies through separate native choice widgets (T4 province of
+        # employment is one example). Accept that mirror only when every
+        # widget's XFA saved values match its native PDF export values exactly.
+        choice_mappings = []
+        if input_types == {"enum"} and control_types == {"choiceList"}:
+            for row in duplicate_rows:
+                names_for_row = json.loads(row[6] or "[]")
+                widget_indices = json.loads(row[10] or "[]")
+                options = json.loads(row[8] or "[]")
+                synthetic = {
+                    "input_type": row[2], "control_type": row[3],
+                    "dataset_match_status": row[1], "pdf_binding_status": row[9],
+                    "pdf_field_candidates": names_for_row,
+                    "widgets": [{"control_index": index} for index in widget_indices],
+                    "options": options,
+                }
+                native_name = _xfa_choice_list_pdf_mapping(
+                    synthetic, native_fields,
+                    allow_exact_saved_values=True,
+                )
+                if native_name is None:
+                    choice_mappings = []
+                    break
+                choice_mappings.append(native_name)
+        supported_shared_choice = (
+            len(choice_mappings) == len(duplicate_rows)
+            and len(set(choice_mappings)) == len(choice_mappings)
+            and len({tuple(option.get("option_value") for option in json.loads(row[8] or "[]"))
+                     for row in duplicate_rows}) == 1
+        )
         supported_identifier_picture = (
             input_types != {"identifier"}
             or (len(format_pictures) == 1
                 and isinstance(next(iter(format_pictures)), str)
-                and re.fullmatch(r"text\{9{2,32}\}", next(iter(format_pictures))))
+                and re.fullmatch(r"text\{(?:9\s*){2,32}\}", next(iter(format_pictures))))
         )
-        if (supported_input_type and supported_identifier_picture
+        if ((supported_input_type and supported_identifier_picture
                 and len(control_types) == 1 and control_types.issubset({"textEdit", "numericEdit"})
                 and len(names) == len(duplicate_rows) and len(set(names)) == len(names)
                 and all(re.sub(r"\[\d+\]$", "", _split_escaped_path(name)[-1]) == leaf
-                        for name in names)):
+                        for name in names)) or supported_shared_choice):
             shared_pdf_fields[candidate_path] = names
             shared_path_writable[candidate_path] = any(
                 row[5] not in {"readOnly", "protected"} for row in duplicate_rows
@@ -981,9 +1215,10 @@ def _source_xfa_candidates(database_path: Path | str, template_sha256: str,
                and len(field["widgets"]) == 1
                and str(field["widgets"][0].get("field_type", "")).casefold() == "radiobutton")
            for field in fields):
-        source_sha, _, native_fields = _pdf_fields(document["source_path"], allow_xfa=True)
-        if source_sha != template_sha256:
-            raise ValueError("stored original PDF no longer matches its intake hash")
+        if not native_fields:
+            source_sha, _, native_fields = _pdf_fields(document["source_path"], allow_xfa=True)
+            if source_sha != template_sha256:
+                raise ValueError("stored original PDF no longer matches its intake hash")
     else:
         native_fields = {}
     for field in fields:
@@ -1062,7 +1297,8 @@ def _source_xfa_candidates(database_path: Path | str, template_sha256: str,
 
 
 def _xfa_choice_list_pdf_mapping(field: Mapping[str, Any],
-                                 native_fields: Mapping[str, Any]) -> str | None:
+                                 native_fields: Mapping[str, Any], *,
+                                 allow_exact_saved_values: bool = False) -> str | None:
     """Accept only XFA choice lists whose ordered exports match a native PDF choice field."""
     if (field.get("input_type") != "enum" or field.get("control_type") != "choiceList"
             or field.get("dataset_match_status") != "unique_name_candidate"
@@ -1071,12 +1307,19 @@ def _xfa_choice_list_pdf_mapping(field: Mapping[str, Any],
             or len(field.get("widgets", [])) != 1):
         return None
     options = field.get("options", [])
-    if (not options or any(
-            option.get("mapping_status") != "mapped_by_xfa_saved_item_order"
-            or option.get("extraction_method") != "xfa-saved-values-labels-paired-order-v1"
-            or not isinstance(option.get("option_value"), str)
-            or not isinstance(option.get("option_label"), str)
-            for option in options)):
+    paired_labels = all(
+        option.get("mapping_status") == "mapped_by_xfa_saved_item_order"
+        and option.get("extraction_method") == "xfa-saved-values-labels-paired-order-v1"
+        and isinstance(option.get("option_label"), str)
+        for option in options
+    )
+    exact_saved_values = allow_exact_saved_values and all(
+        option.get("mapping_status") == "saved_value_without_label"
+        and option.get("extraction_method") == "xfa-saved-values-only-v1"
+        for option in options
+    )
+    if (not options or not (paired_labels or exact_saved_values)
+            or any(not isinstance(option.get("option_value"), str) for option in options)):
         return None
     option_values = [option["option_value"] for option in options]
     if len(set(option_values)) != len(option_values):
@@ -1105,8 +1348,11 @@ def _xfa_choice_list_pdf_mapping(field: Mapping[str, Any],
             value = str(raw_option)
             native_options.append((value, value))
     for xfa_option, (pdf_export, pdf_label) in zip(options, native_options, strict=True):
-        if (xfa_option["option_value"] != pdf_export
-                or xfa_option["option_label"].strip() != pdf_label.strip()):
+        same_export = (xfa_option["option_value"] == pdf_export
+                       or (exact_saved_values and not xfa_option["option_value"].strip()
+                           and not pdf_export.strip()))
+        if (not same_export
+                or (paired_labels and xfa_option["option_label"].strip() != pdf_label.strip())):
             return None
     return name
 
@@ -1341,21 +1587,21 @@ def _native_xfa_radio_option_mapping(
     declared = {str(value) for value in (native.get("/_States_") or [])}
     if len(set(on_states)) != len(kids) or not set(on_states).issubset(declared):
         return None
-    observed = []
-    with pymupdf.open(pdf_path) as document:
-        for page_index, page in enumerate(document):
-            for widget in page.widgets() or []:
-                if str(widget.field_name) == native_name:
-                    observed.append((int(widget.xref), page_index, widget.rect))
-    if [item[0] for item in observed] != kid_ids:
+    observed = [
+        widget for widget in _read_native_widgets(pdf_path, native_fields)
+        if str(widget["field_name"]) == native_name
+    ]
+    if [int(item["xref"]) for item in observed] != kid_ids:
         return None
     widget = field["widgets"][0]
-    xref, page_index, rect = observed[option_index]
+    observed_widget = observed[option_index]
+    page_index = int(observed_widget["page_index"])
+    bbox = observed_widget["bbox"]
     expected_bbox = widget.get("bbox") or []
     if (len(expected_bbox) != 4 or page_index != int(widget["page_index"])
             or any(abs(actual - float(expected)) > 0.5
                    for actual, expected in zip(
-                       (rect.x0, rect.y0, rect.x1, rect.y1), expected_bbox, strict=True,
+                       bbox, expected_bbox, strict=True,
                    ))):
         return None
     return {"native_name": native_name, "option_index": option_index,
@@ -1449,9 +1695,18 @@ def _native_xfa_value_fallback_candidate(field: Mapping[str, Any]) -> bool:
     """Allow a typed XFA control to use its unique native text widget when no bind exists."""
     native_names = field.get("pdf_field_candidates", [])
     widgets = field.get("widgets", [])
+    exact_native_path = (
+        len(native_names) == 1
+        and _canonical_xfa_path(str(native_names[0])) == field.get("source_ref")
+    )
+    uniquely_located_unbound_cell = (
+        field.get("dataset_match_status") == "ambiguous_name_candidates"
+        and exact_native_path
+    )
     return (
         field.get("path_status") == "unsupported"
-        and field.get("dataset_match_status") == "unique_name_candidate"
+        and (field.get("dataset_match_status") == "unique_name_candidate"
+             or uniquely_located_unbound_cell)
         and field.get("bind_match") is None
         and field.get("bind_ref") is None
         and field.get("control_type") in {"textEdit", "numericEdit"}
@@ -1478,12 +1733,13 @@ def _native_xfa_value_max_length(field: Mapping[str, Any]) -> int | None:
 
 
 def _validate_native_xfa_value_format(field: Mapping[str, Any], value: str) -> str:
-    """Enforce exact digit masks for native fields whose XFA bind is absent."""
+    """Enforce exact digit masks declared by XFA for identifier fields."""
     picture = field.get("format_picture")
-    match = re.fullmatch(r"text\{(9{2,32})\}", picture or "")
-    if match and not re.fullmatch(rf"\d{{{len(match.group(1))}}}", value):
+    match = re.fullmatch(r"text\{([9 ]{2,63})\}", picture or "")
+    digit_count = len(match.group(1).replace(" ", "")) if match else 0
+    if digit_count >= 2 and not re.fullmatch(rf"\d{{{digit_count}}}", value):
         raise ValueError(
-            f"{field['candidate_id']}: value must contain exactly {len(match.group(1))} digits"
+            f"{field['candidate_id']}: value must contain exactly {digit_count} digits"
         )
     return value
 
@@ -1550,7 +1806,9 @@ def read_intake_xfa_fields(pdf_path: Path | str, database_path: Path | str, temp
             and value not in {state["value"] for state in field["control_states"]}
         )
         invalid_choice_list_value = (
-            eligible and field["path_status"] == "choice_list_candidate" and value is not None
+            eligible and (field["path_status"] == "choice_list_candidate"
+                          or (field["path_status"] in {"shared_candidate", "shared_protected_mirror"}
+                              and field["input_type"] == "enum")) and value is not None
             and value not in {option["option_value"] for option in field["options"]}
         )
         if invalid_choice_state or invalid_choice_list_value:
@@ -1561,6 +1819,8 @@ def read_intake_xfa_fields(pdf_path: Path | str, database_path: Path | str, temp
             "extraction_method": option["extraction_method"],
             "pdf_option_export": option["option_value"],
         } for option in field["options"]] if field["path_status"] == "choice_list_candidate"
+            or (field["path_status"] in {"shared_candidate", "shared_protected_mirror"}
+                and field["input_type"] == "enum")
             else [{key: state[key] for key in ("value", "label", "mapping_status", "extraction_method")
                    if key in state} for state in field["control_states"]])
         if eligible:
@@ -1636,8 +1896,11 @@ def read_intake_xfa_fields(pdf_path: Path | str, database_path: Path | str, temp
             "candidate_role_method": field["candidate_role_method"],
             "fill_instruction_candidate": field["fill_instruction_candidate"],
             "native_pdf_field_candidates": field["pdf_field_candidates"],
-            "binding_status_candidate": field["path_status"],
+            "binding_status_candidate": (
+                "native_candidate" if eligible and native_fallback else field["path_status"]
+            ),
             "state_options": state_options,
+            "rendered_geometry_candidates": field["rendered_geometry_candidates"],
             "value_source_method": value_source_method,
             "value": value, "value_status": status, "mapping_review_status": field["review_status"],
             "evidence": field["widgets"],
@@ -1987,7 +2250,8 @@ def fill_intake_xfa_fields(pdf_path: Path | str, database_path: Path | str, temp
             if path in dataset_values and dataset_values[path] != value:
                 raise ValueError(f"conflicting values supplied for shared XFA dataset path {path!r}")
             dataset_values[path] = value
-        elif field["path_status"] == "choice_list_candidate":
+        elif (field["path_status"] == "choice_list_candidate"
+              or (field["path_status"] == "shared_candidate" and field["input_type"] == "enum")):
             allowed_values = {option["option_value"] for option in field["options"]}
             if not isinstance(value, str) or value not in allowed_values:
                 raise ValueError(f"{candidate_id}: value must match one of the extracted XFA choice-list options")
@@ -1995,9 +2259,10 @@ def fill_intake_xfa_fields(pdf_path: Path | str, database_path: Path | str, temp
             if path in dataset_values and dataset_values[path] != value:
                 raise ValueError(f"conflicting values supplied for shared XFA dataset path {path!r}")
             dataset_values[path] = value
-            native_pdf_field_names[path] = field["native_choice_pdf_field"]
+            if field["path_status"] == "choice_list_candidate":
+                native_pdf_field_names[path] = field["native_choice_pdf_field"]
         else:
-            if value_type not in {"text", "decimal", "integer", "identifier", "date"}:
+            if value_type not in {"text", "decimal", "integer", "identifier", "date", "year"}:
                 raise ValueError(f"{candidate_id}: unsupported XFA candidate value type {value_type!r}")
             path = field["dataset_path_candidate"]
             validated_value = _validate_value(
@@ -2006,6 +2271,8 @@ def fill_intake_xfa_fields(pdf_path: Path | str, database_path: Path | str, temp
             validated_value = _validate_max_length(
                 candidate_id, validated_value, field.get("max_length"),
             )
+            if value_type == "identifier":
+                validated_value = _validate_native_xfa_value_format(field, validated_value)
             if value_type == "date":
                 validated_value = _xfa_date_storage_value(field, validated_value)
             if path in dataset_values and dataset_values[path] != validated_value:

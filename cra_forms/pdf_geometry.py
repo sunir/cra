@@ -384,9 +384,11 @@ class PdfiumBackend:
 
     def read(self, pdf_bytes: bytes, page_indices: Iterable[int] | None = None) -> tuple[PageGeometry, ...]:
         import pypdfium2 as pdfium
+        from pypdf import PdfReader
 
         pages: list[PageGeometry] = []
         selected = None if page_indices is None else set(page_indices)
+        pdf_pages = PdfReader(BytesIO(pdf_bytes), strict=True).pages
         document = pdfium.PdfDocument(pdf_bytes)
         try:
             for page_index in range(len(document)):
@@ -394,13 +396,24 @@ class PdfiumBackend:
                     continue
                 page = document[page_index]
                 try:
-                    width, height = map(float, page.get_size())
+                    media_box = pdf_pages[page_index].mediabox
+                    crop_box = pdf_pages[page_index].cropbox
+                    media_left, media_bottom, media_right, media_top = map(float, media_box)
+                    crop_left, crop_bottom, crop_right, crop_top = map(float, crop_box)
+                    width, height = media_right - media_left, media_top - media_bottom
+                    crop_width, crop_height = crop_right - crop_left, crop_top - crop_bottom
+                    pdfium_width, pdfium_height = map(float, page.get_size())
                     rotation = int(page.get_rotation()) * 90
-                    if rotation:
+                    declared_rotation = int(pdf_pages[page_index].get("/Rotate", 0) or 0) % 360
+                    if rotation or declared_rotation:
                         raise ValueError("PDFium geometry adapter currently requires unrotated pages")
-                    bbox = page.get_bbox()
-                    if tuple(map(float, bbox)) != (0.0, 0.0, width, height):
-                        raise ValueError("PDFium geometry adapter currently requires an origin-aligned crop box")
+                    bbox = tuple(map(float, page.get_bbox()))
+                    if (abs(pdfium_width - crop_width) > 0.01
+                            or abs(pdfium_height - crop_height) > 0.01
+                            or any(abs(actual - expected) > 0.01 for actual, expected in zip(
+                                bbox, (crop_left, crop_bottom, crop_right, crop_top), strict=True,
+                            ))):
+                        raise ValueError("PDFium page geometry disagrees with the PDF CropBox")
                     objects: list[PageObject] = []
                     glyphs: list[PageObject] = []
                     page_text = ""
@@ -412,7 +425,8 @@ class PdfiumBackend:
                             text = text_page.get_text_range(source_order, 1)
                             glyph = PageObject(
                                 kind="glyph",
-                                bbox=Rect(x0, height - y1, x1, height - y0),
+                                bbox=Rect(x0 - media_left, media_top - y1,
+                                          x1 - media_left, media_top - y0),
                                 source_order=source_order,
                                 text=text,
                                 metadata=(("backend", self.name),),
@@ -450,12 +464,13 @@ class PdfiumBackend:
                                 # coordinates, then normalize to top-left.
                                 pdf_x = matrix.a * segment_x.value + matrix.c * segment_y.value + matrix.e
                                 pdf_y = matrix.b * segment_x.value + matrix.d * segment_y.value + matrix.f
-                                path.append((command, (pdf_x, height - pdf_y)))
+                                path.append((command, (pdf_x - media_left, media_top - pdf_y)))
                                 if pdfium_raw.FPDFPathSegment_GetClose(segment):
                                     path.append(("h", ()))
                         objects.append(PageObject(
                             kind="curve" if raw.type == 2 else "image" if raw.type == 3 else "object",
-                            bbox=Rect(x0, height - y1, x1, height - y0),
+                            bbox=Rect(x0 - media_left, media_top - y1,
+                                      x1 - media_left, media_top - y0),
                             source_order=source_order,
                             metadata=(("backend", self.name), ("pdfium_object_type", int(raw.type)),
                                       ("path", tuple(path))),
