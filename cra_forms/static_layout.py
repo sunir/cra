@@ -592,9 +592,12 @@ def extract_t2203_nl428_worksheet_page19_candidates(
 
 def extract_t2203_on428mj_worksheet_page52_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
-    """Use PDFPlumber for ON428MJ worksheet amount cells."""
-    return _extract_t2203_on428mj_worksheet_page52_pdfplumber(pdf_bytes, edition_id, language)
+    """Extract ON428MJ worksheet cells through intrinsic page geometry."""
+    return _extract_t2203_on428mj_worksheet_page52_pdfplumber(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 
 

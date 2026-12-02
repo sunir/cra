@@ -3779,7 +3779,7 @@ def _extract_t2203_nl428_worksheet_page19_pdfplumber(
 
 
 def _extract_t2203_on428mj_worksheet_page52_pdfplumber(
-    pdf_bytes: bytes, edition_id: str, language: str,
+    pdf_bytes: bytes, edition_id: str, language: str, *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Extract writable ON428MJ worksheet amounts from PDF page 52."""
     if language not in {"en", "fr"}:
@@ -3793,99 +3793,95 @@ def _extract_t2203_on428mj_worksheet_page52_pdfplumber(
         "58160": "Montant pour une personne à charge admissible",
         "58185": "Montant pour aidants naturels de l'Ontario",
     })
-    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
-        if len(doc.pages) <= 51:
-            raise ValueError("T2203 ON428MJ worksheet page 52 is missing")
-        page = doc.pages[51]
-        source = " ".join((page.extract_text() or "").split())
-        heading = "Worksheet ON428MJ" if en else "Feuille de travail ON428MJ"
-        if heading not in source or not _localized_label_tokens_present(list(section_titles.values()), source):
-            raise ValueError("T2203 ON428MJ worksheet localized page text does not match")
-        # section, printed step, occurrence, bbox x0/x1/divider, top/bottom, marker x
-        specs: list[tuple[str, str, int, float, float, float, float, float, float]] = []
-        for step, x0, top, bottom, marker_x in (
-            ("2", 389.8, 207., 219., 477.),
-            ("4", 401.8, 231., 243., 477.),
-        ):
-            shift = -6. if not en else 0.
-            specs.append(("58080", step, 0, x0, 471.3, 453., top + shift, bottom + shift, marker_x))
-        specs.append(("58080", "6", 0, 500.8, 570.3, 552., 255. if en else 249.,
-                      267. if en else 261., 576.))
-        specs.append(("58080", "7", 0, 500.8, 570.3, 552., 267. if en else 261.,
-                      291. if en else 285., 576.))
-        for section, top, bottom in (("58120", 336., 348.), ("58120", 348., 372.),
-                                     ("58160", 417., 429.), ("58160", 429., 453.)):
-            if section == "58120": step = "2" if top == 336. else "3"
-            else: step = "2" if top == 417. else "3"
-            shift = -6. if not en else 0.
-            specs.append((section, step, 0, 500.8, 570.3, 552., top + shift, bottom + shift, 576.))
-        caregiver_rows = (("2", 531., 543.), ("3", 543., 567.),
-                          ("4", 567., 591.), ("5", 591., 615.))
-        caregiver_columns = ((302.8, 372.3, 354.), (401.8, 471.3, 453.), (500.8, 570.3, 552.))
-        for step, top, bottom in caregiver_rows:
-            if not en:
-                if step == "2": top, bottom = 522., 546.
-                else: top, bottom = top + 3., bottom + 3.
-            for occurrence, (x0, x1, divider) in enumerate(caregiver_columns):
-                specs.append(("58185", step, occurrence, x0, x1, divider, top, bottom, 576.))
-        specs.append(("58185", "6", 0, 500.8, 570.3, 552., 618. if en else 621.,
-                      642. if en else 645., 576.))
+    pages = read_pdf_geometry(pdf_bytes, backend, page_indices=(51,))
+    if not pages:
+        raise ValueError("T2203 ON428MJ worksheet page 52 is missing")
+    page = pages[0]
+    source = " ".join(page.text.split())
+    heading = "Worksheet ON428MJ" if en else "Feuille de travail ON428MJ"
+    if heading not in source or not _localized_label_tokens_present(list(section_titles.values()), source):
+        raise ValueError("T2203 ON428MJ worksheet localized page text does not match")
+    # section, printed step, occurrence, bbox x0/x1/divider, top/bottom, marker x
+    specs: list[tuple[str, str, int, float, float, float, float, float, float]] = []
+    for step, x0, top, bottom, marker_x in (
+        ("2", 389.8, 207., 219., 477.),
+        ("4", 401.8, 231., 243., 477.),
+    ):
+        shift = -6. if not en else 0.
+        specs.append(("58080", step, 0, x0, 471.3, 453., top + shift, bottom + shift, marker_x))
+    specs.append(("58080", "6", 0, 500.8, 570.3, 552., 255. if en else 249.,
+                  267. if en else 261., 576.))
+    specs.append(("58080", "7", 0, 500.8, 570.3, 552., 267. if en else 261.,
+                  291. if en else 285., 576.))
+    for section, top, bottom in (("58120", 336., 348.), ("58120", 348., 372.),
+                                 ("58160", 417., 429.), ("58160", 429., 453.)):
+        if section == "58120": step = "2" if top == 336. else "3"
+        else: step = "2" if top == 417. else "3"
+        shift = -6. if not en else 0.
+        specs.append((section, step, 0, 500.8, 570.3, 552., top + shift, bottom + shift, 576.))
+    caregiver_rows = (("2", 531., 543.), ("3", 543., 567.),
+                      ("4", 567., 591.), ("5", 591., 615.))
+    caregiver_columns = ((302.8, 372.3, 354.), (401.8, 471.3, 453.), (500.8, 570.3, 552.))
+    for step, top, bottom in caregiver_rows:
+        if not en:
+            if step == "2": top, bottom = 522., 546.
+            else: top, bottom = top + 3., bottom + 3.
+        for occurrence, (x0, x1, divider) in enumerate(caregiver_columns):
+            specs.append(("58185", step, occurrence, x0, x1, divider, top, bottom, 576.))
+    specs.append(("58185", "6", 0, 500.8, 570.3, 552., 618. if en else 621.,
+                  642. if en else 645., 576.))
 
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        for edge in page.edges:
-            x0,x1=float(edge["x0"]),float(edge["x1"])
-            y0,y1=float(edge["top"]),float(edge["bottom"])
-            if abs(y0-y1)<.1: horizontal.append((y0,*sorted((x0,x1))))
-            elif abs(x0-x1)<.1: vertical.append((x0,*sorted((y0,y1))))
-        words = page.extract_words(x_tolerance=1.5,y_tolerance=3)
-        result = []
-        for section, step, occurrence, x0, x1, divider, top, bottom, marker_x in specs:
-            markers = [word for word in words if word["text"] == step
-                       and abs(word["x0"] - marker_x) < .8 and abs(word["top"] - (bottom - 9.)) < 1.2]
-            if len(markers) != 1:
-                raise ValueError(f"T2203 ON428MJ worksheet line {section} step {step} marker is not unique")
-            # CRA leaves the lower rule open on the final caregiver transfer
-            # cell. Its shared row rule sits 3pt above the amount region.
-            open_transfer_cell = section == "58185" and step == "6"
-            edge_y = top - 3. if open_transfer_cell else bottom
-            covered = x0
-            for left, right in sorted((left, right) for y, left, right in horizontal
-                                      if abs(y - edge_y) < (3.2 if open_transfer_cell else .2)
-                                      and right >= x0 - .7 and left <= x1 + .7):
-                if left > covered + .8:
-                    break
-                covered = max(covered, right)
-            if covered < x1 - .7 or not any(
-                abs(x - divider) < .2
-                and y0 - (3.2 if open_transfer_cell else .2) <= top
-                and y1 + 1.2 >= bottom
-                for x, y0, y1 in vertical
-            ):
-                raise ValueError(f"T2203 ON428MJ worksheet line {section} step {step} cell geometry is missing")
-            result.append({
-                "field_id": f"T2203:{edition_id}:on428mj-worksheet:{section}:step:{step}:{occurrence}:decimal",
-                "identifier_kind": "worksheet_step", "printed_identifier": step,
-                "section_id": section, "occurrence": occurrence, "value_type": "decimal",
-                "description": (
-                    f"ON428MJ worksheet, line {section}, step {step}, occurrence {occurrence + 1}: {section_titles[section]}."
-                    if en else
-                    f"Feuille de travail ON428MJ, ligne {section}, étape {step}, occurrence {occurrence + 1} : {section_titles[section]}."
-                ),
-                "page_index": 51, "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
-                "label_bbox": [float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": "t2203-on428mj-worksheet-page52-v1",
-                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                "evidence": {"section_line": section, "worksheet_step": step,
-                    "occurrence": occurrence, "localized_section_title": section_titles[section],
-                    "cell_rule_y": edge_y, "cell_x": [x0, x1], "decimal_divider_x": divider,
-                    **({"open_cell_boundary": "lower"} if open_transfer_cell else {}),
-                    "operator_gutter_excluded": x0 in {401.8, 500.8, 302.8}},
-            })
-        if len(result) != 21:
-            raise ValueError("T2203 ON428MJ worksheet page 52 must yield 21 writable cells")
-        return result
+    horizontal, vertical = page.axis_aligned_segments()
+    words = [{"text": word.text or "", "x0": word.bbox.left, "top": word.bbox.top,
+              "x1": word.bbox.right, "bottom": word.bbox.bottom}
+             for word in page.of_kind("word")]
+    result = []
+    for section, step, occurrence, x0, x1, divider, top, bottom, marker_x in specs:
+        markers = [word for word in words if word["text"] == step
+                   and abs(word["x0"] - marker_x) < .8 and abs(word["top"] - (bottom - 9.)) < 1.2]
+        if len(markers) != 1:
+            raise ValueError(f"T2203 ON428MJ worksheet line {section} step {step} marker is not unique")
+        # CRA leaves the lower rule open on the final caregiver transfer
+        # cell. Its shared row rule sits 3pt above the amount region.
+        open_transfer_cell = section == "58185" and step == "6"
+        edge_y = top - 3. if open_transfer_cell else bottom
+        covered = x0
+        for left, right in sorted((left, right) for y, left, right in horizontal
+                                  if abs(y - edge_y) < (3.2 if open_transfer_cell else .2)
+                                  and right >= x0 - .7 and left <= x1 + .7):
+            if left > covered + .8:
+                break
+            covered = max(covered, right)
+        if covered < x1 - .7 or not any(
+            abs(x - divider) < .2
+            and y0 - (3.2 if open_transfer_cell else .2) <= top
+            and y1 + 1.2 >= bottom
+            for x, y0, y1 in vertical
+        ):
+            raise ValueError(f"T2203 ON428MJ worksheet line {section} step {step} cell geometry is missing")
+        result.append({
+            "field_id": f"T2203:{edition_id}:on428mj-worksheet:{section}:step:{step}:{occurrence}:decimal",
+            "identifier_kind": "worksheet_step", "printed_identifier": step,
+            "section_id": section, "occurrence": occurrence, "value_type": "decimal",
+            "description": (
+                f"ON428MJ worksheet, line {section}, step {step}, occurrence {occurrence + 1}: {section_titles[section]}."
+                if en else
+                f"Feuille de travail ON428MJ, ligne {section}, étape {step}, occurrence {occurrence + 1} : {section_titles[section]}."
+            ),
+            "page_index": 51, "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
+            "label_bbox": [float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
+            "coordinate_space": page.coordinate_space,
+            "extraction_method": "t2203-on428mj-worksheet-page52-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+            "evidence": {"section_line": section, "worksheet_step": step,
+                "occurrence": occurrence, "localized_section_title": section_titles[section],
+                "cell_rule_y": edge_y, "cell_x": [x0, x1], "decimal_divider_x": divider,
+                **({"open_cell_boundary": "lower"} if open_transfer_cell else {}),
+                "operator_gutter_excluded": x0 in {401.8, 500.8, 302.8}},
+        })
+    if len(result) != 21:
+        raise ValueError("T2203 ON428MJ worksheet page 52 must yield 21 writable cells")
+    return result
 
 
 def _extract_t2203_pe428_tax_table_pdfplumber(
