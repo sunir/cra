@@ -45,7 +45,10 @@ class PdfRasterBackend(Protocol):
     name: str
     version: str
 
-    def render(self, pdf_bytes: bytes, page_index: int, *, scale: float = 2.0) -> RasterPage: ...
+    def render(
+        self, pdf_bytes: bytes, page_index: int, *, scale: float = 2.0,
+        include_annotations: bool = False,
+    ) -> RasterPage: ...
 
 
 class PdfiumRasterBackend:
@@ -59,7 +62,10 @@ class PdfiumRasterBackend:
 
         return version("pypdfium2")
 
-    def render(self, pdf_bytes: bytes, page_index: int, *, scale: float = 2.0) -> RasterPage:
+    def render(
+        self, pdf_bytes: bytes, page_index: int, *, scale: float = 2.0,
+        include_annotations: bool = False,
+    ) -> RasterPage:
         import pypdfium2 as pdfium
 
         if page_index < 0 or scale <= 0:
@@ -67,12 +73,21 @@ class PdfiumRasterBackend:
         with _PDFIUM_RENDER_LOCK:
             document = pdfium.PdfDocument(pdf_bytes)
             try:
+                if include_annotations:
+                    # PDFium suppresses interactive widgets unless form support
+                    # is initialized, even when annotation drawing is requested.
+                    document.init_forms()
                 if page_index >= len(document):
                     raise ValueError(f"PDF page {page_index} is missing")
                 page = document[page_index]
                 try:
                     width, height = map(float, page.get_size())
-                    bitmap = page.render(scale=scale, grayscale=True)
+                    if include_annotations:
+                        bitmap = page.render(
+                            scale=scale, grayscale=True, may_draw_forms=True, draw_annots=True,
+                        )
+                    else:
+                        bitmap = page.render(scale=scale, grayscale=True)
                     image = bitmap.to_pil().convert("L")
                     return RasterPage(page_index, width, height, image.width, image.height,
                                       image.tobytes(), scale, self.name, self.version)
@@ -115,9 +130,14 @@ class PdfJsRasterBackend:
             return "unavailable"
         return str(json.loads(package_path.read_text(encoding="utf-8"))["version"])
 
-    def render(self, pdf_bytes: bytes, page_index: int, *, scale: float = 2.0) -> RasterPage:
+    def render(
+        self, pdf_bytes: bytes, page_index: int, *, scale: float = 2.0,
+        include_annotations: bool = False,
+    ) -> RasterPage:
         if page_index < 0 or scale <= 0:
             raise ValueError("page_index must be nonnegative and scale must be positive")
+        if include_annotations:
+            raise NotImplementedError("PDF.js raster backend does not render interactive annotations")
         if not self.helper.is_file():
             raise FileNotFoundError(f"PDF.js raster helper is missing: {self.helper}")
         package_root = self.helper.parent
@@ -156,12 +176,17 @@ def render_pdf_raster(
     page_index: int,
     *,
     scale: float = 2.0,
+    include_annotations: bool = False,
     backend: PdfRasterBackend | None = None,
 ) -> RasterPage:
     """Render a PDF page through the explicit or context-selected backend."""
     if not isinstance(pdf_bytes, bytes) or not pdf_bytes.startswith(b"%PDF-"):
         raise ValueError("pdf_bytes must contain a PDF document")
     selected = backend or _active_backend.get() or PdfiumRasterBackend()
+    if include_annotations:
+        return selected.render(
+            pdf_bytes, page_index, scale=scale, include_annotations=True,
+        )
     return selected.render(pdf_bytes, page_index, scale=scale)
 
 

@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pytest
 from jsonschema import Draft202012Validator
-import pymupdf
+from pypdf import PdfReader, PdfWriter
 from cra_forms.catalog import describe_form
 from cra_forms.generic_intake import ingest_unclassified_pdf
 from cra_forms.generic_runtime import fill_intake_document, read_intake_xfa_fields
@@ -1795,20 +1795,24 @@ def test_manifest_free_t2_schedule524_native_checkbox_read_matches_pdfjs(tmp_pat
     manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
     assert hashlib.sha256(pdf.read_bytes()).hexdigest() == manifest["sha256"]
     checked_pdf = tmp_path / f"t2sch524-option02-checked-{language}.pdf"
-    document = pymupdf.open(pdf)
-    field_name = None
-    for page in document:
-        for widget in page.widgets() or []:
-            if widget.field_name.endswith("TypesBox_1[1]"):
-                field_name = widget.field_name
-                widget.field_value = True
-                widget.update()
-                break
-        if field_name is not None:
-            break
+    reader = PdfReader(pdf)
+    field_name = next(
+        (name for name in reader.get_fields() if name.endswith("TypesBox_1[1]")), None,
+    )
     assert field_name is not None
-    document.save(checked_pdf)
-    document.close()
+    writer = PdfWriter(clone_from=reader)
+    for page in writer.pages:
+        annotations = page.get("/Annots", [])
+        if any(str(annotation.get_object().get("/T", "")).endswith("TypesBox_1[1]")
+               for annotation in annotations):
+            writer.update_page_form_field_values(
+                page, {field_name: "/2"}, auto_regenerate=False,
+            )
+            break
+    else:
+        raise AssertionError("the target checkbox has no page annotation")
+    with checked_pdf.open("wb") as stream:
+        writer.write(stream)
 
     database = tmp_path / f"t2sch524-checkbox-render-{language}.sqlite"
     intake = ingest_unclassified_pdf(

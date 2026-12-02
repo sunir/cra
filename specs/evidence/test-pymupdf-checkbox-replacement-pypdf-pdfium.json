@@ -1,0 +1,19 @@
+{
+  "category": "P6",
+  "experiment": "Replace PyMuPDF checkbox authoring in the optional PDF.js rendering test with pypdf and the PDFium raster adapter",
+  "fixture": "data/sources/t2-indexed/T2SCH524/en/T2SCH524-CRA-t2sch524-fill-08.pdf",
+  "results": {
+    "PyMuPDF_references_removed": 2,
+    "PyMuPDF_referencing_test_modules_remaining": 14,
+    "pypdf_checkbox_value_and_appearance_state": "/2",
+    "PDFium_checkbox_crop_changed_pixels": 153,
+    "annotation_rendering_scope": "opt-in; default raster output retains prior scan behavior",
+    "focused_PDFium_raster_tests": "4 passed",
+    "native_XFA_checkbox_read_before_external_render": "passed",
+    "independent_PDFjs_render_check": "could not launch Chromium: libatk-1.0.so.0 is unavailable"
+  },
+  "tradeoffs_and_limits": [
+    "PDFium rastering now initializes form support and draws annotations, which makes AcroForm widget appearances visible. The installed PDFium binary reports that it lacks XFA support; PDF.js remains needed for independent XFA rendering.",
+    "PyMuPDF remains in the optional test extra because 362 references remain in 14 test modules. This change does not clear the repository-wide test dependency license gate."
+  ]
+}
