@@ -16,7 +16,6 @@ import sqlite3
 import tempfile
 from typing import Any, Mapping, Sequence
 
-import pdfplumber
 import pypdfium2 as pdfium
 from pypdf import PdfReader, PdfWriter
 from reportlab.lib.utils import ImageReader, simpleSplit
@@ -24,7 +23,7 @@ from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.pdfgen import canvas
 from .pdf_safety import ensure_unsigned_pdf
 from .generic_intake import _PDFIUM_LOCK, _tesseract_page_text
-from .pdf_geometry import PageGeometry, PdfGeometryBackend, Rect, read_pdf_geometry
+from .pdf_geometry import PageGeometry, PdfGeometryBackend, PdfiumBackend, Rect, read_pdf_geometry
 
 
 def _static_mapping_sha256(database_path: str | Path, source_sha256: str) -> str:
@@ -347,11 +346,15 @@ def read_static_form(
     source = Path(pdf_path)
     digest = hashlib.sha256(source.read_bytes()).hexdigest()
     if not ocr:
-        pages = read_pdf_geometry(source.read_bytes(), backend=backend)
-        if len(pages) != artifact["page_count"]:
+        page_reader = PdfReader(source, strict=True)
+        if len(page_reader.pages) != artifact["page_count"]:
             raise ValueError("PDF page count does not match the selected static form edition")
         _, alignment_fields = _static_fields(database_path, form_id, edition_id, language)
         selected_pages = {int(field["page_index"]) for field in fields}
+        pages = read_pdf_geometry(
+            source.read_bytes(), backend=backend, page_indices=sorted(selected_pages),
+        )
+        pages_by_index = {page.page_index: page for page in pages}
         if digest != artifact["sha256"]:
             matched_pages = 0
             for page_index in selected_pages:
@@ -360,7 +363,7 @@ def read_static_form(
                 if not page_fields:
                     continue
                 anchor = page_fields[0]
-                label = " ".join(pages[page_index].text_in_rect(Rect(
+                label = " ".join(pages_by_index[page_index].text_in_rect(Rect(
                     anchor["label_x0"], anchor["label_y0"],
                     anchor["label_x1"], anchor["label_y1"],
                 )).split())
@@ -374,9 +377,9 @@ def read_static_form(
                 )
         values = []
         for field in fields:
-            if int(field["page_index"]) >= len(pages):
+            if int(field["page_index"]) not in pages_by_index:
                 raise ValueError(f"static field {field['field_id']} points outside the PDF")
-            values.append(_read_field_value_geometry(pages[int(field["page_index"])], field))
+            values.append(_read_field_value_geometry(pages_by_index[int(field["page_index"])], field))
     else:
         with pdfium.PdfDocument(source.read_bytes()) as document:
             if len(document) != artifact["page_count"]:
@@ -928,6 +931,7 @@ def fill_static_form(
     form_id: str,
     edition_id: str,
     language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> dict[str, Any]:
     """Overlay selected values in catalogued candidate regions and verify by readback."""
     if not isinstance(values, Mapping) or not values:
@@ -961,158 +965,165 @@ def fill_static_form(
     os.close(descriptor)
     temporary = Path(temporary_name)
     try:
-        with pdfplumber.open(template) as source_document:
-            reader = PdfReader(template, strict=True)
-            if len(reader.pages) != artifact["page_count"] or len(source_document.pages) != artifact["page_count"]:
-                raise ValueError("PDF page count does not match the selected static form edition")
-            page_sizes: list[tuple[float, float]] = []
-            for page in reader.pages:
-                media, crop = page.mediabox, page.cropbox
-                if (int(page.get("/Rotate", 0) or 0) % 360
-                        or any(abs(float(a) - float(b)) > 0.01 for a, b in zip(media, crop))
-                        or abs(float(media.left)) > 0.01 or abs(float(media.bottom)) > 0.01):
-                    raise ValueError(
-                        "static form overlay requires unrotated pages with origin-aligned full-page boxes"
+        selected_pages = sorted({int(field["page_index"]) for field in fields})
+        source_pages = read_pdf_geometry(
+            template.read_bytes(), backend=backend, page_indices=selected_pages,
+        )
+        source_pages_by_index = {page.page_index: page for page in source_pages}
+        reader = PdfReader(template, strict=True)
+        if len(reader.pages) != artifact["page_count"]:
+            raise ValueError("PDF page count does not match the selected static form edition")
+        page_sizes: list[tuple[float, float]] = []
+        for page in reader.pages:
+            media, crop = page.mediabox, page.cropbox
+            if (int(page.get("/Rotate", 0) or 0) % 360
+                    or any(abs(float(a) - float(b)) > 0.01 for a, b in zip(media, crop))
+                    or abs(float(media.left)) > 0.01 or abs(float(media.bottom)) > 0.01):
+                raise ValueError(
+                    "static form overlay requires unrotated pages with origin-aligned full-page boxes"
+                )
+            page_sizes.append((float(media.width), float(media.height)))
+        for field in fields:
+            page = source_pages_by_index[int(field["page_index"])]
+            label_text = " ".join(page.text_in_rect(Rect(
+                field["label_x0"], field["label_y0"], field["label_x1"], field["label_y1"],
+            )).split())
+            if _field_anchor_text(field) not in label_text:
+                evidence_methods = field.get("evidence", {}).get("anchor_evidence_methods", [])
+                if "tesseract_ocr" not in evidence_methods:
+                    raise ValueError(f"static field label evidence does not match {field['field_id']}")
+            if not 0 <= int(field["page_index"]) < len(page_sizes):
+                raise ValueError(f"static field {field['field_id']} points outside the PDF")
+            page_width, page_height = page_sizes[int(field["page_index"])]
+            if (field["x0"] < 0 or field["y0"] < 0
+                    or field["x1"] > page_width or field["y1"] > page_height):
+                raise ValueError(f"static field geometry is outside the PDF for {field['field_id']}")
+        overlay_stream = BytesIO()
+        overlay = canvas.Canvas(overlay_stream, pageCompression=1)
+        values_by_page: dict[int, list[dict[str, Any]]] = {}
+        for field in fields:
+            values_by_page.setdefault(int(field["page_index"]), []).append(field)
+        for page_index, (page_width, page_height) in enumerate(page_sizes):
+            overlay.setPageSize((page_width, page_height))
+            for field in values_by_page.get(page_index, []):
+                rect_x0, rect_y0 = float(field["x0"]) + 1, float(field["y0"]) + 1
+                rect_x1 = float(field.get("decimal_divider_x") or field["x1"]) - 1
+                rect_y1 = float(field["y1"]) - 1
+                rect_width, rect_height = rect_x1 - rect_x0, rect_y1 - rect_y0
+                if rect_width <= 0 or rect_height <= 0:
+                    raise ValueError(f"static field region is too small for {field['field_id']}")
+                amount = normalized_values[field["field_id"]]
+                if not amount:
+                    continue
+                if field["value_type"] == "text":
+                    fontsize = min(8.0, rect_height * 0.75)
+                    lines: list[str] = []
+                    while fontsize >= 4.0:
+                        lines = simpleSplit(amount, "Helvetica", fontsize, rect_width)
+                        if len(lines) * fontsize * 1.2 <= rect_height:
+                            break
+                        fontsize -= 0.5
+                    if fontsize < 4.0 or not lines:
+                        raise ValueError(f"text does not fit static field region {field['field_id']}")
+                    leading = fontsize * 1.2
+                    block_height = len(lines) * leading
+                    first_baseline = page_height - (
+                        float(field["y0"]) + 1 + (rect_height - block_height) / 2 + fontsize * 0.85
                     )
-                page_sizes.append((float(media.width), float(media.height)))
-            for field in fields:
-                page = source_document.pages[field["page_index"]]
-                label_text = " ".join((page.crop((
-                    field["label_x0"], field["label_y0"], field["label_x1"], field["label_y1"],
-                )).extract_text() or "").split())
-                if _field_anchor_text(field) not in label_text:
-                    evidence_methods = field.get("evidence", {}).get("anchor_evidence_methods", [])
-                    if "tesseract_ocr" not in evidence_methods:
-                        raise ValueError(f"static field label evidence does not match {field['field_id']}")
-                if not 0 <= int(field["page_index"]) < len(page_sizes):
-                    raise ValueError(f"static field {field['field_id']} points outside the PDF")
-                page_width, page_height = page_sizes[int(field["page_index"])]
-                if (field["x0"] < 0 or field["y0"] < 0
-                        or field["x1"] > page_width or field["y1"] > page_height):
-                    raise ValueError(f"static field geometry is outside the PDF for {field['field_id']}")
-            overlay_stream = BytesIO()
-            overlay = canvas.Canvas(overlay_stream, pageCompression=1)
-            values_by_page: dict[int, list[dict[str, Any]]] = {}
-            for field in fields:
-                values_by_page.setdefault(int(field["page_index"]), []).append(field)
-            for page_index, (page_width, page_height) in enumerate(page_sizes):
-                overlay.setPageSize((page_width, page_height))
-                for field in values_by_page.get(page_index, []):
-                    rect_x0, rect_y0 = float(field["x0"]) + 1, float(field["y0"]) + 1
-                    rect_x1 = float(field.get("decimal_divider_x") or field["x1"]) - 1
-                    rect_y1 = float(field["y1"]) - 1
-                    rect_width, rect_height = rect_x1 - rect_x0, rect_y1 - rect_y0
-                    if rect_width <= 0 or rect_height <= 0:
-                        raise ValueError(f"static field region is too small for {field['field_id']}")
-                    amount = normalized_values[field["field_id"]]
-                    if not amount:
-                        continue
-                    if field["value_type"] == "text":
-                        fontsize = min(8.0, rect_height * 0.75)
-                        lines: list[str] = []
-                        while fontsize >= 4.0:
-                            lines = simpleSplit(amount, "Helvetica", fontsize, rect_width)
-                            if len(lines) * fontsize * 1.2 <= rect_height:
-                                break
-                            fontsize -= 0.5
-                        if fontsize < 4.0 or not lines:
-                            raise ValueError(f"text does not fit static field region {field['field_id']}")
-                        leading = fontsize * 1.2
-                        block_height = len(lines) * leading
-                        first_baseline = page_height - (
-                            float(field["y0"]) + 1 + (rect_height - block_height) / 2 + fontsize * 0.85
-                        )
-                        overlay.setFont("Helvetica", fontsize)
-                        overlay.setFillColorRGB(0, 0, 0)
-                        for line_index, line in enumerate(lines):
-                            overlay.drawString(rect_x0, first_baseline - line_index * leading, line)
-                        continue
+                    overlay.setFont("Helvetica", fontsize)
+                    overlay.setFillColorRGB(0, 0, 0)
+                    for line_index, line in enumerate(lines):
+                        overlay.drawString(rect_x0, first_baseline - line_index * leading, line)
+                    continue
 
-                    entries = [(rect_x0, rect_y0, rect_x1, rect_y1, amount)]
-                    if field.get("decimal_divider_x") is not None and field["value_type"] == "decimal":
-                        whole, fraction = amount.split(".", 1)
-                        divider = float(field["decimal_divider_x"])
-                        entries = [
-                            (rect_x0, rect_y0, divider - 1, rect_y1, whole),
-                            (divider + 1, rect_y0, float(field["x1"]) - 1, rect_y1, fraction),
-                        ]
-                    for entry_x0, entry_y0, entry_x1, entry_y1, entry_text in entries:
-                        entry_width, entry_height = entry_x1 - entry_x0, entry_y1 - entry_y0
-                        if entry_width <= 0 or entry_height <= 0:
-                            raise ValueError(f"static field region is too small for {field['field_id']}")
-                        if field["value_type"] == "integer":
-                            fontsize, minimum = min(7.0, entry_height * 0.72), 3.0
-                        else:
-                            fontsize, minimum = min(9.0, entry_height * 0.75), 5.0
-                        while fontsize >= minimum and stringWidth(entry_text, "Helvetica", fontsize) > entry_width:
-                            fontsize -= 0.5
-                        if fontsize < minimum:
-                            raise ValueError(f"value does not fit static field region {field['field_id']}")
-                        baseline = page_height - (entry_y0 + entry_y1) / 2 - fontsize * 0.275
-                        overlay.setFont("Helvetica", fontsize)
-                        overlay.setFillColorRGB(0, 0, 0)
-                        overlay.drawRightString(entry_x1, baseline, entry_text)
-                overlay.showPage()
-            overlay.save()
-            overlay_reader = PdfReader(BytesIO(overlay_stream.getvalue()), strict=True)
-            writer = PdfWriter()
-            writer.clone_document_from_reader(reader)
-            for page_index, overlay_page in enumerate(overlay_reader.pages):
-                writer.pages[page_index].merge_page(overlay_page, over=True)
-            with temporary.open("wb") as output_stream:
-                writer.write(output_stream)
+                entries = [(rect_x0, rect_y0, rect_x1, rect_y1, amount)]
+                if field.get("decimal_divider_x") is not None and field["value_type"] == "decimal":
+                    whole, fraction = amount.split(".", 1)
+                    divider = float(field["decimal_divider_x"])
+                    entries = [
+                        (rect_x0, rect_y0, divider - 1, rect_y1, whole),
+                        (divider + 1, rect_y0, float(field["x1"]) - 1, rect_y1, fraction),
+                    ]
+                for entry_x0, entry_y0, entry_x1, entry_y1, entry_text in entries:
+                    entry_width, entry_height = entry_x1 - entry_x0, entry_y1 - entry_y0
+                    if entry_width <= 0 or entry_height <= 0:
+                        raise ValueError(f"static field region is too small for {field['field_id']}")
+                    if field["value_type"] == "integer":
+                        fontsize, minimum = min(7.0, entry_height * 0.72), 3.0
+                    else:
+                        fontsize, minimum = min(9.0, entry_height * 0.75), 5.0
+                    while fontsize >= minimum and stringWidth(entry_text, "Helvetica", fontsize) > entry_width:
+                        fontsize -= 0.5
+                    if fontsize < minimum:
+                        raise ValueError(f"value does not fit static field region {field['field_id']}")
+                    baseline = page_height - (entry_y0 + entry_y1) / 2 - fontsize * 0.275
+                    overlay.setFont("Helvetica", fontsize)
+                    overlay.setFillColorRGB(0, 0, 0)
+                    overlay.drawRightString(entry_x1, baseline, entry_text)
+            overlay.showPage()
+        overlay.save()
+        overlay_reader = PdfReader(BytesIO(overlay_stream.getvalue()), strict=True)
+        writer = PdfWriter()
+        writer.clone_document_from_reader(reader)
+        for page_index, overlay_page in enumerate(overlay_reader.pages):
+            writer.pages[page_index].merge_page(overlay_page, over=True)
+        with temporary.open("wb") as output_stream:
+            writer.write(output_stream)
 
         # Reopen the finished PDF with an independent text engine. Validate
         # each value in its exact mapped region before installing the output.
-        with pdfplumber.open(temporary) as filled_document:
-            observed: dict[str, str | None] = {}
-            readback_fields: list[dict[str, Any]] = []
-            for field in fields:
-                page = filled_document.pages[int(field["page_index"])]
-                bbox = (field["x0"], field["y0"], field["x1"], field["y1"])
-                if field.get("decimal_divider_x") is not None and field["value_type"] == "decimal":
-                    divider = float(field["decimal_divider_x"])
-                    whole = " ".join((page.crop((bbox[0], bbox[1], divider, bbox[3])).extract_text() or "").split())
-                    fraction = " ".join((page.crop((divider, bbox[1], bbox[2], bbox[3])).extract_text() or "").split())
-                    raw_value = f"{whole}.{fraction}" if whole or fraction else ""
-                else:
-                    raw_value = " ".join((page.crop(bbox).extract_text() or "").split())
-                if not raw_value:
-                    value = "" if field["value_type"] == "text" else None
-                    value_status = "blank"
-                elif field["value_type"] == "text":
-                    value, value_status = raw_value, "present"
-                else:
-                    normalized = raw_value.replace(",", "").replace("$", "").replace(" ", "")
-                    try:
-                        number = Decimal(normalized)
-                        if (not number.is_finite()
-                                or (field["value_type"] == "integer" and number != number.to_integral_value())):
-                            raise InvalidOperation
-                        value, value_status = format(number, "f"), "present"
-                    except InvalidOperation:
-                        value, value_status = None, "unreadable"
-                observed[field["field_id"]] = value
-                geometry_evidence = {
-                    "page_index": field["page_index"],
-                    "bbox": [field["x0"], field["y0"], field["x1"], field["y1"]],
-                    "coordinate_space": field["coordinate_space"],
-                }
-                if field.get("decimal_divider_x") is not None:
-                    geometry_evidence["decimal_divider_x"] = field["decimal_divider_x"]
-                    geometry_evidence["component_bboxes"] = [
-                        [field["x0"], field["y0"], field["decimal_divider_x"], field["y1"]],
-                        [field["decimal_divider_x"], field["y0"], field["x1"], field["y1"]],
-                    ]
-                readback_fields.append({
-                    "field_id": field["field_id"],
-                    "identifier_kind": field["identifier_kind"],
-                    "printed_identifier": field["printed_identifier"],
-                    "occurrence": field["occurrence"], "value_type": field["value_type"],
-                    "value": value, "raw_value": raw_value or None,
-                    "value_status": value_status, "description": field["description"],
-                    "method": "static_pdf_text", "evidence": [geometry_evidence],
-                })
+        filled_pages = read_pdf_geometry(
+            temporary.read_bytes(), backend=PdfiumBackend(), page_indices=selected_pages,
+        )
+        filled_pages_by_index = {page.page_index: page for page in filled_pages}
+        observed: dict[str, str | None] = {}
+        readback_fields: list[dict[str, Any]] = []
+        for field in fields:
+            page = filled_pages_by_index[int(field["page_index"])]
+            bbox = (field["x0"], field["y0"], field["x1"], field["y1"])
+            if field.get("decimal_divider_x") is not None and field["value_type"] == "decimal":
+                divider = float(field["decimal_divider_x"])
+                whole = " ".join(page.text_in_rect(Rect(bbox[0], bbox[1], divider, bbox[3])).split())
+                fraction = " ".join(page.text_in_rect(Rect(divider, bbox[1], bbox[2], bbox[3])).split())
+                raw_value = f"{whole}.{fraction}" if whole or fraction else ""
+            else:
+                raw_value = " ".join(page.text_in_rect(Rect(*bbox)).split())
+            if not raw_value:
+                value = "" if field["value_type"] == "text" else None
+                value_status = "blank"
+            elif field["value_type"] == "text":
+                value, value_status = raw_value, "present"
+            else:
+                normalized = raw_value.replace(",", "").replace("$", "").replace(" ", "")
+                try:
+                    number = Decimal(normalized)
+                    if (not number.is_finite()
+                            or (field["value_type"] == "integer" and number != number.to_integral_value())):
+                        raise InvalidOperation
+                    value, value_status = format(number, "f"), "present"
+                except InvalidOperation:
+                    value, value_status = None, "unreadable"
+            observed[field["field_id"]] = value
+            geometry_evidence = {
+                "page_index": field["page_index"],
+                "bbox": [field["x0"], field["y0"], field["x1"], field["y1"]],
+                "coordinate_space": field["coordinate_space"],
+            }
+            if field.get("decimal_divider_x") is not None:
+                geometry_evidence["decimal_divider_x"] = field["decimal_divider_x"]
+                geometry_evidence["component_bboxes"] = [
+                    [field["x0"], field["y0"], field["decimal_divider_x"], field["y1"]],
+                    [field["decimal_divider_x"], field["y0"], field["x1"], field["y1"]],
+                ]
+            readback_fields.append({
+                "field_id": field["field_id"],
+                "identifier_kind": field["identifier_kind"],
+                "printed_identifier": field["printed_identifier"],
+                "occurrence": field["occurrence"], "value_type": field["value_type"],
+                "value": value, "raw_value": raw_value or None,
+                "value_status": value_status, "description": field["description"],
+                "method": "static_pdf_text", "evidence": [geometry_evidence],
+            })
         if observed != normalized_values:
             mismatched_field_ids = [
                 field_id for field_id in normalized_values.keys() | observed.keys()
