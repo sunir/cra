@@ -1,0 +1,22 @@
+{
+  "experiment": "T2203 NS428MJ low-income worksheet intrinsic geometry backend parity",
+  "project": "P6",
+  "hypothesis": "The NS428MJ low-income worksheet can consume PageGeometry and PDFium without changing pdfplumber field geometry or written-rule mapping.",
+  "inputs": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "result": {
+    "languages_checked": 2,
+    "records_per_language": 13,
+    "identity_and_metadata_equal": true,
+    "cell_bbox_max_delta_points": 0.0,
+    "label_bbox_max_delta_points": 1.8630098632812633,
+    "tests": [
+      "uv run pytest -q tests/test_pdf_backend_facade.py -k ns428_low_income",
+      "uv run pytest -q tests/test_t1_t2203_printed_inventory.py -k ns428_low_income_reduction_page31"
+    ],
+    "test_result": "1 parity test passed; 2 bilingual worksheet/rule cases passed"
+  },
+  "limitations": "This experiment covers the NS428MJ low-income worksheet only. Forty direct pdfplumber.open calls remain in the specialized extractor module; project-wide dependency compliance is not complete."
+}

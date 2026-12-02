@@ -6848,9 +6848,12 @@ def extract_t2203_ns428_adjustment_rules(
 
 def extract_t2203_ns428_low_income_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Map NS428MJ low-income reduction inputs and results on page 31."""
-    return _extract_t2203_ns428_low_income_pdfplumber(pdf_bytes, edition_id, language)
+    return _extract_t2203_ns428_low_income_pdfplumber(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 
 def extract_t2203_ns428_low_income_rules(
