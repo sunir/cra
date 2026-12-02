@@ -1,0 +1,19 @@
+{
+  "experiment": "[P6] Migrate T2203 optional territorial and Western overlay checks to PageGeometry",
+  "hypothesis": "PDFium-backed PageGeometry preserves bilingual bbox verification for decimal amounts and mixed text, integer, and decimal fields across remaining T2203 Part 3 overlay checks.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'territorial_optional_rows_roundtrip_bilingually or western_special_rows_roundtrip_bilingually or western_remaining_inputs_roundtrip_bilingually or western_subtotals_roundtrip_bilingually or western_credit_block_roundtrip_bilingually'",
+    "passed": 10,
+    "failed": 0,
+    "deselected": 319,
+    "languages": ["en", "fr"],
+    "test_families": ["territorial optional rows", "Western special rows", "Western remaining inputs", "Western subtotals", "Western credit block"],
+    "fields_checked_per_language": 71,
+    "assertions_preserved": ["decimal whole and cents segments remain on opposite sides of the divider", "all values remain within their catalogued field bbox", "text and integer values are checked within their field bbox", "invalid integer decimal values are still rejected"],
+    "PyMuPDF_document_opens_removed": 5,
+    "PyMuPDF_search_for_calls_removed": 10,
+    "duration_seconds": 620.32
+  },
+  "assessment": "All ten bilingual end-to-end cases passed after migrating five overlay checks to the shared PDFium-backed PageGeometry API. Existing fill/readback checks, per-field bbox containment, decimal-divider checks, and integer rejection remain active.",
+  "date": "2026-12-02"
+}
