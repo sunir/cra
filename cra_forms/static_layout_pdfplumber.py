@@ -3885,7 +3885,7 @@ def _extract_t2203_on428mj_worksheet_page52_pdfplumber(
 
 
 def _extract_t2203_pe428_tax_table_pdfplumber(
-    pdf_bytes: bytes, edition_id: str, language: str,
+    pdf_bytes: bytes, edition_id: str, language: str, *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Map the writable cells in PE428MJ's five-bracket tax calculation table."""
     if language not in {"en", "fr"}:
@@ -3912,139 +3912,137 @@ def _extract_t2203_pe428_tax_table_pdfplumber(
     base_taxes = (["0.00", "3,166.16", "7,386.04", "14,083.15", "20,250.15"]
                   if language == "en" else
                   ["0,00", "3 166,16", "7 386,04", "14 083,15", "20 250,15"])
-    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
-        if len(doc.pages) <= 21:
-            raise ValueError("T2203 PE428MJ page 22 is missing")
-        page = doc.pages[21]
-        text = " ".join((page.extract_text() or "").split())
-        if not _localized_label_tokens_present([title, *branches], text):
-            raise ValueError("T2203 PE428MJ tax table localized labels do not match")
-        horizontal, vertical, words = [], [], page.extract_words(x_tolerance=1.5, y_tolerance=3)
-        for edge in page.edges:
-            x0,x1=float(edge["x0"]),float(edge["x1"])
-            y0,y1=float(edge["top"]),float(edge["bottom"])
-            if abs(y0-y1)<.1: horizontal.append((y0,*sorted((x0,x1))))
-            elif abs(x0-x1)<.1: vertical.append((x0,*sorted((y0,y1))))
-        lefts = [140.75, 227.75, 314.75, 401.75, 488.75]
-        rights = [222.51, 309.51, 396.51, 483.51, 570.51]
-        dividers = [204., 291., 378., 465., 552.]
-        row_specs = {
-            "2": (168., 180., 171., False),
-            "4": (192., 204., 195., True),
-            "6": (216., 228., 219., True),
-            "8": (240., 261., 252., True),
-        }
-        out = []
-        for step, (base_top, base_bottom, base_marker_y, after_operator) in row_specs.items():
-            for col, (x_left, x_right, divider) in enumerate(zip(lefts, rights, dividers)):
-                y_shift = 6. if language == "fr" else 0.
-                top = base_top + y_shift
-                bottom = base_bottom + y_shift + (3. if language == "fr" and step == "8" else 0.)
-                marker_y = base_marker_y + y_shift + (3. if language == "fr" and step == "8" else 0.)
-                x0 = x_left + (12. if after_operator else 0.)
-                marker_x = 576.
-                markers = [w for w in words if w["text"] == step and abs(w["x0"] - marker_x) < 1.
-                           and abs(w["top"] - marker_y) < 1.]
-                if len(markers) != 1:
-                    raise ValueError(f"T2203 PE428MJ step {step} marker is not unique")
-                covered = x0
-                for left, right in sorted((l, r) for y, l, r in horizontal
-                                          if abs(y - bottom) < .2 and r >= x0 - .7 and l <= x_right + .7):
-                    if left > covered + .8:
-                        break
-                    covered = max(covered, right)
-                if (covered < x_right - .7 or not any(abs(x - divider) < .2
-                        and y0 - .2 <= top and y1 + 1.2 >= bottom
-                        for x, y0, y1 in vertical)):
-                    raise ValueError(f"T2203 PE428MJ step {step} column {col + 1} geometry is missing")
-                descriptions = {
-                    "2": ("Amount from line 1" if language == "en" else "Montant de la ligne 1"),
-                    "4": ("Line 2 minus line 3" if language == "en" else "Ligne 2 moins ligne 3"),
-                    "6": ("Line 4 multiplied by the percentage from line 5" if language == "en"
-                          else "Ligne 4 multipliée par le pourcentage de la ligne 5"),
-                    "8": ("Line 6 plus line 7" if language == "en" else "Ligne 6 plus ligne 7"),
-                }
-                out.append({
-                    "field_id": f"T2203:{edition_id}:pe428mj:table:line:{step}:column:{col + 1}:decimal",
-                    "identifier_kind": "worksheet_step", "printed_identifier": step,
-                    "section_id": f"PE428MJ-tax-table-bracket-{col + 1}", "occurrence": col,
-                    "value_type": "decimal",
-                    "description": f"PE428MJ taxable-income tax table, bracket {col + 1}, step {step}: {descriptions[step]}.",
-                    "page_index": 21, "bbox": [x0 + .5, top + .5, x_right - .5, bottom - .5],
-                    "label_bbox": [float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
-                    "coordinate_space": "pymupdf_page_top_left_points",
-                    "extraction_method": "t2203-pe428mj-tax-table-page22-v1",
-                    "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                    "evidence": {"form_section": "PE428MJ Part 4", "worksheet_step": step,
-                                 "bracket_occurrence": col, "localized_branch_heading": branches[col],
-                                 "fixed_threshold": thresholds[col], "fixed_rate": rates[col],
-                                 "fixed_base_tax": base_taxes[col], "cell_rule_y": bottom,
-                                 "cell_x": [x0, x_right], "decimal_divider_x": divider},
-                })
-        line1_marker_x = 576.
-        line1_marker = [w for w in words if w["text"] == "1" and abs(w["x0"] - line1_marker_x) < 1.
-                        and abs(w["top"] - 102.) < 1.]
-        if len(line1_marker) != 1 or not any(abs(y - 111.) < .2 and l <= 488.8 and r >= 570.
-                                             for y, l, r in horizontal) \
-                or not any(abs(x - 552.) < .2 and y0 <= 99.2 and y1 >= 110.8
-                           for x, y0, y1 in vertical):
-            raise ValueError("T2203 PE428MJ taxable-income line 1 geometry is missing")
-        out.append({
-            "field_id": f"T2203:{edition_id}:pe428mj:line:1:0:decimal",
-            "identifier_kind": "line", "printed_identifier": "1", "section_id": "PE428MJ",
-            "occurrence": 0, "value_type": "decimal",
-            "description": ("PE428MJ line 1: Enter your taxable income from line 26000 of your return."
-                           if language == "en" else
-                           "PE428MJ ligne 1 : Inscrivez votre revenu imposable selon la ligne 26000 de votre déclaration."),
-            "page_index": 21, "bbox": [489.3, 99.5, 570., 110.5],
-            "label_bbox": [float(line1_marker[0]["x0"]),float(line1_marker[0]["top"]),float(line1_marker[0]["x1"]),float(line1_marker[0]["bottom"])],
-            "coordinate_space": "pymupdf_page_top_left_points",
-            "extraction_method": "t2203-pe428mj-tax-table-page22-v1",
-            "status": "geometry_candidate_review_required", "decimal_divider_x": 552.,
-            "evidence": {"form_section": "PE428MJ Part 4", "printed_line": "1",
-                         "localized_source_text": ("Enter your taxable income from line 26000 of your return."
-                                                    if language == "en" else
-                                                    "Inscrivez votre revenu imposable selon la ligne 26000 de votre déclaration."),
-                         "cell_rule_y": 111., "cell_x": [488.8, 570.5],
-                         "decimal_divider_x": 552.},
-        })
-        # PE428MJ line 13 receives the result of the page-29 dividend worksheet.
-        line13_y = 375. if language == "fr" else 354.
-        line13_top, line13_bottom = ((360., 384.) if language == "fr" else (339., 363.))
-        line13_marker = [w for w in words if w["text"] == "13" and 468. <= w["x0"] <= 480.
-                         and abs(w["top"] - line13_y) < 1.]
-        covered = 392.8
-        for left, right in sorted((l, r) for y, l, r in horizontal
-                                  if abs(y - line13_bottom) < .2 and r >= 392.1 and l <= 463.2):
-            if left > covered + .8:
-                break
-            covered = max(covered, right)
-        if len(line13_marker) != 1 or covered < 462.0 \
-                or not any(abs(x - 444.) < .2 and y0 <= line13_top + .2 and y1 >= line13_bottom - .2
-                           for x, y0, y1 in vertical):
-            raise ValueError("T2203 PE428MJ dividend-credit line 13 geometry is missing")
-        out.append({
-            "field_id": f"T2203:{edition_id}:pe428mj:line:13:0:decimal",
-            "identifier_kind": "line", "printed_identifier": "13", "section_id": "PE428MJ",
-            "occurrence": 0, "value_type": "decimal",
-            "description": ("PE428MJ line 13: Prince Edward Island dividend tax credit from Worksheet PE428MJ."
-                            if language == "en" else
-                            "PE428MJ ligne 13 : Crédit d'impôt de l'Île-du-Prince-Édouard pour dividendes selon la feuille de travail PE428MJ."),
-            "page_index": 21, "bbox": [393.3, line13_top + .5, 462.0, line13_bottom - .5],
-            "label_bbox": [float(line13_marker[0]["x0"]),float(line13_marker[0]["top"]),float(line13_marker[0]["x1"]),float(line13_marker[0]["bottom"])],
-            "coordinate_space": "pymupdf_page_top_left_points",
-            "extraction_method": "t2203-pe428mj-tax-table-page22-v1",
-            "status": "geometry_candidate_review_required", "decimal_divider_x": 444.,
-            "evidence": {"form_section": "PE428MJ Part 4", "printed_line": "13",
-                         "localized_source_text": ("Prince Edward Island dividend tax credit (use Worksheet PE428MJ)"
-                                                    if language == "en" else
-                                                    "Crédit d'impôt de l'Île-du-Prince-Édouard pour dividendes (utilisez la feuille de travail PE428MJ)"),
-                         "cell_rule_y": line13_bottom, "cell_x": [392.8, 462.5],
-                         "decimal_divider_x": 444.},
-        })
-        if len(out) != 22:
-            raise ValueError("T2203 PE428MJ Part 4 must yield 22 writable cells")
-        return out
+    pages = read_pdf_geometry(pdf_bytes, backend, page_indices=(21,))
+    if not pages:
+        raise ValueError("T2203 PE428MJ page 22 is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    if not _localized_label_tokens_present([title, *branches], text):
+        raise ValueError("T2203 PE428MJ tax table localized labels do not match")
+    horizontal, vertical = page.axis_aligned_segments()
+    words = [{"text": word.text or "", "x0": word.bbox.left, "top": word.bbox.top,
+              "x1": word.bbox.right, "bottom": word.bbox.bottom}
+             for word in page.of_kind("word")]
+    lefts = [140.75, 227.75, 314.75, 401.75, 488.75]
+    rights = [222.51, 309.51, 396.51, 483.51, 570.51]
+    dividers = [204., 291., 378., 465., 552.]
+    row_specs = {
+        "2": (168., 180., 171., False),
+        "4": (192., 204., 195., True),
+        "6": (216., 228., 219., True),
+        "8": (240., 261., 252., True),
+    }
+    out = []
+    for step, (base_top, base_bottom, base_marker_y, after_operator) in row_specs.items():
+        for col, (x_left, x_right, divider) in enumerate(zip(lefts, rights, dividers)):
+            y_shift = 6. if language == "fr" else 0.
+            top = base_top + y_shift
+            bottom = base_bottom + y_shift + (3. if language == "fr" and step == "8" else 0.)
+            marker_y = base_marker_y + y_shift + (3. if language == "fr" and step == "8" else 0.)
+            x0 = x_left + (12. if after_operator else 0.)
+            marker_x = 576.
+            markers = [w for w in words if w["text"] == step and abs(w["x0"] - marker_x) < 1.
+                       and abs(w["top"] - marker_y) < 1.]
+            if len(markers) != 1:
+                raise ValueError(f"T2203 PE428MJ step {step} marker is not unique")
+            covered = x0
+            for left, right in sorted((l, r) for y, l, r in horizontal
+                                      if abs(y - bottom) < .2 and r >= x0 - .7 and l <= x_right + .7):
+                if left > covered + .8:
+                    break
+                covered = max(covered, right)
+            if (covered < x_right - .7 or not any(abs(x - divider) < .2
+                    and y0 - .2 <= top and y1 + 1.2 >= bottom
+                    for x, y0, y1 in vertical)):
+                raise ValueError(f"T2203 PE428MJ step {step} column {col + 1} geometry is missing")
+            descriptions = {
+                "2": ("Amount from line 1" if language == "en" else "Montant de la ligne 1"),
+                "4": ("Line 2 minus line 3" if language == "en" else "Ligne 2 moins ligne 3"),
+                "6": ("Line 4 multiplied by the percentage from line 5" if language == "en"
+                      else "Ligne 4 multipliée par le pourcentage de la ligne 5"),
+                "8": ("Line 6 plus line 7" if language == "en" else "Ligne 6 plus ligne 7"),
+            }
+            out.append({
+                "field_id": f"T2203:{edition_id}:pe428mj:table:line:{step}:column:{col + 1}:decimal",
+                "identifier_kind": "worksheet_step", "printed_identifier": step,
+                "section_id": f"PE428MJ-tax-table-bracket-{col + 1}", "occurrence": col,
+                "value_type": "decimal",
+                "description": f"PE428MJ taxable-income tax table, bracket {col + 1}, step {step}: {descriptions[step]}.",
+                "page_index": 21, "bbox": [x0 + .5, top + .5, x_right - .5, bottom - .5],
+                "label_bbox": [float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
+                "coordinate_space": page.coordinate_space,
+                "extraction_method": "t2203-pe428mj-tax-table-page22-v1",
+                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+                "evidence": {"form_section": "PE428MJ Part 4", "worksheet_step": step,
+                             "bracket_occurrence": col, "localized_branch_heading": branches[col],
+                             "fixed_threshold": thresholds[col], "fixed_rate": rates[col],
+                             "fixed_base_tax": base_taxes[col], "cell_rule_y": bottom,
+                             "cell_x": [x0, x_right], "decimal_divider_x": divider},
+            })
+    line1_marker_x = 576.
+    line1_marker = [w for w in words if w["text"] == "1" and abs(w["x0"] - line1_marker_x) < 1.
+                    and abs(w["top"] - 102.) < 1.]
+    if len(line1_marker) != 1 or not any(abs(y - 111.) < .2 and l <= 488.8 and r >= 570.
+                                         for y, l, r in horizontal) \
+            or not any(abs(x - 552.) < .2 and y0 <= 99.2 and y1 >= 110.8
+                       for x, y0, y1 in vertical):
+        raise ValueError("T2203 PE428MJ taxable-income line 1 geometry is missing")
+    out.append({
+        "field_id": f"T2203:{edition_id}:pe428mj:line:1:0:decimal",
+        "identifier_kind": "line", "printed_identifier": "1", "section_id": "PE428MJ",
+        "occurrence": 0, "value_type": "decimal",
+        "description": ("PE428MJ line 1: Enter your taxable income from line 26000 of your return."
+                       if language == "en" else
+                       "PE428MJ ligne 1 : Inscrivez votre revenu imposable selon la ligne 26000 de votre déclaration."),
+        "page_index": 21, "bbox": [489.3, 99.5, 570., 110.5],
+        "label_bbox": [float(line1_marker[0]["x0"]),float(line1_marker[0]["top"]),float(line1_marker[0]["x1"]),float(line1_marker[0]["bottom"])],
+        "coordinate_space": page.coordinate_space,
+        "extraction_method": "t2203-pe428mj-tax-table-page22-v1",
+        "status": "geometry_candidate_review_required", "decimal_divider_x": 552.,
+        "evidence": {"form_section": "PE428MJ Part 4", "printed_line": "1",
+                     "localized_source_text": ("Enter your taxable income from line 26000 of your return."
+                                                if language == "en" else
+                                                "Inscrivez votre revenu imposable selon la ligne 26000 de votre déclaration."),
+                     "cell_rule_y": 111., "cell_x": [488.8, 570.5],
+                     "decimal_divider_x": 552.},
+    })
+    # PE428MJ line 13 receives the result of the page-29 dividend worksheet.
+    line13_y = 375. if language == "fr" else 354.
+    line13_top, line13_bottom = ((360., 384.) if language == "fr" else (339., 363.))
+    line13_marker = [w for w in words if w["text"] == "13" and 468. <= w["x0"] <= 480.
+                     and abs(w["top"] - line13_y) < 1.]
+    covered = 392.8
+    for left, right in sorted((l, r) for y, l, r in horizontal
+                              if abs(y - line13_bottom) < .2 and r >= 392.1 and l <= 463.2):
+        if left > covered + .8:
+            break
+        covered = max(covered, right)
+    if len(line13_marker) != 1 or covered < 462.0 \
+            or not any(abs(x - 444.) < .2 and y0 <= line13_top + .2 and y1 >= line13_bottom - .2
+                       for x, y0, y1 in vertical):
+        raise ValueError("T2203 PE428MJ dividend-credit line 13 geometry is missing")
+    out.append({
+        "field_id": f"T2203:{edition_id}:pe428mj:line:13:0:decimal",
+        "identifier_kind": "line", "printed_identifier": "13", "section_id": "PE428MJ",
+        "occurrence": 0, "value_type": "decimal",
+        "description": ("PE428MJ line 13: Prince Edward Island dividend tax credit from Worksheet PE428MJ."
+                        if language == "en" else
+                        "PE428MJ ligne 13 : Crédit d'impôt de l'Île-du-Prince-Édouard pour dividendes selon la feuille de travail PE428MJ."),
+        "page_index": 21, "bbox": [393.3, line13_top + .5, 462.0, line13_bottom - .5],
+        "label_bbox": [float(line13_marker[0]["x0"]),float(line13_marker[0]["top"]),float(line13_marker[0]["x1"]),float(line13_marker[0]["bottom"])],
+        "coordinate_space": page.coordinate_space,
+        "extraction_method": "t2203-pe428mj-tax-table-page22-v1",
+        "status": "geometry_candidate_review_required", "decimal_divider_x": 444.,
+        "evidence": {"form_section": "PE428MJ Part 4", "printed_line": "13",
+                     "localized_source_text": ("Prince Edward Island dividend tax credit (use Worksheet PE428MJ)"
+                                                if language == "en" else
+                                                "Crédit d'impôt de l'Île-du-Prince-Édouard pour dividendes (utilisez la feuille de travail PE428MJ)"),
+                     "cell_rule_y": line13_bottom, "cell_x": [392.8, 462.5],
+                     "decimal_divider_x": 444.},
+    })
+    if len(out) != 22:
+        raise ValueError("T2203 PE428MJ Part 4 must yield 22 writable cells")
+    return out
 
 
 def _extract_t2203_ns428_tax_table_pdfplumber(
