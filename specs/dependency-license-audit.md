@@ -662,3 +662,7 @@ PDFium probe](evidence/test-t2203-nb428-pdfium-pagegeometry.json).
 An NL428 probe also failed the unchanged first-page localized-phrase assertion
 in both languages before later-page or percent-box checks ran. The attempted
 migration was reverted. See [NL428 PDFium probe](evidence/test-t2203-nl428-pagegeometry-pdfium.json).
+The Nova Scotia NS428 page 31 adjustment and low-income tests now read source
+text and positioned operator words through PDFium-backed `PageGeometry`. Their
+exact rule-text and operator-box assertions passed in English and French
+(4/4). See [NS428 page 31 migration evidence](evidence/test-t2203-ns428-page31-pdfium-pagegeometry.json).

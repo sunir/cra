@@ -1,0 +1,15 @@
+{
+  "experiment": "[P6] Replace Nova Scotia page 31 PyMuPDF inspection with PDFium PageGeometry",
+  "hypothesis": "PDFium-backed PageGeometry retains all rule-text and operator-box assertions for T2203 NS428 pages 31 in both languages.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'ns428_adjustments_lines29_to33 or ns428_low_income_reduction_page31'",
+    "passed": 4,
+    "failed": 0,
+    "deselected": 325,
+    "languages": ["en", "fr"],
+    "PyMuPDF_document_opens_removed": 2,
+    "assertions_preserved": ["all localized rule text occurs in page source text", "operator word centers remain outside the configured value boxes", "field IDs, values, and written-only rule state"]
+  },
+  "assessment": "Both NS428 page 31 source-text and positioned-word tests now use the PDFium backend through PageGeometry; all four cases passed without changing the assertions.",
+  "date": "2026-12-02"
+}

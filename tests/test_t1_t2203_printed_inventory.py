@@ -6426,10 +6426,10 @@ def test_t2203_ns428_adjustments_lines29_to33(language, suffix):
         pdf.read_bytes(), manifest["edition"], language,
     )
     rules = extract_t2203_ns428_adjustment_rules(manifest["edition"], language, fields)
-    with pymupdf.open(pdf) as document:
-        page = document[30]
-        source = " ".join(page.get_text("text").split())
-        operators = [w for w in page.get_text("words") if w[4] in {"+", "−", "-", "=", "–"}]
+    page = read_pdf_geometry(pdf.read_bytes(), PdfiumBackend(), page_indices=(30,))[0]
+    source = " ".join(page.text.split())
+    operators = [word for word in page.of_kind("word")
+                 if word.text in {"+", "−", "-", "=", "–"}]
     assert len(fields) == len(rules) == 5
     assert [f["printed_identifier"] for f in fields] == ["29", "30", "31", "32", "33"]
     assert all(f["page_index"] == 30 and f["value_type"] == "decimal"
@@ -6439,8 +6439,9 @@ def test_t2203_ns428_adjustments_lines29_to33(language, suffix):
     for field in fields:
         x0, y0, x1, y1 = field["bbox"]
         if field["printed_identifier"] in {"30", "31", "32", "33"}:
-            assert all(not (x0 < (w[0]+w[2])/2 < x1 and y0 < (w[1]+w[3])/2 < y1)
-                       for w in operators)
+            assert all(not (x0 < (word.bbox.left + word.bbox.right) / 2 < x1
+                            and y0 < (word.bbox.top + word.bbox.bottom) / 2 < y1)
+                       for word in operators)
     assert all(rule["rule_text"] in source and rule["logic_status"] == "written_only"
                and rule["source_page_index"] == 30 for rule in rules)
     diff = next(rule for rule in rules if rule["rule_id"].endswith("line31-zero-floor"))
@@ -6485,10 +6486,10 @@ def test_t2203_ns428_low_income_reduction_page31(language, suffix):
     rules = extract_t2203_ns428_low_income_rules(
         manifest["edition"], language, fields, [*adjustment, *family],
     )
-    with pymupdf.open(pdf) as document:
-        page = document[30]
-        source = " ".join(page.get_text("text").split())
-        operators = [w for w in page.get_text("words") if w[4] in {"+", "−", "-", "=", "×"}]
+    page = read_pdf_geometry(pdf.read_bytes(), PdfiumBackend(), page_indices=(30,))[0]
+    source = " ".join(page.text.split())
+    operators = [word for word in page.of_kind("word")
+                 if word.text in {"+", "−", "-", "=", "×"}]
     assert len(fields) == 13 and len(rules) == 14
     assert [(f["printed_identifier"], f["value_type"], f["occurrence"]) for f in fields] == [
         ("40", "decimal", 0), ("41", "decimal", 0), ("42", "decimal", 0),
@@ -6506,8 +6507,9 @@ def test_t2203_ns428_low_income_reduction_page31(language, suffix):
     for field in fields:
         x0, y0, x1, y1 = field["bbox"]
         if field["evidence"]["operator_excluded"]:
-            assert all(not (x0 < (w[0]+w[2])/2 < x1 and y0 < (w[1]+w[3])/2 < y1)
-                       for w in operators)
+            assert all(not (x0 < (word.bbox.left + word.bbox.right) / 2 < x1
+                            and y0 < (word.bbox.top + word.bbox.bottom) / 2 < y1)
+                       for word in operators)
     assert all(r["logic_status"] == "written_only" and r["source_page_index"] == 30 for r in rules)
     count_rule = next(r for r in rules if r["rule_id"].endswith("line45-child-credit"))
     assert count_rule["input_field_ids"] == [by_key[("45", "integer")]["field_id"]]
