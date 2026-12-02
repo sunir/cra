@@ -1,0 +1,20 @@
+{
+  "experiment": "[P6] Replace the generic-intake bilingual rule-geometry PyMuPDF fixture",
+  "hypothesis": "ReportLab can preserve bilingual rule extraction, printed-reference classification, geometry persistence, and span merging for the generic-intake rule regression.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_generic_intake.py -q -k pdf_directive_rules_persist_bilingual_source_geometry",
+    "passed": 1,
+    "failed": 0,
+    "deselected": 90,
+    "fixture_writer": "ReportLab",
+    "coverage": [
+      "English and French rule extraction and classification",
+      "printed reference destinations",
+      "source geometry and two-span continuation merging",
+      "same-hash replay and database integrity"
+    ]
+  },
+  "tradeoff": "PDFPlumber groups adjacent same-baseline ReportLab text objects differently from the PyMuPDF fixture. To keep the two-source-span merge assertion, the synthetic continuation is now wrapped onto a second visual line; test coverage still verifies rule merging and geometry but no longer exercises same-line fragment joining.",
+  "assessment": "The focused case passes without PyMuPDF fixture generation; the same-line extraction behavior remains a known backend difference.",
+  "date": "2026-12-02"
+}

@@ -546,3 +546,11 @@ geometry migration evidence](evidence/test-generic-intake-reportlab-and-geometry
 The bilingual rule-classifier regression fixture was also migrated from
 PyMuPDF to ReportLab; its focused check passed 1/1 for English and French rule
 classification. See [rule-classifier fixture migration evidence](evidence/test-generic-intake-reportlab-rule-classifier.json).
+
+A further generic-intake rule-geometry fixture now uses ReportLab and passes its
+focused test. English/French rule candidates, printed-reference destinations,
+source geometry, replay idempotence, and two-span merging remain covered. The
+synthetic continuation was moved to the next visual line because PDFPlumber
+and PyMuPDF group adjacent same-baseline text objects differently; same-line
+fragment joining is no longer covered by this fixture. See [rule geometry
+migration evidence](evidence/test-generic-intake-reportlab-rule-geometry.json).

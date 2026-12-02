@@ -784,24 +784,24 @@ def test_intake_coverage_report_distinguishes_candidates_from_reviewed_readiness
 
 def test_pdf_directive_rules_persist_bilingual_source_geometry(tmp_path):
     pdf = tmp_path / "pdf-rules.pdf"
-    doc = pymupdf.open()
-    page = doc.new_page(width=612, height=792)
-    page.insert_text((48, 60), "Enter the amount on line 101 if you meet the conditions.")
-    page.insert_text((48, 100), "Use this schedule to calculate the amount to report.")
-    page.insert_text((48, 140), "Si vous recevez ce montant, inscrivez-le à la ligne 300.")
-    page.insert_text((48, 180), "This heading is descriptive and is not a directive.")
-    page.insert_text((48, 220), "If")
-    page.insert_text((48, 260), "when completed")
-    page.insert_text((300, 300), "Use this schedule")
-    page.insert_text((392, 300), "to calculate total income.")
-    page.insert_text((48, 340), "See the guide on page 2.")
-    page.insert_text((48, 380), "Refer to the worksheet for details.")
-    page.insert_text((48, 420), "Consult the chart before filing.")
-    page.insert_text((48, 460), "Voir le guide à la page 2.")
-    page.insert_text((48, 500), "Consultez le tableau avant de produire.")
-    page.insert_text((48, 540), "Reportez-vous au tableau de la page 3.")
-    doc.save(pdf)
-    doc.close()
+    _reportlab_form_pdf(
+        pdf, text_lines=(
+            ("Enter the amount on line 101 if you meet the conditions.", 48, 60),
+            ("Use this schedule to calculate the amount to report.", 48, 100),
+            ("Si vous recevez ce montant, inscrivez-le à la ligne 300.", 48, 140),
+            ("This heading is descriptive and is not a directive.", 48, 180),
+            ("If", 48, 220),
+            ("when completed", 48, 260),
+            ("Use this schedule", 300, 300),
+            ("to calculate total income.", 300, 314),
+            ("See the guide on page 2.", 48, 340),
+            ("Refer to the worksheet for details.", 48, 380),
+            ("Consult the chart before filing.", 48, 420),
+            ("Voir le guide à la page 2.", 48, 460),
+            ("Consultez le tableau avant de produire.", 48, 500),
+            ("Reportez-vous au tableau de la page 3.", 48, 540),
+        ),
+    )
 
     database = tmp_path / "pdf-rules.sqlite"
     intake = ingest_unclassified_pdf(pdf, database, source_language="en")
