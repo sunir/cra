@@ -1,0 +1,15 @@
+{
+  "experiment": "[P6] Replace PyMuPDF reads in T2203 PES11MJ page 26 test",
+  "hypothesis": "PDFium-backed PageGeometry preserves the full source rule text and positioned arithmetic-operator checks on T2203 PES11MJ page 26.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'pes11mj_page26_cells_and_written_rules'",
+    "passed": 2,
+    "failed": 0,
+    "deselected": 327,
+    "languages": ["en", "fr"],
+    "PyMuPDF_references_removed": 4,
+    "assertions_preserved": ["all 13 full rule phrases occur in normalized source text", "no arithmetic operator word center falls inside any editable amount box"]
+  },
+  "assessment": "The test now consumes the same backend-neutral PageGeometry model with PdfiumBackend explicitly selected. Source phrase checks and positioned word-box checks passed for both languages.",
+  "date": "2026-12-02"
+}

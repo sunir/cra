@@ -973,15 +973,17 @@ def test_t2203_pes11mj_page26_cells_and_written_rules(language, suffix):
     assert transfer["input_field_ids"] == [by_line[("10", 0)]]
     assert transfer["output_field_ids"] == [f"T2203:{manifest['edition']}:line_column:58560.2:0:decimal"]
     assert ("$33,328" if language == "en" else "33 328 $") in line7["condition_text"]
-    with pymupdf.open(pdf) as document:
-        source_text = " ".join(document[25].get_text("text").split())
-        operators = [word for word in document[25].get_text("words") if word[4] in {"+", "×", "=", "÷", "–", "-", "%"}]
+    geometry = read_pdf_geometry(data, PdfiumBackend(), page_indices=(25,))[0]
+    source_text = " ".join(geometry.text.split())
+    operators = [word for word in geometry.of_kind("word")
+                 if word.text in {"+", "×", "=", "÷", "–", "-", "%"}]
     assert all(rule["rule_text"] in source_text for rule in rules)
     for field in fields:
         x0, y0, x1, y1 = field["bbox"]
         assert x0 < x1 and y0 < y1
-        assert not any(x0 < (word[0] + word[2]) / 2 < x1
-                       and y0 < (word[1] + word[3]) / 2 < y1 for word in operators)
+        assert not any(x0 < (word.bbox.left + word.bbox.right) / 2 < x1
+                       and y0 < (word.bbox.top + word.bbox.bottom) / 2 < y1
+                       for word in operators)
     assert by_id[by_line[("3", 0)]]["value_type"] == "integer"
     assert by_id[by_line[("3", 1)]] ["value_type"] == "decimal"
 

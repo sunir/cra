@@ -648,3 +648,6 @@ PDFium retained all 13 phrases in English and French, while PDFPlumber retained
 and arithmetic-symbol-in-cell assertions pass in both languages (2/2). See the
 [ordering probe](evidence/test-t2203-pes2mj-pagegeometry-text-order.json) and
 [PDFium-backed migration](evidence/test-t2203-pes2mj-pdfium-pagegeometry.json).
+The adjacent PES11MJ page 26 test also now uses PDFium-backed `PageGeometry`;
+its 13 exact rule phrases and operator-box checks passed in both languages
+(2/2). See [PES11MJ migration evidence](evidence/test-t2203-pes11mj-pdfium-pagegeometry.json).
