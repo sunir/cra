@@ -1,0 +1,19 @@
+{
+  "category": "P6",
+  "experiment": "Replace PyMuPDF rendering in the bilingual 5000-R fill appearance regression with the PDFium raster adapter",
+  "results": {
+    "PyMuPDF_importing_test_modules_before": 12,
+    "PyMuPDF_importing_test_modules_after": 11,
+    "PyMuPDF_usages_removed_from_module": 3,
+    "edition_languages_checked": ["en", "fr"],
+    "writable_fields_per_language": 252,
+    "writable_field_regions_with_pixel_changes": 252,
+    "regression_test": "1 passed",
+    "annotation_rendering_required": true
+  },
+  "tradeoffs_and_limits": [
+    "The PDFium backend's default render excludes interactive form appearances. The opt-in include_annotations mode is required to match the prior test's annots=True behavior.",
+    "This test establishes that every writable field region changes between blank and filled PDFium renders; it does not claim pixel-for-pixel equivalence with PyMuPDF.",
+    "PyMuPDF remains in the optional test extra and 11 test modules still import it."
+  ]
+}

@@ -9,11 +9,11 @@ import subprocess
 import sys
 from pathlib import Path
 
-import pymupdf
 from jsonschema import Draft202012Validator
 
 from cra_forms.batch import ingest_tree
 from cra_forms.catalog import describe_form
+from cra_forms.pdf_raster import render_pdf_raster
 
 
 ROOT = Path(__file__).parents[1]
@@ -216,20 +216,35 @@ def test_5000r_bilingual_mapped_fields_fill_and_read_back(tmp_path):
         # Independently render the blank and filled PDFs, then require every
         # writable semantic field to change pixels inside one of its catalogued
         # widget rectangles. Native readback alone does not prove appearance.
-        scale = 2
-        matrix = pymupdf.Matrix(scale, scale)
-        with pymupdf.open(PDFS[language]) as blank_pdf, pymupdf.open(output) as filled_pdf:
-            blank_pages = [page.get_pixmap(matrix=matrix, annots=True, alpha=False) for page in blank_pdf]
-            filled_pages = [page.get_pixmap(matrix=matrix, annots=True, alpha=False) for page in filled_pdf]
+        scale = 2.0
+        writable_widgets = [
+            widget for field in fields if field.get("access") != "readOnly"
+            for widget in field["widgets"]
+        ]
+        page_indices = sorted({widget["page_index"] for widget in writable_widgets})
+        blank_bytes = PDFS[language].read_bytes()
+        filled_bytes = output.read_bytes()
+        blank_pages = {
+            page_index: render_pdf_raster(
+                blank_bytes, page_index, scale=scale, include_annotations=True,
+            )
+            for page_index in page_indices
+        }
+        filled_pages = {
+            page_index: render_pdf_raster(
+                filled_bytes, page_index, scale=scale, include_annotations=True,
+            )
+            for page_index in page_indices
+        }
 
-        def widget_pixels(pixmap, widget):
-            x0 = max(0, round(widget["canonical_x0"] * scale) - pixmap.x)
-            y0 = max(0, round(widget["canonical_y0"] * scale) - pixmap.y)
-            x1 = min(pixmap.width, round(widget["canonical_x1"] * scale) - pixmap.x)
-            y1 = min(pixmap.height, round(widget["canonical_y1"] * scale) - pixmap.y)
-            stride = pixmap.width * pixmap.n
+        def widget_pixels(raster, widget):
+            x0 = max(0, round(widget["canonical_x0"] * scale))
+            y0 = max(0, round(widget["canonical_y0"] * scale))
+            x1 = min(raster.pixel_width, round(widget["canonical_x1"] * scale))
+            y1 = min(raster.pixel_height, round(widget["canonical_y1"] * scale))
+            stride = raster.pixel_width
             return b"".join(
-                pixmap.samples[y * stride + x0 * pixmap.n:y * stride + x1 * pixmap.n]
+                raster.grayscale[y * stride + x0:y * stride + x1]
                 for y in range(y0, y1)
             )
 
