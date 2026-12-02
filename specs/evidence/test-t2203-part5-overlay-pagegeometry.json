@@ -1,0 +1,17 @@
+{
+  "experiment": "[P6] Replace PyMuPDF search_for with PDFium PageGeometry for rendered T2203 amounts",
+  "hypothesis": "PDFium-backed positioned words can preserve the whole-number/cents placement assertions for filled T2203 provincial tax values.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'part5_provincial_amounts_roundtrip_bilingually'",
+    "passed": 2,
+    "failed": 0,
+    "deselected": 327,
+    "languages": ["en", "fr"],
+    "fields_checked_per_language": 12,
+    "whole_and_cents_segments_checked_per_language": 24,
+    "assertions_preserved": ["each whole-number match occurs exactly once within its field and left of the decimal divider", "each cents match occurs within the same field and right of the divider"],
+    "observed_tokenization": "PDFium splits the 1100 and 1200 whole values across adjacent tokens (1 + 100/200); the intrinsic regex permits whitespace between the leading thousands digit and final three digits, while bbox containment still applies."
+  },
+  "assessment": "The post-fill overlay location check now uses PageGeometry.find_word_pattern and the PDFium backend. Both language cases preserved the field-level placement checks; token-boundary normalization was needed for thousands-grouped values.",
+  "date": "2026-12-02"
+}

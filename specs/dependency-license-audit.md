@@ -666,3 +666,9 @@ The Nova Scotia NS428 page 31 adjustment and low-income tests now read source
 text and positioned operator words through PDFium-backed `PageGeometry`. Their
 exact rule-text and operator-box assertions passed in English and French
 (4/4). See [NS428 page 31 migration evidence](evidence/test-t2203-ns428-page31-pdfium-pagegeometry.json).
+The bilingual T2203 Part 5 fill test also checks rendered whole-number and
+cents placement through PDFium `PageGeometry.find_word_pattern`: 12 fields per
+language and both sides of each decimal divider passed (2/2). PDFium splits
+1,100 and 1,200 across adjacent tokens, so the query accepts whitespace between
+the leading thousands digit and last three digits while retaining exact digits
+and bbox checks. See [Part 5 overlay evidence](evidence/test-t2203-part5-overlay-pagegeometry.json).

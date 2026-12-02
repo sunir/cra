@@ -3,6 +3,7 @@
 import json
 import hashlib
 import os
+import re
 import shutil
 import sqlite3
 from pathlib import Path
@@ -8161,23 +8162,27 @@ def test_t2203_part5_provincial_amounts_roundtrip_bilingually(tmp_path, language
         output, database, "T2203", "T2203-2025-printed", language, list(values),
     )
     assert {field["field_id"]: field["value"] for field in readback["fields"]} == values
-    with pymupdf.open(output) as completed:
-        for number in range(1, 13):
-            amount = f"{number * 100}.25"
-            whole, cents = amount.split(".")
-            whole_rects = completed[12].search_for(whole)
-            cents_rects = completed[12].search_for(cents)
-            field = fields[str(number)]
-            assert sum(
-                field["x0"] <= rect.x0 < rect.x1 < field["decimal_divider_x"]
-                and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
-                for rect in whole_rects
-            ) == 1
-            assert any(
-                field["decimal_divider_x"] < rect.x0 < rect.x1 <= field["x1"]
-                and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
-                for rect in cents_rects
-            )
+    completed_page = read_pdf_geometry(
+        output.read_bytes(), PdfiumBackend(), page_indices=(12,),
+    )[0]
+    for number in range(1, 13):
+        amount = f"{number * 100}.25"
+        whole, cents = amount.split(".")
+        whole_pattern = (rf"\b{whole[:-3]}\s*{whole[-3:]}\b" if len(whole) > 3
+                         else rf"\b{whole}\b")
+        whole_rects = completed_page.find_word_pattern(whole_pattern)
+        cents_rects = completed_page.find_word_pattern(rf"\b{re.escape(cents)}\b")
+        field = fields[str(number)]
+        assert sum(
+            field["x0"] <= rect.left < rect.right < field["decimal_divider_x"]
+            and field["y0"] <= rect.top < rect.bottom <= field["y1"]
+            for rect in whole_rects
+        ) == 1
+        assert any(
+            field["decimal_divider_x"] < rect.left < rect.right <= field["x1"]
+            and field["y0"] <= rect.top < rect.bottom <= field["y1"]
+            for rect in cents_rects
+        )
 
 
 @pytest.mark.skipif(
