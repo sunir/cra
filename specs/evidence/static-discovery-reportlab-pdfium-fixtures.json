@@ -1,0 +1,17 @@
+{
+  "experiment": "P6",
+  "hypothesis": "ReportLab can replace PyMuPDF for synthetic vector PDF fixtures and PDFium can rasterize scan fixtures without changing static-discovery behavior.",
+  "result": "Supported for the focused module: 38 tests passed. Two archived T1CSB scan-count assertions failed with the pre-existing backend mismatch (English 108 vs 118 expected; French 105 vs 103 expected); those tests use unchanged source PDFs and do not exercise the replacement fixture helpers.",
+  "verification": {
+    "command": ".venv/bin/python -m pytest -q tests/test_static_discovery.py",
+    "passed": 38,
+    "failed": 2,
+    "duration_seconds": 128.57
+  },
+  "replacement": {
+    "vector_and_text_fixtures": "ReportLab",
+    "raster_fixtures": "pypdfium2 through cra_forms.pdf_raster",
+    "output_text_readback": "pypdf"
+  },
+  "quality_tradeoff": "No fixture-related regression appeared in the 38 passing tests. The T1CSB candidate-count drift remains unresolved and is independent of fixture generation."
+}
