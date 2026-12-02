@@ -6,8 +6,8 @@ import shutil
 import sqlite3
 import subprocess
 
-import pymupdf
 import pytest
+from reportlab.pdfgen import canvas
 
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -214,16 +214,13 @@ def test_local_pdf_roundtrip_script_handles_standard_print_static_cell(tmp_path)
 
 def test_local_pdf_roundtrip_script_handles_native_acroform_widget(tmp_path):
     pdf = tmp_path / "native-acroform.pdf"
-    document = pymupdf.open()
-    page = document.new_page(width=612, height=792)
-    page.insert_text((40, 100), "Account number")
-    widget = pymupdf.Widget()
-    widget.field_name = "account_number"
-    widget.field_type = pymupdf.PDF_WIDGET_TYPE_TEXT
-    widget.rect = pymupdf.Rect(150, 85, 300, 105)
-    page.add_widget(widget)
-    document.save(pdf)
-    document.close()
+    document = canvas.Canvas(str(pdf), pagesize=(612, 792))
+    document.drawString(40, 692, "Account number")
+    document.acroForm.textfield(
+        name="account_number", tooltip="Account number",
+        x=150, y=687, width=150, height=20, value="",
+    )
+    document.save()
 
     values_path = tmp_path / "values.json"
     values_path.write_text(json.dumps({"values": {"acroform:00000": "123456789"}}), encoding="utf-8")
