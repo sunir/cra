@@ -5807,119 +5807,110 @@ def _extract_t2203_bc428mj_donations_pdfplumber(
 
 def _extract_t2203_on428mj_minimum_tax_pdfplumber(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Extract the ON428MJ line-45 additional-minimum-tax worksheet cells."""
     if language not in {"en", "fr"}:
         raise ValueError("T2203 ON428MJ minimum-tax worksheet requires an official language")
-    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
-        if len(doc.pages) <= 53:
-            raise ValueError("T2203 ON428MJ minimum-tax worksheet page 54 is missing")
-        page=doc.pages[53]
-        raw_words=page.extract_words(x_tolerance=1.5,y_tolerance=3)
-        words=[(w["x0"],w["top"],w["x1"],w["bottom"],w["text"],0,0,0) for w in raw_words]
-        text=" ".join(w["text"] for w in raw_words)
-        heading=("Line 45 – Ontario additional tax for minimum tax purposes" if language=="en" else
-                 "Ligne 45 – Impôt supplémentaire de l'Ontario relatif à l'impôt minimum")
-        if heading not in text:
-            raise ValueError("T2203 ON428MJ minimum-tax worksheet localized heading does not match")
-        horizontals=[];verticals=[]
-        def add_segment(x0,y0,x1,y1):
-            if abs(y0-y1)<.1: horizontals.append((float(y0),*sorted((float(x0),float(x1)))))
-            elif abs(x0-x1)<.1: verticals.append((float(x0),*sorted((float(y0),float(y1)))))
-        for line_item in page.lines:
-            add_segment(line_item["x0"],line_item["top"],line_item["x1"],line_item["bottom"])
-        for rect in page.rects:
-            x0,y0,x1,y1=(rect[key] for key in ("x0","top","x1","bottom"))
-            add_segment(x0,y0,x1,y0); add_segment(x1,y0,x1,y1)
-            add_segment(x1,y1,x0,y1); add_segment(x0,y1,x0,y0)
-        for curve in page.curves:
-            points=[(float(x),float(y)) for x,y in curve.get("pts",[])]
-            for (x0,y0),(x1,y1) in zip(points,points[1:]): add_segment(x0,y0,x1,y1)
-        rows=(
-            {"t691_amount":("1",224.8,306.2,288.,423.,435.,477.,426.,"decimal"),
-             "step1_result":("1",389.8,471.5,453.,423.,435.,477.,426.,"decimal"),
-             "step2_percent":("2",401.8,450.3,None,435.,447.,477.,438.,"percentage"),
-             "step3_result":("3",488.8,570.5,552.,447.,459.,576.,450.,"decimal"),
-             "step4_amount":("4",389.8,471.5,453.,474.,486.,477.,477.,"decimal"),
-             "step5_amount":("5",401.8,471.5,453.,486.,498.,477.,489.,"decimal"),
-             "step6_amount":("6",401.8,471.5,453.,498.,510.,477.,501.,"decimal"),
-             "step7_line6_copy":("7",65.8,147.3,129.,540.,552.,477.,543.,"decimal"),
-             "step7_amount":("7",389.8,471.5,453.,540.,552.,477.,543.,"decimal"),
-             "step8_line6_copy":("8",65.8,147.3,129.,552.,564.,477.,555.,"decimal"),
-             "step8_amount":("8",389.8,471.5,453.,552.,564.,477.,555.,"decimal"),
-             "step9_amount":("9",401.8,471.5,453.,564.,576.,477.,567.,"decimal"),
-             "step10_amount":("10",401.8,471.5,453.,576.,588.,477.,579.,"decimal"),
-             "step11_amount":("11",401.8,471.5,453.,588.,600.,477.,591.,"decimal"),
-             "step12_percent":("12",401.8,450.3,None,600.,612.,477.,603.,"percentage"),
-             "step13_result":("13",401.8,471.5,453.,612.,624.,576.,615.,"decimal"),
-             "step13_line3_copy":("13",500.8,570.5,552.,612.,624.,576.,615.,"decimal"),
-             "step14_result":("14",500.8,570.5,552.,624.,648.,576.,639.,"decimal")}
-            if language=="en" else
-            {"t691_amount":("1",224.8,306.2,288.,486.,498.,477.,489.,"decimal"),
-             "step1_result":("1",389.8,471.5,453.,486.,498.,477.,489.,"decimal"),
-             "step2_percent":("2",401.8,450.3,None,498.,510.,477.,501.,"percentage"),
-             "step3_result":("3",488.8,570.5,552.,510.,522.,576.,513.,"decimal"),
-             "step4_amount":("4",389.8,471.5,453.,537.,549.,477.,540.,"decimal"),
-             "step5_amount":("5",401.8,471.5,453.,549.,561.,477.,552.,"decimal"),
-             "step6_amount":("6",401.8,471.5,453.,561.,573.,477.,564.,"decimal"),
-             "step7_line6_copy":("7",65.8,147.3,129.,606.,618.,477.,609.,"decimal"),
-             "step7_amount":("7",389.8,471.5,453.,606.,618.,477.,609.,"decimal"),
-             "step8_line6_copy":("8",65.8,147.3,129.,618.,630.,477.,621.,"decimal"),
-             "step8_amount":("8",389.8,471.5,453.,618.,630.,477.,621.,"decimal"),
-             "step9_amount":("9",401.8,471.5,453.,630.,642.,477.,633.,"decimal"),
-             "step10_amount":("10",401.8,471.5,453.,642.,654.,477.,645.,"decimal"),
-             "step11_amount":("11",401.8,471.5,453.,654.,666.,477.,657.,"decimal"),
-             "step12_percent":("12",401.8,450.3,None,666.,678.,477.,669.,"percentage"),
-             "step13_result":("13",401.8,471.5,453.,678.,690.,576.,681.,"decimal"),
-             "step13_line3_copy":("13",500.8,570.5,552.,678.,690.,576.,681.,"decimal"),
-             "step14_result":("14",500.8,570.5,552.,690.,714.,576.,705.,"decimal")})
-        descriptions={
-            "t691_amount":("Amount from line 11 of Part 5 of Form T691","Montant de la ligne 11 de la partie 5 du formulaire T691"),
-            "step1_result":("Ontario basic additional tax after applying 24.63%","Impôt de base supplémentaire de l'Ontario après application de 24,63 %"),
-            "step2_percent":("Percentage of income allocated to ON in Part 1 of Form T2203","Pourcentage du revenu alloué à ON dans la partie 1 du formulaire T2203"),
-            "step3_result":("Line 1 multiplied by the percentage from line 2","Ligne 1 multipliée par le pourcentage de la ligne 2"),
-            "step4_amount":("Amount from line 1 above","Montant de la ligne 1 ci-dessus"),
-            "step5_amount":("Amount from line 37 of Form ON428MJ in Part 4","Montant de la ligne 37 du formulaire ON428MJ de la partie 4"),
-            "step6_amount":("Line 4 plus line 5","Ligne 4 plus ligne 5"),
-            "step7_line6_copy":("Line 6 amount used for the $5,710 threshold calculation","Montant de la ligne 6 utilisé pour le calcul du seuil de 5 710 $"),
-            "step7_amount":('(Line 6 – $5,710) × 20% (if negative, enter "0")','(Ligne 6 – 5 710 $) × 20 % (si négatif, inscrivez « 0 »)'),
-            "step8_line6_copy":("Line 6 amount used for the $7,307 threshold calculation","Montant de la ligne 6 utilisé pour le calcul du seuil de 7 307 $"),
-            "step8_amount":('(Line 6 – $7,307) × 36% (if negative, enter "0")','(Ligne 6 – 7 307 $) × 36 % (si négatif, inscrivez « 0 »)'),
-            "step9_amount":("Line 7 plus line 8","Ligne 7 plus ligne 8"),
-            "step10_amount":("Amount from line 40 of Form ON428MJ in Part 4","Montant de la ligne 40 du formulaire ON428MJ de la partie 4"),
-            "step11_amount":("Line 9 minus line 10","Ligne 9 moins ligne 10"),
-            "step12_percent":("Percentage from line 2 above","Pourcentage de la ligne 2 ci-dessus"),
-            "step13_result":("Line 11 multiplied by the percentage from line 12","Ligne 11 multipliée par le pourcentage de la ligne 12"),
-            "step13_line3_copy":("Line 3 amount carried to the line-14 total","Montant de la ligne 3 reporté au total de la ligne 14"),
-            "step14_result":("Line 3 plus line 13","Ligne 3 plus ligne 13"),
-        }
-        markers={(step,mx,my):[w for w in words if w[4]==step and abs(w[0]-mx)<.8 and abs(w[1]-my)<.8]
-                 for step,*rest in rows.values() for mx,my in [(rest[5],rest[6])]}
-        out=[]
-        for role,(step,x0,x1,divider,top,bottom,mx,my,value_type) in rows.items():
-            marker=markers[(step,mx,my)]
-            covered=x0
-            for left,right in sorted((l,r) for y,l,r in horizontals if abs(y-bottom)<.2 and r>=x0-.7 and l<=x1+.7):
-                if left>covered+.8: break
-                covered=max(covered,right)
-            divider_ok=(divider is None or any(abs(x-divider)<.2 and y0-.2<=top and y1+1.2>=bottom for x,y0,y1 in verticals))
-            percent_ok=(value_type!="percentage" or any(w[4]=="%" and abs(w[1]-(top+1.8))<1.5 and x1<w[0]<x1+18 for w in words))
-            if len(marker)!=1 or covered<x1-.7 or not divider_ok or not percent_ok:
-                raise ValueError(f"T2203 ON428MJ minimum-tax step {step} role {role} geometry is missing")
-            description=descriptions[role][0 if language=="en" else 1]
-            out.append({"field_id":f"T2203:{edition_id}:on428mj-minimum-tax:step:{step}:{role}:0:{value_type}",
-                "identifier_kind":"worksheet_step","printed_identifier":step,"section_id":"ON428MJ-line45",
-                "occurrence":0,"value_type":value_type,
-                "description":f"ON428MJ line 45, step {step}: {description}.",
-                "page_index":53,"bbox":[x0+.5,top+.5,x1-.5,bottom-.5],"label_bbox":list(map(float,marker[0][:4])),
-                "coordinate_space":"pymupdf_page_top_left_points","extraction_method":"t2203-on428mj-minimum-tax-page54-v1",
-                "status":"geometry_candidate_review_required","decimal_divider_x":divider,
-                "evidence":{"form_section":"ON428MJ line 45 minimum-tax worksheet","printed_line":"45",
-                    "worksheet_step":step,"worksheet_role":role,"localized_heading":heading,
-                    "cell_rule_y":bottom,"cell_x":[x0,x1],"decimal_divider_x":divider}})
-        if len(out)!=18: raise ValueError("T2203 ON428MJ line-45 minimum-tax worksheet must yield 18 cells")
-        return out
-
+    pages = read_pdf_geometry(pdf_bytes, backend=backend, page_indices=(53,))
+    if not pages:
+        raise ValueError("T2203 ON428MJ minimum-tax worksheet page 54 is missing")
+    page = pages[0]
+    words = [
+        (word.bbox.left, word.bbox.top, word.bbox.right, word.bbox.bottom,
+         word.text or "", 0, 0, 0)
+        for row in page.word_rows(y_tolerance=3.0) for word in row
+    ]
+    text = page.text
+    heading=("Line 45 – Ontario additional tax for minimum tax purposes" if language=="en" else
+             "Ligne 45 – Impôt supplémentaire de l'Ontario relatif à l'impôt minimum")
+    if not _localized_label_tokens_present([heading], text):
+        raise ValueError("T2203 ON428MJ minimum-tax worksheet localized heading does not match")
+    horizontals, verticals = page.axis_aligned_segments()
+    rows=(
+        {"t691_amount":("1",224.8,306.2,288.,423.,435.,477.,426.,"decimal"),
+         "step1_result":("1",389.8,471.5,453.,423.,435.,477.,426.,"decimal"),
+         "step2_percent":("2",401.8,450.3,None,435.,447.,477.,438.,"percentage"),
+         "step3_result":("3",488.8,570.5,552.,447.,459.,576.,450.,"decimal"),
+         "step4_amount":("4",389.8,471.5,453.,474.,486.,477.,477.,"decimal"),
+         "step5_amount":("5",401.8,471.5,453.,486.,498.,477.,489.,"decimal"),
+         "step6_amount":("6",401.8,471.5,453.,498.,510.,477.,501.,"decimal"),
+         "step7_line6_copy":("7",65.8,147.3,129.,540.,552.,477.,543.,"decimal"),
+         "step7_amount":("7",389.8,471.5,453.,540.,552.,477.,543.,"decimal"),
+         "step8_line6_copy":("8",65.8,147.3,129.,552.,564.,477.,555.,"decimal"),
+         "step8_amount":("8",389.8,471.5,453.,552.,564.,477.,555.,"decimal"),
+         "step9_amount":("9",401.8,471.5,453.,564.,576.,477.,567.,"decimal"),
+         "step10_amount":("10",401.8,471.5,453.,576.,588.,477.,579.,"decimal"),
+         "step11_amount":("11",401.8,471.5,453.,588.,600.,477.,591.,"decimal"),
+         "step12_percent":("12",401.8,450.3,None,600.,612.,477.,603.,"percentage"),
+         "step13_result":("13",401.8,471.5,453.,612.,624.,576.,615.,"decimal"),
+         "step13_line3_copy":("13",500.8,570.5,552.,612.,624.,576.,615.,"decimal"),
+         "step14_result":("14",500.8,570.5,552.,624.,648.,576.,639.,"decimal")}
+        if language=="en" else
+        {"t691_amount":("1",224.8,306.2,288.,486.,498.,477.,489.,"decimal"),
+         "step1_result":("1",389.8,471.5,453.,486.,498.,477.,489.,"decimal"),
+         "step2_percent":("2",401.8,450.3,None,498.,510.,477.,501.,"percentage"),
+         "step3_result":("3",488.8,570.5,552.,510.,522.,576.,513.,"decimal"),
+         "step4_amount":("4",389.8,471.5,453.,537.,549.,477.,540.,"decimal"),
+         "step5_amount":("5",401.8,471.5,453.,549.,561.,477.,552.,"decimal"),
+         "step6_amount":("6",401.8,471.5,453.,561.,573.,477.,564.,"decimal"),
+         "step7_line6_copy":("7",65.8,147.3,129.,606.,618.,477.,609.,"decimal"),
+         "step7_amount":("7",389.8,471.5,453.,606.,618.,477.,609.,"decimal"),
+         "step8_line6_copy":("8",65.8,147.3,129.,618.,630.,477.,621.,"decimal"),
+         "step8_amount":("8",389.8,471.5,453.,618.,630.,477.,621.,"decimal"),
+         "step9_amount":("9",401.8,471.5,453.,630.,642.,477.,633.,"decimal"),
+         "step10_amount":("10",401.8,471.5,453.,642.,654.,477.,645.,"decimal"),
+         "step11_amount":("11",401.8,471.5,453.,654.,666.,477.,657.,"decimal"),
+         "step12_percent":("12",401.8,450.3,None,666.,678.,477.,669.,"percentage"),
+         "step13_result":("13",401.8,471.5,453.,678.,690.,576.,681.,"decimal"),
+         "step13_line3_copy":("13",500.8,570.5,552.,678.,690.,576.,681.,"decimal"),
+         "step14_result":("14",500.8,570.5,552.,690.,714.,576.,705.,"decimal")})
+    descriptions={
+        "t691_amount":("Amount from line 11 of Part 5 of Form T691","Montant de la ligne 11 de la partie 5 du formulaire T691"),
+        "step1_result":("Ontario basic additional tax after applying 24.63%","Impôt de base supplémentaire de l'Ontario après application de 24,63 %"),
+        "step2_percent":("Percentage of income allocated to ON in Part 1 of Form T2203","Pourcentage du revenu alloué à ON dans la partie 1 du formulaire T2203"),
+        "step3_result":("Line 1 multiplied by the percentage from line 2","Ligne 1 multipliée par le pourcentage de la ligne 2"),
+        "step4_amount":("Amount from line 1 above","Montant de la ligne 1 ci-dessus"),
+        "step5_amount":("Amount from line 37 of Form ON428MJ in Part 4","Montant de la ligne 37 du formulaire ON428MJ de la partie 4"),
+        "step6_amount":("Line 4 plus line 5","Ligne 4 plus ligne 5"),
+        "step7_line6_copy":("Line 6 amount used for the $5,710 threshold calculation","Montant de la ligne 6 utilisé pour le calcul du seuil de 5 710 $"),
+        "step7_amount":('(Line 6 – $5,710) × 20% (if negative, enter "0")','(Ligne 6 – 5 710 $) × 20 % (si négatif, inscrivez « 0 »)'),
+        "step8_line6_copy":("Line 6 amount used for the $7,307 threshold calculation","Montant de la ligne 6 utilisé pour le calcul du seuil de 7 307 $"),
+        "step8_amount":('(Line 6 – $7,307) × 36% (if negative, enter "0")','(Ligne 6 – 7 307 $) × 36 % (si négatif, inscrivez « 0 »)'),
+        "step9_amount":("Line 7 plus line 8","Ligne 7 plus ligne 8"),
+        "step10_amount":("Amount from line 40 of Form ON428MJ in Part 4","Montant de la ligne 40 du formulaire ON428MJ de la partie 4"),
+        "step11_amount":("Line 9 minus line 10","Ligne 9 moins ligne 10"),
+        "step12_percent":("Percentage from line 2 above","Pourcentage de la ligne 2 ci-dessus"),
+        "step13_result":("Line 11 multiplied by the percentage from line 12","Ligne 11 multipliée par le pourcentage de la ligne 12"),
+        "step13_line3_copy":("Line 3 amount carried to the line-14 total","Montant de la ligne 3 reporté au total de la ligne 14"),
+        "step14_result":("Line 3 plus line 13","Ligne 3 plus ligne 13"),
+    }
+    markers={(step,mx,my):[w for w in words if w[4]==step and abs(w[0]-mx)<.8 and abs(w[1]-my)<.8]
+             for step,*rest in rows.values() for mx,my in [(rest[5],rest[6])]}
+    out=[]
+    for role,(step,x0,x1,divider,top,bottom,mx,my,value_type) in rows.items():
+        marker=markers[(step,mx,my)]
+        covered=x0
+        for left,right in sorted((l,r) for y,l,r in horizontals if abs(y-bottom)<.2 and r>=x0-.7 and l<=x1+.7):
+            if left>covered+.8: break
+            covered=max(covered,right)
+        divider_ok=(divider is None or any(abs(x-divider)<.2 and y0-.2<=top and y1+1.2>=bottom for x,y0,y1 in verticals))
+        percent_ok=(value_type!="percentage" or any(w[4]=="%" and abs(w[1]-(top+1.8))<1.5 and x1<w[0]<x1+18 for w in words))
+        if len(marker)!=1 or covered<x1-.7 or not divider_ok or not percent_ok:
+            raise ValueError(f"T2203 ON428MJ minimum-tax step {step} role {role} geometry is missing")
+        description=descriptions[role][0 if language=="en" else 1]
+        out.append({"field_id":f"T2203:{edition_id}:on428mj-minimum-tax:step:{step}:{role}:0:{value_type}",
+            "identifier_kind":"worksheet_step","printed_identifier":step,"section_id":"ON428MJ-line45",
+            "occurrence":0,"value_type":value_type,
+            "description":f"ON428MJ line 45, step {step}: {description}.",
+            "page_index":53,"bbox":[x0+.5,top+.5,x1-.5,bottom-.5],"label_bbox":list(map(float,marker[0][:4])),
+            "coordinate_space":page.coordinate_space,"extraction_method":"t2203-on428mj-minimum-tax-page54-v1",
+            "status":"geometry_candidate_review_required","decimal_divider_x":divider,
+            "evidence":{"form_section":"ON428MJ line 45 minimum-tax worksheet","printed_line":"45",
+                "worksheet_step":step,"worksheet_role":role,"localized_heading":heading,
+                "cell_rule_y":bottom,"cell_x":[x0,x1],"decimal_divider_x":divider}})
+    if len(out)!=18: raise ValueError("T2203 ON428MJ line-45 minimum-tax worksheet must yield 18 cells")
+    return out
 
 def _extract_t2203_on428mj_health_premium_pdfplumber(
     pdf_bytes: bytes, edition_id: str, language: str,

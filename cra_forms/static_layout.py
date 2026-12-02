@@ -1679,9 +1679,12 @@ def extract_t2203_on428_tax_table_rules(
 
 def extract_t2203_on428mj_minimum_tax_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Extract the ON428MJ line-45 additional-minimum-tax worksheet cells."""
-    return _extract_t2203_on428mj_minimum_tax_pdfplumber(pdf_bytes, edition_id, language)
+    return _extract_t2203_on428mj_minimum_tax_pdfplumber(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 
 def extract_t2203_on428mj_minimum_tax_rules(

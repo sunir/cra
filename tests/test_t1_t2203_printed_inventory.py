@@ -2158,7 +2158,7 @@ def test_t2203_on428mj_minimum_tax_page54_cells_rules_and_fill_readback(
         "step14_result",
     }
     assert all(field["page_index"] == 53 and field["coordinate_space"]
-               == "pymupdf_page_top_left_points" and field["bbox"][0] < field["bbox"][2]
+               == "page_top_left_points" and field["bbox"][0] < field["bbox"][2]
                for field in fields)
     assert all(rule["source_page_index"] == 53 and rule["logic_status"] == "written_only"
                and rule["rule_text"] in source for rule in rules)
