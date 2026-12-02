@@ -659,3 +659,6 @@ An NB428 backend probe was mixed: only one of four language/page cases passed
 its unchanged exact phrase assertion under PDFium. All four migrations were
 reverted; source-order behavior depends on the individual layout. See [NB428
 PDFium probe](evidence/test-t2203-nb428-pdfium-pagegeometry.json).
+An NL428 probe also failed the unchanged first-page localized-phrase assertion
+in both languages before later-page or percent-box checks ran. The attempted
+migration was reverted. See [NL428 PDFium probe](evidence/test-t2203-nl428-pagegeometry-pdfium.json).

@@ -1,0 +1,15 @@
+{
+  "experiment": "[P6] Probe PDFium-backed PageGeometry for NL428 source text and percent word boxes",
+  "hypothesis": "PDFium-backed PageGeometry preserves exact localized rule phrases and positioned percent signs across NL428 pages 14 through 18.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'nl428_rules_preserve_exact_localized_source_text'",
+    "passed": 0,
+    "failed": 2,
+    "deselected": 327,
+    "languages": ["en", "fr"],
+    "failure_stage": "The first-page exact localized-source phrase assertion failed for both languages before later pages or percent-word bbox checks ran.",
+    "migration_kept": false
+  },
+  "assessment": "PDFium text order cannot replace the NL428 first-page source assertion as written. The probe was reverted; later-page assertions remain unverified under PDFium and keep their existing PyMuPDF checks.",
+  "date": "2026-12-02"
+}
