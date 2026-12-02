@@ -1243,8 +1243,7 @@ def test_t2203_nu428mj_final_worksheets_page105_roundtrip(tmp_path, language, su
             edition, language, disability_transfer, jurisdiction="NU", related_candidates=destinations,
         ),
     ]
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[104].get_text("text").split())
+    source = _source_page_text(pdf.read_bytes(), 104)
     assert (len(caregivers), len(disability_self), len(disability_transfer), len(rules)) == (13, 4, 9, 29)
     assert all(field["page_index"] == 104 and field["value_type"] == "decimal" for field in fields)
     assert all(rule["logic_status"] == "written_only" for rule in rules)
@@ -1412,8 +1411,7 @@ def test_t2203_pe428mj_caregiver_page28_inputs_rules_and_roundtrip(
     ), *extract_t2203_nl428_disability_transfer_rules(
         manifest["edition"], language, transfer_fields, jurisdiction="PE", related_candidates=part3,
     )]
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[27].get_text("text").split())
+    source = _source_page_text(pdf.read_bytes(), 27)
     assert (len(fields), len(self_fields), len(transfer_fields), len(rules)) == (13, 4, 9, 29)
     assert all(field["page_index"] == 27 and field["value_type"] == "decimal" for field in all_fields)
     assert {field["occurrence"] for field in fields if field["printed_identifier"] != "6"} == {0, 1, 2}

@@ -1,0 +1,18 @@
+{
+  "experiment": "[P6] Probe PDFium PageGeometry for late-page Nunavut and PE T2203 source text",
+  "hypothesis": "PDFium-backed PageGeometry preserves source-text assertions on Nunavut final worksheets/page 106 and the PE caregiver worksheet.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'nu428mj_final_worksheets_page105_roundtrip or nu428mj_page106_medical_dividend_inputs_and_transfers or pe428mj_caregiver_page28_inputs_rules_and_roundtrip'",
+    "passed": 4,
+    "failed": 2,
+    "deselected": 323,
+    "languages": ["en", "fr"],
+    "passed_families": ["Nunavut final worksheets page 105", "PE caregiver page 28"],
+    "failed_family": "Nunavut medical/dividend page 106; both languages failed exact rule-text substring checks due to PDFium reading order.",
+    "retained_backend_for_failed_family": "PyMuPDF",
+    "PyMuPDF_document_opens_removed": 2,
+    "duration_seconds": 262.19
+  },
+  "assessment": "The two passing bilingual substitutions are retained. Page 106 returned the correct positioned content but not the exact source phrase sequence used by the rule checks; the original backend remains for that test. No assertions were weakened.",
+  "date": "2026-12-02"
+}
