@@ -1,0 +1,22 @@
+{
+  "experiment": "Replace PyMuPDF-generated static crosswalk fixtures with ReportLab",
+  "project": "P6",
+  "hypothesis": "ReportLab can generate the text-and-rectangle synthetic PDFs used by static crosswalk tests without changing static discovery evidence.",
+  "scope": "tests/test_static_crosswalk.py fixture generation",
+  "result": {
+    "library_replaced": "PyMuPDF",
+    "library_used": "ReportLab",
+    "test_result": "3 passed",
+    "discovery_output_comparison": {
+      "printed_identifier": "23600",
+      "suggestion_id_equal": true,
+      "candidate_id_equal": true,
+      "printed_identifier_bbox_max_delta_points": 0.0,
+      "cell_bbox_max_delta_points": 0.0,
+      "horizontal_gap_delta_points": 0.0,
+      "vertical_delta_points": 0.0,
+      "pairing_status_equal": true
+    }
+  },
+  "limitations": "This removes PyMuPDF from one test module's fixture generation. Other tests still use PyMuPDF for fixture construction and rendering."
+}
