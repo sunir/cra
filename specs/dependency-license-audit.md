@@ -1,9 +1,11 @@
 # Dependency license audit
 
-**Audited:** 2026-11-30
+**Audited:** 2026-12-02
 **Policy requested:** Apache-2.0-compatible or permissive licenses such as MIT.
-**Result:** **FAIL** for the current Python application dependency set. PyMuPDF is
-required at runtime and is offered under AGPL-3.0 or a commercial license.
+**Result:** **FAIL** for the complete development/test dependency set. The
+application dependency list is currently permissive, but PyMuPDF remains in
+the optional test extra under AGPL-3.0 or a commercial license. It must be
+removed there before the full package environment can pass this policy.
 
 This is a package-lock audit, not legal advice or a complete audit of every
 operating-system library on every deployment target. Python versions come from
@@ -13,20 +15,25 @@ against the version-specific PyPI JSON and npm registry package records on the
 audit date. Browser downloads and system-installed OCR tools are listed
 separately because neither is pinned in those lockfiles.
 
-## Finding
+## Current finding
 
-`pymupdf==1.28.2` is a direct, required dependency in `pyproject.toml`, and the
-application still imports it from specialized static layout. The project therefore cannot claim that its current
-runtime dependency set is Apache-2.0-compatible/permissively licensed. PyMuPDF's stated choices
-are AGPLv3 or Artifex commercial licensing; the lockfile does not establish a
-commercial grant. See [PyMuPDF licensing](https://pymupdf.io/licensing) and its
+`pyproject.toml` lists PyMuPDF only in the optional `test` extra. A source scan
+of `cra_forms/` finds no PyMuPDF imports or `pymupdf.open` calls. PDF access is
+behind `PageGeometry`, with pypdf, PDFium, PDFPlumber, and ReportLab providing
+the operations they support. PDFPlumber remains the selected backend for
+high-fidelity text/vector ingestion: on the eight-page 2025 federal T1,
+PDFium exposed no line-indexed glyphs or classified line/rectangle vectors.
+See [the ingest backend comparison](evidence/ingest-backend-comparison.json).
+
+PyMuPDF remains an AGPL-3.0-or-commercial test dependency. The current test
+tree has 340 PyMuPDF/fitz references across 9 Python modules, so the full
+development/test environment is not yet clear. Three fixture migrations to
+ReportLab or pypdf plus `PageGeometry` have passed focused checks. The
+remaining tests need equivalent coverage before removing the extra. See
+[the XFA widget geometry comparison](evidence/xfa-widget-pagegeometry-test.json).
+PyMuPDF's licensing terms are described in its
+[licensing statement](https://pymupdf.io/licensing) and
 [PyPI release metadata](https://pypi.org/project/PyMuPDF/1.28.2/).
-
-Specialized static layout still uses PyMuPDF. The static discovery, OCR,
-rendered-page, and fill paths have been migrated in the working tree, but
-layout extraction remains a supported production path and depends on the
-incompatible license. Moving PyMuPDF to a test extra or making its import
-optional would not clear that path.
 
 ## Locked Python dependency inventory
 
@@ -50,7 +57,7 @@ optional would not clear that path.
 | pycparser | 3.0 | BSD-3-Clause | Acceptable |
 | Pillow | 13.0.0 | MIT-CMU | Acceptable; image support |
 | Pygments | 2.21.0 | BSD-2-Clause | Acceptable (test dependency) |
-| PyMuPDF | 1.28.2 | AGPL-3.0 OR Artifex Commercial | **Blocker** |
+| PyMuPDF | 1.28.2 | AGPL-3.0 OR Artifex Commercial | **Test-extra blocker; not imported by application code** |
 | pypdf | 6.19.0 | BSD-3-Clause | Acceptable |
 | pypdfium2 | 5.15.2 | Apache-2.0 OR BSD-3-Clause | Acceptable; include PDFium and third-party notices |
 | pytest | 9.1.1 | MIT | Acceptable (test dependency) |
@@ -133,10 +140,11 @@ ReportLab 5.1.2 (BSD). License declarations are published by
 [pdfminer.six](https://pypi.org/project/pdfminer.six/20260107/),
 [Pillow](https://pypi.org/project/Pillow/13.0.0/),
 [pypdfium2](https://pypi.org/project/pypdfium2/5.15.2/), and
-[ReportLab](https://pypi.org/project/reportlab/5.1.2/). PyMuPDF remains a
-required dependency because other production modules still import it; the
-audit result remains **FAIL** until those imports and the locked package are
-removed.
+[ReportLab](https://pypi.org/project/reportlab/5.1.2/). As of 2026-12-02,
+PyMuPDF is no longer imported by application modules; it remains only in the
+optional test extra and test fixtures. The full development/test environment
+still fails the requested license policy until those are migrated and the lock
+is regenerated.
 
 Generic intake has been ported in the working tree: pdfplumber supplies
 positioned text and page geometry, PDFium renders pages for OCR, Tesseract TSV
@@ -220,11 +228,11 @@ and the Poppler-backed operations need to stay external or be replaced.
 
 A static-layout compatibility adapter was also tested against the 301-case bilingual T2203 inventory: the first full run had 192 failures, 71 passes, and 38 skips. Float32 coordinate emulation fixed direct Part 1 extraction on both languages, but after text-order tuning 6 of 8 representative integration cases still failed. The adapter was removed from production; this path needs extractor-specific migration rather than a drop-in shim. See [static-layout experiment evidence](evidence/static-layout-pyread-adapter-t2203.json).
 
-The remaining compatibility gate is: remove PyMuPDF from the required and
-optional dependency sets, remove all remaining application and test imports,
-regenerate the lock, pass fixture-based text/layout/OCR/fill/readback/render
-tests on representative CRA PDFs, run actual Tesseract OCR integration tests,
-and audit all selected engine binary notices. Generic intake, manifest-based
+The remaining compatibility gate is: remove PyMuPDF from the optional test
+dependency, remove all remaining test imports and fixture calls, regenerate
+the lock, pass fixture-based text/layout/OCR/fill/readback/render tests on
+representative CRA PDFs, run actual Tesseract OCR integration tests, and audit
+all selected engine binary notices. Generic intake, manifest-based
 ingest, generic runtime, and the full static runtime (fill, embedded-text read,
 static OCR, image placement inspection, and canonical OCR page construction)
 are now PyMuPDF-import-free in the worktree. Four bilingual T2203 OCR cases
@@ -233,8 +241,9 @@ bounded registration. The same selected values were read; the shifted content
 translation was recovered within 2 pt and an overbound shift was rejected.
 Static discovery is PyMuPDF-import-free in the working tree, but its
 bilingual raster-cell regression currently differs by 10 English and 2 French
-candidates on the pinned T1CSB-93 scans. Specialized static layout still
-imports PyMuPDF for the remaining extractors.
+candidates on the pinned T1CSB-93 scans. Treat that as a quality regression to
+resolve independently of license compliance; specialized static-layout
+extractors now use the permissively licensed PDFPlumber adapter.
 T2203 Parts 1 and 2 and the NL428MJ summary extractor use PDFPlumber. Their
 bilingual fill/readback roundtrips passed; maximum bbox drift was 0.000061,
 0.000031, and 0.1511 points respectively. The NL428MJ progressive-tax table
