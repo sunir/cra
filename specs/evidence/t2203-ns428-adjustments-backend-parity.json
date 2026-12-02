@@ -1,0 +1,22 @@
+{
+  "experiment": "T2203 NS428MJ adjustments intrinsic geometry backend parity",
+  "project": "P6",
+  "hypothesis": "NS428MJ lines 29-33 can consume PageGeometry and PDFium while preserving the pdfplumber field mapping and fill geometry.",
+  "inputs": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "result": {
+    "languages_checked": 2,
+    "records_per_language": 5,
+    "identity_and_metadata_equal": true,
+    "cell_bbox_max_delta_points": 0.0,
+    "label_bbox_max_delta_points": 1.701031542968849,
+    "tests": [
+      "uv run pytest -q tests/test_pdf_backend_facade.py -k ns428_adjustments",
+      "uv run pytest -q tests/test_t1_t2203_printed_inventory.py -k ns428_adjustments_roundtrip_bilingually"
+    ],
+    "test_result": "1 parity test passed; 2 bilingual fill/readback roundtrip cases passed"
+  },
+  "limitations": "This experiment covers NS428MJ lines 29-33 only. Forty-two direct pdfplumber.open calls remain in the specialized extractor module, and full dependency-license compliance is still in progress."
+}
