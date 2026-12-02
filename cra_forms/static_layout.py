@@ -13296,9 +13296,12 @@ def extract_t2203_territorial_optional_rows(
 
 def extract_t2203_western_special_rows(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
-    """Use PDFPlumber to extract western Part 3 special rows."""
-    return _extract_t2203_western_special_rows_pdfplumber(pdf_bytes, edition_id, language)
+    """Extract western Part 3 special rows from intrinsic page geometry."""
+    return _extract_t2203_western_special_rows_pdfplumber(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 def extract_t2203_western_additional_inputs(
     pdf_bytes: bytes, edition_id: str, language: str,

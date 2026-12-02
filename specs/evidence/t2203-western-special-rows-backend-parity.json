@@ -1,0 +1,22 @@
+{
+  "experiment": "T2203 western special rows intrinsic geometry backend parity",
+  "project": "P6",
+  "hypothesis": "Western Part 3 special rows can consume the shared PageGeometry model with PDFium while preserving the pdfplumber field mappings and cell geometry.",
+  "inputs": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "result": {
+    "languages_checked": 2,
+    "records_per_language": 17,
+    "identity_and_metadata_equal": true,
+    "cell_bbox_max_delta_points": 0.0,
+    "label_bbox_max_delta_points": 1.8900219726562568,
+    "tests": [
+      "uv run pytest -q tests/test_pdf_backend_facade.py -k western_special_rows",
+      "uv run pytest -q tests/test_t1_t2203_printed_inventory.py -k western_special_rows_roundtrip_bilingually"
+    ],
+    "test_result": "1 parity test passed; 2 bilingual fill/readback roundtrip cases passed"
+  },
+  "limitations": "This experiment covers one extractor. Forty-five direct pdfplumber.open calls remain in the specialized extractor module, and whole-project dependency-license compliance is incomplete."
+}
