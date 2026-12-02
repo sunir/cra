@@ -5007,6 +5007,7 @@ def _extract_t2203_ns428mj_page35_pdfplumber(
 
 def _extract_t2203_nb428mj_page43_pdfplumber(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Map the NB428MJ age, dependant, and infirm-dependant worksheet on page 43."""
     if language not in {"en", "fr"}:
@@ -5057,46 +5058,44 @@ def _extract_t2203_nb428mj_page43_pdfplumber(
         ):
             specs.append((line,occurrence,key,left,right,ey0,ey1,fy0,fy1,divider,576,mark_y,operator,f"infirm{occurrence}"))
     specs.append(("6",0,"total6",488.75,570.25,627,651,639,663,552,576,641.96,True,"infirm-total"))
-    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
-        if len(doc.pages) <= 42:
-            raise ValueError("T2203 NB428MJ worksheet page 43 is missing")
-        page = doc.pages[42]
-        words = page.extract_words(x_tolerance=1.5, y_tolerance=3)
-        text = " ".join(word["text"] for word in words)
-        required = [labels[key] for key in ("title", "age2", "spouse2", "eligible2", "infirm4")]
-        required.extend(["58080", "58120", "58160", "58200"])
-        if not _localized_label_tokens_present(required, text):
-            raise ValueError("T2203 NB428MJ page-43 localized content does not match")
-        horizontal: list[tuple[float,float,float]] = []
-        vertical: list[tuple[float,float,float]] = []
-        for edge in page.edges:
-            x0,x1=float(edge["x0"]),float(edge["x1"])
-            y0,y1=float(edge["top"]),float(edge["bottom"])
-            if abs(y0-y1)<.1: horizontal.append((y0,*sorted((x0,x1))))
-            elif abs(x0-x1)<.1: vertical.append((x0,*sorted((y0,y1))))
-        fields=[]
-        for line,occ,key,left,right,et,eb,ft,fb,divider,mx,my,operator,group in specs:
-            top,bottom=(ft,fb) if language=="fr" else (et,eb)
-            expected_y=my+(12 if language=="fr" and group.startswith("infirm") else 0)
-            markers=[w for w in words if w["text"]==line and abs(w["x0"]-mx)<1 and abs(w["top"]-expected_y)<1.5]
-            if len(markers)!=1:
-                raise ValueError(f"T2203 NB428MJ page-43 line {line} occurrence {occ} marker is not unique")
-            x0=left+(12 if operator else 0)
-            covered=max((r for y,l,r in horizontal if abs(y-bottom)<.4 and l<=right+.8 and r>=x0-.8),default=0.)
-            if covered<right-.8 or not any(abs(x-divider)<.6 and y0-.4<=top and y1+.5>=bottom for x,y0,y1 in vertical):
-                raise ValueError(f"T2203 NB428MJ page-43 line {line} occurrence {occ} cell geometry is missing")
-            semantic_occ=(4 if group=="spouse" else 5 if group=="eligible" else occ)
-            fid=f"T2203:{edition_id}:nb428mj-page43:{group}:line:{line}:{semantic_occ}:decimal"
-            description=labels[key]
-            fields.append({"field_id":fid,"identifier_kind":"line","printed_identifier":line,
-                "section_id":group,"occurrence":semantic_occ,"value_type":"decimal","description":description,
-                "page_index":42,"bbox":[x0+.5,top+.5,right-.5,bottom-.5],"label_bbox":[float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
-                "coordinate_space":"pymupdf_page_top_left_points","extraction_method":"t2203-nb428mj-page43-v1",
-                "status":"geometry_candidate_review_required","decimal_divider_x":divider,
-                "evidence":{"form_section":"Worksheet NB428MJ","printed_line":line,"occurrence":occ,
-                    "localized_source_text":description,"cell_x":[left,right],"cell_y":[top,bottom],
-                    "decimal_divider_x":divider,"operator_excluded":operator,"worksheet_group":group,
-                    "jurisdiction_heading":"New Brunswick (NB)" if language=="en" else "Nouveau-Brunswick (NB)"}})
+    pages = read_pdf_geometry(pdf_bytes, backend=backend, page_indices=(42,))
+    if not pages:
+        raise ValueError("T2203 NB428MJ worksheet page 43 is missing")
+    page = pages[0]
+    words = [
+        {"text": word.text or "", "x0": word.bbox.left, "top": word.bbox.top,
+         "x1": word.bbox.right, "bottom": word.bbox.bottom}
+        for row in page.word_rows(y_tolerance=3.0) for word in row
+    ]
+    text = " ".join(word["text"] for word in words)
+    required = [labels[key] for key in ("title", "age2", "spouse2", "eligible2", "infirm4")]
+    required.extend(["58080", "58120", "58160", "58200"])
+    if not _localized_label_tokens_present(required, text):
+        raise ValueError("T2203 NB428MJ page-43 localized content does not match")
+    horizontal, vertical = page.axis_aligned_segments()
+    fields=[]
+    for line,occ,key,left,right,et,eb,ft,fb,divider,mx,my,operator,group in specs:
+        top,bottom=(ft,fb) if language=="fr" else (et,eb)
+        expected_y=my+(12 if language=="fr" and group.startswith("infirm") else 0)
+        markers=[w for w in words if w["text"]==line and abs(w["x0"]-mx)<1 and abs(w["top"]-expected_y)<1.5]
+        if len(markers)!=1:
+            raise ValueError(f"T2203 NB428MJ page-43 line {line} occurrence {occ} marker is not unique")
+        x0=left+(12 if operator else 0)
+        covered=max((r for y,l,r in horizontal if abs(y-bottom)<.4 and l<=right+.8 and r>=x0-.8),default=0.)
+        if covered<right-.8 or not any(abs(x-divider)<.6 and y0-.4<=top and y1+.5>=bottom for x,y0,y1 in vertical):
+            raise ValueError(f"T2203 NB428MJ page-43 line {line} occurrence {occ} cell geometry is missing")
+        semantic_occ=(4 if group=="spouse" else 5 if group=="eligible" else occ)
+        fid=f"T2203:{edition_id}:nb428mj-page43:{group}:line:{line}:{semantic_occ}:decimal"
+        description=labels[key]
+        fields.append({"field_id":fid,"identifier_kind":"line","printed_identifier":line,
+            "section_id":group,"occurrence":semantic_occ,"value_type":"decimal","description":description,
+            "page_index":42,"bbox":[x0+.5,top+.5,right-.5,bottom-.5],"label_bbox":[float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
+            "coordinate_space":page.coordinate_space,"extraction_method":"t2203-nb428mj-page43-v1",
+            "status":"geometry_candidate_review_required","decimal_divider_x":divider,
+            "evidence":{"form_section":"Worksheet NB428MJ","printed_line":line,"occurrence":occ,
+                "localized_source_text":description,"cell_x":[left,right],"cell_y":[top,bottom],
+                "decimal_divider_x":divider,"operator_excluded":operator,"worksheet_group":group,
+                "jurisdiction_heading":"New Brunswick (NB)" if language=="en" else "Nouveau-Brunswick (NB)"}})
     if len(fields)!=21:
         raise ValueError("T2203 NB428MJ page 43 must yield 21 writable fields")
     return fields

@@ -13038,9 +13038,12 @@ def _extract_t2203_three_column_table_candidates(
 
 def extract_t2203_nb428mj_page43_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
-    """Use PDFPlumber for the New Brunswick worksheet on page 43."""
-    return _extract_t2203_nb428mj_page43_pdfplumber(pdf_bytes, edition_id, language)
+    """Extract the New Brunswick worksheet on page 43 through intrinsic geometry."""
+    return _extract_t2203_nb428mj_page43_pdfplumber(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 
 
