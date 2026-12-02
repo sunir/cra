@@ -31,11 +31,16 @@ from cra_forms.schema_validation import validate_contract
 def _reportlab_form_pdf(
     path: Path, *, label: str | None = None, field_name: str | None = None,
     tooltip: str | None = None, max_length: int | None = None, read_only: bool = False,
+    title: str | None = None, text_lines: tuple[tuple[str, float, float], ...] = (),
 ) -> None:
     """Create a compact AcroForm fixture without a PDF-library test dependency."""
     canvas = Canvas(str(path), pagesize=(612, 792))
+    if title:
+        canvas.setTitle(title)
     if label:
-        canvas.drawString(48, 792 - 90, label)
+        text_lines = (*text_lines, (label, 48, 90))
+    for text, x, top in text_lines:
+        canvas.drawString(x, 792 - top, text)
     if field_name:
         options = {}
         if max_length is not None:
@@ -43,7 +48,7 @@ def _reportlab_form_pdf(
         if read_only:
             options["fieldFlags"] = "readOnly"
         canvas.acroForm.textfield(
-            name=field_name, tooltip=tooltip, x=48, y=792 - 124, width=172, height=24,
+            name=field_name, tooltip=tooltip, x=48, y=792 - 132, width=192, height=22,
             **options,
         )
     canvas.showPage()
@@ -480,19 +485,13 @@ def test_xfa_table_header_map_seeds_from_first_available_row():
 
 def test_manifest_free_intake_persists_raw_structure(tmp_path):
     pdf = tmp_path / "t4-sample.pdf"
-    doc = pymupdf.open()
-    page = doc.new_page(width=612, height=792)
-    page.insert_text((48, 48), "T4 Statement of Remuneration Paid")
-    page.insert_text((48, 100), "Employee name")
-    widget = pymupdf.Widget()
-    widget.field_name = "employee.name"
-    widget.field_type = pymupdf.PDF_WIDGET_TYPE_TEXT
-    widget.field_label = "Employee name"
-    widget.rect = pymupdf.Rect(48, 110, 240, 132)
-    page.add_widget(widget)
-    doc.set_metadata({"title": "T4 Statement"})
-    doc.save(pdf)
-    doc.close()
+    _reportlab_form_pdf(
+        pdf, field_name="employee.name", tooltip="Employee name", title="T4 Statement",
+        text_lines=(
+            ("T4 Statement of Remuneration Paid", 48, 48),
+            ("Employee name", 48, 100),
+        ),
+    )
 
     database = tmp_path / "intake.sqlite"
     result = ingest_unclassified_pdf(pdf, database, "https://www.canada.ca/example/t4.pdf")
@@ -603,17 +602,10 @@ def test_pdf_only_intake_identifies_real_forms_without_source_metadata(
 
 def test_intake_coverage_report_distinguishes_candidates_from_reviewed_readiness(tmp_path):
     pdf = tmp_path / "coverage-input.pdf"
-    doc = pymupdf.open()
-    page = doc.new_page(width=612, height=792)
-    page.insert_text((48, 48), "Employee identity")
-    widget = pymupdf.Widget()
-    widget.field_name = "employee.sin"
-    widget.field_type = pymupdf.PDF_WIDGET_TYPE_TEXT
-    widget.field_label = "Social insurance number"
-    widget.rect = pymupdf.Rect(48, 110, 240, 132)
-    page.add_widget(widget)
-    doc.save(pdf)
-    doc.close()
+    _reportlab_form_pdf(
+        pdf, field_name="employee.sin", tooltip="Social insurance number",
+        label="Employee identity",
+    )
 
     database = tmp_path / "intake-coverage.sqlite"
     intake = ingest_unclassified_pdf(pdf, database, source_language="en")

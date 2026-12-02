@@ -53,11 +53,13 @@ contiguous source-phrase checks in both languages, so that assertion retains
 PyMuPDF until an equivalent ordered-text check is available. See [the T2203
 geometry test migration](evidence/test-t2203-pagegeometry-migration.json) and
 [the NS worksheet follow-up](evidence/test-t2203-ns-pagegeometry-migration.json).
-Three generic-intake tests now create their text-only and AcroForm fixtures
-with ReportLab rather than PyMuPDF; all three focused cases pass, including
-maximum-length enforcement, read-only handling, and editable-layout fingerprint
-comparison. This removes fixture dependence only; the module still has other
-PyMuPDF-backed tests. See [the generic-intake fixture migration](evidence/test-generic-intake-reportlab-fixtures.json).
+Five generic-intake tests now create their text-only and AcroForm fixtures
+with ReportLab rather than PyMuPDF; all five focused cases pass, including
+maximum-length enforcement, read-only handling, editable-layout fingerprint
+comparison, and preservation of the manifest-free widget bbox and label. This
+removes fixture dependence only; the module still has other PyMuPDF-backed
+tests. See [the generic-intake fixture migration](evidence/test-generic-intake-reportlab-fixtures.json)
+and [the ReportLab metadata follow-up](evidence/test-generic-intake-reportlab-metadata.json).
 PyMuPDF's licensing terms are described in its
 [licensing statement](https://pymupdf.io/licensing) and
 [PyPI release metadata](https://pypi.org/project/PyMuPDF/1.28.2/).

@@ -1,0 +1,16 @@
+{
+  "experiment": "[P6] Preserve generic-intake fixture title, labels, and widget bounds with ReportLab",
+  "hypothesis": "ReportLab can preserve the PDF title, nearby text, and canonical widget rectangle that generic-intake recognition and coverage tests consume.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_generic_intake.py -q -k 'prior_generic_intake_version or acroform_max_length_is_exposed or readonly_acroform_candidate_is_described or manifest_free_intake_persists_raw_structure or intake_coverage_report_distinguishes_candidates'",
+    "passed": 5,
+    "failed": 0,
+    "deselected": 86,
+    "fixtures_migrated_in_this_slice": 2,
+    "widget_bbox_points": [48.0, 110.0, 240.0, 132.0],
+    "PyMuPDF_text_references_removed_in_this_slice": 8,
+    "total_pyMuPDF_text_references_after_migration": 247
+  },
+  "assessment": "Both the manifest-free T4 intake fixture and the intake-coverage fixture now use ReportLab. Detection, geometry, nearby label text, title metadata, and coverage assertions pass. Another newly-added landing-purpose test remains PyMuPDF-backed in the worktree; it was not included in this committed migration slice.",
+  "date": "2026-12-02"
+}
