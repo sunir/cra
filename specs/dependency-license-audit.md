@@ -535,3 +535,10 @@ field IDs and descriptions match the baseline with maximum bbox drift of 0.152
 points. The page 93 package fill/readback test passed 2/2, preserving four
 written rules per language and the line ME transfer target. See [Yukon page
 93 migration evidence](evidence/static-layout-t2203-yt428mj-page93-medical-pdfplumber-migration.json).
+
+A further three generic-intake checks now create fixtures with ReportLab and read
+actual T4/T2 Schedule 97 PDFs through `PageGeometry`; all three focused tests
+passed. The fixtures cover bilingual printed-reference extraction and a local
+AcroForm identity. This removes two more PyMuPDF fixture-generation sites and
+three backend-specific real-PDF text reads. See [the generic-intake fixture and
+geometry migration evidence](evidence/test-generic-intake-reportlab-and-geometry-migration.json).

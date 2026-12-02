@@ -1,0 +1,20 @@
+{
+  "experiment": "[P6] Replace generic-intake PyMuPDF fixtures and real-PDF text reads",
+  "hypothesis": "ReportLab can reproduce bilingual rule, identity, and AcroForm fixtures, while the intrinsic PageGeometry API can preserve language classification for actual CRA PDFs.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_generic_intake.py -q -k 'pdf_rule_printed_references_are_persisted or local_pdf_can_be_queried_by_supplied_identity or language_guess_preserves_bilingual_t4'",
+    "passed": 3,
+    "failed": 0,
+    "deselected": 88,
+    "fixtures_migrated_to_reportlab": 2,
+    "real_pdf_reads_migrated_to_pagegeometry": 3,
+    "coverage": [
+      "English and French printed line/box references with schema backfill",
+      "local T4 title, label, widget identity, and source metadata",
+      "bilingual T4 and English/French T2 Schedule 97 language detection"
+    ]
+  },
+  "limitation": "This focused run does not cover the remaining PyMuPDF-based fixtures or the generic runtime and T2203 test modules.",
+  "assessment": "The migrated checks preserve their existing assertions and pass using ReportLab and the backend-neutral PageGeometry API.",
+  "date": "2026-12-02"
+}

@@ -26,6 +26,7 @@ from cra_forms.generic_runtime import (
 )
 from cra_forms.intake_coverage import intake_coverage_report
 from cra_forms.schema_validation import validate_contract
+from cra_forms.pdf_geometry import read_pdf_geometry
 
 
 def _reportlab_form_pdf(
@@ -1044,12 +1045,12 @@ def test_first_pdf_parse_failure_is_recorded_without_a_document_row(tmp_path):
 
 def test_pdf_rule_printed_references_are_persisted_and_backfilled(tmp_path):
     pdf = tmp_path / "rule-references.pdf"
-    doc = pymupdf.open()
-    page = doc.new_page(width=612, height=792)
-    page.insert_text((48, 60), "Enter amounts from lines 011 to 018 and put the total in box 02.")
-    page.insert_text((48, 100), "Si vous produisez ces montants des lignes 011 à 018, inscrivez le total à la case 02.")
-    doc.save(pdf)
-    doc.close()
+    _reportlab_form_pdf(
+        pdf, text_lines=(
+            ("Enter amounts from lines 011 to 018 and put the total in box 02.", 48, 60),
+            ("Si vous produisez ces montants des lignes 011 à 018, inscrivez le total à la case 02.", 48, 100),
+        ),
+    )
 
     database = tmp_path / "rule-references.sqlite"
     intake = ingest_unclassified_pdf(pdf, database, source_language="en")
@@ -1755,17 +1756,10 @@ def test_real_bilingual_t2_manifest_free_cli_intake_exposes_review_candidates(
 
 def test_local_pdf_can_be_queried_by_supplied_identity_without_source_url(tmp_path):
     pdf = tmp_path / "local-t4.pdf"
-    doc = pymupdf.open()
-    page = doc.new_page(width=612, height=792)
-    page.insert_text((48, 48), "T4 Statement of Remuneration Paid")
-    widget = pymupdf.Widget()
-    widget.field_name = "employee.name"
-    widget.field_type = pymupdf.PDF_WIDGET_TYPE_TEXT
-    widget.field_label = "Employee name"
-    widget.rect = pymupdf.Rect(48, 110, 240, 132)
-    page.add_widget(widget)
-    doc.save(pdf)
-    doc.close()
+    _reportlab_form_pdf(
+        pdf, title="T4 Statement of Remuneration Paid", label="Employee name",
+        field_name="employee.name", tooltip="Employee name",
+    )
 
     database = tmp_path / "local-intake.sqlite"
     result = ingest_unclassified_pdf(
@@ -1788,7 +1782,7 @@ def test_local_pdf_can_be_queried_by_supplied_identity_without_source_url(tmp_pa
 
 def test_language_guess_preserves_bilingual_t4_and_replay_updates_metadata(tmp_path):
     pdf = Path(__file__).parents[1] / "data/sources/t4/t4-fill-25e.pdf"
-    text = "\n".join(page.get_text() for page in pymupdf.open(pdf))
+    text = "\n".join(page.text for page in read_pdf_geometry(pdf.read_bytes()))
     assert generic_intake._detect_language("Canada Revenue Agency. Social Insurance Number.") == "en"
     assert generic_intake._detect_language(
         "Agence du revenu du Canada. Numéro d’assurance sociale. Nom de famille."
@@ -1797,7 +1791,7 @@ def test_language_guess_preserves_bilingual_t4_and_replay_updates_metadata(tmp_p
     sources = Path(__file__).parents[1] / "data/sources"
     for suffix, expected in (("e", "en"), ("f", "fr")):
         schedule = sources / "t2-schedules" / f"t2sch97-fill-21{suffix}.pdf"
-        schedule_text = "\n".join(page.get_text() for page in pymupdf.open(schedule))
+        schedule_text = "\n".join(page.text for page in read_pdf_geometry(schedule.read_bytes()))
         assert generic_intake._detect_language(schedule_text) == expected
     # Availability notices and citations of foreign-language titles are not
     # reliable evidence that the PDF itself is in that language.
