@@ -13021,9 +13021,12 @@ def extract_t2203_nb428mj_page43_rules(
 
 def extract_t2203_central_58040_candidate(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
-    """Map Manitoba's single-jurisdiction Part 3 basic-personal-amount cell."""
-    return _extract_t2203_central_58040_pdfplumber(pdf_bytes, edition_id, language)
+    """Map Manitoba's Part 3 basic-personal-amount cell intrinsically."""
+    return _extract_t2203_central_58040_pdfplumber(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 
 def extract_t2203_central_table_candidates(

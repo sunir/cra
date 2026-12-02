@@ -385,3 +385,28 @@ def test_t2203_sk428mj_dividend_destination_preserves_backend_parity():
         assert max(abs(a - b) for a, b in zip(
             baseline["label_bbox"], alternate["label_bbox"], strict=True,
         )) <= 2.0
+
+
+def test_t2203_central_58040_public_facade_preserves_backend_parity():
+    from cra_forms.static_layout import extract_t2203_central_58040_candidate
+
+    data_dir = Path(__file__).parents[1] / "data/sources/t1-t2203"
+    backend = PdfiumBackend()
+    for language, filename in (("en", "t2203-25e.pdf"), ("fr", "t2203-25f.pdf")):
+        pdf_bytes = (data_dir / filename).read_bytes()
+        expected = extract_t2203_central_58040_candidate(
+            pdf_bytes, "t2203-2025", language,
+        )
+        actual = extract_t2203_central_58040_candidate(
+            pdf_bytes, "t2203-2025", language, backend=backend,
+        )
+        assert len(actual) == len(expected) == 1
+        for key in ("field_id", "description", "value_type", "page_index", "decimal_divider_x"):
+            assert actual[0][key] == expected[0][key]
+        assert actual[0]["coordinate_space"] == "page_top_left_points"
+        assert max(abs(a - b) for a, b in zip(
+            expected[0]["bbox"], actual[0]["bbox"], strict=True,
+        )) <= 0.001
+        assert max(abs(a - b) for a, b in zip(
+            expected[0]["label_bbox"], actual[0]["label_bbox"], strict=True,
+        )) <= 2.0

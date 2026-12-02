@@ -1,0 +1,21 @@
+{
+  "experiment": "T2203 Part 3 line 58040 intrinsic geometry backend parity",
+  "project": "P6",
+  "hypothesis": "The cell extractor can consume the intrinsic PageGeometry model and preserve its output when using the Apache-2.0 PDFium backend instead of pdfplumber.",
+  "inputs": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "result": {
+    "languages_checked": 2,
+    "records_per_language": 1,
+    "identity_and_metadata_equal": true,
+    "cell_bbox_max_delta_points": 0.0,
+    "label_bbox_max_delta_points": 0.0,
+    "cell_bbox_tolerance_points": 0.001,
+    "label_bbox_tolerance_points": 2.0,
+    "test": "uv run pytest -q tests/test_pdf_backend_facade.py -k central_58040",
+    "test_result": "1 passed, 15 deselected"
+  },
+  "limitations": "This experiment covers one T2203 cell extractor only. The extractor module still has 49 direct pdfplumber.open calls; this does not establish project-wide backend parity or Apache-2.0 compliance."
+}

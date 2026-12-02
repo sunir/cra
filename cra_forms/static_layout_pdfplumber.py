@@ -1778,67 +1778,56 @@ def _extract_t2203_western_subtotals_pdfplumber(
 
 def _extract_t2203_central_58040_pdfplumber(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Map Manitoba's single-jurisdiction Part 3 basic-personal-amount cell."""
     if language not in {"en", "fr"}:
         raise ValueError("T2203 central line 58040 requires an official language")
-    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
-        if len(document.pages) <= 6:
-            raise ValueError("T2203 Part 3 page is missing")
-        page = document.pages[6]
-        words = page.extract_words(x_tolerance=1.5, y_tolerance=3)
-        markers = [word for word in words if word["text"] == "58040" and word["x0"] > 250]
-        if len(markers) != 1:
-            raise ValueError("T2203 Part 3 line-58040 row marker is not unique")
-        marker = markers[0]
-        center_y = (marker["top"] + marker["bottom"]) / 2
-        vertical: list[tuple[float, float, float]] = []
-        horizontal: list[tuple[float, float, float]] = []
-
-        def add_segment(x0: float, top: float, x1: float, bottom: float) -> None:
-            if abs(x0 - x1) < .1:
-                vertical.append((float(x0), *sorted((float(top), float(bottom)))))
-            elif abs(top - bottom) < .1:
-                horizontal.append((float(top), *sorted((float(x0), float(x1)))))
-
-        for line in page.lines:
-            add_segment(line["x0"], line["top"], line["x1"], line["bottom"])
-        for rect in page.rects:
-            x0, top, x1, bottom = (rect[key] for key in ("x0", "top", "x1", "bottom"))
-            add_segment(x0, top, x1, top); add_segment(x1, top, x1, bottom)
-            add_segment(x1, bottom, x0, bottom); add_segment(x0, bottom, x0, top)
-        for curve in page.curves:
-            points = [(float(x), float(y)) for x, y in curve.get("pts", [])]
-            for (x0, y0), (x1, y1) in zip(points, points[1:]):
-                add_segment(x0, y0, x1, y1)
-        bounds = {(round(y0, 2), round(y1, 2)) for x, y0, y1 in vertical
-                  if abs(x - 570.) < .6 and y0 - .5 <= center_y <= y1 + .5}
-        if len(bounds) != 1:
-            raise ValueError("T2203 Part 3 line-58040 Manitoba cell bounds are not unique")
-        top, bottom = next(iter(bounds))
-        row_words = [word for word in words if word["x0"] >= 24 and word["x1"] <= 326.75
-                     and word["top"] >= top - 2 and word["bottom"] <= bottom - .1]
-        row_text = " ".join(word["text"] for word in row_words)
-        expected = ("MB: Amount from line 58040 on Worksheet MB428MJ" if language == "en" else
-                    "MB : Montant de la feuille de travail MB428MJ pour la ligne 58040")
-        if not _localized_label_tokens_present([expected], row_text):
-            raise ValueError("T2203 Part 3 line-58040 localized row description does not match")
-        if not any(abs(y - bottom) < .6 and left <= 531.25 and right >= 588.0
-                   for y, left, right in horizontal):
-            raise ValueError("T2203 Part 3 line-58040 Manitoba cell lower rule is missing")
-        marker_bbox = [float(marker[key]) for key in ("x0", "top", "x1", "bottom")]
-        return [{
-            "field_id": f"T2203:{edition_id}:line_column:58040.9:0:decimal",
-            "identifier_kind": "line_column", "printed_identifier": "58040", "occurrence": 0,
-            "value_type": "decimal", "description": expected, "page_index": 6,
-            "bbox": [531.25, top + .5, 588.0, bottom - .5], "label_bbox": marker_bbox,
-            "coordinate_space": "pymupdf_page_top_left_points",
-            "extraction_method": "t2203-part3-central-58040-v1",
-            "status": "geometry_candidate_review_required", "decimal_divider_x": 570.0,
-            "evidence": {"source_row_label": row_text, "jurisdiction_code": "MB",
-                "jurisdiction": "Manitoba", "source_page_index": 6,
-                "cell_x": [518.75, 588.5], "cell_y": [top, bottom], "decimal_divider_x": 570.0},
-        }]
+    pages = read_pdf_geometry(pdf_bytes, backend=backend, page_indices=(6,))
+    if not pages:
+        raise ValueError("T2203 Part 3 page is missing")
+    page = pages[0]
+    words = [
+        {"text": word.text or "", "x0": word.bbox.left, "top": word.bbox.top,
+         "x1": word.bbox.right, "bottom": word.bbox.bottom}
+        for word in sorted(page.of_kind("word"), key=lambda item: item.source_order)
+    ]
+    markers = [word for word in words if word["text"] == "58040" and word["x0"] > 250]
+    if len(markers) != 1:
+        raise ValueError("T2203 Part 3 line-58040 row marker is not unique")
+    marker = markers[0]
+    center_y = (marker["top"] + marker["bottom"]) / 2
+    raw_horizontal, raw_vertical = page.axis_aligned_segments()
+    vertical = [(float(x), float(y0), float(y1)) for x, y0, y1 in raw_vertical]
+    horizontal = [(float(y), float(x0), float(x1)) for y, x0, x1 in raw_horizontal]
+    bounds = {(round(y0, 2), round(y1, 2)) for x, y0, y1 in vertical
+              if abs(x - 570.) < .6 and y0 - .5 <= center_y <= y1 + .5}
+    if len(bounds) != 1:
+        raise ValueError("T2203 Part 3 line-58040 Manitoba cell bounds are not unique")
+    top, bottom = next(iter(bounds))
+    row_words = [word for word in words if word["x0"] >= 24 and word["x1"] <= 326.75
+                 and word["top"] >= top - 2 and word["bottom"] <= bottom - .1]
+    row_text = " ".join(word["text"] for word in row_words)
+    expected = ("MB: Amount from line 58040 on Worksheet MB428MJ" if language == "en" else
+                "MB : Montant de la feuille de travail MB428MJ pour la ligne 58040")
+    if not _localized_label_tokens_present([expected], row_text):
+        raise ValueError("T2203 Part 3 line-58040 localized row description does not match")
+    if not any(abs(y - bottom) < .6 and left <= 531.25 and right >= 588.0
+               for y, left, right in horizontal):
+        raise ValueError("T2203 Part 3 line-58040 Manitoba cell lower rule is missing")
+    marker_bbox = [float(marker[key]) for key in ("x0", "top", "x1", "bottom")]
+    return [{
+        "field_id": f"T2203:{edition_id}:line_column:58040.9:0:decimal",
+        "identifier_kind": "line_column", "printed_identifier": "58040", "occurrence": 0,
+        "value_type": "decimal", "description": expected, "page_index": 6,
+        "bbox": [531.25, top + .5, 588.0, bottom - .5], "label_bbox": marker_bbox,
+        "coordinate_space": page.coordinate_space,
+        "extraction_method": "t2203-part3-central-58040-v1",
+        "status": "geometry_candidate_review_required", "decimal_divider_x": 570.0,
+        "evidence": {"source_row_label": row_text, "jurisdiction_code": "MB",
+            "jurisdiction": "Manitoba", "source_page_index": 6,
+            "cell_x": [518.75, 588.5], "cell_y": [top, bottom], "decimal_divider_x": 570.0},
+    }]
 
 
 def _extract_t2203_political_candidates_pdfplumber(
