@@ -1965,66 +1965,55 @@ def _extract_t2203_political_candidates_pdfplumber(
 
 def _extract_t2203_on428_line23_destination_pdfplumber(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Map ON428MJ Part 4 line 23, the Ontario dividend worksheet destination."""
     if language not in {"en", "fr"}:
         raise ValueError("T2203 ON428MJ line 23 requires an official language")
-    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
-        if len(document.pages) <= 45:
-            raise ValueError("T2203 ON428MJ page 46 is missing")
-        page = document.pages[45]
-        words = page.extract_words(x_tolerance=1.5, y_tolerance=3)
-        heading = ("Ontario dividend tax credit (use Worksheet ON428MJ)" if language == "en" else
-                   "Crédit d'impôt de l'Ontario pour dividendes (utilisez la feuille de travail ON428MJ)")
-        if not _localized_label_tokens_present([heading], " ".join(word["text"] for word in words)):
-            raise ValueError("T2203 ON428MJ line-23 localized label is missing")
-        top, bottom, marker_y = (555., 579., 570.) if language == "en" else (552., 576., 567.)
-        x0, x1, divider = 392.8, 462.5, 444.
-        markers = [word for word in words if word["text"] == "23" and abs(word["x0"] - 468.) < .8
-                   and abs(word["top"] - marker_y) < .8]
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-
-        def add_segment(ax: float, ay: float, bx: float, by: float) -> None:
-            if abs(ay - by) < .1:
-                horizontal.append((float(ay), *sorted((float(ax), float(bx)))))
-            elif abs(ax - bx) < .1:
-                vertical.append((float(ax), *sorted((float(ay), float(by)))))
-
-        for line in page.lines:
-            add_segment(line["x0"], line["top"], line["x1"], line["bottom"])
-        for rect in page.rects:
-            ax, ay, bx, by = (rect[key] for key in ("x0", "top", "x1", "bottom"))
-            add_segment(ax, ay, bx, ay); add_segment(bx, ay, bx, by)
-            add_segment(bx, by, ax, by); add_segment(ax, by, ax, ay)
-        for curve in page.curves:
-            points = [(float(x), float(y)) for x, y in curve.get("pts", [])]
-            for (ax, ay), (bx, by) in zip(points, points[1:]):
-                add_segment(ax, ay, bx, by)
-        covered = x0
-        for left, right in sorted((left, right) for y, left, right in horizontal
-                                  if abs(y - bottom) < .2 and right >= x0 - .7 and left <= x1 + .7):
-            if left > covered + .8:
-                break
-            covered = max(covered, right)
-        if (len(markers) != 1 or covered < x1 - .7 or not any(
-                abs(x - divider) < .2 and y0 - .2 <= top and y1 + 1.2 >= bottom
-                for x, y0, y1 in vertical)):
-            raise ValueError("T2203 ON428MJ line-23 amount geometry is missing")
-        description = ("ON428MJ line 23: Ontario dividend tax credit from Worksheet ON428MJ." if language == "en" else
-                       "ON428MJ ligne 23 : Crédit d'impôt de l'Ontario pour dividendes selon la feuille de travail ON428MJ.")
-        marker = markers[0]
-        return [{"field_id": f"T2203:{edition_id}:on428mj:line:23:0:decimal",
-            "identifier_kind": "line", "printed_identifier": "23", "section_id": "ON428MJ",
-            "occurrence": 0, "value_type": "decimal", "description": description, "page_index": 45,
-            "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
-            "label_bbox": [float(marker[key]) for key in ("x0", "top", "x1", "bottom")],
-            "coordinate_space": "pymupdf_page_top_left_points",
-            "extraction_method": "t2203-on428mj-line23-destination-page46-v1",
-            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-            "evidence": {"form_section": "ON428MJ Part 4", "printed_line": "23",
-                "localized_heading": heading, "cell_rule_y": bottom,
-                "cell_x": [x0, x1], "decimal_divider_x": divider}}]
+    pages = read_pdf_geometry(pdf_bytes, backend=backend, page_indices=(45,))
+    if not pages:
+        raise ValueError("T2203 ON428MJ page 46 is missing")
+    page = pages[0]
+    words = [
+        {"text": word.text or "", "x0": word.bbox.left, "top": word.bbox.top,
+         "x1": word.bbox.right, "bottom": word.bbox.bottom}
+        for row in page.word_rows(y_tolerance=3.0) for word in row
+    ]
+    heading = ("Ontario dividend tax credit (use Worksheet ON428MJ)" if language == "en" else
+               "Crédit d'impôt de l'Ontario pour dividendes (utilisez la feuille de travail ON428MJ)")
+    if not _localized_label_tokens_present([heading], " ".join(word["text"] for word in words)):
+        raise ValueError("T2203 ON428MJ line-23 localized label is missing")
+    top, bottom, marker_y = (555., 579., 570.) if language == "en" else (552., 576., 567.)
+    x0, x1, divider = 392.8, 462.5, 444.
+    markers = [word for word in words if word["text"] == "23" and abs(word["x0"] - 468.) < .8
+               and abs(word["top"] - marker_y) < .8]
+    raw_horizontal, raw_vertical = page.axis_aligned_segments()
+    horizontal = [(float(y), float(left), float(right)) for y, left, right in raw_horizontal]
+    vertical = [(float(x), float(top), float(bottom)) for x, top, bottom in raw_vertical]
+    covered = x0
+    for left, right in sorted((left, right) for y, left, right in horizontal
+                              if abs(y - bottom) < .2 and right >= x0 - .7 and left <= x1 + .7):
+        if left > covered + .8:
+            break
+        covered = max(covered, right)
+    if (len(markers) != 1 or covered < x1 - .7 or not any(
+            abs(x - divider) < .2 and y0 - .2 <= top and y1 + 1.2 >= bottom
+            for x, y0, y1 in vertical)):
+        raise ValueError("T2203 ON428MJ line-23 amount geometry is missing")
+    description = ("ON428MJ line 23: Ontario dividend tax credit from Worksheet ON428MJ." if language == "en" else
+                   "ON428MJ ligne 23 : Crédit d'impôt de l'Ontario pour dividendes selon la feuille de travail ON428MJ.")
+    marker = markers[0]
+    return [{"field_id": f"T2203:{edition_id}:on428mj:line:23:0:decimal",
+        "identifier_kind": "line", "printed_identifier": "23", "section_id": "ON428MJ",
+        "occurrence": 0, "value_type": "decimal", "description": description, "page_index": 45,
+        "bbox": [x0 + .5, top + .5, x1 - .5, bottom - .5],
+        "label_bbox": [float(marker[key]) for key in ("x0", "top", "x1", "bottom")],
+        "coordinate_space": page.coordinate_space,
+        "extraction_method": "t2203-on428mj-line23-destination-page46-v1",
+        "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+        "evidence": {"form_section": "ON428MJ Part 4", "printed_line": "23",
+            "localized_heading": heading, "cell_rule_y": bottom,
+            "cell_x": [x0, x1], "decimal_divider_x": divider}}]
 
 
 def _extract_t2203_on428_page47_pdfplumber(

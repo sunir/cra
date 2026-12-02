@@ -6011,9 +6011,12 @@ def extract_t2203_mb428amj_family_benefit_rules(
 
 def extract_t2203_on428_line23_destination_candidate(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Map ON428MJ Part 4 line 23, the Ontario dividend worksheet destination."""
-    return _extract_t2203_on428_line23_destination_pdfplumber(pdf_bytes, edition_id, language)
+    return _extract_t2203_on428_line23_destination_pdfplumber(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 
 def extract_t2203_on428_page47_candidates(

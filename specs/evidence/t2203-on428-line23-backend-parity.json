@@ -1,0 +1,22 @@
+{
+  "experiment": "T2203 ON428MJ line 23 destination intrinsic geometry backend parity",
+  "project": "P6",
+  "hypothesis": "The Ontario dividend-credit destination field can use PageGeometry and PDFium while preserving pdfplumber's field identity and cell geometry.",
+  "inputs": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "result": {
+    "languages_checked": 2,
+    "records_per_language": 1,
+    "identity_and_metadata_equal": true,
+    "cell_bbox_max_delta_points": 0.0,
+    "label_bbox_max_delta_points": 1.7009912109374454,
+    "tests": [
+      "uv run pytest -q tests/test_pdf_backend_facade.py -k on428_line23_destination",
+      "uv run pytest -q tests/test_t1_t2203_printed_inventory.py -k on428mj_dividend_page54_cells_rules_and_fill_readback"
+    ],
+    "test_result": "1 parity test passed; 2 bilingual fill/readback cases passed"
+  },
+  "limitations": "This experiment covers one destination field. Forty-four direct pdfplumber.open calls remain in the specialized extractor module, and complete license compliance is not yet established."
+}
