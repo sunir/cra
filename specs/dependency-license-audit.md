@@ -625,3 +625,10 @@ XFA visual check and failed 2/2 because both before/after crops were blank and
 identical in the installed build. PyMuPDF is retained for that XFA appearance
 check until an XFA-capable replacement is verified. Final selected-path tests
 passed 4/4. See [PDFium/XFA visual trade-off evidence](evidence/test-generic-runtime-pdfium-xfa-visual-tradeoff.json).
+
+PDF.js was also attempted for this remaining XFA visual assertion. Both test
+cases failed before rendering because Playwright's Chromium cannot start on
+this host without `libatk-1.0.so.0`; this is an environment failure, not a
+rendering result. The existing PyMuPDF visual check remains in place pending a
+host with Chromium's required shared libraries. See [PDF.js XFA environment
+evidence](evidence/test-generic-runtime-pdfjs-xfa-visual-environment.json).
