@@ -1,0 +1,23 @@
+{
+  "category": "P6",
+  "experiment": "Migrate the T2203 NL428MJ continuation page to injected intrinsic page geometry",
+  "fixtures": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "results": {
+    "english_fields": 21,
+    "french_fields": 21,
+    "field_ids_descriptions_value_types_and_cell_bboxes_match": true,
+    "maximum_cell_bbox_drift_points": 0.0,
+    "maximum_label_bbox_drift_points": 1.8631,
+    "backend_parity_test": "1 bilingual test passed",
+    "localized_rule_source_test": "2 bilingual cases passed",
+    "full_catalog_ingestion_test": "failed in both languages at an unrelated page-5 label_bbox comparison for field 59200; drift 0.1679 points"
+  },
+  "tradeoffs_and_limits": [
+    "PDFium label bounds differ by up to 1.8631 points because of backend font metrics; writable cells are identical.",
+    "The full catalog test reached an existing static-discovery label-box assertion on page 5 before completing. The mismatch is outside this page-15 extractor and is not verified to pass against the unmodified checkout.",
+    "36 direct pdfplumber.open calls remain in the static layout module; the full license migration is incomplete."
+  ]
+}

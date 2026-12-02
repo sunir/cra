@@ -3371,6 +3371,7 @@ def extract_t2203_part2_candidates(
 
 def _extract_t2203_nl428_second_page_pdfplumber(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Extract evidenced writable cells on the second NL428MJ page (lines 28–49)."""
     if language not in {"en", "fr"}:
@@ -3396,96 +3397,92 @@ def _extract_t2203_nl428_second_page_pdfplumber(
         "48": "Line 46 plus line 47" if language == "en" else "Ligne 46 plus ligne 47",
         "49": 'Line 45 minus line 48 (if negative, enter "0")' if language == "en" else 'Ligne 45 moins ligne 48 (si négatif, inscrivez « 0 »)',
     }
-    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
-        if len(document.pages) <= 14:
-            raise ValueError("T2203 NL428MJ second page is missing")
-        page = document.pages[14]
-        text = " ".join((page.extract_text() or "").split())
-        protected = "Protected B" if language == "en" else "Protégé B"
-        if "NL428MJ" not in text or protected not in text:
-            raise ValueError("T2203 NL428MJ continuation page heading is missing")
-        if not all(label.casefold() in text.casefold() for label in labels.values()):
-            raise ValueError("T2203 NL428MJ continuation row text does not match the selected language")
-        # Printed 61750/61820 codes obscure the apparent lines 39/46 value
-        # cells. Keep those rows out of the writable set pending review.
-        specs = [
-            ("28", 0, "decimal", 488.75, 570.51, 552.0, 39.0, 51.0, 576.0, 41.96),
-            ("29", 0, "decimal", 215.8, 297.5, 279.0, 96.0, 108.0, 468.0, 98.96),
-            ("29", 1, "decimal", 380.8, 462.5, 444.0, 84.0, 108.0, 468.0, 98.96),
-            ("30", 0, "decimal", 392.8, 462.5, 444.0, 108.0, 120.0, 468.0, 110.96),
-            ("31", 0, "decimal", 392.8, 462.5, 444.0, 120.0, 132.0, 468.0, 122.96),
-            ("33", 0, "percentage", 284.7, 344.3, None, 144.0, 156.0, 360.0, 146.96),
-            ("34", 0, "percentage", 284.7, 344.3, None, 156.0, 168.0, 468.0, 158.96),
-            ("34", 1, "percentage", 392.8, 452.3, None, 156.0, 168.0, 468.0, 158.96),
-            ("35", 0, "decimal", 500.8, 570.51, 552.0, 168.0, 180.0, 576.0, 170.96),
-            ("36", 0, "decimal", 500.8, 570.51, 552.0, 180.0, 192.0, 576.0, 182.96),
-            ("37", 0, "decimal", 500.8, 570.51, 552.0, 192.0, 204.0, 576.0, 194.96),
-            ("38", 0, "decimal", 500.8, 570.51, 552.0, 204.0, 216.0, 576.0, 206.96),
-            ("40", 0, "decimal", 500.8, 570.51, 552.0, 231.0, 243.0, 576.0, 233.96),
-            ("41", 0, "decimal", 500.8, 570.51, 552.0, 243.0, 255.0, 576.0, 245.96),
-            ("42", 0, "decimal", 500.8, 570.51, 552.0, 264.0, 276.0, 576.0, 266.96),
-            ("43", 0, "decimal", 500.8, 570.51, 552.0, 276.0, 288.0, 576.0, 278.96),
-            ("44", 0, "decimal", 500.8, 570.51, 552.0, 297.0, 309.0, 576.0, 299.96),
-            ("45", 0, "decimal", 500.8, 570.51, 552.0, 309.0, 321.0, 576.0, 311.96),
-            ("47", 0, "decimal", 392.8, 462.5, 444.0, 342.0, 366.0, 468.0, 356.96),
-            ("48", 0, "decimal", 500.8, 570.51, 552.0, 366.0, 378.0, 576.0, 368.96),
-            ("49", 0, "decimal", 500.8, 570.51, 552.0, 378.0, 390.0, 576.0, 380.96),
-        ]
-        default_shift = 12.0 if language == "fr" else 0.0
-        shift_by_line = ({"28": 0.0, "29": 0.0, "36": 24.0, "37": 24.0, "38": 24.0, "40": 36.0,
-                          "41": 36.0, "42": 36.0, "43": 36.0, "44": 36.0,
-                          "45": 36.0, "47": 36.0, "48": 36.0, "49": 36.0}
-                         if language == "fr" else {})
-        words = page.extract_words(x_tolerance=1.5, y_tolerance=3)
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        for edge in page.edges:
-            x0, x1 = float(edge["x0"]), float(edge["x1"])
-            y0, y1 = float(edge["top"]), float(edge["bottom"])
-            if abs(y0-y1) < 0.1:
-                horizontal.append((y0, *sorted((x0, x1))))
-            elif abs(x0-x1) < 0.1:
-                vertical.append((x0, *sorted((y0, y1))))
-        candidates = []
-        for line_id, occurrence, value_type, x0, x1, divider, base_top, base_bottom, marker_x, marker_y in specs:
-            shift = shift_by_line.get(line_id, default_shift)
-            top, bottom, marker_y = base_top+shift, base_bottom+shift, marker_y+shift
-            markers = [w for w in words if w["text"] == line_id and abs(w["x0"]-marker_x) < 0.8
-                       and abs(w["top"]-marker_y) < 0.8]
-            if len(markers) != 1:
-                raise ValueError(f"T2203 NL428MJ continuation line {line_id} marker is not unique")
-            marker = markers[0]
-            segments = sorted((left, right) for y, left, right in horizontal
-                              if abs(y-bottom) < 0.2 and right >= x0-0.7 and left <= x1+0.7)
-            covered = x0
-            for left, right in segments:
-                if left > covered+0.8:
-                    break
-                covered = max(covered, right)
-            if covered < x1-0.7:
-                raise ValueError(f"T2203 NL428MJ continuation line {line_id} cell boundary is missing")
-            if divider is not None and not any(
-                abs(x-divider) < 0.2 and y0-0.2 <= top and y1+0.2 >= bottom
-                for x, y0, y1 in vertical
-            ):
-                raise ValueError(f"T2203 NL428MJ continuation line {line_id} decimal divider is missing")
-            field_id = f"T2203:{edition_id}:nl428mj-page15:line:{line_id}:{occurrence}:{value_type}"
-            candidates.append({
-                "field_id": field_id, "identifier_kind": "line", "printed_identifier": line_id,
-                "occurrence": occurrence, "value_type": value_type,
-                "description": f"NL428MJ line {line_id}: {labels[line_id]}.",
-                "page_index": 14, "bbox": [x0+0.5, top+0.5, x1-0.5, bottom-0.5],
-                "label_bbox": [float(marker["x0"]), float(marker["top"]), float(marker["x1"]), float(marker["bottom"])],
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": "t2203-nl428mj-page15-v1",
-                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                "evidence": {"localized_line_marker": line_id, "localized_row_description": labels[line_id],
-                             "cell_rule_y": bottom, "cell_x": [x0, x1],
-                             "decimal_divider_x": divider},
-            })
-        if len(candidates) != 21:
-            raise ValueError("T2203 NL428MJ continuation page must yield 21 reviewed cells")
-        return candidates
+    pages = read_pdf_geometry(pdf_bytes, backend=backend, page_indices=(14,))
+    if not pages:
+        raise ValueError("T2203 NL428MJ second page is missing")
+    page = pages[0]
+    text = " ".join(page.text.split())
+    protected = "Protected B" if language == "en" else "Protégé B"
+    if "NL428MJ" not in text or protected not in text:
+        raise ValueError("T2203 NL428MJ continuation page heading is missing")
+    if not all(label.casefold() in text.casefold() for label in labels.values()):
+        raise ValueError("T2203 NL428MJ continuation row text does not match the selected language")
+    # Printed 61750/61820 codes obscure the apparent lines 39/46 value
+    # cells. Keep those rows out of the writable set pending review.
+    specs = [
+        ("28", 0, "decimal", 488.75, 570.51, 552.0, 39.0, 51.0, 576.0, 41.96),
+        ("29", 0, "decimal", 215.8, 297.5, 279.0, 96.0, 108.0, 468.0, 98.96),
+        ("29", 1, "decimal", 380.8, 462.5, 444.0, 84.0, 108.0, 468.0, 98.96),
+        ("30", 0, "decimal", 392.8, 462.5, 444.0, 108.0, 120.0, 468.0, 110.96),
+        ("31", 0, "decimal", 392.8, 462.5, 444.0, 120.0, 132.0, 468.0, 122.96),
+        ("33", 0, "percentage", 284.7, 344.3, None, 144.0, 156.0, 360.0, 146.96),
+        ("34", 0, "percentage", 284.7, 344.3, None, 156.0, 168.0, 468.0, 158.96),
+        ("34", 1, "percentage", 392.8, 452.3, None, 156.0, 168.0, 468.0, 158.96),
+        ("35", 0, "decimal", 500.8, 570.51, 552.0, 168.0, 180.0, 576.0, 170.96),
+        ("36", 0, "decimal", 500.8, 570.51, 552.0, 180.0, 192.0, 576.0, 182.96),
+        ("37", 0, "decimal", 500.8, 570.51, 552.0, 192.0, 204.0, 576.0, 194.96),
+        ("38", 0, "decimal", 500.8, 570.51, 552.0, 204.0, 216.0, 576.0, 206.96),
+        ("40", 0, "decimal", 500.8, 570.51, 552.0, 231.0, 243.0, 576.0, 233.96),
+        ("41", 0, "decimal", 500.8, 570.51, 552.0, 243.0, 255.0, 576.0, 245.96),
+        ("42", 0, "decimal", 500.8, 570.51, 552.0, 264.0, 276.0, 576.0, 266.96),
+        ("43", 0, "decimal", 500.8, 570.51, 552.0, 276.0, 288.0, 576.0, 278.96),
+        ("44", 0, "decimal", 500.8, 570.51, 552.0, 297.0, 309.0, 576.0, 299.96),
+        ("45", 0, "decimal", 500.8, 570.51, 552.0, 309.0, 321.0, 576.0, 311.96),
+        ("47", 0, "decimal", 392.8, 462.5, 444.0, 342.0, 366.0, 468.0, 356.96),
+        ("48", 0, "decimal", 500.8, 570.51, 552.0, 366.0, 378.0, 576.0, 368.96),
+        ("49", 0, "decimal", 500.8, 570.51, 552.0, 378.0, 390.0, 576.0, 380.96),
+    ]
+    default_shift = 12.0 if language == "fr" else 0.0
+    shift_by_line = ({"28": 0.0, "29": 0.0, "36": 24.0, "37": 24.0, "38": 24.0, "40": 36.0,
+                      "41": 36.0, "42": 36.0, "43": 36.0, "44": 36.0,
+                      "45": 36.0, "47": 36.0, "48": 36.0, "49": 36.0}
+                     if language == "fr" else {})
+    words = [
+        {"text": word.text or "", "x0": word.bbox.left, "top": word.bbox.top,
+         "x1": word.bbox.right, "bottom": word.bbox.bottom}
+        for row in page.word_rows(y_tolerance=3.0) for word in row
+    ]
+    horizontal, vertical = page.axis_aligned_segments()
+    candidates = []
+    for line_id, occurrence, value_type, x0, x1, divider, base_top, base_bottom, marker_x, marker_y in specs:
+        shift = shift_by_line.get(line_id, default_shift)
+        top, bottom, marker_y = base_top+shift, base_bottom+shift, marker_y+shift
+        markers = [w for w in words if w["text"] == line_id and abs(w["x0"]-marker_x) < 0.8
+                   and abs(w["top"]-marker_y) < 0.8]
+        if len(markers) != 1:
+            raise ValueError(f"T2203 NL428MJ continuation line {line_id} marker is not unique")
+        marker = markers[0]
+        segments = sorted((left, right) for y, left, right in horizontal
+                          if abs(y-bottom) < 0.2 and right >= x0-0.7 and left <= x1+0.7)
+        covered = x0
+        for left, right in segments:
+            if left > covered+0.8:
+                break
+            covered = max(covered, right)
+        if covered < x1-0.7:
+            raise ValueError(f"T2203 NL428MJ continuation line {line_id} cell boundary is missing")
+        if divider is not None and not any(
+            abs(x-divider) < 0.2 and y0-0.2 <= top and y1+0.2 >= bottom
+            for x, y0, y1 in vertical
+        ):
+            raise ValueError(f"T2203 NL428MJ continuation line {line_id} decimal divider is missing")
+        field_id = f"T2203:{edition_id}:nl428mj-page15:line:{line_id}:{occurrence}:{value_type}"
+        candidates.append({
+            "field_id": field_id, "identifier_kind": "line", "printed_identifier": line_id,
+            "occurrence": occurrence, "value_type": value_type,
+            "description": f"NL428MJ line {line_id}: {labels[line_id]}.",
+            "page_index": 14, "bbox": [x0+0.5, top+0.5, x1-0.5, bottom-0.5],
+            "label_bbox": [float(marker["x0"]), float(marker["top"]), float(marker["x1"]), float(marker["bottom"])],
+            "coordinate_space": page.coordinate_space,
+            "extraction_method": "t2203-nl428mj-page15-v1",
+            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+            "evidence": {"localized_line_marker": line_id, "localized_row_description": labels[line_id],
+                         "cell_rule_y": bottom, "cell_x": [x0, x1],
+                         "decimal_divider_x": divider},
+        })
+    if len(candidates) != 21:
+        raise ValueError("T2203 NL428MJ continuation page must yield 21 reviewed cells")
+    return candidates
 
 
 
