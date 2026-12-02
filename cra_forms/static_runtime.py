@@ -7,14 +7,24 @@ import json
 import os
 import re
 import statistics
+import subprocess
 from decimal import Decimal, InvalidOperation
+from html.parser import HTMLParser
+from io import BytesIO
 from pathlib import Path
 import sqlite3
 import tempfile
 from typing import Any, Mapping, Sequence
 
-import pymupdf
+import pdfplumber
+import pypdfium2 as pdfium
+from pypdf import PdfReader, PdfWriter
+from reportlab.lib.utils import ImageReader, simpleSplit
+from reportlab.pdfbase.pdfmetrics import stringWidth
+from reportlab.pdfgen import canvas
 from .pdf_safety import ensure_unsigned_pdf
+from .generic_intake import _PDFIUM_LOCK, _tesseract_page_text
+from .pdf_geometry import PageGeometry, PdfGeometryBackend, Rect, read_pdf_geometry
 
 
 def _static_mapping_sha256(database_path: str | Path, source_sha256: str) -> str:
@@ -124,13 +134,14 @@ def resolve_static_identity(
     edition_id: str | None = None,
     language: str | None = None,
     artifact_sha256: str | None = None,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> tuple[str, str, str, str]:
     """Resolve a mapped static PDF using its catalogued text fingerprint, without an LLM."""
     source = Path(pdf_path)
     digest = hashlib.sha256(source.read_bytes()).hexdigest()
-    with pymupdf.open(source) as document:
-        page_count = len(document)
-        input_text = [_fingerprint_text(page.get_text()) for page in document]
+    pages = read_pdf_geometry(source.read_bytes(), backend=backend)
+    page_count = len(pages)
+    input_text = [_fingerprint_text(page.text) for page in pages]
 
     clauses = ["a.resource_kind='standard_print_pdf_candidate'",
                "EXISTS (SELECT 1 FROM static_field_candidates s WHERE s.sha256=a.sha256)"]
@@ -217,7 +228,10 @@ def _field_anchor_text(field: Mapping[str, Any]) -> str:
     raise ValueError(f"static field has no printed identifier or localized text anchor: {field['field_id']}")
 
 
-def _read_field_value(page: pymupdf.Page, field: dict[str, Any]) -> dict[str, Any]:
+def _read_field_value_geometry(
+    page: PageGeometry, field: dict[str, Any], *, verify_label: bool = True,
+) -> dict[str, Any]:
+    """Read an embedded-text field using backend-neutral positioned geometry."""
     geometry_evidence = {
         "page_index": field["page_index"],
         "bbox": [field["x0"], field["y0"], field["x1"], field["y1"]],
@@ -229,36 +243,34 @@ def _read_field_value(page: pymupdf.Page, field: dict[str, Any]) -> dict[str, An
             [field["x0"], field["y0"], field["decimal_divider_x"], field["y1"]],
             [field["decimal_divider_x"], field["y0"], field["x1"], field["y1"]],
         ]
-    label_rect = pymupdf.Rect(field["label_x0"], field["label_y0"], field["label_x1"], field["label_y1"])
-    label_text = " ".join(page.get_textbox(label_rect).split())
     anchor_text = _field_anchor_text(field)
-    if anchor_text not in label_text:
+    label_text = " ".join(page.text_in_rect(Rect(
+        field["label_x0"], field["label_y0"], field["label_x1"], field["label_y1"],
+    )).split())
+    if verify_label and anchor_text not in label_text:
         return {
             "field_id": field["field_id"], "identifier_kind": field["identifier_kind"],
-            "printed_identifier": field["printed_identifier"], "value_type": field["value_type"],
-            "value": None, "raw_value": None, "value_status": "unresolved",
-            "description": field["description"],
-            "evidence": [geometry_evidence],
+            "printed_identifier": field["printed_identifier"], "occurrence": field["occurrence"],
+            "value_type": field["value_type"], "value": None, "raw_value": None,
+            "value_status": "unresolved", "description": field["description"],
+            "method": "static_pdf_text", "evidence": [geometry_evidence],
         }
-    rect = pymupdf.Rect(field["x0"], field["y0"], field["x1"], field["y1"])
+    bbox = (field["x0"], field["y0"], field["x1"], field["y1"])
     divider = field.get("decimal_divider_x")
     if divider is not None and field["value_type"] == "decimal":
-        whole_rect = pymupdf.Rect(rect.x0, rect.y0, divider, rect.y1)
-        fraction_rect = pymupdf.Rect(divider, rect.y0, rect.x1, rect.y1)
-        whole = " ".join(page.get_textbox(whole_rect).split()).replace(",", "")
-        fraction = " ".join(page.get_textbox(fraction_rect).split()).replace(",", "")
+        whole = " ".join(page.text_in_rect(Rect(bbox[0], bbox[1], divider, bbox[3])).split())
+        fraction = " ".join(page.text_in_rect(Rect(divider, bbox[1], bbox[2], bbox[3])).split())
         raw_value = f"{whole}.{fraction}" if whole or fraction else ""
     else:
-        raw_value = " ".join(page.get_textbox(rect).split())
+        raw_value = " ".join(page.text_in_rect(Rect(*bbox)).split())
     if not raw_value:
         value, value_status = None, "blank"
     elif field["value_type"] in {"decimal", "percentage", "integer"}:
         normalized = raw_value.replace(",", "").replace("$", "").replace(" ", "")
         try:
             amount = Decimal(normalized)
-            if not amount.is_finite():
-                raise InvalidOperation
-            if field["value_type"] == "integer" and amount != amount.to_integral_value():
+            if (not amount.is_finite()
+                    or (field["value_type"] == "integer" and amount != amount.to_integral_value())):
                 raise InvalidOperation
             value, value_status = format(amount, "f"), "present"
         except InvalidOperation:
@@ -270,108 +282,8 @@ def _read_field_value(page: pymupdf.Page, field: dict[str, Any]) -> dict[str, An
         "printed_identifier": field["printed_identifier"], "occurrence": field["occurrence"],
         "value_type": field["value_type"], "value": value, "raw_value": raw_value or None,
         "value_status": value_status, "description": field["description"],
-        "method": "static_pdf_text",
-        "evidence": [geometry_evidence],
+        "method": "static_pdf_text", "evidence": [geometry_evidence],
     }
-
-
-def _verify_static_text_alignment(
-    document: pymupdf.Document,
-    fields: Sequence[dict[str, Any]],
-    textpages: Mapping[int, pymupdf.TextPage] | None = None,
-    page_refs: Mapping[int, pymupdf.Page] | None = None,
-    page_transforms: Mapping[int, Mapping[str, Any]] | None = None,
-) -> None:
-    """Require one catalogued printed-label anchor on every mapped page."""
-    anchors: dict[int, dict[str, Any]] = {}
-    for field in fields:
-        anchors.setdefault(field["page_index"], field)
-    matched_pages = 0
-    for page_index, field in anchors.items():
-        page = page_refs[page_index] if page_refs is not None else document[page_index]
-        if _page_has_static_anchor(
-            page, field, textpages[page_index] if textpages is not None else None,
-            page_transforms[page_index] if page_transforms is not None else None,
-        ):
-            matched_pages += 1
-    if not anchors or matched_pages != len(anchors):
-        raise ValueError(
-            "static PDF text does not align with the selected form edition "
-            f"({matched_pages}/{len(anchors)} mapped-page anchors matched)"
-        )
-
-
-def _page_has_static_anchor(
-    page: pymupdf.Page, field: Mapping[str, Any],
-    textpage: pymupdf.TextPage | None,
-    transform: Mapping[str, Any] | None,
-) -> bool:
-    label = pymupdf.Rect(
-        field["label_x0"], field["label_y0"],
-        field["label_x1"], field["label_y1"],
-    )
-    if transform is not None:
-        label = _transform_rect(label, transform)
-    label_text = " ".join(
-        page.get_textbox(label, textpage=textpage).split()
-        if textpage is not None else page.get_textbox(label).split()
-    )
-    return _field_anchor_text(field) in label_text
-
-
-def _estimate_ocr_content_translation(
-    page: pymupdf.Page, fields: Sequence[dict[str, Any]], textpage: pymupdf.TextPage,
-) -> dict[str, Any] | None:
-    """Estimate a small within-image shift from repeated, tightly located numeric anchors."""
-    offsets: list[tuple[float, float]] = []
-    seen: set[tuple[str, tuple[float, ...]]] = set()
-    for field in fields:
-        identifier = field.get("printed_identifier")
-        if not isinstance(identifier, str) or not identifier.isdigit() or len(identifier) < 4:
-            continue
-        evidence = field.get("evidence", {})
-        bbox = next((evidence[key] for key in (
-            "printed_identifier_bbox", "row_code_bbox", "label_bbox",
-        ) if isinstance(evidence.get(key), (list, tuple)) and len(evidence[key]) == 4), None)
-        if bbox is None:
-            continue
-        expected = pymupdf.Rect(*bbox)
-        if expected.width > 40 or expected.height > 16:
-            continue
-        key = identifier, tuple(round(float(value), 2) for value in expected)
-        if key in seen:
-            continue
-        seen.add(key)
-        hits = page.search_for(identifier, textpage=textpage)
-        nearby = [hit for hit in hits
-                  if abs((hit.x0 + hit.x1 - expected.x0 - expected.x1) / 2) <= 40
-                  and abs((hit.y0 + hit.y1 - expected.y0 - expected.y1) / 2) <= 40]
-        if not nearby:
-            continue
-        hit = min(nearby, key=lambda rect: (
-            (rect.x0 + rect.x1 - expected.x0 - expected.x1) ** 2
-            + (rect.y0 + rect.y1 - expected.y0 - expected.y1) ** 2
-        ))
-        offsets.append((
-            (hit.x0 + hit.x1 - expected.x0 - expected.x1) / 2,
-            (hit.y0 + hit.y1 - expected.y0 - expected.y1) / 2,
-        ))
-    if len(offsets) < 3:
-        return None
-    median_x = statistics.median(value[0] for value in offsets)
-    median_y = statistics.median(value[1] for value in offsets)
-    if statistics.median(abs(value[0] - median_x) for value in offsets) > 2.0 \
-            or statistics.median(abs(value[1] - median_y) for value in offsets) > 2.0:
-        return None
-    if abs(median_x) > 24 or abs(median_y) > 24:
-        return None
-    if abs(median_x) <= 2.5 and abs(median_y) <= 2.5:
-        return _identity_page_transform()
-    return {"scale_x": 1.0, "scale_y": 1.0,
-            "offset_x": median_x, "offset_y": median_y,
-            "matrix": [1.0, 0.0, median_x, 0.0, 1.0, median_y],
-            "content_translation": {"x": median_x, "y": median_y},
-            "method": "ocr_anchor_content_translation"}
 
 
 def _translate_static_field(field: dict[str, Any], transform: Mapping[str, Any]) -> dict[str, Any]:
@@ -411,12 +323,14 @@ def read_static_form(
     field_ids: Sequence[str] | None = None,
     ocr: bool = False,
     artifact_sha256: str | None = None,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> dict[str, Any]:
     """Read mapped values from a standard-print PDF, optionally OCRing mapped pages."""
     inferred_identity = any(value is None for value in (form_id, edition_id, language))
     if inferred_identity or artifact_sha256 is not None:
         family, form_id, edition_id, language = resolve_static_identity(
             pdf_path, database_path, form_id, edition_id, language, artifact_sha256,
+            backend=backend,
         )
         identity_method = "catalogued_content_fingerprint"
     else:
@@ -432,22 +346,51 @@ def read_static_form(
         raise ValueError("artifact SHA-256 hint does not match the selected static form edition and language")
     source = Path(pdf_path)
     digest = hashlib.sha256(source.read_bytes()).hexdigest()
-    with pymupdf.open(source) as document:
-        if len(document) != artifact["page_count"]:
+    if not ocr:
+        pages = read_pdf_geometry(source.read_bytes(), backend=backend)
+        if len(pages) != artifact["page_count"]:
             raise ValueError("PDF page count does not match the selected static form edition")
         _, alignment_fields = _static_fields(database_path, form_id, edition_id, language)
-        selected_pages = {field["page_index"] for field in fields}
-        page_refs = {page_index: document[page_index] for page_index in selected_pages}
-        alignment_fields = [field for field in alignment_fields if field["page_index"] in selected_pages]
-        textpages: dict[int, pymupdf.TextPage] = {}
-        page_transforms: dict[int, dict[str, Any]] = {}
-        ocr_transforms: dict[int, dict[str, Any]] = {}
-        ocr_documents: list[pymupdf.Document] = []
-        if ocr:
+        selected_pages = {int(field["page_index"]) for field in fields}
+        if digest != artifact["sha256"]:
+            matched_pages = 0
+            for page_index in selected_pages:
+                page_fields = [field for field in alignment_fields
+                               if int(field["page_index"]) == page_index]
+                if not page_fields:
+                    continue
+                anchor = page_fields[0]
+                label = " ".join(pages[page_index].text_in_rect(Rect(
+                    anchor["label_x0"], anchor["label_y0"],
+                    anchor["label_x1"], anchor["label_y1"],
+                )).split())
+                if _field_anchor_text(anchor) not in label:
+                    continue
+                matched_pages += 1
+            if not selected_pages or matched_pages != len(selected_pages):
+                raise ValueError(
+                    "static PDF text does not align with the selected form edition "
+                    f"({matched_pages}/{len(selected_pages)} mapped-page anchors matched)"
+                )
+        values = []
+        for field in fields:
+            if int(field["page_index"]) >= len(pages):
+                raise ValueError(f"static field {field['field_id']} points outside the PDF")
+            values.append(_read_field_value_geometry(pages[int(field["page_index"])], field))
+    else:
+        with pdfium.PdfDocument(source.read_bytes()) as document:
+            if len(document) != artifact["page_count"]:
+                raise ValueError("PDF page count does not match the selected static form edition")
+            _, alignment_fields = _static_fields(database_path, form_id, edition_id, language)
+            selected_pages = {field["page_index"] for field in fields}
+            page_refs = {page_index: document[page_index] for page_index in selected_pages}
+            alignment_fields = [field for field in alignment_fields if field["page_index"] in selected_pages]
+            ocr_spans: dict[int, list[dict[str, Any]]] = {}
+            page_transforms: dict[int, dict[str, Any]] = {}
+            ocr_transforms: dict[int, dict[str, Any]] = {}
+            ocr_documents: list[Any] = []
+            pdfium_pages: dict[int, Any] = {}
             ocr_language = "eng" if language == "en" else "fra"
-            tessdata = os.environ.get("TESSDATA_PREFIX")
-            if tessdata and (Path(tessdata) / "tessdata").is_dir():
-                tessdata = str(Path(tessdata) / "tessdata")
             page_sizes = _static_page_sizes(database_path, artifact["sha256"], sorted(selected_pages))
             for page_index in sorted(selected_pages):
                 try:
@@ -460,26 +403,32 @@ def read_static_form(
                     )
                     ocr_documents.append(ocr_document)
                     page_refs[page_index] = ocr_page
-                    textpages[page_index] = ocr_page.get_textpage_ocr(
-                        language=ocr_language, dpi=300, full=True, tessdata=tessdata,
+                    pdfium_pages[page_index] = ocr_page
+                    _, ocr_spans[page_index] = _tesseract_page_text(
+                        ocr_page, dpi=300, language=ocr_language,
                     )
                 except Exception as exc:
                     raise ValueError(f"OCR could not process mapped page {page_index}: {exc}") from exc
-        if ocr:
             for page_index in selected_pages:
                 ocr_transforms[page_index] = _identity_page_transform()
                 if digest == artifact["sha256"]:
                     continue
                 page_fields = [field for field in alignment_fields
                                if field["page_index"] == page_index]
-                page = page_refs[page_index]
-                textpage = textpages[page_index]
-                identity_anchor_matches = _page_has_static_anchor(
-                    page, page_fields[0], textpage, ocr_transforms[page_index],
+                spans = ocr_spans[page_index]
+                identity_anchor_matches = _static_anchor_matches_ocr(
+                    page_fields[0], spans, pdfium_pages[page_index], ocr_language,
+                    ocr_transforms[page_index],
                 )
-                registered = _estimate_ocr_content_translation(page, page_fields, textpage)
+                registered = _estimate_ocr_content_translation_spans(page_fields, spans)
+                if registered is None:
+                    registered = _estimate_single_anchor_translation(
+                        page_fields[0], pdfium_pages[page_index], ocr_language,
+                    )
                 has_translation = registered is not None and "content_translation" in registered
-                if has_translation and _page_has_static_anchor(page, page_fields[0], textpage, registered):
+                if has_translation and _static_anchor_matches_ocr(
+                    page_fields[0], spans, pdfium_pages[page_index], ocr_language, registered,
+                ):
                     ocr_transforms[page_index] = registered
                     page_transforms[page_index] = _compose_page_transforms(
                         page_transforms[page_index], registered,
@@ -492,8 +441,8 @@ def read_static_form(
                     )
                 if identity_anchor_matches:
                     continue
-                if registered is None or not _page_has_static_anchor(
-                    page, page_fields[0], textpage, registered,
+                if registered is None or not _static_anchor_matches_ocr(
+                    page_fields[0], spans, pdfium_pages[page_index], ocr_language, registered,
                 ):
                     raise ValueError(
                         "static PDF text does not align with the selected form edition "
@@ -503,27 +452,23 @@ def read_static_form(
                 page_transforms[page_index] = _compose_page_transforms(
                     page_transforms[page_index], registered,
                 )
-        if digest != artifact["sha256"] and not ocr:
-            _verify_static_text_alignment(
-                document, alignment_fields,
-            )
-        values = []
-        for field in fields:
-            if field["page_index"] >= len(document):
-                raise ValueError(f"static field {field['field_id']} points outside the PDF")
-            page = page_refs[field["page_index"]] if ocr else document[field["page_index"]]
-            if ocr:
+            values = []
+            for field in fields:
+                if field["page_index"] >= len(document):
+                    raise ValueError(f"static field {field['field_id']} points outside the PDF")
+                page = page_refs[field["page_index"]]
                 transform = page_transforms[field["page_index"]]
                 ocr_field = _translate_static_field(field, ocr_transforms[field["page_index"]])
-                result = _read_field_value_from_textpage(
-                    page, ocr_field, textpages[field["page_index"]], language,
+                result = _read_field_value_from_ocr(
+                    ocr_field, ocr_spans[field["page_index"]],
+                    pdfium_pages[field["page_index"]], language,
                 )
                 evidence = result["evidence"][0]
                 input_bbox = _transform_rect(
-                    pymupdf.Rect(field["x0"], field["y0"], field["x1"], field["y1"]), transform,
+                    (field["x0"], field["y0"], field["x1"], field["y1"]), transform,
                 )
                 evidence["input_bbox"] = list(input_bbox)
-                evidence["input_coordinate_space"] = "pymupdf_page_top_left_points"
+                evidence["input_coordinate_space"] = "pdfium_page_top_left_points"
                 evidence["bbox"] = [field["x0"], field["y0"], field["x1"], field["y1"]]
                 evidence["coordinate_space"] = field["coordinate_space"]
                 if field.get("decimal_divider_x") is not None:
@@ -532,12 +477,13 @@ def read_static_form(
                         [field["x0"], field["y0"], field["decimal_divider_x"], field["y1"]],
                         [field["decimal_divider_x"], field["y0"], field["x1"], field["y1"]],
                     ]
-                evidence["page_transform"] = transform
+                evidence["page_transform"] = {
+                    key: value for key, value in transform.items()
+                    if key != "image_object_index"
+                }
                 values.append(result)
-            else:
-                values.append(_read_field_value(page, field))
-        for ocr_document in ocr_documents:
-            ocr_document.close()
+            for ocr_document in ocr_documents:
+                ocr_document.close()
     with sqlite3.connect(database_path) as db:
         db.row_factory = sqlite3.Row
         capabilities = {
@@ -608,109 +554,340 @@ def _static_page_sizes(
 
 
 def _static_page_transform(
-    page: pymupdf.Page, source_width: float, source_height: float,
+    page: Any, source_width: float, source_height: float,
 ) -> dict[str, Any]:
     """Map catalog page points through the dominant embedded page image."""
-    page_area = max(page.rect.width * page.rect.height, 1.0)
+    page_width, page_height = page.get_size()
+    page_area = max(page_width * page_height, 1.0)
     images = []
-    for image in page.get_image_info(xrefs=True):
-        rect = pymupdf.Rect(image["bbox"])
-        area_ratio = rect.width * rect.height / page_area
-        if area_ratio < 0.65:
-            continue
-        image_matrix = tuple(float(value) for value in image["transform"])
-        scale_x = (image_matrix[0] ** 2 + image_matrix[1] ** 2) ** 0.5 / source_width
-        scale_y = (image_matrix[2] ** 2 + image_matrix[3] ** 2) ** 0.5 / source_height
-        if scale_x <= 0 or scale_y <= 0:
-            continue
-        images.append((area_ratio, rect, scale_x, scale_y, image_matrix, int(image["xref"])))
+    with _PDFIUM_LOCK:
+        objects = list(page.get_objects())
+        for object_index, image in enumerate(objects):
+            if image.type != pdfium.raw.FPDF_PAGEOBJ_IMAGE:
+                continue
+            bounds = tuple(float(value) for value in image.get_bounds())
+            x0, y0, x1, y1 = bounds
+            rect = (x0, page_height - y1, x1, page_height - y0)
+            area_ratio = max(0.0, x1 - x0) * max(0.0, y1 - y0) / page_area
+            if area_ratio < 0.65:
+                continue
+            image_matrix = image.get_matrix()
+            a, b, c, d, e, f = (
+                float(image_matrix.a), float(image_matrix.b), float(image_matrix.c),
+                float(image_matrix.d), float(image_matrix.e), float(image_matrix.f),
+            )
+            scale_x = (a * a + b * b) ** 0.5 / source_width
+            scale_y = (c * c + d * d) ** 0.5 / source_height
+            if scale_x <= 0 or scale_y <= 0:
+                continue
+            # PDFium reports its image matrix in bottom-left coordinates. Convert
+            # to the catalog's top-left point space while retaining rotation.
+            matrix = [a / source_width, -c / source_height, c + e,
+                      -b / source_width, d / source_height,
+                      page_height - d - f]
+            images.append((area_ratio, rect, scale_x, scale_y, matrix, object_index))
     if not images:
         return _identity_page_transform()
     largest_area = max(item[0] for item in images)
     largest = [item for item in images if item[0] >= largest_area * 0.98]
     unique_rects = {tuple(round(value, 3) for value in item[1]) for item in largest}
     if len(unique_rects) != 1:
-        raise ValueError(f"static page {page.number} has ambiguous full-page raster placement")
-    _, rect, scale_x, scale_y, image_matrix, xref = largest[0]
-    a, b, c, d, e, f = image_matrix
-    matrix = [a / source_width, c / source_height, e,
-              b / source_width, d / source_height, f]
+        raise ValueError("static page has ambiguous full-page raster placement")
+    _, rect, scale_x, scale_y, matrix, object_index = largest[0]
     return {"scale_x": scale_x, "scale_y": scale_y,
-            "offset_x": rect.x0, "offset_y": rect.y0,
-            "matrix": matrix, "image_xref": xref,
+            "offset_x": matrix[2], "offset_y": matrix[5],
+            "matrix": matrix, "image_object_index": object_index,
             "method": "embedded_page_image_transform"}
 
 
 def _identity_page_transform() -> dict[str, Any]:
     return {"scale_x": 1.0, "scale_y": 1.0, "offset_x": 0.0, "offset_y": 0.0,
             "matrix": [1.0, 0.0, 0.0, 0.0, 1.0, 0.0],
-            "image_xref": None, "method": "identity_page_coordinates"}
+            "image_object_index": None, "method": "identity_page_coordinates"}
 
 
 def _canonical_ocr_page(
-    document: pymupdf.Document, source_page: pymupdf.Page,
+    document: Any, source_page: Any,
     source_width: float, source_height: float, transform: Mapping[str, Any],
-) -> tuple[pymupdf.Page, pymupdf.Document]:
-    """Build an OCR page from unrotated raster pixels in catalog coordinates."""
-    ocr_document = pymupdf.open()
-    page = ocr_document.new_page(width=source_width, height=source_height)
-    xref = transform.get("image_xref")
-    if xref:
-        image_bytes = document.extract_image(int(xref))["image"]
-        page.insert_image(page.rect, stream=image_bytes, keep_proportion=False)
-    else:
-        pixmap = source_page.get_pixmap(dpi=300, alpha=False)
-        page.insert_image(page.rect, pixmap=pixmap, keep_proportion=False)
-    return page, ocr_document
+) -> tuple[Any, Any]:
+    """Build a catalog-sized OCR page from a raw PDFium image or page render."""
+    from PIL import Image
+
+    image_index = transform.get("image_object_index")
+    with _PDFIUM_LOCK:
+        if image_index is not None:
+            image_object = list(source_page.get_objects())[int(image_index)]
+            image = image_object.get_bitmap(render=False).to_pil()
+        else:
+            image = source_page.render(scale=300 / 72).to_pil()
+        image = image.convert("RGB") if image.mode != "RGB" else image.copy()
+    image_stream = BytesIO()
+    image.save(image_stream, format="PNG")
+    image_stream.seek(0)
+    output = BytesIO()
+    output_canvas = canvas.Canvas(output, pagesize=(source_width, source_height))
+    output_canvas.drawImage(ImageReader(image_stream), 0, 0,
+                            width=source_width, height=source_height)
+    output_canvas.showPage()
+    output_canvas.save()
+    ocr_document = pdfium.PdfDocument(output.getvalue())
+    return ocr_document[0], ocr_document
 
 
-def _transform_rect(rect: pymupdf.Rect, transform: Mapping[str, Any]) -> pymupdf.Rect:
+def _transform_rect(rect: Sequence[float], transform: Mapping[str, Any]) -> tuple[float, float, float, float]:
     a, c, e, b, d, f = transform.get(
         "matrix", [transform["scale_x"], 0, transform["offset_x"],
                    0, transform["scale_y"], transform["offset_y"]],
     )
+    x0, y0, x1, y1 = (float(value) for value in rect)
     points = [
         (a * x + c * y + e, b * x + d * y + f)
-        for x, y in ((rect.x0, rect.y0), (rect.x0, rect.y1),
-                     (rect.x1, rect.y0), (rect.x1, rect.y1))
+        for x, y in ((x0, y0), (x0, y1), (x1, y0), (x1, y1))
     ]
-    return pymupdf.Rect(min(x for x, _ in points), min(y for _, y in points),
-                        max(x for x, _ in points), max(y for _, y in points))
+    return (min(x for x, _ in points), min(y for _, y in points),
+            max(x for x, _ in points), max(y for _, y in points))
 
 
-def _read_field_value_from_textpage(
-    page: pymupdf.Page, field: dict[str, Any], textpage: pymupdf.TextPage, language: str,
+def _ocr_spans_text(spans: Sequence[Mapping[str, Any]], bbox: Sequence[float]) -> str:
+    x0, y0, x1, y1 = (float(value) for value in bbox)
+    selected = []
+    for span in spans:
+        rect = span.get("bbox")
+        if not isinstance(rect, (list, tuple)) or len(rect) != 4:
+            continue
+        sx0, sy0, sx1, sy1 = (float(value) for value in rect)
+        if sx0 < x1 and sx1 > x0 and sy0 < y1 and sy1 > y0:
+            selected.append((sy0, sx0, str(span.get("text", ""))))
+    return " ".join(text for _, _, text in sorted(selected) if text).strip()
+
+
+def _tesseract_region_text_pdfium(
+    page: Any, bbox: Sequence[float], language: str, *, dpi: int = 600, psm: int = 7,
+    padding: float = 0.0,
+) -> str:
+    """OCR a positioned value crop using PDFium rendering and Tesseract."""
+    return " ".join(span["text"] for span in _tesseract_region_spans_pdfium(
+        page, bbox, language, dpi=dpi, psm=psm, padding=padding,
+    ))
+
+
+def _tesseract_region_spans_pdfium(
+    page: Any, bbox: Sequence[float], language: str, *, dpi: int = 600, psm: int = 7,
+    padding: float = 0.0,
+) -> list[dict[str, Any]]:
+    """Return positioned Tesseract words from a bounded PDFium-rendered crop."""
+    from io import BytesIO
+
+    x0, y0, x1, y1 = (float(value) for value in bbox)
+    page_width, page_height = page.get_size()
+    x0, y0 = max(0.0, x0 - padding), max(0.0, y0 - padding)
+    x1, y1 = min(float(page_width), x1 + padding), min(float(page_height), y1 + padding)
+    if x1 <= x0 or y1 <= y0:
+        return []
+    scale = dpi / 72.0
+    with _PDFIUM_LOCK:
+        image = page.render(scale=scale).to_pil()
+    crop = image.crop((round(x0 * scale), round(y0 * scale),
+                       round(x1 * scale), round(y1 * scale)))
+    encoded = BytesIO()
+    crop.save(encoded, format="PNG")
+    tess_language = {"en": "eng", "fr": "fra"}.get(language, language)
+    result = subprocess.run(
+        ["tesseract", "stdin", "stdout", "-l", tess_language,
+         "--psm", str(psm), "hocr"],
+        input=encoded.getvalue(), capture_output=True, timeout=120, check=False,
+    )
+    if result.returncode:
+        raise ValueError(result.stderr.decode("utf-8", "replace").strip() or "Tesseract failed")
+    factor = 72 / dpi
+
+    class WordParser(HTMLParser):
+        def __init__(self) -> None:
+            super().__init__()
+            self.current: tuple[float, float, float, float] | None = None
+            self.parts: list[str] = []
+            self.words: list[tuple[tuple[float, float, float, float], str]] = []
+
+        def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+            attributes = dict(attrs)
+            if tag == "span" and "ocrx_word" in (attributes.get("class") or "").split():
+                match = re.search(r"\bbbox\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)",
+                                  attributes.get("title") or "")
+                if match:
+                    self.current = tuple(float(value) for value in match.groups())
+                    self.parts = []
+
+        def handle_data(self, data: str) -> None:
+            if self.current is not None:
+                self.parts.append(data)
+
+        def handle_endtag(self, tag: str) -> None:
+            if tag == "span" and self.current is not None:
+                text = " ".join("".join(self.parts).split())
+                if text:
+                    self.words.append((self.current, text))
+                self.current = None
+                self.parts = []
+
+    parser = WordParser()
+    parser.feed(result.stdout.decode("utf-8", "replace"))
+    spans = []
+    for (left, top, right, bottom), text in parser.words:
+        spans.append({
+            "text": text,
+            "bbox": [x0 + left * factor, y0 + top * factor,
+                     x0 + right * factor, y0 + bottom * factor],
+            "extraction_method": "tesseract_ocr_crop",
+        })
+    return spans
+
+
+def _static_anchor_matches_ocr(
+    field: Mapping[str, Any], spans: Sequence[Mapping[str, Any]], page: Any,
+    language: str, transform: Mapping[str, Any] | None = None,
+) -> bool:
+    label = (field["label_x0"], field["label_y0"],
+             field["label_x1"], field["label_y1"])
+    if transform is not None:
+        label = _transform_rect(label, transform)
+    anchor = _field_anchor_text(field)
+    if anchor in _ocr_spans_text(spans, label):
+        return True
+    # Small printed box numbers can disappear in full-page recognition. Use a
+    # tightly bounded crop and a single-line OCR mode before rejecting identity.
+    anchor_language = "eng" if anchor.isdigit() else language
+    crop_spans = _tesseract_region_spans_pdfium(
+        page, tuple(label), anchor_language, dpi=600, psm=6, padding=14.0,
+    )
+    return anchor in _ocr_spans_text(crop_spans, label)
+
+
+def _estimate_single_anchor_translation(
+    field: Mapping[str, Any], page: Any, language: str,
+) -> dict[str, Any] | None:
+    """Register a shifted scan from one unique, source-pinned field anchor."""
+    label = (field["label_x0"], field["label_y0"], field["label_x1"], field["label_y1"])
+    anchor = _field_anchor_text(field)
+    anchor_language = "eng" if anchor.isdigit() else language
+    spans = _tesseract_region_spans_pdfium(
+        page, label, anchor_language, dpi=600, psm=6, padding=14.0,
+    )
+    expected_x = (label[0] + label[2]) / 2
+    expected_y = (label[1] + label[3]) / 2
+    hits = []
+    for span in spans:
+        if anchor not in span["text"]:
+            continue
+        x0, y0, x1, y1 = span["bbox"]
+        dx = (x0 + x1) / 2 - expected_x
+        dy = (y0 + y1) / 2 - expected_y
+        if abs(dx) <= 24 and abs(dy) <= 24:
+            hits.append((dx * dx + dy * dy, dx, dy))
+    if not hits:
+        return None
+    hits.sort()
+    if len(hits) > 1 and abs(hits[0][0] - hits[1][0]) < 0.25:
+        return None
+    _, dx, dy = hits[0]
+    if abs(dx) <= 2.5 and abs(dy) <= 2.5:
+        return _identity_page_transform()
+    return {"scale_x": 1.0, "scale_y": 1.0,
+            "offset_x": dx, "offset_y": dy,
+            "matrix": [1.0, 0.0, dx, 0.0, 1.0, dy],
+            "content_translation": {"x": dx, "y": dy},
+            "method": "single_source_pinned_ocr_anchor_translation"}
+
+
+def _estimate_ocr_content_translation_spans(
+    fields: Sequence[dict[str, Any]], spans: Sequence[Mapping[str, Any]],
+) -> dict[str, Any] | None:
+    """Estimate a small OCR shift from repeated numeric anchor word boxes."""
+    offsets: list[tuple[float, float]] = []
+    seen: set[tuple[str, tuple[float, ...]]] = set()
+    for field in fields:
+        identifier = field.get("printed_identifier")
+        if not isinstance(identifier, str) or not identifier.isdigit() or len(identifier) < 4:
+            continue
+        evidence = field.get("evidence", {})
+        bbox = next((evidence[key] for key in (
+            "printed_identifier_bbox", "row_code_bbox", "label_bbox",
+        ) if isinstance(evidence.get(key), (list, tuple)) and len(evidence[key]) == 4), None)
+        if bbox is None or bbox[2] - bbox[0] > 40 or bbox[3] - bbox[1] > 16:
+            continue
+        expected = tuple(float(value) for value in bbox)
+        key = identifier, tuple(round(value, 2) for value in expected)
+        if key in seen:
+            continue
+        seen.add(key)
+        hits = []
+        for span in spans:
+            text, rect = str(span.get("text", "")), span.get("bbox")
+            if identifier not in text or not isinstance(rect, (list, tuple)) or len(rect) != 4:
+                continue
+            sx0, sy0, sx1, sy1 = (float(value) for value in rect)
+            dx = (sx0 + sx1 - expected[0] - expected[2]) / 2
+            dy = (sy0 + sy1 - expected[1] - expected[3]) / 2
+            if abs(dx) <= 40 and abs(dy) <= 40:
+                hits.append((dx * dx + dy * dy, dx, dy))
+        if hits:
+            _, dx, dy = min(hits)
+            offsets.append((dx, dy))
+    if len(offsets) < 3:
+        return None
+    median_x = statistics.median(value[0] for value in offsets)
+    median_y = statistics.median(value[1] for value in offsets)
+    if (statistics.median(abs(value[0] - median_x) for value in offsets) > 2.0
+            or statistics.median(abs(value[1] - median_y) for value in offsets) > 2.0
+            or abs(median_x) > 24 or abs(median_y) > 24):
+        return None
+    if abs(median_x) <= 2.5 and abs(median_y) <= 2.5:
+        return _identity_page_transform()
+    return {"scale_x": 1.0, "scale_y": 1.0,
+            "offset_x": median_x, "offset_y": median_y,
+            "matrix": [1.0, 0.0, median_x, 0.0, 1.0, median_y],
+            "content_translation": {"x": median_x, "y": median_y},
+            "method": "ocr_anchor_content_translation"}
+
+
+def _read_field_value_from_ocr(
+    field: dict[str, Any], spans: Sequence[Mapping[str, Any]], page: Any, language: str,
 ) -> dict[str, Any]:
-    """OCR a mapped value crop after the whole page passes the edition anchor."""
-    rect = pymupdf.Rect(field["x0"], field["y0"], field["x1"], field["y1"])
+    """Read a mapped static value through positioned PDFium/Tesseract output."""
     divider = field.get("decimal_divider_x")
+    dpi = 600
     if divider is not None and field["value_type"] == "decimal":
-        whole_raw = " ".join(page.get_textbox(
-            pymupdf.Rect(rect.x0, rect.y0, divider, rect.y1), textpage=textpage,
-        ).split())
-        fraction_raw = " ".join(page.get_textbox(
-            pymupdf.Rect(divider, rect.y0, rect.x1, rect.y1), textpage=textpage,
-        ).split())
+        whole_raw = _tesseract_region_text_pdfium(
+            page, (field["x0"], field["y0"], divider, field["y1"]),
+            language, dpi=dpi, psm=7,
+        )
+        fraction_raw = _tesseract_region_text_pdfium(
+            page, (divider, field["y0"], field["x1"], field["y1"]),
+            language, dpi=dpi, psm=7,
+        )
         raw_value = f"{whole_raw}.{fraction_raw}" if whole_raw or fraction_raw else ""
-        normalized = f"{_normalize_ocr_numeric_part(whole_raw)}.{_normalize_ocr_numeric_part(fraction_raw)}"
+        normalized = (f"{_normalize_ocr_numeric_part(whole_raw)}."
+                      f"{_normalize_ocr_numeric_part(fraction_raw)}")
     else:
-        raw_value = _ocr_region_text(page, rect, language)
+        psm = 6 if field["value_type"] == "text" else 7
+        raw_value = _tesseract_region_text_pdfium(
+            page, (field["x0"], field["y0"], field["x1"], field["y1"]),
+            language, dpi=dpi, psm=psm,
+        )
         normalized = (raw_value if field["value_type"] == "text"
                       else _normalize_ocr_numeric_part(raw_value))
     if not raw_value:
         value, value_status = None, "blank"
     else:
         try:
-            # Tesseract can omit a small decimal point: "12.50" has appeared
-            # as "1250" on the T2203 scan. Preserve that raw string as
-            # unreadable instead of silently changing the percentage by 100x.
             if field["value_type"] == "percentage" and "." not in normalized:
                 raise InvalidOperation
             if field["value_type"] == "text":
                 value, value_status = raw_value, "present"
             else:
                 amount = Decimal(normalized)
-                if not amount.is_finite() or (field["value_type"] == "integer" and amount != amount.to_integral_value()):
+                if (not amount.is_finite()
+                        or (field["value_type"] == "integer"
+                            and amount != amount.to_integral_value())):
                     raise InvalidOperation
                 value, value_status = format(amount, "f"), "present"
         except InvalidOperation:
@@ -724,14 +901,8 @@ def _read_field_value_from_textpage(
             "page_index": field["page_index"],
             "bbox": [field["x0"], field["y0"], field["x1"], field["y1"]],
             "coordinate_space": field["coordinate_space"],
-            "extraction_method": (
-                "pymupdf-get-textpage-ocr"
-                if divider is not None and field["value_type"] == "decimal"
-                else "pymupdf-pixmap-pdfocr"
-            ),
-            "ocr_dpi": 300,
-            "ocr_value_dpi": 300 if divider is not None and field["value_type"] == "decimal" else 600,
-            "ocr_confidence": None,
+            "extraction_method": "pdfium_tesseract_crop",
+            "ocr_dpi": 300, "ocr_value_dpi": dpi, "ocr_confidence": None,
         }],
     }
 
@@ -747,26 +918,6 @@ def _normalize_ocr_numeric_part(raw_value: str) -> str:
     if not normalized.endswith(")"):
         normalized = normalized.replace("(", "")
     return normalized
-
-
-def _ocr_region_text(page: pymupdf.Page, rect: pymupdf.Rect, language: str) -> str:
-    """OCR a clipped value region at higher resolution than the page identity pass."""
-    clip = pymupdf.Rect(
-        max(page.rect.x0, rect.x0 - 1), max(page.rect.y0, rect.y0 - 1),
-        min(page.rect.x1, rect.x1 + 1), min(page.rect.y1, rect.y1 + 1),
-    )
-    pixmap = page.get_pixmap(dpi=600, clip=clip, alpha=False)
-    tessdata = os.environ.get("TESSDATA_PREFIX")
-    if tessdata and (Path(tessdata) / "tessdata").is_dir():
-        tessdata = str(Path(tessdata) / "tessdata")
-    try:
-        ocr_pdf = pixmap.pdfocr_tobytes(
-            language="eng" if language == "en" else "fra", tessdata=tessdata,
-        )
-        with pymupdf.open(stream=ocr_pdf, filetype="pdf") as ocr_document:
-            return " ".join(ocr_document[0].get_text().split())
-    except Exception as exc:
-        raise ValueError(f"OCR could not read mapped value region on page {page.number}: {exc}") from exc
 
 
 def fill_static_form(
@@ -810,76 +961,158 @@ def fill_static_form(
     os.close(descriptor)
     temporary = Path(temporary_name)
     try:
-        with pymupdf.open(template) as document:
-            if len(document) != artifact["page_count"]:
+        with pdfplumber.open(template) as source_document:
+            reader = PdfReader(template, strict=True)
+            if len(reader.pages) != artifact["page_count"] or len(source_document.pages) != artifact["page_count"]:
                 raise ValueError("PDF page count does not match the selected static form edition")
+            page_sizes: list[tuple[float, float]] = []
+            for page in reader.pages:
+                media, crop = page.mediabox, page.cropbox
+                if (int(page.get("/Rotate", 0) or 0) % 360
+                        or any(abs(float(a) - float(b)) > 0.01 for a, b in zip(media, crop))
+                        or abs(float(media.left)) > 0.01 or abs(float(media.bottom)) > 0.01):
+                    raise ValueError(
+                        "static form overlay requires unrotated pages with origin-aligned full-page boxes"
+                    )
+                page_sizes.append((float(media.width), float(media.height)))
             for field in fields:
-                page = document[field["page_index"]]
-                label_text = " ".join(page.get_textbox(pymupdf.Rect(
+                page = source_document.pages[field["page_index"]]
+                label_text = " ".join((page.crop((
                     field["label_x0"], field["label_y0"], field["label_x1"], field["label_y1"],
-                )).split())
+                )).extract_text() or "").split())
                 if _field_anchor_text(field) not in label_text:
-                    raise ValueError(f"static field label evidence does not match {field['field_id']}")
-                rect = pymupdf.Rect(
-                    field["x0"] + 1, field["y0"] + 1,
-                    (field.get("decimal_divider_x") or field["x1"]) - 1, field["y1"] - 1,
-                )
-                amount = normalized_values[field["field_id"]]
-                if field["value_type"] == "text":
+                    evidence_methods = field.get("evidence", {}).get("anchor_evidence_methods", [])
+                    if "tesseract_ocr" not in evidence_methods:
+                        raise ValueError(f"static field label evidence does not match {field['field_id']}")
+                if not 0 <= int(field["page_index"]) < len(page_sizes):
+                    raise ValueError(f"static field {field['field_id']} points outside the PDF")
+                page_width, page_height = page_sizes[int(field["page_index"])]
+                if (field["x0"] < 0 or field["y0"] < 0
+                        or field["x1"] > page_width or field["y1"] > page_height):
+                    raise ValueError(f"static field geometry is outside the PDF for {field['field_id']}")
+            overlay_stream = BytesIO()
+            overlay = canvas.Canvas(overlay_stream, pageCompression=1)
+            values_by_page: dict[int, list[dict[str, Any]]] = {}
+            for field in fields:
+                values_by_page.setdefault(int(field["page_index"]), []).append(field)
+            for page_index, (page_width, page_height) in enumerate(page_sizes):
+                overlay.setPageSize((page_width, page_height))
+                for field in values_by_page.get(page_index, []):
+                    rect_x0, rect_y0 = float(field["x0"]) + 1, float(field["y0"]) + 1
+                    rect_x1 = float(field.get("decimal_divider_x") or field["x1"]) - 1
+                    rect_y1 = float(field["y1"]) - 1
+                    rect_width, rect_height = rect_x1 - rect_x0, rect_y1 - rect_y0
+                    if rect_width <= 0 or rect_height <= 0:
+                        raise ValueError(f"static field region is too small for {field['field_id']}")
+                    amount = normalized_values[field["field_id"]]
                     if not amount:
                         continue
-                    fontsize = min(8.0, rect.height * .75)
-                    remaining = -1
-                    while fontsize >= 4.0 and remaining < 0:
-                        remaining = page.insert_textbox(
-                            rect, amount, fontname="helv", fontsize=fontsize,
-                            color=(0, 0, 0), align=pymupdf.TEXT_ALIGN_LEFT, overlay=True,
-                        )
-                        if remaining < 0:
-                            fontsize -= .5
-                    if remaining < 0:
-                        raise ValueError(f"text does not fit static field region {field['field_id']}")
-                    continue
-                entries = [(rect, amount)]
-                if field.get("decimal_divider_x") is not None and field["value_type"] == "decimal":
-                    whole, fraction = amount.split(".", 1)
-                    fraction_rect = pymupdf.Rect(
-                        field["decimal_divider_x"] + 1, field["y0"] + 1,
-                        field["x1"] - 1, field["y1"] - 1,
-                    )
-                    entries = [(rect, whole), (fraction_rect, fraction)]
-                for entry_rect, entry_text in entries:
-                    if field["value_type"] == "integer":
-                        fontsize = min(7.0, entry_rect.height * 0.72)
-                        font = pymupdf.Font("helv")
-                        if font.text_length(entry_text, fontsize=fontsize) > entry_rect.width:
-                            raise ValueError(f"value does not fit static field region {field['field_id']}")
-                        page.insert_text(
-                            (entry_rect.x1 - font.text_length(entry_text, fontsize=fontsize),
-                             entry_rect.y1 - 1), entry_text,
-                            fontname="helv", fontsize=fontsize, color=(0, 0, 0),
-                            overlay=True,
-                        )
-                        continue
-                    # Printed tables can have cells only a few points taller than the
-                    # text itself. Fit the value to the evidenced cell and reduce the
-                    # font further if the exact text width still exceeds that cell.
-                    remaining = -1
-                    fontsize = min(9.0, entry_rect.height * 0.75)
-                    while fontsize >= 5.0 and remaining < 0:
-                        remaining = page.insert_textbox(
-                            entry_rect, entry_text, fontname="helv", fontsize=fontsize,
-                            color=(0, 0, 0), align=pymupdf.TEXT_ALIGN_RIGHT, overlay=True,
-                        )
-                        if remaining < 0:
+                    if field["value_type"] == "text":
+                        fontsize = min(8.0, rect_height * 0.75)
+                        lines: list[str] = []
+                        while fontsize >= 4.0:
+                            lines = simpleSplit(amount, "Helvetica", fontsize, rect_width)
+                            if len(lines) * fontsize * 1.2 <= rect_height:
+                                break
                             fontsize -= 0.5
-                    if remaining < 0:
-                        raise ValueError(f"value does not fit static field region {field['field_id']}")
-            document.save(temporary, garbage=3, deflate=True)
-        readback = read_static_form(
-            temporary, database_path, form_id, edition_id, language, list(values),
-        )
-        observed = {field["field_id"]: field["value"] for field in readback["fields"]}
+                        if fontsize < 4.0 or not lines:
+                            raise ValueError(f"text does not fit static field region {field['field_id']}")
+                        leading = fontsize * 1.2
+                        block_height = len(lines) * leading
+                        first_baseline = page_height - (
+                            float(field["y0"]) + 1 + (rect_height - block_height) / 2 + fontsize * 0.85
+                        )
+                        overlay.setFont("Helvetica", fontsize)
+                        overlay.setFillColorRGB(0, 0, 0)
+                        for line_index, line in enumerate(lines):
+                            overlay.drawString(rect_x0, first_baseline - line_index * leading, line)
+                        continue
+
+                    entries = [(rect_x0, rect_y0, rect_x1, rect_y1, amount)]
+                    if field.get("decimal_divider_x") is not None and field["value_type"] == "decimal":
+                        whole, fraction = amount.split(".", 1)
+                        divider = float(field["decimal_divider_x"])
+                        entries = [
+                            (rect_x0, rect_y0, divider - 1, rect_y1, whole),
+                            (divider + 1, rect_y0, float(field["x1"]) - 1, rect_y1, fraction),
+                        ]
+                    for entry_x0, entry_y0, entry_x1, entry_y1, entry_text in entries:
+                        entry_width, entry_height = entry_x1 - entry_x0, entry_y1 - entry_y0
+                        if entry_width <= 0 or entry_height <= 0:
+                            raise ValueError(f"static field region is too small for {field['field_id']}")
+                        if field["value_type"] == "integer":
+                            fontsize, minimum = min(7.0, entry_height * 0.72), 3.0
+                        else:
+                            fontsize, minimum = min(9.0, entry_height * 0.75), 5.0
+                        while fontsize >= minimum and stringWidth(entry_text, "Helvetica", fontsize) > entry_width:
+                            fontsize -= 0.5
+                        if fontsize < minimum:
+                            raise ValueError(f"value does not fit static field region {field['field_id']}")
+                        baseline = page_height - (entry_y0 + entry_y1) / 2 - fontsize * 0.275
+                        overlay.setFont("Helvetica", fontsize)
+                        overlay.setFillColorRGB(0, 0, 0)
+                        overlay.drawRightString(entry_x1, baseline, entry_text)
+                overlay.showPage()
+            overlay.save()
+            overlay_reader = PdfReader(BytesIO(overlay_stream.getvalue()), strict=True)
+            writer = PdfWriter()
+            writer.clone_document_from_reader(reader)
+            for page_index, overlay_page in enumerate(overlay_reader.pages):
+                writer.pages[page_index].merge_page(overlay_page, over=True)
+            with temporary.open("wb") as output_stream:
+                writer.write(output_stream)
+
+        # Reopen the finished PDF with an independent text engine. Validate
+        # each value in its exact mapped region before installing the output.
+        with pdfplumber.open(temporary) as filled_document:
+            observed: dict[str, str | None] = {}
+            readback_fields: list[dict[str, Any]] = []
+            for field in fields:
+                page = filled_document.pages[int(field["page_index"])]
+                bbox = (field["x0"], field["y0"], field["x1"], field["y1"])
+                if field.get("decimal_divider_x") is not None and field["value_type"] == "decimal":
+                    divider = float(field["decimal_divider_x"])
+                    whole = " ".join((page.crop((bbox[0], bbox[1], divider, bbox[3])).extract_text() or "").split())
+                    fraction = " ".join((page.crop((divider, bbox[1], bbox[2], bbox[3])).extract_text() or "").split())
+                    raw_value = f"{whole}.{fraction}" if whole or fraction else ""
+                else:
+                    raw_value = " ".join((page.crop(bbox).extract_text() or "").split())
+                if not raw_value:
+                    value = "" if field["value_type"] == "text" else None
+                    value_status = "blank"
+                elif field["value_type"] == "text":
+                    value, value_status = raw_value, "present"
+                else:
+                    normalized = raw_value.replace(",", "").replace("$", "").replace(" ", "")
+                    try:
+                        number = Decimal(normalized)
+                        if (not number.is_finite()
+                                or (field["value_type"] == "integer" and number != number.to_integral_value())):
+                            raise InvalidOperation
+                        value, value_status = format(number, "f"), "present"
+                    except InvalidOperation:
+                        value, value_status = None, "unreadable"
+                observed[field["field_id"]] = value
+                geometry_evidence = {
+                    "page_index": field["page_index"],
+                    "bbox": [field["x0"], field["y0"], field["x1"], field["y1"]],
+                    "coordinate_space": field["coordinate_space"],
+                }
+                if field.get("decimal_divider_x") is not None:
+                    geometry_evidence["decimal_divider_x"] = field["decimal_divider_x"]
+                    geometry_evidence["component_bboxes"] = [
+                        [field["x0"], field["y0"], field["decimal_divider_x"], field["y1"]],
+                        [field["decimal_divider_x"], field["y0"], field["x1"], field["y1"]],
+                    ]
+                readback_fields.append({
+                    "field_id": field["field_id"],
+                    "identifier_kind": field["identifier_kind"],
+                    "printed_identifier": field["printed_identifier"],
+                    "occurrence": field["occurrence"], "value_type": field["value_type"],
+                    "value": value, "raw_value": raw_value or None,
+                    "value_status": value_status, "description": field["description"],
+                    "method": "static_pdf_text", "evidence": [geometry_evidence],
+                })
         if observed != normalized_values:
             mismatched_field_ids = [
                 field_id for field_id in normalized_values.keys() | observed.keys()
@@ -903,6 +1136,6 @@ def fill_static_form(
                      "output_sha256": output_sha256, "signature_policy": signature_policy,
                      "signature_evidence": signature_evidence,
                      "output_path": str(output)},
-        "fields": readback["fields"], "issues": [],
+        "fields": readback_fields, "issues": [],
         "tax_validation_status": "not_implemented",
     }

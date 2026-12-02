@@ -15,7 +15,7 @@ from jsonschema import Draft202012Validator
 
 from cra_forms.catalog import describe_form
 from cra_forms.ingest import ingest_pdf
-from cra_forms.pdf_geometry import Rect, read_pdf_geometry
+from cra_forms.pdf_geometry import PdfiumBackend, Rect, read_pdf_geometry
 from cra_forms.package_runtime import fill_package
 from cra_forms.static_layout import (
     extract_t2203_nl428_first_page_candidates,
@@ -232,7 +232,11 @@ from cra_forms.static_layout import (
     infer_adjacent_underlined_region,
 )
 from cra_forms.static_discovery import review_static_field_candidates
-from cra_forms.static_runtime import fill_static_form as _fill_static_form, read_static_form
+from cra_forms.static_runtime import (
+    fill_static_form as _fill_static_form,
+    read_static_form,
+    resolve_static_identity,
+)
 
 
 ROOT = Path(__file__).parents[1]
@@ -4432,6 +4436,8 @@ def test_t2203_sks11mj_page69_tuition_branch_and_part3_roundtrip(tmp_path, langu
 
     database = tmp_path / f"t2203-sks11mj-page69-{language}.sqlite"
     ingest_pdf(pdf, manifest, database)
+    resolved = resolve_static_identity(pdf, database, backend=PdfiumBackend())
+    assert resolved[1:] == ("T2203", manifest["edition"], language)
     contract = describe_form(database, "T2203", language, manifest["edition"])
     stored = [field for field in contract["artifacts"][0]["static_field_candidates"]
               if field["extraction_method"] == "t2203-sks11mj-page69-v1"]
@@ -4449,6 +4455,11 @@ def test_t2203_sks11mj_page69_tuition_branch_and_part3_roundtrip(tmp_path, langu
     readback = read_static_form(output, database, "T2203", manifest["edition"], language,
                                 list(values))
     assert {field["field_id"]: field["value"] for field in readback["fields"]} == values
+    pdfium_readback = read_static_form(
+        output, database, "T2203", manifest["edition"], language, list(values),
+        backend=PdfiumBackend(),
+    )
+    assert {field["field_id"]: field["value"] for field in pdfium_readback["fields"]} == values
 
 
 @pytest.mark.parametrize(("language", "suffix", "row_count", "total_count"),
