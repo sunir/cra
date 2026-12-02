@@ -2553,9 +2553,12 @@ def extract_t2203_sk428mj_page66_dividend_destination(
 
 def extract_t2203_sk428mj_page73_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Map the Saskatchewan medical, dividend, and political worksheets on page 73."""
-    return _extract_t2203_sk428mj_page73_pdfplumber(pdf_bytes, edition_id, language)
+    return _extract_t2203_sk428mj_page73_pdfplumber(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 
 def extract_t2203_sk428mj_page73_rules(
