@@ -26,11 +26,12 @@ PDFium exposed no line-indexed glyphs or classified line/rectangle vectors.
 See [the ingest backend comparison](evidence/ingest-backend-comparison.json).
 
 PyMuPDF remains an AGPL-3.0-or-commercial test dependency. The current test
-tree has 240 PyMuPDF/fitz text references across 6 Python modules (including
-legacy coordinate-space labels), with executable imports in 3 modules. The
-full development/test environment is therefore not yet clear. Five fixture or
-geometry-test migrations to ReportLab or pypdf plus `PageGeometry` passed their
-focused checks. The harvest module reported 68 passed and one unrelated
+tree has 209 PyMuPDF/fitz text references across 6 Python modules (including
+legacy coordinate-space labels), with executable imports in 2 modules. The
+full development/test environment is therefore not yet clear. The complete
+generic-intake test module now passes without importing PyMuPDF (89 passed,
+2 opt-in OCR skips), and its bilingual real-OCR checks passed separately. The
+harvest module reported 68 passed and one unrelated
 inventory-count failure; static discovery reported 38 passed and two known
 T1CSB candidate-count mismatches. The remaining tests need equivalent coverage
 before removing the extra. The bilingual 5010-C end-to-end test now uses pypdf
