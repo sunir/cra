@@ -4849,84 +4849,94 @@ def _extract_t2203_nb428_tax_table_pdfplumber(
 
 def _extract_t2203_yt428mj_tax_table_pdfplumber(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Map the four writable calculation rows across Yukon tax brackets (PDF page 89)."""
     if language not in {"en", "fr"}:
         raise ValueError("T2203 YT428MJ extraction requires an official language")
-    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
-        if len(document.pages) <= 88:
-            raise ValueError("T2203 YT428MJ page 89 is missing")
-        page = document.pages[88]
-        text = " ".join((page.extract_text() or "").split())
-        en = language == "en"
-        heading = ("Part 4 – Yukon Tax (multiple jurisdictions)" if en else
-                   "Partie 4 – Impôt du Yukon (administrations multiples)")
-        branches = (
-            ["Line 1 is $57,375 or less", "Line 1 is more than $57,375 but not more than $114,750",
-             "Line 1 is more than $114,750 but not more than $177,882",
-             "Line 1 is more than $177,882 but not more than $500,000",
-             "Line 1 is more than $500,000"] if en else
-            ["La ligne 1 est de 57 375 $ ou moins",
-             "La ligne 1 est plus de 57 375 $ mais pas plus que 114 750 $",
-             "La ligne 1 est plus de 114 750 $ mais pas plus que 177 882 $",
-             "La ligne 1 est plus de 177 882 $ mais pas plus que 500 000 $",
-             "La ligne 1 est plus de 500 000 $"])
-        if not _localized_label_tokens_present([heading,"YT428MJ",*branches], text):
-            raise ValueError("T2203 YT428MJ localized tax-table labels do not match")
-        columns = [(140.75, 222.51, 204.), (227.75, 309.51, 291.),
-                   (314.75, 396.51, 378.), (401.75, 483.51, 465.),
-                   (488.75, 570.51, 552.)]
-        rows = {"2": (171., 183., 174.), "4": (195., 207., 198.),
-                "6": (219., 231., 222.), "8": (243., 267., 258.)}
-        shift = -3. if language == "fr" else 0.
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-        for edge in page.edges:
-            x0,x1=float(edge["x0"]),float(edge["x1"])
-            y0,y1=float(edge["top"]),float(edge["bottom"])
-            if abs(y0-y1)<.1: horizontal.append((y0,*sorted((x0,x1))))
-            elif abs(x0-x1)<.1: vertical.append((x0,*sorted((y0,y1))))
-        words = page.extract_words(x_tolerance=1.5,y_tolerance=3)
-        out: list[dict[str, Any]] = []
-        descriptions = {
-            "2": "Amount from line 1" if en else "Montant de la ligne 1",
-            "4": "Line 2 minus line 3 (cannot be negative)" if en else "Ligne 2 moins ligne 3 (ne peut pas être négatif)",
-            "6": "Line 4 multiplied by the percentage from line 5" if en else "Ligne 4 multipliée par le pourcentage de la ligne 5",
-            "8": "Line 6 plus line 7" if en else "Ligne 6 plus ligne 7",
-        }
-        for step, (base_top, base_bottom, marker_y) in rows.items():
-            top, bottom = base_top+shift, base_bottom+shift
-            markers = [w for w in words if w["text"] == step and w["x0"] > 570 and abs(w["top"]-(marker_y+shift)) < 1]
-            if len(markers) != 1:
-                raise ValueError(f"T2203 YT428MJ line {step} marker is not unique")
-            for occurrence, (left, right, divider) in enumerate(columns):
-                x0 = left + (12. if step != "2" else 0.)
-                covered = x0
-                for a, b in sorted((a, b) for y, a, b in horizontal
-                                   if abs(y-bottom) < .2 and b >= x0-.7 and a <= right+.7):
-                    if a > covered+.8:
-                        break
-                    covered = max(covered, b)
-                if covered < right-.7 or not any(abs(x-divider)<.2 and y0-.2 <= top and y1+.2 >= bottom
-                                                for x, y0, y1 in vertical):
-                    raise ValueError(f"T2203 YT428MJ line {step} bracket {occurrence+1} cell geometry is missing")
-                out.append({
-                    "field_id": f"T2203:{edition_id}:yt428mj:tax-table:line:{step}:{occurrence}:decimal",
-                    "identifier_kind": "worksheet_step", "printed_identifier": step,
-                    "section_id": "YT428MJ-tax-table", "occurrence": occurrence, "value_type": "decimal",
-                    "description": f"YT428MJ taxable-income tax table, bracket {occurrence+1}: {descriptions[step]}. {branches[occurrence]}.",
-                    "page_index": 88, "bbox": [x0+.5, top+.5, right-.5, bottom-.5],
-                    "label_bbox": [float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
-                    "coordinate_space": "pymupdf_page_top_left_points",
-                    "extraction_method": "t2203-yt428mj-tax-table-page89-v1",
-                    "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                    "evidence": {"localized_heading": heading, "localized_branch_heading": branches[occurrence],
-                                 "localized_row_description": descriptions[step], "printed_step": step,
-                                 "cell_rule_y": bottom, "cell_x": [x0, right], "decimal_divider_x": divider},
-                })
-        if len(out) != 20:
-            raise ValueError("T2203 YT428MJ tax table must yield 20 writable cells")
-        return out
+    pages = read_pdf_geometry(pdf_bytes, backend=backend, page_indices=(88,))
+    if not pages:
+        raise ValueError("T2203 YT428MJ page 89 is missing")
+    page = pages[0]
+    words = [
+        {"text": word.text or "", "x0": word.bbox.left, "top": word.bbox.top,
+         "x1": word.bbox.right, "bottom": word.bbox.bottom}
+        for row in page.word_rows(y_tolerance=3.0) for word in row
+    ]
+    text = " ".join(word["text"] for word in words)
+    en = language == "en"
+    heading = ("Part 4 – Yukon Tax (multiple jurisdictions)" if en else
+               "Partie 4 – Impôt du Yukon (administrations multiples)")
+    branches = (
+        ["Line 1 is $57,375 or less", "Line 1 is more than $57,375 but not more than $114,750",
+         "Line 1 is more than $114,750 but not more than $177,882",
+         "Line 1 is more than $177,882 but not more than $500,000",
+         "Line 1 is more than $500,000"] if en else
+        ["La ligne 1 est de 57 375 $ ou moins",
+         "La ligne 1 est plus de 57 375 $ mais pas plus que 114 750 $",
+         "La ligne 1 est plus de 114 750 $ mais pas plus que 177 882 $",
+         "La ligne 1 est plus de 177 882 $ mais pas plus que 500 000 $",
+         "La ligne 1 est plus de 500 000 $"])
+    # PDFium occasionally inserts a word boundary inside a thousands group
+    # (for example ``114,750`` becomes ``1 14,750``). Keep locale word checks
+    # independent and normalize digit spacing before checking the thresholds.
+    word_labels = [re.sub(r"[\d,$.,]+", " ", label) for label in [heading, *branches]]
+    compact_text = re.sub(r"(?<=\d)\s+(?=\d)", "", text)
+    threshold_values = [
+        re.sub(r"\D", "", number)
+        for branch in branches for number in re.findall(r"\$?[\d,]+", branch)
+    ]
+    if ("YT428MJ" not in text
+            or not _localized_label_tokens_present(word_labels, text)
+            or any(value not in re.sub(r"\D", "", compact_text) for value in threshold_values)):
+        raise ValueError("T2203 YT428MJ localized tax-table labels do not match")
+    columns = [(140.75, 222.51, 204.), (227.75, 309.51, 291.),
+               (314.75, 396.51, 378.), (401.75, 483.51, 465.),
+               (488.75, 570.51, 552.)]
+    rows = {"2": (171., 183., 174.), "4": (195., 207., 198.),
+            "6": (219., 231., 222.), "8": (243., 267., 258.)}
+    shift = -3. if language == "fr" else 0.
+    horizontal, vertical = page.axis_aligned_segments()
+    out: list[dict[str, Any]] = []
+    descriptions = {
+        "2": "Amount from line 1" if en else "Montant de la ligne 1",
+        "4": "Line 2 minus line 3 (cannot be negative)" if en else "Ligne 2 moins ligne 3 (ne peut pas être négatif)",
+        "6": "Line 4 multiplied by the percentage from line 5" if en else "Ligne 4 multipliée par le pourcentage de la ligne 5",
+        "8": "Line 6 plus line 7" if en else "Ligne 6 plus ligne 7",
+    }
+    for step, (base_top, base_bottom, marker_y) in rows.items():
+        top, bottom = base_top+shift, base_bottom+shift
+        markers = [w for w in words if w["text"] == step and w["x0"] > 570 and abs(w["top"]-(marker_y+shift)) < 1]
+        if len(markers) != 1:
+            raise ValueError(f"T2203 YT428MJ line {step} marker is not unique")
+        for occurrence, (left, right, divider) in enumerate(columns):
+            x0 = left + (12. if step != "2" else 0.)
+            covered = x0
+            for a, b in sorted((a, b) for y, a, b in horizontal
+                               if abs(y-bottom) < .2 and b >= x0-.7 and a <= right+.7):
+                if a > covered+.8:
+                    break
+                covered = max(covered, b)
+            if covered < right-.7 or not any(abs(x-divider)<.2 and y0-.2 <= top and y1+.2 >= bottom
+                                            for x, y0, y1 in vertical):
+                raise ValueError(f"T2203 YT428MJ line {step} bracket {occurrence+1} cell geometry is missing")
+            out.append({
+                "field_id": f"T2203:{edition_id}:yt428mj:tax-table:line:{step}:{occurrence}:decimal",
+                "identifier_kind": "worksheet_step", "printed_identifier": step,
+                "section_id": "YT428MJ-tax-table", "occurrence": occurrence, "value_type": "decimal",
+                "description": f"YT428MJ taxable-income tax table, bracket {occurrence+1}: {descriptions[step]}. {branches[occurrence]}.",
+                "page_index": 88, "bbox": [x0+.5, top+.5, right-.5, bottom-.5],
+                "label_bbox": [float(markers[0]["x0"]),float(markers[0]["top"]),float(markers[0]["x1"]),float(markers[0]["bottom"])],
+                "coordinate_space": page.coordinate_space,
+                "extraction_method": "t2203-yt428mj-tax-table-page89-v1",
+                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+                "evidence": {"localized_heading": heading, "localized_branch_heading": branches[occurrence],
+                             "localized_row_description": descriptions[step], "printed_step": step,
+                             "cell_rule_y": bottom, "cell_x": [x0, right], "decimal_divider_x": divider},
+            })
+    if len(out) != 20:
+        raise ValueError("T2203 YT428MJ tax table must yield 20 writable cells")
+    return out
 
 
 def _extract_t2203_nss11mj_page34_pdfplumber(

@@ -1,0 +1,22 @@
+{
+  "category": "P6",
+  "experiment": "Migrate the T2203 YT428MJ tax table extractor to the intrinsic page geometry interface",
+  "fixtures": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "results": {
+    "english_fields": 20,
+    "french_fields": 20,
+    "field_ids_descriptions_and_value_types_match": true,
+    "maximum_cell_bbox_drift_points": 0.0,
+    "maximum_label_bbox_drift_points": 1.8631,
+    "focused_backend_parity_test": "1 bilingual test passed",
+    "sqlite_fill_readback_test": "2 bilingual cases passed"
+  },
+  "tradeoffs_and_limits": [
+    "PDFium splits some thousands values into adjacent positioned words (for example 114,750 may become 1 and 14,750); localized validation normalizes this boundary and continues to require the printed thresholds and language tokens.",
+    "Label boxes vary by up to 1.8631 points due to backend font metrics; writable cell boxes are identical.",
+    "37 direct pdfplumber.open calls remain in the specialized static layout module, so the overall library migration and Apache-2.0 compatibility audit are incomplete."
+  ]
+}
