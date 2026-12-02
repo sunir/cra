@@ -10971,9 +10971,12 @@ def extract_t2203_nb428_low_income_rules(
 
 def extract_t2203_nb428_tax_payable_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Map NB428MJ Part 4's spouse carryover and tax-payable lines 52–62."""
-    return _extract_t2203_nb428_tax_payable_pdfplumber(pdf_bytes, edition_id, language)
+    return _extract_t2203_nb428_tax_payable_pdfplumber(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 
 def extract_t2203_nb428_tax_payable_rules(
