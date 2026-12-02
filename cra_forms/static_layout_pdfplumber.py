@@ -1151,8 +1151,9 @@ def _extract_t2203_western_credit_block_geometry(
     return candidates, rules
 
 
-def _extract_t2203_lettered_credit_fields_pdfplumber(
+def _extract_t2203_lettered_credit_fields_geometry(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Extract NL/PE/NS lettered A/B/C amount cells and their written rules."""
     if language not in {"en", "fr"}:
@@ -1162,125 +1163,116 @@ def _extract_t2203_lettered_credit_fields_pdfplumber(
         (2, "PE", 396.0, 492.0, 474.0, "Prince Edward Island" if language == "en" else "Île-du-Prince-Édouard"),
         (3, "NS", 492.0, 588.0, 570.0, "Nova Scotia" if language == "en" else "Nouvelle-Écosse"),
     )
-    with pdfplumber.open(BytesIO(pdf_bytes)) as document:
-        if len(document.pages) < 5:
-            raise ValueError("T2203 Part 3 page is missing")
-        page = document.pages[4]
-        words = page.extract_words(x_tolerance=1.5, y_tolerance=3)
-        page_text = " ".join(word["text"] for word in words)
-        markers = (
-            ("Amount from line 14 of Schedule 9", "Amount from line A above", "Line B plus line C")
-            if language == "en" else
-            ("Montant de la ligne 14 de l'annexe 9", "Montant de la ligne A ci-dessus", "Ligne B plus ligne C")
+    pages = read_pdf_geometry(pdf_bytes, backend, page_indices=(4,))
+    if not pages:
+        raise ValueError("T2203 Part 3 page is missing")
+    page = pages[0]
+    words = page.of_kind("word")
+    page_text = page.text
+    markers = (
+        ("Amount from line 14 of Schedule 9", "Amount from line A above", "Line B plus line C")
+        if language == "en" else
+        ("Montant de la ligne 14 de l'annexe 9", "Montant de la ligne A ci-dessus", "Ligne B plus ligne C")
+    )
+    if any(not _localized_label_tokens_present([marker], page_text) for marker in markers):
+        raise ValueError("T2203 lettered credit descriptions do not match the selected language")
+    horizontal, vertical = page.axis_aligned_segments(tolerance=.1)
+    word_tuples = [
+        (word.bbox.left, word.bbox.top, word.bbox.right, word.bbox.bottom, word.text or "")
+        for word in words
+    ]
+    row_descriptions = {
+        "A": ("Amount A: subtotal multiplied by the printed jurisdiction rate." if language == "en"
+              else "Montant A : sous-total multiplié par le taux d'administration imprimé."),
+        "B": ("Amount B: line 14 of Schedule 9 multiplied by the printed jurisdiction rate." if language == "en"
+              else "Montant B : montant de la ligne 14 de l'annexe 9 multiplié par le taux imprimé."),
+        "C": ("Amount C: amount from line A above." if language == "en"
+              else "Montant C : montant de la ligne A ci-dessus."),
+    }
+    candidates: list[dict[str, Any]] = []
+    by_letter: dict[str, dict[str, str]] = {letter: {} for letter in "ABC"}
+    for letter in "ABC":
+        anchors = [word for word in word_tuples if word[4] == letter
+                   and 275 <= word[0] < 300 and word[1] > 500]
+        if len(anchors) != 1:
+            raise ValueError(f"T2203 lettered credit row {letter} is not unique")
+        anchor = anchors[0]
+        center_y = (anchor[1] + anchor[3]) / 2
+        expected_operator = "+" if letter == "C" else "="
+        input_desc = (
+            "Amount from line A above" if language == "en" else "Montant de la ligne A ci-dessus"
+        ) if letter == "C" else (
+            "Amount from line 14 of Schedule 9" if language == "en"
+            else "Montant de la ligne 14 de l'annexe 9"
+        ) if letter == "B" else (
+            "Subtotal (S11)MJ" if language == "en" else "Total partiel (S11)MJ"
         )
-        if any(not _localized_label_tokens_present([marker], page_text) for marker in markers):
-            raise ValueError("T2203 lettered credit descriptions do not match the selected language")
-        horizontal: list[tuple[float, float, float]] = []
-        vertical: list[tuple[float, float, float]] = []
-
-        def add_segment(x0: float, top: float, x1: float, bottom: float) -> None:
-            if abs(top - bottom) < .1:
-                horizontal.append((float(top), *sorted((float(x0), float(x1)))))
-            elif abs(x0 - x1) < .1:
-                vertical.append((float(x0), *sorted((float(top), float(bottom)))))
-
-        for line in page.lines:
-            add_segment(line["x0"], line["top"], line["x1"], line["bottom"])
-        for rect in page.rects:
-            x0, top, x1, bottom = (rect[key] for key in ("x0", "top", "x1", "bottom"))
-            add_segment(x0, top, x1, top); add_segment(x1, top, x1, bottom)
-            add_segment(x1, bottom, x0, bottom); add_segment(x0, bottom, x0, top)
-        for curve in page.curves:
-            points = [(float(x), float(y)) for x, y in curve.get("pts", [])]
-            for (x0, y0), (x1, y1) in zip(points, points[1:]):
-                add_segment(x0, y0, x1, y1)
-        word_tuples = [(float(w["x0"]), float(w["top"]), float(w["x1"]),
-                        float(w["bottom"]), w["text"]) for w in words]
-        row_descriptions = {
-            "A": ("Amount A: subtotal multiplied by the printed jurisdiction rate." if language == "en"
-                  else "Montant A : sous-total multiplié par le taux d'administration imprimé."),
-            "B": ("Amount B: line 14 of Schedule 9 multiplied by the printed jurisdiction rate." if language == "en"
-                  else "Montant B : montant de la ligne 14 de l'annexe 9 multiplié par le taux imprimé."),
-            "C": ("Amount C: amount from line A above." if language == "en"
-                  else "Montant C : montant de la ligne A ci-dessus."),
-        }
-        candidates: list[dict[str, Any]] = []
-        by_letter: dict[str, dict[str, str]] = {letter: {} for letter in "ABC"}
-        for letter in "ABC":
-            anchors = [word for word in word_tuples if word[4] == letter
-                       and 275 <= word[0] < 300 and word[1] > 500]
-            if len(anchors) != 1:
-                raise ValueError(f"T2203 lettered credit row {letter} is not unique")
-            anchor = anchors[0]
-            center_y = (anchor[1] + anchor[3]) / 2
-            expected_operator = "+" if letter == "C" else "="
-            input_desc = (
-                "Amount from line A above" if language == "en" else "Montant de la ligne A ci-dessus"
-            ) if letter == "C" else (
-                "Amount from line 14 of Schedule 9" if language == "en"
-                else "Montant de la ligne 14 de l'annexe 9"
-            ) if letter == "B" else (
-                "Subtotal (S11)MJ" if language == "en" else "Total partiel (S11)MJ"
-            )
-            for column, jurisdiction_code, col_left, col_right, divider, jurisdiction in jurisdictions:
-                cell_left, cell_right = col_left + 38.75, col_right
-                operators = [word for word in word_tuples if word[4] == expected_operator
-                             and abs((word[0] + word[2]) / 2 - (col_left + 33.0)) < 3
-                             and word[1] <= center_y <= word[3]]
-                if len(operators) != 1:
-                    raise ValueError(f"T2203 credit row {letter} {jurisdiction_code} operator is not unique")
-                operator = operators[0]
-                bottom = anchor[3]
-                lower_rules = {round(y, 2) for y, left, right in horizontal
-                               if abs(y - bottom) < .6 and abs(left - cell_left) < .7
-                               and abs(right - cell_right) < .7}
-                upper_rules = {round(y, 2) for y, left, right in horizontal
-                               if y < center_y and abs(left - cell_left) < .7
-                               and abs(right - cell_right) < .7}
-                dividers = {(round(y0, 2), round(y1, 2)) for x, y0, y1 in vertical
-                            if abs(x - divider) < .6 and y0 <= center_y <= y1}
-                if len(lower_rules) != 1 or not upper_rules or not dividers:
-                    raise ValueError(f"T2203 credit row {letter} {jurisdiction_code} cell bounds are incomplete")
-                top = max(upper_rules)
-                if top >= center_y:
-                    raise ValueError(f"T2203 credit row {letter} {jurisdiction_code} upper rule is invalid")
-                field_id = f"T2203:{edition_id}:letter_column:{letter}.{column}:0:decimal"
-                by_letter[letter][jurisdiction_code] = field_id
-                part_label = "Part 3" if language == "en" else "Partie 3"
-                jurisdiction_label = "Jurisdiction" if language == "en" else "Administration"
-                candidates.append({
-                    "field_id": field_id, "identifier_kind": "letter_column",
-                    "printed_identifier": letter, "occurrence": 0, "value_type": "decimal",
-                    "description": f"{part_label}, {row_descriptions[letter]} "
-                        f"Source instruction: {input_desc}. {jurisdiction_label}: {jurisdiction} ({jurisdiction_code}).",
-                    "page_index": 4,
-                    "bbox": [max(cell_left, operator[2] + .5), top + .5, cell_right - .5, bottom - .5],
-                    "label_bbox": [anchor[0] - 1, anchor[1] - 1, anchor[2] + 1, anchor[3] + 1],
-                    "coordinate_space": "pymupdf_page_top_left_points",
-                    "extraction_method": "t2203-part3-lettered-credit-v1",
-                    "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                    "evidence": {"letter_anchor_bbox": list(anchor[:4]), "source_instruction": input_desc,
-                        "operator_bbox": list(operator[:4]), "jurisdiction_code": jurisdiction_code,
-                        "top_rule_y": top, "bottom_rule_y": next(iter(lower_rules)),
-                        "decimal_divider_x": divider},
-                })
-        rules = []
-        for _column, jurisdiction_code, _left, _right, _divider, _jurisdiction in jurisdictions:
-            c_rule_text = "Amount from line A above" if language == "en" else "Montant de la ligne A ci-dessus"
-            rules.append({"rule_id": f"T2203:{edition_id}:part3:line-c-copy:{jurisdiction_code}",
-                "rule_kind": "copy", "rule_text": c_rule_text, "logic_status": "written_only",
-                "extraction_method": "t2203-part3-lettered-credit-v1", "source_page_index": 4,
-                "input_field_ids": [by_letter["A"][jurisdiction_code]],
-                "output_field_ids": [by_letter["C"][jurisdiction_code]]})
-            d_code = {"NL": "57890", "PE": "57900", "NS": "57910"}[jurisdiction_code]
-            d_field_id = f"T2203:{edition_id}:line_column:{d_code}.{_column}:0:decimal"
-            d_rule_text = "Line B plus line C" if language == "en" else "Ligne B plus ligne C"
-            rules.append({"rule_id": f"T2203:{edition_id}:part3:line-d-sum:{jurisdiction_code}",
-                "rule_kind": "calculation", "rule_text": d_rule_text, "logic_status": "written_only",
-                "extraction_method": "t2203-part3-lettered-credit-v1", "source_page_index": 4,
-                "input_field_ids": [by_letter["B"][jurisdiction_code], by_letter["C"][jurisdiction_code]],
-                "output_field_ids": [d_field_id]})
-        return candidates, rules
+        for column, jurisdiction_code, col_left, col_right, divider, jurisdiction in jurisdictions:
+            cell_left, cell_right = col_left + 38.75, col_right
+            operators = [word for word in word_tuples if word[4] == expected_operator
+                         and abs((word[0] + word[2]) / 2 - (col_left + 33.0)) < 3
+                         and word[1] <= center_y <= word[3]]
+            if len(operators) != 1:
+                raise ValueError(f"T2203 credit row {letter} {jurisdiction_code} operator is not unique")
+            operator = operators[0]
+            cell_bottoms = {
+                round(y, 2) for y, left, right in horizontal
+                if abs(y - anchor[3]) < 3.0 and abs(left - cell_left) < .7
+                and abs(right - cell_right) < .7
+            }
+            if len(cell_bottoms) != 1:
+                raise ValueError(f"T2203 credit row {letter} {jurisdiction_code} bottom rule is not unique")
+            bottom = next(iter(cell_bottoms))
+            lower_rules = {round(y, 2) for y, left, right in horizontal
+                           if abs(y - bottom) < .6 and abs(left - cell_left) < .7
+                           and abs(right - cell_right) < .7}
+            upper_rules = {round(y, 2) for y, left, right in horizontal
+                           if y < center_y and abs(left - cell_left) < .7
+                           and abs(right - cell_right) < .7}
+            dividers = {(round(y0, 2), round(y1, 2)) for x, y0, y1 in vertical
+                        if abs(x - divider) < .6 and y0 <= center_y <= y1}
+            if len(lower_rules) != 1 or not upper_rules or not dividers:
+                raise ValueError(f"T2203 credit row {letter} {jurisdiction_code} cell bounds are incomplete")
+            top = max(upper_rules)
+            if top >= center_y:
+                raise ValueError(f"T2203 credit row {letter} {jurisdiction_code} upper rule is invalid")
+            field_id = f"T2203:{edition_id}:letter_column:{letter}.{column}:0:decimal"
+            by_letter[letter][jurisdiction_code] = field_id
+            part_label = "Part 3" if language == "en" else "Partie 3"
+            jurisdiction_label = "Jurisdiction" if language == "en" else "Administration"
+            candidates.append({
+                "field_id": field_id, "identifier_kind": "letter_column",
+                "printed_identifier": letter, "occurrence": 0, "value_type": "decimal",
+                "description": f"{part_label}, {row_descriptions[letter]} "
+                    f"Source instruction: {input_desc}. {jurisdiction_label}: {jurisdiction} ({jurisdiction_code}).",
+                "page_index": 4,
+                "bbox": [max(cell_left, operator[2] + .5), top + .5, cell_right - .5, bottom - .5],
+                "label_bbox": [anchor[0] - 1, anchor[1] - 1, anchor[2] + 1, anchor[3] + 1],
+                "coordinate_space": page.coordinate_space,
+                "extraction_method": "t2203-part3-lettered-credit-v1",
+                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
+                "evidence": {"letter_anchor_bbox": list(anchor[:4]), "source_instruction": input_desc,
+                    "operator_bbox": list(operator[:4]), "jurisdiction_code": jurisdiction_code,
+                    "top_rule_y": top, "bottom_rule_y": next(iter(lower_rules)),
+                    "decimal_divider_x": divider},
+            })
+    rules = []
+    for _column, jurisdiction_code, _left, _right, _divider, _jurisdiction in jurisdictions:
+        c_rule_text = "Amount from line A above" if language == "en" else "Montant de la ligne A ci-dessus"
+        rules.append({"rule_id": f"T2203:{edition_id}:part3:line-c-copy:{jurisdiction_code}",
+            "rule_kind": "copy", "rule_text": c_rule_text, "logic_status": "written_only",
+            "extraction_method": "t2203-part3-lettered-credit-v1", "source_page_index": 4,
+            "input_field_ids": [by_letter["A"][jurisdiction_code]],
+            "output_field_ids": [by_letter["C"][jurisdiction_code]]})
+        d_code = {"NL": "57890", "PE": "57900", "NS": "57910"}[jurisdiction_code]
+        d_field_id = f"T2203:{edition_id}:line_column:{d_code}.{_column}:0:decimal"
+        d_rule_text = "Line B plus line C" if language == "en" else "Ligne B plus ligne C"
+        rules.append({"rule_id": f"T2203:{edition_id}:part3:line-d-sum:{jurisdiction_code}",
+            "rule_kind": "calculation", "rule_text": d_rule_text, "logic_status": "written_only",
+            "extraction_method": "t2203-part3-lettered-credit-v1", "source_page_index": 4,
+            "input_field_ids": [by_letter["B"][jurisdiction_code], by_letter["C"][jurisdiction_code]],
+            "output_field_ids": [d_field_id]})
+    return candidates, rules
 
 
 def _extract_t2203_credit_rate_bases_pdfplumber(

@@ -45,7 +45,7 @@ from .static_layout_pdfplumber import _attach_t2203_territorial_optional_aliases
 from .static_layout_pdfplumber import _extract_t2203_central_58600_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_western_special_rows_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_western_credit_block_geometry
-from .static_layout_pdfplumber import _extract_t2203_lettered_credit_fields_pdfplumber
+from .static_layout_pdfplumber import _extract_t2203_lettered_credit_fields_geometry
 from .static_layout_pdfplumber import _extract_t2203_credit_rate_bases_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_central_s11mj_subtotals_pdfplumber
 from .static_layout_pdfplumber import _extract_t2203_western_subtotals_pdfplumber
@@ -12913,9 +12913,12 @@ def extract_t2203_final_credit_totals(
 
 def extract_t2203_lettered_credit_fields(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """Use PDFPlumber for NL/PE/NS lettered A/B/C values and rules."""
-    return _extract_t2203_lettered_credit_fields_pdfplumber(pdf_bytes, edition_id, language)
+    """Extract NL/PE/NS lettered A/B/C values from intrinsic page geometry."""
+    return _extract_t2203_lettered_credit_fields_geometry(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 def extract_t2203_credit_rate_bases(
     pdf_bytes: bytes, edition_id: str, language: str,

@@ -1,0 +1,28 @@
+{
+  "category": "P6",
+  "experiment": "Move the T2203 NL/PE/NS lettered credit block extractor to PageGeometry",
+  "fixtures": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "results": {
+    "fields_per_language": 9,
+    "rules_per_language": 6,
+    "pdfium_field_id_and_rule_parity": "exact",
+    "pdfium_description_and_rule_text_parity": "exact",
+    "pdfium_writable_bbox_max_drift_points": 0.192,
+    "pdfium_label_bbox_max_drift_points": 1.863,
+    "pdfium_operator_evidence_bbox_max_drift_points": 4.434,
+    "legacy_pdfplumber_description_and_rule_parity": "exact",
+    "backend_parity_test": "1 passed",
+    "bilingual_ingest_fill_roundtrip": "2 passed",
+    "coordinate_space": "page_top_left_points",
+    "legacy_pdfplumber_writable_bbox_max_drift_points": 0.191,
+    "legacy_pdfplumber_label_bbox_parity": "exact"
+  },
+  "tradeoffs_and_limits": [
+    "The intrinsic geometry version anchors the writable box bottom to the cell rule, moving the legacy text-bound bottom by at most 0.191 points; this reaches the printed cell edge consistently across backends.",
+    "The PDFium word boxes stop above the printed cell's bottom rule. The extractor now anchors the bottom to the unique nearby horizontal cell rule, preserving field bounds across backends.",
+    "There are 32 other direct pdfplumber.open calls remaining in static_layout_pdfplumber.py."
+  ]
+}
