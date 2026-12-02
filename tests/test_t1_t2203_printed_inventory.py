@@ -3,7 +3,6 @@
 import json
 import hashlib
 import os
-import re
 import shutil
 import sqlite3
 from pathlib import Path
@@ -242,6 +241,11 @@ from cra_forms.static_runtime import (
 
 ROOT = Path(__file__).parents[1]
 SOURCES = ROOT / "data/sources/t1-t2203"
+
+
+def _digit_sequence_pattern(value: str) -> str:
+    """Match exact numeric digits across backend word-token boundaries."""
+    return r"\s*".join(value)
 
 
 def _review_static_candidates(pdf: Path, database: Path, field_ids: list[str]) -> None:
@@ -8168,10 +8172,12 @@ def test_t2203_part5_provincial_amounts_roundtrip_bilingually(tmp_path, language
     for number in range(1, 13):
         amount = f"{number * 100}.25"
         whole, cents = amount.split(".")
-        whole_pattern = (rf"\b{whole[:-3]}\s*{whole[-3:]}\b" if len(whole) > 3
-                         else rf"\b{whole}\b")
-        whole_rects = completed_page.find_word_pattern(whole_pattern)
-        cents_rects = completed_page.find_word_pattern(rf"\b{re.escape(cents)}\b")
+        whole_rects = completed_page.find_word_pattern(
+            rf"\b{_digit_sequence_pattern(whole)}\b",
+        )
+        cents_rects = completed_page.find_word_pattern(
+            rf"\b{_digit_sequence_pattern(cents)}\b",
+        )
         field = fields[str(number)]
         assert sum(
             field["x0"] <= rect.left < rect.right < field["decimal_divider_x"]
@@ -8396,22 +8402,34 @@ def test_t2203_part2_inputs_roundtrip_bilingually(tmp_path, language, suffix):
         output, database, "T2203", "T2203-2025-printed", language, list(values),
     )
     assert {field["field_id"]: field["value"] for field in readback["fields"]} == values
-    with pymupdf.open(output) as completed:
-        for line, field in fields.items():
-            numeric = values[field["field_id"]]
-            if field["value_type"] == "percentage":
-                visible = [rect for rect in completed[3].search_for(numeric)
-                           if field["x0"] <= rect.x0 < rect.x1 <= field["x1"]
-                           and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]]
-                assert len(visible) == 1, line
-            else:
-                whole, cents = numeric.split(".")
-                assert sum(field["x0"] <= rect.x0 < rect.x1 < field["decimal_divider_x"]
-                           and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
-                           for rect in completed[3].search_for(whole)) == 1
-                assert sum(field["decimal_divider_x"] < rect.x0 < rect.x1 <= field["x1"]
-                           and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
-                           for rect in completed[3].search_for(cents)) == 1
+    completed_page = read_pdf_geometry(
+        output.read_bytes(), PdfiumBackend(), page_indices=(3,),
+    )[0]
+    for line, field in fields.items():
+        numeric = values[field["field_id"]]
+        if field["value_type"] == "percentage":
+            whole, cents = numeric.split(".")
+            matches = completed_page.find_word_pattern(
+                rf"\b{_digit_sequence_pattern(whole)}\s*\.\s*{_digit_sequence_pattern(cents)}\b",
+            )
+            visible = [rect for rect in matches
+                       if field["x0"] <= rect.left < rect.right <= field["x1"]
+                       and field["y0"] <= rect.top < rect.bottom <= field["y1"]]
+            assert len(visible) == 1, line
+        else:
+            whole, cents = numeric.split(".")
+            whole_rects = completed_page.find_word_pattern(
+                rf"\b{_digit_sequence_pattern(whole)}\b",
+            )
+            cents_rects = completed_page.find_word_pattern(
+                rf"\b{_digit_sequence_pattern(cents)}\b",
+            )
+            assert sum(field["x0"] <= rect.left < rect.right < field["decimal_divider_x"]
+                       and field["y0"] <= rect.top < rect.bottom <= field["y1"]
+                       for rect in whole_rects) == 1
+            assert sum(field["decimal_divider_x"] < rect.left < rect.right <= field["x1"]
+                       and field["y0"] <= rect.top < rect.bottom <= field["y1"]
+                       for rect in cents_rects) == 1
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])

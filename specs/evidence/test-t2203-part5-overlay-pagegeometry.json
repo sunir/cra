@@ -10,8 +10,8 @@
     "fields_checked_per_language": 12,
     "whole_and_cents_segments_checked_per_language": 24,
     "assertions_preserved": ["each whole-number match occurs exactly once within its field and left of the decimal divider", "each cents match occurs within the same field and right of the divider"],
-    "observed_tokenization": "PDFium splits the 1100 and 1200 whole values across adjacent tokens (1 + 100/200); the intrinsic regex permits whitespace between the leading thousands digit and final three digits, while bbox containment still applies."
+    "observed_tokenization": "PDFium splits some values across adjacent digit tokens; the shared intrinsic pattern permits whitespace between digits while preserving the exact sequence and bbox containment."
   },
-  "assessment": "The post-fill overlay location check now uses PageGeometry.find_word_pattern and the PDFium backend. Both language cases preserved the field-level placement checks; token-boundary normalization was needed for thousands-grouped values.",
+  "assessment": "The post-fill overlay location check now uses PageGeometry.find_word_pattern and the PDFium backend. Both language cases preserved the field-level placement checks; the generalized token-boundary helper was rerun and passed for both languages.",
   "date": "2026-12-02"
 }

@@ -676,3 +676,8 @@ The Part 1 allocation roundtrip was migrated the same way: all 28 fields per
 language had whole and cents fragments checked against the correct side of the
 divider, and English/French passed (2/2). See [Part 1 overlay
 evidence](evidence/test-t2203-part1-allocation-overlay-pagegeometry.json).
+The Part 2 overlay roundtrip now uses the same intrinsic digit-sequence helper
+for decimal and percentage values. All 10 fields per language passed their
+whole/cents or full-percent bbox assertions, in addition to read/fill/readback
+(2/2). Part 1 and Part 5 were also rerun after adding digit-token-boundary
+handling; both passed both languages (4/4). See [Part 2 overlay evidence](evidence/test-t2203-part2-overlay-pagegeometry.json).

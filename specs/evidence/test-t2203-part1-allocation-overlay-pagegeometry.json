@@ -11,6 +11,6 @@
     "whole_and_cents_segments_checked_per_language": 56,
     "assertions_preserved": ["each whole amount occurs exactly once left of its decimal divider", "each cents amount occurs exactly once right of its decimal divider", "each amount remains inside its field's page bbox"]
   },
-  "assessment": "The end-to-end Part 1 allocation test now uses PageGeometry.find_word_pattern with the PDFium backend instead of PyMuPDF.search_for. It keeps the same exact numeric fragments and field-side bbox requirements; both languages passed.",
+  "assessment": "The end-to-end Part 1 allocation test now uses PageGeometry.find_word_pattern with the PDFium backend instead of PyMuPDF.search_for. It keeps the exact whole/cents digit queries and field-side bbox requirements; both language cases passed again in the combined overlay rerun.",
   "date": "2026-12-02"
 }

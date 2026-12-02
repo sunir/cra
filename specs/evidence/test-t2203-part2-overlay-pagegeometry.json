@@ -1,0 +1,16 @@
+{
+  "experiment": "[P6] Replace PyMuPDF search_for with PageGeometry on T2203 Part 2 overlay checks",
+  "hypothesis": "PDFium-backed PageGeometry can verify exact filled decimal and percentage digits within their target field boxes on Part 2.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'part2_inputs_roundtrip_bilingually'",
+    "passed": 2,
+    "failed": 0,
+    "deselected": 327,
+    "languages": ["en", "fr"],
+    "fields_checked_per_language": 10,
+    "assertions_preserved": ["whole and cents remain on the correct side of each decimal divider", "percentage amount and decimal mark are found inside their field bbox", "all reads use the PageGeometry API with PDFium backend"],
+    "tokenization_policy": "The query allows whitespace between exact digits because PDFium can expose one visual numeric value as adjacent digit tokens; all matching boxes must still be contained in the candidate field."
+  },
+  "assessment": "The Part 2 end-to-end read/fill/readback and rendered-text bbox checks pass in both languages using PageGeometry.find_word_pattern. The first attempt exposed digit tokenization at line 10 ('11' as '1' + '1'); the shared digit-sequence query was then verified in both languages.",
+  "date": "2026-12-02"
+}
