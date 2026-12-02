@@ -7,18 +7,19 @@ import subprocess
 import sys
 from pathlib import Path
 
-import pymupdf
+from reportlab.pdfgen import canvas
 
 ROOT = Path(__file__).parents[1]
 
 
 def _pdf(path: Path, label: str, box_x: float) -> None:
-    doc = pymupdf.open()
-    page = doc.new_page(width=612, height=792)
-    page.insert_text((30, 100), label)
-    page.draw_rect(pymupdf.Rect(box_x, 84, box_x + 90, 108), color=(0, 0, 0), width=.7)
-    doc.save(path)
-    doc.close()
+    page = canvas.Canvas(str(path), pagesize=(612, 792))
+    page.setFont("Helvetica", 11)
+    page.drawString(30, 792 - 100, label)
+    page.setStrokeColorRGB(0, 0, 0)
+    page.setLineWidth(.7)
+    page.rect(box_x, 792 - 108, 90, 24, stroke=1, fill=0)
+    page.save()
 
 
 def test_bilingual_static_pair_suggestions_keep_semantics_unasserted(tmp_path):

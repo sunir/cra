@@ -1,0 +1,16 @@
+{
+  "category": "P6",
+  "experiment": "Replace PyMuPDF synthetic bilingual static-PDF fixture generation with ReportLab",
+  "fixture": "synthetic one-page English/French line 10100 form",
+  "results": {
+    "PyMuPDF_importing_test_modules_before": 14,
+    "PyMuPDF_importing_test_modules_after": 13,
+    "PyMuPDF_usages_removed_from_module": 3,
+    "bilingual_static_pair_tests": "2 passed",
+    "pairing_and_review_assertions": "passed"
+  },
+  "tradeoffs_and_limits": [
+    "ReportLab uses a PDF bottom-left origin, so fixture coordinates are converted from the former top-left inputs.",
+    "This removes a test helper use but does not remove PyMuPDF from the optional test extra; 13 test modules still import it."
+  ]
+}
