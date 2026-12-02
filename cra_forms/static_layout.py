@@ -2083,9 +2083,12 @@ def extract_t2203_sk428mj_dependent_children_rules(
 
 def extract_t2203_sks2mj_page68_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Map Saskatchewan spouse-transfer Schedule SK(S2)MJ on PDF page 68."""
-    return _extract_t2203_sks2mj_page68_pdfplumber(pdf_bytes, edition_id, language)
+    return _extract_t2203_sks2mj_page68_pdfplumber(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 
 def extract_t2203_sks2mj_page68_rules(

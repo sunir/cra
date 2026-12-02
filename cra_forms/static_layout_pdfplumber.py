@@ -6240,6 +6240,7 @@ def _extract_t2203_sk428mj_dependent_children_pdfplumber(
 
 def _extract_t2203_sks2mj_page68_pdfplumber(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Map Saskatchewan spouse-transfer Schedule SK(S2)MJ on PDF page 68."""
     if language not in {"en", "fr"}:
@@ -6290,105 +6291,94 @@ def _extract_t2203_sks2mj_page68_pdfplumber(
                  if line in {"1", "2", "3", "4", "5", "6"} else
                  (line, x0, x1, div, top, bottom, mx, my, op)
                  for line, x0, x1, div, top, bottom, mx, my, op in specs]
-    with pdfplumber.open(BytesIO(pdf_bytes)) as doc:
-        if len(doc.pages) <= 67:
-            raise ValueError("T2203 SK(S2)MJ page 68 is missing")
-        page = doc.pages[67]
-        raw_words = page.extract_words(x_tolerance=1.5, y_tolerance=3)
-        text = " ".join(w["text"] for w in raw_words)
-        required = [title, "53,463" if en else "53 463 $", "10.5%" if en else "10,5 %", "58640", *labels.values()]
-        if not _localized_label_tokens_present(required, text):
-            raise ValueError("T2203 SK(S2)MJ page-68 localized content does not match")
-        horizontals: list[tuple[float, float, float]] = []
-        verticals: list[tuple[float, float, float]] = []
-        def add_segment(x0,y0,x1,y1):
-            if abs(y0-y1)<.1: horizontals.append((float(y0),*sorted((float(x0),float(x1)))))
-            elif abs(x0-x1)<.1: verticals.append((float(x0),*sorted((float(y0),float(y1)))))
-        for line_item in page.lines:
-            add_segment(line_item["x0"],line_item["top"],line_item["x1"],line_item["bottom"])
-        for rect in page.rects:
-            x0,y0,x1,y1=(rect[key] for key in ("x0","top","x1","bottom"))
-            add_segment(x0,y0,x1,y0); add_segment(x1,y0,x1,y1)
-            add_segment(x1,y1,x0,y1); add_segment(x0,y1,x0,y0)
-        for curve in page.curves:
-            points=[(float(x),float(y)) for x,y in curve.get("pts",[])]
-            for (x0,y0),(x1,y1) in zip(points,points[1:]): add_segment(x0,y0,x1,y1)
-        words = [(w["x0"],w["top"],w["x1"],w["bottom"],w["text"],0,0,0) for w in raw_words]
-        out = []
-        for line, left, right, divider, top, bottom, marker_x, marker_y, operator in specs:
-            x0 = left + (12. if operator else 0.)
-            markers = [w for w in words if w[4] == line and abs(w[0] - marker_x) < 1.
-                       and abs(w[1] - marker_y) < 1.5]
-            covered = x0
-            for lo, hi in sorted((lo, hi) for y, lo, hi in horizontals
-                                 if abs(y - bottom) < .3 and hi >= x0 - .7 and lo <= right + .7):
-                if lo > covered + .8:
-                    break
-                covered = max(covered, hi)
-            has_divider = any(abs(x - divider) < .3 and y0 - .3 <= top and y1 + 1.3 >= bottom
-                              for x, y0, y1 in verticals)
-            if len(markers) != 1 or covered < right - .8 or not has_divider:
-                raise ValueError(f"T2203 SK(S2)MJ line {line} geometry is missing")
-            occurrence = 1 if line == "7" else 0
-            out.append({
-                "field_id": f"T2203:{edition_id}:sks2mj:page68:line:{line}:{occurrence}:decimal",
-                "identifier_kind": "line", "printed_identifier": line,
-                "section_id": "SK(S2)MJ-spouse-transfer", "occurrence": occurrence,
-                "value_type": "decimal", "description": f"SK(S2)MJ line {line}: {labels[line]}.",
-                "page_index": 67, "bbox": [x0 + .5, top + .5, right - .5, bottom - .5],
-                "label_bbox": list(map(float, markers[0][:4])),
-                "coordinate_space": "pymupdf_page_top_left_points",
-                "extraction_method": "t2203-sks2mj-page68-v1",
-                "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
-                "evidence": {"form_section": "Schedule SK(S2)MJ Saskatchewan spouse transfer",
-                             "printed_line": line, "localized_source_text": labels[line],
-                             "cell_x": [x0, right], "cell_y": [top, bottom],
-                             "decimal_divider_x": divider, "operator_excluded": operator,
-                             "fixed_constants": {"4": ["$1,000 maximum" if en else "maximum 1 000 $"],
-                                                 "7": ["$53,463 threshold", "10.5% divisor"] if en else
-                                                      ["seuil de 53 463 $", "diviseur de 10,5 %"]}.get(line, [])},
-            })
-        # The high-income branch has a separate handwritten input for the
-        # spouse's SK428 line 8 amount, followed by the calculated line-7
-        # result. Both share the printed line-7 marker.
-        source_left, source_right = ((230.75, 312.25) if en else (221.75, 303.25))
-        source_divider = 294. if en else 285.
-        source_top, source_bottom = 369., 381.
-        source_markers = [w for w in words if w[4] == "7" and abs(w[0] - 477.) < 1.
-                          and abs(w[1] - (372. if en else 372.)) < 1.5]
-        source_covered = max((hi for y, lo, hi in horizontals
-                              if abs(y - source_bottom) < .3 and lo <= source_left + .8
-                              and hi >= source_right - .8), default=0.)
-        source_has_divider = any(abs(x - source_divider) < .3
-                                 and y0 - .3 <= source_top and y1 + 1.3 >= source_bottom
-                                 for x, y0, y1 in verticals)
-        if (len(source_markers) != 1 or source_covered < source_right - .8
-                or not source_has_divider):
-            raise ValueError("T2203 SK(S2)MJ line-7 branch source geometry is missing")
+    pages = read_pdf_geometry(pdf_bytes, backend=backend, page_indices=(67,))
+    if not pages:
+        raise ValueError("T2203 SK(S2)MJ page 68 is missing")
+    page = pages[0]
+    words = [
+        (word.bbox.left, word.bbox.top, word.bbox.right, word.bbox.bottom,
+         word.text or "", 0, 0, 0)
+        for row in page.word_rows(y_tolerance=3.0) for word in row
+    ]
+    text = page.text
+    required = [title, "53,463" if en else "53 463 $", "10.5%" if en else "10,5 %", "58640", *labels.values()]
+    if not _localized_label_tokens_present(required, text):
+        raise ValueError("T2203 SK(S2)MJ page-68 localized content does not match")
+    horizontals, verticals = page.axis_aligned_segments()
+    out = []
+    for line, left, right, divider, top, bottom, marker_x, marker_y, operator in specs:
+        x0 = left + (12. if operator else 0.)
+        markers = [w for w in words if w[4] == line and abs(w[0] - marker_x) < 1.
+                   and abs(w[1] - marker_y) < 1.5]
+        covered = x0
+        for lo, hi in sorted((lo, hi) for y, lo, hi in horizontals
+                             if abs(y - bottom) < .3 and hi >= x0 - .7 and lo <= right + .7):
+            if lo > covered + .8:
+                break
+            covered = max(covered, hi)
+        has_divider = any(abs(x - divider) < .3 and y0 - .3 <= top and y1 + 1.3 >= bottom
+                          for x, y0, y1 in verticals)
+        if len(markers) != 1 or covered < right - .8 or not has_divider:
+            raise ValueError(f"T2203 SK(S2)MJ line {line} geometry is missing")
+        occurrence = 1 if line == "7" else 0
         out.append({
-            "field_id": f"T2203:{edition_id}:sks2mj:page68:line:7:0:decimal",
-            "identifier_kind": "line", "printed_identifier": "7",
-            "section_id": "SK(S2)MJ-spouse-transfer", "occurrence": 0,
-            "value_type": "decimal",
-            "description": ("SK(S2)MJ line 7 branch input: amount from line 8 of spouse's Form SK428." if en else
-                            "Entrée de la ligne 7 de l'annexe SK(S2)MJ : montant de la ligne 8 du formulaire SK428 de l'époux."),
-            "page_index": 67, "bbox": [source_left + .5, source_top + .5, source_right - .5, source_bottom - .5],
-            "label_bbox": list(map(float, source_markers[0][:4])),
-            "coordinate_space": "pymupdf_page_top_left_points",
+            "field_id": f"T2203:{edition_id}:sks2mj:page68:line:{line}:{occurrence}:decimal",
+            "identifier_kind": "line", "printed_identifier": line,
+            "section_id": "SK(S2)MJ-spouse-transfer", "occurrence": occurrence,
+            "value_type": "decimal", "description": f"SK(S2)MJ line {line}: {labels[line]}.",
+            "page_index": 67, "bbox": [x0 + .5, top + .5, right - .5, bottom - .5],
+            "label_bbox": list(map(float, markers[0][:4])),
+            "coordinate_space": page.coordinate_space,
             "extraction_method": "t2203-sks2mj-page68-v1",
-            "status": "geometry_candidate_review_required", "decimal_divider_x": source_divider,
+            "status": "geometry_candidate_review_required", "decimal_divider_x": divider,
             "evidence": {"form_section": "Schedule SK(S2)MJ Saskatchewan spouse transfer",
-                         "printed_line": "7", "occurrence": 0,
-                         "localized_source_text": "Amount from line 8 of their Form SK428" if en else
-                                                  "Montant de la ligne 8 de son formulaire SK428",
-                         "cell_x": [source_left, source_right], "cell_y": [source_top, source_bottom],
-                         "decimal_divider_x": source_divider, "operator_excluded": False,
-                         "branch_role": "high_income_source_amount"},
+                         "printed_line": line, "localized_source_text": labels[line],
+                         "cell_x": [x0, right], "cell_y": [top, bottom],
+                         "decimal_divider_x": divider, "operator_excluded": operator,
+                         "fixed_constants": {"4": ["$1,000 maximum" if en else "maximum 1 000 $"],
+                                             "7": ["$53,463 threshold", "10.5% divisor"] if en else
+                                                  ["seuil de 53 463 $", "diviseur de 10,5 %"]}.get(line, [])},
         })
-        if len(out) != 14:
-            raise ValueError("T2203 SK(S2)MJ page 68 must yield fourteen amount fields")
-        return out
-
+    # The high-income branch has a separate handwritten input for the
+    # spouse's SK428 line 8 amount, followed by the calculated line-7
+    # result. Both share the printed line-7 marker.
+    source_left, source_right = ((230.75, 312.25) if en else (221.75, 303.25))
+    source_divider = 294. if en else 285.
+    source_top, source_bottom = 369., 381.
+    source_markers = [w for w in words if w[4] == "7" and abs(w[0] - 477.) < 1.
+                      and abs(w[1] - (372. if en else 372.)) < 1.5]
+    source_covered = max((hi for y, lo, hi in horizontals
+                          if abs(y - source_bottom) < .3 and lo <= source_left + .8
+                          and hi >= source_right - .8), default=0.)
+    source_has_divider = any(abs(x - source_divider) < .3
+                             and y0 - .3 <= source_top and y1 + 1.3 >= source_bottom
+                             for x, y0, y1 in verticals)
+    if (len(source_markers) != 1 or source_covered < source_right - .8
+            or not source_has_divider):
+        raise ValueError("T2203 SK(S2)MJ line-7 branch source geometry is missing")
+    out.append({
+        "field_id": f"T2203:{edition_id}:sks2mj:page68:line:7:0:decimal",
+        "identifier_kind": "line", "printed_identifier": "7",
+        "section_id": "SK(S2)MJ-spouse-transfer", "occurrence": 0,
+        "value_type": "decimal",
+        "description": ("SK(S2)MJ line 7 branch input: amount from line 8 of spouse's Form SK428." if en else
+                        "Entrée de la ligne 7 de l'annexe SK(S2)MJ : montant de la ligne 8 du formulaire SK428 de l'époux."),
+        "page_index": 67, "bbox": [source_left + .5, source_top + .5, source_right - .5, source_bottom - .5],
+        "label_bbox": list(map(float, source_markers[0][:4])),
+        "coordinate_space": page.coordinate_space,
+        "extraction_method": "t2203-sks2mj-page68-v1",
+        "status": "geometry_candidate_review_required", "decimal_divider_x": source_divider,
+        "evidence": {"form_section": "Schedule SK(S2)MJ Saskatchewan spouse transfer",
+                     "printed_line": "7", "occurrence": 0,
+                     "localized_source_text": "Amount from line 8 of their Form SK428" if en else
+                                              "Montant de la ligne 8 de son formulaire SK428",
+                     "cell_x": [source_left, source_right], "cell_y": [source_top, source_bottom],
+                     "decimal_divider_x": source_divider, "operator_excluded": False,
+                     "branch_role": "high_income_source_amount"},
+    })
+    if len(out) != 14:
+        raise ValueError("T2203 SK(S2)MJ page 68 must yield fourteen amount fields")
+    return out
 
 def _extract_t2203_sks12mj_page70_pdfplumber(
     pdf_bytes: bytes, edition_id: str, language: str,
