@@ -1,0 +1,21 @@
+{
+  "experiment": "[P6] Compare licensed PageGeometry backends on exact T2203 provincial tax-table rule phrases",
+  "hypothesis": "PdfPlumberBackend can preserve the exact localized source-phrase checks for PE, NS, and ON tax tables that did not pass with PdfiumBackend.",
+  "result": {
+    "method": "For each PE, NS, and ON tax-table page in English and French, generate the catalogued rules and count exact localized_source_text/rule_text substrings in PageGeometry.text returned by each backend.",
+    "backends": {
+      "pdfplumber": {"missing_exact_phrases": 60, "total_phrases": 132},
+      "pypdfium2": {"missing_exact_phrases": 60, "total_phrases": 132}
+    },
+    "per_form_language": {
+      "PE": {"en_missing": 10, "fr_missing": 10, "phrases_per_language": 22},
+      "NS": {"en_missing": 10, "fr_missing": 10, "phrases_per_language": 22},
+      "ON": {"en_missing": 10, "fr_missing": 10, "phrases_per_language": 22}
+    },
+    "diagnostic": "All words in a sample missing phrase occur in backend text in sequence, but table values, dash operators, and neighboring column text are interleaved, so exact phrase substring checks fail.",
+    "pymupdf_baseline": "The existing PyMuPDF extraction satisfies the exact phrases in the current tests.",
+    "runtime_code_changed": false
+  },
+  "assessment": "PdfPlumber does not improve exact table phrase ordering over PDFium for these six cases. Keep the current PyMuPDF-backed assertion until a geometry-based source-evidence check can preserve its strength; do not weaken the phrase check to token presence.",
+  "date": "2026-12-02"
+}
