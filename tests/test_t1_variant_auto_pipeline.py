@@ -7,16 +7,30 @@ import sqlite3
 import subprocess
 import sys
 
-import pymupdf
 import pytest
 from jsonschema import Draft202012Validator
 
 from cra_forms.catalog import describe_form
 from cra_forms.ingest import _validate_declared_capability_scope, ingest_pdf
+from cra_forms.pdf_raster import RasterPage, render_pdf_raster
 from cra_forms.runtime import fill_form, read_form
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def _widget_pixels(raster: RasterPage, widget: dict, scale: float) -> bytes:
+    x0 = max(0, round(widget["canonical_x0"] * scale))
+    y0 = max(0, round(widget["canonical_y0"] * scale))
+    x1 = min(raster.pixel_width, round(widget["canonical_x1"] * scale))
+    y1 = min(raster.pixel_height, round(widget["canonical_y1"] * scale))
+    stride = raster.pixel_width
+    return b"".join(
+        raster.grayscale[y * stride + x0:y * stride + x1]
+        for y in range(y0, y1)
+    )
+
+
 T1_RETURNS = [
     ("5011-R", "t1-yukon", 274, 258, 274, 258),
     ("5012-R", "t1-northwest-territories", 271, 255, 271, 255),
@@ -633,28 +647,30 @@ def test_t1_variant_auto_maps_reads_fills_and_renders_all_mapped_fields(
         )
         assert cli_values_by_id[residence_category_id] == ("Other" if language == "en" else "Autre")
 
-    scale = 2
-    matrix = pymupdf.Matrix(scale, scale)
-    with pymupdf.open(pdf) as source, pymupdf.open(output) as populated:
-        source_pages = [page.get_pixmap(matrix=matrix, annots=True, alpha=False) for page in source]
-        populated_pages = [page.get_pixmap(matrix=matrix, annots=True, alpha=False) for page in populated]
-
-    def widget_pixels(pixmap, widget):
-        x0 = max(0, round(widget["canonical_x0"] * scale) - pixmap.x)
-        y0 = max(0, round(widget["canonical_y0"] * scale) - pixmap.y)
-        x1 = min(pixmap.width, round(widget["canonical_x1"] * scale) - pixmap.x)
-        y1 = min(pixmap.height, round(widget["canonical_y1"] * scale) - pixmap.y)
-        stride = pixmap.width * pixmap.n
-        return b"".join(
-            pixmap.samples[y * stride + x0 * pixmap.n:y * stride + x1 * pixmap.n]
-            for y in range(y0, y1)
+    scale = 2.0
+    page_indices = sorted({
+        widget["page_index"] for field in writable for widget in field["widgets"]
+    })
+    blank_bytes = pdf.read_bytes()
+    populated_bytes = output.read_bytes()
+    source_pages = {
+        page_index: render_pdf_raster(
+            blank_bytes, page_index, scale=scale, include_annotations=True,
         )
+        for page_index in page_indices
+    }
+    populated_pages = {
+        page_index: render_pdf_raster(
+            populated_bytes, page_index, scale=scale, include_annotations=True,
+        )
+        for page_index in page_indices
+    }
 
     unchanged = [
         field["field_id"] for field in writable
         if not any(
-            widget_pixels(source_pages[widget["page_index"]], widget)
-            != widget_pixels(populated_pages[widget["page_index"]], widget)
+            _widget_pixels(source_pages[widget["page_index"]], widget, scale)
+            != _widget_pixels(populated_pages[widget["page_index"]], widget, scale)
             for widget in field["widgets"]
         )
     ]

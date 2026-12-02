@@ -1,0 +1,20 @@
+{
+  "category": "P6",
+  "experiment": "Replace PyMuPDF rendering in bilingual Yukon, Northwest Territories, and nonresident T1 variant regressions with PDFium raster adapter",
+  "results": {
+    "PyMuPDF_importing_test_modules_before": 10,
+    "PyMuPDF_importing_test_modules_after": 9,
+    "PyMuPDF_usages_removed_from_module": 3,
+    "variants": ["5011-R", "5012-R", "5013-R"],
+    "languages_per_variant": ["en", "fr"],
+    "writable_fields_per_language_across_variants": 776,
+    "writable_field_regions_with_pixel_changes_per_language": 776,
+    "regression_tests": "6 passed",
+    "annotation_rendering_required": true
+  },
+  "tradeoffs_and_limits": [
+    "PDFium annotation rendering is enabled to show interactive field appearances; default PDFium raster output suppresses them.",
+    "Tests preserve the PyMuPDF per-widget pixel-change criterion, not pixel-level renderer equivalence.",
+    "PyMuPDF remains in the optional test extra and 9 test modules still import it."
+  ]
+}
