@@ -8410,9 +8410,12 @@ def extract_t2203_nt428mj_page99_rules(
 
 def extract_t2203_nu428mj_page100_candidates(
     pdf_bytes: bytes, edition_id: str, language: str,
+    *, backend: PdfGeometryBackend | None = None,
 ) -> list[dict[str, Any]]:
     """Map the four Nunavut progressive-tax columns and their line-9 result (PDF page 100)."""
-    return _extract_t2203_nu428mj_page100_pdfplumber(pdf_bytes, edition_id, language)
+    return _extract_t2203_nu428mj_page100_pdfplumber(
+        pdf_bytes, edition_id, language, backend=backend,
+    )
 
 def extract_t2203_nu428mj_page100_rules(
     edition_id: str, language: str, candidates: Sequence[Mapping[str,Any]],

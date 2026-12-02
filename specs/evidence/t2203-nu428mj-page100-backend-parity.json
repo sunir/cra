@@ -1,0 +1,19 @@
+{
+  "experiment": "T2203 NU428MJ page 100 intrinsic geometry backend parity",
+  "project": "P6",
+  "hypothesis": "The 17-cell Nunavut tax table extractor can use the intrinsic PageGeometry model with PDFium while preserving pdfplumber output geometry and semantics.",
+  "inputs": [
+    "data/sources/t1-t2203/t2203-25e.pdf",
+    "data/sources/t1-t2203/t2203-25f.pdf"
+  ],
+  "result": {
+    "languages_checked": 2,
+    "records_per_language": 17,
+    "identity_and_metadata_equal": true,
+    "cell_bbox_max_delta_points": 0.0,
+    "label_bbox_max_delta_points": 1.8630346679686909,
+    "test": "uv run pytest -q tests/test_pdf_backend_facade.py -k 'central_58040 or nu428mj_page100_candidates'; uv run pytest -q tests/test_t1_t2203_printed_inventory.py -k nu428mj_page100_tax_table_cells_rules_and_roundtrip",
+    "test_result": "2 parity tests passed; 2 bilingual ingestion, rule and fill/readback cases passed"
+  },
+  "limitations": "This experiment covers one extractor only. The extractor module still has 48 direct pdfplumber.open calls; the project is not yet proven compliant across all dependency sets."
+}
