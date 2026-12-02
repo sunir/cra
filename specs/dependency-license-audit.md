@@ -600,3 +600,8 @@ A static-cell CLI roundtrip test in `test_generic_runtime.py` now uses a
 ReportLab vector fixture and verifies the filled value with
 `PageGeometry.text_in_rect`; the exact candidate-bbox and CLI readback
 assertions passed 1/1. See [PageGeometry static-cell roundtrip evidence](evidence/test-generic-runtime-pagegeometry-static-cell-roundtrip.json).
+
+Three more generic-runtime static-cell tests now use a shared ReportLab vector
+fixture with pypdf metadata and crop transforms. Hash rejection, cropped-cell
+fill/readback, and OCR candidate-box tests passed 3/3. See [static-cell fixture
+migration evidence](evidence/test-generic-runtime-reportlab-static-cell-fixtures.json).

@@ -43,6 +43,26 @@ from cra_forms import __main__ as cli
 ROOT = Path(__file__).parents[1]
 
 
+def _reportlab_static_cell_pdf(path: Path, *, cropped: bool = False) -> None:
+    """Write a small vector form fixture with a printed amount cell."""
+    canvas = Canvas(str(path), pagesize=(300, 200))
+    canvas.drawString(20, 200 - 101, "Amount")
+    canvas.setLineWidth(0.7)
+    canvas.rect(100, 200 - 110, 100, 25, stroke=1, fill=0)
+    canvas.showPage()
+    canvas.save()
+    if cropped:
+        reader = PdfReader(path)
+        reader.pages[0].cropbox.lower_left = (10, 10)
+        reader.pages[0].cropbox.upper_right = (290, 190)
+        writer = PdfWriter()
+        writer.add_page(reader.pages[0])
+        cropped_path = path.with_name(path.stem + "-cropped.pdf")
+        with cropped_path.open("wb") as stream:
+            writer.write(stream)
+        cropped_path.replace(path)
+
+
 def _harvest_pinned_t2_form_id(tmp_path, monkeypatch, capsys, form_id):
     """Replay one bilingual T2 form-ID harvest using hash-checked CRA fixtures."""
     manifests = {}
@@ -832,20 +852,17 @@ def test_real_t1_standard_print_static_candidate_cli_roundtrip(tmp_path, languag
 
 def test_generic_static_cell_fill_rejects_hash_mismatch_before_output(tmp_path):
     pdf = tmp_path / "cra-static-form.pdf"
-    doc = pymupdf.open()
-    page = doc.new_page(width=300, height=200)
-    page.insert_text((20, 101), "Amount")
-    page.draw_rect(pymupdf.Rect(100, 85, 200, 110), color=(0, 0, 0), width=0.7)
-    doc.save(pdf)
-    doc.close()
+    _reportlab_static_cell_pdf(pdf)
     database = tmp_path / "intake.sqlite"
     intake = ingest_unclassified_pdf(pdf, database)
     persist_static_layout_discovery(str(database), discover_static_layout(pdf.read_bytes()))
     candidate = discover_static_layout(pdf.read_bytes())["pages"][0]["candidates"][0]
     changed = tmp_path / "changed.pdf"
-    with pymupdf.open(pdf) as source:
-        source.set_metadata({"title": "changed"})
-        source.save(changed)
+    writer = PdfWriter()
+    writer.append(PdfReader(pdf))
+    writer.add_metadata({"/Title": "changed"})
+    with changed.open("wb") as stream:
+        writer.write(stream)
     output = tmp_path / "must-not-exist.pdf"
     with pytest.raises(ValueError, match="exact hash-pinned blank template"):
         fill_intake_cells(changed, database, intake["sha256"],
@@ -855,13 +872,7 @@ def test_generic_static_cell_fill_rejects_hash_mismatch_before_output(tmp_path):
 
 def test_generic_static_cell_fill_maps_cropped_page_coordinates(tmp_path):
     pdf = tmp_path / "cra-cropped-form.pdf"
-    doc = pymupdf.open()
-    page = doc.new_page(width=300, height=200)
-    page.insert_text((20, 101), "Amount")
-    page.draw_rect(pymupdf.Rect(100, 85, 200, 110), color=(0, 0, 0), width=0.7)
-    page.set_cropbox(pymupdf.Rect(10, 10, 290, 190))
-    doc.save(pdf)
-    doc.close()
+    _reportlab_static_cell_pdf(pdf, cropped=True)
 
     database = tmp_path / "intake.sqlite"
     intake = ingest_unclassified_pdf(pdf, database)
@@ -889,12 +900,7 @@ def test_generic_static_cell_ocr_reads_candidate_box_and_reports_unavailable(
     tmp_path, monkeypatch, capsys,
 ):
     pdf = tmp_path / "cra-static-form.pdf"
-    doc = pymupdf.open()
-    page = doc.new_page(width=300, height=200)
-    page.insert_text((20, 101), "Amount")
-    page.draw_rect(pymupdf.Rect(100, 85, 200, 110), color=(0, 0, 0), width=0.7)
-    doc.save(pdf)
-    doc.close()
+    _reportlab_static_cell_pdf(pdf)
 
     database = tmp_path / "intake.sqlite"
     intake = ingest_unclassified_pdf(pdf, database)

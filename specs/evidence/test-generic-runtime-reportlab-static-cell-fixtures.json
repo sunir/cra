@@ -1,0 +1,20 @@
+{
+  "experiment": "[P6] Replace PyMuPDF static-cell fixtures with ReportLab and pypdf",
+  "hypothesis": "ReportLab vector cell fixtures and pypdf metadata/crop transforms preserve static-cell hash, crop-coordinate, and OCR-read behavior.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_generic_runtime.py -q -k 'generic_static_cell_fill_rejects_hash_mismatch_before_output or generic_static_cell_fill_maps_cropped_page_coordinates or generic_static_cell_ocr_reads_candidate_box_and_reports_unavailable'",
+    "passed": 3,
+    "failed": 0,
+    "deselected": 129,
+    "fixture_writer": "ReportLab",
+    "PDF_metadata_and_crop_transform": "pypdf",
+    "coverage": [
+      "modified metadata is rejected against a hash-pinned template without creating output",
+      "cropped page coordinate mapping fills and reads 42.75",
+      "OCR candidate-box value and unavailable-status CLI assertions"
+    ]
+  },
+  "limitation": "The OCR case uses mocked positioned Tesseract output; actual bilingual OCR quality is verified by the separate real-T1 integration.",
+  "assessment": "Static overlay tests retain their coordinate, hash, and OCR path assertions without PyMuPDF fixture generation.",
+  "date": "2026-12-02"
+}
