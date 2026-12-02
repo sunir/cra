@@ -2,12 +2,18 @@
   "experiment": "[P6] Test PDF.js XFA renderer for the remaining runtime visual check",
   "hypothesis": "The existing PDF.js XFA renderer can verify filled dynamic XFA values and visibility, replacing the remaining PyMuPDF visual assertion without weakening coverage.",
   "result": {
-    "attempted_cases": 2,
-    "renderer_launches": 0,
-    "pdf_documents_rendered": 0,
-    "failure": "Playwright Chromium exited before opening the PDF because libatk-1.0.so.0 is unavailable on this Ubuntu 24.04 host.",
-    "existing_check_retained": "PyMuPDF rendered pixel crops for 20 repeated native-fallback fields, two day-count fields, and one populated-zero calculated amount, in English and French."
+    "initial_host_attempts": 2,
+    "initial_host_renderer_launches": 0,
+    "initial_host_failure": "Playwright Chromium exited before opening the PDF because libatk-1.0.so.0 was unavailable.",
+    "temporary_runtime": "Downloaded and extracted the missing Ubuntu 24.04 Chromium shared libraries under /tmp/cra-chromium-libs; no system packages or repository files were installed for this workaround.",
+    "rerun_command": "LD_LIBRARY_PATH=/tmp/cra-chromium-libs/root/usr/lib/x86_64-linux-gnu uv run --extra test pytest tests/test_generic_runtime.py -q -k 'manifest_free_t2_schedule572_calculated_credit_amounts_roundtrip[en]' (then [fr])",
+    "rerun_passed": 2,
+    "rerun_failed": 0,
+    "languages": ["en", "fr"],
+    "per_case_expected_fields": 23,
+    "assertions": "PDF.js checked the filled values against the blank baseline and verified every selected repeated native-fallback field, day-count field, and populated-zero calculated amount was visible.",
+    "existing_check_removed": "PyMuPDF pixel-crop difference assertion for these selected XFA fields."
   },
-  "assessment": "This run neither confirms nor disproves PDF.js rendering fidelity for these forms. It cannot replace the current XFA visual assertion until the runtime host or CI image supplies Chromium's GTK/ATK shared libraries and both language cases pass. The candidate selector construction reached the renderer invocation, but the browser process failed during startup.",
+  "assessment": "PDF.js provides an independent XFA-aware replacement for the PyMuPDF raster-difference assertion in this T2 Schedule 572 case. It verifies semantic field values and control visibility for both languages, rather than only a pixel difference. This test command requires the host or CI image to provide Chromium's GTK/ATK shared libraries; the repository test itself does not bundle those OS libraries.",
   "date": "2026-12-02"
 }

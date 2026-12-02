@@ -626,9 +626,12 @@ identical in the installed build. PyMuPDF is retained for that XFA appearance
 check until an XFA-capable replacement is verified. Final selected-path tests
 passed 4/4. See [PDFium/XFA visual trade-off evidence](evidence/test-generic-runtime-pdfium-xfa-visual-tradeoff.json).
 
-PDF.js was also attempted for this remaining XFA visual assertion. Both test
-cases failed before rendering because Playwright's Chromium cannot start on
-this host without `libatk-1.0.so.0`; this is an environment failure, not a
-rendering result. The existing PyMuPDF visual check remains in place pending a
-host with Chromium's required shared libraries. See [PDF.js XFA environment
-evidence](evidence/test-generic-runtime-pdfjs-xfa-visual-environment.json).
+The T2 Schedule 572 XFA visual check has now moved from PyMuPDF pixel-difference
+crops to the existing PDF.js renderer. Both languages passed (2/2), checking
+expected values and visibility for 23 selected controls per language, including
+repeated native-fallback fields and a populated zero. PDFium still cannot render
+these dynamic appearances. On this Ubuntu host Chromium initially lacked ATK
+and related shared libraries; unpacking those packages under `/tmp` enabled the
+validation without changing system or repository dependencies. CI and developer
+hosts running this check need Chromium's OS shared libraries. See [PDF.js XFA
+replacement evidence](evidence/test-generic-runtime-pdfjs-xfa-visual-environment.json).

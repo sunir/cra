@@ -4,12 +4,12 @@ import hashlib
 import json
 from html import unescape
 import re
+import shutil
 import sqlite3
 import subprocess
 import sys
 from pathlib import Path
 
-import pymupdf
 import pdfplumber
 import pypdfium2 as pdfium
 import pytest
@@ -5006,18 +5006,54 @@ def test_manifest_free_t2_schedule572_calculated_credit_amounts_roundtrip(
     assert {field["candidate_id"]: field["readback_value"]
             for field in fill_result["written"]} == values
     assert all(field["evidence"][0]["bbox"] for field in fill_result["written"])
-    with pymupdf.open(pdfs[language]) as original, pymupdf.open(output) as rendered:
-        for field in [*native_fallback_fields, *day_count_fields, zero_amount_field]:
-            evidence = field["evidence"][0]
-            clip = pymupdf.Rect(*evidence["bbox"])
-            matrix = pymupdf.Matrix(3, 3)
-            before = original[evidence["page_index"]].get_pixmap(
-                matrix=matrix, clip=clip, alpha=False,
-            ).samples
-            after = rendered[evidence["page_index"]].get_pixmap(
-                matrix=matrix, clip=clip, alpha=False,
-            ).samples
-            assert before != after, f"filled value is not visibly rendered: {field['candidate_id']}"
+    # Verify dynamic XFA values and visibility through PDF.js, which has an XFA
+    # rendering layer. PDFium renders these pages blank, so pixel differences
+    # cannot provide useful evidence for this form family.
+    visual_fields_by_id = {
+        field["candidate_id"]: candidates[field["candidate_id"]]
+        for field in [*native_fallback_fields, *day_count_fields, zero_amount_field]
+    }
+    visual_fields = sorted(
+        visual_fields_by_id.values(),
+        key=lambda field: (
+            field["widget_candidates"][0]["page_index"],
+            field["widget_candidates"][0]["display_bbox"][1],
+            field["widget_candidates"][0]["display_bbox"][0],
+        ),
+    )
+    occurrences = {}
+    expected_visual = []
+    for field in visual_fields:
+        native_name = field["native_pdf_field_candidates"][0]
+        normalized_name = re.sub(r"\[\d+\]", "", native_name)
+        occurrence = occurrences.get(normalized_name, 0)
+        occurrences[normalized_name] = occurrence + 1
+        widget = field["widget_candidates"][0]
+        expected_visual.append({
+            "field_name": native_name,
+            "widget_occurrence": occurrence,
+            "expected_value": values[field["candidate_id"]],
+            "expected_initial_value": "",
+            "page_index": widget["page_index"],
+        })
+    visual_manifest = tmp_path / f"t2sch572-{language}-visual-fields.json"
+    visual_manifest.write_text(json.dumps(expected_visual), encoding="utf-8")
+    visual_result = subprocess.run(
+        [
+            shutil.which("npm") or "npm", "run", "--silent", "render-batch-check", "--",
+            "--baseline-pdf", str(pdfs[language]), "--pdf", str(output),
+            "--fields-json", str(visual_manifest),
+        ],
+        cwd=ROOT / "tools/pdfjs-xfa-renderer", capture_output=True, text=True,
+        check=False,
+    )
+    assert visual_result.returncode == 0, visual_result.stderr
+    visual_report = json.loads(visual_result.stdout)
+    assert visual_report["renderer"] == "Mozilla PDF.js"
+    assert visual_report["template_sha256"] == digest
+    assert visual_report["checked_field_count"] == len(expected_visual)
+    assert visual_report["appearance_status"] == "all_expected_values_visible"
+    assert all(field["visible"] for field in visual_report["fields"])
 
     readback = subprocess.run(
         [sys.executable, "-m", "cra_forms", "read-intake", "--pdf", str(output),
