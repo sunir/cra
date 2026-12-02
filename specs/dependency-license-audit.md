@@ -26,7 +26,7 @@ PDFium exposed no line-indexed glyphs or classified line/rectangle vectors.
 See [the ingest backend comparison](evidence/ingest-backend-comparison.json).
 
 PyMuPDF remains an AGPL-3.0-or-commercial test dependency. The current test
-tree has 283 PyMuPDF/fitz text references across 6 Python modules (including
+tree has 276 PyMuPDF/fitz text references across 6 Python modules (including
 legacy coordinate-space labels), with executable imports in 3 modules. The
 full development/test environment is therefore not yet clear. Five fixture or
 geometry-test migrations to ReportLab or pypdf plus `PageGeometry` passed their
@@ -44,6 +44,10 @@ See [the 5010-C test migration evidence](evidence/test-5010-c-pypdf-pdfium-repla
 [the XFA widget geometry comparison](evidence/xfa-widget-pagegeometry-test.json),
 [the harvest fixture migration](evidence/harvest-reportlab-fixture-migration.json),
 and [the static-discovery fixture migration](evidence/static-discovery-reportlab-pdfium-fixtures.json).
+Three more T2203 worksheet assertions now use the intrinsic `PageGeometry`
+text-in-rectangle API. Six English/French cases passed across 80 field boxes
+and the printed line 13 label; PyMuPDF remains imported elsewhere in that test
+module. See [the T2203 geometry test migration](evidence/test-t2203-pagegeometry-migration.json).
 PyMuPDF's licensing terms are described in its
 [licensing statement](https://pymupdf.io/licensing) and
 [PyPI release metadata](https://pypi.org/project/PyMuPDF/1.28.2/).

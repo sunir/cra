@@ -1,0 +1,16 @@
+{
+  "experiment": "[P6] Use intrinsic PageGeometry text-in-rectangle checks for T2203 worksheet test assertions",
+  "hypothesis": "The existing pdfplumber-backed PageGeometry model can preserve the T2203 tests' clipped source-text checks without exposing a PDF-library page or rectangle object.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'age_dependants_and_infirm_dependants or medical_worksheet_and_part3_destinations or dividend_credit_and_line13_transfer'",
+    "passed": 6,
+    "failed": 0,
+    "deselected": 323,
+    "languages": ["en", "fr"],
+    "field_boxes_checked": 80,
+    "printed_line_labels_checked": 2,
+    "PyMuPDF_text_references_removed": 7
+  },
+  "assessment": "The selected tests now use PageGeometry.text_in_rect with the catalogued top-left point coordinates. Assertions still reject arithmetic operators in editable amount boxes and verify the printed line 13 label. This migrates only three test cases; other tests in the module still use PyMuPDF.",
+  "date": "2026-12-02"
+}

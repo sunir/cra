@@ -396,10 +396,10 @@ def test_t2203_nb428mj_page43_age_dependants_and_infirm_dependants(language, suf
     assert len(transfers) == 4
     assert all(rule["output_field_ids"][0] in target_ids for rule in transfers)
     assert {field["evidence"]["jurisdiction_code"] for field in infirm_destinations} == {"NB", "MB"}
-    with pymupdf.open(stream=data, filetype="pdf") as document:
-        for field in fields:
-            contents = " ".join(document[42].get_textbox(pymupdf.Rect(*field["bbox"])).split())
-            assert contents not in {"+", "=", "−", "–"}
+    (page42,) = read_pdf_geometry(data, page_indices=(42,))
+    for field in fields:
+        contents = " ".join(page42.text_in_rect(Rect(*field["bbox"])).split())
+        assert contents not in {"+", "=", "−", "–"}
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -606,10 +606,10 @@ def test_t2203_nb428mj_page45_medical_worksheet_and_part3_destinations(language,
     assert len(transfers) == 2
     destination_ids = {field["field_id"] for field in destinations}
     assert all(set(rule["output_field_ids"]) <= destination_ids for rule in transfers)
-    with pymupdf.open(stream=data, filetype="pdf") as document:
-        for field in fields:
-            contents = " ".join(document[44].get_textbox(pymupdf.Rect(*field["bbox"])).split())
-            assert contents not in {"−", "–", "=", "+"}
+    (page44,) = read_pdf_geometry(data, page_indices=(44,))
+    for field in fields:
+        contents = " ".join(page44.text_in_rect(Rect(*field["bbox"])).split())
+        assert contents not in {"−", "–", "=", "+"}
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -661,11 +661,11 @@ def test_t2203_nb428mj_page45_dividend_credit_and_line13_transfer(language, suff
                      else [(["2,75 %"]), (["14 %"])])
     transfer = next(rule for rule in rules if rule["rule_id"].endswith(":transfer:6"))
     assert transfer["output_field_ids"] == [destination["field_id"]]
-    with pymupdf.open(stream=data, filetype="pdf") as document:
-        assert "13" in document[37].get_textbox(pymupdf.Rect(*destination["label_bbox"]))
-        for field in fields:
-            contents = " ".join(document[44].get_textbox(pymupdf.Rect(*field["bbox"])).split())
-            assert contents not in {"−", "–", "=", "+", "×"}
+    pages = {page.page_index: page for page in read_pdf_geometry(data, page_indices=(37, 44))}
+    assert "13" in pages[37].text_in_rect(Rect(*destination["label_bbox"]))
+    for field in fields:
+        contents = " ".join(pages[44].text_in_rect(Rect(*field["bbox"])).split())
+        assert contents not in {"−", "–", "=", "+", "×"}
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
