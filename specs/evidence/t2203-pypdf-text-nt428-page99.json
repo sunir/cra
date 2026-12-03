@@ -1,0 +1,20 @@
+{
+  "experiment": "[P6] Migrate NT428MJ page 99 to PDFium geometry plus PyPDF text with whitespace-boundary matching",
+  "hypothesis": "The composite backend and whitespace-boundary matcher preserve all exact medical, dividend, and political-credit rules while PDFium geometry preserves operator-exclusion checks and roundtrip behavior.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'nt428mj_page99_medical_dividend_political_roundtrip'",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "languages": ["en", "fr"],
+    "rule_phrases_per_language": 29,
+    "all_rule_phrases_matched": true,
+    "operator_bbox_exclusions_preserved": true,
+    "field_geometry_checks_preserved": true,
+    "fill_readback_passed": true,
+    "direct_PyMuPDF_document_opens_removed": 1,
+    "assertions_weakened": false
+  },
+  "assessment": "Both bilingual page 99 roundtrips passed. All rule letters, numbers, and punctuation remain exact; only text-engine whitespace boundaries are flexible. Field bounds and printed-operator exclusions still use positioned PDFium objects.",
+  "date": "2026-12-03"
+}

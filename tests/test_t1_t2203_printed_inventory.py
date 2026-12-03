@@ -3486,16 +3486,19 @@ def test_t2203_nt428mj_page99_medical_dividend_political_roundtrip(tmp_path, lan
     assert f"T2203:{manifest['edition']}:nt428mj-page94:line:32:0:decimal" in by_rule["political-low-contribution"]["output_field_ids"]
     assert f"T2203:{manifest['edition']}:nt428mj-page94:line:32:0:decimal" in by_rule["political-high-contribution"]["output_field_ids"]
     assert f"T2203:{manifest['edition']}:nt428mj-page94:line:31:0:decimal" in by_rule["political-source"]["input_field_ids"]
-    with pymupdf.open(pdf) as document:
-        page = document[98]
-        source = " ".join(page.get_text("text").split())
-        assert all(rule["rule_text"] in source for rule in rules)
-        operators = [word for word in page.get_text("words") if word[4] in {"–", "-", "=", "+", "×"}]
-        for field in fields:
-            x0, y0, x1, y1 = field["bbox"]
-            assert x0 < x1 and y0 < y1
-            assert not any(x0 < (word[0] + word[2]) / 2 < x1
-                           and y0 < (word[1] + word[3]) / 2 < y1 for word in operators)
+    page = read_pdf_geometry(
+        data, PdfiumBackend(text_source="pypdf"), page_indices=(98,),
+    )[0]
+    assert all(page.contains_text(rule["rule_text"], flexible_whitespace=True)
+               for rule in rules)
+    operators = [word for word in page.of_kind("word")
+                 if word.text in {"–", "-", "=", "+", "×"}]
+    for field in fields:
+        x0, y0, x1, y1 = field["bbox"]
+        assert x0 < x1 and y0 < y1
+        assert not any(x0 < (word.bbox.left + word.bbox.right) / 2 < x1
+                       and y0 < (word.bbox.top + word.bbox.bottom) / 2 < y1
+                       for word in operators)
 
     database = tmp_path / f"t2203-nt428mj-page99-{language}.sqlite"
     ingest_pdf(pdf, manifest, database)
