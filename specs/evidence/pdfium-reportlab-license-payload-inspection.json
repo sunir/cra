@@ -1,0 +1,16 @@
+{
+  "experiment": "[NEW] Inspect locked PDF backend wheel notices and ReportLab font use",
+  "hypothesis": "The locked PDFium wheel retains upstream third-party notices, and CRA's ReportLab paths avoid bundled non-permissive sample fonts.",
+  "result": {
+    "pypdfium2_version": "5.15.2",
+    "pypdfium2_license_and_notice_files_in_installed_distribution": 37,
+    "pdfium_and_third_party_notices_present": true,
+    "reportlab_version": "5.1.2",
+    "reportlab_darkgarden_gpl_sample_font_present": true,
+    "project_code_references_to_darkgarden_or_vera_assets": 0,
+    "font_names_selected_by_cra_code": ["Helvetica"],
+    "binary_distribution_notice_retention_verified": false
+  },
+  "assessment": "The current locked PDFium wheel carries its license and third-party notice payload in .dist-info/licenses. ReportLab's bundled DarkGarden sample font is GPL-licensed with an explicit font-embedding exception, but CRA code selects only ReportLab's built-in Helvetica and does not access the sample font. Keep upstream notice files when bundling dependencies; verify the actual release bundle and target wheel before calling distribution compliance complete.",
+  "date": "2026-12-03"
+}

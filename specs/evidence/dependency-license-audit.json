@@ -38,7 +38,7 @@
       "version": "5.15.2",
       "license": "Apache-2.0 OR BSD-3-Clause; bundled PDFium BSD-style plus third-party dependency licenses",
       "status": "permissive_with_notice_obligation",
-      "note": "The upstream license page says PDFium and its dependency notices must accompany binary distributions; exact binary build and its bundled notices need verification for each target platform."
+      "note": "The locked 5.15.2 wheel installed in this Linux environment contains 37 license/notice files under .dist-info/licenses, including PDFium and bundled third-party notices. Keep the wheel notice payload with binary distributions and verify the selected wheel for each release platform."
     },
     "Pillow": {
       "version": "13.0.0",
@@ -48,8 +48,8 @@
     "reportlab": {
       "version": "5.1.2",
       "license": "BSD",
-      "status": "permissive_with_bundled_asset_review",
-      "note": "The installed distribution includes DarkGarden example font files with a separate copying notice. CRA code does not intentionally use those sample fonts; confirm no CRA artifact redistributes them."
+      "status": "BSD_with_unused_GPL_sample_font_asset",
+      "note": "The installed distribution contains the optional DarkGarden sample font under GPL with an explicit font-embedding exception. CRA code references built-in Helvetica only; no DarkGarden or Bitstream Vera asset is used. A distribution bundling the full dependency wheel should preserve its upstream license files."
     }
   },
   "transitive_and_test_dependencies": {
@@ -146,7 +146,14 @@
     "production_python_imports_of_pymupdf": 0,
     "test_module_direct_pymupdf_references_remaining_after_committed_migrations": 0,
     "project_test_extra_still_declares_pymupdf": false,
-    "status": "not_yet_clear"
+    "status": "not_yet_clear",
+    "pypdfium2_locked_version_in_current_environment": "5.15.2",
+    "pypdfium2_license_notice_files_in_current_environment": 37,
+    "reportlab_darkgarden_font_references_in_project_code": 0,
+    "cra_reportlab_fonts_used": [
+      "Helvetica (ReportLab built-in)"
+    ],
+    "distribution_bundle_notice_retention_verified": false
   },
   "replacement_evidence": [
     {
@@ -236,6 +243,10 @@
     {
       "file": "specs/evidence/t2203-pdfium-page32-and-reportlab-ocr-fixtures.json",
       "outcome": "PageGeometry preserved all 11 equals and 3 multiplication operator glyphs in both languages; bilingual NS428 page checks passed 2/2, and bilingual raster/shifted OCR integrations passed 4/4 without PyMuPDF."
+    },
+    {
+      "file": "specs/evidence/pdfium-reportlab-license-payload-inspection.json",
+      "outcome": "Locked pypdfium2 5.15.2 environment contained 37 upstream license/notice files; ReportLab 5.1.2 contained the GPL-licensed DarkGarden sample font, with zero project-code references and built-in Helvetica as the only font selected."
     }
   ],
   "authoritative_sources": [
