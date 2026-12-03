@@ -1689,8 +1689,10 @@ def test_t2203_pe428_tax_table_bilingual_brackets_and_written_rules(language, su
         pdf.read_bytes(), manifest["edition"], language,
     )
     rules = extract_t2203_pe428_tax_table_rules(manifest["edition"], language, fields)
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[21].get_text("text").split())
+    page = read_pdf_geometry(
+        pdf.read_bytes(), PdfiumBackend(text_source="pypdf"), page_indices=(21,),
+    )[0]
+    source = " ".join(page.text.split())
     assert len(fields) == 22 and len(rules) == 22
     line13 = next(field for field in fields if field["printed_identifier"] == "13")
     assert line13["field_id"] == f"T2203:{manifest['edition']}:pe428mj:line:13:0:decimal"
@@ -1719,8 +1721,10 @@ def test_t2203_ns428_tax_table_bilingual_brackets_and_written_rules(language, su
         pdf.read_bytes(), manifest["edition"], language,
     )
     rules = extract_t2203_ns428_tax_table_rules(manifest["edition"], language, fields)
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[29].get_text("text").split())
+    page = read_pdf_geometry(
+        pdf.read_bytes(), PdfiumBackend(text_source="pypdf"), page_indices=(29,),
+    )[0]
+    source = " ".join(page.text.split())
     assert len(fields) == 21 and len(rules) == 22
     assert sum(field["printed_identifier"] == "1" for field in fields) == 1
     bracket_fields = [field for field in fields if field["identifier_kind"] == "worksheet_step"]
@@ -1747,8 +1751,10 @@ def test_t2203_on428_tax_table_bilingual_brackets_and_written_rules(language, su
         pdf.read_bytes(), manifest["edition"], language,
     )
     rules = extract_t2203_on428_tax_table_rules(manifest["edition"], language, fields)
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[45].get_text("text").split())
+    page = read_pdf_geometry(
+        pdf.read_bytes(), PdfiumBackend(text_source="pypdf"), page_indices=(45,),
+    )[0]
+    source = " ".join(page.text.split())
     assert len(fields) == 21 and len(rules) == 22
     assert sum(field["printed_identifier"] == "1" for field in fields) == 1
     bracket_fields = [field for field in fields if field["identifier_kind"] == "worksheet_step"]
@@ -2931,8 +2937,8 @@ def test_t2203_yt428mj_tax_table_page89_cells_rules_and_roundtrip(tmp_path, lang
     data = pdf.read_bytes()
     fields = extract_t2203_yt428mj_tax_table_candidates(data, manifest["edition"], language)
     rules = extract_t2203_yt428mj_tax_table_rules(manifest["edition"], language, fields)
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[88].get_text("text").split())
+    page = read_pdf_geometry(data, PdfiumBackend(text_source="pypdf"), page_indices=(88,))[0]
+    source = " ".join(page.text.split())
     assert len(fields) == 20 and len(rules) == 15
     assert {field["printed_identifier"] for field in fields} == {"2", "4", "6", "8"}
     assert {field["occurrence"] for field in fields} == {0, 1, 2, 3, 4}

@@ -1,0 +1,18 @@
+{
+  "experiment": "[P6] Migrate PE, NS, ON, and YT T2203 tax-table checks to PDFium geometry plus PyPDF text",
+  "hypothesis": "PyPDF page text preserves exact bilingual tax-table rule and condition phrases across four provincial schedules while PDFium retains the intrinsic geometry.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'pe428_tax_table_bilingual_brackets_and_written_rules or ns428_tax_table_bilingual_brackets_and_written_rules or on428_tax_table_bilingual_brackets_and_written_rules or yt428mj_tax_table_page89_cells_rules_and_roundtrip'",
+    "cases": 8,
+    "passed": 8,
+    "failed": 0,
+    "deselected": 321,
+    "languages": ["en", "fr"],
+    "families": ["PE428MJ page 22", "NS428MJ page 30", "ON428MJ page 46", "YT428MJ page 89"],
+    "checks_preserved": ["exact rule phrases", "exact condition phrases", "fixed rates and constants", "field geometry", "Yukon bilingual fill/readback"],
+    "direct_PyMuPDF_document_opens_removed": 4,
+    "assertions_weakened": false
+  },
+  "assessment": "All eight bilingual cases passed using the composite backend. PDFium continued to provide positioned geometry; PyPDF text restored exact phrase order. Together with the earlier NB, SK, and geometry-adapter passes, the composite backend has now passed these exact-phrase families without changing form implementation APIs.",
+  "date": "2026-12-03"
+}
