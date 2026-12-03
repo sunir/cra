@@ -7,7 +7,6 @@ import struct
 from io import BytesIO
 from typing import Any
 
-import pdfplumber
 from .pdf_geometry import PdfGeometryBackend, read_pdf_geometry
 
 
