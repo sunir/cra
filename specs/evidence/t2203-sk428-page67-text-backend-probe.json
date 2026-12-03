@@ -1,0 +1,16 @@
+{
+  "experiment": "[P6] Probe PDFium PageGeometry for SK428MJ page 67 tax-payable rule text",
+  "hypothesis": "PDFium PageGeometry preserves the exact English and French source rules needed by the Saskatchewan tax-payable and dependent-children roundtrip test.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'sk428mj_tax_payable_and_dependent_children_page67_roundtrip'",
+    "cases": 2,
+    "passed": 0,
+    "failed": 2,
+    "languages": ["en", "fr"],
+    "failure_stage": "Exact amount rule phrase presence check failed before later assertions.",
+    "net_test_change": "Reverted",
+    "assertions_weakened": false
+  },
+  "assessment": "PDFium PageGeometry did not preserve the required exact phrases for this page. Kept existing PyMuPDF assertions in place; no checks were weakened.",
+  "date": "2026-12-03"
+}
