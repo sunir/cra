@@ -5673,24 +5673,18 @@ def test_t2203_bcs2mj_page84_spouse_transfer_roundtrip(tmp_path, language, suffi
     assert len(rules) == 23 and all(rule["logic_status"] == "written_only" for rule in rules)
     assert {(field["printed_identifier"], field["occurrence"]) for field in fields
             if field["printed_identifier"] == "6"} == {("6", 0), ("6", 1)}
-    with pymupdf.open(stream=data, filetype="pdf") as document:
-        page = document[83]
-        text = " ".join(page.get_text("text").split())
-        assert all(0 <= field["bbox"][0] < field["bbox"][2] <= page.rect.width
-                   and 0 <= field["bbox"][1] < field["bbox"][3] <= page.rect.height for field in fields)
-        assert all(field["bbox"][0] < field["decimal_divider_x"] < field["bbox"][2]
-                   for field in fields)
-        verticals = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "l" and abs(item[1].x-item[2].x) < .2:
-                    verticals.append((float(item[1].x), min(float(item[1].y), float(item[2].y)),
-                                      max(float(item[1].y), float(item[2].y))))
-        for field in fields:
-            x = field["decimal_divider_x"]
-            y0, y1 = field["evidence"]["cell_bounds"][1], field["evidence"]["cell_bounds"][3]
-            assert any(abs(x-vx) < .6 and top <= y0+.6 and bottom >= y1-.6
-                       for vx, top, bottom in verticals)
+    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(83,))[0]
+    text = " ".join(page.text.split())
+    assert all(0 <= field["bbox"][0] < field["bbox"][2] <= page.width
+               and 0 <= field["bbox"][1] < field["bbox"][3] <= page.height for field in fields)
+    assert all(field["bbox"][0] < field["decimal_divider_x"] < field["bbox"][2]
+               for field in fields)
+    _, verticals = page.axis_aligned_segments()
+    for field in fields:
+        x = field["decimal_divider_x"]
+        y0, y1 = field["evidence"]["cell_bounds"][1], field["evidence"]["cell_bounds"][3]
+        assert any(abs(x - vx) < .6 and top <= y0 + .6 and bottom >= y1 - .6
+                   for vx, top, bottom in verticals)
     assert all(" ".join(rule["rule_text"].split()) in text for rule in rules)
     assert all(rule["condition_text"] is None or rule["condition_text"] in text for rule in rules)
     database = tmp_path / f"t2203-bcs2mj-page84-{language}.sqlite"
@@ -5756,23 +5750,17 @@ def test_t2203_bcs11mj_page85_tuition_transfer_roundtrip(tmp_path, language, suf
     assert len(rules) == 24 and all(rule["logic_status"] == "written_only" for rule in rules)
     assert {(field["printed_identifier"], field["occurrence"]) for field in fields
             if field["printed_identifier"] == "4"} == {("4", 0), ("4", 1)}
-    with pymupdf.open(stream=data, filetype="pdf") as document:
-        page = document[84]
-        text = " ".join(page.get_text("text").split())
-        assert all(0 <= field["bbox"][0] < field["bbox"][2] <= page.rect.width
-                   and 0 <= field["bbox"][1] < field["bbox"][3] <= page.rect.height for field in fields)
-        verticals = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "l" and abs(item[1].x-item[2].x) < .2:
-                    verticals.append((float(item[1].x), min(float(item[1].y), float(item[2].y)),
-                                      max(float(item[1].y), float(item[2].y))))
-        for field in fields:
-            x = field["decimal_divider_x"]
-            y0, y1 = field["evidence"]["cell_bounds"][1], field["evidence"]["cell_bounds"][3]
-            assert field["bbox"][0] < x < field["bbox"][2]
-            assert any(abs(x-vx) < .6 and top <= y0+.6 and bottom >= y1-.6
-                       for vx, top, bottom in verticals)
+    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(84,))[0]
+    text = " ".join(page.text.split())
+    assert all(0 <= field["bbox"][0] < field["bbox"][2] <= page.width
+               and 0 <= field["bbox"][1] < field["bbox"][3] <= page.height for field in fields)
+    _, verticals = page.axis_aligned_segments()
+    for field in fields:
+        x = field["decimal_divider_x"]
+        y0, y1 = field["evidence"]["cell_bounds"][1], field["evidence"]["cell_bounds"][3]
+        assert field["bbox"][0] < x < field["bbox"][2]
+        assert any(abs(x - vx) < .6 and top <= y0 + .6 and bottom >= y1 - .6
+                   for vx, top, bottom in verticals)
     assert all(" ".join(rule["rule_text"].split()) in text for rule in rules)
     assert all(rule["condition_text"] is None or rule["condition_text"] in text for rule in rules)
     database = tmp_path / f"t2203-bcs11mj-page85-{language}.sqlite"
@@ -5838,23 +5826,17 @@ def test_t2203_bc428mj_page86_age_dependant_caregiver_roundtrip(tmp_path, langua
             if f["section_id"] == "58175" and f["printed_identifier"] != "6"} == {
                 ("58175", step, occurrence) for step in ("2", "3", "4", "5")
                 for occurrence in range(3)}
-    with pymupdf.open(stream=data, filetype="pdf") as document:
-        page = document[85]
-        text = " ".join(page.get_text("text").split())
-        assert all(0 <= f["bbox"][0] < f["bbox"][2] <= page.rect.width
-                   and 0 <= f["bbox"][1] < f["bbox"][3] <= page.rect.height for f in fields)
-        verticals = []
-        for drawing in page.get_drawings():
-            for item in drawing["items"]:
-                if item[0] == "l" and abs(item[1].x-item[2].x) < .2:
-                    verticals.append((float(item[1].x), min(float(item[1].y), float(item[2].y)),
-                                      max(float(item[1].y), float(item[2].y))))
-        for field in fields:
-            x = field["decimal_divider_x"]
-            y0, y1 = field["evidence"]["cell_bounds"][1], field["evidence"]["cell_bounds"][3]
-            assert field["bbox"][0] < x < field["bbox"][2]
-            assert any(abs(x-vx) < .6 and top <= y0+.6 and bottom >= y1-.6
-                       for vx, top, bottom in verticals)
+    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(85,))[0]
+    text = " ".join(page.text.split())
+    assert all(0 <= f["bbox"][0] < f["bbox"][2] <= page.width
+               and 0 <= f["bbox"][1] < f["bbox"][3] <= page.height for f in fields)
+    _, verticals = page.axis_aligned_segments()
+    for field in fields:
+        x = field["decimal_divider_x"]
+        y0, y1 = field["evidence"]["cell_bounds"][1], field["evidence"]["cell_bounds"][3]
+        assert field["bbox"][0] < x < field["bbox"][2]
+        assert any(abs(x - vx) < .6 and top <= y0 + .6 and bottom >= y1 - .6
+                   for vx, top, bottom in verticals)
     assert all(" ".join(rule["rule_text"].split()) in text for rule in rules)
     assert all(rule["condition_text"] is None or rule["condition_text"] in text for rule in rules)
 

@@ -1,0 +1,17 @@
+{
+  "experiment": "[P6] Migrate BC spouse, tuition, and age/dependant worksheets to PageGeometry",
+  "hypothesis": "PDFium-backed PageGeometry preserves BC worksheet source text, page bounds, decimal dividers, and vector-cell boundary checks for spouse, tuition, and dependant forms.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'bcs2mj_page84_spouse_transfer_roundtrip or bcs11mj_page85_tuition_transfer_roundtrip or bc428mj_page86_age_dependant_caregiver_roundtrip'",
+    "passed": 6,
+    "failed": 0,
+    "deselected": 323,
+    "languages": ["en", "fr"],
+    "test_families": ["BCS2MJ spouse transfer page 84", "BCS11MJ tuition transfer page 85", "BC428MJ age/dependant/caregiver page 86"],
+    "vector_geometry": "Vertical divider segments are derived through PageGeometry.axis_aligned_segments() and checked against each field's source cell y bounds.",
+    "PyMuPDF_document_opens_removed": 3,
+    "assertions_preserved": ["exact localized rule and condition text", "page bounds", "decimal divider within each field", "matching printed vertical cell borders", "bilingual fill/readback"]
+  },
+  "assessment": "All six bilingual end-to-end cases passed. PDFium vector path segments preserve the prior divider-to-cell-bound check through the intrinsic geometry interface; no assertions were weakened.",
+  "date": "2026-12-03"
+}
