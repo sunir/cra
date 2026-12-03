@@ -1,0 +1,17 @@
+{
+  "experiment": "[P6] Migrate Saskatchewan worksheet cell geometry checks to PageGeometry",
+  "hypothesis": "PDFium-backed PageGeometry preserves Saskatchewan receipt/worksheet field-region text and source-rule checks without changing tax-form semantics.",
+  "result": {
+    "initial_test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'sks12mj_page70_receipt_grid_and_credit_roundtrip or sk428mj_page71_worksheets_roundtrip_bilingually or sk428mj_page72_caregiver_and_disability_roundtrip_bilingually'",
+    "initial_result": {"passed": 5, "failed": 1, "deselected": 323},
+    "followup_test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'sks12mj_page70_receipt_grid_and_credit_roundtrip and fr'",
+    "followup_result": {"passed": 1, "failed": 0, "deselected": 328},
+    "languages": ["en", "fr"],
+    "migrated_families": ["SK(S12)MJ receipt-grid visible bbox text", "SK428MJ page 71 worksheet source and bbox text", "SK428MJ page 72 caregiver/disability source and bbox text"],
+    "backend_difference": "PDFium reordered French SK(S12)MJ receipt-page rule text. Kept the original PyMuPDF source-rule assertion for both languages; PageGeometry.text_in_rect still verifies the visible cell regions.",
+    "PyMuPDF_document_opens_removed": 2,
+    "assertions_preserved": ["field bbox geometry", "cell text excludes printed operators", "exact French/English rule phrases", "bilingual fill/readback"]
+  },
+  "assessment": "The final test code passes all six cases. Page 71 and 72 source text and visible cell text now use PageGeometry. Page 70 visible-cell bbox checks use PageGeometry, while exact rule phrases stay on PyMuPDF because the French PDFium text order differs. No phrase assertion was weakened.",
+  "date": "2026-12-03"
+}

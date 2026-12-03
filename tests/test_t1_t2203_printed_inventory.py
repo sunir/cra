@@ -4487,11 +4487,11 @@ def test_t2203_sks12mj_page70_receipt_grid_and_credit_roundtrip(
     rules = extract_t2203_sks12mj_page70_rules(
         manifest["edition"], language, fields, central,
     )
+    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(69,))[0]
     with pymupdf.open(stream=data, filetype="pdf") as document:
-        page = document[69]
-        source = " ".join(page.get_text("text").split())
-        visible = [" ".join(page.get_textbox(pymupdf.Rect(*field["bbox"])).split())
-                   for field in fields]
+        source = " ".join(document[69].get_text("text").split())
+    visible = [" ".join(page.text_in_rect(Rect(*field["bbox"])).split())
+               for field in fields]
     receipt_fields = [field for field in fields if field["section_id"] == "SK(S12)MJ-receipts"]
     assert len(fields) == total_count == row_count * 5 + 4
     assert len(receipt_fields) == row_count * 5
@@ -4556,11 +4556,10 @@ def test_t2203_sk428mj_page71_worksheets_roundtrip_bilingually(tmp_path, languag
     rules = extract_t2203_sk428mj_page71_rules(
         manifest["edition"], language, fields, [*western, *western_table],
     )
-    with pymupdf.open(stream=data, filetype="pdf") as document:
-        page = document[70]
-        source = " ".join(page.get_text("text").split())
-        visible = [" ".join(page.get_textbox(pymupdf.Rect(*field["bbox"])).split())
-                   for field in fields]
+    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(70,))[0]
+    source = " ".join(page.text.split())
+    visible = [" ".join(page.text_in_rect(Rect(*field["bbox"])).split())
+               for field in fields]
     assert len(fields) == 21 and len(rules) == 25
     assert {field["section_id"] for field in fields} == {"58080", "58120", "58160", "58200"}
     infirm = [field for field in fields if field["section_id"] == "58200"]
@@ -4635,14 +4634,13 @@ def test_t2203_sk428mj_page72_caregiver_and_disability_roundtrip_bilingually(
     rules = extract_t2203_sk428mj_page72_rules(
         manifest["edition"], language, fields, related,
     )
-    with pymupdf.open(stream=data, filetype="pdf") as document:
-        page = document[71]
-        source = " ".join(page.get_text("text").split())
-        visible = [" ".join(page.get_textbox(pymupdf.Rect(*field["bbox"])).split())
-                   for field in fields]
-        assert all(0 <= field["bbox"][0] < field["bbox"][2] <= page.rect.width
-                   and 0 <= field["bbox"][1] < field["bbox"][3] <= page.rect.height
-                   for field in fields)
+    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(71,))[0]
+    source = " ".join(page.text.split())
+    visible = [" ".join(page.text_in_rect(Rect(*field["bbox"])).split())
+               for field in fields]
+    assert all(0 <= field["bbox"][0] < field["bbox"][2] <= page.width
+               and 0 <= field["bbox"][1] < field["bbox"][3] <= page.height
+               for field in fields)
     assert len(fields) == 26 and len(rules) == 33
     assert len({field["field_id"] for field in fields}) == len(fields)
     assert {field["section_id"] for field in fields} == {"58400", "58440", "58480"}
