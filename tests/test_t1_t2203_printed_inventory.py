@@ -2575,10 +2575,10 @@ def test_t2203_mbs2mj_page60_fields_rules_ingest_and_roundtrip(tmp_path, languag
     assert transfer["output_field_ids"] == [
         f"T2203:{manifest['edition']}:line_column:58640.9:0:decimal",
     ]
-    with pymupdf.open(pdf) as doc:
-        for field in fields:
-            box_text = " ".join(doc[59].get_textbox(pymupdf.Rect(*field["bbox"])).split())
-            assert box_text not in {"+", "=", "−", "–"}
+    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(59,))[0]
+    for field in fields:
+        box_text = " ".join(page.text_in_rect(Rect(*field["bbox"])).split())
+        assert box_text not in {"+", "=", "−", "–"}
 
     database = tmp_path / f"t2203-mbs2mj-page60-{language}.sqlite"
     ingest_pdf(pdf, manifest, database)

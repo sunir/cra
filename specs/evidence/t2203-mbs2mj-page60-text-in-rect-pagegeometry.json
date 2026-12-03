@@ -1,0 +1,16 @@
+{
+  "experiment": "[P6] Replace PyMuPDF text-box exclusion checks with intrinsic PageGeometry lookup",
+  "hypothesis": "PageGeometry.text_in_rect identifies the text inside Manitoba S2MJ page 60 field bounds with enough fidelity to preserve its printed-operator exclusion checks.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'mbs2mj_page60_fields_rules_ingest_and_roundtrip'",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "languages": ["en", "fr"],
+    "assertion_preserved": "For each field, text within the field bounds must not consist of a printed operator (+, =, −, –).",
+    "direct_PyMuPDF_document_opens_removed": 1,
+    "assertions_weakened": false
+  },
+  "assessment": "Both bilingual cases passed after replacing PyMuPDF's get_textbox with the backend-neutral text_in_rect operation. The PDFium-backed intrinsic object model supplied the source text and coordinates.",
+  "date": "2026-12-03"
+}
