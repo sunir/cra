@@ -1,0 +1,17 @@
+{
+  "experiment": "[P6] Probe PDFium intrinsic word and phrase extraction for NB428MJ pages 39 and 40",
+  "hypothesis": "PDFium PageGeometry can replace PyMuPDF text and word reads while preserving exact bilingual rule-phrase and operator-exclusion checks on NB428MJ pages 39 and 40.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'nb428_low_income_page39_geometry_and_rules or nb428_tax_payable_page40_geometry_rules_and_part5_transfer'",
+    "cases": 4,
+    "passed": 1,
+    "failed": 3,
+    "passed_case": "French low-income worksheet page 39",
+    "failed_cases": ["English low-income worksheet page 39", "English tax payable page 40", "French tax payable page 40"],
+    "failure_stage": "Exact localized rule source phrase checks failed before operator exclusion assertions ran.",
+    "net_test_change": "Reverted",
+    "assertions_weakened": false
+  },
+  "assessment": "Retained the PyMuPDF source and word checks for both pages because PDFium did not preserve the exact bilingual phrase assertions across the cases. No test assertions were weakened.",
+  "date": "2026-12-03"
+}
