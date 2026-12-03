@@ -2976,8 +2976,10 @@ def test_t2203_nu428mj_page100_tax_table_cells_rules_and_roundtrip(tmp_path, lan
     rules = extract_t2203_nu428mj_page100_rules(
         manifest["edition"], language, fields, [*fields, part5],
     )
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[99].get_text("text").split())
+    page = read_pdf_geometry(
+        pdf.read_bytes(), PdfiumBackend(text_source="pypdf"), page_indices=(99,),
+    )[0]
+    source = " ".join(page.text.split())
     assert len(fields) == 17 and len(rules) == 21
     assert {field["printed_identifier"] for field in fields} == {"2", "4", "6", "8", "9"}
     assert all(field["page_index"] == 99 and field["value_type"] == "decimal"

@@ -1,0 +1,20 @@
+{
+  "experiment": "[P6] Migrate Nunavut T2203 page 100 rule text to the PDFium+PyPDF geometry backend",
+  "hypothesis": "PyPDF page text preserves all exact bilingual page 100 rule phrases while PDFium retains the field geometry used by the overlay roundtrip.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'nu428mj_page100_tax_table_cells_rules_and_roundtrip'",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "languages": ["en", "fr"],
+    "exact_rule_phrase_checks_preserved": true,
+    "printed_constant_checks_preserved": true,
+    "transfer_mapping_checks_preserved": true,
+    "field_geometry_checks_preserved": true,
+    "fill_readback_passed": true,
+    "direct_PyMuPDF_document_opens_removed": 1,
+    "assertions_weakened": false
+  },
+  "assessment": "Both bilingual end-to-end cases passed. PyPDF supplies only the page text stream; PDFium remains responsible for positioned glyphs and vector geometry.",
+  "date": "2026-12-03"
+}
