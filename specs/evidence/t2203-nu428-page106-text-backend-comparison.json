@@ -1,0 +1,20 @@
+{
+  "experiment": "[P6] Compare permissive geometry backends against Nunavut page 106 exact rule phrases",
+  "hypothesis": "At least one of PDFium or pdfplumber can replace the PyMuPDF source-text checks on Nunavut T2203 page 106 without losing any exact bilingual rule phrases.",
+  "result": {
+    "exact_phrases_per_language": 10,
+    "pypdfium2": {
+      "en_missing": 2,
+      "fr_missing": 2,
+      "missing_text": ["B Amount from line 12010 of your return – × 2.61% =", "C Amount A minus amount B = × 5.51% ="]
+    },
+    "pdfplumber": {
+      "en_missing": 3,
+      "fr_missing": 2,
+      "missing_text": ["Enter whichever is less: $2,834 or 3% of the amount on line 23600 of your return", "B Amount from line 12010 of your return – × 2.61% =", "C Amount A minus amount B = × 5.51% ="]
+    },
+    "conclusion": "Neither backend preserves all exact source rule phrases in either language. The strict phrase checks remain on PyMuPDF."
+  },
+  "assessment": "Both permissive alternatives were tested against all ten exact rule strings in English and French. Their text extraction breaks the instructions containing mathematical operators, and pdfplumber additionally fragments one long English instruction. No source verification assertion was weakened.",
+  "date": "2026-12-03"
+}
