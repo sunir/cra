@@ -6840,6 +6840,11 @@ def test_t2203_pe428_adjustment_lines_21_to_29_bilingual(language, suffix):
 def test_t2203_nl428_rules_preserve_exact_localized_source_text(language, suffix):
     pdf = SOURCES / f"t2203-25{suffix}.pdf"
     manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
+    geometry_pages = read_pdf_geometry(
+        pdf.read_bytes(), PdfiumBackend(text_source="pypdf"),
+        page_indices=(13, 14, 15, 16, 17),
+    )
+    page_by_index = {page.page_index: page for page in geometry_pages}
     candidates = extract_t2203_nl428_first_page_candidates(
         pdf.read_bytes(), manifest["edition"], language,
     )
@@ -6851,8 +6856,7 @@ def test_t2203_nl428_rules_preserve_exact_localized_source_text(language, suffix
     ) + extract_t2203_nl428_tax_table_rules(
         manifest["edition"], language, table_candidates,
     ))
-    with pymupdf.open(pdf) as document:
-        page_text = " ".join(document[13].get_text("text").split())
+    page_text = " ".join(page_by_index[13].text.split())
     assert len(candidates) == 15
     assert len(table_candidates) == 32
     assert len(rules) == 44
@@ -6908,9 +6912,8 @@ def test_t2203_nl428_rules_preserve_exact_localized_source_text(language, suffix
         manifest["edition"], language, page15_candidates,
         candidates + table_candidates + page15_candidates + source_candidates,
     )
-    with pymupdf.open(pdf) as document:
-        page15_text = " ".join(document[14].get_text("text").split())
-        page15_words = document[14].get_text("words")
+    page15_text = " ".join(page_by_index[14].text.split())
+    page15_glyphs = page_by_index[14].of_kind("glyph")
     assert len(page15_candidates) == 21
     assert len(page15_rules) == 20
     assert all(rule["evidence"]["localized_source_text"] in page15_text
@@ -6921,10 +6924,10 @@ def test_t2203_nl428_rules_preserve_exact_localized_source_text(language, suffix
     for field in page15_candidates:
         if field["value_type"] != "percentage":
             continue
-        percent_words = [word for word in page15_words if word[4] == "%"
-                         and field["bbox"][1] - 1 <= word[1] <= field["bbox"][3] + 1
-                         and field["bbox"][2] < word[0] < field["bbox"][2] + 5]
-        assert percent_words
+        percent_glyphs = [glyph for glyph in page15_glyphs if glyph.text == "%"
+                           and field["bbox"][1] - 1 <= glyph.bbox.top <= field["bbox"][3] + 1
+                           and field["bbox"][2] < glyph.bbox.left < field["bbox"][2] + 5]
+        assert percent_glyphs
     line29_sum = next(rule for rule in page15_rules if rule["rule_id"].endswith("line29-sum"))
     assert len(line29_sum["input_field_ids"]) == 5
     assert line29_sum["output_field_ids"] == [
@@ -6939,8 +6942,7 @@ def test_t2203_nl428_rules_preserve_exact_localized_source_text(language, suffix
     page16_rules = extract_t2203_nl428_third_page_rules(
         manifest["edition"], language, page16_candidates, page15_candidates,
     )
-    with pymupdf.open(pdf) as document:
-        page16_text = " ".join(document[15].get_text("text").split())
+    page16_text = " ".join(page_by_index[15].text.split())
     assert len(page16_candidates) == 27
     assert {field["printed_identifier"] for field in page16_candidates} == {
         "50", "51", "52", "53", "54", "55", "56", "57", "58", "59", "60",
@@ -6973,8 +6975,7 @@ def test_t2203_nl428_rules_preserve_exact_localized_source_text(language, suffix
         manifest["edition"], language, nls2_candidates,
         nls2_candidates + source_candidates,
     )
-    with pymupdf.open(pdf) as document:
-        nls2_text = " ".join(document[16].get_text("text").split())
+    nls2_text = " ".join(page_by_index[16].text.split())
     assert len(nls2_candidates) == 12
     assert {field["printed_identifier"] for field in nls2_candidates} == {str(n) for n in range(1, 13)}
     assert len(nls2_rules) == 13
@@ -6998,8 +6999,7 @@ def test_t2203_nl428_rules_preserve_exact_localized_source_text(language, suffix
         manifest["edition"], language, nls11_candidates,
         nls11_candidates + nls2_candidates + source_candidates,
     )
-    with pymupdf.open(pdf) as document:
-        nls11_text = " ".join(document[17].get_text("text").split())
+    nls11_text = " ".join(page_by_index[17].text.split())
     assert len(nls11_candidates) == 19
     assert len(nls11_rules) == 20
     assert {field["printed_identifier"] for field in nls11_candidates} == {str(n) for n in range(1, 18)}

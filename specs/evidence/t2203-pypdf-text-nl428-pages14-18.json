@@ -1,0 +1,23 @@
+{
+  "experiment": "[P6] Migrate NL428MJ pages 14-18 source text and percentage glyph checks to PageGeometry",
+  "hypothesis": "PyPDF text with PDFium glyph geometry preserves all localized NL428MJ source rules on five consecutive pages while retaining percentage glyph placement checks.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'nl428_rules_preserve_exact_localized_source_text'",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "languages": ["en", "fr"],
+    "pages": {
+      "13": {"rules": 44, "localized_phrases_preserved": true},
+      "14": {"rules": 20, "localized_phrases_preserved": true},
+      "15": {"rules": 21, "localized_phrases_preserved": true},
+      "16": {"rules": 13, "localized_phrases_preserved": true},
+      "17": {"rules": 20, "localized_phrases_preserved": true}
+    },
+    "percentage_sign_glyph_bbox_check_preserved": true,
+    "direct_PyMuPDF_document_opens_removed": 5,
+    "assertions_weakened": false
+  },
+  "assessment": "Both language cases passed. PyPDF supplies page text for exact phrase checks; PDFium glyph objects supply percentage-sign coordinates for the original geometry assertions.",
+  "date": "2026-12-03"
+}
