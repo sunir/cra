@@ -1,0 +1,16 @@
+{
+  "experiment": "[P6] Migrate Saskatchewan spouse and tuition worksheets to PageGeometry",
+  "hypothesis": "PDFium-backed PageGeometry preserves bilingual source rules and field-region text checks for SKS2MJ spouse transfer and SKS11MJ tuition schedules.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'sks2mj_page68_spouse_transfer_and_part3_link_roundtrip or sks11mj_page69_tuition_branch_and_part3_roundtrip'",
+    "passed": 4,
+    "failed": 0,
+    "deselected": 325,
+    "languages": ["en", "fr"],
+    "test_families": ["SKS2MJ spouse transfer page 68", "SKS11MJ tuition page 69"],
+    "PyMuPDF_document_opens_removed": 2,
+    "assertions_preserved": ["localized rule text", "visible cell bbox text excludes operators", "field transfer links", "bilingual database fill/readback"]
+  },
+  "assessment": "All four bilingual end-to-end cases passed. The tuition test now uses PageGeometry.text_in_rect for visible-cell checks, preserving its operator exclusion assertion.",
+  "date": "2026-12-03"
+}

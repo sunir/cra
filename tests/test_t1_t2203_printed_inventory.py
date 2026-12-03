@@ -4353,8 +4353,7 @@ def test_t2203_sks2mj_page68_spouse_transfer_and_part3_link_roundtrip(tmp_path, 
     rules = extract_t2203_sks2mj_page68_rules(
         manifest["edition"], language, fields, [part3],
     )
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[67].get_text("text").split())
+    source = _source_page_text(pdf.read_bytes(), 67)
     assert len(fields) == 14 and len(rules) == 19
     assert {field["printed_identifier"] for field in fields} == {str(n) for n in range(1, 14)}
     assert all(field["page_index"] == 67 and field["value_type"] == "decimal"
@@ -4418,13 +4417,12 @@ def test_t2203_sks11mj_page69_tuition_branch_and_part3_roundtrip(tmp_path, langu
     rules = extract_t2203_sks11mj_page69_rules(
         manifest["edition"], language, fields, [*central, *subtotals],
     )
-    with pymupdf.open(stream=data, filetype="pdf") as document:
-        page = document[68]
-        source = " ".join(page.get_text("text").split())
-        visible_cells = [
-            " ".join(page.get_textbox(pymupdf.Rect(*field["bbox"])).split())
-            for field in fields
-        ]
+    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(68,))[0]
+    source = " ".join(page.text.split())
+    visible_cells = [
+        " ".join(page.text_in_rect(Rect(*field["bbox"])).split())
+        for field in fields
+    ]
     assert len(fields) == 6 and len(rules) == 11
     assert {field["printed_identifier"] for field in fields} == {"1", "2", "3", "4", "5"}
     assert {field["occurrence"] for field in fields if field["printed_identifier"] == "2"} == {0, 1}
