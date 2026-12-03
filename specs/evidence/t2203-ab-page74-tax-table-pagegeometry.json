@@ -1,0 +1,18 @@
+{
+  "experiment": "[P6] Migrate Alberta page 74 six-bracket table source and cell checks to PageGeometry",
+  "hypothesis": "PDFium-backed PageGeometry preserves source phrase ordering, visible-cell operator exclusion, and bounds for the Alberta six-bracket table.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'ab428mj_page74_six_bracket_tax_table_roundtrip_bilingually'",
+    "passed": 2,
+    "failed": 0,
+    "deselected": 327,
+    "languages": ["en", "fr"],
+    "page_index": 73,
+    "fields_checked": 26,
+    "rules_checked": 27,
+    "PyMuPDF_document_opens_removed": 1,
+    "assertions_preserved": ["localized source rule and condition phrases", "visible cell text excludes operators", "page bounds", "bilingual fill/readback"]
+  },
+  "assessment": "Both bilingual cases passed with source text, positioned cell text, and page dimensions supplied by PageGeometry. Unlike the provincial tax tables previously probed, this six-bracket table retained exact phrase ordering under PDFium.",
+  "date": "2026-12-03"
+}

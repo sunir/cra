@@ -4823,14 +4823,13 @@ def test_t2203_ab428mj_page74_six_bracket_tax_table_roundtrip_bilingually(
     data = pdf.read_bytes()
     fields = extract_t2203_ab428mj_page74_candidates(data, manifest["edition"], language)
     rules = extract_t2203_ab428mj_page74_rules(manifest["edition"], language, fields)
-    with pymupdf.open(stream=data, filetype="pdf") as document:
-        page = document[73]
-        source = " ".join(page.get_text("text").split())
-        visible = [" ".join(page.get_textbox(pymupdf.Rect(*field["bbox"])).split())
-                   for field in fields]
-        assert all(0 <= field["bbox"][0] < field["bbox"][2] <= page.rect.width
-                   and 0 <= field["bbox"][1] < field["bbox"][3] <= page.rect.height
-                   for field in fields)
+    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(73,))[0]
+    source = " ".join(page.text.split())
+    visible = [" ".join(page.text_in_rect(Rect(*field["bbox"])).split())
+               for field in fields]
+    assert all(0 <= field["bbox"][0] < field["bbox"][2] <= page.width
+               and 0 <= field["bbox"][1] < field["bbox"][3] <= page.height
+               for field in fields)
     assert len(fields) == 26 and len(rules) == 27
     assert len({field["field_id"] for field in fields}) == len(fields)
     assert sum(field["section_id"] == "AB428MJ-line1" for field in fields) == 1
