@@ -1,0 +1,16 @@
+{
+  "experiment": "[P6] Migrate Alberta spouse, tuition, and age/dependant worksheet checks to PageGeometry",
+  "hypothesis": "PDFium-backed PageGeometry preserves source rules, visible field-region text, and bbox bounds for Alberta's spouse transfer, tuition transfer, and age/dependant worksheets.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'abs2mj_page76_spouse_transfer_roundtrip_bilingually or abs11mj_page77_tuition_transfer_roundtrip_bilingually or ab428mj_page78_age_dependant_roundtrip_bilingually'",
+    "passed": 6,
+    "failed": 0,
+    "deselected": 323,
+    "languages": ["en", "fr"],
+    "test_families": ["ABS2MJ spouse transfer page 76", "ABS11MJ tuition transfer page 77", "AB428MJ age/dependant page 78"],
+    "PyMuPDF_document_opens_removed": 3,
+    "assertions_preserved": ["source rule text", "visible text stays within field bboxes and excludes printed operators", "page bounds", "transfer destinations", "bilingual fill/readback"]
+  },
+  "assessment": "All six bilingual end-to-end cases passed using PageGeometry text_in_rect, word text, and intrinsic page dimensions. No assertions were weakened.",
+  "date": "2026-12-03"
+}

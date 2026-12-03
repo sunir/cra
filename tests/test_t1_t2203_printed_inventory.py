@@ -5026,14 +5026,13 @@ def test_t2203_abs2mj_page76_spouse_transfer_roundtrip_bilingually(
     rules = extract_t2203_abs2mj_page76_rules(
         manifest["edition"], language, fields, [*fields, part3_line58640],
     )
-    with pymupdf.open(stream=data, filetype="pdf") as document:
-        page = document[75]
-        source = " ".join(page.get_text("text").split())
-        visible = [" ".join(page.get_textbox(pymupdf.Rect(*field["bbox"])).split())
-                   for field in fields]
-        assert all(0 <= field["bbox"][0] < field["bbox"][2] <= page.rect.width
-                   and 0 <= field["bbox"][1] < field["bbox"][3] <= page.rect.height
-                   for field in fields)
+    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(75,))[0]
+    source = " ".join(page.text.split())
+    visible = [" ".join(page.text_in_rect(Rect(*field["bbox"])).split())
+               for field in fields]
+    assert all(0 <= field["bbox"][0] < field["bbox"][2] <= page.width
+               and 0 <= field["bbox"][1] < field["bbox"][3] <= page.height
+               for field in fields)
     assert len(fields) == 12 and len(rules) == 19
     assert {(field["printed_identifier"], field["occurrence"]) for field in fields} == {
         ("1", 0), ("2", 0), ("3", 0), ("4", 0), ("5", 0), ("5", 1),
@@ -5115,14 +5114,13 @@ def test_t2203_abs11mj_page77_tuition_transfer_roundtrip_bilingually(
     rules = extract_t2203_abs11mj_page77_rules(
         manifest["edition"], language, fields, [*fields, part3_line58560],
     )
-    with pymupdf.open(stream=data, filetype="pdf") as document:
-        page = document[76]
-        source = " ".join(page.get_text("text").split())
-        visible = [" ".join(page.get_textbox(pymupdf.Rect(*field["bbox"])).split())
-                   for field in fields]
-        assert all(0 <= field["bbox"][0] < field["bbox"][2] <= page.rect.width
-                   and 0 <= field["bbox"][1] < field["bbox"][3] <= page.rect.height
-                   for field in fields)
+    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(76,))[0]
+    source = " ".join(page.text.split())
+    visible = [" ".join(page.text_in_rect(Rect(*field["bbox"])).split())
+               for field in fields]
+    assert all(0 <= field["bbox"][0] < field["bbox"][2] <= page.width
+               and 0 <= field["bbox"][1] < field["bbox"][3] <= page.height
+               for field in fields)
     assert len(fields) == 6 and len(rules) == 11
     assert {(field["printed_identifier"], field["occurrence"]) for field in fields} == {
         ("1", 0), ("2", 0), ("2", 1), ("3", 0), ("4", 0), ("5", 0),
@@ -5200,14 +5198,13 @@ def test_t2203_ab428mj_page78_age_dependant_roundtrip_bilingually(
     rules = extract_t2203_ab428mj_page78_rules(
         manifest["edition"], language, fields, [*fields, *destinations],
     )
-    with pymupdf.open(stream=data, filetype="pdf") as document:
-        page = document[77]
-        source = " ".join(page.get_text("text").split())
-        visible = [" ".join(page.get_textbox(pymupdf.Rect(*field["bbox"])).split())
-                   for field in fields]
-        assert all(0 <= field["bbox"][0] < field["bbox"][2] <= page.rect.width
-                   and 0 <= field["bbox"][1] < field["bbox"][3] <= page.rect.height
-                   for field in fields)
+    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(77,))[0]
+    source = " ".join(page.text.split())
+    visible = [" ".join(page.text_in_rect(Rect(*field["bbox"])).split())
+               for field in fields]
+    assert all(0 <= field["bbox"][0] < field["bbox"][2] <= page.width
+               and 0 <= field["bbox"][1] < field["bbox"][3] <= page.height
+               for field in fields)
     assert len(fields) == 21 and len(rules) == 25
     assert {(field["section_id"], field["printed_identifier"], field["occurrence"])
             for field in fields} == (
