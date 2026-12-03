@@ -5466,13 +5466,12 @@ def test_t2203_bc428mj_page82_tax_table_and_summary_roundtrip(tmp_path, language
     assert {(str(field["printed_identifier"]), field["occurrence"])
             for field in fields if field["printed_identifier"] in {"21", "24"}} == {
                 ("21", 0), ("21", 1), ("24", 0), ("24", 1)}
-    with pymupdf.open(stream=data, filetype="pdf") as document:
-        page = document[81]
-        text = " ".join(page.get_text("text").split())
-        assert all(0 <= f["bbox"][0] < f["bbox"][2] <= page.rect.width
-                   and 0 <= f["bbox"][1] < f["bbox"][3] <= page.rect.height for f in fields)
-        assert all(f["decimal_divider_x"] is None or f["bbox"][0] < f["decimal_divider_x"] < f["bbox"][2]
-                   for f in fields)
+    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(81,))[0]
+    text = " ".join(page.text.split())
+    assert all(0 <= f["bbox"][0] < f["bbox"][2] <= page.width
+               and 0 <= f["bbox"][1] < f["bbox"][3] <= page.height for f in fields)
+    assert all(f["decimal_divider_x"] is None or f["bbox"][0] < f["decimal_divider_x"] < f["bbox"][2]
+               for f in fields)
     assert all(" ".join(rule["rule_text"].split()) in text for rule in rules)
     assert all(rule["source_page_index"] == 81 for rule in rules)
     database = tmp_path / f"t2203-bc428mj-page82-{language}.sqlite"
@@ -5527,13 +5526,12 @@ def test_t2203_bc428mj_page83_adjustments_roundtrip(tmp_path, language, suffix):
     assert len(rules) == 11 and all(rule["logic_status"] == "written_only" for rule in rules)
     assert sum(field["value_type"] == "percentage" for field in fields) == 2
     assert {(field["printed_identifier"], field["occurrence"]) for field in fields} >= {("29", 0), ("29", 1)}
-    with pymupdf.open(stream=data, filetype="pdf") as document:
-        page = document[82]
-        text = " ".join(page.get_text("text").split())
-        assert all(0 <= f["bbox"][0] < f["bbox"][2] <= page.rect.width
-                   and 0 <= f["bbox"][1] < f["bbox"][3] <= page.rect.height for f in fields)
-        assert all(f["decimal_divider_x"] is None or f["bbox"][0] < f["decimal_divider_x"] < f["bbox"][2]
-                   for f in fields)
+    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(82,))[0]
+    text = " ".join(page.text.split())
+    assert all(0 <= f["bbox"][0] < f["bbox"][2] <= page.width
+               and 0 <= f["bbox"][1] < f["bbox"][3] <= page.height for f in fields)
+    assert all(f["decimal_divider_x"] is None or f["bbox"][0] < f["decimal_divider_x"] < f["bbox"][2]
+               for f in fields)
     assert all(" ".join(rule["rule_text"].split()) in text for rule in rules)
     assert all(rule["source_page_index"] == 82 for rule in rules)
     database = tmp_path / f"t2203-bc428mj-page83-{language}.sqlite"
@@ -5606,13 +5604,12 @@ def test_t2203_bc428mj_page83_tax_reduction_roundtrip(tmp_path, language, suffix
     assert {(f["printed_identifier"], f["occurrence"]) for f in fields if f["printed_identifier"] == "47"} == {
         ("47", 0), ("47", 1),
     }
-    with pymupdf.open(stream=data, filetype="pdf") as document:
-        page = document[82]
-        text = " ".join(page.get_text("text").split())
-        assert all(0 <= f["bbox"][0] < f["bbox"][2] <= page.rect.width
-                   and 0 <= f["bbox"][1] < f["bbox"][3] <= page.rect.height for f in fields)
-        assert all(f["decimal_divider_x"] is None or f["bbox"][0] < f["decimal_divider_x"] < f["bbox"][2]
-                   for f in fields)
+    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(82,))[0]
+    text = " ".join(page.text.split())
+    assert all(0 <= f["bbox"][0] < f["bbox"][2] <= page.width
+               and 0 <= f["bbox"][1] < f["bbox"][3] <= page.height for f in fields)
+    assert all(f["decimal_divider_x"] is None or f["bbox"][0] < f["decimal_divider_x"] < f["bbox"][2]
+               for f in fields)
     assert all(" ".join(r["rule_text"].split()) in text for r in rules)
     assert all(r["condition_text"] is None or " ".join(r["condition_text"].split()) in text for r in rules)
     database = tmp_path / f"t2203-bc-tax-reduction-{language}.sqlite"

@@ -1,0 +1,20 @@
+{
+  "experiment": "[P6] Migrate BC T2203 pages 82 and 83 text and geometry reads to PageGeometry",
+  "hypothesis": "PDFium-backed PageGeometry preserves exact bilingual tax-table/adjustment rule phrases, field bounds, and divider geometry for BC pages 82 and 83.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'bc428mj_page82_tax_table_and_summary_roundtrip or bc428mj_page83_adjustments_roundtrip or bc428mj_page83_tax_reduction_roundtrip'",
+    "cases": 6,
+    "geometry_and_source_phrase_checks_passed": 6,
+    "overall_end_to_end_passed": 1,
+    "overall_end_to_end_failed": 5,
+    "deselected": 323,
+    "languages": ["en", "fr"],
+    "migrated_families": ["BC page 82 tax table and summary", "BC page 83 adjustments", "BC page 83 tax reduction"],
+    "phrase_parity_diagnostic": "Independent geometry diagnostic found 0 missing exact rule phrases and 0 missing conditions in each of the six bilingual page/family combinations.",
+    "later_failure": "Five cases failed after the migrated checks during static fill's exact PDF text readback for BC percentage fields, including page 82 summary/credit percentages and page 83 tax reduction percentage 46. Earlier end-to-end runs also exposed BC percentage readback failures; this failure is not from the geometry extraction assertions.",
+    "PyMuPDF_document_opens_removed": 3,
+    "assertions_weakened": false
+  },
+  "assessment": "Retained the PageGeometry page text/bounds/divider substitutions because all six corresponding assertions passed, including exact bilingual rule text. The full end-to-end gate is not green due to the separate percentage overlay readback issue; investigate that runtime issue before claiming these form cases ship cleanly.",
+  "date": "2026-12-03"
+}
