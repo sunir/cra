@@ -1323,9 +1323,12 @@ def test_t2203_nu428mj_page106_medical_dividend_inputs_and_transfers(tmp_path, l
     rules = extract_t2203_nu428mj_page106_rules(
         edition, language, fields, [*part3, dividend_destination],
     )
-    with pymupdf.open(stream=data, filetype="pdf") as document:
-        worksheet_text = " ".join(document[105].get_text("text").split())
-        form_text = " ".join(document[99].get_text("text").split())
+    pages = read_pdf_geometry(
+        data, PdfiumBackend(text_source="pypdf"), page_indices=(99, 105),
+    )
+    page_by_index = {page.page_index: page for page in pages}
+    worksheet_page = page_by_index[105]
+    form_text = " ".join(page_by_index[99].text.split())
     assert len(fields) == 9 and len(rules) == 10
     assert len({field["field_id"] for field in fields}) == 9
     assert all(field["value_type"] == "decimal" and field["page_index"] == 105
@@ -1333,7 +1336,8 @@ def test_t2203_nu428mj_page106_medical_dividend_inputs_and_transfers(tmp_path, l
     assert dividend_destination["page_index"] == 99 and dividend_destination["printed_identifier"] == "13"
     assert medical_destination["evidence"]["jurisdiction_code"] == "NU"
     assert all(rule["logic_status"] == "written_only" for rule in rules)
-    assert all(rule["rule_text"] in worksheet_text for rule in rules)
+    assert all(worksheet_page.contains_text(rule["rule_text"], flexible_whitespace=True)
+               for rule in rules)
     assert all(rule["source_page_index"] == 105 for rule in rules)
     assert ("Residents of Nunavut only" if language == "en" else "Résidents du Nunavut seulement") in form_text
     medical_transfer = next(rule for rule in rules if rule["rule_id"].endswith("medical-difference"))

@@ -1,0 +1,20 @@
+{
+  "experiment": "[P6] Migrate Nunavut T2203 page 106 source text to PyPDF with literal-preserving whitespace tolerance",
+  "hypothesis": "PDFium geometry plus PyPDF text, using boundary-only whitespace tolerance, can preserve every bilingual rule phrase and the page 99 residency check on the Nunavut page 106 end-to-end test.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'nu428mj_page106_medical_dividend_inputs_and_transfers'",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "languages": ["en", "fr"],
+    "rule_phrases_per_language": 10,
+    "all_rule_phrases_matched": true,
+    "page99_residency_phrase_check_preserved": true,
+    "field_geometry_and_fill_readback_passed": true,
+    "direct_PyMuPDF_document_opens_removed": 1,
+    "normalization": "Whitespace may be absent at existing word boundaries (for example, '1BAmount'); every literal letter, digit, operator, and punctuation character still has to match in sequence.",
+    "assertions_weakened": false
+  },
+  "assessment": "Both bilingual end-to-end cases passed. The composite backend retains PDFium geometry while PyPDF supplies page text. The whitespace matcher recovers adjacent field labels without ignoring operator or amount content.",
+  "date": "2026-12-03"
+}
