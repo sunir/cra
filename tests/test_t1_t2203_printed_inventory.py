@@ -3922,8 +3922,7 @@ def test_t2203_nt428mj_page94_political_roundtrip(tmp_path, language, suffix):
     manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
     data = pdf.read_bytes()
     fields = extract_t2203_nt428mj_page94_political_candidates(data, manifest["edition"], language)
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[93].get_text("text").split())
+    source = _source_page_text(pdf.read_bytes(), 93)
     destination = f"T2203:{manifest['edition']}:line:11:1:decimal"
     related = [{"field_id": destination}]
     rules = extract_t2203_nt428mj_page94_political_rules(
@@ -4110,8 +4109,7 @@ def test_t2203_nts11mj_page96_tuition_roundtrip(tmp_path, language, suffix):
     rules = extract_t2203_nts11mj_page96_rules(
         manifest["edition"], language, fields, [*fields, *targets],
     )
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[95].get_text("text").split())
+    source = _source_page_text(pdf.read_bytes(), 95)
     assert len(fields) == 20 and len(rules) == 22
     assert sum(field["value_type"] == "integer" for field in fields) == 2
     assert all(field["page_index"] == 95 and field["coordinate_space"] ==
@@ -4196,8 +4194,7 @@ def test_t2203_nts2mj_page95_spouse_transfer_roundtrip(tmp_path, language, suffi
     fields = extract_t2203_nts2mj_page95_candidates(pdf.read_bytes(), manifest["edition"], language)
     target = {"field_id": f"T2203:{manifest['edition']}:line_column:58640.11:0:decimal", "page_index": 10}
     rules = extract_t2203_nts2mj_page95_rules(manifest["edition"], language, fields, [*fields, target])
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[94].get_text("text").split())
+    source = _source_page_text(pdf.read_bytes(), 94)
     assert len(fields) == len(rules) == 13
     assert {f["printed_identifier"] for f in fields} == {
         "1", "2", "3", "4", "5", "6-source", "6", "7", "8", "9", "10", "11", "12",

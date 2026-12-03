@@ -1,0 +1,16 @@
+{
+  "experiment": "[P6] Migrate Northwest Territories political and Nunavut schedule source reads to PageGeometry",
+  "hypothesis": "PDFium-backed PageGeometry preserves bilingual source evidence and roundtrip behavior for the NT political worksheet, NTS11MJ tuition schedule, and NTS2MJ spouse transfer schedule.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'nt428mj_page94_political_roundtrip or nts11mj_page96_tuition_roundtrip or nts2mj_page95_spouse_transfer_roundtrip'",
+    "passed": 6,
+    "failed": 0,
+    "deselected": 323,
+    "languages": ["en", "fr"],
+    "test_families": ["NT political page 94", "NTS11MJ tuition page 96", "NTS2MJ spouse transfer page 95"],
+    "PyMuPDF_document_opens_removed": 3,
+    "assertions_preserved": ["rule/source evidence and fixed constants", "transfer destinations", "bilingual ingestion, fill, and readback"]
+  },
+  "assessment": "All six bilingual end-to-end cases passed using PageGeometry source text. Existing source evidence and roundtrip assertions remain active.",
+  "date": "2026-12-03"
+}
