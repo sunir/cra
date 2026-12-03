@@ -3,7 +3,7 @@ from pathlib import Path
 from reportlab.pdfgen import canvas
 
 from cra_forms.pdf_geometry import (
-    PdfPlumberBackend, PdfiumBackend, Rect, read_pdf_geometry, use_pdf_backend,
+    PageGeometry, PdfPlumberBackend, PdfiumBackend, Rect, read_pdf_geometry, use_pdf_backend,
 )
 from cra_forms.static_layout import (
     extract_t2203_mb428mj_page62_candidates,
@@ -145,6 +145,21 @@ def test_pdfium_geometry_can_use_pypdf_page_text_without_changing_geometry():
     assert [(item.kind, item.bbox, item.text) for item in composite_page.objects] == [
         (item.kind, item.bbox, item.text) for item in pdfium_page.objects
     ]
+
+
+def test_page_text_matcher_can_recover_missing_interword_space_without_losing_tokens():
+    page = PageGeometry(
+        page_index=0, width=100, height=100, rotation=0,
+        coordinate_space="page_top_left_points",
+        text='Unused amountLine 53 minus line 54 (if negative, enter "0")',
+        objects=(),
+    )
+    phrase = 'Unused amount Line 53 minus line 54 (if negative, enter "0")'
+
+    assert not page.contains_text(phrase)
+    assert page.contains_text(phrase, flexible_whitespace=True)
+    assert not page.contains_text(phrase.replace("54", "55"), flexible_whitespace=True)
+    assert not page.contains_text(phrase.replace('"0"', '"1"'), flexible_whitespace=True)
 
 
 def test_text_in_rect_uses_backend_neutral_positioned_words():

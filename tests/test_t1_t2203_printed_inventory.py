@@ -6340,16 +6340,18 @@ def test_t2203_nb428_tax_payable_page40_geometry_rules_and_part5_transfer(langua
         {"field_id": f"T2203:{edition}:line:4:1:decimal", "printed_identifier": "4"},
     ]
     rules = extract_t2203_nb428_tax_payable_rules(edition, language, fields, related)
-    with pymupdf.open(pdf) as document:
-        page = document[39]
-        source = " ".join(page.get_text("text").split())
-        operators = [w for w in page.get_text("words") if w[4] in {"+", "−", "-", "=", "×"}]
+    page = read_pdf_geometry(
+        data, PdfiumBackend(text_source="pypdf"), page_indices=(39,),
+    )[0]
+    source = " ".join(page.text.split())
+    operators = [word for word in page.of_kind("word")
+                 if word.text in {"+", "−", "-", "=", "×"}]
     assert len(fields) == len(rules) == 11
     assert [f["printed_identifier"] for f in fields] == [str(n) for n in range(52, 63)]
     assert all(f["page_index"] == 39 and f["value_type"] == "decimal"
                and f["decimal_divider_x"] is not None for f in fields)
     assert all(r["source_page_index"] == 39 and r["logic_status"] == "written_only"
-               and r["rule_text"] in source for r in rules)
+               and page.contains_text(r["rule_text"], flexible_whitespace=True) for r in rules)
     by_line = {f["printed_identifier"]: f for f in fields}
     assert by_line["57"]["evidence"]["fixed_constants"] == "$500 maximum"
     assert by_line["59"]["evidence"]["fixed_constants"] == "$2,000 maximum"
@@ -6360,8 +6362,9 @@ def test_t2203_nb428_tax_payable_page40_geometry_rules_and_part5_transfer(langua
     for field in fields:
         if field["evidence"]["operator_excluded"]:
             x0, y0, x1, y1 = field["bbox"]
-            assert all(not (x0 < (w[0]+w[2])/2 < x1 and y0 < (w[1]+w[3])/2 < y1)
-                       for w in operators)
+            assert all(not (x0 < (word.bbox.left + word.bbox.right) / 2 < x1
+                            and y0 < (word.bbox.top + word.bbox.bottom) / 2 < y1)
+                       for word in operators)
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])

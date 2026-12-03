@@ -112,6 +112,21 @@ class PageGeometry:
                 lines.append(" ".join(word.text or "" for word in selected))
         return "\n".join(lines)
 
+    def contains_text(self, phrase: str, *, flexible_whitespace: bool = False) -> bool:
+        """Check literal source text, optionally tolerating omitted word spaces.
+
+        Some PDF text operators position adjacent words separately but omit a
+        space character. Flexible mode allows zero or more whitespace
+        characters only at the phrase's existing whitespace boundaries; all
+        letters, digits, and punctuation must still match in order.
+        """
+        if not flexible_whitespace:
+            return phrase in self.text
+        parts = phrase.split()
+        if not parts:
+            return True
+        return re.search(r"\s*".join(re.escape(part) for part in parts), self.text) is not None
+
     def word_rows(self, *, y_tolerance: float = 2.0) -> tuple[tuple[PageObject, ...], ...]:
         """Group positioned words into visual rows, independent of backend order."""
         rows: list[list[PageObject]] = []

@@ -1,0 +1,21 @@
+{
+  "experiment": "[P6] Migrate NB428MJ page 40 checks to PDFium geometry plus PyPDF text with boundary-only whitespace tolerance",
+  "hypothesis": "A PageGeometry matcher that permits only whitespace variation at source phrase word boundaries can preserve the NB428MJ page 40 exact instruction check despite PyPDF omitting one interword space.",
+  "result": {
+    "targeted_test_command": "uv run --extra test pytest tests/test_pdf_geometry.py tests/test_t1_t2203_printed_inventory.py -q -k 'page_text_matcher_can_recover_missing_interword_space_without_losing_tokens or nb428_tax_payable_page40_geometry_rules_and_part5_transfer'",
+    "targeted_cases": 3,
+    "targeted_passed": 3,
+    "targeted_failed": 0,
+    "geometry_module_command": "uv run --extra test pytest tests/test_pdf_geometry.py -q",
+    "geometry_module_cases": 16,
+    "geometry_module_passed": 16,
+    "bilingual_form_cases": 2,
+    "exact_phrase_content_preserved": "Every literal word, digit, and punctuation character is still required in sequence; only existing whitespace boundaries permit zero or more whitespace characters.",
+    "negative_match_checks": ["a changed line number fails", "a changed amount digit fails"],
+    "operator_bbox_exclusion_preserved": true,
+    "direct_PyMuPDF_document_opens_removed": 1,
+    "assertions_weakened": false
+  },
+  "assessment": "Both English and French end-to-end cases passed using PyPDF text and PDFium geometry. A narrow whitespace-tolerant phrase check handles the source PDF's missing separator between 'amount' and 'Line'; the unit test confirms token or amount changes still fail.",
+  "date": "2026-12-03"
+}
