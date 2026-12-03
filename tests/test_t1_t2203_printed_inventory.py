@@ -5936,32 +5936,33 @@ def test_t2203_bc_medical_and_dividend_page87_88_roundtrip(tmp_path, monkeypatch
                 ("58729", "1", 0),
             ]
     assert all(rule["logic_status"] == "written_only" for rule in rules)
-    with pymupdf.open(stream=data, filetype="pdf") as document:
-        page = document[86]
-        source = " ".join(page.get_text("text").split())
-        assert all(0 <= field["bbox"][0] < field["bbox"][2] <= page.rect.width
-                   and 0 <= field["bbox"][1] < field["bbox"][3] <= page.rect.height
-                   and field["decimal_divider_x"] is not None for field in fields)
-        assert all(" ".join(rule["rule_text"].split()) in source for rule in rules)
-        dividend_source = " ".join(document[87].get_text("text").split())
-        assert all(" ".join(rule["rule_text"].split()) in dividend_source
-                   for rule in dividend_rules)
-        assert len(dividend_fields) == 6 and len(dividend_rules) == 7
-        assert len(donation_fields) == 13 and len(donation_rules) == 14
-        assert len(political_fields) == 12 and len(political_rules) == 17
-        assert len(page83_political_fields) == 3 and len(page83_political_rules) == 2
-        page88_source = " ".join(document[87].get_text("text").split())
-        page83_source = " ".join(document[82].get_text("text").split())
-        assert all(" ".join(rule["rule_text"].split()) in page88_source
-                   for rule in [*donation_rules, *political_rules])
-        assert all(" ".join(rule["condition_text"].split()) in page88_source
-                   for rule in political_rules if rule["condition_text"])
-        assert all(" ".join(rule["rule_text"].split()) in page83_source
-                   for rule in page83_political_rules)
-        assert all(0 <= field["bbox"][0] < field["bbox"][2] <= document[field["page_index"]].rect.width
-                   and 0 <= field["bbox"][1] < field["bbox"][3] <= document[field["page_index"]].rect.height
-                   and field["decimal_divider_x"] is not None
-                   for field in [*donation_fields, *political_fields, *page83_political_fields])
+    pages = read_pdf_geometry(data, PdfiumBackend(), page_indices=(82, 86, 87))
+    page_by_index = {page.page_index: page for page in pages}
+    page = page_by_index[86]
+    source = " ".join(page.text.split())
+    assert all(0 <= field["bbox"][0] < field["bbox"][2] <= page.width
+               and 0 <= field["bbox"][1] < field["bbox"][3] <= page.height
+               and field["decimal_divider_x"] is not None for field in fields)
+    assert all(" ".join(rule["rule_text"].split()) in source for rule in rules)
+    dividend_source = " ".join(page_by_index[87].text.split())
+    assert all(" ".join(rule["rule_text"].split()) in dividend_source
+               for rule in dividend_rules)
+    assert len(dividend_fields) == 6 and len(dividend_rules) == 7
+    assert len(donation_fields) == 13 and len(donation_rules) == 14
+    assert len(political_fields) == 12 and len(political_rules) == 17
+    assert len(page83_political_fields) == 3 and len(page83_political_rules) == 2
+    page88_source = dividend_source
+    page83_source = " ".join(page_by_index[82].text.split())
+    assert all(" ".join(rule["rule_text"].split()) in page88_source
+               for rule in [*donation_rules, *political_rules])
+    assert all(" ".join(rule["condition_text"].split()) in page88_source
+               for rule in political_rules if rule["condition_text"])
+    assert all(" ".join(rule["rule_text"].split()) in page83_source
+               for rule in page83_political_rules)
+    assert all(0 <= field["bbox"][0] < field["bbox"][2] <= page_by_index[field["page_index"]].width
+               and 0 <= field["bbox"][1] < field["bbox"][3] <= page_by_index[field["page_index"]].height
+               and field["decimal_divider_x"] is not None
+               for field in [*donation_fields, *political_fields, *page83_political_fields])
 
     database = tmp_path / f"t2203-bc-medical-page87-{language}.sqlite"
     ingest_pdf(pdf, manifest, database)
@@ -6078,16 +6079,15 @@ def test_t2203_bc_disability_transfer_page87_roundtrip(tmp_path, language, suffi
         if language == "en" else
         ["9 699 $ montant de base", "5 659 $ maximum", "3 285 $ seuil", "15 358 $ maximum"]
     )
-    with pymupdf.open(stream=data, filetype="pdf") as document:
-        page = document[86]
-        source = " ".join(page.get_text("text").split())
-        for field in fields:
-            assert 0 <= field["bbox"][0] < field["bbox"][2] <= page.rect.width
-            assert 0 <= field["bbox"][1] < field["bbox"][3] <= page.rect.height
-            assert field["decimal_divider_x"] is not None
-        assert all(" ".join(rule["rule_text"].split()) in source for rule in rules)
-        assert all(rule["condition_text"] is None or rule["condition_text"] in source
-                   for rule in rules)
+    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(86,))[0]
+    source = " ".join(page.text.split())
+    for field in fields:
+        assert 0 <= field["bbox"][0] < field["bbox"][2] <= page.width
+        assert 0 <= field["bbox"][1] < field["bbox"][3] <= page.height
+        assert field["decimal_divider_x"] is not None
+    assert all(" ".join(rule["rule_text"].split()) in source for rule in rules)
+    assert all(rule["condition_text"] is None or rule["condition_text"] in source
+               for rule in rules)
 
     database = tmp_path / f"t2203-bc-disability-transfer-page87-{language}.sqlite"
     ingest_pdf(pdf, manifest, database)
@@ -6141,10 +6141,10 @@ def test_t2203_bc_disability_self_page87_roundtrip(tmp_path, language, suffix):
     )
     assert [field["printed_identifier"] for field in fields] == ["3", "5", "6", "7"]
     assert len(rules) == 5 and all(rule["logic_status"] == "written_only" for rule in rules)
-    assert rules[0]["rule_text"] in (" ".join(pymupdf.open(stream=data, filetype="pdf")[86].get_text().split()))
-    assert all(" ".join(rule["rule_text"].split()) in
-               " ".join(pymupdf.open(stream=data, filetype="pdf")[86].get_text().split())
-               for rule in rules)
+    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(86,))[0]
+    source = " ".join(page.text.split())
+    assert rules[0]["rule_text"] in source
+    assert all(" ".join(rule["rule_text"].split()) in source for rule in rules)
     assert rules[0]["evidence"]["fixed_constants"] == (
         ["$9,699 base amount", "$5,659 maximum", "$3,285 threshold", "$15,358 maximum"]
         if language == "en" else

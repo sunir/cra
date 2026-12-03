@@ -1,0 +1,18 @@
+{
+  "experiment": "[P6] Migrate BC T2203 pages 83, 87, and 88 text and geometry reads to PageGeometry",
+  "hypothesis": "PDFium-backed PageGeometry preserves exact bilingual source phrases and field geometry checks for BC T2203 medical, donation, political contribution, and disability-transfer pages.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'bc_medical_and_dividend_page87_88_roundtrip or bc_disability_transfer_page87_roundtrip or bc_disability_self_page87_roundtrip'",
+    "cases": 6,
+    "passed": 6,
+    "failed": 0,
+    "deselected": 323,
+    "languages": ["en", "fr"],
+    "migrated_families": ["BC pages 87-88 medical and dividend", "BC page 87 disability transfer", "BC page 87 disability self"],
+    "checks_preserved": ["exact source rule phrases", "field bounds within page dimensions", "decimal divider presence", "rule conditions"],
+    "PyMuPDF_document_opens_removed": 4,
+    "assertions_weakened": false
+  },
+  "assessment": "All six bilingual targeted end-to-end cases passed with PageGeometry supplying page text and dimensions. Exact phrase, rule condition, and field bounds assertions were retained.",
+  "date": "2026-12-03"
+}
