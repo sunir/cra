@@ -169,6 +169,46 @@ statement. When the PDF intake is already current, replay still persists a new
 mapped purpose source against the reused PDF hash; the bilingual T4FHSA offline
 reuse path is covered by `tests/test_harvest_index.py`.
 
+Purpose text extracted directly from the first PDF page is separately marked
+with `source_role: "form_pdf"` and links to that PDF's URL and SHA-256. In
+addition to purpose bullets and XFA template instructions, the extractor
+recognizes explicit first-page wording such as “Use this form to…” and
+“Utilisez ce formulaire pour…”. These extracted sentences remain review-required
+evidence. Their sentence boundary permits internal punctuation such as the
+French reference “partie X.1”. The heuristic also finds such statements after
+titles and other first-page text, including “You may use this form…”, “Fill out
+this form…”, “You can use this application form…”, “This form is for employers…”,
+“Complete this form only if…”, “You are required to complete this form when…”,
+and “Remplissez le présent formulaire…”. It does not treat audience prompts
+such as “Find out if this form is for you” as purpose statements.
+
+An offline landing-evidence-only extractor upgrade preserves an existing
+`pdf-xfa-template-purpose-instruction-v1` candidate when the pinned PDF hash is
+unchanged and neither the refreshed landing page nor persisted first-page text
+provides a newer purpose candidate. This avoids erasing XFA-template evidence
+without reopening every PDF during a landing-only replay.
+
+`report-intake` contract version 3 distinguishes supplemental purpose-source
+records from purpose candidates extracted directly from form landing pages.
+It reports indexed form/language entries with and without a landing-page
+purpose candidate, groups candidates by extraction method, and counts
+hash-linked landing-page candidates per PDF artifact. These figures include
+review-required candidates, not verified purpose statements; forms without a
+fillable PDF remain included in the index-level counts.
+
+For each PDF artifact, the same report also separates XFA control bbox coverage
+from native PDF widget rectangles and PDF.js-rendered geometry. It reports the
+counts covered by each source, the union covered by either source, and controls
+with neither source. The union avoids counting a field twice when both sources
+locate it. These are geometry-evidence counts; they do not establish semantic
+field mappings or fill readiness.
+
+In `describe-intake`, an XFA numeric control named `CurrentPage` or `PageCount`
+under a `Page_number` or `PageNumbers` path, with no accessible label, is
+reported as a review-required `bbox_role_candidate=page_counter`. This
+identifies likely pagination helpers without treating them as answer areas or
+dropping them from the raw XFA inventory.
+
 PDF page text also produces a separate, conservative set of written-rule
 candidates. The v12 extractor groups same-baseline, horizontally adjacent
 embedded-text/OCR spans (maximum eight-point gap), scans English and French
@@ -203,21 +243,37 @@ remain unresolved because printed-line matches can be ambiguous. Across the
 v12 corpus, 899 such reference-to-reference links are available. The public
 description numbers phrase-target and printed-reference-target links together
 within each rule, while SQLite preserves their distinct endpoint tables.
+If a T1/T2 rule explicitly names a schedule, `describe-intake` also derives a
+candidate target form ID from the source family and schedule number (including
+the `50xx-R` T1 return identifiers). It looks
+for exact destination line identifiers in other ingested documents of the same
+language and returns their document hashes, field candidate IDs, value types,
+and localized descriptions. The status distinguishes an un-ingested target
+from an ingested target with matching field candidates. These matches are
+review-required and unresolved; their field IDs are backed by the existing
+normalized intake rows, and they do not transfer values. `describe-intake`
+materializes each found link in
+`intake_pdf_rule_cross_document_field_matches`; source or target reingestion
+invalidates affected links so they can be recomputed from the new snapshot. A
+bilingual Schedule 572 regression checks line 106 to Schedule 5 line 474
+before and after Schedule 5 is added to the database.
 The full v12 snapshot counts and inventory replay outcomes are recorded in
 `specs/evidence/cra-index-intake-v12-structural-report.json`.
 The PDF-rule matcher is versioned separately from document intake. Its current
-method, `generic-pdf-directive-paragraph-v11`, also recognizes English
+method, `generic-pdf-directive-paragraph-v13`, also recognizes English
 cross-reference openings (`See`, `Refer to`, and `Consult`) and French
 openings (`Voir`, `Consultez`, `Consulter`, and `Reportez-vous`). The new cues
 retain source spans and geometry and stay `review_required`/`text_only`; tests
 cover synthetic bilingual phrases and a real French T2 privacy-reference
 paragraph. New PDFs will be processed with this method on intake or refresh.
-The full pinned-corpus replay has completed:
+The last full pinned-corpus replay used v11:
 2,480 PDF intakes are current at v11, with 54 terminal no-PDF
 outcomes and zero pending refreshes. The full-replay coverage was confirmed by
 an unbounded offline run after the final v11 batch; its machine-readable result
 is `specs/evidence/cra-index-pdf-rules-v11-coverage.json`. A full SQLite
-integrity scan of the corpus database returned `ok`.
+integrity scan of the corpus database returned `ok`. A full v12 replay remains
+to be run; the Schedule 572 end-to-end fixture and current generic-intake suite
+exercise the v12 behavior on pinned PDFs.
 
 The static-layout extractor was later advanced to v10 to improve bilingual
 money-type cues. Its compact
@@ -268,13 +324,16 @@ resource and all structural fields remain review-required. Expansion to linked
 supporting pages, historical editions, and reviewed semantic promotion is
 still required before claiming full CRA coverage or safe generic form filling.
 
-`describe-intake --form-id ID --language en|fr` or `describe-intake --sha256
-HASH` emits a versioned JSON response containing the linked source records,
-pages/text, controls/bounds, raw XFA data, and normalized field candidates.
+`describe-intake --form-id ID --language en|fr` or `describe-intake --sha256 HASH`
+emits generic-intake result contract version 3 containing the linked source
+records, pages/text, controls/bounds, raw XFA data, and normalized field candidates.
 This is the agent-facing
 read contract for the raw intake catalog; its `review_required` status prevents
 the output from being mistaken for a validated fill contract. The output is
 validated against `cra_forms/schemas/generic-intake-result.schema.json`.
+Purpose candidates extracted from a PDF identify the PDF URL and PDF SHA-256
+under the `form_pdf` source role; landing-page descriptions retain the landing
+URL and landing-page SHA-256. Both remain review-required.
 Field labels that explicitly mention a box/case or line are also normalized
 into `intake_field_printed_references` rows and exposed as
 `printed_reference_candidates` on describe/read output. Each reference keeps
@@ -438,6 +497,25 @@ that case both the XFA dataset and native button state are updated and checked
 on readback. Tax rules are not evaluated, and rendered appearance still needs
 independent verification. The generic description links each XFA field to its candidate ID,
 dataset-path proposal, native field paths, and widgets.
+
+One XFA dataset node can drive more than one visible control. For example, the
+T4 Slip 1 and Slip 2 SIN controls both bind to `form1.Slip1Box12`, and both
+province-of-employment controls bind to `form1.Slip1Box10`. Intake keeps the
+separate candidate IDs, labels, printed box numbers, and widget rectangles,
+while exposing the shared dataset path and classifying one control as the
+writable alias and the other as a protected mirror. Fill the writable
+candidate once; the runtime writes the shared dataset value and synchronizes
+both native PDF field mirrors. Read returns the same value for both candidate
+IDs. Supplying a value through the protected mirror is rejected. This shared
+path is enabled only when repeated controls have compatible native bindings
+and, for choice lists, matching saved/native option exports; the runtime does
+not assume that every repeated-looking control shares a value. The bilingual
+T4 regression checks this behavior through the public CLI without an LLM.
+The opt-in PDF.js regression checks the three logical XFA inputs (employer
+name, SIN, and province) in both languages, while an independent native-field
+read verifies that each value is synchronized to both AcroForm mirrors. The
+PDF.js XFA form exposes the shared dataset input once; its DOM does not provide
+separate controls for inspecting each native mirror independently.
 
 Some PDFs expose an XFA `RadioButtonGroup.OptionN` leaf for each choice while
 leaving those leaves unbound to the XFA dataset. When the exact parent path,

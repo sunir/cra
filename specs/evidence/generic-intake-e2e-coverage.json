@@ -1,0 +1,29 @@
+{
+  "schema_version": "1",
+  "entries": [
+    {
+      "form_id": "T183",
+      "test_file": "tests/test_local_pdf_roundtrip_script.py",
+      "test_name": "test_local_pdf_roundtrip_script_runs_bilingual_manifest_free_t183",
+      "languages": {
+        "en": {"candidate_ids": ["xfa:00003"], "appearance_candidate_ids": []},
+        "fr": {"candidate_ids": ["xfa:00003"], "appearance_candidate_ids": []}
+      }
+    },
+    {
+      "form_id": "T1-M",
+      "test_file": "tests/test_local_pdf_roundtrip_script.py",
+      "test_name": "test_local_pdf_roundtrip_runs_bilingual_t1m_with_numbered_amounts",
+      "languages": {
+        "en": {
+          "candidate_ids": ["xfa:00001", "xfa:00002", "xfa:00005", "xfa:00072"],
+          "appearance_candidate_ids": ["xfa:00001", "xfa:00002", "xfa:00005", "xfa:00072"]
+        },
+        "fr": {
+          "candidate_ids": ["xfa:00001", "xfa:00002", "xfa:00005", "xfa:00072"],
+          "appearance_candidate_ids": ["xfa:00001", "xfa:00002", "xfa:00005", "xfa:00072"]
+        }
+      }
+    }
+  ]
+}

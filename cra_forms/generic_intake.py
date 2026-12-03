@@ -331,6 +331,22 @@ CREATE TABLE IF NOT EXISTS intake_pdf_rule_reference_source_destination_links (
   FOREIGN KEY(sha256,rule_candidate_id,destination_reference_index)
     REFERENCES intake_pdf_rule_references(sha256,candidate_id,reference_index)
 );
+CREATE TABLE IF NOT EXISTS intake_pdf_rule_cross_document_field_matches (
+  source_sha256 TEXT NOT NULL, rule_candidate_id TEXT NOT NULL, relation_index INTEGER NOT NULL,
+  target_form_id_candidate TEXT NOT NULL, target_sha256 TEXT NOT NULL,
+  target_field_candidate_id TEXT NOT NULL, printed_identifier TEXT NOT NULL,
+  match_method TEXT NOT NULL CHECK(match_method='explicit_schedule_and_exact_line_v1'),
+  review_status TEXT NOT NULL CHECK(review_status='review_required'),
+  target_status TEXT NOT NULL CHECK(target_status='unresolved'),
+  PRIMARY KEY(source_sha256,rule_candidate_id,relation_index,target_sha256,
+              target_field_candidate_id,printed_identifier),
+  FOREIGN KEY(source_sha256,rule_candidate_id)
+    REFERENCES intake_pdf_rule_candidates(sha256,candidate_id),
+  FOREIGN KEY(target_sha256,target_field_candidate_id)
+    REFERENCES intake_field_candidates(sha256,candidate_id)
+);
+CREATE INDEX IF NOT EXISTS intake_pdf_rule_cross_document_target_idx
+  ON intake_pdf_rule_cross_document_field_matches(target_form_id_candidate,target_sha256);
 CREATE TABLE IF NOT EXISTS intake_schema_migrations (
   migration_id TEXT PRIMARY KEY,
   applied_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
@@ -371,6 +387,20 @@ CREATE TABLE IF NOT EXISTS intake_field_widgets (
   PRIMARY KEY(sha256,candidate_id,control_index),
   FOREIGN KEY(sha256,candidate_id) REFERENCES intake_field_candidates(sha256,candidate_id),
   FOREIGN KEY(sha256,control_index) REFERENCES intake_controls(sha256,control_index)
+);
+CREATE TABLE IF NOT EXISTS intake_xfa_rendered_geometry (
+  sha256 TEXT NOT NULL, candidate_id TEXT NOT NULL, renderer TEXT NOT NULL,
+  renderer_version TEXT NOT NULL, page_index INTEGER NOT NULL CHECK(page_index>=0),
+  x0 REAL NOT NULL, y0 REAL NOT NULL, x1 REAL NOT NULL, y1 REAL NOT NULL,
+  page_width_points REAL NOT NULL CHECK(page_width_points>0),
+  page_height_points REAL NOT NULL CHECK(page_height_points>0),
+  coordinate_space TEXT NOT NULL CHECK(coordinate_space='xfa_page_top_left_pdf_points'),
+  css_pixels_per_pdf_point REAL NOT NULL CHECK(css_pixels_per_pdf_point>0),
+  pdfjs_field_id TEXT, source_label TEXT NOT NULL, input_pdf_sha256 TEXT NOT NULL,
+  extraction_method TEXT NOT NULL, review_status TEXT NOT NULL CHECK(review_status='review_required'),
+  evidence_json TEXT NOT NULL,
+  PRIMARY KEY(sha256,candidate_id,renderer,renderer_version),
+  FOREIGN KEY(sha256,candidate_id) REFERENCES intake_field_candidates(sha256,candidate_id)
 );
 CREATE TABLE IF NOT EXISTS intake_semantic_proposal_sets (
   proposal_set_id TEXT PRIMARY KEY, form_id TEXT NOT NULL, edition_id TEXT NOT NULL,
@@ -931,10 +961,10 @@ def _page_text_and_spans(
         return text, "extracted", embedded_spans, None
     try:
         with OCR_LOCK:
-            textpage = page.get_textpage_ocr(language="eng+fra", dpi=200, full=True)
-            ocr_text = page.get_text("text", textpage=textpage)
-            ocr_layout = page.get_text("dict", textpage=textpage)
-        ocr_spans = _layout_text_spans(ocr_layout, "tesseract_ocr")
+            render_page = getattr(page, "_cra_pdfium_page", None)
+            if render_page is None:
+                raise RuntimeError("PDFium page renderer is unavailable")
+            ocr_text, ocr_spans = _tesseract_page_text(render_page)
     except Exception as exc:
         if embedded_text.strip():
             return embedded_text, "ocr_augmentation_unavailable", embedded_spans, f"{type(exc).__name__}: {exc}"
@@ -1172,7 +1202,10 @@ def _pdf_rule_candidates(
         language = "en" if en_match and not fr_match else "fr" if fr_match and not en_match else "und"
         directive_text = normalized.casefold()
         conditional = bool(re.search(r"\b(if|when|only if|si|lorsque|seulement si)\b", directive_text))
-        calculation = bool(re.search(r"\b(calculate|calculer|calculate|calculez|calcul)\b", directive_text))
+        # Match calculation verbs only. The noun "calcul" often appears in
+        # French schedule titles (for example, "Calcul supplémentaire") and
+        # should not turn an instruction to enter a value into a calculation.
+        calculation = bool(re.search(r"\b(?:calculate|calculates|calculer|calculez)\b", directive_text))
         kind = "eligibility_condition" if conditional else (
             "calculation_instruction" if calculation else "form_instruction"
         )
@@ -1708,7 +1741,10 @@ def _localize_accessible_line_prefix(
 
 
 def _detect_form_id(text: str, metadata: dict[str, Any]) -> str | None:
-    pattern = r"\b(T\d{1,4}[A-Z]{0,4}|RC\d{4}|NR\d{4}|GST\d{4}|TP-\d{4}|\d{4}-[A-Z]\d{0,2})\b"
+    # Keep compound identifiers such as T3-RCA and T1-ADJ intact. Put this
+    # alternative before the general T-number pattern, which would otherwise
+    # stop at the hyphen and report only the parent family (for example T3).
+    pattern = r"\b(T\d{1,4}-[A-Z]{1,5}|T\d{1,4}[A-Z]{0,4}|RC\d{1,4}|NR\d{1,4}|GST\d{4}|TP-\d{4}|\d{4}-[A-Z]\d{0,2})\b"
     title_match = re.search(pattern, str(metadata.get("/Title", "")), re.I)
     if title_match:
         return title_match.group(0).upper()
@@ -1727,6 +1763,26 @@ def _detect_form_id(text: str, metadata: dict[str, Any]) -> str | None:
         }
         return next(form_id for form_id in footer_matches if form_id in footer_leaders)
 
+    # Some official forms omit the two-digit edition marker but still repeat
+    # their printed identifier directly above a localized page counter. Treat
+    # that structured footer as stronger evidence than incidental references
+    # in the body (for example RC592 mentions third-party form T779).
+    page_footer_pattern = (
+        rf"({pattern})\s+[EF](?:\s*\(\s*\d{{2}}\s*\))?\s*"
+        rf"(?:\r?\n\s*)?Page\s+\d+\s+(?:of|de)\s+\d+"
+    )
+    page_footer_matches = [
+        match.group(1).upper() for match in re.finditer(page_footer_pattern, text, re.I)
+    ]
+    if page_footer_matches:
+        footer_counts = Counter(page_footer_matches)
+        highest_footer_count = max(footer_counts.values())
+        footer_leaders = {
+            form_id for form_id, count in footer_counts.items()
+            if count == highest_footer_count
+        }
+        return next(form_id for form_id in page_footer_matches if form_id in footer_leaders)
+
     # A PDF can mention other CRA forms in its instructions before its own
     # printed identifier appears in the repeated page footer. Use the most
     # frequent document-wide candidate; preserve first occurrence on ties.
@@ -1740,19 +1796,41 @@ def _detect_form_id(text: str, metadata: dict[str, Any]) -> str | None:
 
 
 def _value_type_candidate(value: str | None) -> str:
-    return value if value in {"text", "identifier", "decimal", "integer", "percentage", "date", "boolean", "enum"} else "unknown"
+    return value if value in {
+        "text", "identifier", "decimal", "integer", "percentage", "date", "boolean", "enum", "year",
+    } else "unknown"
 
 
 def _xfa_value_type_candidate(field: Mapping[str, Any]) -> tuple[str, str]:
-    """Infer only strong identifier cases from paired XFA format and label evidence."""
+    """Infer conservative candidate types from native XFA controls and labels."""
     value_type = _value_type_candidate(field.get("input_type"))
     label = re.sub(r"\s+", " ", str(field.get("accessible_label") or "")).casefold()
+    position_label = re.search(
+        r"\b(?:position\s+or\s+office|job\s+title|titre\s+ou\s+poste|fonction)\b",
+        label,
+    )
+    if position_label:
+        return "text", "xfa_role_label_v1"
     count_label = re.search(
         r"\b(?:total\s+)?number\s+of\b|"
         r"\b(?:nombre\s+(?:total\s+)?de|nombre\s+d['’])\b", label,
     )
     amount_label = re.search(r"\b(?:amount|montant|amounts|montants)\b", label)
-    if value_type == "decimal" and count_label and not amount_label:
+    percentage_label = re.search(
+        r"\bpercent(?:age)?s?\b|\b(?:taux|pourcentages?|pour\s+cent)\b|%", label,
+    )
+    calculated_line_amount = re.search(
+        r"\b(?:line|ligne)\s+\d+\b.*\b(?:multipl(?:y|ied)|multipli[eé]e?s?)\b",
+        label,
+    )
+    calculated_amount_line = calculated_line_amount and count_label and percentage_label
+    if value_type in {"decimal", "integer"} and calculated_amount_line:
+        return "decimal", "xfa_calculated_line_amount_v1"
+    if (value_type in {"decimal", "integer"} and percentage_label and not amount_label
+            and not calculated_line_amount):
+        return "percentage", "xfa_percentage_label_v1"
+    if (value_type == "decimal" and count_label and not amount_label
+            and not calculated_line_amount):
         return "integer", "xfa_count_label_v1"
     code_column_label = re.search(
         r"\b(?:field\s+code|payment\s+code|code\s+(?:de\s+)?"
@@ -1768,7 +1846,8 @@ def _xfa_value_type_candidate(field: Mapping[str, Any]) -> tuple[str, str]:
     if value_type == "text" and receipt_number_label:
         return "identifier", "xfa_receipt_number_label_v1"
     certificate_number_label = re.search(
-        r"\b(?:cert(?:ificate|ficate)\s+number|num[eé]ro\s+du\s+certificat)\b", label,
+        r"\b(?:cert(?:ificate|ficate)\s+number|"
+        r"num[eé]ro\s+(?:du|de)\s+certificat)\b", label,
     )
     if value_type == "text" and certificate_number_label:
         return "identifier", "xfa_certificate_number_label_v1"
@@ -1796,15 +1875,33 @@ def _xfa_value_type_candidate(field: Mapping[str, Any]) -> tuple[str, str]:
         )
         if picture == "text{99999999}" and compact_date_labels:
             return "date", "xfa_compact_date_format_and_label_v1"
+        four_digit_year = re.search(
+            r"\b4\s+digits?\b|\b4\s+chiffres?\b", label,
+        )
+        tax_year_label = re.search(
+            r"\btax(?:ation)?\s+year\b|\bann[eé]e\s+d['’]imposition\b", label,
+        )
+        year_only = tax_year_label and four_digit_year and not re.search(
+            r"\b(?:month|day|mois|jour)\b", label,
+        )
+        if year_only:
+            return "year", "xfa_four_digit_tax_year_label_v1"
         business_number_label = re.search(
             r"\b(?:business\s+number|num[eé]ro\s+d'entreprise)\b", label,
+        )
+        business_number_label_pattern = re.search(
+            r"\b9\s+digits?\b.*\b2\s+letters?\b.*\b4\s+digits?\b|"
+            r"\b9\s+chiffres?\b.*\b2\s+lettres?\b.*\b4\s+chiffres?\b",
+            label,
         )
         business_number_picture = picture in {
             "text{999999999aa9999}",
             "text{999999999aa9999}|text{999999999aa9999}",
         }
-        if business_number_label and business_number_picture:
+        if business_number_label and (business_number_picture or business_number_label_pattern):
             return "identifier", "xfa_business_number_format_and_label_v1"
+        if business_number_label:
+            return "identifier", "xfa_business_number_label_v1"
     return value_type, "xfa_input_type"
 
 
@@ -1823,6 +1920,23 @@ def _candidate_role(source_kind: str, control_type: str | None) -> tuple[str, st
             return "xfa_no_recognized_ui_control", "xfa_control_type_presence_v1"
         return "xfa_ui_control_candidate", "xfa_control_type_presence_v1"
     return "acroform_widget_candidate", "acroform_widget_presence_v1"
+
+
+def _xfa_bbox_role_candidate(
+    source_ref: str | None, control_type: str | None, accessible_label: str | None,
+) -> tuple[str | None, str | None, str | None]:
+    """Suggest page-counter helpers that have no answer-area geometry."""
+    path = re.sub(r"\[\d+\]", "", str(source_ref or ""))
+    tokens = path.split(".")
+    if (
+        len(tokens) >= 3
+        and tokens[-2].casefold() in {"page_number", "pagenumbers"}
+        and tokens[-1].casefold() in {"currentpage", "pagecount"}
+        and control_type == "numericEdit"
+        and not str(accessible_label or "").strip()
+    ):
+        return "page_counter", "xfa_page_counter_path_candidate_v1", "review_required"
+    return None, None, None
 
 
 def _xfa_pdf_binding_status(native_paths: list[str], widgets: list[int]) -> str:
@@ -1904,11 +2018,15 @@ def _bind_xfa_radio_option_widgets(
 def _xfa_native_path_candidates(
     field: dict[str, Any], pdf_fields: Mapping[str, Any],
 ) -> list[str]:
-    """Match exact paths first, then a unique XFA leaf with an exact PDF tooltip.
+    """Match exact paths, unique label evidence, or a typed unique path subsequence.
 
     Some CRA templates omit layout subforms from XFA SOM paths while keeping
     those groups in AcroForm names. A leaf match alone is ambiguous; the
-    localized accessible label must also match the native field tooltip.
+    localized accessible label must also match the native field tooltip. If no
+    accessible label exists, a complete XFA path may match as a subsequence of
+    one native field path only when its PDF field type is compatible. This
+    recovers controls whose native name adds a layout wrapper without guessing
+    from a shared leaf name.
     """
     exact = sorted(
         str(path) for path in pdf_fields
@@ -1918,7 +2036,28 @@ def _xfa_native_path_candidates(
         return exact
     label = " ".join(str(field.get("accessible_label") or "").split())
     if not label:
-        return []
+        xfa_path = _canonical_xfa_path(str(field.get("template_path") or ""))
+        xfa_tokens = xfa_path.split(".") if xfa_path else []
+        expected_pdf_type = {
+            "textEdit": "/Tx", "numericEdit": "/Tx",
+            "choiceList": "/Ch", "checkButton": "/Btn",
+        }.get(str(field.get("control_type") or ""))
+        if len(xfa_tokens) < 3 or expected_pdf_type is None:
+            return []
+
+        def is_path_subsequence(needle: list[str], haystack: list[str]) -> bool:
+            position = 0
+            for token in haystack:
+                if position < len(needle) and needle[position] == token:
+                    position += 1
+            return position == len(needle)
+
+        subsequence_matches = sorted(
+            str(path) for path, pdf_field in pdf_fields.items()
+            if str(pdf_field.get("/FT") or "") == expected_pdf_type
+            and is_path_subsequence(xfa_tokens, _canonical_xfa_path(str(path)).split("."))
+        )
+        return subsequence_matches if len(subsequence_matches) == 1 else []
     leaf = str(field["template_path"]).rsplit(".", 1)[-1]
     matches = []
     for path, pdf_field in pdf_fields.items():
@@ -2120,7 +2259,9 @@ def _xfa_table_header_candidate(
             continue
         sx0, sy0, sx1, sy1 = span["bbox"]
         gap = y0 - sy1
-        if not 1.0 <= gap <= 110.0:
+        # The bilingual editions can place the same table's header at a
+        # different vertical offset from its first writable row.
+        if not 1.0 <= gap <= 130.0:
             continue
         span_center_x = (sx0 + sx1) / 2
         centered = abs(span_center_x - center_x) <= max(16.0, width * 0.4)
@@ -2143,7 +2284,7 @@ def _xfa_table_header_candidate(
         if clusters:
             previous = clusters[-1][-1]
             vertical_gap = span["bbox"][1] - previous["bbox"][3]
-            if vertical_gap <= 2.5:
+            if vertical_gap <= 4.5:
                 clusters[-1].append(span)
                 continue
         clusters.append([span])
@@ -2151,6 +2292,15 @@ def _xfa_table_header_candidate(
                 if any(any(ch.isalpha() for ch in str(span["text"])) for span in group)]
     if not clusters:
         return None
+    descriptive_clusters = [
+        group for group in clusters
+        if not re.fullmatch(
+            r"\s*(?:note|remarque)\s*\d+[a-z]?\s*[.:]?\s*",
+            " ".join(str(span["text"]) for span in group), re.IGNORECASE,
+        )
+    ]
+    if descriptive_clusters:
+        clusters = descriptive_clusters
     cluster = min(
         clusters,
         key=lambda group: min(y0 - span["bbox"][3] for span in group),
@@ -2197,7 +2347,10 @@ def _xfa_table_column_identity(field: dict[str, Any]) -> tuple[str, int, int] | 
     table_path = path[:match.start()]
     table_name = table_path.rsplit(".", 1)[-1]
     if not (
-        re.fullmatch(r".*table\d*", table_name, re.IGNORECASE)
+        # Some CRA XFA templates contain a literal "tablN" subform typo
+        # (T776 French Area A table 2). Its row/cell structure still identifies
+        # the printed column, so accept that spelling in the narrow table form.
+        re.fullmatch(r".*tabl(?:e)?\d*", table_name, re.IGNORECASE)
         or re.fullmatch(r"tbl[a-z_]*\d*", table_name, re.IGNORECASE)
     ):
         return None
@@ -2301,27 +2454,88 @@ def _acroform_structure_sha256(pages: Sequence[Mapping[str, Any]],
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
+def _inherited_widget_data(annotation: Any, raw_fields: Mapping[str, Any]) -> dict[str, Any]:
+    chain = []
+    current = annotation
+    while current is not None:
+        current = current.get_object() if hasattr(current, "get_object") else current
+        chain.append(current)
+        parent = current.get("/Parent")
+        current = parent if parent is not None else None
+    partial_names = [str(node.get("/T")) for node in reversed(chain) if node.get("/T")]
+    name = ".".join(partial_names)
+    field = raw_fields.get(name, {})
+    def inherited(key: str, default: Any = None) -> Any:
+        for node in chain:
+            if key in node:
+                return node.get(key)
+        return default
+    kind = str(inherited("/FT", ""))
+    flags = int(inherited("/Ff", 0) or 0)
+    field_type = {
+        "/Tx": "Text", "/Sig": "Signature",
+        "/Btn": "RadioButton" if flags & (1 << 15) else "CheckBox",
+        "/Ch": "ListBox" if flags & (1 << 17) else "ComboBox",
+    }.get(kind, "Unknown")
+    raw_value = inherited("/V", field.get("/V"))
+    if hasattr(raw_value, "get_object"):
+        raw_value = raw_value.get_object()
+    return {
+        "field_name": name,
+        "field_type": field_type,
+        "field_flags": flags,
+        "max_length": inherited("/MaxLen", None),
+        "value": str(raw_value) if raw_value is not None else None,
+        "tooltip": str(inherited("/TU", "") or "") or None,
+    }
+
+
+def _widget_rows(pdf_page: Any, page_index: int, raw_fields: Mapping[str, Any]) -> list[dict[str, Any]]:
+    crop = pdf_page.cropbox
+    crop_bbox = [float(crop.left), float(crop.bottom), float(crop.right), float(crop.top)]
+    rotation = int(pdf_page.get("/Rotate", 0) or 0) % 360
+    found = []
+    for reference in pdf_page.get("/Annots", []) or []:
+        annotation = reference.get_object()
+        if annotation.get("/Subtype") != "/Widget":
+            continue
+        widget = _inherited_widget_data(annotation, raw_fields)
+        rect = [float(value) for value in annotation.get("/Rect", [])]
+        if len(rect) != 4:
+            continue
+        # Some CRA widgets encode the two vertical corners in reverse order.
+        # MuPDF normalizes those rectangles; canonicalize them here before
+        # converting their PDF user-space geometry.
+        rect = [min(rect[0], rect[2]), min(rect[1], rect[3]),
+                max(rect[0], rect[2]), max(rect[1], rect[3])]
+        if rect[0] == rect[2] or rect[1] == rect[3]:
+            continue
+        display_bbox = pdf_rect_to_canonical_top_left(rect, crop_bbox, rotation)
+        found.append({
+            **widget,
+            "xref": int(getattr(reference, "idnum", 0) or 0),
+            "page_index": page_index,
+            "bbox": display_bbox,
+            "pdf_user_bbox": rect,
+            "display_bbox": display_bbox,
+        })
+    return found
+
+
 def acroform_structure_sha256(pdf_path: Path | str) -> str | None:
-    """Compute the same value-independent widget fingerprint for an input PDF."""
+    """Compute the value-independent widget fingerprint using pypdf only."""
     pages: list[dict[str, Any]] = []
     controls: list[dict[str, Any]] = []
-    with pymupdf.open(pdf_path) as document:
-        for page_index, page in enumerate(document):
-            pages.append({
-                "width": page.rect.width, "height": page.rect.height,
-                "rotation": page.rotation,
-            })
-            for widget in page.widgets() or ():
-                rect = widget.rect
-                controls.append({
-                    "field_name": widget.field_name,
-                    "field_type": str(widget.field_type_string),
-                    "xref": int(widget.xref),
-                    "field_flags": int(widget.field_flags),
-                    "max_length": int(widget.text_maxlen) if widget.text_maxlen else None,
-                    "page_index": page_index,
-                    "bbox": [rect.x0, rect.y0, rect.x1, rect.y1],
-                })
+    reader = PdfReader(pdf_path, strict=True)
+    raw_fields = reader.get_fields() or {}
+    for page_index, page in enumerate(reader.pages):
+        crop = page.cropbox
+        rotation = int(page.get("/Rotate", 0) or 0) % 360
+        width, height = float(crop.width), float(crop.height)
+        if rotation in {90, 270}:
+            width, height = height, width
+        pages.append({"width": width, "height": height, "rotation": rotation})
+        controls.extend(_widget_rows(page, page_index, raw_fields))
     return _acroform_structure_sha256(pages, controls)
 
 
@@ -2472,7 +2686,7 @@ def _ingest_unclassified_pdf(
                 header_typed_field = {**field, "accessible_label": table_header}
                 header_value_type, header_value_method = _xfa_value_type_candidate(header_typed_field)
                 if (value_type in {"decimal", "integer", "text"}
-                        and header_value_type == "identifier"):
+                        and header_value_type in {"identifier", "percentage"}):
                     value_type, value_type_method = header_value_type, header_value_method
             if (field.get("control_type") == "checkButton"
                     and value_type == "boolean"
@@ -2636,6 +2850,10 @@ def _ingest_unclassified_pdf(
             "DELETE FROM intake_bilingual_xfa_pair_runs "
             "WHERE english_sha256=? OR french_sha256=?", (digest, digest),
         )
+        db.execute(
+            "DELETE FROM intake_pdf_rule_cross_document_field_matches "
+            "WHERE source_sha256=? OR target_sha256=?", (digest, digest),
+        )
         # Raw extraction is regenerated as a complete hash-pinned snapshot. Clear
         # dependent rows first so a newer extractor cannot leave stale spans,
         # controls, or candidate-to-widget links behind.
@@ -2645,6 +2863,7 @@ def _ingest_unclassified_pdf(
             "intake_pdf_rule_field_phrase_matches", "intake_pdf_rule_field_phrases",
             "intake_pdf_rule_reference_matches", "intake_pdf_rule_references",
             "intake_pdf_rule_candidate_evidence", "intake_pdf_rule_candidates",
+            "intake_xfa_rendered_geometry",
             "intake_field_printed_references", "intake_field_widgets",
             "intake_field_localizations", "intake_field_candidates",
             "intake_xfa_fields", "intake_controls", "intake_text_spans", "intake_pages",
@@ -2881,6 +3100,112 @@ def ingest_unclassified_pdf(
         raise
 
 
+def _candidate_schedule_target_form_ids(source_form_id: str | None, rule_text: str) -> list[str]:
+    """Extract conservative T1/T2 schedule-form candidates from written text."""
+    source = (source_form_id or "").upper()
+    family = (
+        "T2" if source.startswith("T2")
+        else "T1" if source.startswith("T1") or re.match(r"^50\d{2}-R(?:-|$)", source)
+        else None
+    )
+    if family is None:
+        return []
+    numbers = re.findall(r"\b(?:schedules?|annexes?)\s+(\d{1,3})\b", rule_text, re.IGNORECASE)
+    return list(dict.fromkeys(f"{family}SCH{int(number)}" for number in numbers))
+
+
+def _cross_document_field_candidates(
+    db: sqlite3.Connection, *, source_sha256: str, source_form_id: str | None,
+    rule_text: str, language: str, destination_identifiers: list[str],
+) -> tuple[list[str], str, list[dict[str, Any]]]:
+    """Find same-identifier fields in explicitly mentioned schedule documents.
+
+    Results are candidate links only. They do not resolve the written rule,
+    assert semantic equivalence, or enable execution.
+    """
+    target_form_ids = _candidate_schedule_target_form_ids(source_form_id, rule_text)
+    candidates: list[dict[str, Any]] = []
+    target_document_count = 0
+    for target_form_id in target_form_ids:
+        target_documents = db.execute(
+            "SELECT DISTINCT d.sha256,coalesce(nullif(s.source_title,''),d.source_title) AS source_title,"
+            "coalesce(nullif(s.source_url,''),d.source_url) AS source_url "
+            "FROM intake_documents d LEFT JOIN intake_document_sources s ON s.sha256=d.sha256 "
+            "WHERE d.sha256<>? AND coalesce(nullif(s.source_form_id,''),d.source_form_id)=? "
+            "AND coalesce(nullif(s.language,''),d.source_language,d.detected_language)=? "
+            "ORDER BY d.sha256",
+            (source_sha256, target_form_id, language),
+        ).fetchall()
+        target_document_count += len(target_documents)
+        for target_document in target_documents:
+            digest = target_document["sha256"]
+            query_params = [digest, *destination_identifiers, digest,
+                            *destination_identifiers, language, digest]
+            rows = db.execute(
+                "WITH matches AS ("
+                " SELECT f.candidate_id,r.identifier AS matched_identifier "
+                " FROM intake_field_candidates f JOIN intake_field_printed_references r "
+                " USING(sha256,candidate_id) WHERE f.sha256=? AND r.reference_kind='line' "
+                " AND r.identifier IN (" + ",".join("?" for _ in destination_identifiers) + ")"
+                " UNION SELECT f.candidate_id,f.printed_identifier AS matched_identifier "
+                " FROM intake_field_candidates f WHERE f.sha256=? "
+                " AND f.identifier_kind='line' AND f.printed_identifier IN ("
+                + ",".join("?" for _ in destination_identifiers) + ")"
+                ") SELECT DISTINCT f.candidate_id,m.matched_identifier,f.source_ref,"
+                "f.value_type_candidate,f.review_status,l.description_candidate "
+                "FROM matches m JOIN intake_field_candidates f USING(candidate_id) "
+                "JOIN intake_field_localizations l ON l.sha256=f.sha256 "
+                "AND l.candidate_id=f.candidate_id AND l.language=? "
+                "WHERE f.sha256=? ORDER BY f.candidate_id,m.matched_identifier",
+                query_params,
+            ).fetchall() if destination_identifiers else []
+            for row in rows:
+                candidates.append({
+                    "target_form_id_candidate": target_form_id,
+                    "target_sha256": digest,
+                    "target_title_candidate": target_document["source_title"],
+                    "target_source_url": target_document["source_url"],
+                    "field_candidate_id": row["candidate_id"],
+                    "printed_identifier": row["matched_identifier"],
+                    "source_ref": row["source_ref"],
+                    "value_type_candidate": row["value_type_candidate"],
+                    "description_candidate": row["description_candidate"],
+                    "review_status": "review_required",
+                    "target_status": "unresolved",
+                })
+    if candidates:
+        status = "field_candidates_found"
+    elif target_document_count:
+        status = "target_ingested_without_matching_field"
+    elif target_form_ids:
+        status = "target_not_ingested"
+    else:
+        status = "target_form_not_detected"
+    return target_form_ids, status, candidates
+
+
+def _persist_cross_document_field_matches(
+    db: sqlite3.Connection, *, source_sha256: str, rule_candidate_id: str,
+    relation_index: int, candidates: list[dict[str, Any]],
+) -> None:
+    db.execute(
+        "DELETE FROM intake_pdf_rule_cross_document_field_matches "
+        "WHERE source_sha256=? AND rule_candidate_id=? AND relation_index=?",
+        (source_sha256, rule_candidate_id, relation_index),
+    )
+    db.executemany(
+        "INSERT OR REPLACE INTO intake_pdf_rule_cross_document_field_matches("
+        "source_sha256,rule_candidate_id,relation_index,target_form_id_candidate,"
+        "target_sha256,target_field_candidate_id,printed_identifier,match_method,"
+        "review_status,target_status) VALUES(?,?,?,?,?,?,?,?,?,?)",
+        [(source_sha256, rule_candidate_id, relation_index,
+          item["target_form_id_candidate"], item["target_sha256"],
+          item["field_candidate_id"], item["printed_identifier"],
+          "explicit_schedule_and_exact_line_v1", "review_required", "unresolved")
+         for item in candidates],
+    )
+
+
 def describe_intake(
     database_path: Path | str, *, sha256: str | None = None,
     form_id: str | None = None, language: str | None = None,
@@ -2890,7 +3215,7 @@ def describe_intake(
         raise ValueError("supply exactly one of sha256 or form_id")
     if language is not None and language not in {"en", "fr"}:
         raise ValueError("language must be en or fr")
-    db = sqlite3.connect(database_path)
+    db = sqlite3.connect(database_path, timeout=90)
     db.row_factory = sqlite3.Row
     try:
         _ensure_schema(db)
@@ -2926,6 +3251,9 @@ def describe_intake(
                 "FROM intake_document_sources WHERE sha256=? ORDER BY source_form_id,language,source_url",
                 (digest,),
             )]
+            document_source_form_id = document["source_form_id"] or next(
+                (source["source_form_id"] for source in sources if source["source_form_id"]), None,
+            )
             landing_evidence: list[dict[str, Any]] = []
             discovery_table = db.execute(
                 "SELECT 1 FROM sqlite_master WHERE type='table' AND name='intake_discoveries'"
@@ -2999,9 +3327,20 @@ def describe_intake(
                                 if (not form_id or source["source_form_id"] == form_id)
                                 and (not language or source["language"] == language)]
             purpose_evidence_candidates = [{
-                "source_role": "form_landing_page",
+                "source_role": (
+                    "form_pdf" if str(item.get("purpose_method") or "").startswith("pdf-")
+                    else "form_landing_page"
+                ),
                 "form_id": item["form_id"], "language": item["language"],
-                "source_url": item["landing_url"], "source_sha256": item["landing_sha256"],
+                "source_url": (
+                    item["pdf_url"] if str(item.get("purpose_method") or "").startswith("pdf-")
+                    else item["landing_url"]
+                ),
+                "source_sha256": (
+                    item["artifact_sha256"]
+                    if str(item.get("purpose_method") or "").startswith("pdf-")
+                    else item["landing_sha256"]
+                ),
                 "source_title": item["title_candidate"],
                 "purpose_candidate": item["purpose_candidate"],
                 "extraction_method": item["purpose_method"],
@@ -3163,6 +3502,20 @@ def describe_intake(
                                           relation["source_reference_index"])]
                 destination = phrase_by_id[(relation["rule_candidate_id"],
                                             relation["destination_phrase_index"])]
+                target_form_ids, target_status, cross_document_matches = _cross_document_field_candidates(
+                    db, source_sha256=digest, source_form_id=document_source_form_id,
+                    rule_text=rule_by_id[relation["rule_candidate_id"]]["text"],
+                    language=rule_by_id[relation["rule_candidate_id"]]["language"],
+                    destination_identifiers=[],
+                )
+                with SQLITE_WRITE_LOCK:
+                    _persist_cross_document_field_matches(
+                        db, source_sha256=digest,
+                        rule_candidate_id=relation["rule_candidate_id"],
+                        relation_index=relation["relation_index"],
+                        candidates=cross_document_matches,
+                    )
+                    db.commit()
                 rule_by_id[relation["rule_candidate_id"]]["field_relation_candidates"].append({
                     "relation_index": relation["relation_index"],
                     "source_reference_index": relation["source_reference_index"],
@@ -3182,6 +3535,9 @@ def describe_intake(
                         match["field_candidate_id"]
                         for match in destination["field_match_candidates"]
                     ],
+                    "destination_form_id_candidates": target_form_ids,
+                    "cross_document_target_status": target_status,
+                    "cross_document_field_match_candidates": cross_document_matches,
                     "relation_candidate": relation["relation_candidate"],
                     "relation_method": relation["relation_method"],
                     "review_status": relation["review_status"],
@@ -3203,6 +3559,20 @@ def describe_intake(
                                           relation["source_reference_index"])]
                 destination = reference_by_id[(relation["rule_candidate_id"],
                                                relation["destination_reference_index"])]
+                target_form_ids, target_status, cross_document_matches = _cross_document_field_candidates(
+                    db, source_sha256=digest, source_form_id=document_source_form_id,
+                    rule_text=rule_by_id[relation["rule_candidate_id"]]["text"],
+                    language=rule_by_id[relation["rule_candidate_id"]]["language"],
+                    destination_identifiers=destination["identifiers"],
+                )
+                with SQLITE_WRITE_LOCK:
+                    _persist_cross_document_field_matches(
+                        db, source_sha256=digest,
+                        rule_candidate_id=relation["rule_candidate_id"],
+                        relation_index=relation["relation_index"],
+                        candidates=cross_document_matches,
+                    )
+                    db.commit()
                 rule_by_id[relation["rule_candidate_id"]]["field_relation_candidates"].append({
                     "relation_index": relation["relation_index"],
                     "source_reference_index": relation["source_reference_index"],
@@ -3222,6 +3592,9 @@ def describe_intake(
                         match["field_candidate_id"]
                         for match in destination["same_document_field_match_candidates"]
                     ],
+                    "destination_form_id_candidates": target_form_ids,
+                    "cross_document_target_status": target_status,
+                    "cross_document_field_match_candidates": cross_document_matches,
                     "relation_candidate": relation["relation_candidate"],
                     "relation_method": relation["relation_method"],
                     "review_status": relation["review_status"],
@@ -3293,15 +3666,23 @@ def describe_intake(
                 "c.occurrence_candidate,c.value_type_candidate,c.value_type_method,c.access_candidate,c.printed_identifier,"
                 "c.printed_option_identifier,"
                 "c.identifier_kind,c.dataset_status,c.pdf_binding_status,c.review_status,"
-                "x.dataset_path_candidate,x.pdf_field_candidates_json,x.control_type,x.format_picture "
+                "x.dataset_path_candidate,x.pdf_field_candidates_json,x.control_type,x.format_picture,"
+                "x.accessible_label "
                 "FROM intake_field_candidates c LEFT JOIN intake_xfa_fields x "
                 "ON x.sha256=c.sha256 AND x.field_index=c.source_index AND c.source_kind='xfa' "
                 "WHERE c.sha256=? ORDER BY c.source_kind,c.source_index", (digest,),
             ):
                 item = dict(row)
                 item["printed_option_identifier_candidate"] = item.pop("printed_option_identifier")
+                control_type = item.pop("control_type", None)
+                accessible_label = item.pop("accessible_label", None)
                 item["candidate_role"], item["candidate_role_method"] = _candidate_role(
-                    item["source_kind"], item.pop("control_type", None),
+                    item["source_kind"], control_type,
+                )
+                (item["bbox_role_candidate"], item["bbox_role_method"],
+                 item["bbox_role_review_status"]) = _xfa_bbox_role_candidate(
+                    item["source_ref"] if item["source_kind"] == "xfa" else None,
+                    control_type, accessible_label,
                 )
                 item["native_pdf_field_candidates"] = json.loads(item.pop("pdf_field_candidates_json") or "[]")
                 item["printed_reference_candidates"] = printed_references_by_candidate.get(
@@ -3324,6 +3705,30 @@ def describe_intake(
                      "bbox_coordinate_space": "pymupdf_page_top_left_points",
                      "binding_status": widget["binding_status"]}
                     for widget in widget_rows if widget["control_index"] in controls_by_id
+                ]
+                item["rendered_geometry_candidates"] = [
+                    {
+                        "renderer": geometry["renderer"],
+                        "renderer_version": geometry["renderer_version"],
+                        "page_index": geometry["page_index"],
+                        "bbox": [geometry["x0"], geometry["y0"], geometry["x1"], geometry["y1"]],
+                        "page_size_points": [geometry["page_width_points"], geometry["page_height_points"]],
+                        "coordinate_space": geometry["coordinate_space"],
+                        "css_pixels_per_pdf_point": geometry["css_pixels_per_pdf_point"],
+                        "pdfjs_field_id": geometry["pdfjs_field_id"],
+                        "source_label": geometry["source_label"],
+                        "input_pdf_sha256": geometry["input_pdf_sha256"],
+                        "extraction_method": geometry["extraction_method"],
+                        "review_status": geometry["review_status"],
+                    }
+                    for geometry in db.execute(
+                        "SELECT renderer,renderer_version,page_index,x0,y0,x1,y1,page_width_points,"
+                        "page_height_points,coordinate_space,css_pixels_per_pdf_point,pdfjs_field_id,"
+                        "source_label,input_pdf_sha256,extraction_method,review_status "
+                        "FROM intake_xfa_rendered_geometry WHERE sha256=? AND candidate_id=? "
+                        "ORDER BY page_index,renderer,renderer_version",
+                        (digest, item["candidate_id"]),
+                    )
                 ]
                 field_candidates.append(item)
             result_documents.append({
@@ -3350,7 +3755,8 @@ def describe_intake(
                 "static_layout": static_layout, "landing_evidence": landing_evidence,
                 "purpose_evidence_candidates": purpose_evidence_candidates,
             })
-        return {"contract_version": "1", "operation": "describe-intake",
+        db.commit()
+        return {"contract_version": "3", "operation": "describe-intake",
                 "status": "review_required", "documents": result_documents}
     except sqlite3.OperationalError as exc:
         raise ValueError("database does not contain a generic intake catalog") from exc

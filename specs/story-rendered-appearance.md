@@ -1,5 +1,23 @@
 # Story: independently check rendered field appearance
 
+The priority tax and employer-summary PDFs now have appearance evidence for
+all supported generic writable candidates: the English and French 2025 T776
+and T1032 PDFs, 2026 T4 and T5 summaries, and 2025 T4A summary all passed the
+PDF.js blank-baseline/output comparison. The run covered 10 form-language
+cases and every candidate written by the corresponding full-roundtrip test.
+This does not make heuristic semantic labels reviewed, establish Adobe Reader
+parity, or verify tax calculations. Reproduce it with:
+
+```sh
+CRA_PDFJS_RENDER=1 LD_LIBRARY_PATH=/tmp/cra-pdfjs-libs/extract/usr/lib/x86_64-linux-gnu \
+  uv run --active pytest -q \
+  tests/test_t1_supporting_intake.py::test_t4sum_all_supported_candidates_roundtrip_without_semantic_manifest \
+  tests/test_t1_supporting_intake.py::test_t5sum_all_supported_candidates_roundtrip_without_semantic_manifest \
+  tests/test_t1_supporting_intake.py::test_t4asum_all_supported_candidates_roundtrip_without_semantic_manifest \
+  tests/test_t1_supporting_intake.py::test_t776_all_supported_candidates_roundtrip_without_semantic_manifest \
+  tests/test_t1_supporting_intake.py::test_t1032_all_supported_candidates_roundtrip_without_semantic_manifest
+```
+
 The opt-in renderer matrix also covers every choice for T2 return radio enum lines 040 and 085 in English and French, using the product fill path and asserting the selected radio index against the blank PDF baseline. All 16 cases passed with PDF.js 5.4.624 and Chromium 156.0.8078.4. Chromium's Ubuntu shared libraries were downloaded and extracted under `/tmp/cra-pdfjs-libs` for this run; no system packages changed. Their underlying native AcroForm widget states also have a default test independent of Chromium.
 
 As a maintainer, I need a renderer to inspect a filled PDF independently of the writer's value readback so that a successful serialization cannot be mistaken for visible output.

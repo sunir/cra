@@ -9,7 +9,7 @@
     "form_id": {"type": "string", "minLength": 1},
     "english_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
     "french_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
-    "pairing_method": {"const": "localized_xfa_component_alias_with_reviewed_checkbox_groups-v6"},
+    "pairing_method": {"const": "localized_xfa_component_alias_with_reviewed_checkbox_groups-v7"},
     "review_required": {"const": true},
     "english_field_count": {"type": "integer", "minimum": 1},
     "french_field_count": {"type": "integer", "minimum": 1},
@@ -22,7 +22,7 @@
         "properties": {
           "path_match_key": {"type": "string", "minLength": 1},
           "pairing_status": {"enum": ["missing_path_counterpart", "ambiguous_normalized_path", "no_recognized_ui_control", "path_printed_identifier_conflict", "path_value_type_conflict", "runtime_binding_unavailable", "unique_xfa_path_match_requires_review", "unique_xfa_component_alias_match_requires_review", "unique_printed_identifier_match_requires_review", "unique_printed_option_identifier_match_requires_review", "repeated_checkbox_group_requires_review"]},
-          "pairing_basis": {"enum": ["casefolded_exact_xfa_path", "localized_xfa_component_alias", "unique_printed_identifier_and_type", "unique_printed_option_identifier_and_type", "ordered_repeated_checkbox_group"]},
+          "pairing_basis": {"enum": ["casefolded_exact_xfa_path", "localized_xfa_component_alias", "unique_bilingual_table_row_suffix", "unique_printed_identifier_and_type", "unique_printed_option_identifier_and_type", "ordered_repeated_checkbox_group"]},
           "english_candidate": {"$ref": "#/$defs/candidate_or_null"},
           "french_candidate": {"$ref": "#/$defs/candidate_or_null"},
           "review_status": {"const": "review_required"},

@@ -30,7 +30,7 @@
   ],
   "properties": {
     "contract_version": {
-      "const": "1"
+      "const": "3"
     },
     "operation": {
       "const": "report-intake"
@@ -260,6 +260,9 @@
         "form_language_count",
         "outcomes",
         "discovery_versions",
+        "entries_with_purpose_candidate",
+        "entries_without_purpose_candidate",
+        "purpose_candidates_by_method",
         "intake_complete_at_current_extractor_version",
         "intake_complete_at_current_static_version",
         "intake_complete_at_current_signature_policy"
@@ -273,6 +276,17 @@
           "$ref": "#/$defs/count_map"
         },
         "discovery_versions": {
+          "$ref": "#/$defs/count_map"
+        },
+        "entries_with_purpose_candidate": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "entries_without_purpose_candidate": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "purpose_candidates_by_method": {
           "$ref": "#/$defs/count_map"
         },
         "intake_complete_at_current_extractor_version": {
@@ -641,10 +655,16 @@
           "fill_instruction_fr_count",
           "missing_widget_binding_count",
           "missing_widget_geometry_count",
+          "xfa_control_candidate_count",
+          "xfa_control_with_native_widget_bbox_count",
+          "xfa_control_with_rendered_bbox_count",
+          "xfa_control_with_any_bbox_count",
+          "xfa_control_without_bbox_count",
           "review_required_candidate_count",
           "pdf_rule_candidate_count",
           "pdf_rule_reference_count",
           "purpose_source_count",
+          "landing_page_purpose_candidate_count",
           "whole_document_readiness",
           "static_layout_run_count",
           "latest_static_layout_version",
@@ -742,6 +762,26 @@
             "type": "integer",
             "minimum": 0
           },
+          "xfa_control_candidate_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "xfa_control_with_native_widget_bbox_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "xfa_control_with_rendered_bbox_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "xfa_control_with_any_bbox_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "xfa_control_without_bbox_count": {
+            "type": "integer",
+            "minimum": 0
+          },
           "review_required_candidate_count": {
             "type": "integer",
             "minimum": 0
@@ -755,6 +795,10 @@
             "minimum": 0
           },
           "purpose_source_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "landing_page_purpose_candidate_count": {
             "type": "integer",
             "minimum": 0
           },

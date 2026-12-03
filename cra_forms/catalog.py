@@ -193,6 +193,14 @@ def _fill_static_values_schema(candidates: list[dict[str, Any]], form_id: str,
 def _field_accounting_reason(name: str | None) -> str:
     if not name:
         return "semantic_mapping_unreviewed"
+    instance_free_name = re.sub(r"\[\d+\]", "", name)
+    if instance_free_name in {
+        "form1.Page1.Border.MiddleFields.AmountEnclosed.AmountEnclosed",
+        "form1.Page1.Totals.AmountEnclosed.AmountEnclosed",
+    }:
+        # These summary PDFs place the control inside a printed CRA-only area.
+        # Preserve the raw field evidence without treating it as a taxpayer input.
+        return "cra_internal_use_not_taxpayer_input"
     leaf = name.rsplit(".", 1)[-1].split("[", 1)[0]
     if leaf.startswith(("Help", "Guide")):
         return "help_button_not_tax_data"

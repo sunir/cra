@@ -121,8 +121,10 @@ def test_5010_c_discovery_manifests_and_bilingual_catalog_ingestion(tmp_path):
     schema = json.loads((ROOT / "cra_forms/schemas/ingest-tree-result.schema.json").read_text())
     jsonschema.Draft202012Validator.check_schema(schema)
     jsonschema.validate(result, schema)
-    assert result["artifact_count"] == 2
-    assert len(result["unmanifested_pdf_aliases"]) == 2
+    # The source tree also contains the 5010-R return edition and its two
+    # language artifacts alongside the 5010-C schedule.
+    assert result["artifact_count"] == 4
+    assert len(result["unmanifested_pdf_aliases"]) == 4
     assert result["integrity_check"] == "ok"
     assert result["foreign_key_violations"] == 0
 
@@ -251,7 +253,11 @@ def test_5010_c_discovery_manifests_and_bilingual_catalog_ingestion(tmp_path):
         )
         assert all(
             original_by_id[item["field_id"]]["value_status"] == "present"
-            and original_by_id[item["field_id"]]["method"] == "xfa_dataset_and_acroform"
+            and original_by_id[item["field_id"]]["method"] == (
+                "acroform_only"
+                if item["binding_status"] == "candidate_read_only_calculated"
+                else "xfa_dataset_and_acroform"
+            )
             for item in read_only_fields
         )
         assert all(

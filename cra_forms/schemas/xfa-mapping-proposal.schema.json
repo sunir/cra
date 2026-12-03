@@ -6,7 +6,7 @@
   "additionalProperties": false,
   "required": ["contract_version", "operation", "status", "artifact", "counts", "mappings", "excluded_controls", "semantic_mappings_created", "writable", "source_sha256"],
   "properties": {
-    "contract_version": {"const": "1"},
+    "contract_version": {"const": "2"},
     "operation": {"const": "draft_xfa_mapping_proposal"},
     "status": {"const": "review_required"},
     "artifact": {
@@ -42,7 +42,7 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["template_path", "semantic_key_candidate", "identifier_kind_candidate", "printed_identifier_candidate", "value_type_candidate", "value_type_method", "input_type", "control_type", "format_picture", "accessible_label", "dataset_path_candidate", "dataset_match_status", "access", "pdf_binding_status", "pdf_binding_candidates", "nearby_page_text_candidates", "page_text_identity_candidates", "review_status", "writable"],
+        "required": ["template_path", "semantic_key_candidate", "identifier_kind_candidate", "printed_identifier_candidate", "value_type_candidate", "value_type_method", "input_type", "control_type", "format_picture", "accessible_label", "description_candidate", "description_method", "dataset_path_candidate", "dataset_match_status", "access", "pdf_binding_status", "pdf_binding_candidates", "nearby_page_text_candidates", "aligned_above_page_text_candidates", "page_text_identity_candidates", "review_status", "writable"],
         "properties": {
           "template_path": {"type": "string"},
           "semantic_key_candidate": {"type": "string"},
@@ -54,8 +54,11 @@
           "control_type": {"type": "string"},
           "format_picture": {"type": ["string", "null"]},
           "accessible_label": {"type": ["string", "null"]},
+          "description_candidate": {"type": ["string", "null"]},
+          "description_method": {"enum": ["xfa_table_column_header_v1", "xfa_accessible_label", "none"]},
           "dataset_path_candidate": {"type": ["string", "null"]},
           "dataset_match_status": {"type": ["string", "null"]},
+          "bind_match": {"type": ["string", "null"]},
           "access": {"type": ["string", "null"]},
           "pdf_binding_status": {"type": "string"},
           "pdf_binding_candidates": {"type": "array", "items": {"$ref": "#/$defs/pdfBinding"}},
@@ -70,6 +73,22 @@
                 "bbox": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
                 "coordinate_space": {"type": "string"},
                 "distance_points": {"type": "number", "minimum": 0}
+              },
+              "additionalProperties": false
+            }
+          },
+          "aligned_above_page_text_candidates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["page_index", "text", "bbox", "coordinate_space", "vertical_gap_points", "horizontal_overlap_ratio"],
+              "properties": {
+                "page_index": {"type": "integer", "minimum": 0},
+                "text": {"type": "string"},
+                "bbox": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+                "coordinate_space": {"type": "string"},
+                "vertical_gap_points": {"type": "number", "minimum": 0},
+                "horizontal_overlap_ratio": {"type": "number", "minimum": 0.5, "maximum": 1}
               },
               "additionalProperties": false
             }
@@ -116,12 +135,14 @@
     },
     "widget": {
       "type": "object",
-      "required": ["widget_index", "page_index", "bbox", "coordinate_space", "field_type"],
+      "required": ["widget_index", "page_index", "bbox", "coordinate_space", "canonical_bbox", "canonical_coordinate_space", "field_type"],
       "properties": {
         "widget_index": {"type": "integer"},
         "page_index": {"type": "integer", "minimum": 0},
         "bbox": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": ["number", "null"]}},
         "coordinate_space": {"type": "string"},
+        "canonical_bbox": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": ["number", "null"]}},
+        "canonical_coordinate_space": {"const": "crop_relative_top_left_display_points"},
         "field_type": {"type": ["string", "null"]}
       },
       "additionalProperties": false

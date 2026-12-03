@@ -6,6 +6,20 @@ from pathlib import Path
 from cra_forms.ingest import _initialize
 
 
+def test_initialize_adds_native_accessible_labels_to_existing_xfa_rows(tmp_path):
+    database = tmp_path / "legacy-xfa-labels.sqlite"
+    schema = Path(__file__).parents[1].joinpath("cra_forms/schema.sql").read_text(encoding="utf-8")
+    schema = "\n".join(
+        line for line in schema.splitlines() if "native_accessible_label TEXT" not in line
+    )
+    with sqlite3.connect(database) as db:
+        db.executescript(schema)
+        _initialize(db)
+        for table in ("xfa_fields", "xfa_field_instances"):
+            columns = {row[1] for row in db.execute(f"PRAGMA table_info({table})")}
+            assert "native_accessible_label" in columns
+
+
 def test_initialize_adds_signature_policy_metadata_to_existing_artifacts(tmp_path):
     database = tmp_path / "legacy-artifacts.sqlite"
     schema = Path(__file__).parents[1].joinpath("cra_forms/schema.sql").read_text(encoding="utf-8")

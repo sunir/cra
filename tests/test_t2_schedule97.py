@@ -1,5 +1,6 @@
 """Bilingual T2 Schedule 97 currently recognized candidate package slice."""
 
+import copy
 import hashlib
 import json
 import os
@@ -85,6 +86,8 @@ def test_t2_schedule97_all_candidates_render_bilingually(tmp_path, language):
             "field_name": widget["field_name"],
             "page_index": widget["page_index"],
             "widget_index": widget["widget_index"],
+            "template_path": field["source_template_path"] if len(field["widgets"]) == 1 else None,
+            "field_label": field["description"] if len(field["widgets"]) == 1 else None,
         }
         if field["value_type"] == "enum":
             item["expected_selected_index"] = 0
@@ -119,6 +122,45 @@ def test_t2_schedule97_all_candidates_render_bilingually(tmp_path, language):
     assert report["checked_field_count"] == len(fields)
     assert report["appearance_status"] == "all_expected_values_and_states_visible"
     assert all(field["visible"] for field in report["fields"])
+    for field in report["fields"]:
+        assert isinstance(field["page_index"], int)
+        assert len(field["bbox_page_top_left_pdf_points"]) == 4
+        assert len(field["page_size_pdf_points"]) == 2
+        x, y, width, height = field["bbox_page_top_left_pdf_points"]
+        page_width, page_height = field["page_size_pdf_points"]
+        assert 0 <= x < page_width and 0 <= y < page_height
+        assert width > 0 and height > 0
+        assert x + width <= page_width + 0.5
+        assert y + height <= page_height + 0.5
+
+    report_path = tmp_path / f"t2sch97-geometry-{language}.json"
+    report_path.write_text(json.dumps(report, ensure_ascii=False), encoding="utf-8")
+    imported = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "ingest-xfa-geometry-batch",
+         "--database", str(database), "--report", str(report_path)],
+        cwd=ROOT, capture_output=True, text=True, check=False,
+    )
+    assert imported.returncode == 0, imported.stderr
+    imported_result = json.loads(imported.stdout)
+    assert imported_result["status"] == "geometry_candidates_imported"
+    assert imported_result["geometry_count"] == 4
+    assert imported_result["checked_field_count"] == len(fields)
+    assert imported_result["mapping_status"] == "review_required"
+    described = describe_form(database, "T2SCH97", language, manifest["edition"])
+    assert sum(bool(field["xfa_geometry"]) for field in described["semantic_fields"]) == 4
+
+    malformed_report = copy.deepcopy(report)
+    malformed_report["fields"][1]["bbox_page_top_left_pdf_points"][0] = -1
+    malformed_path = tmp_path / f"t2sch97-invalid-geometry-{language}.json"
+    malformed_path.write_text(json.dumps(malformed_report, ensure_ascii=False), encoding="utf-8")
+    rejected = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "ingest-xfa-geometry-batch",
+         "--database", str(database), "--report", str(malformed_path)],
+        cwd=ROOT, capture_output=True, text=True, check=False,
+    )
+    assert rejected.returncode == 2
+    with sqlite3.connect(database) as db:
+        assert db.execute("SELECT count(*) FROM xfa_rendered_geometry").fetchone()[0] == 4
 
 
 @pytest.mark.parametrize("language", ["en", "fr"])

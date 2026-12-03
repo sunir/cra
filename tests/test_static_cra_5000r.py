@@ -300,16 +300,27 @@ def test_5000r_accessible_crosswalk_expands_bilingual_reviewed_roundtrip(tmp_pat
         crosswalk_paths[language] = crosswalk_path
 
     eligible_identifiers = {}
+    crosswalks = {}
     for language in ("en", "fr"):
         crosswalk = json.loads(crosswalk_paths[language].read_text(encoding="utf-8"))
+        crosswalks[language] = crosswalk
         eligible_identifiers[language] = {
             item["printed_identifier"] for item in crosswalk["suggestions"]
             if item["crosswalk_status"] == "unique_identifier_match_requires_review"
         }
     bilingual_identifiers = sorted(eligible_identifiers["en"] & eligible_identifiers["fr"])
-    assert len(bilingual_identifiers) == 97
-    assert len(eligible_identifiers["en"]) == 115
-    assert len(eligible_identifiers["fr"]) == 97
+    # Keep ambiguous repeated line identifiers and type conflicts out of the
+    # reviewable set. They remain visible in the crosswalk for manual review.
+    assert len(bilingual_identifiers) == 95
+    assert len(eligible_identifiers["en"]) == 114
+    assert len(eligible_identifiers["fr"]) == 95
+    for language, crosswalk in crosswalks.items():
+        statuses = {
+            (item["printed_identifier"], item["crosswalk_status"])
+            for item in crosswalk["suggestions"]
+        }
+        assert ("11700", "ambiguous") in statuses
+        assert ("25100", "type_conflict_requires_review") in statuses
 
     for language in ("en", "fr"):
         report = reports[language]

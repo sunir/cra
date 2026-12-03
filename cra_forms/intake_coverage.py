@@ -73,6 +73,19 @@ def intake_coverage_report(database_path: Path | str) -> dict[str, Any]:
         has_static_runs = _table_exists(db, "static_layout_runs")
         if has_static_runs:
             artifact_hashes += " UNION SELECT DISTINCT source_sha256 FROM static_layout_runs"
+        has_index_discoveries = _table_exists(db, "intake_discoveries")
+        if has_index_discoveries:
+            discovery_columns = {
+                row[1] for row in db.execute("PRAGMA table_info(intake_discoveries)")
+            }
+        else:
+            discovery_columns = set()
+        landing_purpose_count_sql = "0"
+        if {"artifact_sha256", "landing_page_purpose_candidate"}.issubset(discovery_columns):
+            landing_purpose_count_sql = """(SELECT count(*) FROM intake_discoveries ld
+                WHERE ld.artifact_sha256=d.sha256
+                  AND ld.landing_page_purpose_candidate IS NOT NULL
+                  AND trim(ld.landing_page_purpose_candidate)<>'')"""
         static_page_count_sql = ("(SELECT sr.page_count FROM static_layout_runs sr "
                                  "WHERE sr.source_sha256=h.sha256 ORDER BY sr.created_at DESC, "
                                  "sr.extractor_version DESC LIMIT 1)" if has_static_runs else "0")
@@ -145,6 +158,47 @@ def intake_coverage_report(database_path: Path | str) -> dict[str, Any]:
                         AND ctl.x1 IS NOT NULL AND ctl.y1 IS NOT NULL))
                     AS missing_widget_geometry_count,
                 (SELECT count(*) FROM intake_field_candidates c
+                    JOIN intake_xfa_fields x ON x.sha256=c.sha256 AND x.field_index=c.source_index
+                    WHERE c.sha256=d.sha256 AND c.source_kind='xfa' AND x.control_type IS NOT NULL)
+                    AS xfa_control_candidate_count,
+                (SELECT count(*) FROM intake_field_candidates c
+                    JOIN intake_xfa_fields x ON x.sha256=c.sha256 AND x.field_index=c.source_index
+                    WHERE c.sha256=d.sha256 AND c.source_kind='xfa' AND x.control_type IS NOT NULL
+                      AND EXISTS (SELECT 1 FROM intake_field_widgets fw JOIN intake_controls ctl
+                        ON ctl.sha256=fw.sha256 AND ctl.control_index=fw.control_index
+                        WHERE fw.sha256=c.sha256 AND fw.candidate_id=c.candidate_id
+                          AND ctl.x0 IS NOT NULL AND ctl.y0 IS NOT NULL
+                          AND ctl.x1 IS NOT NULL AND ctl.y1 IS NOT NULL))
+                    AS xfa_control_with_native_widget_bbox_count,
+                (SELECT count(*) FROM intake_field_candidates c
+                    JOIN intake_xfa_fields x ON x.sha256=c.sha256 AND x.field_index=c.source_index
+                    WHERE c.sha256=d.sha256 AND c.source_kind='xfa' AND x.control_type IS NOT NULL
+                      AND EXISTS (SELECT 1 FROM intake_xfa_rendered_geometry g
+                        WHERE g.sha256=c.sha256 AND g.candidate_id=c.candidate_id))
+                    AS xfa_control_with_rendered_bbox_count,
+                (SELECT count(*) FROM intake_field_candidates c
+                    JOIN intake_xfa_fields x ON x.sha256=c.sha256 AND x.field_index=c.source_index
+                    WHERE c.sha256=d.sha256 AND c.source_kind='xfa' AND x.control_type IS NOT NULL
+                      AND (EXISTS (SELECT 1 FROM intake_field_widgets fw JOIN intake_controls ctl
+                        ON ctl.sha256=fw.sha256 AND ctl.control_index=fw.control_index
+                        WHERE fw.sha256=c.sha256 AND fw.candidate_id=c.candidate_id
+                          AND ctl.x0 IS NOT NULL AND ctl.y0 IS NOT NULL
+                          AND ctl.x1 IS NOT NULL AND ctl.y1 IS NOT NULL)
+                        OR EXISTS (SELECT 1 FROM intake_xfa_rendered_geometry g
+                          WHERE g.sha256=c.sha256 AND g.candidate_id=c.candidate_id)))
+                    AS xfa_control_with_any_bbox_count,
+                (SELECT count(*) FROM intake_field_candidates c
+                    JOIN intake_xfa_fields x ON x.sha256=c.sha256 AND x.field_index=c.source_index
+                    WHERE c.sha256=d.sha256 AND c.source_kind='xfa' AND x.control_type IS NOT NULL
+                      AND NOT EXISTS (SELECT 1 FROM intake_field_widgets fw JOIN intake_controls ctl
+                        ON ctl.sha256=fw.sha256 AND ctl.control_index=fw.control_index
+                        WHERE fw.sha256=c.sha256 AND fw.candidate_id=c.candidate_id
+                          AND ctl.x0 IS NOT NULL AND ctl.y0 IS NOT NULL
+                          AND ctl.x1 IS NOT NULL AND ctl.y1 IS NOT NULL)
+                      AND NOT EXISTS (SELECT 1 FROM intake_xfa_rendered_geometry g
+                        WHERE g.sha256=c.sha256 AND g.candidate_id=c.candidate_id))
+                    AS xfa_control_without_bbox_count,
+                (SELECT count(*) FROM intake_field_candidates c
                     WHERE c.sha256=d.sha256 AND c.review_status<>'reviewed')
                     AS review_required_candidate_count,
                 (SELECT count(*) FROM intake_pdf_rule_candidates r
@@ -153,6 +207,7 @@ def intake_coverage_report(database_path: Path | str) -> dict[str, Any]:
                     WHERE r.sha256=d.sha256) AS pdf_rule_reference_count,
                 (SELECT count(*) FROM intake_document_purpose_sources p
                     WHERE p.sha256=d.sha256) AS purpose_source_count
+                ,{landing_purpose_count_sql} AS landing_page_purpose_candidate_count
             FROM artifact_hashes h LEFT JOIN intake_documents d ON d.sha256=h.sha256
             ORDER BY coalesce(d.source_form_id,''),coalesce(d.source_language,''),h.sha256"""):
             artifact = dict(row)
@@ -340,6 +395,9 @@ def intake_coverage_report(database_path: Path | str) -> dict[str, Any]:
                 ).fetchone()[0])
 
         index = {"form_language_count": 0, "outcomes": {}, "discovery_versions": {},
+                 "entries_with_purpose_candidate": 0,
+                 "entries_without_purpose_candidate": 0,
+                 "purpose_candidates_by_method": {},
                  "intake_complete_at_current_extractor_version": 0,
                  "intake_complete_at_current_static_version": 0,
                  "intake_complete_at_current_signature_policy": 0}
@@ -356,6 +414,27 @@ def intake_coverage_report(database_path: Path | str) -> dict[str, Any]:
             index["outcomes"] = _grouped_counts(
                 db, "SELECT status,count(*) FROM intake_discoveries GROUP BY status ORDER BY status",
             )
+            discovery_columns = {
+                row[1] for row in db.execute("PRAGMA table_info(intake_discoveries)")
+            }
+            if "landing_page_purpose_candidate" in discovery_columns:
+                index["entries_with_purpose_candidate"] = int(db.execute(
+                    "SELECT count(*) FROM intake_discoveries WHERE "
+                    "landing_page_purpose_candidate IS NOT NULL "
+                    "AND trim(landing_page_purpose_candidate)<>''",
+                ).fetchone()[0])
+                index["entries_without_purpose_candidate"] = int(db.execute(
+                    "SELECT count(*) FROM intake_discoveries WHERE "
+                    "landing_page_purpose_candidate IS NULL "
+                    "OR trim(landing_page_purpose_candidate)=''",
+                ).fetchone()[0])
+                if "landing_page_purpose_method" in discovery_columns:
+                    index["purpose_candidates_by_method"] = _grouped_counts(
+                        db, "SELECT landing_page_purpose_method,count(*) "
+                        "FROM intake_discoveries WHERE landing_page_purpose_candidate IS NOT NULL "
+                        "AND trim(landing_page_purpose_candidate)<>'' "
+                        "GROUP BY landing_page_purpose_method ORDER BY landing_page_purpose_method",
+                    )
             index["discovery_versions"] = _grouped_counts(
                 db, "SELECT extractor_version,count(*) FROM intake_discoveries GROUP BY extractor_version ORDER BY extractor_version",
             )
@@ -639,7 +718,7 @@ def intake_coverage_report(database_path: Path | str) -> dict[str, Any]:
             ).fetchone()[0])
 
         return {
-            "contract_version": "1", "operation": "report-intake",
+            "contract_version": "3", "operation": "report-intake",
             "database": str(path),
             "documents": {
                 "count": int(document["document_count"]),

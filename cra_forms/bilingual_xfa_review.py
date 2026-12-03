@@ -46,6 +46,8 @@ def _source_checkbox_group_binding(
         raise ValueError("repeated checkbox review requires a complete ordered source group")
     digest = evidence["source_sha256"]
     expected_values = [str(item.get("option_value")) for item in options]
+    dataset_paths: set[str] = set()
+    dataset_binding_verified = True
     if ([item.get("option_value") for item in instances] != expected_values
             or len(expected_values) != len(set(expected_values))
             or [item.get("option_label") for item in instances]
@@ -60,8 +62,9 @@ def _source_checkbox_group_binding(
         for index, instance in enumerate(instances):
             row = db.execute(
                 "SELECT c.source_index,c.value_type_candidate,x.template_path,x.accessible_label,"
-                "x.input_type,x.control_type,x.printed_identifier,x.dataset_match_status,x.access,"
-                "x.control_states_json FROM intake_field_candidates c JOIN intake_xfa_fields x "
+                "x.input_type,x.control_type,x.printed_identifier,x.dataset_path_candidate,"
+                "x.dataset_match_status,x.access,x.control_states_json "
+                "FROM intake_field_candidates c JOIN intake_xfa_fields x "
                 "ON x.sha256=c.sha256 AND x.field_index=c.source_index "
                 "WHERE c.sha256=? AND c.candidate_id=? AND c.source_kind='xfa'",
                 (digest, instance.get("candidate_id")),
@@ -74,7 +77,7 @@ def _source_checkbox_group_binding(
                 (digest, instance.get("candidate_id")),
             ).fetchall()
             expected_widget = instance.get("widget") or {}
-            states = json.loads(row[9] or "[]") if row else []
+            states = json.loads(row[10] or "[]") if row else []
             on_states = [state.get("value") for state in states if not state.get("is_default")]
             off_states = [state.get("value") for state in states if state.get("is_default")]
             allow_native_off = candidate.get("value_type_candidate") == "enum"
@@ -84,8 +87,8 @@ def _source_checkbox_group_binding(
                     or row[4:6] != ("boolean", "checkButton")
                     or (instance.get("printed_identifier") is not None
                         and row[6] != instance.get("printed_identifier"))
-                    or row[7] not in {"ambiguous_name_candidates", "unique_name_candidate"}
-                    or row[8] in {"protected", "readOnly"}
+                    or row[8] not in {"ambiguous_name_candidates", "unique_name_candidate"}
+                    or row[9] in {"protected", "readOnly"}
                     or len(widgets) != 1
                     or widgets[0][0] != expected_widget.get("control_index")
                     or widgets[0][1] != expected_widget.get("field_name")
@@ -96,6 +99,12 @@ def _source_checkbox_group_binding(
                     or (off_states and off_states[0] != instance.get("xfa_off_value"))
                     or (not off_states and instance.get("xfa_off_value") is not None)):
                 raise ValueError("repeated checkbox instance differs from persisted intake evidence")
+            if (row[8] == "unique_name_candidate"
+                    and row[7] == instance.get("template_path")
+                    and row[7] == evidence.get("template_path")):
+                dataset_paths.add(row[7])
+            else:
+                dataset_binding_verified = False
             validated_instances.append({**instance, "widget": {
                 "field_name": widgets[0][1], "field_type": widgets[0][2],
                 "page_index": widgets[0][3], "bbox": list(widgets[0][4:8]),
@@ -120,9 +129,12 @@ def _source_checkbox_group_binding(
                 or exports[0].lstrip("/") != instance["xfa_on_value"]):
             raise ValueError("source PDF checkbox appearance export differs from its XFA on value")
         native_exports.append(exports[0])
-    paths = {instance["template_path"] for instance in validated_instances}
+    if len(dataset_paths) != 1:
+        dataset_binding_verified = False
     return {
-        "binding_mode": "xfa_dataset" if len(paths) == 1 else "acroform_only", "format_picture": None,
+        "binding_mode": "xfa_dataset" if dataset_binding_verified else "acroform_only",
+        "dataset_path": next(iter(dataset_paths)) if dataset_binding_verified else None,
+        "format_picture": None,
         "pdf_template_path": None, "pdf_field_type": "/Btn",
         "widget_count": len(validated_instances), "control_states": [],
         "options": options, "group_instances": validated_instances,
@@ -142,6 +154,14 @@ def _source_binding(database: str | Path, candidate: dict[str, Any]) -> dict[str
             "WHERE sha256=? AND template_path=? AND field_index=?",
             (evidence["source_sha256"], evidence["template_path"], evidence["field_index"]),
         ).fetchone()
+        localization = db.execute(
+            "SELECT l.description_candidate,l.description_method "
+            "FROM intake_field_localizations l JOIN intake_field_candidates c "
+            "USING(sha256,candidate_id) WHERE l.sha256=? AND l.candidate_id=? "
+            "AND l.language=? AND c.source_kind='xfa' AND c.source_index=?",
+            (evidence["source_sha256"], candidate.get("candidate_id"),
+             candidate.get("language"), evidence["field_index"]),
+        ).fetchone()
     if row is None:
         raise ValueError("approved proposal is absent from persisted source XFA evidence")
     (input_type, control_type, format_picture, accessible_label, dataset_path,
@@ -152,6 +172,11 @@ def _source_binding(database: str | Path, candidate: dict[str, Any]) -> dict[str
     widget_indices = json.loads(widget_indices_json or "[]")
     control_states = json.loads(control_states_json or "[]")
     options = json.loads(options_json or "[]")
+    source_description = localization[0] if localization and localization[0] else accessible_label
+    source_description_method = (
+        localization[1] if localization and localization[0]
+        else evidence.get("description_method")
+    )
     if options != evidence.get("options", []):
         raise ValueError("proposal choice options differ from persisted source XFA evidence")
     widget_indices_by_candidate = [widget.get("control_index") for widget in widgets]
@@ -170,7 +195,8 @@ def _source_binding(database: str | Path, candidate: dict[str, Any]) -> dict[str
                    for widget in widgets)
             or input_type != evidence.get("input_type")
             or control_type != evidence.get("control_type")
-            or accessible_label != candidate.get("description_candidate")
+            or source_description != candidate.get("description_candidate")
+            or source_description_method != evidence.get("description_method")
             or access in {"protected", "readOnly"}):
         raise ValueError("approved proposal must have one verified writable PDF widget")
     if dataset_status == "unique_name_candidate" and dataset_path == evidence["template_path"]:
@@ -189,6 +215,7 @@ def _source_binding(database: str | Path, candidate: dict[str, Any]) -> dict[str
         "binding_mode": binding_mode,
         "format_picture": format_picture,
         "pdf_template_path": _canonical_pdf_path(pdf_candidates[0]),
+        "pdf_field_name": pdf_candidates[0] if binding_mode == "acroform_only" else None,
         "pdf_field_type": pdf_field_type,
         "widget_count": len(widgets),
         "control_states": control_states,
@@ -270,12 +297,14 @@ def _safe_manifest_fragment(
         "input_type": evidence["input_type"],
         "control_type": evidence["control_type"],
         "format_picture": source_binding["format_picture"],
-        "accessible_label": candidate["description_candidate"],
+        "accessible_label": evidence.get("accessible_label") or candidate["description_candidate"],
         "pdf_template_path": source_binding["pdf_template_path"],
         "pdf_field_type": source_binding["pdf_field_type"],
         "binding_mode": source_binding["binding_mode"],
         "identifier_kind": identifier_kind,
     }
+    if source_binding.get("pdf_field_name") is not None:
+        mapping["pdf_field_name"] = source_binding["pdf_field_name"]
     descriptions = decision.get("descriptions")
     if descriptions is not None:
         description = descriptions.get(language) if isinstance(descriptions, dict) else None

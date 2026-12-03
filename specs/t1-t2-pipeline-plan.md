@@ -1,5 +1,2406 @@
 # T1/T2 inputs, outputs, and form-normalization pipeline
 
+### 2026-11-01: promote generic XFA discoveries into the catalog geometry ledger
+
+Added `promote-intake-xfa-geometry` to connect manifest-free generic XFA
+discovery with catalogued normalized fields. It requires a matching blank-PDF
+SHA-256 and exact path, accessible-label, and input-type identity; ambiguous
+instances remain unresolved. Imported boxes preserve their source evidence and
+`review_required` status, so geometry does not imply semantic approval or fill
+readiness. The T1135 E2E promotes all 125 discovered controls in both languages
+and verifies that more than the previous 52 semantic fields expose geometry.
+The T2 E2E promotes all 338 rendered controls; the federal T1 E2E promotes all
+262. Each confirms a numbered/identified normalized field can read the new
+catalog geometry. A unit test covers unique identity, mismatched PDF hashes,
+ambiguous repeated instances, idempotent replay, and review-required status.
+Validation: browser-backed T1135 (2), T2 (1), and T1 (2) cases passed;
+`tests/test_geometry_ingest.py` passes.
+
+### 2026-11-01: make normalized-field bbox coverage count only linked geometry
+
+The inventory’s per-form `bbox_fields` count now includes a field only when
+that normalized semantic field has a stored widget rectangle, an exact-path
+rendered-XFA rectangle, or a static value-region rectangle on the same
+artifact. Unrelated widgets, XFA controls, and un-normalized static candidates
+no longer inflate it. Added a focused regression for all three geometry
+sources, missing boxes, and unrelated geometry. This also exposed 52 exact-path
+rendered XFA boxes for T1135 in each language; the earlier metric omitted this
+geometry source. The stage pivot remains a count of forms with at least one
+boxed field, not full-form completion. Validation: `tests/test_progress_report.py`
+and inventory builder.
+
+### 2026-11-01: extend manifest-free generic I/O to T1-M and ledger E2E slices
+
+Pinned the official bilingual 2025 T1-M PDFs and landing snapshots under
+`tests/fixtures/t1m/`. The six-page XFA PDFs each expose 74 raw field
+candidates with widget geometry and localized descriptions. A no-manifest,
+LLM-free public local-PDF roundtrip now fills and independently reads back
+the tax year, taxpayer name, line 1 distance, and line 29 amount in English
+and French. The line 29 description retains its written destination to T1
+line 21900. PDF.js 5.4.624 independently confirms all four values are visible
+in both languages. The candidates remain `review_required`; this does not
+promote the whole form or execute its calculations.
+
+The all-form ledger now distinguishes this generic candidate-slice evidence
+from catalogued semantic read/fill support. A checked-in evidence declaration
+lists T183's one-field roundtrip and T1-M's four-field roundtrip plus its
+optional PDF.js gate; the builder checks that each test reference exists and
+is present in the corresponding test source. The generated pivot reports two
+forms with bilingual generic-roundtrip tests and one with bilingual
+PDF.js-gate coverage. Validation: `tests/test_local_pdf_roundtrip_script.py`
+T1-M cases pass (2, including PDF.js); `tests/test_progress_report.py` passes
+(10). See `tests/fixtures/t1m/source.json`,
+`specs/evidence/generic-intake-e2e-coverage.json`, and the all-form ledger.
+
+### 2026-11-01: isolate the T776 Chart A roundtrip from the stalled suite
+
+The bilingual T776 Chart A short-term-rental roundtrip passes in memory-backed
+temporary storage (2 cases, 6.79 seconds), including all 54 typed table cells
+per language and SQLite integrity/foreign-key checks. The repository-wide
+pytest process remains live in uninterruptible filesystem I/O wait; its log has
+failure markers but no final summary. This focused result verifies the T776
+test itself and does not replace a terminal repository-suite result.
+
+### 2026-11-01: publish a reproducible all-form stage-count pivot
+
+The all-form inventory now generates a stage-by-count pivot from its 1,265
+CRA-index rows, with English, French, and bilingual counts. It separates raw
+PDF field candidates (1,194 forms in both languages) and raw candidate bbox
+evidence (1,104 in both) from normalized semantic fields (182 in both),
+verified mapped read/fill scope (89 in both), partial static overlays (one),
+and one form-specific optional OCR adapter status; executable tax logic remains
+zero. The T2203 OCR integration tests exercise mapped raster pages, but the
+pivot's OCR count reports adapter status and does not count completed OCR runs
+or whole-form coverage. `tests/test_progress_report.py` passes (9 tests), and the pivot was
+regenerated from the pinned index, catalog, and generic-intake report into
+`specs/cra-form-completeness.md`. Candidate counts are extraction evidence,
+not form-completion counts.
+
+### 2026-11-01: round-trip a numbered T1 line with discovered geometry
+
+The generic, no-manifest PDF.js geometry path now has a fill/read/render
+round-trip for T1 line 10100 in both English and French, in addition to the
+existing name fields. The E2E checks the printed line identifier, candidate
+type, localized description, and both native and rendered bbox evidence; it
+fills a synthetic amount, reads it back exactly, and independently confirms
+the amount is visible in the PDF.js-rendered output. The combined targeted
+T1/T2 browser-backed run passes: 3 cases (one T2 and two T1 languages). This
+supports the fillable-control geometry path; the 16 T1 page-counter helper
+nodes remain unboxed and review-required because they are not answer fields.
+
+### 2026-11-01: persist combined XFA bbox coverage in the per-PDF ledger
+
+`report-intake` contract version 3 now reports per-artifact XFA control counts with native widget
+boxes, PDF.js-rendered boxes, either source, or neither. This lets the ledger
+show coverage after discovery has been imported and separates double-counted
+geometry sources. The T2 E2E reports 368 controls, 368 native, 338 rendered,
+368 combined, and zero missing. Both T1 editions report 294 controls, 276
+native, 262 rendered, 278 combined, and 16 missing; the discovery stage
+classifies those 16 as review-required page-counter candidates. The ordinary
+coverage/schema tests and all three browser-backed T1/T2 cases pass.
+
+`describe-intake` also annotates the 16 T1 no-bbox helper candidates directly
+from their stored XFA path, numeric control type, and blank accessible label as
+review-required `bbox_role_candidate=page_counter`. The heuristic is shared
+with the discovery report and recognizes English `Page_number` and French
+`PageNumbers` paths. Other no-bbox controls stay unclassified.
+The full generic-intake test module passes (88 passed, 2 skipped), including
+the updated public result schema. Separate browser-backed T1/T2 geometry tests
+pass in all three language cases.
+
+### 2026-11-01: distinguish PDF.js-unmatched candidates from unboxed candidates
+
+Generic intake already maps native PDF widget rectangles to 276 of 294 T1 XFA
+controls and 367 of 368 T2 XFA controls (`intake_field_widgets` to
+`intake_controls`). Those native boxes are independent evidence and explain why
+the PDF.js discovery's 32/30 unmatched-XFA counts were not counts of fields
+without any bbox. Discovery results now include each unmatched candidate's
+native widget rectangles and coordinate space, when present. Candidates without
+either PDF.js or native-widget geometry remain unresolved for static/OCR layout
+discovery; the result now reports the combined geometry coverage count and the
+exact candidates with no bbox from either source. No structural-field
+assumption is made. The focused inventory regression uses the real T2 PDF and
+checks the per-candidate boxes against the public `describe-intake` output; it
+passes. Playwright's Chromium initially lacked system libraries; they were
+staged under `/tmp` without changing system packages, enabling the T2 and
+bilingual T1 E2E runs recorded below.
+
+### 2026-11-01: close T2 bbox coverage and classify T1 page counters
+
+The real T2 generic-intake/PDF.js E2E now proves bbox evidence for all 368/368
+raw XFA control candidates: 367 have native widget rectangles, and the last
+(`BusinessNumber_RC`) is recovered by a unique, type-compatible XFA-path
+subsequence in the native widget name. The matcher rejects ambiguous matches
+and incompatible PDF field types. For both English and French T1 5000-R PDFs,
+the combined sources cover 278/294 candidates. The remaining 16 are exactly
+`CurrentPage` and `PageCount` helper nodes on each of eight pages (French path
+uses `PageNumbers`). They have no rendered or native widget box and are now
+reported as review-required `page_counter` role candidates; no other
+unclassified no-bbox candidates remain. The bilingual T1 geometry E2E passes
+with these coverage assertions.
+
+### 2026-11-01: expose unmatched controls so bbox gaps can be audited
+
+Generic PDF.js geometry discovery now returns the exact raw XFA candidates it
+could not associate with a rendered control, including path, accessible label,
+control/input type, and binding evidence. They remain explicitly
+`unmapped_after_conservative_control_matching`; the pipeline does not call them
+structural or fillable based on absence of a bbox. Added a regression using the
+real T2 PDF intake and a controlled one-control report. It passes. The full T2
+browser-backed discovery regression initially could not run because the
+container lacked Playwright Chromium's `libatk-1.0.so.0` and related system
+libraries. A later run using locally staged libraries is recorded above.
+
+### 2026-11-01: discover federal T1 control boxes from PDF.js field paths
+
+Extended generic discovery to the federal 5000-R XFA return. Unlike T1135,
+these hybrid PDFs expose no accessible labels, so the importer matches
+normalized PDF.js names to unique raw XFA paths, tolerates inserted wrapper
+subforms only when the path subsequence is unique, and maps full checkbox or
+radio groups to their XFA option candidates only when counts and types agree.
+The renderer now waits for XFA subforms to settle while scrolling; without
+that wait an earlier English scan missed five late-rendered checkboxes. Fresh
+bilingual generic-intake tests discover and store all 262 visible controls in
+each 2025 federal T1 PDF and validate geometry through describe and runtime
+readback schemas. The integration also fills first and last name through
+generic candidate IDs, confirms both values in an independent PDF.js render,
+then reads all fields and their stored boxes from the filled PDF. Thirty-two
+additional raw candidates per edition have no separate PDF.js-rendered control.
+That does not imply they lack boxes: generic intake links 276 of 294 raw T1
+controls to native PDF widget rectangles. Combined with PDF.js geometry, 278
+have boxes. The remaining 16 candidates are the two page-counter helpers per
+page; they are classified as review-required page-counter candidates rather
+than answer-area gaps. Boxes stay review-required; this does not assign return
+line semantics or tax rules.
+
+### 2026-10-31: discover T2 return widget boxes without a field manifest
+
+Extended generic XFA discovery to hybrid PDFs whose rendered widgets expose a
+PDF.js field name rather than an accessible label. The importer normalizes
+instance indices and maps a unique raw XFA template path, accepts a unique
+ordered path subsequence when PDF.js adds wrapper subforms, and maps radio
+groups to their `OptionN` leaves only when the complete group size and widget
+types agree. A fresh generic-intake run on the federal T2 PDF discovers 338
+rendered controls; all 338 receive review-required geometry and read back
+through the generic API with schema-valid output. The integration fills line
+011 through its generic candidate ID, confirms the address appears in an
+independent PDF.js render, and reads all fields and their boxes from the filled
+PDF. Thirty additional raw XFA control candidates have no separate PDF.js-
+rendered control. Generic intake independently links 367 of 368 raw T2 controls
+to native PDF widget rectangles, so PDF.js-unmatched does not mean unboxed; the
+discovery output now exposes that per-candidate widget evidence. Candidates
+without either source still need static/OCR layout analysis. This adds T2
+input/output coverage without a catalog manifest or hand-written field
+selectors; semantic mappings and tax rules remain separate review stages.
+
+### 2026-10-31: discover XFA control boxes from a blank PDF
+
+Added an opt-in PDF.js control-discovery mode to the batch renderer. It walks
+the rendered pages of a blank XFA PDF, records each visible control's label,
+PDF.js field ID, page index, and page-relative PDF-point rectangle, and emits a
+hash-pinned geometry report without requiring per-field selectors or test
+values. Generic intake maps exact accessible labels only when they identify a
+single raw XFA candidate. For blank-label controls, it can use PDF.js field-ID
+order inside intervals bounded by unique label anchors, and only when the raw
+candidate and rendered-control counts and control types agree. Other
+ambiguous or unmatched controls are counted without guessing. Bilingual T1135
+blank-form integrations each discover all 125 raw XFA UI candidates and
+persist 125 boxes. English maps 120 by label and five by anchored order;
+French maps 117 by unique label and eight by anchored order (four repeated
+labels are resolved by the anchor sequence). The public description and
+runtime readback validate against their schemas. This removes per-field
+manifest authoring for the exercised T1135 UI controls. It does not infer
+printed box/line semantics or verify output values; those still use the
+explicit appearance-check path.
+
+### 2026-10-31: prove generic-intake XFA geometry end to end
+
+Added `ingest-intake-xfa-geometry-batch`, which connects PDF.js batch-render
+geometry to a hash-pinned document in the generic-intake database without
+requiring a catalog manifest. It imports only visible controls whose exact XFA
+template path and localized accessible label identify one intake candidate;
+the full report is validated before any rows are written. Imported boxes are
+exposed by `describe-intake` and `read_intake_xfa_fields` as
+`rendered_geometry_candidates`, with PDF-point page coordinates and
+`review_required` status. The bilingual generic T1135 integration now ingests
+the raw PDF, fills two pure-XFA fields, verifies their appearance through
+PDF.js, imports both boxes, and validates description/readback against the
+public schemas. Both language cases pass. This proves selected-field geometry
+can flow through generic intake and fill/readback; choosing field values and
+rendering them are still required, unchecked controls have no inferred box,
+and geometry does not automatically promote semantic or fill readiness.
+
+### 2026-10-31: extend batch geometry intake to pure XFA controls
+
+The previous batch check could select only named PDF controls, which excluded
+pure XFA controls that have accessible labels but no native field names. The
+PDF.js batch checker now accepts exact localized `field_label` selectors,
+supports an explicit occurrence index for repeated labels, and returns the
+source XFA path/label with the rendered box. Batch import persists only
+path/label pairs resolving to one raw XFA instance. Added a bilingual T1135
+test that fills two pure XFA controls, checks their rendered values in one
+PDF.js pass, imports both page-relative boxes, and confirms they remain
+review-required geometry. The test passes in both languages (2 cases). The
+bilingual Schedule 97 check still passes (2 cases), including rejection of a
+malformed batch without partial writes; the prior single-field T1135 geometry
+import regression also passes (1 case). This extends reusable XFA geometry
+intake beyond native widget names while leaving repeated/group controls
+unimported unless their raw XFA identity is unique.
+
+### 2026-10-31: persist page-relative XFA geometry from batch appearance checks
+
+The batch PDF.js checker already verifies filled values and control states for
+many fields in one render, but it only emitted viewport CSS-pixel rectangles.
+It now also emits the zero-based rendered page index, page-relative top-left
+bounds, and page dimensions in PDF points for each checked field. Added
+`ingest-xfa-geometry-batch`: it verifies the PDF hash and renderer result,
+requires each imported rectangle to fit within its page, and requires a unique
+raw XFA path/label pair. It validates the entire batch before writing, and
+persists the records as review-required candidates. Grouped controls can still
+be appearance-checked without importing ambiguous aggregate geometry. The
+bilingual T2 Schedule 97 batch roundtrip now checks all six mapped fields,
+imports four unambiguous geometry records, and confirms a malformed batch adds
+no partial records (2 cases pass). The renderer README documents the output
+and command. `node --check`, Python compileall, and `git diff --check` pass.
+This makes batched appearance checks reusable for geometry evidence;
+automatic matching and promotion across arbitrary PDFs remain outstanding.
+
+### 2026-10-31: publish direct CRA PDF URLs in the all-form ledger
+
+Extended the bilingual row-per-form inventory with direct PDF download URL
+lists, separate from the CRA landing-page links. The builder collects source
+URLs from every catalogued edition and from hash-linked generic-intake
+records, deduplicates them by language, writes JSON arrays into the CSV, and
+renders direct download links in the objective-grouped Markdown table. This
+keeps historical catalogued editions visible alongside a newer raw intake
+source without silently choosing one. Added regressions for catalog artifacts,
+raw intake database sources, report-backed intake URLs, CSV JSON encoding, and
+Markdown links; `tests/test_progress_report.py` passes all 9 tests. The URL
+coverage audit found a shared-hash GST382 PDF whose English and French source
+references were both stored under the French intake report row. Aggregation
+now follows each reference's own language. Rebuilt the ledger: it still has
+1,265 unique rows, and direct URLs now appear for 1,240 form IDs in each
+language, including GST382 in both. `git diff --check` passes. The repository
+suite remains active at 63%, with one failure not yet summarized.
+
+### 2026-10-31: retain uncatalogued T2 schedules in the all-form ledger group
+
+Added an inventory regression that verifies every indexed form ID remains one
+unique output row even when it has no catalog entry, and that the CSV includes
+per-language read, fill, OCR, semantic-field, bbox, written-rule, executable
+rule, and GIFI columns. The test exposed that an uncatalogued `T2SCH100` row
+was assigned to “Other CRA” because the objective matcher did not accept the
+digits after `SCH`. The matcher now recognizes numbered T2 schedules (and
+`T2SHORT`) from their form IDs. `tests/test_progress_report.py` now passes
+(9 tests), including a regression that excludes off-index catalog forms and
+their rules from the index-scoped summary. Inventory totals derive from the
+1,265 ledger rows rather than the union of catalog databases. Regenerated the
+published Markdown and CSV inventory:
+it still has exactly 1,265 unique index IDs and now groups 184 IDs under T2,
+142 catalogued, including uncatalogued T2 schedules and archived T2 entries.
+This corrects objective grouping for indexed uncatalogued schedules; it does
+not add catalog or field support for those forms. `git diff --check` passes.
+A separate repository-wide pytest run remains active at 63%, with one failure
+not yet summarized by pytest.
+
+### 2026-10-31: pass the LLM-free full-slice T2203 standard-print roundtrip
+
+Both language cases of
+`test_t2203_standard_print_pdf_is_catalogued_without_claiming_fillable_support`
+completed in the full module. The test removes OpenAI, Anthropic, and Google
+API credentials, ingests the 106-page standard-print PDFs as non-fillable
+review-required artifacts, promotes only the hash-pinned static candidates,
+then fills and reads back the full mapped slice through the public CLI: 2,292
+English and 2,307 French fields. It validates the fill/read JSON schemas,
+field IDs, typed values, and visible text-readback evidence, and rejects an
+unrelated 106-page PDF despite the matching page count. This proves the
+current scoped T2203 slice works without an LLM; it does not promote the
+paper PDF to form-wide support or implement its written tax logic.
+
+### 2026-10-31: recheck the live T2203 module's reported failures against current code
+
+The still-running T2203 module was started before the latest worksheet and
+assertion fixes, so its reported failures are not by themselves current
+regressions. The original 301-case run completed in 2h56m33s with 229 passed,
+38 skipped, and 34 failures. I reran all 34 failed test IDs against the
+current worktree; all now pass. The first 22 bilingual cases passed in
+14m31s. This includes
+the Prince Edward Island worksheets, political-credit branches, Ontario and
+Manitoba tax tables, Manitoba Schedule 2, and Saskatchewan tax-table
+geometry/readback. The separately rerun French Nova Scotia dividend
+roundtrip also passes. The full run later exposed stale Alberta page-75
+assertions: its extractor emits 17 localized written-only steps, while the
+test expected 23. Updated the direct and stored rule-count checks; bilingual
+ingest/fill/readback now passes (2 cases in 1m46s). A later failure came from
+the Part 3 inventory expecting line 58610 for a cell that the pinned PDFs
+label 58480. Corrected that expected line; both bilingual 55-field
+ingest/fill/readback and visible-geometry cases pass (2 cases in 2m06s). The
+western, central, and territorial row checks had the same stale line-number
+assertions; their current bilingual roundtrips pass, including the corrected
+39-field central table inventory. Western credit-block rows now expect the
+printed BC line 58969 instead of unrelated line 59209; both language cases
+pass (2 cases in 1m36s). Thus every failure from the pre-edit full run is
+resolved and passes in a current-worktree rerun. The complete current-worktree
+module rerun then finished: 263 passed, 38 skipped, and zero failures in
+3h10m30s. The 38 skipped cases are the module's optional checks; all
+collected non-skipped cases passed, including the exhaustive
+bilingual standard-print T2203 fill/readback above.
+
+### 2026-10-31: align priority-catalog inventory assertions with rebuilt data
+
+The schema-migration tests pass (6 cases), but a fresh priority-catalog build
+found its aggregate semantic-field assertion stale: the database consistently
+contains 1,153 rows, with 27 T4 Summary, 33 T4A Summary, and 32 T5 Summary
+fields. The test previously expected 1,150 and did not pin summary counts.
+Updated the aggregate and added per-summary counts; the priority-catalog
+rebuild/replay regression now passes. The English/French T5 summary manifests
+therefore contribute 32 fields each in the reproducible catalog. The catalog
+still verifies bilingual read/fill capabilities and SQLite integrity.
+
+### 2026-10-31: revalidate T3-RCA through generic PDF intake
+
+The current `tests/test_t3rca_generic_intake.py` suite passes all four cases.
+It covers bilingual PDF-only identification and field intake, SQLite-backed
+bounding-box reads and fill/readback, plus the official CRA landing-page and
+PDF source-identity checks. This remains field-scope generic intake evidence;
+it does not imply that the whole T3-RCA PDF has approved semantics.
+
+### 2026-10-31: revalidate tree ingestion and catalog replay
+
+The complete `tests/test_ingest_tree.py` integration suite passes (9 tests in
+186 seconds). It verifies multi-artifact source-tree ingest, duplicate/hash
+handling, dependency order, schema persistence, rollback on invalid input, and
+SQLite integrity. This checks the reusable ingest/replay layer; it does not
+establish full CRA corpus coverage or semantic completeness.
+
+### 2026-10-31: revalidate current T2 and supporting-field regressions
+
+The repository-wide pytest last-failure cache refers to obsolete test names
+from older versions of the T2 schedule and T4 Box 52 tests, so it cannot be
+used as the current failure list. I reran the current regressions for the
+bilingual T2 Schedule 31 field/package roundtrip, Schedule 16 access-drift
+rejection, Schedule 125/141 discovery ingestion, and the T4 Box 52 package
+binding. All five collected cases pass. This verifies those current narrow
+contracts; the repository-wide suite remains unverified.
+
+### 2026-10-31: fix reviewed checkbox groups with ambiguous or indirect XFA paths
+
+The post-fix default run collected 2,160 tests. It was stopped after 4,747
+seconds at 464 passed, 3 skipped, and 1 failure because the process was
+repeatedly waiting on filesystem journal commits. The failure exposed a real
+gap: bilingual review treated repeated template-path equality as proof of an
+XFA dataset binding, even where source evidence marked the dataset ambiguous.
+Review now emits an XFA binding only when every option has one unique dataset
+candidate equal to the exact group path; otherwise it records an
+AcroForm-only mapping. The runtime now reads and fills those AcroForm-only
+`multi_enum` groups through their distinct native checkbox widgets. T1
+Schedule 3 and T2 Schedule 97 roundtrip through the public review/ingest/fill
+path, and the complete pairing module passes (`17 passed` in 380.83 seconds).
+The positive exact-path XFA dataset group remains covered by the bilingual T5
+Summary read/fill roundtrip (`2 passed`). The Schedule 3 regression also
+checks blank-list reads and the native `/V` state of each selected or cleared
+checkbox. The repository-wide suite remains unverified after this fix.
+
+### 2026-10-31: revalidate source-change review gates
+
+`uv run --active pytest -q tests/test_edition_diff.py
+tests/test_mapping_overrides.py` passes both integration tests. The edition
+diff reports source, semantic, rule, capability, and geometry changes as
+review-required without promoting mappings. Identifier overrides remain tied
+to the exact source hash and raw-field fingerprint; the migration command only
+drafts candidates for unchanged evidence and does not apply them. This
+revalidates source-change safety for the exercised synthetic T2 edition pair,
+not every form or CRA revision pattern.
+
+### 2026-10-31: make shared T4 identity and province nodes explicit
+
+The T4 public-CLI roundtrip now names Box 12 (employee SIN) and Box 10
+(province or territory of employment) as shared-data-node cases. It asserts
+that each is one semantic input, then verifies the filled value appears in
+both Slip 1 and its protected Slip 2 native PDF control. The bilingual cases
+pass (`2 passed`), and `specs/t4-slip-ingestion.md` records the same database
+and fill behavior. Slip 2 remains a synchronized display copy, not a second
+independent input. This evidence is scoped to the pinned 2025 T4 artifacts;
+shared-node behavior on other CRA forms still requires form-specific evidence.
+
+### 2026-10-31: verify the bilingual NOA layout profile boundary
+
+`uv run pytest -q tests/test_layout_profile.py` passes both cases. The
+profile ingests and describes 24 bilingual NOA layout fields with nine
+sections, preserves the official English/French locator-image URLs, and keeps
+fill disabled. Each field correctly remains without a PDF bounding box because
+the public CRA material is a partial locator illustration rather than a blank
+notice template. SQLite integrity and foreign-key checks pass, and invalid
+language/fillability profiles are rejected. This records useful NOA layout
+notes without claiming a personalized notice can be filled or geometrically
+mapped from the locator image.
+
+### 2026-10-31: verify the complete harvest-index suite
+
+`uv run pytest -q tests/test_harvest_index.py` passes all 69 tests in 384.32
+seconds. This covers deterministic CRA source discovery, index parsing,
+provenance and deduplication, refresh behavior, and persistence. The result
+verifies the harvest-index layer only; it does not establish that every CRA
+form edition or downloadable PDF has been discovered.
+
+### 2026-10-31: rerun the complete generic runtime suite
+
+`uv run pytest -q tests/test_generic_runtime.py` passes at the current worktree:
+131 passed in 29m24s. This verifies the generic XFA/AcroForm read and fill
+adapters, schema-valid runtime results, value validation, source-hash gates,
+bilingual real-form roundtrips, printed-reference reporting, and shared T4
+SIN/province dataset behavior. Runtime support remains field-scoped; this does
+not prove tax correctness or whole-form support for every CRA PDF.
+
+### 2026-10-31: rerun the complete generic intake suite
+
+`uv run pytest -q tests/test_generic_intake.py` passes at the current worktree:
+84 passed and 2 optional OCR tests skipped in 10m45s. The module covers real
+T1/T2 intake, XFA and AcroForm normalization, localized labels and printed
+references, SQLite persistence, bboxes, static-layout candidates, bilingual
+pairing inputs, and the T4 shared SIN/province alias classification and
+public-CLI protected-mirror rejection. OCR cases remain opt-in and were not
+exercised in this run.
+
+### 2026-10-31: rerun the complete bilingual XFA pairing suite
+
+All 17 tests in `tests/test_bilingual_xfa_pairs.py` pass in 6m32s. Coverage
+includes candidate path normalization, bilingual uniqueness/type conflicts,
+real T4 pairing and draft generation, schema validation, review-gated manifest
+ingestion, and runtime roundtrips for accepted fields. The generated mappings
+remain review-required until explicit source-bound approval; pairing alone
+does not create executable semantics.
+
+### 2026-10-31: rerun the full package-fill integration suite
+
+All 20 tests in `tests/test_package_fill.py` pass (4m25s). The suite exercises
+catalog-backed T1/T2 return fills, T4/T4A/T5 supporting-source transfers,
+explicit Schedule 3 and T2 schedule outputs, source-evidence checks, rejection
+of uncatalogued or unsourced documents, protection against overwriting source
+PDFs, and rollback when installing a later output fails. Package transfers
+remain explicit copies; schedule applicability and tax calculations are not
+inferred or executed.
+
+### 2026-10-31: verify T4 shared values in PDF.js and native mirrors
+
+Expanded the opt-in bilingual T4 appearance regression to fill employer name,
+SIN, and province through their shared XFA dataset paths. PDF.js confirms the
+three logical XFA controls render their values, and an independent pypdf check
+confirms all six native AcroForm mirror fields (Slip 1 and Slip 2) carry the
+same values. The two language cases pass with the available PDF.js 5.4.624 and
+Chromium setup. The test selects the logical XFA control once because PDF.js
+does not expose the native mirror as a second XFA DOM control; the native
+mirror values are checked separately. The behavior and verification boundary
+are documented in `specs/generic-pdf-intake.md`.
+
+### 2026-10-31: verify the bilingual Federal Worksheet pipeline and T5 transfer
+
+The full 5000-D1 CLI field-contract test passes in English and French (2
+cases): all 226 normalized fields are read, 195 writable values per language
+fill and read back, the 31 read-only outputs remain unchanged, and attempts to
+write a read-only output are rejected without installing a PDF. The bilingual
+T5 box 30 → worksheet → T1 package transfer also passes (2 cases), confirming
+that a sourced supporting value can pass through a worksheet into the return
+with exact PDF readback. The package copies caller-provided values and does
+not perform worksheet arithmetic.
+
+### 2026-10-31: revalidate one supporting-slip-to-return package transfer
+
+The package-fill integration test for a selected T4 value copied to T1 passes.
+It reads the source field from the catalogued supporting PDF, checks the
+source-to-target transfer against the stored CRA cross-reference, fills the
+return, and verifies the resulting PDF values and package report. This
+confirms the selected-value package path without summing repeated slips or
+executing tax calculations.
+
+### 2026-10-31: revalidate operator-facing local-PDF intake and roundtrip
+
+The complete local-PDF helper suite passes (14 tests, 6m14s). It verifies the
+inspect workflow and independent fill/readback roundtrips across T1/T2,
+fillable XFA and AcroForm PDFs, a standard-print T1 overlay, official direct
+PDF URLs, CRA landing-page PDF selection, and rejection of non-CRA URLs before
+creating output artifacts. This confirms the operator entry points work
+without model credentials for the exercised forms; it does not establish
+arbitrary-PDF semantic coverage.
+
+### 2026-10-31: rerun complete supported-field slices for T776 and T1032
+
+The current bilingual all-supported-field generic CLI roundtrips pass for
+T776 and T1032 (4 cases, 8m50s). The tests exercise PDF-only identity
+detection, SQLite description, blank reads, full supported-field fills, and
+readback. T776 fills 450 English and 462 French fields; its two ambiguous
+blank bindings and all unsupported controls remain excluded. T1032 roundtrips
+every uniquely bound supported field in both languages and keeps its known
+ambiguous controls unsupported. This verifies field I/O, not tax calculations
+or full-form semantic completeness.
+
+### 2026-10-31: revalidate the 2025 federal 5000-R mapping paths
+
+Reran `tests/test_static_cra_5000r.py` against the pinned English/French 2025
+federal return PDFs. Both tests pass in 285 seconds: the standard-print test
+discovers fields, approves exact source-hash-pinned candidates, then fills and
+reads them back; the accessible-field crosswalk test verifies and roundtrips
+the bilingual mapped lines through the static runtime. The run confirms the
+federal return's separate intake paths remain available alongside the
+provincial 5006-R path; it does not claim complete form coverage or tax-rule
+execution.
+
+### 2026-10-31: verify T4 shared-node protection through the public CLI
+
+Extended the bilingual T4 shared XFA dataset regression with a negative
+public-CLI case. A request that targets Slip 2's protected SIN mirror fails
+with the protected-mirror error and leaves no output PDF; the successful path
+continues to fill the shared SIN and province values once and reads the same
+values back from both slips. The focused CLI test passes. This confirms the
+internal dataset relationship is represented as one writable input plus a
+protected visible mirror at the user-facing boundary.
+
+### 2026-10-31: rerun the bilingual T1/T2 CLI field roundtrips
+
+The complete public-CLI writable-slice tests pass for both languages of
+Ontario's 2025 T1 return (5006-R) and the current T2 return (4 cases total).
+They ingest the pinned PDFs, inspect the catalogued semantic fields, fill the
+supported contract, and read back every requested value. This revalidates the
+core T1/T2 user path against the current worktree after the recent schema,
+runtime, and review-gate changes. It does not establish whole-form tax-rule
+validation or full repository-suite success.
+
+The neighboring T3-RCA generic-intake E2E also passes in English and French
+(2 cases): model-free PDF identity detection, complete candidate accounting,
+bbox-bearing field reads, line-6021 and tax-year fills, and PDF readback. Its
+official CRA source-identity tests pass in both languages (2 cases), including
+localized title, language, landing URL/hash, and PDF URL persistence. This is
+additional generic-pipeline evidence beyond the T1/T2 scope of this plan.
+
+### 2026-10-31: revalidate bilingual T1 regional-return pipelines
+
+Reran the complete `tests/test_t1_variant_auto_pipeline.py` matrix against the
+current worktree. All six end-to-end cases pass: English and French editions
+of the Yukon (5011-R), Northwest Territories (5012-R), and nonresident
+(5013-R) returns. Each case ingests its pinned PDF into a fresh SQLite
+catalog, checks complete semantic field accounting and localized metadata,
+then fills, reads back, and renders the supported mapped fields. The focused
+suite passed in 164 seconds. This strengthens regional T1 evidence but does
+not replace the interrupted repository-wide suite.
+
+The priority-catalog build regression also passes (1 test, 57 seconds). It
+rebuilds the catalog from all 14 pinned English/French PDFs, loads the
+individual NOA layout profile, and verifies catalog counts, bilingual
+read/fill capabilities, and SQLite integrity. This is reproducible catalog
+evidence for the requested priority forms; it does not imply complete semantic
+coverage of each PDF.
+
+### 2026-10-31: diagnose repository-suite failures and restore T2203 review-gated E2E coverage
+
+A repository-wide `uv run pytest -q` was deliberately interrupted after 20,430.57
+seconds at roughly 76% because the run had accumulated failures and the remaining
+tests were still executing expensive 2,300-field print-form roundtrips. Pytest
+reported 888 passed, 648 skipped, and 182 failed before interruption; this is a
+partial-suite result, not a final repository verdict. The failure tracebacks
+identified stale T4 bilingual-pair counts, a stale T2 business-number type
+expectation, a public generic-intake schema missing the already-supported
+`year` type (breaking T183), and a broad T2203 test-fixture regression: the
+static runtime correctly requires curated cell candidates to be reviewed before
+read/fill, but most of the T2203 integration tests had not promoted their
+source-hash-pinned candidates. T2203's full inventory also grew by twelve
+candidates in each language, making three recorded totals stale.
+
+Corrected the T4 pairing/draft/coverage assertions to the current 32 bilingual
+proposals, 64 localized proposals, and 50 runtime-unavailable pairs. Updated the
+T2 identifier expectation and added `year` to the generic `describe-intake`
+value-type schema. T2203 integration tests now explicitly review the exact
+requested candidates before exercising static reads or fills; the test helper
+reuses an existing review and does not change the runtime's approval gate. The
+public T2203 test exercises explicit review before blank read, one-field CLI
+fill, and the full-candidate CLI fill. Updated the pinned bilingual T2203
+inventory expectations to 2,292 English and 2,307 French candidates.
+
+Post-fix evidence: the T183 English/French CLI roundtrips and T2 business-number
+helper pass (3 cases); T4 bilingual pairing, draft generation, and coverage
+report pass; the T2203 page-106 medical/dividend test passes in both languages,
+and the NS page-32 roundtrip passes in both languages (3 cases); the T2203
+standard-print all-candidate review/fill/readback gate passes in English
+(9m35s) and French (10m59s). `git diff --check` is clean. The full repository
+suite has not been rerun after these fixes, and unrelated integration failures
+from the interrupted run remain to be revalidated.
+
+### 2026-10-30: rerun the complete generic PDF intake suite
+
+The full `tests/test_generic_intake.py` module passes at the current worktree
+state: 84 passed and 2 optional skips in 8m15s. This includes actual T1/T2
+PDF intake, bilingual candidate localization, printed identifiers, OCR/static
+layout discovery, geometry, schema checks, and generic candidate persistence.
+Together with the 131 passing generic-runtime tests recorded below, the core
+generic intake/read/fill suites are green; this does not establish correctness
+for all CRA PDFs or full-repository test coverage.
+
+### 2026-10-30: complete the generic runtime suite after T2 identifier audit
+
+Reran the entire `tests/test_generic_runtime.py` module after correcting the
+four T2 identifier-type expectations. All 131 tests pass in 28m43s. This
+includes bilingual generic read/fill coverage and the regression for T4 visible
+Slip 1/Slip 2 SIN and province controls that share XFA dataset paths: the
+writable alias updates both native PDF mirrors, the protected alias cannot be
+written directly, and both controls read back the common value. The shared-alias behavior is also documented in `specs/generic-pdf-intake.md`
+for library users. The generic runtime suite is now verified at the current
+worktree state; full repository validation remains outstanding.
+
+### 2026-10-30: expose rule-pair progress in the public intake coverage report
+
+Generated the public `report-intake` output after the bilingual replay and
+validated it against the coverage-report schema. It reports 865 total v2
+rule pairs across 255 forms in this corpus database, all
+`review_required`/`text_only`, with zero review events. Of those, the indexed
+T1/T2 subset reconciles to 833 pairs across 252 forms; the remaining 32 pairs
+are from separately selected priority documents. The report is available at
+`build/cra-index-intake-v49-bilingual-rules-coverage.json`. This makes the new
+rule evidence discoverable from the public aggregate contract without implying
+that review decisions or tax logic exist.
+
+### 2026-10-30: pair written rule candidates across the indexed T1/T2 corpus
+
+Ran deterministic `exact_reference_signature_v2` pairing for all 457 indexed
+T1/T2 form IDs. Every form had one English and one French PDF; none had a
+missing or ambiguous language edition. The replay suggested 833 pairs across
+252 forms, with 1,250 English and 1,271 French field-match candidates; 518
+pairs have field candidates in both languages. Every persisted pair remains
+`review_required` / `text_only`; the records explicitly assert no semantic
+equivalence. The compact 457-form status/count summary is generated at
+`build/t1-t2-bilingual-pdf-rule-pair-summary.json`. Persisted row counts match
+the summary, and all 833 indexed T1/T2 rows have the required review/logic
+statuses. The focused pairing test file passes (7 tests). This is pairing
+evidence only; it does not translate, approve, or execute tax rules.
+
+### 2026-10-30: verify the expanded full-field T776 I/O inventory
+
+The current bilingual T776 runtime returns 452 blank / 45 unsupported
+candidates in English and 464 blank / 33 unsupported in French, compared with
+the older pinned counts of 436/61 and 448/49. The two ambiguous blank fields
+remain explicitly excluded from the write set. Updated both full-inventory
+assertions to the observed contract and reran the complete all-supported-field
+roundtrip: 450 English and 462 French values fill and read back exactly, while
+unsupported candidates remain unsupported. The 17 non-UI controls remain
+counted separately. This is verified field I/O coverage only; all mappings
+remain review-required and no T776 calculations are executed.
+
+### 2026-10-30: align bilingual T2 identifier expectations with printed labels
+
+The full generic-runtime test file reported four failures among 127 passing
+tests. They were stale expected types: French Schedule 349/350 certificate
+numbers and English/French Schedule 353 business-number cells were asserted as
+plain text even though their printed labels identify them as identifiers. The
+classification is appropriate: identifier values remain strings (and Schedule
+353's documented `NR`/`PE` exception is still allowed). Updated those
+expectations; the six affected bilingual schedule cases now pass. The full
+runtime file has not been rerun after this assertion-only correction.
+
+### 2026-10-30: model repeated T4 SIN and province controls through shared XFA nodes
+
+The T4 PDF has separate visible Slip 1 and Slip 2 controls for SIN (box 12)
+and province of employment (box 10), but each pair binds to one shared XFA
+dataset node. Generic intake already preserved those dataset paths; the runtime
+had conservatively classified these controls as unsupported duplicates. It now
+accepts the shared SIN path when the repeated identifier masks and native widget
+bindings match, and accepts a repeated province choice-list path only when each
+copy has a unique native widget and its XFA saved values exactly match the
+native PDF export values (including the blank placeholder). The runtime writes
+the common XFA dataset value and updates both native PDF mirrors. It retains
+the protected-mirror restriction for the second copy and rejects conflicting
+values supplied through the aliases. No SIN or province business validation is
+inferred.
+
+Regression coverage exercises all four controls against the actual English
+and French T4 PDFs: the database describes the paths and statuses, blank reads
+remain blank, values are filled once through the writable aliases, and both
+copies read back the same SIN and province. The public CLI E2E also validates
+the English fill/read contract and schema without an LLM. Focused coverage
+passes (4 tests), including the existing strict choice-list native mapping
+regression. The full generic-runtime module completed with 127 passes and four
+stale T2 identifier-type assertions; those four assertions were corrected and
+the six affected T2 bilingual cases pass on rerun. The entire runtime file has
+not yet been rerun after those expectation updates.
+
+### 2026-10-30: extract explicit required-completion purpose statements
+
+The v13 gap audit found five more complete first-page statements using
+mandatory completion wording (“you are required to complete this form when…” /
+“vous devez remplir ce formulaire lorsque…”). The PDF heuristic recognizes
+these bilingual forms without treating general submission instructions as
+purpose. Offline replay at v14 updates all 2,534 index entries and records
+2,232 purpose candidates, with 302 still unresolved. The focused bilingual
+RC364 outputs pass the public `describe-intake` schema and carry PDF hash
+provenance. The extraction module passes 41 tests; five focused harvest tests
+pass; the report schema validates, the repeat replay requests zero entries,
+and SQLite `quick_check`/foreign-key checks pass. All extracted purpose text
+remains review-required.
+
+### 2026-10-30: recognize application-form and audience-purpose wording
+
+The v12 purpose-gap audit identified bilingual first-page statements that use
+“application form” rather than “form,” direct audience wording (“This form is
+for employers…”), or an explicit “only if” condition. The extractor now
+recognizes these exact forms, including the French “cette demande” phrasing,
+while excluding prompts such as “Find out if this form is for you” and
+“Découvrez si ce formulaire s'adresse à vous.” Ten new deterministic
+candidates were found among the 307 v12 gaps. Replaying the pinned corpus
+offline at v13 produces 2,227 purpose candidates and 307 still without one;
+all 2,534 rows are current and review-required. English and French CPT124
+results pass the public `describe-intake` schema with PDF URL/hash evidence.
+The extraction suite passes (39), focused harvest regressions pass (5), a
+second replay requests zero entries, and SQLite `quick_check`/foreign-key
+checks pass. This adds candidate coverage without semantic approval.
+
+### 2026-10-30: recover purpose statements embedded after PDF headings
+
+An audit of the 428 v11 entries without purpose candidates found 113 more
+explicit bilingual form-use statements embedded after titles or other page-one
+text. The PDF heuristic now recognizes direct “You may use this form…”,
+“Fill out this form…”, “Remplissez le présent formulaire…”, and related
+localized wording anywhere on the first page; it still requires a complete
+sentence boundary and leaves each candidate review-required. An offline
+replay of the 2,534-entry index updated all entries to landing-evidence v12:
+2,217 purpose candidates and 317 without one. The previous eight XFA-template
+candidates remain, while six others were replaced by clearer first-page
+instruction text. A real CPT16 candidate is available through
+`describe-intake` with PDF URL/hash provenance and validates against the public
+result schema. The extraction tests pass (32), the focused harvest regressions
+pass (5), and the second replay requests zero entries with zero pending work.
+The full-corpus SQLite `quick_check` is `ok` and the foreign-key check reports
+zero violations. This raises candidate coverage; it does not approve purpose
+wording.
+
+### 2026-10-30: refresh all indexed purpose evidence at landing extractor v11
+
+The landing-evidence-only replay originally replaced 25 cached XFA-template
+purpose candidates with null because that fast path only had first-page text.
+The refresh now retains an existing XFA candidate when its pinned PDF hash is
+unchanged and the landing page or page text yields no newer candidate; newer
+HTML, bullet, or first-page instruction evidence still takes precedence. A
+focused three-case regression protects preservation, precedence, and rejection
+of stale non-XFA fallback methods. For recovery, an offline scan of 442
+previously purpose-empty PDFs found 14 XFA candidates; the other 11 prior XFA
+cases now yield explicit first-page instruction text. Those 12 affected forms
+were replayed through the normal hash-pinned offline intake path, then the
+landing-only replay refreshed all 2,534 indexed language entries to v11.
+The catalog now has 2,106 purpose candidates and 428 entries without one; all
+remain review-required. The result validates against the harvest schema, the
+second replay requests zero entries, `quick_check` is `ok`, foreign-key
+violations are zero, and `compileall`/`git diff --check` pass. The focused
+harvest tests pass (5 cases). This fixes evidence loss during fast extractor
+upgrades without claiming semantic purpose review.
+
+### 2026-10-30: preserve PDF purpose provenance and punctuation
+
+First-page purpose instructions extracted from PDF text are now exposed as
+`form_pdf` evidence with the source PDF URL and artifact hash. A bilingual
+synthetic CRA-page/PDF regression validates that provenance through
+`describe-intake` contract v3 and its public result schema. The unbulleted
+instruction heuristic now ends at a sentence period rather than any period;
+this preserves references such as French “partie X.1” in the candidate. The
+purpose remains `review_required` text evidence, not approved metadata or
+executable logic. The extraction suite passes (23 tests), the intake provenance
+regression passes, and `compileall` plus `git diff --check` pass. The two
+focused NOA profile tests pass, including bilingual contract and geometry
+assertions. A fresh priority-catalog rebuild from the pinned bilingual PDFs
+and NOA profile also passes its regression (1 test), confirming the
+14-artifact catalog, bilingual read/fill capability gates, and database
+integrity checks remain reproducible.
+
+### 2026-10-30: report landing-page purpose coverage separately
+
+The full-corpus report showed `purpose_source_count=0` because that counter only
+included supplemental explanatory pages, while most CRA form-purpose candidates
+were already stored on index-discovery rows. `report-intake` contract v2 now
+reports landing-page purpose candidates separately per PDF and across all
+indexed form/language entries, grouped by extraction method. The v49 corpus has
+2,051 purpose candidates among 2,534 indexed entries and 483 without one;
+methods are 1,790 meta descriptions, 74 introductory paragraphs, 162 PDF
+first-page purpose bullets, and 25 XFA template instructions. The aggregate
+report validates against the updated public schema. Focused coverage regressions
+pass (2 passed), including the distinction between absent evidence and a
+hash-linked landing-page candidate. All such statements remain
+`review_required`, and this count does not assert that purpose wording is
+verified. See `cra_forms/intake_coverage.py`, both copies of
+`generic-intake-coverage-report.schema.json`,
+`tests/test_generic_intake.py`, and `specs/generic-pdf-intake.md`.
+
+
+### 2026-10-30: replay and verify the full indexed corpus at extractor v49
+
+Replayed the pinned CRA index offline against hash-verified local artifacts in
+a copy of the v44 catalog. Across 2,534 indexed form/language entries, the
+current catalog reports 2,480 `intake_complete` PDFs and 54 `no_pdf_link`
+terminal outcomes, with zero pending refreshes or deferred offline sources.
+The replay result validates against
+`cra_forms/schemas/harvest-cra-index-result.schema.json`; SQLite
+`quick_check` passes and `foreign_key_check` reports zero violations. A second
+offline pass reports zero requested refreshes, skips all 2,480 completed PDFs
+and all 2,534 terminal entries, and validates against the same schema. Evidence
+reports and the copied database are generated under `build/` and are ignored.
+This verifies versioned extraction/replay coverage, not semantic approval or
+read/fill readiness for every indexed PDF.
+
+
+### 2026-10-30: replay current schedule intake offline
+
+Replayed the pinned CRA index entries for T2 Schedule 5 and T2 Schedule 572
+from hash-verified local artifacts into a copy of the earlier v44 catalog,
+using the current v49 intake extractor and rule classifier. All four
+form/language entries completed with `intake_complete`; no entry was deferred
+or left pending. The copied database passes SQLite `quick_check` with zero
+foreign-key violations. This confirms the new extractor can replay these
+source records reproducibly without network access; it does not promote the
+review-required schedule candidates to approved tax mappings. Evidence is in
+`build/cra-index-intake-v49-schedule5-572.sqlite` (generated, ignored).
+
+
+### 2026-10-30: preserve calculated amounts on T2 Schedule 572
+
+The pinned 2026 Ontario manufacturing investment-credit schedule showed that
+formula outputs could be mislabeled as integers when their accessible text
+also mentioned a “number of days.” XFA typing now recognizes a printed-line
+formula that multiplies a referenced line by a day-count ratio and percentage
+as a decimal monetary amount before applying the plain-count rule. English and
+French direct heuristic cases cover both initial decimal and integer widget
+types. The bilingual no-LLM end-to-end regression accounts for all 158 English
+and 157 French candidates, confirms six explicit unsupported controls in each,
+and fills/reads back every supported candidate: 151 English and 150 French.
+All 158/157 candidates have a localized description and native/display
+bounding boxes; 152 English and 151 French have inferred value types, while
+the six untyped controls are the non-input button/note controls listed below.
+Twenty-seven fields per language also retain explicit format instructions
+(business-number or date masks).
+Twenty associated-corporation business-number and expenditure-limit cells use
+native PDF values when their XFA field path exactly canonicalizes to one unique
+native PDF widget path. Two more repeated day-count operands are resolved only
+when the complete occurrence group has matching path/widget inventories and
+each indexed native field agrees with its XFA occurrence. Their integer values
+read back; the regression also checks visible pixel changes in both day-count
+boxes, the explicit zero amount box, and all 20 associated-corporation boxes.
+These writes cover company identity, year-end, 14 dropdowns, native radio
+options, repeated fields, and
+calculated line 125/130 amounts. The same source-bound description retains 10
+English and 11 French written-rule candidates, including eligibility, filing,
+allocation, and Schedule 5 transfer instructions. Their source text, page
+spans, and bounding boxes are exposed; every rule stays
+`review_required`/`text_only`, and no calculation or eligibility logic runs.
+Transfer parsing also links line 106 to the external Schedule 5 line 474 and
+line 330 to this schedule's line 440. The Schedule 5 endpoint stays unresolved
+until that edition is present in a package; same-schedule field candidates are
+identified without claiming that the transfer was executed.
+The bilingual written-rule pairer now matches the line-106-to-line-474
+instruction across English and French by its exact printed-reference signature.
+This was previously blocked because the French schedule-title noun “Calcul”
+was misclassified as an executable calculation instruction. Classification now
+looks for calculation verbs only; the paired rule remains review-required,
+text-only, and explicitly does not assert semantic equivalence or execute the
+transfer.
+Generic intake descriptions now also inspect other ingested documents when a
+rule names a T1/T2 schedule. They report an exact printed-line candidate in
+that target document, with target hash, language-specific description, and an
+explicit target-presence status. The relationship itself remains unresolved
+and review-required; these links do not transfer values or establish semantic
+equivalence. The bilingual Schedule 572 E2E verifies both states: Schedule 5
+absent, then present with one line-474 candidate in each language. Its complete
+intake result validates against the public schema. Source-family identification
+also covers T1 return identifiers in the `50xx-R` range; four unit cases cover
+T1/T2 identifiers and reject unrelated RC forms. The complete generic-intake
+suite passes 83 tests with two optional OCR skips after the cross-document
+candidate fields were added; the 4-case source-family test and 2-case Schedule
+572 E2E pass after extending T1 form-ID recognition.
+Because this expands the required JSON response shape, `describe-intake` and
+its public result schema now report contract version 2. After that version
+bump, the focused schema-validated real-XFA intake and bilingual Schedule 572
+E2E pass again.
+Found cross-document matches are also materialized in
+`intake_pdf_rule_cross_document_field_matches`, with foreign keys to the source
+rule and target field candidate. The Schedule 572 test reads the persisted row
+after closing and reopening SQLite, checks its unresolved/review-required
+state, and confirms foreign-key integrity. Reingesting the target removes rows
+that reference its old candidate snapshot; describing the source rebuilds the
+match. The post-materialization full generic-intake run passes all 83 cases
+with two optional OCR skips, and the source reingest rollback regression passes.
+An isolated bilingual synthetic regression now distinguishes “Tax Calculation”
+and “Calcul supplémentaire” in form titles from the imperative verbs
+“Calculate” / “Calculez”: title-bearing transfer directions remain
+`form_instruction`, while those verbs remain `calculation_instruction`. Both
+outputs stay review-required and text-only. The direct classifier test passes
+independently of the Schedule 572 end-to-end pair test.
+The English edition has one additional native
+text candidate; the duplicate XFA choice alias for the native Yes/No group is
+left out to avoid conflicting writes. The line 125 end-to-end value is
+explicitly zero, and its populated read reports `present` while the original
+blank read reports `blank`; rendered page pixels also change inside its
+bounding box. This same exact-path fallback makes 16
+associated investment amount cells readable on T2 Schedule 444; its bilingual
+candidate-accounting regression passes. The six remaining unsupported controls
+were inspected in both languages: one `Clear Data` button and five `Note1` to
+`Note5` layout controls, all untyped/no-bind controls rather than tax inputs.
+Extractor version 49 invalidates stale cached typing and rule classification. The bilingual Schedule
+572 roundtrip, focused type cases, Schedule 322 and 444 cases, and older
+Schedule 28/309/310 adjacent regressions pass (12 end-to-end cases in these
+three groups). `compileall` and `git diff --check` also pass. This does not
+calculate or validate the tax credit. See `cra_forms/generic_intake.py`,
+`cra_forms/generic_runtime.py`, `tests/test_generic_intake.py`, and
+`tests/test_generic_runtime.py`.
+The complete `tests/test_generic_intake.py` file was then run after the
+extractor bump: 77 passed and two optional tests skipped; one legacy assertion
+hard-coded v11 despite correct extracted rule text and geometry. That assertion
+now follows `PDF_RULE_EXTRACTOR_VERSION`, and the Schedule 97 regression passes
+on its rerun. A complete rerun after the correction passes: 79 passed and two
+optional OCR tests skipped, including full-schema validation after adding the
+cross-document target candidate fields. The package mechanics suites also pass together:
+`tests/test_package_fill.py` and `tests/test_document_dependencies.py` report
+30 passed, covering dependency reports and multi-document fill behavior. This
+does not establish semantic or tax-rule validation.
+
+The PDF.js batch checker now accepts a zero-based widget occurrence when XFA
+native names differ only by indexed instances. The opt-in bilingual renderer
+test now fills and reads back the entire supported candidate slice, then
+checks every unique writable control in PDF.js: 150 English and 149 French
+visible controls, including both repeated day-count boxes, all 14 dropdowns,
+the native Yes/No group, and the explicit zero line-125 amount. Both language
+cases pass with the available user-space Chromium libraries. This adds
+independent appearance evidence for the full supported slice without changing
+the generic fill contract. See
+`tools/pdfjs-xfa-renderer/render_batch_check.mjs`, its README, and
+`tests/test_pdfjs_render.py`.
+
+### 2026-10-30: recover purpose and roundtrip T2 Schedule 310
+
+Added a bilingual no-LLM regression for the pinned Newfoundland and Labrador
+Manufacturing and Processing Investment Tax Credit schedule. The CRA landing
+metadata has no purpose paragraph and the source manifests correctly leave
+purpose unresolved, but the first-page PDF usage bullet supplies an exact,
+localized purpose candidate with `pdf-first-page-purpose-bullet-v1` evidence.
+Both editions account for all 100 XFA candidates; the test roundtrips company
+identity, tax year-end, the first and last eligible-property rows, total
+capital cost, and the final credit amount with bbox evidence. Both language
+cases pass. The candidate labels and calculations remain review-required, and
+no credit amount or eligibility rule is evaluated. See
+`tests/test_generic_runtime.py`.
+
+### 2026-10-30: roundtrip a current provincial T2 rate-proration schedule
+
+Added a bilingual no-LLM regression for the pinned 2025 T2 Schedule 322
+Prince Edward Island corporation-tax calculation. PDF-only harvest identifies
+both editions; the test accounts for all 91 XFA candidates, checks the eight
+day-count controls as integers, validates bboxes and partial read status, then
+fills and reads back the corporation name, business number, tax year-end,
+amounts, and an exposed day-count value. The English and French cases pass.
+The French PDF has several day-count controls that are discovered with
+geometry but remain unsupported by the generic runtime; the test keeps them
+visible in the full candidate inventory and selects a dataset-backed instance
+for the roundtrip. No tax calculation is executed, and the schedule remains
+review-required. See `tests/test_generic_runtime.py`.
+
+### 2026-10-30: preserve certificate-number semantics on T2 Schedule 309
+
+Extended the French certificate-number label matcher to recognize both
+“numéro du certificat” and “numéro de certificat”. The pinned bilingual 2017
+T2 Schedule 309 PDFs exposed the gap: all 20 English certificate rows were
+identifier-typed, but the 20 French rows had fallen back to text. Extractor
+version 46 invalidates cached results from the prior inference. A bilingual
+no-LLM end-to-end test now accounts for all 46 candidates per PDF, checks the
+certificate identifiers at rows 1 and 20, and roundtrips corporation
+identity, business number, tax year-end, both certificate IDs, and their
+amounts through blank read, fill, and readback with bounding-box evidence.
+The targeted type and Schedule 309 tests pass (3 cases). This adds a scoped
+historical schedule slice; whole-form approval and tax-credit calculation are
+not claimed.
+
+### 2026-10-30: normalize business-number identifiers on T2 Schedule 28
+
+Added bilingual generic XFA type inference for business-number labels, using
+the explicit label even when the French repeated-row controls omit the printed
+digit pattern. When the label includes the nine-digit/two-letter/four-digit
+format or matching XFA picture, the evidence method records both format and
+label; otherwise it records label-only evidence. Bumped the intake extractor
+version to 45 so cached v44 results are refreshed. The pinned 2018 T2 Schedule
+28 PDFs now have a bilingual no-LLM end-to-end regression: all 38 candidates
+are returned in unfiltered reads, all 15 repeated business-number cells are
+identifier-typed, and selected first/last rows, corporation identity, and
+tax-year-end values fill and read back, preserving leading zeroes and the
+unregistered `NR` value. The two Schedule 28 cases, the bilingual mapping-pair
+suite, and extractor-cache invalidation pass (21 focused tests total). This is
+one additional historical edition with scoped field evidence, not a current
+edition or whole-form approval.
+
+### 2026-10-30: record partial repository-suite verification
+
+Started `uv run --active pytest -q` after the recent intake/runtime changes.
+Pytest completed 159 tests with no reported failures in 18 minutes 59 seconds,
+then was manually interrupted at approximately 6% because the full repository
+run was progressing too slowly for this verification turn. This is partial
+evidence only, not a passing full-suite result. The focused affected suites
+remain green: 40 static-layout tests, four T3-RCA end-to-end tests, and three
+Schedule 380/type-inference tests.
+
+### 2026-10-30: keep unresolved static reads valid against the public schema
+
+The OCR-discovered raster-cell E2E now reads the unchanged scanned template
+without enabling OCR. Since its printed label is image-only, the reader
+correctly reports that cell as `unresolved`; previously that branch omitted
+the required `method` field and produced a result that failed the public read
+schema. Static-text unresolved results now retain their occurrence and
+`static_pdf_text` method alongside the field geometry. The regression validates
+the result schema, unresolved status, and bbox, then verifies that the reviewed
+mapping can fill the exact cell and that the written value is visible. It does
+not claim a non-OCR read of a scanned output; completed scans require the OCR
+read path and its page-alignment checks.
+
+### 2026-10-30: account for every T3-RCA candidate in unfiltered reads
+
+Extended the bilingual T3-RCA PDF-only end-to-end regression to call
+`read-intake` without field selectors and validate its result against the
+public runtime schema. Each language returns all 254 discovered candidates
+exactly once, with blanks, present defaults, and unsupported controls
+distinguished: English has 199 blank, 15 present, and 40 unsupported fields;
+French has 199 blank, 14 present, and 41 unsupported fields. Every unsupported
+control has an issue entry, so partial reads disclose their gaps rather than
+silently omitting candidates. The existing line 6021 and tax-year fill/readback
+cases still pass. All four T3-RCA end-to-end tests pass. This establishes
+complete candidate accounting for these two pinned PDFs, not reviewed
+semantics or whole-form readiness.
+
+### 2026-10-30: roundtrip every percentage-derived amount on T2 Schedule 380
+
+Expanded the bilingual manifest-free Schedule 380 example from two to all five
+amount fields whose source descriptions say a prior line is multiplied by a
+percentage. The test checks each English/French label, requires decimal value
+types, and fills and reads back each field through the public CLI. Both
+language cases pass. This guards against treating the printed rate in a
+calculation instruction as the field's own value type; the example values are
+synthetic and the pipeline does not evaluate those calculations.
+
+### 2026-10-30: replay the official CRA index at extractor version 44
+
+Replayed the full pinned CRA forms index offline into
+`build/cra-index-intake-v44.sqlite` with four workers. All 2,534 English/French
+form-index entries reached a current terminal outcome: 2,480 PDF-backed
+documents completed intake and 54 entries had no linked PDF; there were no
+pending refreshes or deferred unpinned sources. The JSON result is
+`build/cra-index-intake-v44-replay-2026-10-30.json` and passed the published
+result schema. The database passed SQLite `quick_check` and foreign-key
+validation, with all documents and discovery rows stamped extractor version
+44. A corpus audit of bilingual T2 Schedule 380 confirms all 16 amount lines
+whose descriptions mention multiplication by a percentage remain `decimal`,
+including lines 206 and 216; explicit percentage-rate fields remain separately
+typed. This verifies offline replay and a concrete heuristic correction over
+the full indexed source set. It does not mean the 2,480 documents have reviewed
+semantics or complete read/fill mappings.
+
+### 2026-10-30: keep percentage formulas typed as monetary amounts
+
+The broader generic regression run (generic intake, runtime, and automatic
+ingest) exposed a false percentage inference on T2 Schedule 380 lines 206 and
+216: their labels say a prior line is multiplied by `15%` or `7.5%`, but the
+fields hold calculated dollar amounts. XFA typing now recognizes a printed
+line-number formula with a multiplication instruction as a calculated line
+amount, while preserving explicit percentage labels and rate-column headers.
+English/French direct heuristic cases, the real bilingual Schedule 380
+roundtrip, and bilingual T2 Schedule 8 rate typing pass (5 focused cases).
+Rerunning the full generic intake/runtime/automatic-ingest suite after the fix
+passed: 202 passed and 2 optional OCR tests skipped in 1,990 seconds. The
+initial broad run had 200 passes, 2 skips, and the two Schedule 380 typing
+failures resolved here. See
+`cra_forms/generic_intake.py`, `tests/test_generic_intake.py`, and
+`tests/test_generic_runtime.py`.
+
+### 2026-10-30: verify priority-form output appearance in PDF.js
+
+Enabled the independent PDF.js renderer gate for the bilingual full writable
+candidate roundtrips of T776, T1032, T4 Summary, T4A Summary, and T5 Summary.
+All 10 language/form cases passed in 666 seconds, checking every expected
+candidate against a blank baseline and confirming the written values are
+visible in the output. The run used the pinned templates and the product's
+generic fill path. This adds appearance evidence to the 17-case priority
+catalog/read/fill/readback revalidation below; it does not promote heuristic
+semantic candidates, validate tax calculations, or imply Adobe Reader parity.
+See `tests/test_t1_supporting_intake.py` and `specs/story-rendered-appearance.md`.
+
+### 2026-10-30: revalidate the priority delivery slice
+
+Rebuilt the priority-input catalog from the pinned PDFs, then reran the
+bilingual full writable-candidate CLI roundtrips for T776, T1032, T4 Summary,
+T4A Summary, and T5 Summary. All 17 targeted cases passed in 691 seconds.
+This rechecks catalog integrity, blank reads, PDF writes, exact value
+readback, and explicit unsupported-field reporting in the current worktree.
+The forms' semantic mappings remain review-required where they are generic
+candidates, and this run did not enable the optional PDF.js appearance gate.
+It verifies the priority slice; it does not establish arbitrary CRA-form
+coverage, whole-form approval, or tax-rule validation.
+
+### 2026-10-30: carry reviewed T2 Schedule 8 rates through catalog fill
+
+Extended the T2 Schedule 8 bilingual table-wrapper case past review-only
+pairing: a test reviewer explicitly approves all eight localized CCA-rate
+fields, the resulting manifests ingest into fresh catalogs, and all eight
+percentages fill and read back in both CRA PDFs with their localized
+descriptions and widget bounding boxes. AcroForm-only reviewed bindings now
+retain the exact native PDF field name so a path that collides with another
+catalog candidate remains unambiguous; XFA-dataset mappings do not emit that
+AcroForm-only property. Ingest rejects a native field whose instance-stripped
+path does not match the mapping's explicit PDF path (or its XFA path when no
+PDF remapping is declared); a tampered row-to-widget assignment cannot create
+the reviewed semantic mapping. This accepts T776's legitimate distinct XFA
+and PDF paths. Catalog ingestion can retain a separate original XFA
+accessible-label column while exposing the richer table description. Review
+still pins the PDF hash, XFA path, control/type/format, and exact native widget;
+label wording may differ between generic intake and catalog enrichment because
+the two extractors draw from different PDF structures. The T2SCH8 and T2SCH11
+review-to-fill tests pass, as do the two affected XFA-dataset review regressions
+and the additive schema-migration test. The priority-catalog, bilingual NOA
+profile, and model-free T1-return regressions passed (5 tests); the priority
+catalog also passes after the exact-path guard was added. This is
+reviewed semantic I/O for the rate cells, not a CCA calculation or
+whole-schedule approval.
+
+### 2026-10-30: keep source PDF labels separate from localized mapping descriptions
+
+Generic bilingual XFA mapping drafts now retain both the PDF's native
+accessible label and the localized description inferred from the positioned
+form text. Review validates the proposed localized description and extraction
+method against the matching SQLite intake-localization row; approved manifests
+keep the original native label for source-binding checks and the reviewed
+description for semantic use. Repeated checkbox-group drafts carry the same
+source-label evidence. This fixes a real gap where improved table-header
+descriptions made later manifest-free approval fail source validation. The
+T2SCH11 AcroForm-only review-to-ingest-to-fill-to-readback test verifies both
+labels stay distinct, while T2 Schedule 8 checks the localized table-column
+description path. The complete bilingual XFA pairing suite passes (17 tests),
+and compile/whitespace checks pass. Candidate equivalence and descriptions
+remain review-required until a human approves them.
+
+### 2026-10-30: pair T2 Schedule 8 rows across bilingual table wrappers
+
+The generic bilingual XFA pairer left T2 Schedule 8's CCA-rate cells unmatched:
+English and French use different parent table components even though each
+numbered table, row, cell, type, and uniquely bound field agrees. Added a
+review-only fallback keyed to a unique normalized numbered-table/row/cell
+suffix. It only replaces unmatched path suggestions when exactly one usable
+candidate exists per language, and it never creates semantic mappings or
+asserts equivalence. The eight percentage cells now pair across languages and
+remain explicitly review-required. The focused regression and complete
+bilingual XFA pairing file pass (17 tests).
+
+### 2026-10-30: recover a T2 Schedule 8 rate-column description bilingually
+
+The T2 Schedule 8 rate cells were already typed as percentages from XFA
+metadata, but the generic description attached the nearby “Note 13” marker
+instead of the printed “CCA rate %” / “Taux de la DPA %” column heading. The
+generic XFA table-header locator now tolerates the bilingual editions'
+different vertical offset to the first writable row, and it filters standalone
+note-number clusters when a descriptive heading is present. New real-PDF
+regressions verify all eight rate cells in both languages carry the correct
+localized column description and percentage type. All eight cells in each
+edition now run together through blank read, distinct percentage fills, and
+value readback, retaining their table-header descriptions and page bounding
+boxes throughout. The bilingual real-PDF roundtrips and existing synthetic
+header-alignment tests pass (5 focused tests).
+
+### 2026-10-30: extend full generic roundtrips to employer summaries
+
+Reran the no-manifest full writable-candidate workflows for T4 Summary,
+T4A Summary, and T5 Summary in English and French. All six cases passed from
+PDF-only intake through candidate description, blank read, fill, and value
+readback. The generic XFA type changes did not alter supported field counts or
+break summary PDF writes; unresolved fields remain visible instead of being
+silently promoted.
+
+### 2026-10-30: recheck the T1032 complete writable candidate slice
+
+After changing generic XFA type inference, reran T1032 through PDF-only
+identification, full candidate description, blank-value read, fill of all
+uniquely bound supported controls, and readback in English and French. Both
+cases pass (2 tests); the existing unsupported controls remain explicit and
+review-required fields do not get promoted. The real labels contain no
+percentage-marked controls, so the new percentage rule leaves this form's
+existing types intact.
+
+### 2026-10-30: type XFA percentage fields from localized labels and headers
+
+An audit of manifest-free T776 intake found partnership ownership and CCA-rate
+controls reported as decimals even though their localized labels clearly say
+percentage / pourcentage / taux. Some CCA labels are recovered from positioned
+table headers, and the generic type resolver previously allowed table headers
+to refine only identifiers. The XFA heuristic now promotes explicit percentage
+labels to `percentage` while preserving amount fields whose instruction merely
+mentions a percentage; header-derived percentage types are also retained. New
+bilingual real-PDF intake assertions cover partnership ownership, CCA rates,
+and the immediate-expensing amount, alongside direct heuristic cases. The
+full-field T776 generic intake/fill/readback regression passed in both
+languages (2 cases, 7m29s), as did the focused percentage/year cases and T3-RCA
+year roundtrip. All fields remain review-required; this improves value typing
+without approving mappings or evaluating tax calculations.
+
+### 2026-10-30: infer and roundtrip four-digit tax-year fields in generic XFA
+
+Real bilingual T3-RCA intake showed that its tax-year control was described as
+“Date. 4 digits” / “Date. Année 4 chiffres” but typed as generic text. The
+XFA candidate typer now recognizes an explicit tax-year label plus a
+four-digit cue as `year`, while keeping year-month-day controls typed as
+`date`. Generic XFA fill now accepts the already-supported `year` type and
+uses the shared four-digit validation. The bilingual PDF-only E2E locates the
+localized tax-year field, reads it blank, fills `2025`, and reads it back; the
+line 6021 decimal roundtrip remains covered. Six focused heuristic and
+end-to-end cases pass, including the existing compact-date regression. The
+mapping remains a review-required candidate; this is a type improvement, not
+semantic approval or a tax rule.
+
+### 2026-10-30: preserve official provenance for local-PDF intake
+
+The model-free `intake-pdf --pdf` path accepted CRA form identity and landing
+page metadata, but only wrote an `intake_document_sources` record when it had
+downloaded the PDF itself. Local files therefore retained partial document
+identity but lost the source PDF URL and landing-page hash in the source
+ledger. Added `--source-url` for a locally supplied PDF and persisted it through
+the same source ledger; it is rejected when used alongside remote `--url`.
+The bilingual T3-RCA regression now reads its pinned source metadata, ingests
+the local official PDFs, and verifies the English/French title, source URL,
+landing URL/hash, language, and CRA form ID in SQLite. The existing PDF-only
+test remains separate and still proves automatic form/language detection and
+line 6021 read/fill/readback without source metadata. All four bilingual
+T3-RCA end-to-end cases pass, along with compile and whitespace checks. This
+improves provenance for local samples; T3-RCA fields remain review-required,
+and T3-RCA is still outside the T1/T2 normalized-manifest family model.
+
+### 2026-10-30: audit the requested Tier 1 delivery scope
+
+Rebuilt `build/t1-priority-inputs.sqlite` from pinned source PDFs. The catalog
+contains bilingual T776-2025 (462 semantic fields per language), T1032-2025
+(59), T4SUM-2026 (27), T4ASUM-2025 (33), T5SUM-2026 (29), 5000-R-2025 for
+selected provinces/territories (268), and Ontario 5006-R-2025 (272), plus the
+individual NOA layout profile (24 bilingual fields, no fabricated PDF boxes).
+All seven PDF editions report scoped read/fill capability in both languages;
+the catalog build, SQLite integrity, and foreign-key check pass. The 2025 T1
+edition in this archive is not a nationwide stand-alone artifact: CRA provides
+2025 province/territory packages, and this catalog includes the selected-area
+5000-R plus Ontario 5006-R. Current CRA summary editions are mixed by form
+(T4SUM/T5SUM 2026, T4ASUM 2025); the edition is explicit in each record.
+The priority-catalog regression passes (1 test), as does the 109-test focused
+generic-intake/static-layout run (2 optional skips). This confirms the listed
+scoped delivery, not the wider CRA library or full-form tax validation.
+
+### 2026-10-30: exercise bilingual T3-RCA intake with source text and geometry
+
+Added source-pinned metadata for the 2025 English and French T3-RCA forms. The
+public `intake-cra-page` command selected each official fillable PDF, extracted
+its embedded text, XFA structure, native widgets, and page geometry, and stored
+the result in `build/t3rca-intake.sqlite`. Each edition has five pages, 248
+widgets with bounding boxes, 254 XFA candidates, and over 750 positioned text
+spans; the vector/raster layout detector also found 180 English and 181 French
+review-only cells. OCR correctly was not invoked because the PDF already has
+machine-readable page text. PDF metadata omits the identifier, but each
+document's repeated footer says `T3-RCA`. The identifier heuristic previously
+truncated this to `T3`; it now preserves compound form IDs, and PDF-only intake
+identifies both languages as `T3-RCA`. The official landing-page identity is
+also retained separately and intake stays review-required. This demonstrates the useful
+division: use exact widget and text geometry first, and OCR for image-only
+pages. A new bilingual CLI regression carries line 6021 (employer
+contributions) from PDF-only intake through a blank read, decimal fill, and
+populated readback with the same widget bbox; the source PDFs remain unchanged.
+The selected field and all other extracted mappings remain review-required,
+and the whole-form read still returns `partial`: 242 of 254 candidates have
+bbox evidence, while duplicate or unsupported XFA bindings remain unresolved.
+Tax validation is not implemented.
+
+### 2026-10-30: OCR and geometry status; broad-suite regression check
+
+OCR and page bounding boxes are now usable for static-layout discovery and
+review evidence. The bilingual raster T1 OCR integration gate passes, and the
+T1CSB scans yield OCR spans and candidate cells with label-box associations.
+A deterministic one-document E2E now carries an OCR-labeled raster cell
+through SQLite intake, bbox discovery, reviewed mapping, fill, and native-value
+readback. Filling the exact hash-pinned template verifies the inserted value
+from its mapped rectangle when the label is available only through raster OCR;
+reading a separate completed scan still uses `read-static --ocr`.
+The T4/T4A Summary internal payment controls were classified using their
+localized page labels and widget geometry. The NOA locator images are useful
+for locating the access-code callout, but are not notice templates and cannot
+provide reliable field geometry; the NOA profile therefore keeps its bboxes
+unavailable. The 3h08m repository run reported 776 passes, 608 skips, and 15
+failures. Added `review-static-candidates` for curated
+static extractors whose exact cells are too small or irregular for generic
+vector discovery. Approval requires the catalogued PDF hash, exact field IDs,
+reviewer, and rationale; SQLite retains a review event and evidence, and the
+runtime only writes promoted fields. A synthetic CLI test proves an unreviewed
+candidate is blocked and the reviewed field fills and reads back. T2203
+roundtrips now invoke this approval step explicitly; all eight bilingual
+dividend and worksheet cases pass, and four NBS2MJ/NBS11MJ geometry tests pass
+after updating stale expected extractor counts (17 rules and 39 central rows).
+All 15 reported failures now have focused passing evidence, but the full suite
+has not been repeated. The T776/T1032 catalog assertion was stale by two
+localized fields and is corrected. The English standard-print T1
+regression now distinguishes the tax-preparer name box from the adjacent
+telephone box; its geometry/readback E2E passes. The 5000-R bilingual
+crosswalk roundtrip records 114 English and 95 French uniquely reviewable IDs
+(95 shared); repeated line-ID ambiguities and type conflicts remain visible
+and excluded until review. The full 5000-R map/fill/readback regression passes.
+The complete static-discovery test file passes (40 tests), including checks
+that mixed valid/unknown review requests fail atomically and that an OCR-labeled
+raster cell maps, fills, and reads back. The priority catalog
+was rebuilt after the review table migration: seven forms, 1,150 semantic
+fields, SQLite integrity `ok`, and no foreign-key violations. Focused
+catalog/profile/geometry checks and the previously failing generic T1 and
+5000-R end-to-end cases pass.
+
+### 2026-10-30: add T5 Summary certification position to semantic I/O
+
+Mapped the bilingual T5 Summary “Position or office” certification field as a
+text field using its exact native PDF widget (widget 32). The XFA template
+control has no dataset binding, so the mapping is explicitly AcroForm-only and
+does not invent a dataset path. Generic normalization and read/fill runtime now
+accept an exact AcroForm binding when XFA reports `unmapped`; the control stays
+review-required and source-bound. Both language roundtrips pass. The fresh
+priority-catalog build now has 1,150 semantic fields across seven forms and 14
+artifacts; SQLite integrity is `ok` with no foreign-key violations. The
+priority-catalog rebuild regression passes.
+
+### 2026-10-29: classify employer-summary payment controls from page geometry
+
+The T4 and T4A Summary `AmountEnclosed` controls sit inside the CRA-only
+regions labelled “Internal use only” and “Agency use only” in the pinned PDFs.
+Bounding-box checks in both languages establish that each printed label is
+immediately above and horizontally aligned with its widget. Catalog accounting
+now classifies these exact paths as
+`cra_internal_use_not_taxpayer_input`, preserving the source controls without
+presenting them as taxpayer fields or leaving them as unreviewed semantic gaps.
+Four bilingual geometry/classification regressions and six employer-summary
+catalog/fill/readback cases pass.
+
+### 2026-10-29: rerun real bilingual OCR and confirm positioned evidence
+
+Recreated an unprivileged Tesseract runtime under `/tmp` with English and
+French trained data, then ran the opt-in real CRA T1 raster-PDF integration
+gate. Both language cases passed (2 tests): OCR recognized the localized
+return title, persisted text spans with page-point bounding boxes, and passed
+the intake schema and SQLite integrity/foreign-key checks. Existing bilingual
+T1CSB scan catalogs contain 681 English and 787 French OCR spans. Static
+discovery detects 118 English and 103 French answer cells, with OCR label-box
+evidence attached to 43 and 52 cells respectively. These candidates remain
+review-required and unwritable; this verifies structural discovery, not
+semantic field mapping. Tesseract is still an optional host dependency and
+was not installed system-wide.
+
+Ran the same OCR/bbox workflow against CRA's bilingual NOA locator JPGs. Each
+image is 1062x608 pixels and is a photographed, tilted notice fragment with a
+magnified access-code callout, not a blank notice PDF. Tesseract reliably boxed
+the duplicate `ABCD1234` callout (English `[676,422,882,454]`, French
+`[679,387,884,419]` in image pixels), but recognized the smaller tilted notice
+labels poorly. These image coordinates cannot stand in for notice-field PDF
+geometry, so the NOA profile correctly remains locator-only pending an actual
+notice sample or a stronger official layout source.
+
+### 2026-10-29: roundtrip T776 from PDF bytes without CRA page metadata
+
+Strengthened the bilingual generic T776 end-to-end gate by removing the form
+ID, title, landing-page URL/hash, and language from intake. The CLI identifies
+the English and French PDFs as T776 in the correct language, describes all 497
+XFA candidates, fills every uniquely bound supported candidate, and reads the
+values back from the output; both language cases pass (12 minutes). Each
+candidate remains review-required, and unsupported controls stay explicit.
+Separate PDF-only intake regressions cover T776 and 5000-R in both languages;
+all seven identity/intake checks pass. This proves PDF-only identification and
+the generic T776 I/O slice, not semantic review or whole-form completeness.
+
+### 2026-10-29: roundtrip T1032 from PDF bytes without CRA page metadata
+
+Removed the form ID, title, landing-page URL/hash, and language from the
+bilingual generic T1032 end-to-end intake. Both PDFs are identified as T1032
+with the correct language, all 70 candidates are described, every uniquely
+bound supported value is filled and read back, and unsupported controls stay
+explicit. Both language cases pass. The mappings remain review-required and
+the roundtrip does not execute pension-splitting calculations.
+
+### 2026-10-29: keep employer-summary identity and language tied to CRA sources
+
+An exploratory PDF-only extension of the three employer-summary roundtrips
+showed that their files identify themselves as the parent slips T4, T4A, and
+T5, while the CRA index identifies the summary forms as T4SUM, T4ASUM, and
+T5SUM. PDF-only language detection was also ambiguous or incorrect for some
+editions. The generic intake keeps these as review-required candidates; the
+supported summary workflow supplies canonical IDs and language from the
+official CRA landing-page evidence. Do not infer those package IDs from the
+PDF title alone.
+
+### 2026-10-29: normalize both T1032 line-30 native instances
+
+The bilingual T1032 PDFs expose a second line-30 amount box. In French, both
+boxes share one XFA template path but have distinct native PDF fields, which
+the mapping model previously could not represent. XFA review now accepts
+additional numbered instances only when each selects a distinct exact PDF
+field and supplies its occurrence and localized description; ingestion keeps
+the shared XFA evidence while binding each semantic occurrence to its own
+widget. Both language manifests now map line 30 occurrence 1 (“Instance 2” /
+“Cas 2”). The scoped T1032 catalog grows to 59 fields per language, with zero
+unclassified PDF fields or widgets and 11 unresolved XFA paths per language.
+The bilingual CLI tests read each blank instance with its box, fill separate
+values, and read both back. Nine focused mapping, scoped-I/O, source-catalog,
+generic read/fill, and priority-catalog test cases pass. Rebuilding `build/t1-priority-inputs.sqlite`
+produces 1,149 semantic fields; SQLite integrity is `ok` and the foreign-key
+check reports no violations. Tax calculations remain outside runtime scope.
+
+### 2026-10-29: reverify bilingual employer-summary roundtrips
+
+Reran the complete generic candidate roundtrip regressions for the pinned T4,
+T4A, and T5 Summary PDFs. All six English/French cases pass (two languages for
+each summary); each case reads the form fields, fills the supported candidate
+slice, and checks readback. These tests establish the current PDF I/O behavior
+for the summaries, not full semantic review or tax validation. `git diff
+--check` and Python bytecode compilation for the changed runtime and test
+modules also pass.
+
+### 2026-10-29: roundtrip the T1032 repeated proration operands
+
+Completed the line-17 occurrence 2 mapping used by the married-month
+proration, alongside the previously mapped line-17 occurrence 1 and line-22
+occurrence 1 operands used by the line-36 division. The English and French
+manifests pin all three boxes to their exact native PDF widgets with localized
+labels and decimal types. T1032 now has 58 semantic identities and reviewed
+fields per language; its scoped read/fill gate leaves 12 English and 11 French
+XFA paths and one unclassified PDF field/widget per language outside the
+scope. The public CLI regression reads blank values and bounding boxes, fills
+all three operands, and reads them back without performing either calculation.
+The related T1032 line-occurrence and complete priority-catalog tests passed
+before the separate line-30 instance expansion; the current catalog totals
+and validation are recorded in the newer entry above. The full repository
+suite has not been rerun after the latest mapping changes.
+
+### 2026-10-29: map T1032's repeated line-17 and line-22 operands
+
+Mapped the two extra amount boxes used by the line-36 division on page 4 as
+line 17 occurrence 1 and line 22 occurrence 1. Both languages now pin the
+localized “amount from line” labels to their exact native PDF widgets. The
+T1032 scope grows from 55 to 57 semantic identities and reviewed mappings;
+unresolved XFA paths fall to 13 English and 12 French, and unclassified PDF
+fields/widgets fall from four to two. The public CLI regression reads both
+blank operands with bounding boxes, fills `17.17` and `22.22`, and reads them
+back. It does not execute the division. T1032's full-bilingual coverage tests,
+catalog ingestion tests, and catalog rebuild pass. The rebuilt seven-form
+catalog contains 1,147 semantic identities; SQLite integrity and foreign-key
+checks pass.
+
+### 2026-10-29: map the T1032 line-35 proration amount
+
+Reviewed the separate line-35 amount used in the per-slip withholding
+proration on page 4. The English and French manifests now pin its exact native
+PDF text field, local description, decimal type, and line-35 identity. It uses
+the existing line-35 semantic identity, so the normalized catalog stays at 55
+T1032 identities; the reviewed mapping count now also matches those 55
+identities in each language. The bilingual scoped CLI regression reads the
+blank value and bounding box, fills `35.75`, and reads it back. No proration
+calculation is executed. At that point, the catalog remained at 55 T1032
+identities because line 35 reused an existing candidate identity; the later
+line-17 and line-22 occurrences expand the scope as recorded above. The six
+focused T1032 regressions and two catalog ingestion regressions pass.
+
+### 2026-10-29: keep calculated percentages from changing amount-field types
+
+A broad 118-case run exposed that T2 Schedule 301 line 120 was proposed as a
+percentage because its accessible formula label mentions multiplying by 15%.
+Line 120 stores a dollar amount, so percentage inference now uses an actual
+geometric table-column header and does not treat a formula phrase in the field
+label as the field's value type. The bilingual Schedule 301 proposal and
+review-pipeline regressions pass with line 120 typed as decimal. The same run
+also identified stale T776/T1032 readiness assertions after their pinned
+capability scopes were added; the affected focused regressions now expect the
+scoped read/fill readiness. The 118-case rerun completed with 116 passes and
+two failures because the separate T1032 line-30 proposal test had accidentally
+been changed to expect full-form readiness after removing its capability
+scope. The test correctly expects that one-field proposal to remain
+unsupported; restoring that assertion passes both language cases. The full
+suite has not been repeated after this final test-only correction.
+
+### 2026-10-29: verify the scoped T1032 line-30 amount end to end
+
+Extended the bilingual public-CLI regression for the reviewed 2025 T1032 scope
+to include line 30's formula-result amount and line 68030's months-married
+integer. The test reads both blank values, checks their PDF bounding boxes,
+fills `30.42` and `9`, and reads them back from the output PDF while confirming
+the scope remains supported. This covers the exact AcroForm widget selections
+and integer typing already recorded in each language's manifest; it does not
+add fields or change the 55-field capability scope.
+
+### 2026-10-29: classify T776 fiscal-end and industry-code outputs
+
+Mapped the locked fiscal-period end month/day and industry-code controls in
+English and French as read-only fields. The date fragment is typed
+`month_day`; the six-digit industry code is an identifier. Reads return `1231`
+and `531111`, and writes to the industry code are rejected. The T776 scope now
+contains 462 semantic fields (460 writable and two read-only), with 464 mapped
+widgets and 31 unresolved XFA paths. PDF, widget, and XFA coverage each report
+zero unclassified fields. Focused tests exercise the localized metadata,
+readback, write rejection, and bilingual catalog ingestion.
+
+### 2026-10-29: map the T776 final-year rental choice
+
+Added the bilingual final-year-of-rental-operation Yes/No choice as one
+Boolean field backed by the exact XFA exclusive group and its two native PDF
+radio widgets. Public CLI tests read the blank state, fill and read back both
+Yes and No, and verify the mapped scope still rejects drift. At this stage the
+slice had 460 semantic fields, before the two read-only mappings above.
+
+### 2026-10-29: prevent duplicate T1032 inferred field types
+
+When a reviewed mapping types T1032 line 68030 as an integer, normalization no
+longer also creates a generic decimal candidate from the raw XFA input type.
+The bilingual catalog now has 55 T1032 semantic identities per edition,
+matching its 55 localized mappings. The rebuilt seven-form catalog contains
+1,142 semantic fields, passes SQLite integrity and foreign-key checks, and the
+focused T1032 read/fill regressions pass in both languages. This fixes an
+identity/type duplication; the remaining T776 and T1032 out-of-scope controls
+still need source review and mapping.
+
+### 2026-10-29: enable evidence-scoped T776 and T1032 read and fill
+
+Added bilingual, hash-pinned capability scopes for T776's 462 reviewed
+semantic fields and T1032's 55 mapped fields per language (55 semantic
+identities per edition). Ingestion verifies field and
+widget counts and the exact unresolved XFA paths, statuses, and widget names
+before marking those mapped fields read/fill supported.
+
+The T776 scope leaves 31 XFA paths and 22 widgets out of scope; its mapped
+scope has zero unclassified PDF fields, widgets, and XFA fields. T1032 leaves
+15 English and 14 French XFA paths and 10
+widget names out of scope; four PDF fields and widgets remain unclassified in
+each language. These are supported mapped-field scopes, not whole-form
+coverage.
+
+Public-CLI regressions in both languages read blank values, fill a mixed
+selection (text/date/decimal/Boolean for T776; text/SIN/date for T1032), and
+read the filled values back. They also reject T776 scope drift in semantic
+counts and excluded paths/widgets. The line-30 mapping is part of the pinned
+T1032 scope; its exact widget selection was initially tested separately and is
+now covered by the scoped CLI regression above. The bilingual tests and
+priority-catalog rebuild pass.
+
+### 2026-10-29: verify the live priority catalog and full generic I/O slices
+
+Rebuilt the focused priority catalog and confirmed seven forms across both
+languages, 1,145 normalized semantic fields, and one NOA layout profile with
+24 fields. Per-language semantic identities are: T776 462, T1032 55, T4
+Summary 27, T4A Summary 33, T5 Summary 28, 2025 federal 5000-R 268, and
+Ontario 5006-R 272. The catalog integrity check is `ok` with no foreign-key
+violations. Scoped read/fill is advertised for the reviewed fields in T776 and
+T1032, the two 2025 returns, and the three employer summaries. Unresolved
+controls stay outside the T776 and T1032 scopes.
+
+The generic, model-free candidate roundtrip regression passed all ten English
+and French cases for T776 and T1032. It reads every supported candidate,
+fills synthetic values, and reads back the output PDF; controls without a
+verified binding remain explicitly unsupported. The priority-catalog rebuild
+regression also passed. This confirms the focused catalog and end-to-end
+candidate slices, not customer-ready whole-form support. The broad
+1,267-ID completeness report is generated from a different catalog and does
+not include these focused manifests; its per-form zeros should not be used to
+describe this priority catalog.
+
+### 2026-10-29: map the T776 Area G Yes/No association group
+
+Added the Area G association question as one bilingual Boolean field backed by
+the XFA exclusive group and its two exact PDF radio widgets. The review gate
+now accepts this verified two-widget shape for a Boolean exclusive group;
+manifest ingestion and runtime read/fill preserve both answer states. The
+focused test fills and reads back both Yes and No, and verifies the mapping
+review decision against the same proposal. The priority catalog now has 1,143
+semantic fields, including 459 T776 fields per language. The optional PDF.js
+appearance case continues to cover 347 Area A–G value cells and Chart A–B
+cells; this host still needs `libatk-1.0.so.0` to launch Chromium.
+
+### 2026-10-29: map T776 Area G agreement allocations
+
+Mapped the eight Area G agreement rows in both languages, including the
+eligible person or partnership name, identification number, and allocated
+percentage, plus the section's total percentage and allocated dollar limit.
+The table contributes 24 text and percentage fields per language, while line
+iii is correctly typed as a decimal amount even though its instruction uses a
+percentage to calculate the dollar limit. Exact AcroForm widget selections
+resolve ambiguous XFA names for repeated cells. Bilingual blank-read and
+fill/readback coverage verifies all 26 fields; a reviewer regression proves
+that an exact one-widget choice is accepted when the XFA name is ambiguous.
+The multi-widget Yes/No association control and page-number widgets remain
+unmapped. The priority catalog now contains 1,142 semantic fields, including
+458 T776 fields per language. Opt-in PDF.js coverage now spans 347 T776 cells;
+Chromium still cannot start on this host without `libatk-1.0.so.0`.
+
+### 2026-10-29: map T776 Chart B CCA short-term rental table
+
+Mapped the nine bilingual Chart B rows for class, rental property, unit,
+available CCA, two day counts, and the non-compliant amount. The 63 fields per
+language use text for class/property details, integer day counts, and decimal
+amounts; every cell has one AcroForm widget and catalogued PDF geometry. The
+deterministic day-count cue now handles the shifted columns in both Charts A
+and B, including clipped headers on repeated rows. Bilingual fill/readback and
+proposal-type regressions pass for the table. The priority catalog now holds
+1,116 semantic fields, including 432 T776 fields per language. The opt-in
+appearance case covers 321 T776 cells across Areas A–E and Charts A–B; this
+host still needs `libatk-1.0.so.0` to start Chromium.
+
+### 2026-10-29: map T776 Chart A short-term rental table
+
+Mapped all nine rows of the bilingual Chart A short-term rental table: property
+address and unit number, the amount linked to line 9365, both day counts, and
+the non-compliant amount. This adds 54 semantic fields with text, integer, and
+decimal types, one exact AcroForm widget and a recorded bounding box per cell.
+The last three rows have clipped PDF text headers, so the day-count type cue
+uses their stable XFA table column positions. Focused fill/readback coverage
+and deterministic proposal-type checks cover all 54 cells in each language.
+The priority catalog now has 1,053 semantic fields, including 369 T776 fields
+per language. PDF.js appearance coverage spans 258 T776 cells across Areas A–E
+and Chart A; the current host still needs `libatk-1.0.so.0` to launch Chromium.
+
+### 2026-10-29: map T776 Area B–E property tables
+
+Mapped the three equipment-addition rows in Area B and the three building-
+addition rows in Area C, with class number, property details, total cost,
+personal portion, and rental portion in each row. This adds 30 bilingual
+fields, retaining class numbers and property details as text and the cost
+columns as decimals. Each cell has a single writable widget; the property
+details cells use their unique XFA dataset bindings and other cells use exact
+AcroForm widgets. Also mapped the three equipment-disposition rows in Area D
+and the three building-disposition rows in Area E, adding 30 more bilingual
+fields for proceeds, personal portions, and rental portions. Each disposition
+cell has one writable widget, with its class and property descriptions as text
+and proceeds/portion amounts as decimals. The priority catalog now contains
+999 semantic fields, including 315 T776 fields per language. Bilingual
+blank-read, fill/readback, widget-geometry, and proposal-type checks are
+passing across the property tables. Priority-catalog and supporting-intake
+regressions pass, and the rebuilt SQLite catalog has integrity `ok` with zero
+foreign-key violations. The opt-in appearance test covers 204 mapped cells
+from Areas A–E; this host still cannot launch Chromium because
+`libatk-1.0.so.0` is missing.
+
+### 2026-10-29: map T776 Area A row 6 across columns 1–24
+
+Completed the final asset-class row in the six-row Area A table for English and
+French. Each of the 24 cells has one writable widget; the class number is
+text, the CCA rate a percentage, and the remaining cells decimals. Because the
+row sits at the bottom of the repeated table, several proposal descriptions
+contain only their trailing words. The reviewed descriptions carry forward
+the verified row-5 column labels, with the row number changed and each mapping
+bound to its own row-6 widget. English columns 12 and 13 use exact AcroForm
+widgets where the apparent XFA datasets are unavailable; French XFA bindings
+follow the available nodes. The priority catalog now contains 939 semantic
+fields, including 255 T776 fields per language. Bilingual proposal, binding,
+and six-row fill/readback checks pass, including blank reads from the English
+AcroForm-only fallback widgets. Priority-catalog and supporting-intake tests
+pass; the rebuilt SQLite catalog has integrity `ok` and zero foreign-key
+violations. The opt-in PDF.js check now covers 144 cells across all six rows,
+but Chromium cannot start here because `libatk-1.0.so.0` is missing.
+
+### 2026-10-29: map T776 Area A row 5 across columns 1–24
+
+Added the fifth CCA asset-class row in both languages. All 24 cells have one
+exact writable widget; the class number is text, the CCA rate is a percentage,
+and the remaining cells are decimals. Most descriptions repeat the table
+headers cleanly; where the proposal clipped row-5 text (notably column 13 and
+some formula fragments), reviewed descriptions carry forward the already
+validated row-4 labels, grounded by the row and widget paths. The priority
+catalog now contains 915 semantic fields, including 231 T776 fields per
+language. Bilingual proposal/binding checks and five-row fill/readback pass,
+including the exact AcroForm fallback for English column 13 where the apparent
+XFA node is unavailable. The priority-catalog and supporting-intake tests pass;
+the rebuilt SQLite catalog has no integrity or foreign-key violations. The
+opt-in PDF.js test now covers 120 cells across five rows; Chromium still lacks
+`libatk-1.0.so.0` on this host.
+
+### 2026-10-29: map T776 Area A row 4 across columns 1–24
+
+Added the fourth CCA asset-class row in both languages, mapping all 24 cells
+with a single writable PDF widget each. The class number remains text, the CCA
+rate is a percentage, and the other 22 cells are decimal amounts. Descriptions
+reuse the reviewed bilingual row-3 labels with the row number updated; the
+review regression checks the localized header proposals, XFA/no-bind evidence,
+and the exact widgets. The runtime fixture now fills and reads all 96 Area A
+cells across four rows. The priority catalog now contains 891 semantic fields,
+including 207 T776 fields in each language. The row-4 proposal/binding and
+four-row fill/readback tests pass, as do priority-catalog and supporting-intake
+tests. The rebuilt database validates with SQLite integrity and no foreign-key
+violations. The opt-in PDF.js render test now covers 96 cells across four rows;
+this host still lacks Chromium's `libatk-1.0.so.0` runtime library.
+
+### 2026-10-29: map T776 Area A row 3 columns 10–24
+
+Completed the remaining fifteen CCA table cells in row 3 for both languages.
+Each cell has one exact PDF widget, and the reviewed value types match the
+printed meaning: the CCA rate is a percentage and the other cells are decimal
+amounts. French columns 12, 15, and 23 use unique XFA data nodes; English
+columns 12–13 use exact AcroForm widgets because their apparent XFA names have
+no corresponding dataset nodes. Repeated formula descriptions preserve the
+fragments established from the adjacent row and are associated with each
+row-3 widget. The priority catalog now contains 867 semantic fields, including
+183 T776 fields per language. Bilingual proposal parity and the three-row PDF
+fill/readback test pass. Priority-catalog and supporting-intake tests pass;
+the rebuilt catalog passes SQLite integrity and foreign-key validation. The
+PDF.js visual test now covers all 72 cells across the three rows, but cannot be
+run on this host because Chromium lacks `libatk-1.0.so.0`.
+
+### 2026-10-29: map T776 Area A row 2 columns 10–24
+
+Added the repeated CCA table cells for row 2 in English and French, completing
+all 24 columns for rows 1 and 2. The proposal reuses localized row-1 labels,
+with corrections grounded in aligned PDF text for formula fragments. The rate
+cell is typed as a percentage; the other 14 are decimals. English columns
+12–13 use exact AcroForm fallback widgets where the packet omits matching XFA
+nodes; French columns 12, 15, and 23 use unique XFA data bindings. The catalog
+now contains 852 semantic fields, including 168 T776 fields per language.
+The row-2 bilingual proposal checks, T776 PDF fill/readback roundtrip, and
+priority-catalog/supporting-intake validations pass. SQLite quick check passes
+with zero foreign-key violations. PDF.js rendering remains blocked on this
+host by Chromium's missing `libatk-1.0.so.0` library.
+
+### 2026-10-29: map and roundtrip T776 Area A row 1 columns 20–24
+
+Added the CCA rate, available CCA, non-compliant amount, CCA claim, and ending
+UCC cells in both languages. The deterministic proposal now reads a printed
+percent sign from the geometrically aligned localized header, so column 20 is
+typed as `percentage` even though its XFA accessible name is only `cell20` /
+`cellule20`; the other four cells remain decimals. French column 23 uses its
+unique XFA data binding, while all remaining cells use exact AcroForm widgets.
+The catalog now contains 837 semantic fields, including 153 T776 fields per
+language. Bilingual candidate, catalog, and fill/readback checks pass;
+PDF.js still cannot launch Chromium on this host because `libatk-1.0.so.0` is
+missing.
+
+### 2026-10-29: map and roundtrip T776 Area A row 1 columns 17–19
+
+Added the post-2024 RIIP/ZEV UCC adjustment, the half-year-rule adjustment,
+and the CCA base amount, with decimal types and exact single-widget
+AcroForm-only bindings in both languages. Printed formula text remains
+descriptive and is not executed. The proposal omitted formula fragments in
+French columns 17–18 and English column 18; aligned PDF spans establish the
+missing `moins col. 16`, `moins col. 11`, and `col. 5` text that the reviewed
+descriptions retain. The catalog now contains 832 semantic fields, including
+148 T776 fields per language. Bilingual proposal, catalog, and fill/readback
+checks pass; PDF.js remains unavailable on this
+host because Chromium cannot load `libatk-1.0.so.0`.
+
+### 2026-10-29: map and roundtrip T776 Area A row 1 columns 14–16
+
+Added the dispositions available to reduce eligible additions, the pre-2025
+AIIP/ZEV UCC adjustment, and the post-2024 RIIP/ZEV proceeds adjustment in
+both languages. Each mapping has a decimal type and one exact writable PDF
+widget. French column 15 uses its available XFA dataset node; all other cells
+use AcroForm-only bindings. The proposal omitted two printed fragments: the
+English column 14 `"0"` floor and French column 15 `par le`; both corrections
+are recorded only after checking their aligned source spans. Formulas remain
+descriptive text. The catalog now contains 829 semantic fields, including 145
+T776 fields per language. Bilingual candidate, catalog, and fill/readback
+checks pass; the independent PDF.js check remains limited by this host's
+missing `libatk-1.0.so.0` runtime library.
+
+### 2026-10-29: map and roundtrip T776 Area A row 1 columns 10–13
+
+Extended the bilingual T776 slice through columns 10–13: remaining additions
+after immediate expensing, the pre-2025 AIIP/ZEV and post-2024 RIIP/ZEV
+subtotals, and UCC after immediate expensing. A source-template typo in the
+French table path (`tabl2`) prevented the shared geometric header matcher from
+assembling the localized labels; it now accepts that narrow CRA spelling and
+retains the same row/cell geometry checks. All four values remain decimals;
+the two editions differ slightly in which cells have unique XFA dataset paths,
+and the remaining cells bind to one exact AcroForm widget. Formula text is
+preserved as description only. The priority catalog now has 826 semantic
+fields, including 142 T776 mappings. English columns 12–13 have unique XFA
+name candidates, but the actual packet has no corresponding dataset nodes, so
+their reviewed bindings target the exact AcroForm widgets; French column 12
+has a usable XFA dataset path. Candidate parity, catalog integration, and
+mapped fill/readback pass in English and French. The independent PDF.js
+appearance check could not launch Chromium because this host lacks
+`libatk-1.0.so.0`; the form-specific runtime checks pass. The default priority
+database rebuild passes SQLite integrity and foreign-key validation.
+
+### 2026-10-29: map and roundtrip T776 Area A row 3
+
+Extended the nine-column Area A slice to the third asset class row. The
+bilingual proposal descriptions preserve the row-specific text, decimal value
+types, and class number as text. Widget and dataset evidence repeats for most
+columns, with one important edition difference: column 4 is XFA-bound in French
+but explicitly unbound in English, so English uses its exact AcroForm widget.
+The row's formulas remain descriptive text. The priority catalog contains 822
+semantic fields, including 138 T776 mappings. Proposal parity, catalog
+integration, and the 27-field bilingual PDF.js roundtrip pass. The rebuilt
+default catalog passes SQLite integrity with zero foreign-key violations. See
+the bilingual T776 manifests and
+`tests/test_xfa_mapping_draft.py`, `tests/test_priority_input_catalog.py`, and
+`tests/test_pdfjs_render.py::test_t776_area_a_rows_one_through_three_render_bilingually`.
+
+### 2026-10-29: map and roundtrip T776 Area A row 2
+
+Extended the nine-column Area A slice to the second asset class row. The
+proposal's bilingual table-header heuristic supplies row-specific descriptions
+and decimal types (with class number kept as text). The same per-column binding
+pattern repeats: columns 1, 4, 7, and 8 have unique XFA dataset bindings;
+columns 2, 3, 5, 6, and 9 have explicit no-bind evidence and exact AcroForm
+widgets. This is a repeat-row semantic mapping backed by distinct source paths
+and widget evidence, rather than a geometry-only inference. The priority
+catalog contains 813 semantic fields, including 129 T776 mappings. Candidate
+parity, catalog roundtrip, and bilingual appearance checks pass; the rebuilt
+default catalog has integrity `ok` and zero foreign-key violations. See the T776 manifests and
+`tests/test_xfa_mapping_draft.py`, `tests/test_priority_input_catalog.py`, and
+`tests/test_pdfjs_render.py::test_t776_area_a_rows_one_through_three_render_bilingually`.
+
+### 2026-10-29: map and roundtrip T776 Area A row 1 columns 4 through 9
+
+Added the DIEP additions input in column 4, proceeds of dispositions in
+column 5, proceeds of dispositions of DIEP in column 6, the UCC balance after
+additions and dispositions in column 7, UCC of DIEP in column 8, and immediate
+expensing in column 9. Column 4's
+bilingual header preserves the source condition that the
+property be available for use before 2025; it remains a decimal input and the
+condition is not treated as executable tax logic. Columns 4, 7, and 8 have
+unique XFA dataset bindings, while columns 5, 6, and 9 have explicit missing
+dataset binds and AcroForm-only mappings. Proposal parity, localized metadata, blank reads,
+fill/readback, and PDF.js appearance checks cover both languages. The priority
+catalog now contains 804 semantic fields, including 120 T776 mappings. Printed
+formulas in columns 7 and 8 remain descriptive source text; arithmetic is not
+executed. The value in column 9 is likewise not calculated. Six focused
+proposal, manifest, runtime, and catalog tests pass; PDF.js rendering passes in
+both languages (2 cases). The fresh default catalog passes with integrity `ok`
+and zero foreign-key violations.
+See the bilingual T776 manifests and
+`tests/test_xfa_mapping_draft.py`, `tests/test_priority_input_catalog.py`, and
+`tests/test_pdfjs_render.py::test_t776_area_a_rows_one_through_three_render_bilingually`.
+
+### 2026-10-29: map and roundtrip T776 Area A additions row 1
+
+Extended the bilingual Area A row 1 slice to column 3, the cost of additions
+during the year. The localized table headers produce descriptions “Cost of
+additions in the year (see Areas B and C below) (row 1)” and “Coût des
+acquisitions de l'année (consultez les sections B et C ci-dessous) (rangée
+1).” Both are decimal candidates with an explicit missing XFA dataset bind and
+one unique native PDF widget, so the reviewed manifests use AcroForm-only
+bindings. Candidate-review parity, catalog metadata, blank read, fill/readback,
+and PDF.js appearance checks pass in English and French. The priority catalog
+now contains 798 semantic fields and 114 T776 mappings. Validation: focused
+catalog and bilingual runtime tests passed; the PDF.js slice renderer passed
+for both languages. A fresh default catalog rebuild passes SQLite integrity
+with zero foreign-key violations. See the
+T776 manifests, `tests/test_xfa_mapping_draft.py`,
+`tests/test_priority_input_catalog.py`, and
+`tests/test_pdfjs_render.py::test_t776_area_a_rows_one_through_three_render_bilingually`.
+
+### 2026-10-29: map and roundtrip T776 Area A opening UCC row 1
+
+Extended the bilingual Area A table slice to column 2, row 1. The reviewed
+field uses the assembled localized header as its description and a decimal
+value type. XFA identifies the field but provides no dataset binding, so the
+manifest records an AcroForm-only binding to the exact unique native widget.
+The review-proposal regression verifies that distinction and its PDF field
+selection. Catalog-backed read/fill/readback preserves `1200.00` in English and
+French alongside class code `10.1`. PDF.js confirms both values are visible in
+their intended widgets for both editions. A fresh priority-catalog build
+passes with 797 semantic fields and 113 T776 mappings; the bilingual intake,
+catalog, type-proposal, and mapped roundtrip checks pass (6 cases), as does the
+independent renderer check (2 cases). The catalog builder now stages a fresh
+SQLite database, validates it, and atomically replaces its target. Its
+regression seeds an obsolete semantic field, rebuilds, and confirms the old row
+is removed; the default catalog was rebuilt to the same 797-field state with
+integrity clean. See the T776 manifests,
+`tests/test_xfa_mapping_draft.py`, `tests/test_priority_input_catalog.py`, and
+`tests/test_pdfjs_render.py::test_t776_area_a_rows_one_through_three_render_bilingually`.
+
+### 2026-10-29: map and roundtrip T776 Area A class number row 1
+
+Promoted the first Area A table cell into a bilingual semantic field using the
+proposal's shared geometric header description: “Class number (row 1)” and
+“Numéro de la catégorie (rangée 1).” The field binds to one exact PDF widget
+and the unique XFA dataset path. It is typed as `text`, which preserves valid
+class codes such as `10.1`; the stricter numeric-identifier type rejected that
+source-valid code during the first fill attempt. The generated review fragment
+matches both pinned mappings. Catalog ingestion stores the localized
+descriptions and bounding boxes; the API reads, fills, and reads back `10.1`
+in English and French. Independent PDF.js rendering confirms the value is
+visible in the intended widget in both editions. A clean priority-catalog test
+expects 796 semantic fields, 112 of them for T776; SQLite integrity and foreign
+keys pass. See the T776 manifests, `tests/test_xfa_mapping_draft.py`,
+`tests/test_priority_input_catalog.py`, and
+`tests/test_pdfjs_render.py::test_t776_area_a_rows_one_through_three_render_bilingually`.
+
+### 2026-10-29: correct XFA proposal geometry and expose aligned table headings
+
+XFA mapping proposals now preserve each widget's raw bottom-left PDF rectangle
+and coordinate-space label, while carrying a separate canonical top-left
+rectangle for geometric evidence. This fixes nearby-text matching that could
+flip an already canonical rectangle a second time and associate a T776 cell
+with unrelated footer text. Proposal contract v2 requires both rectangles.
+The review-only proposal also exposes horizontally aligned text above each
+widget, allowing stacked headings to be inspected as separate localized spans
+without auto-approving a field label. It reuses generic intake's tested table
+header matcher to provide an assembled `description_candidate` and records the
+inference method. Bilingual T776 regressions verify the coordinate conversion,
+recover English “Class / number” and French “Numéro / de la / catégorie” spans,
+and assert the resulting row descriptions. The full XFA proposal module ran
+with 47 passing tests; one existing test fixture failed because it removed the
+source field but retained its written-rule candidate. The fixture now removes
+that candidate as well, and its focused rerun passes. The priority-catalog,
+bilingual type-proposal, review-fixture, and CLI/schema regressions then passed
+in a fresh five-case run; `git diff --check` is clean. Next: use these reviewed
+descriptions to extend T776's mapped table slice.
+
+### 2026-10-29: retain the T776 Area A-to-line 9936 direction
+
+The bilingual T776 manifests now preserve the printed transfer instruction
+from Area A amount ii to Part 4 line 9936 as reviewed written-only rule
+evidence. The ingestion gate verifies each localized quote against page 3 of
+the pinned PDF, links the rule to the mapped Area A field key, and records a
+`writes_to` reference to line 9936. SQLite stores the same rule identity in
+both languages with `logic_status=written_only`; no CCA arithmetic or value
+transfer is executed. The dedicated bilingual test checks the source quote,
+page/path provenance, target identifier, idempotent replay, and database
+integrity. The priority-catalog regression confirms both localized links load.
+Validation: two rule-ingestion cases and the priority-catalog test pass. See
+the T776 manifests, `tests/test_xfa_mapping_draft.py`, and
+`tests/test_priority_input_catalog.py`.
+
+### 2026-10-29: map the T776 final capital-cost-allowance line
+
+Added the bilingual Part 4 line 9936 result to the reviewed T776 mappings. Its
+label identifies the value as Area A amount ii after personal-use and
+business-use-of-home adjustments, while Area A amount ii remains a distinct
+field key. Both controls have exact localized labels, decimal types, one
+canonical native PDF widget, and explicit AcroForm-only bindings. The mapped
+catalog regression reads both blank values, fills both, and verifies exact
+readback and widget geometry in English and French. The priority catalog now
+contains 795 semantic fields, including 111 for T776. The manifest catalog
+asserts the line identity and localized label. Validation: focused type-parity,
+mapped roundtrip, manifest catalog, and priority-catalog tests pass; SQLite
+integrity is `ok` with zero foreign-key violations. See the bilingual T776
+manifests, `tests/test_xfa_mapping_draft.py`, and
+`tests/test_priority_input_catalog.py`.
+
+### 2026-10-29: map the T776 capital-cost-allowance input feeding line 9936
+
+Added the bilingual Area A “Amount ii” control as the decimal field key
+`capital_cost_allowance_area_a_amount_ii`. Its source label explicitly says it
+is the total of column 23 to enter on line 9936; keeping it distinct from the
+final line 9936 control preserves the intermediate value's meaning. Both
+editions have one unique native PDF widget and no XFA dataset binding, so the
+manifest records an explicit AcroForm-only mapping. The bilingual mapped
+catalog test verifies localized descriptions, widget geometry, blank read,
+fill, and exact readback. The priority catalog now contains 794 semantic
+fields, including 110 for T776 at that point. Validation: bilingual type-parity and field
+roundtrip tests, manifest catalog test, and priority-catalog test pass; SQLite
+integrity and foreign-key checks remain clean. See the T776 manifests and
+`tests/test_xfa_mapping_draft.py::test_t776_header_ownership_and_property_fields_roundtrip_through_mapped_catalog`.
+
+### 2026-10-29: keep T776 type proposals aligned with the reviewed slice
+
+Added a bilingual regression that compares deterministic XFA value-type
+proposals against all reviewed T776 mappings in each edition. It now covers
+111 mappings per language, including the gross-rent and CCA fields added today.
+The source-evidence comparison found no mismatches in either language, and the
+regression passes for both PDFs (2 cases). This guards against future mapping
+growth leaving the type-inference check stale; proposal types remain review
+evidence and do not approve mappings.
+See `tests/test_xfa_mapping_draft.py::test_t776_candidate_types_match_all_reviewed_mappings`.
+
+### 2026-10-29: map gross rents for each listed rental property
+
+Expanded the reviewed T776 field-key slice from 103 to 109 mappings in both
+languages. The six new fields capture each property's gross rents for
+short-term rentals and gross rents for all units across rows 1–3. Every
+mapping records the exact localized XFA label, canonical native PDF path,
+decimal type, and one widget; the AcroForm-only mode is explicit because these
+controls have no XFA data binding. The mapped-catalog regression now reads,
+fills, and reads back these amounts alongside all 38 header, ownership, and
+property field keys, checking localized labels, widget boxes, and SQLite
+integrity. The reproducible priority catalog now contains 793 semantic fields.
+Validation: seven bilingual catalog, line-slice, rental-amount, and priority
+catalog tests pass. See
+`data/sources/t1-inputs/t776/{en,fr}/t776-fill-25*.manifest.json`,
+`tests/test_xfa_mapping_draft.py::test_t776_header_ownership_and_property_fields_roundtrip_through_mapped_catalog`,
+and `tests/test_priority_input_catalog.py`.
+
+### 2026-10-29: correct deterministic XFA candidate value types
+
+Fixed XFA proposal typing after comparison with the reviewed T776 manifests
+showed that the `num{…9.99}` money picture was being misread as an integer
+mask. Decimal XFA values now stay decimal unless localized text explicitly
+signals a percentage or count. Added targeted cues for SIN/NAS, business and
+tax-shelter identifiers, four-digit year-only controls, composite calendar
+dates, and the French partnership `quote-part` label; currency shares remain
+decimal. The review-only proposal now matches all 103 reviewed T776 value types
+in both languages (previously 79 English and 80 French mismatches). Tests cover
+currency, unit counts, identifiers, years, dates, and amount-share wording; the
+T776 line/expense proposal tests pass in English and French. The mappings remain
+review-required; this change improves type candidates without approving fields.
+See `cra_forms/xfa_mapping_draft.py`,
+`tests/test_xfa_mapping_draft.py::test_decimal_xfa_picture_with_cents_stays_decimal_but_count_label_is_integer`,
+and `tests/test_xfa_mapping_draft.py::test_t776_reviewed_line_slice_normalizes_from_source_evidence`.
+
+### 2026-10-29: verify generic T776 extraction, fill, and rendered output
+
+Ran the manifest-free T776 end-to-end test in English and French with the
+optional PDF.js appearance gate enabled. Each edition exposed 497 XFA
+candidates; 61 English / 49 French controls were unsupported, while 434 / 446
+blank uniquely bound fields were filled and read back. PDF.js confirmed the
+expected values and radio state appeared in the intended widgets. This gives
+the T776 pipeline a tested structural path without an LLM or semantic manifest:
+intake, candidate descriptions and geometry, fill, readback, and rendered
+appearance. Candidate IDs and meanings remain review-required, and tax rules
+are not evaluated. A separate bilingual regression also fills the two parent
+Yes/No XFA groups directly, after verifying their ordered XFA states match the
+PDF `/Opt` values and widget appearances; PDF.js confirms the selected Yes and
+No states render. They remain separate from the child-option candidates to
+avoid submitting two representations of the same radio group in one request.
+See
+`tests/test_t1_supporting_intake.py::test_t776_all_supported_candidates_roundtrip_without_semantic_manifest`
+and
+`tests/test_t1_supporting_intake.py::test_t776_exclusive_radio_groups_roundtrip_bilingually`,
+and `specs/testing-the-library.md`.
+
+### 2026-10-29: extend T776 through ownership, preparer, and property inputs
+
+Expanded the bilingual T776 map from 80 to 103 semantic fields. Twenty-three
+new field keys cover partnership and preparer details, all three co-owner
+names/addresses, net income shares and ownership percentages, and the three
+listed rental-property addresses and unit counts. Each mapping pins the
+localized source label and exact XFA/PDF widget path; fields without an XFA
+data binding are identified as AcroForm-only. The mapped-catalog API
+roundtrip reads, fills, and reads back all 32 header, ownership, and property
+list values in both languages, including leading-zero identifiers,
+percentages, dates, integers, and decimals, with widget geometry and SQLite
+integrity checks. Existing T776 amount and adjustment roundtrips remain green.
+The priority catalog now has seven forms, 14 PDFs, and 787 semantic fields.
+T776 still has unmapped or excluded controls,
+so whole-form capability remains unsupported. See
+`tests/test_xfa_mapping_draft.py::test_t776_header_ownership_and_property_fields_roundtrip_through_mapped_catalog`,
+`tests/test_t1_supporting_intake.py::test_t776_and_t1032_manifests_load_into_a_bilingual_review_catalog`,
+and `tests/test_priority_input_catalog.py`.
+
+### 2026-10-28: package the prioritized bilingual input catalog
+
+Added `tools/build-priority-input-catalog.sh` to reproducibly ingest the
+pinned T776, T1032, T4 Summary, T4A Summary, T5 Summary, and two 2025 T1 return
+variants into `build/t1-priority-inputs.sqlite`. The current build has seven
+forms, 14 English/French PDF artifacts, and 787 semantic field records; it also
+loads one bilingual NOA output-layout profile with nine sections and 24 typed
+fields. SQLite `quick_check` is `ok` and the foreign-key check is empty.
+T776, T1032, and the employer summaries have reviewed field slices but still
+retain explicitly unsupported controls; the catalog does not claim whole-form
+support for those partial mappings. The command can rebuild this catalog at a
+caller-supplied path.
+
+### 2026-10-28: add a bilingual NOA output-layout profile
+
+Added `T1-NOA-INDIVIDUAL` as a distinct assessment-output profile because the
+NOA is issued by CRA rather than filled by the taxpayer. The English/French
+profile records nine sections and 24 typed fields, including the three account
+outcomes, repeated assessed line/amount objects, and optional RRSP, HBP, LLP,
+and FHSA statements. The NETFILE access code is modeled as an eight-character
+sensitive identifier. A new SQLite ingestion and description path loads the
+profile into separate document-layout tables, preserving the bilingual labels,
+enum options, repeating-item shape, source URLs, CRA locator-image URLs, and
+qualitative location hints. It marks fill unsupported and leaves page bounding
+boxes absent because CRA publishes guidance and a partial locator image rather
+than a blank NOA PDF. The CLI ingestion, idempotency, bilingual structure,
+non-fillability, and SQLite integrity regression passes. The priority catalog
+now contains seven CRA forms, 14 PDF artifacts, 787 semantic form fields, and
+one NOA layout profile. It includes both the selected-province 5000-R and
+Ontario's 5006-R return. See `specs/t1-noa-layout-profile.md` and
+`tests/test_layout_profile.py`.
+
+### 2026-10-28: extend T1032 through bilingual catalog read/fill
+
+Expanded the reviewed bilingual T1032 slice to 54 fields: 42 numeric fields on lines 3,
+6–12, 14–19, 21–34, 37–42, and 68020, 68025, 68026, 68030, 68040, and
+68050; plus 12 field-key values for both spouses' names, SINs, addresses,
+postal codes, and signature dates. The numeric slice covers eligible pension
+inputs, the split-pension election, month proration, tax credits, and
+allocation amounts. Line 68030 is normalized as an integer based on its
+meaning and whole-number XFA format, although the generic XFA type hint says
+decimal. Tests verify every localized label, exact widget binding, catalog
+field ID, public CLI fill/readback, and bounding-box evidence. Existing mapped
+numeric and identity/signature fields passed the PDF.js 5.4.624 appearance
+gate. The newly mapped repeated lines 7 and 29 passed CLI fill/readback and their
+PDF.js appearance check using the repository's extracted Chromium libraries. Occurrence 0 is the formula-labelled control and
+occurrence 1 is the explicitly labelled second instance in both languages.
+Line 30 occurrence 0 now maps the formula result in both languages. The French
+XFA path resolves to two side-by-side native fields, so the review record pins
+the first exact AcroForm field name; the review, SQLite binding, CLI fill, and
+readback all verify that selection. The secondary native line 30 field and the
+line 35 source-reference alias remain unmapped. Whole-form read/fill remains unsupported;
+calculations and tax validation are not executed.
+
+### 2026-10-28: extend T776 rental and property calculations through catalog read/fill
+
+Expanded the reviewed bilingual T776 slice to 80 semantic fields: 71 decimal
+fields and nine taxpayer identity/tax-period fields. The decimal fields cover
+eleven income, expense-total, and net-income lines (8140, 8141, 8230, 8299, 9365,
+9369, 9943, 9945, 9946, 9949, and 9974) plus 39 expense cells across the
+total, personal-use, and short-term-rental columns, and six property-summary
+lines for land, equipment, and building additions/dispositions (9923–9928),
+seven Part 4 amounts, lines 9366, 9367, 9947, and 9948, and amount-code totals
+A, B, C, and I. Repeated printed expense lines keep distinct occurrence
+numbers for the three columns. The regressions check every localized
+description and exact PDF binding, fill and read all 71 decimal IDs through the
+public CLI, and assert bounding-box evidence. Bilingual PDF.js 5.4.624
+appearance gates confirm all 71 decimal values render, with a separate 15-field check
+for the Part 4 amounts, adjustment lines, and amount-code totals. SQLite
+catalog tests confirm all 80 semantic fields per language are mapped and
+integrity checks report zero foreign-key violations. Other XFA controls remain
+unmapped or excluded, so whole-form read/fill remains unsupported and no tax
+calculation is performed. The nine field keys cover taxpayer name, SIN,
+address, city, province or territory, postal code, fiscal-period start date,
+end year, and tax-shelter identification number. See
+`tests/test_xfa_mapping_draft.py::test_t776_header_ownership_and_property_fields_roundtrip_through_mapped_catalog`.
+
+### 2026-10-28: normalize and roundtrip the T4A Summary employer slice
+
+Expanded both hash-pinned T4A Summary manifests to 32 reviewed employer-facing
+fields per language, excluding the CRA-only amount-enclosed control. The slice
+covers all amount lines, three registration-number entries, both proprietor
+SINs, the three components of line 078, employer identity, certification, and
+contact fields. A year-ending suffix with no XFA dataset bind is mapped as an
+integer through its unique AcroForm widget. The signer-position field is
+declared as a date in XFA despite the source labels “Position or office” / “Titre
+ou poste”; the review gate now allows that exact label to establish text
+semantics while retaining the observed type as evidence. Bilingual tests verify
+all 32 localized semantic IDs, unique PDF widget bindings, explicit AcroForm-
+only bindings, excluded controls, and SQLite integrity, then fill and read back
+all 32 semantic values exactly through the public CLI. The focused mapping
+tests pass in both languages, including the label-based signer-role override.
+A clean public `ingest-tree` rebuild catalogs both language PDFs with
+32 semantic fields each, SQLite integrity `ok`, and zero foreign-key
+violations. Both editions now pass the scoped XFA capability gate: 32 reviewed
+fields are readable and writable, while the AmountEnclosed field and two Clear
+Data widget aliases are pinned as exclusions. The artifacts remain marked
+review-required for excluded fields. Tax rules are not executed.
+
+### 2026-10-28: normalize and roundtrip the T5 Summary input slice
+
+Expanded both hash-pinned T5 Summary manifests to 26 reviewed fields per
+language: the reporting period, payer identity and address, 15 amount lines,
+slip count, telephone number, and certification date. Five proposal candidates
+remain excluded because their binding is ambiguous or they have no dataset
+path. The reviewed semantic slice passes bilingual fill/readback checks,
+including the CRA program account identifier format. A clean subtree
+`ingest-tree` builds both editions with 26 reviewed mappings each, SQLite
+integrity `ok`, and zero foreign-key violations. Both editions pass the
+catalogued-XFA capability gate for this scoped slice: 27 catalog semantic
+records are exposed, 26 fields have reviewed widget bindings, and read/fill
+are supported through the public CLI. The five unreviewed semantic candidates
+and Clear Data action are pinned by exact XFA path and status; all nine
+unmapped widget names are pinned as well. Scope-drift tests reject changed
+exclusions, and bilingual public CLI fill/read tests verify every mapped value.
+This scope does not implement tax rules or claim coverage for excluded
+controls.
+
+### 2026-10-28: normalize and semantically roundtrip the T4 Summary input slice
+
+Expanded both hash-pinned T4 Summary manifests from two lines to 26 reviewed
+employer-facing fields per language: 20 printed-line occurrences and six
+named fields. This covers employer identity, contact and certification, SINs,
+payroll amounts, remittances, and the slip count. The CRA-only amount-enclosed
+control is explicitly excluded. The tax-year reference has no XFA dataset bind,
+so its reviewed mapping uses the unique AcroForm widget; SIN and employer
+account values retain identifier types. A reviewer gate now accepts semantic
+`identifier` mappings for native identifier controls. Tests verify exact source
+hashes, all field identities/types/localizations, unique widget bindings, the
+excluded control, and SQLite integrity. They then fill all 26 semantic field
+IDs in each language and read back every supplied value exactly through the
+public CLI. A clean public `ingest-tree` build catalogs both PDFs with 26
+semantic fields per language, `integrity_check: ok`, and zero foreign-key
+violations. This semantic slice now passes the scoped XFA capability gate for
+26 reviewed fields per language. AmountEnclosed and both Clear Data widget
+aliases are pinned as exclusions. The artifacts remain marked review-required
+for the excluded field. Payroll totals are not calculated and tax rules are
+not validated.
+
+### 2026-10-28: normalize the T1032 election and pension-source lines
+
+Pinned reviewed mappings for T1032 line 22 (the elected split-pension amount),
+line 68020 (eligible pension income), and line 68025 (T4A box 128) in both
+2025 language manifests. Line 22 has a second output-like occurrence in the
+PDF; the mapping selects only the uniquely labeled election input. The
+bilingual review-to-SQLite tests pass (2 cases), and the existing combined
+T776/T1032 manifest-catalog regression passes with the added T1032 field
+(3 focused tests total). A clean public `ingest-tree` build of the T1032
+subtree catalogs both language PDFs with 37 semantic fields per language,
+exact localized descriptions and widget bindings, `integrity_check: ok`, and
+zero foreign-key violations. Whole-form read/fill remains unsupported and
+tax-splitting arithmetic is not executed.
+
+### 2026-10-28: normalize the bilingual T776 income-line slice
+
+Pinned reviewed XFA-to-PDF mappings for T776 lines 8141, 8299, and 9369 in
+both 2025 source manifests. Each mapping keeps its decimal value type, exact
+line identifier, localized accessible description, and unique AcroForm widget
+binding. The mapping-review regression passes in both languages, including
+source-hash checks and SQLite localization/binding assertions (3 T776 cases
+pass). Rebuilding the T776 source subtree through the public `ingest-tree`
+command catalogues both language editions with 32 semantic fields each,
+`integrity_check: ok`, and zero foreign-key violations. Read/fill capability
+remains unsupported for the whole XFA artifact; this adds reviewed normalized
+records without promoting the form. A full `data/sources` tree attempt is
+currently rejected because it also contains an unmanifested 2023 L400 PDF; L400
+is outside the T1/T2 catalog role set and remains covered through generic intake.
+
+### 2026-10-28: prove priority-form generic I/O without model credentials
+
+The complete bilingual candidate-slice regressions for T776, T1032, T4
+Summary, T4A Summary, and T5 Summary pass with `OPENAI_API_KEY`,
+`ANTHROPIC_API_KEY`, and `GOOGLE_API_KEY` removed from every CLI subprocess
+(10 cases, 513.53 seconds). Their shared test helper now enforces this
+environment, so a host's configured credentials cannot mask a model dependency.
+The tests cover generic intake, localized candidate descriptions and geometry,
+blank reads, explicit unsupported controls, synthetic fill, and exact
+readback; candidates remain review-required, and tax arithmetic is not tested.
+
+### 2026-10-28: revalidate offline catalog refresh and source-change gates
+
+The index replay, mapping-override, and pinned-tree ingestion suites pass
+together (`76 passed` in 478.43 seconds). This rechecks hash-pinned offline
+refresh, source-change detection, stale mapping-override rejection, idempotent
+replay, and atomic tree-catalog replacement/rollback after the current
+extractor updates. The full-corpus extractor-v43 replay remains separately
+audited at 2,534/2,534 index entries with no pending refreshes and clean SQLite
+integrity; these focused tests validate the replay mechanisms, not the
+semantic correctness of every corpus candidate.
+
+### 2026-10-28: verify complete bilingual employer-summary intake slices
+
+The focused public-CLI regressions for T4 Summary, T4A Summary, and T5
+Summary now pass for English and French (6 cases, 40.89 seconds). Each case
+accounts for every generic candidate, confirms localized descriptions and
+widget geometry, reports unsupported controls explicitly, fills every
+uniquely bound data candidate, reads the values back exactly, validates the
+runtime result schema, and checks SQLite integrity. These tests establish
+generic field I/O coverage for the pinned editions; candidate semantics remain
+review-required, and this run did not execute the optional PDF.js appearance
+gate. Existing independent PDF.js evidence for these summary slices is
+recorded below.
+
+### 2026-10-28: roundtrip the full supported T776 candidate slice
+
+Added a bilingual public-CLI regression for the official T776 PDFs. It
+accounts for all 497 candidates in each language: 434 English and 446 French
+blank fields have unique writable bindings; two ambiguous blank fields and 61
+English / 49 French unsupported candidates remain explicit. Synthetic values
+cover the supported types, and exact readback, localized descriptions, widget
+rectangles, runtime schema, and SQLite integrity are checked. The optional
+PDF.js gate groups Yes/No radio option leaves by their shared native widget,
+checks radio state, and handles compact native date storage separately from
+the CLI's ISO date values. The optional PDF.js gate now passes in both
+languages using the repository's extracted Chromium runtime libraries under
+`/tmp/cra-pdfjs-libs` (no system or project dependencies changed). It verifies
+432 English and 444 French native widgets for 434 and 446 XFA candidates;
+each pair of Yes/No option leaves shares one native radio widget, whose state
+is checked. All expected values and states are visible. This validates field
+I/O only; semantic mappings and tax logic remain review-required. Validation:
+2 bilingual cases pass with `CRA_PDFJS_RENDER=1`.
+
+### 2026-10-28: complete the generic-runtime suite after expectation audit
+
+The full `tests/test_generic_runtime.py` suite now passes (121 passed in
+23:21). The first full run exposed stale test expectations rather than intake
+regressions: fiscal-period controls were expected as text instead of dates,
+whole-number share/month inputs as decimals, and T2SCH444's unsupported-field
+set omitted XFA fields with ambiguous dataset names. The tests now assert the
+types and unsupported states represented by current source evidence, while
+still exercising the public intake/read/fill/readback pipeline and SQLite
+integrity. No extractor behavior was changed in this audit.
+
+The related extractor unit suite also passes (63 passed, 2 skipped), and the
+T776 all-supported-candidate bilingual public-CLI test passes in both default
+and PDF.js-rendered modes, verifying exact fill/readback and database
+integrity for 434 English and 446 French writable fields.
+
+### 2026-10-28: roundtrip every supported T1032 candidate
+
+Added a bilingual public-CLI regression that accounts for all 70 T1032
+candidates. It fills and reads back all 59 English and 57 French blank fields
+with unique PDF bindings, including the signature dates, and verifies each
+localized description and widget bounding box. Clear Data, footnote controls,
+unbound XFA amount fields, and the French duplicate-widget candidates remain
+explicitly unsupported (11 English, 13 French). PDF.js independently confirms
+that every written value is visible (59/59 and 57/57). Values are synthetic
+I/O probes, including calculated lines; no tax arithmetic or semantic mapping
+is asserted, and all candidates remain review-required. Validation: both
+CLI cases pass with and without the optional appearance gate.
+
+### 2026-10-28: refresh the full index catalog for extractor version 43
+
+The offline replay completed all 2,534 pinned CRA index rows using the
+hash-verified landing-page and PDF artifact cache. Its JSON report validates
+against the result schema and records 2,480 current PDF intakes, 54 terminal
+no-PDF outcomes, and zero pending refreshes. The source database began with
+2,477 PDF documents at extractor version 42; the replay regenerated the
+generic candidates with version 43. The final report is
+`build/cra-index-intake-v43-replay-2026-10-28.json`. The completed database
+audit reports 2,477 version-43 documents, `quick_check = ok`, and zero foreign
+key violations.
+
+### 2026-10-28: roundtrip the full supported T4A Summary candidate slice
+
+Added a bilingual manifest-free CLI regression for the official T4ASUM PDFs.
+The generic intake exposes 34 localized candidates with widget rectangles;
+32 uniquely bound data fields roundtrip exactly through blank read, fill, and
+populated readback. The Clear Data and Agency use controls remain unsupported.
+This includes “Position or office” / “Titre ou poste,” whose XFA input type is
+inconsistently declared as date. The localized role label now takes precedence
+and classifies it as text (`xfa_role_label_v1`); extractor version 43
+invalidates older candidates. All candidate mappings remain review-required.
+Validation: both language cases pass, including runtime-schema validation and
+SQLite integrity checks. Set `CRA_PDFJS_RENDER=1` to independently check the
+visible appearance of all 32 values in both PDFs.
+
+### 2026-10-28: use localized signing-role labels to correct XFA type drift
+
+The T4ASUM signer-position widget is declared as a date by its embedded XFA
+input metadata despite localized “Position or office” / “Titre ou poste”
+labels. Generic XFA type inference now recognizes these role labels and emits a
+text candidate with an explicit inference method. A bilingual unit test and
+the full T4ASUM fill/readback regression pass (5 tests total with adjacent date
+and count inference checks). Both T4ASUM editions were reingested into
+`data/catalog.sqlite`; catalog-driven reads return the corrected text candidate
+in English and French. The catalog passes `quick_check` and has zero foreign
+key violations. Candidates remain heuristic and review-required. Other catalog
+entries still need the next full extractor-version refresh.
+
+### 2026-10-28: extend the complete summary slice to T5SUM
+
+The bilingual generic T5 Summary regression reads all 34 candidates. It
+roundtrips all 26 uniquely bound data fields—period, payer identity/address,
+15 amount lines, slip count, telephone number, and certification date—with
+exact typed readback, source-language descriptions, and widget geometry. The
+eight remaining controls are explicitly reported unsupported: Clear Data,
+additional-summary checkbox, two filing-history radio leaves, two
+correspondence-language radio leaves, and two fields without a unique XFA
+dataset path. PDF.js independently confirms all 26 filled values are visible
+in both official PDFs (2 cases). Candidates remain `review_required`; the
+unsupported controls and semantic mappings are not promoted. Validation: the
+full T5SUM slice plus existing T4/T4A/T5 summary tests pass (8 cases).
+
+### 2026-10-28: exercise the complete generic T4 Summary input slice
+
+Extended the real-PDF regression beyond line 14. For both official T4 Summary
+languages, the generic pipeline reads all 28 candidates, reports the Clear Data
+and agency-use controls as unsupported, and fills and reads back all 26 other
+candidate values exactly. Coverage includes the period, employer account and
+address, slip count, all amount fields, proprietor SINs, contact details, and
+certification. The bilingual test also validates field types, candidate review
+status, widget rectangles, runtime schemas, and SQLite integrity. These
+heuristic candidates remain `review_required`; this does not certify semantic
+mappings. The opt-in PDF.js batch check confirms all 26 values are visible in
+both editions (2 cases). Validation: the new test plus the existing T4/T4A/T5
+summary roundtrips pass (8 cases).
+
+### 2026-10-28: revalidate and repair stale generic-runtime expectations
+
+The current generic-intake suite passes (62 passed, 2 skipped), and the focused
+CRA-page acquisition/offline-replay, T3SUM, and T2209 regressions pass (16
+cases). A broader generic-runtime run was interrupted after 32 passing cases
+and two failures. It exposed stale test
+expectations for the exported static-layout extractor version and for French
+table row numbers being described as `ligne` instead of `rangée`; the
+expectations now use the exported version and the correct table-row wording.
+The affected L400 and T2 Schedule 22, 11, 14, 9, 430, 340, 306, 303, 302,
+19, 44, and 29 bilingual roundtrips pass (26 cases total). The full
+generic-runtime file has not yet been re-run, so this does not establish that
+its remaining cases are all current.
+
 ### 2026-10-28: complete the v42 full-index intake replay
 
 The offline `harvest-cra-index` replay completed all 2,534 pinned English and
@@ -7,9 +2408,9 @@ French form-language entries and its final report validates against the
 result schema. It records 2,480 current PDF intakes, 54 terminal no-PDF-link
 outcomes, zero pending refreshes, zero skipped or deferred entries, and no
 source-changed refreshes. The 2,480 entries represent 1,240 bilingual forms;
-27 forms have no PDF link in either language. The 2.8 GB catalog's read-only
-SQLite `quick_check` and foreign-key check are still running; database
-integrity is not yet verified.
+27 forms have no PDF link in either language. The read-only SQLite integrity
+check now completes successfully: `quick_check` is `ok` and the foreign-key
+check reports zero violations.
 
 ### 2026-10-28: refresh T1032 through the v42 corpus pipeline
 
@@ -9017,3 +11418,145 @@ the writable/read-only signal and checks it against the detailed XFA field
 record. This confirms that an agent can see the visible read-only GIFI code
 and the four hidden read-only internals directly on the candidate, without
 joining a separate field list. The updated bilingual gate passes (2 cases).
+
+
+### 2026-10-28: verify T1032 repeated-line widget appearance
+
+The T1032 line 7 and 29 occurrence roundtrip now also passes the PDF.js 5.4.624
+appearance gate in both languages. Chromium uses the repository's extracted
+runtime libraries under `/tmp/cra-pdfjs-libs/extract/usr/lib/x86_64-linux-gnu`;
+no system or project dependencies were changed. This verifies the newly mapped
+repeated values render in their intended widgets. The French line 30 duplicate
+widget remains unresolved, and whole-form read/fill remains unsupported.
+
+
+### 2026-10-28: bind a reviewed field to one exact native PDF instance
+
+Extended XFA review manifests to accept an exact native PDF field name when an
+XFA path resolves to multiple native instances. The review gate accepts the
+selection only when that exact field is present in the candidate evidence and
+has one widget; ingestion then stores only that field/widget binding. Read and
+fill use the pinned native field while preserving the source's
+`ambiguous_template_instances` status. T1032 line 30 occurrence 0 now uses this
+path in French, where the formula-result field and adjacent secondary field
+share one canonical XFA path. The bilingual regression verifies the formula
+label, first-widget geometry, SQLite binding, public CLI fill/readback, and
+keeps the overall T1032 capability unsupported. The secondary field remains
+explicitly outside the reviewed mapping.
+
+
+### 2026-10-29: use OCR text and geometry in review-only layout discovery
+
+The model-free intake path persists Tesseract text spans with page-coordinate
+bounding boxes and supplies them to static-layout discovery. Those spans can
+label a detected raster cell, identify a printed CRA line number, suggest a
+value type, and retain OCR provenance; the result stays review-required and
+non-writable. Confirmed the OCR-to-layout SQLite path and bbox-based OCR runtime
+with deterministic synthetic OCR evidence. A same-row regression exposed
+cross-association where one cell inherited a neighboring line number. Layout
+discovery now groups positioned text by baseline and keeps the nearest
+contiguous label run for each cell. When that label has no type cue, the
+review-only type guess may fall back to nearby table text, preserving header
+cues such as “number of claims.” OCR-origin labels and geometry remain
+review-required and non-writable.
+
+Added a two-cell raster regression to ensure OCR label and printed-line
+bounding boxes remain attached to their respective neighboring cells within
+half-point edge tolerance. A same-row case splits each OCR label across
+multiple positioned spans and verifies the contiguous words are recombined
+without importing the adjacent field's line number. A French OCR case checks
+that “revenu” and “nombre de jours” yield decimal and integer review guesses
+with distinct line identifiers. All 38 static-discovery tests and the focused
+OCR/runtime regressions pass. This provides useful indexing and review evidence
+for scanned documents; it does not by itself approve field mappings or claim
+whole-form OCR accuracy.
+
+
+### 2026-10-29: replay the priority catalog from pinned inputs
+
+Rebuilt `build/t1-priority-inputs.sqlite` using the checked-in build script.
+All 14 English/French artifacts ingested and the individual NOA layout profile
+loaded. The resulting catalog contains seven forms, 1,149 semantic fields,
+and 24 NOA layout fields; SQLite `quick_check` is `ok` with zero foreign-key
+violations. The dedicated priority-catalog regression passes.
+
+
+### 2026-10-29: resolve the interrupted suite's six reported failures
+
+The repository-wide run was interrupted after 730 passes and 608 configured
+skips; pytest had reported six failures. Affected tests were rerun directly.
+Three local-PDF roundtrips, the bilingual 5010-C catalog ingest, and both
+federal worksheet transfer cases now pass. Corrections align assertions with
+supplied language metadata, the two-edition BC source tree and each field's
+actual read source; the static-layout assertion now identifies the right-column
+name field without absorbing the left-column phone label. These focused reruns
+resolve the six reported cases but do not replace a completed full-suite run.
+
+Follow-up validation passes all three affected files (16 tests), the complete
+static-discovery file (38 tests), and the priority-catalog regression (1 test).
+The complete repository suite remains unverified after the corrections.
+
+
+### 2026-10-29: gate all employer-summary capabilities in catalog rebuilds
+
+The priority catalog's reproducible build now requires both read and fill
+capabilities for English and French T4 Summary, T4A Summary, and T5 Summary,
+in addition to its existing return checks. The catalog regression asserts the
+four supported language/capability rows for each summary; it passes after a
+fresh temporary rebuild.
+
+
+### 2026-10-29: inspect OCR and geometry on the live T776 template
+
+Manifest-free intake of the pinned English T776 PDF stored 746 text spans,
+827 AcroForm fields, 486 widgets, and 497 XFA fields. Static discovery found
+350 review-only box candidates; OCR correctly ran on zero pages because the
+template has embedded vector text rather than scanned page images. The
+installed `bbox` layout renderer made page-one labels and fields easier to
+inspect spatially, but it does not supply semantic mappings.
+
+A rasterized 200-DPI page sent to the available OCR service returned 536 word
+boxes. The page's 1700×2200-pixel coordinates map to 612×792 PDF points with a
+72/200 scale. OCR misread and omitted some nearby labels, so this output is
+exploratory only and was not added to the catalog. Local Tesseract is not
+installed in this environment; the repository's automatic scanned-page OCR
+path therefore remains dependent on a separate Tesseract installation.
+
+The real intake also surfaced an identity false positive: repeated references
+to Guide T4036 outnumber the T776 edition footer, so document-wide frequency
+alone selected the guide as the form. Form detection now checks edition-marked
+English/French footers before generic body mentions, including numeric T1 IDs
+such as 5000-R. Tests now intake the English and French T776 and 5000-R PDFs
+without source metadata, check their form IDs and languages, and confirm each
+remains review-required. All seven focused identity and real-PDF intake checks
+pass.
+### 2026-10-31: rebuild the row-per-form capability ledger from the live bilingual index
+
+Refreshed the official English and French CRA forms-by-number indexes through
+`discover-cra-form-index`. The live snapshot has 1,265 form IDs and 1,265 exact
+bilingual matches; the prior October 18 snapshot had 1,267 and was stale. The
+new source HTML is archived by checksum under `data/artifacts/discovery/`, and
+`specs/evidence/discovery-cra-form-index.json` now records the October 31
+snapshot.
+
+Rebuilt the all-form table from the broad catalog plus the current priority
+catalog (`build/t1-priority-inputs.sqlite`), fixing the previous omission of
+T776, T1032, and the three employer summaries. The ledger now has one row for
+each of the 1,265 currently indexed IDs and current coverage for 190 catalogued
+forms. It separates bilingual read/fill status, OCR status by language, static
+overlay mappings, semantic and bounding-box fields, written and executable
+rules, and GIFI code and localized-description coverage. Current counts are 89
+IDs with a verified read/fill scope in both languages, one additional ID
+(T2203) with partial static-PDF mappings in both languages, and zero executable
+tax rules. Those counts are field-scope evidence, not whole-form coverage.
+
+The table now exposes GIFI directly: T2 Schedule 100 has 769 GIFI codes and 56
+localized schedule labels in each language; T2 Schedule 125 has 769 localized
+GIFI guide descriptions in each language. The machine-readable CSV has 1,265
+rows and 63 columns; the Markdown view has the same 26 user-facing columns in
+each objective-grouped table. The inventory builder merges the priority
+catalog automatically when present and can also accept repeatable supplemental
+catalog paths. `tests/test_progress_report.py` passes all seven tests, including
+multi-catalog field accounting and bilingual GIFI coverage. `git diff --check`
+passes. The repository-wide pytest run is still active and will be recorded
+separately when it reaches a terminal result.

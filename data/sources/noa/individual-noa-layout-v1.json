@@ -1,0 +1,781 @@
+{
+  "profile_id": "T1-NOA-INDIVIDUAL",
+  "family": "T1",
+  "document_type": "individual_notice_of_assessment_or_reassessment",
+  "role": "assessment_output",
+  "fill_supported": false,
+  "geometry_status": "official_guide_and_partial_locator_illustration_only",
+  "source_date": "2025-07-09",
+  "localizations": {
+    "en": {
+      "title": "Notice of assessment or reassessment (NOA/NOR)",
+      "purpose": "CRA-issued summary of the calculated amounts and results for an assessed or reassessed T1 return.",
+      "source_url": "https://www.canada.ca/en/services/taxes/income-tax/personal-income-tax/after-you-file/noa-nor.html",
+      "source_date": "2025-07-09",
+      "source_evidence": [
+        "A notice of assessment is the summary of calculated amounts for an income tax and benefit return.",
+        "Notice details show the last four SIN or TTN digits, tax year, and issue date.",
+        "The eight-character NETFILE access code is located on the right side of the notice.",
+        "The account summary can show a refund, an amount due, or a nil balance.",
+        "The assessment summary lists line numbers and amounts; registered-plan statements may also appear."
+      ],
+      "illustration_url": "https://www.canada.ca/content/dam/cra-arc/serv-info/eservices/noa-letter-info-en.jpg",
+      "illustration_alt": "Notice of Assessment showing where the access code is located"
+    },
+    "fr": {
+      "title": "Avis de cotisation ou de nouvelle cotisation (ADC/ADNC)",
+      "purpose": "Résumé émis par l’ARC des montants calculés et des résultats d’une déclaration T1 ayant fait l’objet d’une cotisation ou d’une nouvelle cotisation.",
+      "source_url": "https://www.canada.ca/fr/services/impots/impot-sur-le-revenu/impot-sur-le-revenu-des-particuliers/apres-declaration-revenus/adc-adnc.html",
+      "source_date": "2025-07-09",
+      "source_evidence": [
+        "Un avis de cotisation est le résumé des montants calculés pour une déclaration de revenus et de prestations.",
+        "Les détails indiquent les quatre derniers chiffres du NAS ou du NIT, l’année d’imposition et la date d’émission.",
+        "Le code d’accès IMPÔTNET à huit caractères se trouve du côté droit de l’avis.",
+        "Le sommaire du compte peut indiquer un remboursement, un montant dû ou un solde néant.",
+        "Le sommaire de cotisation donne les numéros de ligne et les montants; des relevés de régimes peuvent aussi apparaître."
+      ],
+      "illustration_url": "https://www.canada.ca/content/dam/cra-arc/serv-info/eservices/noa-letter-info-fr.jpg",
+      "illustration_alt": "Avis de cotisation indiquant où se trouve le code d’accès"
+    }
+  },
+  "sections": [
+    {
+      "section_key": "recipient_and_processing",
+      "display_order": 0,
+      "optional": false,
+      "location_hint": "Header/recipient area; page position and exact coordinates are not published.",
+      "geometry_status": "location_hint_only_no_source_pdf_geometry",
+      "localizations": {
+        "en": {
+          "title": "Recipient and processing information",
+          "description": "The notice identifies the name and address held by CRA and the tax centre that processed the return."
+        },
+        "fr": {
+          "title": "Destinataire et traitement",
+          "description": "L’avis indique le nom et l’adresse au dossier de l’ARC ainsi que le centre fiscal qui a traité la déclaration."
+        }
+      },
+      "fields": [
+        {
+          "field_key": "recipient_name",
+          "value_type": "text",
+          "cardinality": "one",
+          "sensitivity": "personal_information",
+          "location_hint": "section_content_location_not_published",
+          "geometry_status": "not_available_without_public_blank_notice_pdf",
+          "localizations": {
+            "en": {
+              "label": "Name on CRA file",
+              "description": "Name associated with the assessed return.",
+              "label_status": "guide_concept_not_exact_print_label"
+            },
+            "fr": {
+              "label": "Nom au dossier de l’ARC",
+              "description": "Nom associé à la déclaration ayant fait l’objet d’une cotisation.",
+              "label_status": "guide_concept_not_exact_print_label"
+            }
+          }
+        },
+        {
+          "field_key": "recipient_mailing_address",
+          "value_type": "text",
+          "cardinality": "one",
+          "sensitivity": "personal_information",
+          "location_hint": "section_content_location_not_published",
+          "geometry_status": "not_available_without_public_blank_notice_pdf",
+          "localizations": {
+            "en": {
+              "label": "Mailing address on CRA file",
+              "description": "Address to which the notice is associated or mailed.",
+              "label_status": "guide_concept_not_exact_print_label"
+            },
+            "fr": {
+              "label": "Adresse postale au dossier de l’ARC",
+              "description": "Adresse associée à l’avis ou à laquelle il est posté.",
+              "label_status": "guide_concept_not_exact_print_label"
+            }
+          }
+        },
+        {
+          "field_key": "processing_tax_centre",
+          "value_type": "text",
+          "cardinality": "optional",
+          "sensitivity": "ordinary",
+          "location_hint": "section_content_location_not_published",
+          "geometry_status": "not_available_without_public_blank_notice_pdf",
+          "localizations": {
+            "en": {
+              "label": "Tax centre",
+              "description": "Tax centre where CRA processed the return.",
+              "label_status": "guide_concept_not_exact_print_label"
+            },
+            "fr": {
+              "label": "Centre fiscal",
+              "description": "Centre fiscal où l’ARC a traité la déclaration.",
+              "label_status": "guide_concept_not_exact_print_label"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "section_key": "notice_details",
+      "display_order": 1,
+      "optional": false,
+      "location_hint": "Upper identification block shown in the official locator illustration; this is a partial image, not page geometry.",
+      "geometry_status": "partial_illustration_no_pdf_geometry",
+      "localizations": {
+        "en": {
+          "title": "Notice details",
+          "description": "The official locator image shows the notice identifier block with a masked SIN, tax year, and issue date."
+        },
+        "fr": {
+          "title": "Détails concernant l’avis",
+          "description": "L’image officielle montre le bloc d’identification avec un NAS masqué, l’année d’imposition et la date de l’avis."
+        }
+      },
+      "fields": [
+        {
+          "field_key": "sin_or_ttn_last_four",
+          "value_type": "identifier",
+          "cardinality": "one",
+          "sensitivity": "highly_sensitive",
+          "location_hint": "Notice details block; partial CRA illustration only.",
+          "geometry_status": "not_available_without_public_blank_notice_pdf",
+          "localizations": {
+            "en": {
+              "label": "Last four digits of SIN or TTN",
+              "description": "Four-digit suffix of the Social Insurance Number or Temporary Taxation Number.",
+              "label_status": "official_guide_concept"
+            },
+            "fr": {
+              "label": "Quatre derniers chiffres du NAS ou du NIT",
+              "description": "Suffixe de quatre chiffres du numéro d’assurance sociale ou du numéro d’impôt temporaire.",
+              "label_status": "official_guide_concept"
+            }
+          },
+          "normalization_pattern": "^[0-9]{4}$"
+        },
+        {
+          "field_key": "assessed_tax_year",
+          "value_type": "year",
+          "cardinality": "one",
+          "sensitivity": "ordinary",
+          "location_hint": "Notice details block; partial CRA illustration only.",
+          "geometry_status": "not_available_without_public_blank_notice_pdf",
+          "localizations": {
+            "en": {
+              "label": "Tax year",
+              "description": "Tax year of the assessed or reassessed return.",
+              "label_status": "official_guide_concept"
+            },
+            "fr": {
+              "label": "Année d’imposition",
+              "description": "Année d’imposition de la déclaration ayant fait l’objet d’une cotisation ou nouvelle cotisation.",
+              "label_status": "official_guide_concept"
+            }
+          }
+        },
+        {
+          "field_key": "notice_issue_date",
+          "value_type": "date",
+          "cardinality": "one",
+          "sensitivity": "ordinary",
+          "location_hint": "Notice details block; partial CRA illustration only.",
+          "geometry_status": "not_available_without_public_blank_notice_pdf",
+          "localizations": {
+            "en": {
+              "label": "Date issued",
+              "description": "Date CRA issued this notice.",
+              "label_status": "official_guide_concept"
+            },
+            "fr": {
+              "label": "Date d’émission",
+              "description": "Date à laquelle l’ARC a émis l’avis.",
+              "label_status": "official_guide_concept"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "section_key": "netfile_access",
+      "display_order": 2,
+      "optional": true,
+      "location_hint": "Right side of the notice per CRA guidance; exact page coordinates are not published.",
+      "geometry_status": "location_hint_only_no_source_pdf_geometry",
+      "localizations": {
+        "en": {
+          "title": "NETFILE access code",
+          "description": "An eight-character code, when one exists, used by tax software for electronic filing; it may be absent for a first return."
+        },
+        "fr": {
+          "title": "Code d’accès IMPÔTNET",
+          "description": "Code de huit caractères, lorsqu’il existe, utilisé par les logiciels d’impôt pour la production électronique; il peut être absent pour une première déclaration."
+        }
+      },
+      "fields": [
+        {
+          "field_key": "netfile_access_code",
+          "value_type": "identifier",
+          "cardinality": "optional",
+          "sensitivity": "authentication_secret",
+          "location_hint": "Right side of the notice according to CRA guidance; image highlights an example.",
+          "geometry_status": "not_available_without_public_blank_notice_pdf",
+          "localizations": {
+            "en": {
+              "label": "NETFILE access code",
+              "description": "Eight letters and/or digits, located on the right side of the notice. This is sensitive authentication information.",
+              "label_status": "official_guide_concept"
+            },
+            "fr": {
+              "label": "Code d’accès IMPÔTNET",
+              "description": "Huit lettres et/ou chiffres, situé du côté droit de l’avis. Il s’agit d’un renseignement d’authentification sensible.",
+              "label_status": "official_guide_concept"
+            }
+          },
+          "normalization_pattern": "^[A-Z0-9]{8}$"
+        }
+      ]
+    },
+    {
+      "section_key": "account_summary",
+      "display_order": 3,
+      "optional": false,
+      "location_hint": "Account summary section; exact page coordinates are not published.",
+      "geometry_status": "location_hint_only_no_source_pdf_geometry",
+      "localizations": {
+        "en": {
+          "title": "Account summary",
+          "description": "Shows the result of the assessed return, including refund, amount due, or nil balance."
+        },
+        "fr": {
+          "title": "En résumé",
+          "description": "Indique le résultat de la déclaration cotisée, notamment le remboursement, le montant dû ou le solde néant."
+        }
+      },
+      "fields": [
+        {
+          "field_key": "account_outcome",
+          "value_type": "enum",
+          "cardinality": "one",
+          "sensitivity": "ordinary",
+          "location_hint": "section_content_location_not_published",
+          "geometry_status": "not_available_without_public_blank_notice_pdf",
+          "localizations": {
+            "en": {
+              "label": "Refund / amount due / nil balance",
+              "description": "One of the three account-summary outcomes documented by CRA.",
+              "label_status": "official_guide_concept"
+            },
+            "fr": {
+              "label": "Remboursement / montant dû / solde néant",
+              "description": "L’un des trois résultats du sommaire du compte décrits par l’ARC.",
+              "label_status": "official_guide_concept"
+            }
+          },
+          "options": [
+            {
+              "value": "refund",
+              "localizations": {
+                "en": {
+                  "label": "Refund"
+                },
+                "fr": {
+                  "label": "Remboursement"
+                }
+              }
+            },
+            {
+              "value": "amount_due",
+              "localizations": {
+                "en": {
+                  "label": "Amount due"
+                },
+                "fr": {
+                  "label": "Montant dû"
+                }
+              }
+            },
+            {
+              "value": "nil",
+              "localizations": {
+                "en": {
+                  "label": "Balance: Nil"
+                },
+                "fr": {
+                  "label": "Solde : Néant"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "field_key": "account_summary_amount",
+          "value_type": "decimal",
+          "cardinality": "optional",
+          "sensitivity": "ordinary",
+          "location_hint": "section_content_location_not_published",
+          "geometry_status": "not_available_without_public_blank_notice_pdf",
+          "localizations": {
+            "en": {
+              "label": "Account summary amount",
+              "description": "Amount associated with the refund or balance due; absent for a nil balance.",
+              "label_status": "guide_concept_not_exact_print_label"
+            },
+            "fr": {
+              "label": "Montant du sommaire du compte",
+              "description": "Montant associé au remboursement ou au solde dû; absent lorsque le solde est néant.",
+              "label_status": "guide_concept_not_exact_print_label"
+            }
+          },
+          "currency": "CAD"
+        },
+        {
+          "field_key": "prior_balance_due",
+          "value_type": "decimal",
+          "cardinality": "optional",
+          "sensitivity": "ordinary",
+          "location_hint": "section_content_location_not_published",
+          "geometry_status": "not_available_without_public_blank_notice_pdf",
+          "localizations": {
+            "en": {
+              "label": "Previous balance owing",
+              "description": "A previous assessment balance may also appear.",
+              "label_status": "guide_concept_not_exact_print_label"
+            },
+            "fr": {
+              "label": "Solde dû d’une cotisation précédente",
+              "description": "Un solde dû d’une cotisation précédente peut aussi apparaître.",
+              "label_status": "guide_concept_not_exact_print_label"
+            }
+          },
+          "currency": "CAD"
+        },
+        {
+          "field_key": "penalties_and_interest",
+          "value_type": "decimal",
+          "cardinality": "optional",
+          "sensitivity": "ordinary",
+          "location_hint": "section_content_location_not_published",
+          "geometry_status": "not_available_without_public_blank_notice_pdf",
+          "localizations": {
+            "en": {
+              "label": "Penalties and interest",
+              "description": "Penalties and interest on an amount owed, if applicable.",
+              "label_status": "guide_concept_not_exact_print_label"
+            },
+            "fr": {
+              "label": "Pénalités et intérêts",
+              "description": "Pénalités et intérêts sur un montant dû, s’il y a lieu.",
+              "label_status": "guide_concept_not_exact_print_label"
+            }
+          },
+          "currency": "CAD"
+        },
+        {
+          "field_key": "remittance_voucher_included",
+          "value_type": "boolean",
+          "cardinality": "optional",
+          "sensitivity": "ordinary",
+          "location_hint": "section_content_location_not_published",
+          "geometry_status": "not_available_without_public_blank_notice_pdf",
+          "localizations": {
+            "en": {
+              "label": "Paper remittance voucher present",
+              "description": "A paper notice with a balance owing includes a remittance voucher.",
+              "label_status": "guide_concept_not_exact_print_label"
+            },
+            "fr": {
+              "label": "Pièce de versement jointe à l’avis papier",
+              "description": "Un avis papier avec un montant dû comprend une pièce de versement.",
+              "label_status": "guide_concept_not_exact_print_label"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "section_key": "assessment_summary",
+      "display_order": 4,
+      "optional": false,
+      "location_hint": "Assessment-summary section; row/table coordinates vary and are not published.",
+      "geometry_status": "location_hint_only_no_source_pdf_geometry",
+      "localizations": {
+        "en": {
+          "title": "Tax assessment or reassessment",
+          "description": "Summary of return line numbers and amounts used to calculate the result; full detail is available in CRA My Account."
+        },
+        "fr": {
+          "title": "Cotisation ou nouvelle cotisation d’impôt",
+          "description": "Sommaire des numéros de ligne et des montants utilisés pour calculer le résultat; les détails complets sont dans Mon dossier de l’ARC."
+        }
+      },
+      "fields": [
+        {
+          "field_key": "assessed_line_amounts",
+          "value_type": "object",
+          "cardinality": "repeating",
+          "sensitivity": "ordinary",
+          "location_hint": "section_content_location_not_published",
+          "geometry_status": "not_available_without_public_blank_notice_pdf",
+          "localizations": {
+            "en": {
+              "label": "Assessed line amounts",
+              "description": "Repeated records pairing a T1 line number with the amount CRA used in its assessment.",
+              "label_status": "official_guide_concept"
+            },
+            "fr": {
+              "label": "Montants des lignes cotisées",
+              "description": "Enregistrements répétés associant un numéro de ligne T1 au montant utilisé par l’ARC dans sa cotisation.",
+              "label_status": "official_guide_concept"
+            }
+          },
+          "item_fields": [
+            {
+              "item_key": "tax_line_number",
+              "value_type": "identifier",
+              "localizations": {
+                "en": {
+                  "label": "T1 line number",
+                  "description": "CRA line identifier associated with an assessed amount."
+                },
+                "fr": {
+                  "label": "Numéro de ligne T1",
+                  "description": "Identifiant de ligne de l’ARC associé à un montant cotisé."
+                }
+              }
+            },
+            {
+              "item_key": "assessed_amount",
+              "value_type": "decimal",
+              "currency": "CAD",
+              "localizations": {
+                "en": {
+                  "label": "Assessed amount",
+                  "description": "Amount CRA used for the corresponding line in its assessment."
+                },
+                "fr": {
+                  "label": "Montant cotisé",
+                  "description": "Montant utilisé par l’ARC pour la ligne correspondante dans sa cotisation."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "field_key": "assessment_change_explanation",
+          "value_type": "text",
+          "cardinality": "optional",
+          "sensitivity": "ordinary",
+          "location_hint": "section_content_location_not_published",
+          "geometry_status": "not_available_without_public_blank_notice_pdf",
+          "localizations": {
+            "en": {
+              "label": "Explanation of changes",
+              "description": "Detailed explanation of changes or corrections made to the return.",
+              "label_status": "guide_concept_not_exact_print_label"
+            },
+            "fr": {
+              "label": "Explication des changements",
+              "description": "Explication détaillée des changements ou corrections apportés à la déclaration.",
+              "label_status": "guide_concept_not_exact_print_label"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "section_key": "rrsp_statement",
+      "display_order": 5,
+      "optional": true,
+      "location_hint": "Optional registered-plan statement; exact page coordinates and item rows vary.",
+      "geometry_status": "location_hint_only_no_source_pdf_geometry",
+      "localizations": {
+        "en": {
+          "title": "RRSP deduction limit and available contribution room",
+          "description": "Optional statement showing deduction limit, unused contributions, and available contribution room."
+        },
+        "fr": {
+          "title": "Maximum déductible au titre du REER et droits de cotisation disponibles",
+          "description": "Relevé facultatif indiquant le maximum déductible, les cotisations inutilisées et les droits de cotisation disponibles."
+        }
+      },
+      "fields": [
+        {
+          "field_key": "rrsp_deduction_limit",
+          "value_type": "decimal",
+          "cardinality": "optional",
+          "sensitivity": "ordinary",
+          "location_hint": "section_content_location_not_published",
+          "geometry_status": "not_available_without_public_blank_notice_pdf",
+          "localizations": {
+            "en": {
+              "label": "RRSP deduction limit",
+              "description": "Amount of RRSP contributions deductible for the next year.",
+              "label_status": "guide_concept_not_exact_print_label"
+            },
+            "fr": {
+              "label": "Maximum déductible au titre du REER",
+              "description": "Montant des cotisations au REER déductibles pour l’année suivante.",
+              "label_status": "guide_concept_not_exact_print_label"
+            }
+          },
+          "currency": "CAD"
+        },
+        {
+          "field_key": "rrsp_unused_contributions",
+          "value_type": "decimal",
+          "cardinality": "optional",
+          "sensitivity": "ordinary",
+          "location_hint": "section_content_location_not_published",
+          "geometry_status": "not_available_without_public_blank_notice_pdf",
+          "localizations": {
+            "en": {
+              "label": "Unused RRSP contributions",
+              "description": "Unused contributions reported from previous years.",
+              "label_status": "guide_concept_not_exact_print_label"
+            },
+            "fr": {
+              "label": "Cotisations inutilisées au REER",
+              "description": "Cotisations inutilisées déclarées au cours des années précédentes.",
+              "label_status": "guide_concept_not_exact_print_label"
+            }
+          },
+          "currency": "CAD"
+        },
+        {
+          "field_key": "rrsp_available_contribution_room",
+          "value_type": "decimal",
+          "cardinality": "optional",
+          "sensitivity": "ordinary",
+          "location_hint": "section_content_location_not_published",
+          "geometry_status": "not_available_without_public_blank_notice_pdf",
+          "localizations": {
+            "en": {
+              "label": "Available contribution room",
+              "description": "Available contribution room for the next year.",
+              "label_status": "guide_concept_not_exact_print_label"
+            },
+            "fr": {
+              "label": "Droits de cotisation disponibles",
+              "description": "Droits de cotisation disponibles pour l’année suivante.",
+              "label_status": "guide_concept_not_exact_print_label"
+            }
+          },
+          "currency": "CAD"
+        }
+      ]
+    },
+    {
+      "section_key": "hbp_statement",
+      "display_order": 6,
+      "optional": true,
+      "location_hint": "Optional plan statement; exact page coordinates vary.",
+      "geometry_status": "location_hint_only_no_source_pdf_geometry",
+      "localizations": {
+        "en": {
+          "title": "Home Buyers’ Plan statement",
+          "description": "Optional statement showing remaining HBP balance and minimum required repayment for the next year."
+        },
+        "fr": {
+          "title": "Relevé du Régime d’accession à la propriété",
+          "description": "Relevé facultatif indiquant le solde restant du RAP et le remboursement minimum exigé pour l’année suivante."
+        }
+      },
+      "fields": [
+        {
+          "field_key": "hbp_remaining_balance",
+          "value_type": "decimal",
+          "cardinality": "optional",
+          "sensitivity": "ordinary",
+          "location_hint": "section_content_location_not_published",
+          "geometry_status": "not_available_without_public_blank_notice_pdf",
+          "localizations": {
+            "en": {
+              "label": "Remaining HBP balance",
+              "description": "Remaining amount to repay under the Home Buyers’ Plan.",
+              "label_status": "guide_concept_not_exact_print_label"
+            },
+            "fr": {
+              "label": "Solde restant du RAP",
+              "description": "Montant restant à rembourser dans le cadre du Régime d’accession à la propriété.",
+              "label_status": "guide_concept_not_exact_print_label"
+            }
+          },
+          "currency": "CAD"
+        },
+        {
+          "field_key": "hbp_minimum_repayment",
+          "value_type": "decimal",
+          "cardinality": "optional",
+          "sensitivity": "ordinary",
+          "location_hint": "section_content_location_not_published",
+          "geometry_status": "not_available_without_public_blank_notice_pdf",
+          "localizations": {
+            "en": {
+              "label": "Minimum required repayment",
+              "description": "Minimum HBP repayment required for the next year.",
+              "label_status": "guide_concept_not_exact_print_label"
+            },
+            "fr": {
+              "label": "Remboursement minimum exigé",
+              "description": "Remboursement minimum au RAP exigé pour l’année suivante.",
+              "label_status": "guide_concept_not_exact_print_label"
+            }
+          },
+          "currency": "CAD"
+        }
+      ]
+    },
+    {
+      "section_key": "llp_statement",
+      "display_order": 7,
+      "optional": true,
+      "location_hint": "Optional plan statement; exact page coordinates vary.",
+      "geometry_status": "location_hint_only_no_source_pdf_geometry",
+      "localizations": {
+        "en": {
+          "title": "Lifelong Learning Plan statement",
+          "description": "Optional statement showing remaining LLP balance and minimum required repayment for the next year."
+        },
+        "fr": {
+          "title": "Relevé du Régime d’encouragement à l’éducation permanente",
+          "description": "Relevé facultatif indiquant le solde restant du REEP et le remboursement minimum exigé pour l’année suivante."
+        }
+      },
+      "fields": [
+        {
+          "field_key": "llp_remaining_balance",
+          "value_type": "decimal",
+          "cardinality": "optional",
+          "sensitivity": "ordinary",
+          "location_hint": "section_content_location_not_published",
+          "geometry_status": "not_available_without_public_blank_notice_pdf",
+          "localizations": {
+            "en": {
+              "label": "Remaining LLP balance",
+              "description": "Remaining amount to repay under the Lifelong Learning Plan.",
+              "label_status": "guide_concept_not_exact_print_label"
+            },
+            "fr": {
+              "label": "Solde restant du REEP",
+              "description": "Montant restant à rembourser dans le cadre du Régime d’encouragement à l’éducation permanente.",
+              "label_status": "guide_concept_not_exact_print_label"
+            }
+          },
+          "currency": "CAD"
+        },
+        {
+          "field_key": "llp_minimum_repayment",
+          "value_type": "decimal",
+          "cardinality": "optional",
+          "sensitivity": "ordinary",
+          "location_hint": "section_content_location_not_published",
+          "geometry_status": "not_available_without_public_blank_notice_pdf",
+          "localizations": {
+            "en": {
+              "label": "Minimum required repayment",
+              "description": "Minimum LLP repayment required for the next year.",
+              "label_status": "guide_concept_not_exact_print_label"
+            },
+            "fr": {
+              "label": "Remboursement minimum exigé",
+              "description": "Remboursement minimum au REEP exigé pour l’année suivante.",
+              "label_status": "guide_concept_not_exact_print_label"
+            }
+          },
+          "currency": "CAD"
+        }
+      ]
+    },
+    {
+      "section_key": "fhsa_statement",
+      "display_order": 8,
+      "optional": true,
+      "location_hint": "Optional plan statement; exact page coordinates vary.",
+      "geometry_status": "location_hint_only_no_source_pdf_geometry",
+      "localizations": {
+        "en": {
+          "title": "FHSA participation room statement",
+          "description": "Optional statement showing FHSA participation room for next year and unused contributions available for future deduction."
+        },
+        "fr": {
+          "title": "Relevé des droits de participation au CELIAPP",
+          "description": "Relevé facultatif indiquant les droits de participation au CELIAPP pour l’année suivante et les cotisations inutilisées déductibles ultérieurement."
+        }
+      },
+      "fields": [
+        {
+          "field_key": "fhsa_participation_room",
+          "value_type": "decimal",
+          "cardinality": "optional",
+          "sensitivity": "ordinary",
+          "location_hint": "section_content_location_not_published",
+          "geometry_status": "not_available_without_public_blank_notice_pdf",
+          "localizations": {
+            "en": {
+              "label": "FHSA participation room",
+              "description": "Available participation room for the next year.",
+              "label_status": "guide_concept_not_exact_print_label"
+            },
+            "fr": {
+              "label": "Droits de participation au CELIAPP",
+              "description": "Droits de participation disponibles pour l’année suivante.",
+              "label_status": "guide_concept_not_exact_print_label"
+            }
+          },
+          "currency": "CAD"
+        },
+        {
+          "field_key": "fhsa_unused_deductible_contributions",
+          "value_type": "decimal",
+          "cardinality": "optional",
+          "sensitivity": "ordinary",
+          "location_hint": "section_content_location_not_published",
+          "geometry_status": "not_available_without_public_blank_notice_pdf",
+          "localizations": {
+            "en": {
+              "label": "Unused contributions available to deduct",
+              "description": "Unused FHSA contributions that can be deducted in future years.",
+              "label_status": "guide_concept_not_exact_print_label"
+            },
+            "fr": {
+              "label": "Cotisations inutilisées pouvant être déduites",
+              "description": "Cotisations inutilisées au CELIAPP qui peuvent être déduites au cours des années à venir.",
+              "label_status": "guide_concept_not_exact_print_label"
+            }
+          },
+          "currency": "CAD"
+        },
+        {
+          "field_key": "fhsa_excess_amount",
+          "value_type": "decimal",
+          "cardinality": "optional",
+          "sensitivity": "ordinary",
+          "location_hint": "section_content_location_not_published",
+          "geometry_status": "not_available_without_public_blank_notice_pdf",
+          "localizations": {
+            "en": {
+              "label": "Excess FHSA amount",
+              "description": "Excess amount, if contributions or transfers exceed participation room.",
+              "label_status": "guide_concept_not_exact_print_label"
+            },
+            "fr": {
+              "label": "Excédent de CELIAPP",
+              "description": "Montant excédentaire si les cotisations ou transferts dépassent les droits de participation.",
+              "label_status": "guide_concept_not_exact_print_label"
+            }
+          },
+          "currency": "CAD"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "An NOA/NOR is a CRA-issued assessment output, not a blank fillable CRA form.",
+    "CRA account documents are personalized; the public guide provides section descriptions and only a partial locator illustration.",
+    "No PDF bounding boxes are asserted. All positions are qualitative hints until a full, authorized, non-personalized sample PDF is available.",
+    "The NETFILE access code is authentication data and must be treated as highly sensitive."
+  ]
+}

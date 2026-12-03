@@ -24,7 +24,49 @@ npm run render-batch-check -- \
   --fields-json /path/to/expected-fields.json
 ```
 
-Each entry has `field_name`, an expected state, and integer `page_index`. Use `expected_value` for text/value controls, `expected_checked` for a single checkbox or radio input, `expected_selected_index` for a choice group rendered as checkboxes or radios, or `expected_radio_index` for a radio group. Value controls may specify `expected_initial_value` when the source PDF intentionally prepopulates the field; otherwise the checker requires a blank baseline. The report includes the template/output hashes and a visibility/value/state result with viewport geometry for every field.
+Each entry has `field_name`, an expected state, and integer `page_index`. Use `expected_value` for text/value controls, `expected_checked` for a single checkbox or radio input, `expected_selected_index` for a choice group rendered as checkboxes or radios, or `expected_radio_index` for a radio group. Value controls may specify `expected_initial_value` when the source PDF intentionally prepopulates the field; otherwise the checker requires a blank baseline. The report includes the template/output hashes and a visibility/value/state result for every field, with both viewport CSS-pixel geometry and page-relative top-left PDF-point geometry (`page_index`, `bbox_page_top_left_pdf_points`, and `page_size_pdf_points`). This geometry is renderer evidence for the checked PDF.js control; it does not approve a semantic field mapping by itself.
+
+For pure XFA controls with no native field name, an expected-field entry can select the rendered control by exact localized `field_label`; include its raw XFA `template_path` as provenance. Named controls can keep using `field_name` and add the same path/label identity when it matches one raw XFA instance. If the same accessible label occurs more than once, `field_match_index` selects a zero-based matching occurrence. Run:
+
+```sh
+cra-forms ingest-xfa-geometry-batch --database catalog.sqlite --report batch-report.json
+```
+
+The importer verifies the source hash, PDF.js appearance status, page-bounded coordinates, and a unique raw XFA path/label pair before atomically saving any records. Entries that omit either XFA identity value remain appearance-checked but are not imported; this is useful for grouped controls whose one semantic value spans multiple raw paths. Imported geometry remains `review_required` and does not promote semantic or fill support.
+
+The same report can be attached to an unclassified generic-intake document (without a catalog manifest):
+
+```sh
+cra-forms ingest-intake-xfa-geometry-batch --database intake.sqlite --report batch-report.json
+cra-forms describe-intake --database intake.sqlite --sha256 TEMPLATE_SHA256
+```
+
+The generic importer requires the report's template hash to identify an XFA document already in the intake database. Every imported XFA path/label must resolve to exactly one generic candidate; it validates the complete report before writing. The boxes then appear as `rendered_geometry_candidates` in generic intake descriptions and XFA read results, with `review_required` status. This batch mode only stores boxes for the fields selected and verified in the render batch; use the discovery mode below to inventory unchecked controls geometrically.
+
+For XFA PDFs, `--discover-controls true` inventories visible controls directly from a blank baseline, without a field list or values:
+
+```sh
+npm run render-batch-check -- \
+  --baseline-pdf /path/to/blank-xfa.pdf \
+  --discover-controls true \
+  --output-json discovered-controls.json
+cra-forms ingest-intake-xfa-geometry-discovery \
+  --database intake.sqlite --report discovered-controls.json
+```
+
+The discovery importer first joins exact accessible labels to unique raw XFA candidates. For unlabeled or repeated-label controls between two such matches, it can also use PDF.js's generated XFA field-ID order when the anchor order is monotonic, raw candidates and rendered controls in the gap match one-for-one, and control types agree. Any gap that fails these checks remains unresolved and is counted; no positional guess is written. Discovery is geometry evidence only: it does not verify field values, assign printed box/line semantics, or promote fill readiness. The bilingual T1135 geometry-only regression discovers and stores all 125 raw XFA UI candidates in both editions: English maps five by anchored order and French maps eight; the rest map by exact labels.
+
+To carry discovered boxes from generic intake into an already-ingested catalog artifact, run `promote-intake-xfa-geometry --intake-database intake.sqlite --catalog-database catalog.sqlite --sha256 <blank-pdf-sha256>`. The command validates the same PDF hash, then requires an exact XFA path, accessible-label, and input-type match to a unique catalog instance. Ambiguous rows stay in the unresolved report. Promoted boxes remain review-required geometry evidence and do not approve semantic mappings or fill behavior. Browser-backed E2Es verify promotion of all 125 T1135, 338 T2, and 262 federal T1 controls per exercised language into their catalog databases without a second renderer pass.
+
+Hybrid T2 PDFs can expose native XFA field names instead of accessible labels. Discovery also normalizes XFA occurrence indices to match exact raw template paths, accepts a unique ordered path subsequence for renderer-added wrapper subforms, and maps radio groups to `OptionN` children only when group size and control types agree. The federal T2 integration discovers and stores 338 control boxes; 30 additional raw nodes have no separate rendered widget and remain unboxed. These geometry matches remain review-required.
+
+The bilingual 2025 federal T1 5000-R PDFs expose no accessible labels in PDF.js. Their 262 visible controls map through normalized raw XFA paths and complete checkbox/radio option groups. The discovery renderer allows XFA layers additional time to populate after page scrolling; this prevents late controls from being missed on these 8-page returns. Thirty-two raw XFA candidates per edition have no separate visible widget and remain unboxed.
+
+When repeated XFA instances have native names that differ only by `[n]` indices,
+the checker normally treats them as one group after removing those indices. To
+verify one instance at a time, provide `widget_occurrence` with the zero-based
+position among controls with that normalized name. This selector is for scalar
+value fields; choice groups continue to use their ordered group checks.
 
 To run its pytest integration test from the repository root, set `CRA_PDFJS_RENDER=1` before running `tests/test_pdfjs_render.py`.
 

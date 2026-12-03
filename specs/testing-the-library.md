@@ -679,6 +679,11 @@ bounding box. For French, use the hash-pinned request in
 `specs/examples/t1-5000-r-generic-fill.fr.json`; do not reuse its hash and
 candidate IDs for another edition.
 
+When running this path against a local file with pinned CRA source metadata,
+also pass `--source-url` with the official PDF link. This preserves that link
+and any supplied landing-page URL/hash in the SQLite source ledger. The generic
+intake still marks extracted field mappings for review.
+
 The same commands for French are:
 
 ```sh
@@ -698,6 +703,47 @@ uv run python -m cra_forms read-intake \
 ```
 
 The French values are `Codex`, `Pipeline`, province choice `1`, and `1234.56`.
+
+## Generic T776 extraction and full writable-field roundtrip
+
+T776 can also be processed directly from its fillable PDF without importing a
+semantic manifest. This regression intakes both CRA editions, reads all 497
+XFA candidates, fills every uniquely bound blank field, and reads the values
+back. Candidate fields stay review-required because a structural field ID is
+not by itself a reviewed box number or tax meaning.
+
+Run the bilingual structural roundtrip:
+
+```sh
+uv run --active pytest -q \
+  tests/test_t1_supporting_intake.py::test_t776_all_supported_candidates_roundtrip_without_semantic_manifest
+```
+
+To also verify that each synthetic value is visible in the intended PDF widget,
+install the PDF.js renderer dependencies and run:
+
+```sh
+CRA_PDFJS_RENDER=1 uv run --active pytest -q \
+  tests/test_t1_supporting_intake.py::test_t776_all_supported_candidates_roundtrip_without_semantic_manifest
+```
+
+The appearance check passed for all 434 English and 446 French writable
+candidates. It leaves 61 English and 49 French controls unsupported rather than
+guessing how to operate them. The test uses generated sample values only; it
+does not calculate or validate tax amounts.
+
+Two parent Yes/No groups have multiple widgets by design. Their separate
+regression verifies that the XFA choice order exactly matches the PDF radio
+export values, then fills one Yes and one No group in both languages and checks
+their appearance with PDF.js:
+
+```sh
+CRA_PDFJS_RENDER=1 uv run --active pytest -q \
+  tests/test_t1_supporting_intake.py::test_t776_exclusive_radio_groups_roundtrip_bilingually
+```
+
+The parent groups remain separate from their child-option candidates so one
+request does not write the same radio group through two different controls.
 
 ## Manifest-free T2201 supporting-form roundtrip
 

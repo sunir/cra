@@ -182,9 +182,11 @@ def test_t5_box30_through_federal_worksheet_transfers_to_t1_return(tmp_path, lan
                 assert read_value["value"] == readonly_values[field["field_id"]]
                 assert read_value["value_status"] == "present"
             else:
-                assert read_value["value"] is None
-                assert read_value["value_status"] == "conflicting"
-                assert read_value["raw_value"]["pdf"] == readonly_values[field["field_id"]]
+                # These calculated percentage widgets have exact PDF bindings
+                # and explicit no-XFA-bind status, so read the serialized PDF
+                # value even when synthetic input is outside the CRA table.
+                assert read_value["value"] == readonly_values[field["field_id"]]
+                assert read_value["value_status"] == "present"
         else:
             assert read_value["value"] == readonly_values[field["field_id"]]
             assert read_value["value_status"] == "present"

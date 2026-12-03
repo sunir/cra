@@ -1,0 +1,932 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cra-forms.invalid/schemas/generic-intake-result.schema.json",
+  "title": "Generic CRA PDF intake result",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "operation",
+    "status",
+    "documents"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "3"
+    },
+    "operation": {
+      "const": "describe-intake"
+    },
+    "status": {
+      "const": "review_required"
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "sha256",
+          "identity",
+          "pdf",
+          "sources",
+          "pages",
+          "text_spans",
+          "pdf_rule_candidates",
+          "controls",
+          "field_candidates",
+          "xfa_fields",
+          "static_layout",
+          "landing_evidence",
+          "purpose_evidence_candidates"
+        ],
+        "properties": {
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "identity": {
+            "type": "object"
+          },
+          "pdf": {
+            "type": "object",
+            "required": [
+              "page_count",
+              "acroform_field_count",
+              "widget_count",
+              "has_xfa",
+              "extractor_version",
+              "signature_status",
+              "signature_evidence",
+              "intake_status"
+            ],
+            "properties": {
+              "page_count": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "acroform_field_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "widget_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "has_xfa": {
+                "type": "boolean"
+              },
+              "xfa_template_sha256": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "acroform_structure_sha256": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "static_layout_structure_sha256": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "signature_status": {
+                "enum": ["unsigned", "reader_extensions_signature", "document_signature", "document_and_reader_extensions_signatures", "not_assessed"]
+              },
+              "signature_evidence": {
+                "type": "array",
+                "items": {"type": "string", "minLength": 1}
+              },
+              "extractor_version": {
+                "type": "string"
+              },
+              "intake_status": {
+                "const": "review_required"
+              }
+            }
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "landing_evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "form_id",
+                "language",
+                "title_candidate",
+                "landing_url",
+                "landing_sha256",
+                "index_url",
+                "index_sha256",
+                "page_heading_candidate",
+                "meta_description_candidate",
+                "purpose_candidate",
+                "purpose_method",
+                "paragraphs",
+                "evidence_method",
+                "evidence_version",
+                "review_status",
+                "rule_candidates"
+              ],
+              "properties": {
+                "form_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "language": {
+                  "enum": [
+                    "en",
+                    "fr"
+                  ]
+                },
+                "title_candidate": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "landing_url": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "page_form_id_candidate": {
+                  "oneOf": [
+                    {"type": "null"},
+                    {
+                      "type": "object",
+                      "required": ["value", "method", "review_status", "source_url", "source_sha256"],
+                      "properties": {
+                        "value": {"type": "string", "minLength": 1},
+                        "method": {"const": "cra_landing_url_slug_v2"},
+                        "review_status": {"const": "review_required"},
+                        "source_url": {"type": "string", "format": "uri"},
+                        "source_sha256": {
+                          "type": ["string", "null"],
+                          "pattern": "^[a-f0-9]{64}$"
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "landing_sha256": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "index_url": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "index_sha256": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "pdf_url": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "artifact_sha256": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "discovery_status": {
+                  "type": "string"
+                },
+                "page_heading_candidate": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "meta_description_candidate": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "purpose_candidate": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "purpose_method": {
+                  "enum": [
+                    "meta_description",
+                    "first_intro_paragraph",
+                    "pdf-first-page-purpose-bullet-v1",
+                    "pdf-first-page-purpose-instruction-v1",
+                    "pdf-xfa-template-purpose-instruction-v1",
+                    null
+                  ]
+                },
+                "paragraphs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "evidence_method": {
+                  "enum": [
+                    "meta_description",
+                    "intro_paragraphs",
+                    "heading_only",
+                    "pdf-first-page-purpose-bullet-v1",
+                    "pdf-first-page-purpose-instruction-v1",
+                    "pdf-xfa-template-purpose-instruction-v1"
+                  ]
+                },
+                "evidence_version": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "review_status": {
+                  "enum": [
+                    "review_required",
+                    null
+                  ]
+                },
+                "rule_candidates": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "candidate_id",
+                      "paragraph_index",
+                      "text",
+                      "kind_candidate",
+                      "source_url",
+                      "source_landing_sha256",
+                      "extraction_method",
+                      "review_status",
+                      "logic_status"
+                    ],
+                    "properties": {
+                      "candidate_id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "paragraph_index": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "text": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "kind_candidate": {
+                        "enum": [
+                          "eligibility_condition",
+                          "calculation_instruction",
+                          "form_instruction"
+                        ]
+                      },
+                      "source_url": {
+                        "type": "string"
+                      },
+                      "source_landing_sha256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      },
+                      "extraction_method": {
+                        "const": "cra-landing-directive-pattern-v3"
+                      },
+                      "review_status": {
+                        "const": "review_required"
+                      },
+                      "logic_status": {
+                        "const": "text_only"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "purpose_evidence_candidates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["source_role", "form_id", "language", "source_url", "source_sha256", "purpose_candidate", "extraction_method", "evidence_method", "review_status"],
+              "properties": {
+                "source_role": {"enum": ["form_landing_page", "form_pdf", "supporting_cra_source"]},
+                "form_id": {"type": "string", "minLength": 1},
+                "language": {"enum": ["en", "fr"]},
+                "source_url": {"type": "string", "format": "uri"},
+                "source_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+                "source_title": {"type": ["string", "null"]},
+                "purpose_candidate": {"type": "string", "minLength": 1},
+                "extraction_method": {"type": ["string", "null"]},
+                "evidence_method": {"type": ["string", "null"]},
+                "review_status": {"const": "review_required"}
+              },
+              "additionalProperties": false
+            }
+          },
+          "pages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "page_index": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "text_status": {
+                  "enum": [
+                    "extracted",
+                    "ocr_augmented",
+                    "ocr_augmentation_unavailable",
+                    "ocr_extracted",
+                    "ocr_empty",
+                    "ocr_unavailable",
+                    "no_embedded_text",
+                    "no_embedded_text_ocr_required"
+                  ]
+                },
+                "text_error": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "rotation": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    90,
+                    180,
+                    270
+                  ]
+                },
+                "media_box_pdf_user_space": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "crop_box_pdf_user_space": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              },
+              "required": [
+                "media_box_pdf_user_space",
+                "crop_box_pdf_user_space"
+              ]
+            }
+          },
+          "text_spans": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "page_index",
+                "span_index",
+                "extraction_method",
+                "x0",
+                "y0",
+                "x1",
+                "y1",
+                "text"
+              ],
+              "properties": {
+                "page_index": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "span_index": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "extraction_method": {
+                  "enum": [
+                    "embedded_text",
+                    "tesseract_ocr"
+                  ]
+                },
+                "x0": {
+                  "type": "number"
+                },
+                "y0": {
+                  "type": "number"
+                },
+                "x1": {
+                  "type": "number"
+                },
+                "y1": {
+                  "type": "number"
+                },
+                "text": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "pdf_rule_candidates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["candidate_id", "page_index", "span_index", "language", "text", "kind_candidate", "extraction_method", "review_status", "logic_status", "printed_reference_candidates", "field_phrase_candidates", "field_relation_candidates", "evidence_extraction_methods", "source_spans", "bbox", "bbox_coordinate_space"],
+              "properties": {
+                "candidate_id": {"type": "string"},
+                "page_index": {"type": "integer", "minimum": 0},
+                "span_index": {"type": "integer", "minimum": 0},
+                "language": {"enum": ["en", "fr", "und"]},
+                "text": {"type": "string"},
+                "kind_candidate": {"enum": ["eligibility_condition", "calculation_instruction", "form_instruction"]},
+                "extraction_method": {"const": "generic-pdf-directive-paragraph-v13"},
+                "review_status": {"const": "review_required"},
+                "logic_status": {"const": "text_only"},
+                "printed_reference_candidates": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["reference_index", "kind_candidate", "mention_text", "identifiers", "relation_candidate", "role_candidate", "role_method", "extraction_method", "review_status", "resolution_status", "same_document_field_match_candidates"],
+                    "properties": {
+                      "reference_index": {"type": "integer", "minimum": 0},
+                      "kind_candidate": {"enum": ["line", "box"]},
+                      "mention_text": {"type": "string", "minLength": 1},
+                      "identifiers": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[0-9]{1,6}$"}},
+                      "relation_candidate": {"enum": ["single", "list", "range"]},
+                      "role_candidate": {"enum": ["source", "destination", "unspecified"]},
+                      "role_method": {"type": "string", "minLength": 1},
+                      "extraction_method": {"const": "generic-pdf-rule-printed-reference-v1"},
+                      "review_status": {"const": "review_required"},
+                      "resolution_status": {"const": "unresolved"},
+                      "same_document_field_match_candidates": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": ["field_candidate_id", "identifier", "kind_candidate", "source_ref", "value_type_candidate", "language", "description_candidate", "match_method", "review_status", "target_status"],
+                          "properties": {
+                            "field_candidate_id": {"type": "string"},
+                            "identifier": {"type": "string", "pattern": "^[0-9]{1,6}$"},
+                            "kind_candidate": {"enum": ["line", "box"]},
+                            "source_ref": {"type": "string"},
+                            "value_type_candidate": {"type": "string"},
+                            "language": {"enum": ["en", "fr", "und", null]},
+                            "description_candidate": {"type": ["string", "null"]},
+                            "match_method": {"enum": ["same_document_exact_printed_identifier_v1", "same_document_exact_checkbox_option_label_v1"]},
+                            "review_status": {"const": "review_required"},
+                            "target_status": {"const": "unresolved"}
+                          },
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "field_phrase_candidates": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["phrase_index", "phrase_text", "normalized_phrase", "page_index_hint", "role_candidate", "role_method", "extraction_method", "review_status", "field_match_candidates"],
+                    "properties": {
+                      "phrase_index": {"type": "integer", "minimum": 0},
+                      "phrase_text": {"type": "string", "minLength": 1},
+                      "normalized_phrase": {"type": "string", "minLength": 1},
+                      "page_index_hint": {"type": ["integer", "null"], "minimum": 0},
+                      "role_candidate": {"enum": ["source", "destination", "unspecified"]},
+                      "role_method": {"type": "string", "minLength": 1},
+                      "extraction_method": {"const": "generic-pdf-rule-amount-letter-phrase-v1"},
+                      "review_status": {"const": "review_required"},
+                      "field_match_candidates": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": ["field_candidate_id", "source_ref", "value_type_candidate", "language", "description_candidate", "match_method", "review_status", "target_status"],
+                          "properties": {
+                            "field_candidate_id": {"type": "string"},
+                            "source_ref": {"type": "string"},
+                            "value_type_candidate": {"type": "string"},
+                            "language": {"enum": ["en", "fr", "und", null]},
+                            "description_candidate": {"type": ["string", "null"]},
+                            "match_method": {"enum": ["same_document_exact_amount_letter_path_leaf_v1", "same_document_exact_amount_letter_path_leaf_and_page_hint_v1"]},
+                            "review_status": {"const": "review_required"},
+                            "target_status": {"const": "unresolved"}
+                          },
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "field_relation_candidates": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["relation_index", "source_reference_index", "source_mention_text", "source_identifiers", "source_field_candidate_ids", "destination_endpoint_kind", "destination_reference_index", "destination_identifiers", "destination_phrase_index", "destination_phrase_text", "destination_mention_text", "destination_field_candidate_ids", "destination_form_id_candidates", "cross_document_target_status", "cross_document_field_match_candidates", "relation_candidate", "relation_method", "review_status", "resolution_status"],
+                    "properties": {
+                      "relation_index": {"type": "integer", "minimum": 0},
+                      "source_reference_index": {"type": "integer", "minimum": 0},
+                      "source_mention_text": {"type": "string", "minLength": 1},
+                      "source_identifiers": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[0-9]{1,6}$"}},
+                      "source_field_candidate_ids": {"type": "array", "items": {"type": "string"}},
+                      "destination_endpoint_kind": {"enum": ["field_phrase", "printed_reference"]},
+                      "destination_reference_index": {"type": ["integer", "null"], "minimum": 0},
+                      "destination_identifiers": {"type": "array", "items": {"type": "string", "pattern": "^[0-9]{1,6}$"}},
+                      "destination_phrase_index": {"type": ["integer", "null"], "minimum": 0},
+                      "destination_phrase_text": {"type": ["string", "null"]},
+                      "destination_mention_text": {"type": "string", "minLength": 1},
+                      "destination_field_candidate_ids": {"type": "array", "items": {"type": "string"}},
+                      "destination_form_id_candidates": {
+                        "type": "array", "items": {"type": "string", "pattern": "^T[12]SCH[0-9]{1,3}$"}, "uniqueItems": true
+                      },
+                      "cross_document_target_status": {
+                        "enum": ["target_form_not_detected", "target_not_ingested", "target_ingested_without_matching_field", "field_candidates_found"]
+                      },
+                      "cross_document_field_match_candidates": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": ["target_form_id_candidate", "target_sha256", "target_title_candidate", "target_source_url", "field_candidate_id", "printed_identifier", "source_ref", "value_type_candidate", "description_candidate", "review_status", "target_status"],
+                          "properties": {
+                            "target_form_id_candidate": {"type": "string", "pattern": "^T[12]SCH[0-9]{1,3}$"},
+                            "target_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+                            "target_title_candidate": {"type": ["string", "null"]},
+                            "target_source_url": {"type": ["string", "null"]},
+                            "field_candidate_id": {"type": "string", "minLength": 1},
+                            "printed_identifier": {"type": "string", "pattern": "^[0-9]{1,6}$"},
+                            "source_ref": {"type": "string", "minLength": 1},
+                            "value_type_candidate": {"type": "string", "minLength": 1},
+                            "description_candidate": {"type": ["string", "null"]},
+                            "review_status": {"const": "review_required"},
+                            "target_status": {"const": "unresolved"}
+                          },
+                          "additionalProperties": false
+                        }
+                      },
+                      "relation_candidate": {"const": "source_to_destination"},
+                      "relation_method": {"enum": ["same_rule_directional_mention_cues_v1", "same_rule_directional_printed_reference_cues_v1"]},
+                      "review_status": {"const": "review_required"},
+                      "resolution_status": {"const": "unresolved"}
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "evidence_extraction_methods": {"type": "array", "items": {"enum": ["embedded_text", "tesseract_ocr"]}, "uniqueItems": true},
+                "source_spans": {
+                  "type": "array", "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "required": ["page_index", "span_index", "extraction_method", "text", "bbox", "bbox_coordinate_space"],
+                    "properties": {
+                      "page_index": {"type": "integer", "minimum": 0},
+                      "span_index": {"type": "integer", "minimum": 0},
+                      "extraction_method": {"enum": ["embedded_text", "tesseract_ocr"]},
+                      "text": {"type": "string"},
+                      "bbox": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+                      "bbox_coordinate_space": {"const": "crop_relative_top_left_rotated_pdf_points"}
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "bbox": {"type": ["array", "null"], "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+                "bbox_coordinate_space": {"const": "crop_relative_top_left_rotated_pdf_points"}
+              },
+              "additionalProperties": false
+            }
+          },
+          "controls": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "display_bbox": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "display_bbox_coordinate_space": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "pdf_user_bbox": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "pdf_user_bbox_coordinate_space": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "xfa_fields": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "static_layout": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "field_candidates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "candidate_id",
+                "source_kind",
+                "source_index",
+                "source_ref",
+                "semantic_key_candidate",
+                "occurrence_candidate",
+                "value_type_candidate",
+                "value_type_method",
+                "candidate_role",
+                "candidate_role_method",
+                "bbox_role_candidate",
+                "bbox_role_method",
+                "bbox_role_review_status",
+                "pdf_binding_status",
+                "printed_option_identifier_candidate",
+                "review_status",
+                "localization",
+                "widget_candidates"
+              ],
+              "properties": {
+                "candidate_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source_kind": {
+                  "enum": [
+                    "xfa",
+                    "acroform"
+                  ]
+                },
+                "source_index": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "source_ref": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "rendered_geometry_candidates": {
+                  "type": "array",
+                  "items": {"$ref": "#/$defs/renderedGeometryCandidate"}
+                },
+                "dataset_path_candidate": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "native_pdf_field_candidates": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "semantic_key_candidate": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "occurrence_candidate": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "value_type_candidate": {
+                  "enum": [
+                    "text",
+                    "identifier",
+                    "decimal",
+                    "integer",
+                    "percentage",
+                    "date",
+                    "boolean",
+                    "enum",
+                    "year",
+                    "unknown"
+                  ]
+                },
+                "value_type_method": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "access_candidate": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "format_picture": {
+                  "type": ["string", "null"]
+                },
+                "candidate_role": {
+                  "enum": [
+                    "xfa_ui_control_candidate",
+                    "xfa_no_recognized_ui_control",
+                    "acroform_widget_candidate"
+                  ]
+                },
+                "candidate_role_method": {"type": "string", "minLength": 1},
+                "bbox_role_candidate": {"enum": ["page_counter", null]},
+                "bbox_role_method": {"enum": ["xfa_page_counter_path_candidate_v1", null]},
+                "bbox_role_review_status": {"enum": ["review_required", null]},
+                "printed_identifier": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "printed_reference_candidates": {
+                  "type": "array",
+                  "items": {"$ref": "#/$defs/printedReferenceCandidate"}
+                },
+                "printed_option_identifier_candidate": {
+                  "type": ["string", "null"],
+                  "pattern": "^[0-9]{1,4}$"
+                },
+                "identifier_kind": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "dataset_status": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "pdf_binding_status": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "review_status": {
+                  "const": "review_required"
+                },
+                "localization": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "language": {"enum": ["en", "fr", "und", "bilingual"]},
+                    "description_candidate": {"type": ["string", "null"]},
+                    "fill_instruction_candidate": {"type": ["string", "null"]},
+                    "description_method": {"type": "string"},
+                    "instruction_method": {"type": ["string", "null"]},
+                    "localization_language_method": {"type": "string"}
+                  }
+                },
+                "widget_candidates": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "max_length": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ],
+                        "minimum": 0
+                      },
+                      "display_bbox": {
+                        "type": [
+                          "array",
+                          "null"
+                        ],
+                        "minItems": 4,
+                        "maxItems": 4,
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "display_bbox_coordinate_space": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "pdf_user_bbox": {
+                        "type": [
+                          "array",
+                          "null"
+                        ],
+                        "minItems": 4,
+                        "maxItems": 4,
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "pdf_user_bbox_coordinate_space": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "printedReferenceCandidate": {
+      "type": "object",
+      "required": ["reference_kind", "identifier", "mention_text", "extraction_method", "review_status"],
+      "properties": {
+        "reference_kind": {"enum": ["box", "line"]},
+        "identifier": {"type": "string", "minLength": 1},
+        "mention_text": {"type": "string", "minLength": 1},
+        "extraction_method": {"const": "field-accessible-label-box-line-reference-v1"},
+        "review_status": {"const": "review_required"}
+      },
+      "additionalProperties": false
+    },
+    "pdfRectangle": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "number"
+      }
+    },
+    "renderedGeometryCandidate": {
+      "type": "object",
+      "required": ["renderer", "renderer_version", "page_index", "bbox", "page_size_points", "coordinate_space", "review_status"],
+      "properties": {
+        "renderer": {"type": "string"},
+        "renderer_version": {"type": "string"},
+        "page_index": {"type": "integer", "minimum": 0},
+        "bbox": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+        "page_size_points": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "exclusiveMinimum": 0}},
+        "coordinate_space": {"const": "xfa_page_top_left_pdf_points"},
+        "css_pixels_per_pdf_point": {"type": "number", "exclusiveMinimum": 0},
+        "pdfjs_field_id": {"type": ["string", "null"]},
+        "source_label": {"type": "string"},
+        "input_pdf_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "extraction_method": {"type": "string"},
+        "review_status": {"const": "review_required"}
+      },
+      "additionalProperties": false
+    }
+  }
+}

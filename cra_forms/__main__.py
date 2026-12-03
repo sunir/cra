@@ -15,10 +15,16 @@ from .discover import (
     extract_landing_page, manifest_from_discovery_page, manifest_from_t2_schedule_inventory,
 )
 from .fetch import fetch_html, fetch_pdf
-from .geometry_ingest import ingest_pdfjs_xfa_geometry
+from .geometry_ingest import (
+    ingest_pdfjs_xfa_geometry, ingest_pdfjs_xfa_geometry_batch,
+    ingest_pdfjs_xfa_geometry_batch_generic,
+    ingest_pdfjs_xfa_geometry_discovery_generic,
+    promote_intake_xfa_geometry,
+)
 from .guide_ingest import ingest_guide_html
 from .index_discovery import discover_cra_form_index
 from .ingest import ingest_pdf
+from .layout_profile import describe_layout_profile, ingest_layout_profile
 from .override_migration import draft_mapping_override_migration
 from .pdf_safety import SignedPdfUnsupportedError
 from .generic_intake import describe_intake, ingest_unclassified_pdf, load_intake_ocr_spans
@@ -59,6 +65,7 @@ from .static_discovery import (
     EXTRACTOR_VERSION as STATIC_LAYOUT_EXTRACTOR_VERSION,
     apply_static_layout_mappings, discover_static_layout,
     persist_static_layout_discovery, reclassify_static_layout_types,
+    review_static_field_candidates,
 )
 from .static_crosswalk import draft_static_mapping_request, suggest_static_semantic_crosswalk
 from .xfa_crosswalk import suggest_xfa_crosswalk
@@ -121,6 +128,7 @@ def main() -> None:
     intake_source = intake_pdf.add_mutually_exclusive_group(required=True)
     intake_source.add_argument("--pdf", type=Path, help="local PDF artifact")
     intake_source.add_argument("--url", help="direct official CRA HTTPS PDF URL")
+    intake_pdf.add_argument("--source-url", help="official CRA PDF URL for a locally supplied --pdf")
     intake_pdf.add_argument("--artifact-dir", type=Path, default=Path("data/artifacts/unclassified-intake"))
     intake_pdf.add_argument("--database", type=Path, required=True)
     intake_pdf.add_argument("--form-id", help="CRA form identifier supplied by an official index or landing page")
@@ -247,6 +255,17 @@ def main() -> None:
     ingest_tree_command.add_argument("--database", type=Path, required=True)
     ingest_tree_command.add_argument("--include-document-coverage", action="store_true",
                                      help="compute detailed per-artifact unmapped field/XFA queues")
+    ingest_layout_profile_command = commands.add_parser(
+        "ingest-layout-profile", help="load a bilingual layout profile for a CRA-issued document"
+    )
+    ingest_layout_profile_command.add_argument("--profile", type=Path, required=True,
+                                               help="source-pinned bilingual JSON layout profile")
+    ingest_layout_profile_command.add_argument("--database", type=Path, required=True)
+    describe_layout_profile_command = commands.add_parser(
+        "describe-layout-profile", help="emit normalized fields for a document layout profile"
+    )
+    describe_layout_profile_command.add_argument("--profile-id", required=True)
+    describe_layout_profile_command.add_argument("--database", type=Path, required=True)
     ingest_page = commands.add_parser(
         "ingest-page", help="discover an official form page, select its PDF, and ingest it in one run"
     )
@@ -314,6 +333,31 @@ def main() -> None:
     )
     ingest_xfa_geometry.add_argument("--report", type=Path, required=True)
     ingest_xfa_geometry.add_argument("--database", type=Path, required=True)
+    ingest_xfa_geometry_batch = commands.add_parser(
+        "ingest-xfa-geometry-batch",
+        help="import a hash-pinned PDF.js batch appearance report as review-required geometry candidates",
+    )
+    ingest_xfa_geometry_batch.add_argument("--report", type=Path, required=True)
+    ingest_xfa_geometry_batch.add_argument("--database", type=Path, required=True)
+    ingest_intake_xfa_geometry_batch = commands.add_parser(
+        "ingest-intake-xfa-geometry-batch",
+        help="attach verified PDF.js XFA geometry to candidates in a generic-intake database",
+    )
+    ingest_intake_xfa_geometry_batch.add_argument("--report", type=Path, required=True)
+    ingest_intake_xfa_geometry_batch.add_argument("--database", type=Path, required=True)
+    ingest_intake_xfa_geometry_discovery = commands.add_parser(
+        "ingest-intake-xfa-geometry-discovery",
+        help="map discovered PDF.js XFA controls by unique accessible label and store review-required boxes",
+    )
+    ingest_intake_xfa_geometry_discovery.add_argument("--report", type=Path, required=True)
+    ingest_intake_xfa_geometry_discovery.add_argument("--database", type=Path, required=True)
+    promote_intake_xfa = commands.add_parser(
+        "promote-intake-xfa-geometry",
+        help="copy hash-matched generic XFA discovery boxes into a catalog database",
+    )
+    promote_intake_xfa.add_argument("--intake-database", type=Path, required=True)
+    promote_intake_xfa.add_argument("--catalog-database", type=Path, required=True)
+    promote_intake_xfa.add_argument("--sha256", required=True)
     discover = commands.add_parser("discover", help="extract source-linked candidates from one official CRA page")
     discover.add_argument("--url", required=True)
     discover.add_argument("--form-id", required=True, help="stable candidate identity for this page's form/package")
@@ -537,6 +581,15 @@ def main() -> None:
     )
     review_static.add_argument("--mapping", type=Path, required=True)
     review_static.add_argument("--database", type=Path, required=True)
+    review_candidates = commands.add_parser(
+        "review-static-candidates",
+        help="approve exact source-pinned static candidate IDs for read and fill",
+    )
+    review_candidates.add_argument("--source-sha256", required=True)
+    review_candidates.add_argument("--field-id", action="append", required=True)
+    review_candidates.add_argument("--reviewer", required=True)
+    review_candidates.add_argument("--rationale", required=True)
+    review_candidates.add_argument("--database", type=Path, required=True)
     suggest_crosswalk = commands.add_parser(
         "suggest-static-crosswalk",
         help="match discovered printed identifiers to same-form semantic fields for review",
@@ -864,7 +917,9 @@ def main() -> None:
     elif args.command == "intake-pdf":
         try:
             pdf_path = args.pdf
-            source_url = args.url
+            if args.url and args.source_url:
+                raise ValueError("--source-url is only valid with --pdf")
+            source_url = args.url or args.source_url
             if args.url:
                 pdf_path, _ = fetch_pdf(args.url, args.artifact_dir)
             result = ingest_unclassified_pdf(
@@ -964,6 +1019,20 @@ def main() -> None:
         except Exception as exc:
             _emit_error(exc, "ingest_tree")
             raise SystemExit(2)
+    elif args.command == "ingest-layout-profile":
+        try:
+            result = ingest_layout_profile(args.profile, args.database)
+            print(json.dumps(result, ensure_ascii=False, sort_keys=True))
+        except Exception as exc:
+            _emit_error(exc, "ingest_layout_profile")
+            raise SystemExit(2)
+    elif args.command == "describe-layout-profile":
+        try:
+            result = describe_layout_profile(args.database, args.profile_id)
+            print(json.dumps(result, ensure_ascii=False, sort_keys=True))
+        except Exception as exc:
+            _emit_error(exc, "describe_layout_profile")
+            raise SystemExit(2)
     elif args.command == "ingest-page":
         try:
             if args.url:
@@ -1045,6 +1114,36 @@ def main() -> None:
             print(json.dumps(result, ensure_ascii=False, sort_keys=True))
         except Exception as exc:
             _emit_error(exc, "ingest_xfa_geometry")
+            raise SystemExit(2)
+    elif args.command == "ingest-xfa-geometry-batch":
+        try:
+            result = ingest_pdfjs_xfa_geometry_batch(args.database, args.report)
+            print(json.dumps(result, ensure_ascii=False, sort_keys=True))
+        except Exception as exc:
+            _emit_error(exc, "ingest_xfa_geometry_batch")
+            raise SystemExit(2)
+    elif args.command == "ingest-intake-xfa-geometry-batch":
+        try:
+            result = ingest_pdfjs_xfa_geometry_batch_generic(args.database, args.report)
+            print(json.dumps(result, ensure_ascii=False, sort_keys=True))
+        except Exception as exc:
+            _emit_error(exc, "ingest_intake_xfa_geometry_batch")
+            raise SystemExit(2)
+    elif args.command == "ingest-intake-xfa-geometry-discovery":
+        try:
+            result = ingest_pdfjs_xfa_geometry_discovery_generic(args.database, args.report)
+            print(json.dumps(result, ensure_ascii=False, sort_keys=True))
+        except Exception as exc:
+            _emit_error(exc, "ingest_intake_xfa_geometry_discovery")
+            raise SystemExit(2)
+    elif args.command == "promote-intake-xfa-geometry":
+        try:
+            result = promote_intake_xfa_geometry(
+                args.intake_database, args.catalog_database, args.sha256,
+            )
+            print(json.dumps(result, ensure_ascii=False, sort_keys=True))
+        except Exception as exc:
+            _emit_error(exc, "promote_intake_xfa_geometry")
             raise SystemExit(2)
     elif args.command == "discover":
         try:
@@ -1489,6 +1588,16 @@ def main() -> None:
             print(json.dumps(result, ensure_ascii=False, sort_keys=True))
         except Exception as exc:
             _emit_error(exc, "review_static_layout")
+            raise SystemExit(2)
+    elif args.command == "review-static-candidates":
+        try:
+            result = review_static_field_candidates(
+                str(args.database), args.source_sha256, args.field_id,
+                args.reviewer, args.rationale,
+            )
+            print(json.dumps(result, ensure_ascii=False, sort_keys=True))
+        except Exception as exc:
+            _emit_error(exc, "review_static_candidates")
             raise SystemExit(2)
     elif args.command == "suggest-static-crosswalk":
         try:

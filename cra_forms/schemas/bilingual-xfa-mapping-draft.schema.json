@@ -33,11 +33,12 @@
           "control_states_candidate": {"type": "array"},
           "source_evidence": {
             "type": "object",
-            "required": ["source_sha256", "field_index", "template_path", "input_type", "control_type", "candidate_role", "candidate_role_method", "binding_status_candidate", "binding_status_method", "value_type_method", "bilingual_pairing_basis", "bilingual_pair_match_key", "options", "widgets"],
+            "required": ["source_sha256", "field_index", "template_path", "accessible_label", "input_type", "control_type", "candidate_role", "candidate_role_method", "binding_status_candidate", "binding_status_method", "value_type_method", "bilingual_pairing_basis", "bilingual_pair_match_key", "options", "widgets"],
             "properties": {
               "source_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
               "field_index": {"type": ["integer", "null"], "minimum": 0},
               "template_path": {"type": ["string", "null"]},
+              "accessible_label": {"type": ["string", "null"]},
               "input_type": {"type": ["string", "null"]},
               "control_type": {"type": ["string", "null"]},
               "candidate_role": {"type": ["string", "null"]},
@@ -45,8 +46,9 @@
               "binding_status_candidate": {"type": ["string", "null"]},
               "binding_status_method": {"type": ["string", "null"]},
               "value_type_method": {"type": ["string", "null"]},
-              "bilingual_pairing_basis": {"enum": ["casefolded_exact_xfa_path", "localized_xfa_component_alias", "unique_printed_identifier_and_type", "ordered_repeated_checkbox_group"]},
+              "bilingual_pairing_basis": {"enum": ["casefolded_exact_xfa_path", "localized_xfa_component_alias", "unique_bilingual_table_row_suffix", "unique_printed_identifier_and_type", "ordered_repeated_checkbox_group"]},
               "bilingual_pair_match_key": {"type": "string", "minLength": 1},
+              "description_method": {"type": ["string", "null"]},
               "options": {"type": "array", "items": {"type": "object"}},
               "widgets": {"type": "array", "items": {"type": "object"}},
               "group_instances": {"type": "array", "minItems": 2, "items": {"type": "object"}}

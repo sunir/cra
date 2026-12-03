@@ -15,7 +15,7 @@ from jsonschema import Draft202012Validator
 from .generic_intake import _candidate_role, _ensure_schema
 from .generic_runtime import _source_xfa_candidates
 
-BILINGUAL_XFA_PAIRING_METHOD = "localized_xfa_component_alias_with_reviewed_checkbox_groups-v6"
+BILINGUAL_XFA_PAIRING_METHOD = "localized_xfa_component_alias_with_reviewed_checkbox_groups-v7"
 
 
 def _normalized_label(value: str | None) -> str:
@@ -67,6 +67,20 @@ def _bilingual_xfa_path_key(path: str) -> str:
         normalized.append(component)
         index += 1
     return ".".join(normalized)
+
+
+def _bilingual_xfa_table_row_suffix(path: str) -> str | None:
+    """Identify a hash-pinned, uniquely checkable table-row/cell suffix."""
+    components = [
+        re.sub(r"^cellule(?=\d|$)", "cell", component)
+        for component in path.casefold().split(".")
+    ]
+    normalized = ".".join(components)
+    match = re.search(
+        r"(?:^|\.)(p\d+_table_\d+\.p\d+_table_row\d+\.cell\d+)$",
+        normalized,
+    )
+    return match.group(1) if match else None
 
 
 def _repeated_checkbox_groups(document: dict[str, Any], language: str) -> list[dict[str, Any]]:
@@ -256,10 +270,13 @@ def _load_xfa_document(db: sqlite3.Connection, digest: str, language: str) -> di
         "x.options_json,x.control_states_json,x.bind_match,x.bind_ref,"
         "x.dataset_path_candidate,x.dataset_match_status,x.widget_indices_json,"
         "c.candidate_id,c.value_type_candidate,c.value_type_method,c.printed_option_identifier,"
-        "c.review_status "
+        "c.review_status,l.description_candidate AS localized_description_candidate,"
+        "l.description_method AS localized_description_method "
         "FROM intake_xfa_fields x LEFT JOIN intake_field_candidates c "
         "ON c.sha256=x.sha256 AND c.source_kind='xfa' AND c.source_index=x.field_index "
-        "WHERE x.sha256=? ORDER BY x.field_index", (digest,),
+        "LEFT JOIN intake_field_localizations l "
+        "ON l.sha256=c.sha256 AND l.candidate_id=c.candidate_id AND l.language=? "
+        "WHERE x.sha256=? ORDER BY x.field_index", (language, digest),
     ).fetchall()
     if not rows:
         raise ValueError(f"{language} PDF has no extracted XFA fields")
@@ -280,6 +297,12 @@ def _load_xfa_document(db: sqlite3.Connection, digest: str, language: str) -> di
     for row in rows:
         field = dict(row)
         field["candidate_id"] = field["candidate_id"] or f"xfa:{field['field_index']:05d}"
+        field["description_candidate"] = (
+            field.pop("localized_description_candidate") or field.get("accessible_label")
+        )
+        field["description_method"] = (
+            field.pop("localized_description_method") or field.get("label_method")
+        )
         field["candidate_role"], field["candidate_role_method"] = _candidate_role(
             "xfa", field.get("control_type")
         )
@@ -542,6 +565,59 @@ def suggest_bilingual_xfa_pairs(
     if fallback_removed:
         pairs = [pair for pair in pairs if id(pair) not in fallback_removed]
         pairs.extend(fallback_pairs)
+
+    # Some editions add a localized wrapper table around the same numbered
+    # table. Pair only row/cell suffixes that are unique in each language;
+    # these remain review suggestions rather than asserted semantic matches.
+    en_table_suffixes: dict[str, list[tuple[dict[str, Any], dict[str, Any]]]] = defaultdict(list)
+    fr_table_suffixes: dict[str, list[tuple[dict[str, Any], dict[str, Any]]]] = defaultdict(list)
+    for pair in pairs:
+        if pair["pairing_status"] != "missing_path_counterpart":
+            continue
+        for candidate, output in (
+            (pair["english_candidate"], en_table_suffixes),
+            (pair["french_candidate"], fr_table_suffixes),
+        ):
+            if candidate is None or candidate.get("candidate_role") != "xfa_ui_control_candidate":
+                continue
+            if candidate.get("binding_status_candidate") not in {
+                "candidate", "native_candidate", "shared_candidate", "choice_candidate",
+                "choice_list_candidate",
+            }:
+                continue
+            table_suffix = _bilingual_xfa_table_row_suffix(
+                str(candidate.get("template_path") or "")
+            )
+            if table_suffix:
+                output[table_suffix].append((pair, candidate))
+    table_suffix_pairs = []
+    table_suffix_removed = set()
+    for suffix in sorted(set(en_table_suffixes) & set(fr_table_suffixes)):
+        en_values, fr_values = en_table_suffixes[suffix], fr_table_suffixes[suffix]
+        if len(en_values) != 1 or len(fr_values) != 1:
+            continue
+        en_pair, en_candidate = en_values[0]
+        fr_pair, fr_candidate = fr_values[0]
+        table_suffix_removed.update((id(en_pair), id(fr_pair)))
+        if en_candidate.get("value_type_candidate") != fr_candidate.get("value_type_candidate"):
+            pairing_status = "path_value_type_conflict"
+        elif ((en_candidate.get("printed_identifier") or None)
+              != (fr_candidate.get("printed_identifier") or None)):
+            pairing_status = "path_printed_identifier_conflict"
+        else:
+            pairing_status = "unique_xfa_component_alias_match_requires_review"
+        table_suffix_pairs.append({
+            "path_match_key": suffix,
+            "pairing_status": pairing_status,
+            "pairing_basis": "unique_bilingual_table_row_suffix",
+            "english_candidate": en_candidate,
+            "french_candidate": fr_candidate,
+            "review_status": "review_required",
+            "semantic_equivalence_asserted": False,
+        })
+    if table_suffix_removed:
+        pairs = [pair for pair in pairs if id(pair) not in table_suffix_removed]
+        pairs.extend(table_suffix_pairs)
 
     result = {
         "contract_version": "1", "operation": "suggest_bilingual_xfa_pairs",
@@ -949,6 +1025,7 @@ def _public_xfa_candidate(field: dict[str, Any]) -> dict[str, Any]:
         key: field.get(key) for key in (
             "candidate_id", "field_index", "template_path", "field_name", "input_type",
             "control_type", "format_picture", "accessible_label", "label_method",
+            "description_candidate", "description_method",
             "candidate_role", "candidate_role_method",
             "binding_status_candidate", "binding_status_method",
             "printed_identifier", "printed_option_identifier", "identifier_kind", "value_type_candidate",
@@ -1054,6 +1131,7 @@ def draft_bilingual_xfa_mappings(
                         ],
                         "field_index": candidate["field_index"],
                         "template_path": candidate["template_path"],
+                        "accessible_label": candidate.get("accessible_label"),
                         "input_type": value_type, "control_type": "checkboxGroup",
                         "candidate_role": candidate["candidate_role"],
                         "candidate_role_method": candidate["candidate_role_method"],
@@ -1143,7 +1221,9 @@ def draft_bilingual_xfa_mappings(
                 "printed_identifier": identifier, "field_key_candidate": field_key,
                 "occurrence_candidate": occurrence,
                 "value_type_candidate": value_type,
-                "description_candidate": candidate["accessible_label"],
+                "description_candidate": (
+                    candidate.get("description_candidate") or candidate["accessible_label"]
+                ),
                 "filling_instruction_candidate": candidate["fill_instruction_candidate"],
                 "control_states_candidate": candidate["control_states"],
                 "source_evidence": {
@@ -1152,6 +1232,7 @@ def draft_bilingual_xfa_mappings(
                     ],
                     "field_index": candidate.get("field_index"),
                     "template_path": candidate.get("template_path"),
+                    "accessible_label": candidate.get("accessible_label"),
                     "input_type": candidate.get("input_type"),
                     "control_type": candidate.get("control_type"),
                     "candidate_role": candidate.get("candidate_role"),
@@ -1162,6 +1243,7 @@ def draft_bilingual_xfa_mappings(
                         "bilingual_localized_identifier_label_cues_v1"
                         if identifier_label_cue else candidate.get("value_type_method")
                     ),
+                    "description_method": candidate.get("description_method"),
                     "bilingual_pairing_basis": pairing_basis,
                     "bilingual_pair_match_key": pair["path_match_key"],
                     "options": candidate.get("options", []),
@@ -1296,6 +1378,7 @@ def persist_bilingual_xfa_mapping_draft(
         source_identifier_methods = {
             "xfa_code_column_label_v1", "xfa_receipt_number_label_v1",
             "xfa_certificate_number_label_v1", "xfa_business_number_format_and_label_v1",
+            "xfa_business_number_label_v1",
             "xfa_input_type",
         }
         for field_id, candidates in candidates_by_field.items():
@@ -1369,6 +1452,14 @@ def persist_bilingual_xfa_mapping_draft(
                 "WHERE c.sha256=? AND c.candidate_id=?",
                 (digest, candidate_id),
             ).fetchone()
+            localization = db.execute(
+                "SELECT description_candidate,description_method FROM intake_field_localizations "
+                "WHERE sha256=? AND candidate_id=? AND language=?",
+                (digest, candidate_id, language),
+            ).fetchone()
+            expected_description = (
+                localization[0] if localization and localization[0] is not None else row[4] if row else None
+            )
             is_checkbox_group = (
                 evidence.get("binding_status_candidate") == "repeated_checkbox_group_candidate"
             )
@@ -1378,7 +1469,10 @@ def persist_bilingual_xfa_mapping_draft(
                                  and candidate.get("value_type_candidate") == "identifier"
                                  and row[2] in {"decimal", "text"}))
                     or row[3] != evidence.get("template_path")
-                    or (not is_checkbox_group and row[4] != candidate.get("description_candidate"))
+                    or (not is_checkbox_group
+                        and expected_description != candidate.get("description_candidate"))
+                    or (not is_checkbox_group and localization and localization[0] is not None
+                        and localization[1] != evidence.get("description_method"))
                     or (is_checkbox_group and (
                         row[5] != "boolean" or row[6] != "checkButton"
                         or not isinstance(evidence.get("group_instances"), list)

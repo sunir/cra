@@ -14,14 +14,17 @@ from pathlib import Path
 import pytest
 from jsonschema import Draft202012Validator
 from pypdf import PdfReader, PdfWriter
+from cra_forms.batch import ingest_tree
 from cra_forms.catalog import describe_form
-from cra_forms.generic_intake import ingest_unclassified_pdf
-from cra_forms.generic_runtime import fill_intake_document, read_intake_xfa_fields
+from cra_forms.generic_intake import describe_intake, ingest_unclassified_pdf
+from cra_forms.intake_coverage import intake_coverage_report
+from cra_forms.generic_runtime import fill_intake_document, fill_intake_xfa_fields, read_intake_xfa_fields
 from cra_forms.bilingual_xfa_pairs import (
     build_bilingual_xfa_fill_request, draft_bilingual_xfa_mappings,
     suggest_bilingual_xfa_pairs,
 )
 from cra_forms.ingest import ingest_pdf
+from cra_forms.geometry_ingest import promote_intake_xfa_geometry
 from cra_forms.runtime import fill_form, read_form
 
 ROOT = Path(__file__).parents[1]
@@ -143,6 +146,256 @@ def test_t2_line_011_is_visible_after_fill_in_pdfjs(tmp_path):
     assert report["visible"] is True
     assert report["appearance_status"] == "visible_value_matched"
     assert screenshot.is_file() and screenshot.stat().st_size > 0
+
+
+@pytest.mark.skipif(
+    os.environ.get("CRA_PDFJS_RENDER") != "1"
+    or shutil.which("node") is None
+    or shutil.which("npm") is None,
+    reason="set CRA_PDFJS_RENDER=1 and install tools/pdfjs-xfa-renderer dependencies/browser",
+)
+@pytest.mark.parametrize("language,suffix", (("en", "e"), ("fr", "f")))
+def test_t776_area_a_to_e_charts_a_b_and_area_g_render_bilingually(tmp_path, language, suffix):
+    """Verify all mapped Area A row slices visibly roundtrip in PDF.js."""
+    base = ROOT / f"data/sources/t1-inputs/t776/{language}/t776-fill-25{suffix}"
+    pdf = base.with_suffix(".pdf")
+    manifest = json.loads(base.with_suffix(".manifest.json").read_text(encoding="utf-8"))
+    database = tmp_path / f"t776-class-number-{language}.sqlite"
+    digest = ingest_pdf(pdf, manifest, database)["sha256"]
+    values = {
+        "T776:T776-2025:field_key:"
+        "capital_cost_allowance_area_a_class_number_row_1:0:text": "10.1",
+        "T776:T776-2025:field_key:"
+        "capital_cost_allowance_area_a_ucc_start_of_year_row_1:0:decimal": "1200.00",
+        "T776:T776-2025:field_key:"
+        "capital_cost_allowance_area_a_cost_of_additions_row_1:0:decimal": "3500.00",
+        "T776:T776-2025:field_key:"
+        "capital_cost_allowance_area_a_dieps_cost_of_additions_row_1:0:decimal": "800.00",
+        "T776:T776-2025:field_key:"
+        "capital_cost_allowance_area_a_proceeds_of_dispositions_row_1:0:decimal": "250.00",
+        "T776:T776-2025:field_key:"
+        "capital_cost_allowance_area_a_dieps_proceeds_of_dispositions_row_1:0:decimal": "100.00",
+        "T776:T776-2025:field_key:"
+        "capital_cost_allowance_area_a_ucc_after_additions_and_dispositions_row_1:0:decimal": "4450.00",
+        "T776:T776-2025:field_key:"
+        "capital_cost_allowance_area_a_ucc_of_dieps_row_1:0:decimal": "700.00",
+        "T776:T776-2025:field_key:"
+        "capital_cost_allowance_area_a_immediate_expensing_for_dieps_row_1:0:decimal": "500.00",
+        "T776:T776-2025:field_key:capital_cost_allowance_area_a_remaining_additions_after_immediate_expensing_row_1:0:decimal": "3000.00",
+        "T776:T776-2025:field_key:capital_cost_allowance_area_a_remaining_additions_aiips_or_zevs_before_2025_row_1:0:decimal": "450.00",
+        "T776:T776-2025:field_key:capital_cost_allowance_area_a_remaining_additions_riips_or_zevs_after_2024_row_1:0:decimal": "250.00",
+        "T776:T776-2025:field_key:capital_cost_allowance_area_a_ucc_after_immediate_expensing_row_1:0:decimal": "3950.00",
+        "T776:T776-2025:field_key:capital_cost_allowance_area_a_proceeds_of_dispositions_to_reduce_aiip_riip_zev_additions_row_1:0:decimal": "725.00",
+        "T776:T776-2025:field_key:capital_cost_allowance_area_a_ucc_adjustment_for_aiips_zevs_before_2025_row_1:0:decimal": "175.00",
+        "T776:T776-2025:field_key:capital_cost_allowance_area_a_proceeds_of_dispositions_to_reduce_riip_zev_additions_after_2024_row_1:0:decimal": "275.00",
+        "T776:T776-2025:field_key:capital_cost_allowance_area_a_ucc_adjustment_for_riips_zevs_after_2024_row_1:0:decimal": "120.00",
+        "T776:T776-2025:field_key:capital_cost_allowance_area_a_half_year_rule_adjustment_row_1:0:decimal": "550.00",
+        "T776:T776-2025:field_key:capital_cost_allowance_area_a_base_amount_for_cca_row_1:0:decimal": "3720.00",
+        "T776:T776-2025:field_key:capital_cost_allowance_area_a_cca_rate_row_1:0:percentage": "10.00",
+        "T776:T776-2025:field_key:capital_cost_allowance_area_a_available_cca_for_year_row_1:0:decimal": "870.00",
+        "T776:T776-2025:field_key:capital_cost_allowance_area_a_non_compliant_cca_amount_row_1:0:decimal": "0.00",
+        "T776:T776-2025:field_key:capital_cost_allowance_area_a_cca_claim_for_year_row_1:0:decimal": "870.00",
+        "T776:T776-2025:field_key:capital_cost_allowance_area_a_ucc_end_of_year_row_1:0:decimal": "3580.00",
+        "T776:T776-2025:field_key:capital_cost_allowance_area_a_class_number_row_2:0:text": "10.2",
+        "T776:T776-2025:field_key:capital_cost_allowance_area_a_ucc_start_of_year_row_2:0:decimal": "900.00",
+        "T776:T776-2025:field_key:capital_cost_allowance_area_a_cost_of_additions_row_2:0:decimal": "2000.00",
+        "T776:T776-2025:field_key:capital_cost_allowance_area_a_dieps_cost_of_additions_row_2:0:decimal": "500.00",
+        "T776:T776-2025:field_key:capital_cost_allowance_area_a_proceeds_of_dispositions_row_2:0:decimal": "150.00",
+        "T776:T776-2025:field_key:capital_cost_allowance_area_a_dieps_proceeds_of_dispositions_row_2:0:decimal": "50.00",
+        "T776:T776-2025:field_key:capital_cost_allowance_area_a_ucc_after_additions_and_dispositions_row_2:0:decimal": "2750.00",
+        "T776:T776-2025:field_key:capital_cost_allowance_area_a_ucc_of_dieps_row_2:0:decimal": "450.00",
+        "T776:T776-2025:field_key:capital_cost_allowance_area_a_immediate_expensing_for_dieps_row_2:0:decimal": "300.00",
+        "T776:T776-2025:field_key:capital_cost_allowance_area_a_class_number_row_3:0:text": "10.3",
+        "T776:T776-2025:field_key:capital_cost_allowance_area_a_ucc_start_of_year_row_3:0:decimal": "750.00",
+        "T776:T776-2025:field_key:capital_cost_allowance_area_a_cost_of_additions_row_3:0:decimal": "1800.00",
+        "T776:T776-2025:field_key:capital_cost_allowance_area_a_dieps_cost_of_additions_row_3:0:decimal": "400.00",
+        "T776:T776-2025:field_key:capital_cost_allowance_area_a_proceeds_of_dispositions_row_3:0:decimal": "125.00",
+        "T776:T776-2025:field_key:capital_cost_allowance_area_a_dieps_proceeds_of_dispositions_row_3:0:decimal": "25.00",
+        "T776:T776-2025:field_key:capital_cost_allowance_area_a_ucc_after_additions_and_dispositions_row_3:0:decimal": "2425.00",
+        "T776:T776-2025:field_key:capital_cost_allowance_area_a_ucc_of_dieps_row_3:0:decimal": "375.00",
+        "T776:T776-2025:field_key:capital_cost_allowance_area_a_immediate_expensing_for_dieps_row_3:0:decimal": "200.00",
+    }
+    repeated_columns = {
+        10: "remaining_additions_after_immediate_expensing",
+        11: "remaining_additions_aiips_or_zevs_before_2025",
+        12: "remaining_additions_riips_or_zevs_after_2024",
+        13: "ucc_after_immediate_expensing",
+        14: "proceeds_of_dispositions_to_reduce_aiip_riip_zev_additions",
+        15: "ucc_adjustment_for_aiips_zevs_before_2025",
+        16: "proceeds_of_dispositions_to_reduce_riip_zev_additions_after_2024",
+        17: "ucc_adjustment_for_riips_zevs_after_2024",
+        18: "half_year_rule_adjustment",
+        19: "base_amount_for_cca",
+        20: "cca_rate",
+        21: "available_cca_for_year",
+        22: "non_compliant_cca_amount",
+        23: "cca_claim_for_year",
+        24: "ucc_end_of_year",
+    }
+    for row in (2, 3):
+        for column, semantic_suffix in repeated_columns.items():
+            value_type = "percentage" if column == 20 else "decimal"
+            field_id = (
+                "T776:T776-2025:field_key:"
+                f"capital_cost_allowance_area_a_{semantic_suffix}_row_{row}:0:{value_type}"
+            )
+            values[field_id] = f"{row * 100 + column}.00"
+    row4_columns = {
+        1: "class_number",
+        2: "ucc_start_of_year",
+        3: "cost_of_additions",
+        4: "dieps_cost_of_additions",
+        5: "proceeds_of_dispositions",
+        6: "dieps_proceeds_of_dispositions",
+        7: "ucc_after_additions_and_dispositions",
+        8: "ucc_of_dieps",
+        9: "immediate_expensing_for_dieps",
+        **repeated_columns,
+    }
+    for row in (4, 5, 6):
+        for column, semantic_suffix in row4_columns.items():
+            value_type = "text" if column == 1 else (
+                "percentage" if column == 20 else "decimal"
+            )
+            field_id = (
+                "T776:T776-2025:field_key:"
+                f"capital_cost_allowance_area_a_{semantic_suffix}_row_{row}:0:{value_type}"
+            )
+            values[field_id] = (
+                f"10.{row}" if column == 1 else f"{row * 100 + column * 123}.00"
+            )
+    additions_columns = (
+        "class_number", "property_details", "total_cost", "personal_portion",
+        "rental_portion",
+    )
+    for area, category in (("b", "equipment"), ("c", "building")):
+        for row in range(1, 4):
+            for column, semantic_suffix in enumerate(additions_columns, start=1):
+                value_type = "text" if column <= 2 else "decimal"
+                semantic_key = (
+                    f"capital_cost_allowance_area_{area}_{category}_additions_"
+                    f"{semantic_suffix}_row_{row}"
+                )
+                field_id = (
+                    f"T776:T776-2025:field_key:{semantic_key}:0:{value_type}"
+                )
+                values[field_id] = (
+                    f"Class {row}.{area.upper()}" if column == 1
+                    else f"Property details {row} {area.upper()}" if column == 2
+                    else f"{row * 100 + column * 17}.00"
+                )
+    for area, category in (("d", "equipment"), ("e", "building")):
+        for row in range(1, 4):
+            for column, semantic_suffix in enumerate((
+                "class_number", "property_details", "proceeds_of_disposition",
+                "personal_portion", "rental_portion",
+            ), start=1):
+                value_type = "text" if column <= 2 else "decimal"
+                semantic_key = (
+                    f"capital_cost_allowance_area_{area}_{category}_dispositions_"
+                    f"{semantic_suffix}_row_{row}"
+                )
+                field_id = (
+                    f"T776:T776-2025:field_key:{semantic_key}:0:{value_type}"
+                )
+                values[field_id] = (
+                    f"Class {row}.{area.upper()}" if column == 1
+                    else f"Disposition details {row} {area.upper()}" if column == 2
+                    else f"{row * 100 + column * 19}.00"
+                )
+    chart_a_columns = (
+        ("rental_property_address", "text"),
+        ("rental_property_unit_number", "text"),
+        ("related_line_9365_amount", "decimal"),
+        ("non_compliant_short_term_rental_days", "integer"),
+        ("short_term_rental_days", "integer"),
+        ("non_compliant_amount", "decimal"),
+    )
+    for row in range(1, 10):
+        for column, value_type in chart_a_columns:
+            semantic_key = f"t776_short_term_rental_chart_a_{column}_row_{row}"
+            field_id = f"T776:T776-2025:field_key:{semantic_key}:0:{value_type}"
+            values[field_id] = (
+                f"{row} Example Unit" if value_type == "text"
+                else str(row * 10 + 2) if value_type == "integer"
+                else f"{row * 100 + 25}.00"
+            )
+    chart_b_columns = (
+        ("class_number", "text"),
+        ("rental_property_address", "text"),
+        ("rental_property_unit_number", "text"),
+        ("related_available_cca_amount", "decimal"),
+        ("non_compliant_short_term_rental_days", "integer"),
+        ("short_term_rental_days", "integer"),
+        ("non_compliant_amount", "decimal"),
+    )
+    for row in range(1, 10):
+        for column, value_type in chart_b_columns:
+            semantic_key = f"t776_capital_cost_allowance_chart_b_{column}_row_{row}"
+            field_id = f"T776:T776-2025:field_key:{semantic_key}:0:{value_type}"
+            values[field_id] = (
+                f"Class {row}" if column == "class_number"
+                else f"{row} Example Rental Unit" if value_type == "text"
+                else str(row * 10 + 3) if value_type == "integer"
+                else f"{row * 100 + 35}.00"
+            )
+    area_g_columns = (
+        ("eligible_person_or_partnership_name", "text"),
+        ("identification_number", "text"),
+        ("allocated_percentage", "percentage"),
+    )
+    for row in range(1, 9):
+        for column, value_type in area_g_columns:
+            semantic_key = f"area_g_agreement_allocation_{column}_row_{row}"
+            field_id = f"T776:T776-2025:field_key:{semantic_key}:0:{value_type}"
+            values[field_id] = (
+                f"Eligible partnership {row}" if column != "allocated_percentage"
+                else f"{row * 5}.00"
+            )
+    for semantic_key, value_type, value in (
+        ("area_g_total_percentage_assigned", "percentage", "100.00"),
+        ("area_g_allocated_immediate_expensing_limit_amount", "decimal", "1500000.00"),
+    ):
+        field_id = f"T776:T776-2025:field_key:{semantic_key}:0:{value_type}"
+        values[field_id] = value
+    assert len(values) == 347
+    with sqlite3.connect(database) as db:
+        pdf_names = {
+            field_id: db.execute(
+                "SELECT w.field_name FROM field_binding_widgets b JOIN widgets w "
+                "ON w.sha256=b.sha256 AND w.widget_index=b.widget_index "
+                "WHERE b.field_id=? AND b.sha256=?",
+                (field_id, digest),
+            ).fetchone()[0]
+            for field_id in values
+        }
+    output = tmp_path / f"t776-class-number-filled-{language}.pdf"
+    filled = fill_form(
+        pdf, values, output, database, "T776", manifest["edition"], language,
+    )
+    assert filled["readback"] == values
+    for field_id, expected_value in values.items():
+        field_name = field_id.split(":")[3]
+        screenshot = tmp_path / f"t776-area-a-{language}-{field_name}.png"
+        rendered = subprocess.run(
+            [
+                shutil.which("npm") or "npm", "run", "--silent", "render-check", "--",
+                "--baseline-pdf", str(pdf), "--pdf", str(output),
+                "--field-name", pdf_names[field_id], "--expected", expected_value,
+                "--screenshot", str(screenshot),
+            ],
+            cwd=ROOT / "tools/pdfjs-xfa-renderer", capture_output=True,
+            text=True, check=False,
+        )
+        assert rendered.returncode == 0, rendered.stderr
+        report = json.loads(rendered.stdout)
+        assert report["renderer"] == "Mozilla PDF.js"
+        assert report["template_sha256"] == digest
+        assert report["baseline_display_value"] == ""
+        assert report["value"] == expected_value
+        assert report["visible"] is True
+        assert report["appearance_status"] == "visible_value_matched"
+        assert screenshot.is_file() and screenshot.stat().st_size > 0
 
 
 @pytest.mark.skipif(
@@ -2215,6 +2468,131 @@ def test_generic_t2_schedule1_mapped_candidates_are_visible_in_pdfjs(tmp_path, l
     or shutil.which("npm") is None,
     reason="set CRA_PDFJS_RENDER=1 and install tools/pdfjs-xfa-renderer dependencies/browser",
 )
+@pytest.mark.parametrize("language", ("en", "fr"))
+def test_t2_schedule572_all_supported_candidates_render_in_pdfjs(tmp_path, language):
+    """Check every supported Schedule 572 candidate in the independent renderer."""
+    pdf = next((ROOT / f"data/sources/t2-indexed/T2SCH572/{language}").glob("*.pdf"))
+    database = tmp_path / f"t2sch572-{language}.sqlite"
+    digest = ingest_unclassified_pdf(
+        pdf, database, source_form_id="T2SCH572", source_language=language,
+    )["sha256"]
+    document = describe_intake(database, sha256=digest)["documents"][0]
+    candidates = {item["candidate_id"]: item for item in document["field_candidates"]}
+    blank = read_intake_xfa_fields(pdf, database, digest)
+    writable_bindings = {
+        "candidate", "native_candidate", "native_radio_option_candidate",
+        "choice_list_candidate",
+    }
+    writable = [item for item in blank["fields"]
+                if item["value_status"] == "blank"
+                and item["binding_status_candidate"] in writable_bindings]
+    assert len(writable) == (151 if language == "en" else 150)
+    values = {}
+    for index, field in enumerate(writable, start=1):
+        candidate_id = field["candidate_id"]
+        binding = field["binding_status_candidate"]
+        value_type = field["value_type_candidate"]
+        if binding == "native_radio_option_candidate":
+            label = field["description_candidate"].casefold()
+            values[candidate_id] = "true" if re.search(r"\b(?:yes|oui)\b", label) else "false"
+        elif binding == "choice_list_candidate":
+            options = field["state_options"]
+            values[candidate_id] = next(option["value"] for option in options
+                                        if option.get("label"))
+        elif value_type == "text":
+            values[candidate_id] = f"A{index % 10}"
+        elif value_type == "identifier":
+            values[candidate_id] = "000123456RC0001"
+        elif value_type == "date":
+            values[candidate_id] = "2026-12-31"
+        elif value_type in {"decimal", "percentage"}:
+            values[candidate_id] = "1234.56"
+        elif value_type == "integer":
+            values[candidate_id] = "365"
+        else:
+            pytest.fail(f"unhandled Schedule 572 writable type {value_type}: {candidate_id}")
+    zero_id = "xfa:00075" if language == "en" else "xfa:00074"
+    values[zero_id] = "0.00"
+    output = tmp_path / f"t2sch572-{language}-filled.pdf"
+    filled = fill_intake_document(pdf, database, digest, values, output)
+    assert len(filled["written"]) == len(writable)
+    assert {item["candidate_id"]: item["readback_value"] for item in filled["written"]} == values
+    populated = read_intake_xfa_fields(output, database, digest, list(values))
+    assert {item["candidate_id"]: item["value"] for item in populated["fields"]} == values
+    assert all(item["value_status"] == "present" for item in populated["fields"])
+
+    expected = []
+    radio_fields = [field for field in writable
+                    if field["binding_status_candidate"] == "native_radio_option_candidate"]
+    radio_groups = {}
+    for field in radio_fields:
+        candidate = candidates[field["candidate_id"]]
+        path = candidate["native_pdf_field_candidates"][0]
+        radio_groups.setdefault(path, []).append(field)
+    visual_radio_groups = set()
+    for field in writable:
+        candidate_id = field["candidate_id"]
+        candidate = candidates[candidate_id]
+        if field["binding_status_candidate"] == "native_radio_option_candidate":
+            path = candidate["native_pdf_field_candidates"][0]
+            if path in visual_radio_groups:
+                continue
+            options = sorted(radio_groups[path], key=lambda item:
+                             candidates[item["candidate_id"]]["widget_candidates"][0]["control_index"])
+            selected_index = next(i for i, option in enumerate(options)
+                                  if values[option["candidate_id"]] == "true")
+            widget = candidate["widget_candidates"][0]
+            expected.append({
+                "field_name": path, "page_index": widget["page_index"],
+                "widget_index": widget["control_index"],
+                "expected_radio_index": selected_index,
+            })
+            visual_radio_groups.add(path)
+            continue
+
+        paths = candidate["native_pdf_field_candidates"]
+        occurrence = candidate.get("occurrence_candidate")
+        if len(paths) > 1:
+            path = next(path for path in paths
+                        if (match := re.search(r"\[(\d+)\]$", path))
+                        and int(match.group(1)) == occurrence)
+            widget_occurrence = occurrence
+        else:
+            path = paths[0]
+            widget_occurrence = None
+        widget = next(item for item in candidate["widget_candidates"]
+                      if item["field_name"] == path)
+        expected_value = values[candidate_id]
+        if field["value_type_candidate"] == "date":
+            expected_value = expected_value.replace("-", "")
+        expected.append({
+            "field_name": path, "page_index": widget["page_index"],
+            "widget_index": widget["control_index"], "expected_value": expected_value,
+            **({"widget_occurrence": widget_occurrence} if widget_occurrence is not None else {}),
+        })
+    assert len(expected) == (150 if language == "en" else 149)
+    expected.sort(key=lambda item: (item["page_index"], item["widget_index"]))
+    expected_path = tmp_path / f"t2sch572-{language}-expected.json"
+    expected_path.write_text(json.dumps(expected), encoding="utf-8")
+    rendered = subprocess.run(
+        [shutil.which("npm") or "npm", "run", "--silent", "render-batch-check", "--",
+         "--baseline-pdf", str(pdf), "--pdf", str(output), "--fields-json", str(expected_path)],
+        cwd=ROOT / "tools/pdfjs-xfa-renderer", capture_output=True, text=True, check=False,
+    )
+    assert rendered.returncode == 0, rendered.stderr
+    report = json.loads(rendered.stdout)
+    assert report["renderer"] == "Mozilla PDF.js"
+    assert report["template_sha256"] == digest
+    assert report["checked_field_count"] == len(expected)
+    assert report["appearance_status"] == "all_expected_values_and_states_visible"
+
+
+@pytest.mark.skipif(
+    os.environ.get("CRA_PDFJS_RENDER") != "1"
+    or shutil.which("node") is None
+    or shutil.which("npm") is None,
+    reason="set CRA_PDFJS_RENDER=1 and install tools/pdfjs-xfa-renderer dependencies/browser",
+)
 @pytest.mark.parametrize("language", ["en", "fr"])
 def test_bc_t1_line_1_candidate_is_visible_after_fill_in_pdfjs(tmp_path, language):
     """Check the isolated AcroForm candidate without claiming whole-form XFA support."""
@@ -2923,6 +3301,517 @@ def test_t1135_pure_xfa_geometry_roundtrip_bilingually(tmp_path, language):
         assert evidence["coordinate_space"] == "xfa_page_top_left_pdf_points"
         assert evidence["page_index"] == report["page_index"]
         assert evidence["bbox"] == pytest.approx([bbox[0], bbox[1], bbox[0] + bbox[2], bbox[1] + bbox[3]])
+
+
+@pytest.mark.skipif(
+    os.environ.get("CRA_PDFJS_RENDER") != "1"
+    or shutil.which("node") is None
+    or shutil.which("npm") is None,
+    reason="set CRA_PDFJS_RENDER=1 and install tools/pdfjs-xfa-renderer dependencies/browser",
+)
+@pytest.mark.parametrize("language", ["en", "fr"])
+def test_t1135_pure_xfa_batch_render_and_geometry_import(tmp_path, language):
+    pdf = T1135_FIXTURES[language]
+    manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
+    database = tmp_path / f"t1135-batch-{language}.sqlite"
+    ingest_tree(ROOT / "data/sources/t1135", database)
+    contract = describe_form(database, "T1135", language, manifest["edition"])
+    by_identifier = {item["printed_identifier"]: item for item in contract["semantic_fields"]}
+    selected = [by_identifier[name] for name in ("reporting_entity_city", "certification_name")]
+    values_by_identifier = {
+        "reporting_entity_city": "Ottawa",
+        "certification_name": "Batch appearance test",
+    }
+    values = {item["field_id"]: values_by_identifier[item["printed_identifier"]]
+              for item in selected}
+    output = tmp_path / f"t1135-batch-filled-{language}.pdf"
+    fill_form(pdf, values, output, database, "T1135", manifest["edition"], language)
+    expected = []
+    for item in selected:
+        assert item["binding_status"] == "candidate_pure_xfa"
+        assert len(item["xfa_geometry"]) == 1
+        expected.append({
+            "field_label": item["description"],
+            "template_path": item["source_template_path"],
+            "page_index": item["xfa_geometry"][0]["page_index"],
+            "expected_value": values_by_identifier[item["printed_identifier"]],
+        })
+    expected.sort(key=lambda item: item["page_index"])
+    expected_path = tmp_path / f"t1135-batch-expected-{language}.json"
+    expected_path.write_text(json.dumps(expected, ensure_ascii=False), encoding="utf-8")
+    rendered = subprocess.run(
+        [
+            shutil.which("npm") or "npm", "run", "--silent", "render-batch-check", "--",
+            "--baseline-pdf", str(pdf), "--pdf", str(output), "--fields-json", str(expected_path),
+        ],
+        cwd=ROOT / "tools/pdfjs-xfa-renderer", capture_output=True, text=True, check=False,
+    )
+    assert rendered.returncode == 0, rendered.stderr
+    report = json.loads(rendered.stdout)
+    assert report["xfa_mode"] == "pure_xfa"
+    assert report["checked_field_count"] == 2
+    assert report["appearance_status"] == "all_expected_values_visible"
+    assert all(field["visible"] for field in report["fields"])
+    report_path = tmp_path / f"t1135-batch-report-{language}.json"
+    report_path.write_text(json.dumps(report, ensure_ascii=False), encoding="utf-8")
+    imported = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "ingest-xfa-geometry-batch",
+         "--database", str(database), "--report", str(report_path)],
+        cwd=ROOT, capture_output=True, text=True, check=False,
+    )
+    assert imported.returncode == 0, imported.stderr
+    result = json.loads(imported.stdout)
+    assert result["geometry_count"] == result["checked_field_count"] == 2
+    assert result["mapping_status"] == "review_required"
+    refreshed = describe_form(database, "T1135", language, manifest["edition"])
+    assert all(item["xfa_geometry"] for item in refreshed["semantic_fields"]
+               if item["field_id"] in values)
+
+
+@pytest.mark.skipif(
+    os.environ.get("CRA_PDFJS_RENDER") != "1"
+    or shutil.which("node") is None
+    or shutil.which("npm") is None,
+    reason="set CRA_PDFJS_RENDER=1 and install tools/pdfjs-xfa-renderer dependencies/browser",
+)
+@pytest.mark.parametrize("language", ["en", "fr"])
+def test_generic_t1135_xfa_bbox_intake_fill_and_readback(tmp_path, language):
+    """Prove hash-pinned generic intake can add rendered boxes and expose them at read/fill."""
+    pdf = T1135_FIXTURES[language]
+    digest = hashlib.sha256(pdf.read_bytes()).hexdigest()
+    database = tmp_path / f"t1135-generic-geometry-{language}.sqlite"
+    ingest_unclassified_pdf(pdf, database, source_form_id="T1135", source_language=language)
+
+    keys = ("reporting_entity_city", "certification_name")
+    selected = []
+    for key in keys:
+        evidence = json.loads((ROOT / f"data/sources/t1135/pdfjs/{language}/geometry/{key}.json")
+                              .read_text(encoding="utf-8"))
+        with sqlite3.connect(database) as db:
+            rows = db.execute(
+                "SELECT c.candidate_id,x.field_index FROM intake_xfa_fields x "
+                "JOIN intake_field_candidates c ON c.sha256=x.sha256 AND c.source_kind='xfa' "
+                "AND c.source_index=x.field_index WHERE x.sha256=? AND x.template_path=? "
+                "AND x.accessible_label=?",
+                (digest, evidence["template_path"], evidence["field_label"]),
+            ).fetchall()
+        assert len(rows) == 1
+        selected.append((evidence, rows[0][0]))
+
+    values = {selected[0][1]: "Ottawa", selected[1][1]: "Batch appearance test"}
+    filled_pdf = tmp_path / f"t1135-generic-filled-{language}.pdf"
+    filled = fill_intake_xfa_fields(pdf, database, digest, values, filled_pdf)
+    assert {field["candidate_id"]: field["readback_value"] for field in filled["written"]} == values
+
+    expected = [{
+        "field_label": evidence["field_label"],
+        "template_path": evidence["template_path"],
+        "page_index": evidence["page_index"],
+        "expected_value": values[candidate_id],
+    } for evidence, candidate_id in selected]
+    expected.sort(key=lambda field: field["page_index"])
+    expected_path = tmp_path / f"t1135-generic-expected-{language}.json"
+    expected_path.write_text(json.dumps(expected, ensure_ascii=False), encoding="utf-8")
+    rendered = subprocess.run(
+        [shutil.which("npm") or "npm", "run", "--silent", "render-batch-check", "--",
+         "--baseline-pdf", str(pdf), "--pdf", str(filled_pdf), "--fields-json", str(expected_path)],
+        cwd=ROOT / "tools/pdfjs-xfa-renderer", capture_output=True, text=True, check=False,
+    )
+    assert rendered.returncode == 0, rendered.stderr
+    report = json.loads(rendered.stdout)
+    report_path = tmp_path / f"t1135-generic-geometry-{language}.json"
+    malformed = json.loads(json.dumps(report))
+    malformed["fields"][1]["bbox_page_top_left_pdf_points"] = [9999, 0, 20, 10]
+    malformed_path = tmp_path / f"t1135-generic-malformed-geometry-{language}.json"
+    malformed_path.write_text(json.dumps(malformed, ensure_ascii=False), encoding="utf-8")
+    rejected = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "ingest-intake-xfa-geometry-batch",
+         "--database", str(database), "--report", str(malformed_path)],
+        cwd=ROOT, capture_output=True, text=True, check=False,
+    )
+    assert rejected.returncode != 0
+    with sqlite3.connect(database) as db:
+        assert db.execute("SELECT count(*) FROM intake_xfa_rendered_geometry").fetchone()[0] == 0
+    report_path.write_text(json.dumps(report, ensure_ascii=False), encoding="utf-8")
+    imported = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "ingest-intake-xfa-geometry-batch",
+         "--database", str(database), "--report", str(report_path)],
+        cwd=ROOT, capture_output=True, text=True, check=False,
+    )
+    assert imported.returncode == 0, imported.stderr
+    assert json.loads(imported.stdout)["geometry_count"] == 2
+
+    described = describe_intake(database, sha256=digest)
+    Draft202012Validator(json.loads((ROOT / "cra_forms/schemas/generic-intake-result.schema.json")
+                                    .read_text(encoding="utf-8"))).validate(described)
+    document = described["documents"][0]
+    candidates = {item["candidate_id"]: item for item in document["field_candidates"]}
+    for evidence, candidate_id in selected:
+        geometry = candidates[candidate_id]["rendered_geometry_candidates"]
+        assert len(geometry) == 1
+        assert geometry[0]["page_index"] == evidence["page_index"]
+        rendered_field = next(field for field in report["fields"]
+                              if field["template_path"] == evidence["template_path"])
+        x, y, width, height = rendered_field["bbox_page_top_left_pdf_points"]
+        assert geometry[0]["bbox"] == pytest.approx([x, y, x + width, y + height])
+        assert geometry[0]["review_status"] == "review_required"
+
+    readback = read_intake_xfa_fields(filled_pdf, database, digest, list(values))
+    runtime_schema = json.loads((ROOT / "cra_forms/schemas/generic-intake-runtime-result.schema.json")
+                                .read_text(encoding="utf-8"))
+    Draft202012Validator(runtime_schema).validate(readback)
+    by_id = {field["candidate_id"]: field for field in readback["fields"]}
+    for candidate_id, value in values.items():
+        assert by_id[candidate_id]["value"] == value
+        assert len(by_id[candidate_id]["rendered_geometry_candidates"]) == 1
+
+
+@pytest.mark.skipif(
+    os.environ.get("CRA_PDFJS_RENDER") != "1"
+    or shutil.which("node") is None
+    or shutil.which("npm") is None,
+    reason="set CRA_PDFJS_RENDER=1 and install tools/pdfjs-xfa-renderer dependencies/browser",
+)
+@pytest.mark.parametrize("language", ["en", "fr"])
+def test_generic_t1135_xfa_geometry_discovery_without_field_manifest(tmp_path, language):
+    """Discover and store XFA control boxes from a blank PDF without field selectors or values."""
+    pdf = T1135_FIXTURES[language]
+    digest = hashlib.sha256(pdf.read_bytes()).hexdigest()
+    database = tmp_path / f"t1135-geometry-discovery-{language}.sqlite"
+    ingest_unclassified_pdf(pdf, database, source_form_id="T1135", source_language=language)
+    report_path = tmp_path / f"t1135-discovered-geometry-{language}.json"
+    rendered = subprocess.run(
+        [shutil.which("npm") or "npm", "run", "--silent", "render-batch-check", "--",
+         "--baseline-pdf", str(pdf), "--discover-controls", "true", "--output-json", str(report_path)],
+        cwd=ROOT / "tools/pdfjs-xfa-renderer", capture_output=True, text=True, check=False,
+    )
+    assert rendered.returncode == 0, rendered.stderr
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    assert report["template_sha256"] == digest
+    assert report["geometry_discovery_status"] == "controls_discovered"
+    assert report["xfa_mode"] == "pure_xfa"
+    assert report["discovered_control_count"] == 125
+    assert sum(bool(field["field_label"]) for field in report["fields"]) == {
+        "en": 120, "fr": 121,
+    }[language]
+    assert all(field["visible"] and len(field["bbox_page_top_left_pdf_points"]) == 4
+               for field in report["fields"])
+    imported = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "ingest-intake-xfa-geometry-discovery",
+         "--database", str(database), "--report", str(report_path)],
+        cwd=ROOT, capture_output=True, text=True, check=False,
+    )
+    assert imported.returncode == 0, imported.stderr
+    result = json.loads(imported.stdout)
+    assert result["geometry_count"] == 125
+    assert result["unmatched_control_count"] == 0
+    assert result["unmapped_xfa_candidate_count"] == 0
+    assert result["order_anchored_mapping_count"] == {"en": 5, "fr": 8}[language]
+    described = describe_intake(database, sha256=digest)
+    Draft202012Validator(json.loads((ROOT / "cra_forms/schemas/generic-intake-result.schema.json")
+                                    .read_text(encoding="utf-8"))).validate(described)
+    mapped = [field for field in described["documents"][0]["field_candidates"]
+              if field["rendered_geometry_candidates"]]
+    assert len(mapped) == 125
+    assert all(geometry["review_status"] == "review_required"
+               and geometry["coordinate_space"] == "xfa_page_top_left_pdf_points"
+               for field in mapped for geometry in field["rendered_geometry_candidates"])
+    readback = read_intake_xfa_fields(
+        pdf, database, digest, [field["candidate_id"] for field in mapped],
+    )
+    runtime_schema = json.loads((ROOT / "cra_forms/schemas/generic-intake-runtime-result.schema.json")
+                                .read_text(encoding="utf-8"))
+    Draft202012Validator(runtime_schema).validate(readback)
+    assert len(readback["fields"]) == 125
+    assert all(len(field["rendered_geometry_candidates"]) == 1 for field in readback["fields"])
+
+    # The no-manifest intake run should feed the normalized catalog geometry
+    # store without inventing semantic mappings or requiring a second renderer pass.
+    catalog_database = tmp_path / f"t1135-catalog-geometry-{language}.sqlite"
+    manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
+    ingest_pdf(pdf, manifest, catalog_database)
+    promoted = promote_intake_xfa_geometry(database, catalog_database, digest)
+    assert promoted["promoted_geometry_count"] == 125
+    assert promoted["unresolved_geometry_count"] == 0
+    catalog_contract = describe_form(
+        catalog_database, "T1135", language, manifest["edition"],
+    )
+    assert sum(bool(field["xfa_geometry"]) for field in catalog_contract["semantic_fields"]) > 52
+    assert next(
+        field for field in catalog_contract["semantic_fields"]
+        if field["printed_identifier"] == "reporting_entity_city"
+    )["xfa_geometry"]
+
+
+@pytest.mark.skipif(
+    os.environ.get("CRA_PDFJS_RENDER") != "1"
+    or shutil.which("node") is None
+    or shutil.which("npm") is None,
+    reason="set CRA_PDFJS_RENDER=1 and install tools/pdfjs-xfa-renderer dependencies/browser",
+)
+def test_generic_t2_geometry_discovery_without_field_manifest(tmp_path):
+    """Discover T2 XFA widget boxes by PDF.js names and option structure without selectors."""
+    pdf = T2_FIXTURES["en"]
+    digest = hashlib.sha256(pdf.read_bytes()).hexdigest()
+    database = tmp_path / "t2-geometry-discovery.sqlite"
+    ingest_unclassified_pdf(pdf, database, source_form_id="T2", source_language="en")
+    report_path = tmp_path / "t2-discovered-geometry.json"
+    rendered = subprocess.run(
+        [shutil.which("npm") or "npm", "run", "--silent", "render-batch-check", "--",
+         "--baseline-pdf", str(pdf), "--discover-controls", "true", "--output-json", str(report_path)],
+        cwd=ROOT / "tools/pdfjs-xfa-renderer", capture_output=True, text=True, check=False,
+    )
+    assert rendered.returncode == 0, rendered.stderr
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    assert report["template_sha256"] == digest
+    assert report["xfa_mode"] == "hybrid_pdf_with_xfa"
+    assert report["discovered_control_count"] == 338
+    imported = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "ingest-intake-xfa-geometry-discovery",
+         "--database", str(database), "--report", str(report_path)],
+        cwd=ROOT, capture_output=True, text=True, check=False,
+    )
+    assert imported.returncode == 0, imported.stderr
+    result = json.loads(imported.stdout)
+    assert result["geometry_count"] == 338
+    assert result["unmatched_control_count"] == 0
+    assert result["unmapped_xfa_candidate_count"] == 30
+    assert len(result["unmapped_xfa_candidates"]) == 30
+    assert all(item["status"] == "unmapped_after_conservative_control_matching"
+               and item["template_path"] and item["control_type"]
+               for item in result["unmapped_xfa_candidates"])
+    assert all("native_widget_geometry_candidates" in item
+               for item in result["unmapped_xfa_candidates"])
+    assert result["combined_geometry_candidate_count"] + result["candidates_without_any_bbox_count"] == (
+        result["raw_xfa_candidate_count"]
+    )
+    assert result["raw_xfa_candidate_count"] == 368
+    assert result["native_widget_geometry_candidate_count"] == 368
+    assert result["candidates_without_any_bbox_count"] == 0
+    described = describe_intake(database, sha256=digest)
+    intake_schema = json.loads((ROOT / "cra_forms/schemas/generic-intake-result.schema.json")
+                               .read_text(encoding="utf-8"))
+    Draft202012Validator(intake_schema).validate(described)
+    mapped = [field for field in described["documents"][0]["field_candidates"]
+              if field["rendered_geometry_candidates"]]
+    assert len(mapped) == 338
+    candidate = next(field for field in mapped
+                     if field["source_ref"] == "form1.Page1.ID_Sub.Left_sub.Field_011")
+    assert candidate["printed_identifier"] == "011"
+    assert candidate["identifier_kind"] == "line"
+    assert candidate["value_type_candidate"] == "text"
+    assert candidate["localization"]["language"] == "en"
+    assert candidate["localization"]["description_candidate"] == "Line 011. Address of head office."
+    assert candidate["widget_candidates"] and candidate["rendered_geometry_candidates"]
+    coverage = intake_coverage_report(database)
+    coverage_row = next(item for item in coverage["document_coverage"] if item["sha256"] == digest)
+    assert coverage_row["xfa_control_candidate_count"] == 368
+    assert coverage_row["xfa_control_with_native_widget_bbox_count"] == 368
+    assert coverage_row["xfa_control_with_rendered_bbox_count"] == 338
+    assert coverage_row["xfa_control_with_any_bbox_count"] == 368
+    assert coverage_row["xfa_control_without_bbox_count"] == 0
+    values = {candidate["candidate_id"]: "123 Example Street"}
+    filled_pdf = tmp_path / "t2-geometry-discovery-filled.pdf"
+    filled = fill_intake_xfa_fields(pdf, database, digest, values, filled_pdf)
+    assert {field["candidate_id"]: field["readback_value"] for field in filled["written"]} == values
+    with sqlite3.connect(database) as db:
+        geometry_row = db.execute(
+            "SELECT evidence_json FROM intake_xfa_rendered_geometry "
+            "WHERE sha256=? AND candidate_id=? ORDER BY renderer_version LIMIT 1",
+            (digest, candidate["candidate_id"]),
+        ).fetchone()
+    geometry_field = json.loads(geometry_row[0])["field"]
+    expected_path = tmp_path / "t2-geometry-discovery-expected.json"
+    expected_path.write_text(json.dumps([{
+        "field_name": geometry_field["field_name"],
+        "page_index": geometry_field["page_index"],
+        "expected_value": values[candidate["candidate_id"]],
+    }]), encoding="utf-8")
+    appearance = subprocess.run(
+        [shutil.which("npm") or "npm", "run", "--silent", "render-batch-check", "--",
+         "--baseline-pdf", str(pdf), "--pdf", str(filled_pdf), "--fields-json", str(expected_path)],
+        cwd=ROOT / "tools/pdfjs-xfa-renderer", capture_output=True, text=True, check=False,
+    )
+    assert appearance.returncode == 0, appearance.stderr
+    appearance_report = json.loads(appearance.stdout)
+    assert appearance_report["appearance_status"] == "all_expected_values_visible"
+    readback = read_intake_xfa_fields(
+        filled_pdf, database, digest, [field["candidate_id"] for field in mapped],
+    )
+    runtime_schema = json.loads((ROOT / "cra_forms/schemas/generic-intake-runtime-result.schema.json")
+                                .read_text(encoding="utf-8"))
+    Draft202012Validator(runtime_schema).validate(readback)
+    assert len(readback["fields"]) == 338
+    assert all(len(field["rendered_geometry_candidates"]) == 1 for field in readback["fields"])
+    assert next(field for field in readback["fields"]
+                if field["candidate_id"] == candidate["candidate_id"])["value"] == values[candidate["candidate_id"]]
+
+    catalog_database = tmp_path / "t2-catalog-geometry.sqlite"
+    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    ingest_pdf(pdf, manifest, catalog_database)
+    promoted = promote_intake_xfa_geometry(database, catalog_database, digest)
+    assert promoted["promoted_geometry_count"] == 338
+    assert promoted["unresolved_geometry_count"] == 0
+    catalog_contract = describe_form(
+        catalog_database, "T2", "en", manifest["edition"],
+    )
+    assert any(
+        field["source_template_path"] == candidate["source_ref"] and field["xfa_geometry"]
+        for field in catalog_contract["semantic_fields"]
+    )
+
+
+@pytest.mark.skipif(
+    os.environ.get("CRA_PDFJS_RENDER") != "1"
+    or shutil.which("node") is None
+    or shutil.which("npm") is None,
+    reason="set CRA_PDFJS_RENDER=1 and install tools/pdfjs-xfa-renderer dependencies/browser",
+)
+@pytest.mark.parametrize("language", ["en", "fr"])
+def test_generic_t1_geometry_discovery_without_field_manifest(tmp_path, language):
+    """Discover federal T1 widget boxes by XFA paths and choice structure, without selectors."""
+    pdf = T1_NATIONAL_FIXTURES[language]
+    digest = hashlib.sha256(pdf.read_bytes()).hexdigest()
+    database = tmp_path / f"t1-geometry-discovery-{language}.sqlite"
+    ingest_unclassified_pdf(pdf, database, source_form_id="5000-R", source_language=language)
+    report_path = tmp_path / f"t1-discovered-geometry-{language}.json"
+    rendered = subprocess.run(
+        [shutil.which("npm") or "npm", "run", "--silent", "render-batch-check", "--",
+         "--baseline-pdf", str(pdf), "--discover-controls", "true", "--output-json", str(report_path)],
+        cwd=ROOT / "tools/pdfjs-xfa-renderer", capture_output=True, text=True, check=False,
+    )
+    assert rendered.returncode == 0, rendered.stderr
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    assert report["template_sha256"] == digest
+    assert report["xfa_mode"] == "hybrid_pdf_with_xfa"
+    assert report["discovered_control_count"] == 262
+    assert all(not field["field_label"] and field["visible"] for field in report["fields"])
+    imported = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "ingest-intake-xfa-geometry-discovery",
+         "--database", str(database), "--report", str(report_path)],
+        cwd=ROOT, capture_output=True, text=True, check=False,
+    )
+    assert imported.returncode == 0, imported.stderr
+    result = json.loads(imported.stdout)
+    assert result["geometry_count"] == report["discovered_control_count"]
+    assert result["unmatched_control_count"] == 0
+    assert result["unmapped_xfa_candidate_count"] == 32
+    assert len(result["unmapped_xfa_candidates"]) == 32
+    assert all(item["status"] == "unmapped_after_conservative_control_matching"
+               and item["template_path"] and item["control_type"]
+               for item in result["unmapped_xfa_candidates"])
+    assert all("native_widget_geometry_candidates" in item
+               for item in result["unmapped_xfa_candidates"])
+    assert result["combined_geometry_candidate_count"] + result["candidates_without_any_bbox_count"] == (
+        result["raw_xfa_candidate_count"]
+    )
+    assert result["raw_xfa_candidate_count"] == 294
+    assert result["combined_geometry_candidate_count"] == 278
+    assert result["candidates_without_any_bbox_count"] == 16
+    assert result["page_counter_without_bbox_candidate_count"] == 16
+    assert result["unclassified_without_bbox_candidate_count"] == 0
+    assert all(item["role_candidate"] == "page_counter"
+               and item["role_review_status"] == "review_required"
+               for item in result["candidates_without_any_bbox"])
+    coverage = intake_coverage_report(database)
+    coverage_row = next(item for item in coverage["document_coverage"] if item["sha256"] == digest)
+    assert coverage_row["xfa_control_candidate_count"] == 294
+    assert coverage_row["xfa_control_with_native_widget_bbox_count"] == 276
+    assert coverage_row["xfa_control_with_rendered_bbox_count"] == 262
+    assert coverage_row["xfa_control_with_any_bbox_count"] == 278
+    assert coverage_row["xfa_control_without_bbox_count"] == 16
+    described = describe_intake(database, sha256=digest)
+    intake_schema = json.loads((ROOT / "cra_forms/schemas/generic-intake-result.schema.json")
+                               .read_text(encoding="utf-8"))
+    Draft202012Validator(intake_schema).validate(described)
+    page_counter_candidates = [
+        field for field in described["documents"][0]["field_candidates"]
+        if field["bbox_role_candidate"] == "page_counter"
+    ]
+    assert len(page_counter_candidates) == 16
+    assert all(field["bbox_role_method"] == "xfa_page_counter_path_candidate_v1"
+               and field["bbox_role_review_status"] == "review_required"
+               and not field["widget_candidates"]
+               and not field["rendered_geometry_candidates"]
+               for field in page_counter_candidates)
+    mapped = [field for field in described["documents"][0]["field_candidates"]
+              if field["rendered_geometry_candidates"]]
+    assert len(mapped) == report["discovered_control_count"]
+    candidates_by_ref = {field["source_ref"]: field for field in mapped}
+    selected = [
+        candidates_by_ref[f"form1.Page1.Identification.{suffix}"]
+        for suffix in ("ID_FirstNameInitial", "ID_LastName")
+    ]
+    employment_income = next(
+        field for field in mapped
+        if field["printed_identifier"] == "10100"
+        and field["identifier_kind"] == "line"
+        and field["value_type_candidate"] == "decimal"
+    )
+    assert employment_income["localization"]["language"] == language
+    assert employment_income["localization"]["description_candidate"]
+    assert employment_income["widget_candidates"] and employment_income["rendered_geometry_candidates"]
+    selected.append(employment_income)
+    values = {
+        selected[0]["candidate_id"]: "Ada",
+        selected[1]["candidate_id"]: "Lovelace",
+        employment_income["candidate_id"]: "1234.56",
+    }
+    filled_pdf = tmp_path / f"t1-geometry-discovery-filled-{language}.pdf"
+    filled = fill_intake_xfa_fields(pdf, database, digest, values, filled_pdf)
+    assert {field["candidate_id"]: field["readback_value"] for field in filled["written"]} == values
+    with sqlite3.connect(database) as db:
+        geometry_evidence = {
+            candidate_id: json.loads(row[0])["field"]
+            for candidate_id, row in (
+                (candidate["candidate_id"], db.execute(
+                    "SELECT evidence_json FROM intake_xfa_rendered_geometry "
+                    "WHERE sha256=? AND candidate_id=? ORDER BY renderer_version LIMIT 1",
+                    (digest, candidate["candidate_id"]),
+                ).fetchone()) for candidate in selected
+            )
+        }
+    expected_fields = [{
+        "field_name": geometry_evidence[candidate["candidate_id"]]["field_name"],
+        "page_index": geometry_evidence[candidate["candidate_id"]]["page_index"],
+        "expected_value": values[candidate["candidate_id"]],
+    } for candidate in selected]
+    expected_fields.sort(key=lambda field: field["page_index"])
+    expected_path = tmp_path / f"t1-geometry-discovery-expected-{language}.json"
+    expected_path.write_text(json.dumps(expected_fields), encoding="utf-8")
+    appearance = subprocess.run(
+        [shutil.which("npm") or "npm", "run", "--silent", "render-batch-check", "--",
+         "--baseline-pdf", str(pdf), "--pdf", str(filled_pdf), "--fields-json", str(expected_path)],
+        cwd=ROOT / "tools/pdfjs-xfa-renderer", capture_output=True, text=True, check=False,
+    )
+    assert appearance.returncode == 0, appearance.stderr
+    appearance_report = json.loads(appearance.stdout)
+    assert appearance_report["appearance_status"] == "all_expected_values_visible"
+    assert all(field["visible"] for field in appearance_report["fields"])
+    readback = read_intake_xfa_fields(
+        filled_pdf, database, digest, [field["candidate_id"] for field in mapped],
+    )
+    runtime_schema = json.loads((ROOT / "cra_forms/schemas/generic-intake-runtime-result.schema.json")
+                                .read_text(encoding="utf-8"))
+    Draft202012Validator(runtime_schema).validate(readback)
+    assert len(readback["fields"]) == report["discovered_control_count"]
+    assert all(len(field["rendered_geometry_candidates"]) == 1 for field in readback["fields"])
+    readback_by_id = {field["candidate_id"]: field for field in readback["fields"]}
+    assert {candidate_id: readback_by_id[candidate_id]["value"] for candidate_id in values} == values
+
+    catalog_database = tmp_path / f"t1-catalog-geometry-{language}.sqlite"
+    manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
+    ingest_pdf(pdf, manifest, catalog_database)
+    promoted = promote_intake_xfa_geometry(database, catalog_database, digest)
+    assert promoted["promoted_geometry_count"] == 262
+    assert promoted["unresolved_geometry_count"] == 0
+    catalog_contract = describe_form(
+        catalog_database, "5000-R", language, manifest["edition"],
+    )
+    assert any(
+        field["printed_identifier"] == "10100" and field["xfa_geometry"]
+        for field in catalog_contract["semantic_fields"]
+    )
 
 
 @pytest.mark.skipif(
@@ -8497,8 +9386,10 @@ def test_t4_all_mapped_input_candidates_render_bilingually(
     reason="set CRA_PDFJS_RENDER=1 and install tools/pdfjs-xfa-renderer dependencies/browser",
 )
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
-def test_generic_t4_shared_xfa_candidate_renders_editable_field(tmp_path, language, suffix):
-    """Verify generic shared-path fill appears on the editable T4 control."""
+def test_generic_t4_shared_xfa_candidates_render_and_sync_native_mirrors(
+    tmp_path, language, suffix,
+):
+    """Verify generic shared dataset fills appear in both visible T4 slips."""
     pdf = ROOT / f"data/sources/t4/t4-fill-25{suffix}.pdf"
     database = tmp_path / "generic-t4.sqlite"
     intake = ingest_unclassified_pdf(
@@ -8506,25 +9397,50 @@ def test_generic_t4_shared_xfa_candidate_renders_editable_field(tmp_path, langua
         source_language=language,
     )
     output = tmp_path / "generic-t4-filled.pdf"
-    value = "Generic XFA Mirror Smoke Test Inc."
+    values = {
+        "xfa:00001": "Generic XFA Mirror Smoke Test Inc.",
+        "xfa:00004": "123456789",
+        "xfa:00009": "ON",
+    }
     filled = fill_intake_document(
-        pdf, database, intake["sha256"], {"xfa:00001": value}, output,
+        pdf, database, intake["sha256"], values, output,
     )
-    written = filled["written"][0]
-    assert len(written["native_pdf_field_mirror_names"]) == 1
-    assert len(written["shared_dataset_pdf_field_names"]) == 2
-    field_name = written["native_pdf_field_mirror_names"][0]
+    assert {item["candidate_id"]: item["readback_value"]
+            for item in filled["written"]} == values
+    assert all(len(item["native_pdf_field_mirror_names"]) == 1
+               and len(item["shared_dataset_pdf_field_names"]) == 2
+               for item in filled["written"])
+    acroform_fields = PdfReader(output, strict=True).get_fields()
+    assert acroform_fields is not None
+    assert {
+        field_name: str(acroform_fields[field_name]["/V"])
+        for item in filled["written"]
+        for field_name in item["shared_dataset_pdf_field_names"]
+    } == {
+        field_name: item["readback_value"]
+        for item in filled["written"]
+        for field_name in item["shared_dataset_pdf_field_names"]
+    }
+    expected_fields = []
     with sqlite3.connect(database) as db:
-        control = db.execute(
-            "SELECT control_index,page_index FROM intake_controls WHERE sha256=? AND field_name=?",
-            (intake["sha256"], field_name),
-        ).fetchone()
-    assert control is not None
+        for item in filled["written"]:
+            # PDF.js renders the shared XFA dataset control once. The separate
+            # AcroForm assertion above verifies both native visible mirrors.
+            field_name = item["native_pdf_field_mirror_names"][0]
+            control = db.execute(
+                "SELECT control_index,page_index FROM intake_controls "
+                "WHERE sha256=? AND field_name=?",
+                (intake["sha256"], field_name),
+            ).fetchone()
+            assert control is not None
+            expected_fields.append({
+                "field_name": field_name,
+                "page_index": control[1],
+                "widget_index": control[0],
+                "expected_value": item["readback_value"],
+            })
     expected_path = tmp_path / "generic-t4-fields.json"
-    expected_path.write_text(json.dumps([{
-        "field_name": field_name, "page_index": control[1],
-        "widget_index": control[0], "expected_value": value,
-    }]))
+    expected_path.write_text(json.dumps(expected_fields))
     result = subprocess.run(
         [shutil.which("npm") or "npm", "run", "--silent", "render-batch-check", "--",
          "--baseline-pdf", str(pdf), "--pdf", str(output), "--fields-json", str(expected_path)],
@@ -8532,10 +9448,10 @@ def test_generic_t4_shared_xfa_candidate_renders_editable_field(tmp_path, langua
     )
     assert result.returncode == 0, result.stderr
     report = json.loads(result.stdout)
-    assert report["checked_field_count"] == 1
+    assert report["checked_field_count"] == 3
     assert report["appearance_status"] == "all_expected_values_visible"
-    assert report["fields"][0]["value"] == value
-    assert report["fields"][0]["visible"] is True
+    assert all(item["visible"] for item in report["fields"])
+    assert {item["value"] for item in report["fields"]} == set(values.values())
 
 
 @pytest.mark.skipif(
@@ -13738,3 +14654,71 @@ def test_t3sum_integer_count_is_visible_in_pdfjs(tmp_path, language):
     assert report["checked_field_count"] == 1
     assert report["appearance_status"] == "all_expected_values_visible"
     assert report["fields"][0]["visible"]
+
+
+@pytest.mark.skipif(
+    os.environ.get("CRA_PDFJS_RENDER") != "1"
+    or shutil.which("node") is None
+    or shutil.which("npm") is None,
+    reason="set CRA_PDFJS_RENDER=1 and install tools/pdfjs-xfa-renderer dependencies/browser",
+)
+@pytest.mark.parametrize("language,suffix", [("en", "26e"), ("fr", "26f")])
+def test_t5sum_shared_checkbox_enums_and_contact_name_render_bilingually(
+    tmp_path, language, suffix,
+):
+    """Verify shared-dataset choices update their distinct native checkbox widgets."""
+    source = json.loads(
+        (ROOT / "data/sources/t1-inputs/t5sum/source.json").read_text(encoding="utf-8")
+    )
+    localized = source["languages"][language]
+    pdf = ROOT / localized["pdf_path"]
+    manifest = json.loads(
+        (ROOT / f"data/sources/t1-inputs/t5sum/{language}/t5sum-fill-{suffix}.manifest.json")
+        .read_text(encoding="utf-8")
+    )
+    database = tmp_path / f"t5sum-choice-render-{language}.sqlite"
+    ingest_pdf(pdf, manifest, database)
+    values = {
+        "T5SUM:T5SUM-2026:line:41:0:text": "Mina Example",
+        "T5SUM:T5SUM-2026:field_key:additional_t5_summary:0:boolean": True,
+        "T5SUM:T5SUM-2026:field_key:previous_t5_information_return_filed:0:enum": "1",
+        "T5SUM:T5SUM-2026:field_key:correspondence_language:0:enum": "2",
+    }
+    output = tmp_path / f"t5sum-choice-render-filled-{language}.pdf"
+    filled = fill_form(pdf, values, output, database, "T5SUM", "T5SUM-2026", language)
+    assert filled["readback"] == values
+    expected = [{
+        "field_name": "form1[0].Page1[0].ContactPerson[0].Line41[0].Line41[0]",
+        "page_index": 0,
+        "expected_value": "Mina Example",
+    }, {
+        "field_name": "form1[0].Page1[0].Additional[0].Additional_CheckBox[0]",
+        "page_index": 0,
+        "expected_checked": True,
+    }]
+    for group in manifest["xfa_repeated_checkbox_group_mappings"]:
+        selected = values[
+            f"T5SUM:T5SUM-2026:field_key:{group['semantic_key']}:0:enum"
+        ]
+        expected.append({
+            "field_names": [option["pdf_field_path"] for option in group["options"]],
+            "page_index": 0,
+            "expected_selected_index": next(
+                index for index, option in enumerate(group["options"])
+                if option["option_value"] == selected
+            ),
+        })
+    fields_path = tmp_path / f"t5sum-choice-render-expected-{language}.json"
+    fields_path.write_text(json.dumps(expected, ensure_ascii=False), encoding="utf-8")
+    rendered = subprocess.run(
+        [shutil.which("npm") or "npm", "run", "--silent", "render-batch-check", "--",
+         "--baseline-pdf", str(pdf), "--pdf", str(output), "--fields-json", str(fields_path)],
+        cwd=ROOT / "tools/pdfjs-xfa-renderer", capture_output=True, text=True, check=False,
+    )
+    assert rendered.returncode == 0, rendered.stderr
+    report = json.loads(rendered.stdout)
+    assert report["renderer"] == "Mozilla PDF.js"
+    assert report["template_sha256"] == localized["pdf_sha256"]
+    assert report["checked_field_count"] == 4
+    assert report["appearance_status"] == "all_expected_values_and_states_visible"
+    assert all(field["visible"] for field in report["fields"])

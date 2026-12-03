@@ -47,9 +47,9 @@ def test_local_pdf_roundtrip_script_runs_t1_intake_fill_and_independent_readback
     artifacts = {key: pathlib.Path(value) for key, value in report["artifacts"].items()}
     assert all(path.is_file() for path in artifacts.values())
     intake = json.loads(artifacts["intake.json"].read_text(encoding="utf-8"))
-    # Language is not provided to this manifest-free intake path; localization
-    # cues are attached to individual candidates instead.
-    assert intake["source_language"] is None
+    # The caller supplied a language with the optional source metadata, so keep
+    # that evidence even though field descriptions are also localized.
+    assert intake["source_language"] == language
 
     readback = json.loads(artifacts["readback.json"].read_text(encoding="utf-8"))
     assert {
@@ -109,6 +109,96 @@ def test_local_pdf_roundtrip_script_runs_bilingual_manifest_free_t183(
     with sqlite3.connect(artifacts["intake.sqlite"]) as database:
         assert database.execute("PRAGMA quick_check").fetchone()[0] == "ok"
         assert database.execute("PRAGMA foreign_key_check").fetchall() == []
+
+
+@pytest.mark.parametrize("language,suffix", [("en", "e"), ("fr", "f")])
+def test_local_pdf_roundtrip_runs_bilingual_t1m_with_numbered_amounts(
+    tmp_path, language, suffix,
+):
+    fixture_dir = ROOT / "tests/fixtures/t1m"
+    source = json.loads((fixture_dir / "source.json").read_text(encoding="utf-8"))
+    artifact = source["languages"][language]
+    pdf = fixture_dir / f"t1-m-fill-25{suffix}.pdf"
+    assert hashlib.sha256(pdf.read_bytes()).hexdigest() == artifact["pdf_sha256"]
+    assert hashlib.sha256(
+        (fixture_dir / artifact["landing_snapshot"]).read_bytes()
+    ).hexdigest() == artifact["landing_sha256"]
+    values = {
+        "xfa:00001": "2025",
+        "xfa:00002": "Ada",
+        "xfa:00005": "82.5",
+        "xfa:00072": "1200.00",
+    }
+    values_path = tmp_path / "values.json"
+    values_path.write_text(json.dumps({"values": values}), encoding="utf-8")
+    manual_output = tmp_path / "manual-test"
+    env = dict(os.environ)
+    for key in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GOOGLE_API_KEY"):
+        env.pop(key, None)
+    env["CRA_FORMS_MANUAL_TEST_DIR"] = str(manual_output)
+    result = subprocess.run(
+        ["bash", str(ROOT / "tools/roundtrip-local-pdf.sh"), str(pdf), str(values_path)],
+        cwd=ROOT, env=env, capture_output=True, text=True, check=False, timeout=300,
+    )
+
+    assert result.returncode == 0, result.stderr
+    report = json.loads(result.stdout)
+    assert report["status"] == "complete"
+    assert report["candidate_count"] == len(values)
+    assert report["template_sha256"] == artifact["pdf_sha256"]
+    assert report["semantic_mapping_status"] == "review_required"
+    assert report["tax_validation_status"] == "not_implemented"
+    artifacts = {key: pathlib.Path(path) for key, path in report["artifacts"].items()}
+    intake = json.loads(artifacts["intake.json"].read_text(encoding="utf-8"))
+    assert intake["detected_form_id"] == "T1-M"
+    assert intake["detected_language"] == language
+    description = json.loads(artifacts["description.json"].read_text(encoding="utf-8"))
+    candidates = {
+        field["candidate_id"]: field
+        for field in description["documents"][0]["field_candidates"]
+        if field["candidate_id"] in values
+    }
+    assert set(candidates) == set(values)
+    line_1 = candidates["xfa:00005"]
+    line_29 = candidates["xfa:00072"]
+    assert (line_1["printed_identifier"], line_1["identifier_kind"],
+            line_1["value_type_candidate"]) == ("1", "line", "decimal")
+    assert (line_29["printed_identifier"], line_29["identifier_kind"],
+            line_29["value_type_candidate"]) == ("29", "line", "decimal")
+    assert "21900" in line_29["localization"]["description_candidate"]
+    for candidate in candidates.values():
+        assert candidate["localization"]["language"] == language
+        assert candidate["localization"]["description_candidate"]
+        assert len(candidate["widget_candidates"]) == 1
+        assert candidate["widget_candidates"][0]["display_bbox"]
+    readback = json.loads(artifacts["readback.json"].read_text(encoding="utf-8"))
+    assert {field["candidate_id"]: field["value"] for field in readback["fields"]} == values
+    assert all(field["language"] == language for field in readback["fields"])
+    with sqlite3.connect(artifacts["intake.sqlite"]) as database:
+        assert database.execute("PRAGMA quick_check").fetchone()[0] == "ok"
+        assert database.execute("PRAGMA foreign_key_check").fetchall() == []
+    if os.environ.get("CRA_PDFJS_RENDER") == "1" and shutil.which("npm"):
+        expected_path = tmp_path / "t1m-appearance-fields.json"
+        expected_path.write_text(json.dumps([
+            {
+                "field_name": candidate["widget_candidates"][0]["field_name"],
+                "page_index": candidate["widget_candidates"][0]["page_index"],
+                "expected_value": values[candidate_id],
+            }
+            for candidate_id, candidate in candidates.items()
+        ]), encoding="utf-8")
+        appearance = subprocess.run(
+            [shutil.which("npm"), "run", "--silent", "render-batch-check", "--",
+             "--baseline-pdf", str(pdf), "--pdf", str(artifacts["filled.pdf"]),
+             "--fields-json", str(expected_path)],
+            cwd=ROOT / "tools/pdfjs-xfa-renderer", env=env,
+            capture_output=True, text=True, check=False, timeout=300,
+        )
+        assert appearance.returncode == 0, appearance.stderr
+        appearance_report = json.loads(appearance.stdout)
+        assert appearance_report["checked_field_count"] == len(values)
+        assert appearance_report["appearance_status"] == "all_expected_values_visible"
+        assert all(field["visible"] for field in appearance_report["fields"])
 
 
 def test_local_pdf_roundtrip_script_handles_t2_official_pdf_url_from_cache(tmp_path):
@@ -203,7 +293,9 @@ def test_local_pdf_roundtrip_script_handles_standard_print_static_cell(tmp_path)
     ]
     field = next(candidate for candidate in candidates
                  if candidate["candidate_id"] == "p7:cell:429.0:496.5:579.0:507.78")
-    assert field["label_text_candidate"] == "Name of tax professional: Telephone number:"
+    # The cell sits to the right of the name label in the right column; the
+    # telephone label belongs to the left column on the same baseline.
+    assert field["label_text_candidate"] == "Name of tax professional:"
     assert field["writable"] is False
     readback = json.loads(artifacts["readback.json"].read_text(encoding="utf-8"))
     assert readback["fields"][0]["value"] == "Alex Test"

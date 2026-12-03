@@ -28,7 +28,7 @@ from .static_discovery import discover_static_layout, persist_static_layout_disc
 TERMINAL_DISCOVERY_STATUSES = {
     "intake_complete", "no_pdf_link", "ambiguous_pdf_candidates", "low_confidence_pdf_candidate",
 }
-LANDING_EVIDENCE_VERSION = "cra-landing-evidence-v9"
+LANDING_EVIDENCE_VERSION = "cra-landing-evidence-v14"
 LANDING_RULE_EXTRACTOR_VERSION = "cra-landing-directive-pattern-v3"
 PDF_SELECTION_VERSION = "year-first-hash-verified-tie-v2"
 PAGE_FORM_ID_CANDIDATE_METHOD = "cra_landing_url_slug_v2"
@@ -790,7 +790,15 @@ def _refresh_landing_evidence_batch(
 
     hashes = sorted({item[3][5] for item in pending if item[3][5]})
     page_text_by_hash: dict[str, str] = {}
+    prior_pdf_purposes: dict[tuple[str, str], tuple[str | None, str | None]] = {}
     with sqlite3.connect(database_path, timeout=90) as db:
+        prior_pdf_purposes = {
+            (form_id, language): (purpose, purpose_method)
+            for form_id, language, purpose, purpose_method in db.execute(
+                "SELECT form_id,language,landing_page_purpose_candidate,landing_page_purpose_method "
+                "FROM intake_discoveries"
+            )
+        }
         for start in range(0, len(hashes), 800):
             chunk = hashes[start:start + 800]
             placeholders = ",".join("?" for _ in chunk)
@@ -820,6 +828,10 @@ def _refresh_landing_evidence_batch(
         if not purpose and previous[5] in page_text_by_hash:
             purpose, purpose_method = _pdf_document_purpose_candidate(
                 None, page_text_by_hash[previous[5]], language,
+            )
+        if not purpose:
+            purpose, purpose_method = _preserve_cached_xfa_purpose(
+                purpose, purpose_method, *prior_pdf_purposes.get((entry["form_id"], language), (None, None)),
             )
         evidence_method = purpose_method or (
             "meta_description" if parser.meta_description else
@@ -949,6 +961,23 @@ def _refresh_landing_evidence_batch(
         "refresh_scope": "landing_evidence_only", "status_counts": status_counts,
         "coverage": coverage, "results": results, "database": str(database_path),
     }
+
+
+def _preserve_cached_xfa_purpose(
+    purpose: str | None,
+    purpose_method: str | None,
+    cached_purpose: str | None,
+    cached_method: str | None,
+) -> tuple[str | None, str | None]:
+    """Keep hash-pinned XFA purpose evidence during a landing-only refresh.
+
+    The landing-only path has first-page text in SQLite but does not reopen
+    cached PDFs for XFA template text. A previously extracted XFA candidate is
+    still valid because the PDF artifact hash is unchanged.
+    """
+    if purpose or cached_method != "pdf-xfa-template-purpose-instruction-v1" or not cached_purpose:
+        return purpose, purpose_method
+    return cached_purpose, cached_method
 def intake_cra_landing_page(
     landing_url: str, form_id: str | None, language: str | None, database_path: Path | str,
     artifact_dir: Path | str, *, title: str | None = None,

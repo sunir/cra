@@ -3,21 +3,25 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
-import math
 import sqlite3
 import subprocess
 import sys
+from io import BytesIO
 from pathlib import Path
 
 from jsonschema import validate
-import pymupdf
+from pypdf import PdfReader, PdfWriter
+from reportlab.lib.utils import ImageReader
+from reportlab.pdfgen import canvas
 import pytest
+from PIL import Image
 
 from cra_forms.ingest import ingest_pdf
 from cra_forms import generic_intake
 from cra_forms import __main__ as cra_cli
 from cra_forms import static_discovery as static_discovery_module
 from cra_forms.generic_intake import load_intake_ocr_spans
+from cra_forms.pdf_raster import render_pdf_raster
 from cra_forms.static_discovery import (
     EXTRACTOR_VERSION, _suggest_identifier_cell_pairs, discover_static_layout,
     persist_static_layout_discovery,
@@ -33,147 +37,118 @@ FILL_RESULT_SCHEMA = json.loads(
 )
 
 
+def _vector_fixture_pdf(*, text=(), rectangles=(), lines=()) -> bytes:
+    page_width, page_height = 612, 792
+    output = BytesIO()
+    document = canvas.Canvas(output, pagesize=(page_width, page_height), invariant=1)
+    document.setFont("Helvetica", 11)
+    for x, top_baseline, value in text:
+        for line_number, line in enumerate(value.splitlines()):
+            document.drawString(x, page_height - top_baseline - line_number * 14.4, line)
+    document.setLineWidth(0.5)
+    for x0, top, x1, bottom in rectangles:
+        document.rect(x0, page_height - bottom, x1 - x0, bottom - top, stroke=1, fill=0)
+    for (x0, y0), (x1, y1) in lines:
+        document.line(x0, page_height - y0, x1, page_height - y1)
+    document.save()
+    return output.getvalue()
+
+
+def _rasterize_pdf(pdf_bytes: bytes, *, scale: float = 2.0) -> bytes:
+    raster = render_pdf_raster(pdf_bytes, 0, scale=scale)
+    image = Image.frombytes("L", (raster.pixel_width, raster.pixel_height), raster.grayscale)
+    png = BytesIO()
+    image.save(png, format="PNG")
+    output = BytesIO()
+    document = canvas.Canvas(output, pagesize=(raster.width_points, raster.height_points), invariant=1)
+    document.drawImage(ImageReader(BytesIO(png.getvalue())), 0, 0,
+                       width=raster.width_points, height=raster.height_points)
+    document.save()
+    return output.getvalue()
+
+
 def _fixture_pdf() -> bytes:
-    document = pymupdf.open()
-    page = document.new_page(width=612, height=792)
-    page.insert_text((30, 98), "Net income on line 23600")
-    page.draw_rect(pymupdf.Rect(200, 83, 280, 107), color=(0, 0, 0), width=.5)
-    page.insert_text((30, 145), "Tax credit from line 12000")
-    for start, end in [((400, 130), (480, 130)), ((480, 130), (480, 154)),
-                       ((480, 154), (400, 154)), ((400, 154), (400, 130))]:
-        page.draw_line(start, end, color=(0, 0, 0), width=.5)
-    page.draw_rect(pymupdf.Rect(300, 160, 380, 184), color=(0, 0, 0), width=.5)
-    page.insert_text((320, 176), "printed")
-    payload = document.tobytes()
-    document.close()
-    return payload
+    return _vector_fixture_pdf(
+        text=[(30, 98, "Net income on line 23600"),
+              (30, 145, "Tax credit from line 12000"),
+              (320, 176, "printed")],
+        rectangles=[(200, 83, 280, 107), (300, 160, 380, 184)],
+        lines=[((400, 130), (480, 130)), ((480, 130), (480, 154)),
+               ((480, 154), (400, 154)), ((400, 154), (400, 130))],
+    )
 
 
 def _three_sided_cell_pdf() -> bytes:
-    document = pymupdf.open()
-    page = document.new_page(width=612, height=792)
-    page.insert_text((30, 98), "Net income on line 23600")
-    page.draw_line((200, 83), (200, 107), color=(0, 0, 0), width=.5)
-    page.draw_line((280, 83), (280, 107), color=(0, 0, 0), width=.5)
-    page.draw_line((200, 83), (280, 83), color=(0, 0, 0), width=.5)
-    payload = document.tobytes()
-    document.close()
-    return payload
+    return _vector_fixture_pdf(
+        text=[(30, 98, "Net income on line 23600")],
+        lines=[((200, 83), (200, 107)), ((280, 83), (280, 107)), ((200, 83), (280, 83))],
+    )
 
 
 def _full_page_raster_pdf() -> bytes:
-    document = pymupdf.open()
-    page = document.new_page(width=612, height=792)
     one_pixel_png = base64.b64decode(
         "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/"
         "pKcAAAAASUVORK5CYII="
     )
-    page.insert_image(page.rect, stream=one_pixel_png)
-    payload = document.tobytes()
-    document.close()
-    return payload
+    output = BytesIO()
+    document = canvas.Canvas(output, pagesize=(612, 792), invariant=1)
+    document.drawImage(ImageReader(BytesIO(one_pixel_png)), 0, 0, width=612, height=792)
+    document.save()
+    return output.getvalue()
 
 
 def _rasterized_cell_pdf() -> bytes:
-    source = pymupdf.open()
-    page = source.new_page(width=612, height=792)
-    page.insert_text((30, 98), "Net income on line 23600")
-    page.draw_rect(pymupdf.Rect(200, 83, 280, 107), color=(0, 0, 0), width=.5)
-    image = page.get_pixmap(dpi=144, alpha=False).tobytes("png")
-    source.close()
-
-    scanned = pymupdf.open()
-    page = scanned.new_page(width=612, height=792)
-    page.insert_image(page.rect, stream=image)
-    payload = scanned.tobytes()
-    scanned.close()
-    return payload
+    return _rasterize_pdf(_vector_fixture_pdf(
+        text=[(30, 98, "Net income on line 23600")],
+        rectangles=[(200, 83, 280, 107)],
+    ))
 
 
 def _two_rasterized_cells_pdf() -> bytes:
-    source = pymupdf.open()
-    page = source.new_page(width=612, height=792)
-    page.draw_rect(pymupdf.Rect(120, 140, 190, 164), color=(0, 0, 0), width=.5)
-    page.draw_rect(pymupdf.Rect(300, 240, 390, 266), color=(0, 0, 0), width=.5)
-    image = page.get_pixmap(dpi=144, alpha=False).tobytes("png")
-    source.close()
-
-    scanned = pymupdf.open()
-    page = scanned.new_page(width=612, height=792)
-    page.insert_image(page.rect, stream=image)
-    payload = scanned.tobytes()
-    scanned.close()
-    return payload
+    return _rasterize_pdf(_vector_fixture_pdf(
+        rectangles=[(120, 140, 190, 164), (300, 240, 390, 266)],
+    ))
 
 
 def _rasterized_table_grid_pdf(angle_degrees: float = 0) -> bytes:
-    source = pymupdf.open()
-    page = source.new_page(width=612, height=792)
-    angle = math.radians(angle_degrees)
-    center_x, center_y = 270, 160
-
-    def rotated(x, y):
-        dx, dy = x - center_x, y - center_y
-        return (
-            center_x + dx * math.cos(angle) - dy * math.sin(angle),
-            center_y + dx * math.sin(angle) + dy * math.cos(angle),
-        )
-
+    output = BytesIO()
+    document = canvas.Canvas(output, pagesize=(612, 792), invariant=1)
+    document.setLineWidth(0.5)
+    center_x, center_y = 270, 632
+    document.translate(center_x, center_y)
+    document.rotate(-angle_degrees)
     for x in (120, 220, 320, 420):
-        page.draw_line(rotated(x, 140), rotated(x, 180), color=(0, 0, 0), width=.5)
+        document.line(x - center_x, 20, x - center_x, -20)
     for y in (140, 160, 180):
-        page.draw_line(rotated(120, y), rotated(420, y), color=(0, 0, 0), width=.5)
-    image = page.get_pixmap(dpi=144, alpha=False).tobytes("png")
-    source.close()
-
-    scanned = pymupdf.open()
-    page = scanned.new_page(width=612, height=792)
-    page.insert_image(page.rect, stream=image)
-    payload = scanned.tobytes()
-    scanned.close()
-    return payload
+        document.line(120 - center_x, 792 - y - center_y, 420 - center_x, 792 - y - center_y)
+    document.save()
+    return _rasterize_pdf(output.getvalue())
 
 
 def _near_duplicate_open_cell_pdf() -> bytes:
-    document = pymupdf.open()
-    page = document.new_page(width=612, height=792)
-    page.draw_rect(pymupdf.Rect(200, 83, 280, 107), color=(0, 0, 0), width=.5)
-    page.draw_line((200.2, 83.2), (200.2, 107), color=(0, 0, 0), width=.5)
-    page.draw_line((280.2, 83.2), (280.2, 107), color=(0, 0, 0), width=.5)
-    page.draw_line((200.2, 83.2), (280.2, 83.2), color=(0, 0, 0), width=.5)
-    payload = document.tobytes()
-    document.close()
-    return payload
+    return _vector_fixture_pdf(
+        rectangles=[(200, 83, 280, 107)],
+        lines=[((200.2, 83.2), (200.2, 107)), ((280.2, 83.2), (280.2, 107)),
+               ((200.2, 83.2), (280.2, 83.2))],
+    )
 
 
 def _percentage_cell_pdf() -> bytes:
-    document = pymupdf.open()
-    page = document.new_page(width=612, height=792)
-    page.insert_text((30, 98), "Tax credit rate 15% on line 12345")
-    page.draw_rect(pymupdf.Rect(260, 83, 340, 107), color=(0, 0, 0), width=.5)
-    payload = document.tobytes()
-    document.close()
-    return payload
+    return _vector_fixture_pdf(
+        text=[(30, 98, "Tax credit rate 15% on line 12345")],
+        rectangles=[(260, 83, 340, 107)],
+    )
 
 
 def _short_box_identifier_pdf(label: str) -> bytes:
-    document = pymupdf.open()
-    page = document.new_page(width=612, height=792)
-    page.insert_text((30, 98), label)
-    page.draw_rect(pymupdf.Rect(250, 83, 340, 107), color=(0, 0, 0), width=.5)
-    payload = document.tobytes()
-    document.close()
-    return payload
+    return _vector_fixture_pdf(text=[(30, 98, label)], rectangles=[(250, 83, 340, 107)])
 
 
 def _address_number_cell_pdf() -> bytes:
-    document = pymupdf.open()
-    page = document.new_page(width=612, height=792)
-    page.insert_text((30, 210), "Mailing address (apartment - number, street)")
-    page.draw_rect(pymupdf.Rect(315, 201, 450, 212), color=(0, 0, 0), width=.5)
-    payload = document.tobytes()
-    document.close()
-    return payload
+    return _vector_fixture_pdf(
+        text=[(30, 210, "Mailing address (apartment - number, street)")],
+        rectangles=[(315, 201, 450, 212)],
+    )
 
 
 def test_discover_static_layout_emits_unwritable_review_candidates():
@@ -181,7 +156,7 @@ def test_discover_static_layout_emits_unwritable_review_candidates():
     schema = Path(__file__).resolve().parents[1] / "cra_forms/schemas/static-layout-discovery.schema.json"
     validate(report, json.loads(schema.read_text(encoding="utf-8")))
     assert report["operation"] == "discover_static_layout"
-    assert report["contract_version"] == "7"
+    assert report["contract_version"] == "8"
     assert report["candidate_count"] == 2
     assert report["identifier_cell_suggestion_count"] >= 1
     assert report["semantic_mapping_created"] is False
@@ -358,6 +333,103 @@ def test_raster_candidate_uses_persisted_ocr_label_with_explicit_provenance():
     assert candidate["writable"] is False
 
 
+def test_ocr_bounding_boxes_keep_neighboring_raster_cells_separate():
+    ocr_spans = {
+        0: [
+            {
+                "bbox": [20, 145, 110, 160],
+                "text": "Net income on line 23600",
+                "extraction_method": "tesseract_ocr",
+            },
+            {
+                "bbox": [200, 245, 290, 260],
+                "text": "Taxable income on line 15000",
+                "extraction_method": "tesseract_ocr",
+            },
+        ],
+    }
+
+    report = discover_static_layout(
+        _two_rasterized_cells_pdf(), additional_text_spans_by_page=ocr_spans,
+    )
+
+    candidates = report["pages"][0]["candidates"]
+    expected_bboxes = ([120, 140, 190, 164], [300, 240, 390, 266])
+    assert all(actual == pytest.approx(expected, abs=0.5)
+               for actual, expected in zip(
+                   (candidate["bbox"] for candidate in candidates), expected_bboxes,
+               ))
+    assert [candidate["label_text_candidate"] for candidate in candidates] == [
+        "Net income on line 23600",
+        "Taxable income on line 15000",
+    ]
+    assert [candidate["label_bbox_candidate"] for candidate in candidates] == [
+        [20.0, 145.0, 110.0, 160.0],
+        [200.0, 245.0, 290.0, 260.0],
+    ]
+    assert [candidate["printed_identifier_candidates"] for candidate in candidates] == [
+        ["23600"], ["15000"],
+    ]
+    assert all(candidate["label_evidence_methods"] == ["tesseract_ocr"]
+               and candidate["writable"] is False for candidate in candidates)
+
+
+def test_ocr_bounding_boxes_select_nearest_label_for_same_row_cells():
+    pdf_bytes = _rasterize_pdf(_vector_fixture_pdf(
+        rectangles=[(120, 140, 190, 164), (350, 140, 420, 164)],
+    ))
+    ocr_spans = {
+        0: [
+            {"bbox": [20, 145, 55, 160], "text": "Net income",
+             "extraction_method": "tesseract_ocr"},
+            {"bbox": [58, 145, 105, 160], "text": "line 23600",
+             "extraction_method": "tesseract_ocr"},
+            {"bbox": [220, 145, 275, 160], "text": "Taxable income",
+             "extraction_method": "tesseract_ocr"},
+            {"bbox": [278, 145, 320, 160], "text": "line 15000",
+             "extraction_method": "tesseract_ocr"},
+        ],
+    }
+
+    report = discover_static_layout(pdf_bytes, additional_text_spans_by_page=ocr_spans)
+
+    candidates = report["pages"][0]["candidates"]
+    assert len(candidates) == 2
+    assert candidates[0]["label_text_candidate"] == "Net income line 23600"
+    assert candidates[0]["printed_identifier_candidates"] == ["23600"]
+    assert candidates[1]["label_text_candidate"] == "Taxable income line 15000"
+    assert candidates[1]["printed_identifier_candidates"] == ["15000"]
+
+
+def test_french_ocr_labels_infer_amount_and_count_types_with_geometry():
+    ocr_spans = {
+        0: [
+            {"bbox": [20, 145, 110, 160], "text": "Revenu net ligne 23600",
+             "extraction_method": "tesseract_ocr"},
+            {"bbox": [200, 245, 290, 260], "text": "Nombre de jours ligne 15000",
+             "extraction_method": "tesseract_ocr"},
+        ],
+    }
+
+    report = discover_static_layout(
+        _two_rasterized_cells_pdf(), additional_text_spans_by_page=ocr_spans,
+    )
+
+    candidates = report["pages"][0]["candidates"]
+    assert [candidate["label_text_candidate"] for candidate in candidates] == [
+        "Revenu net ligne 23600",
+        "Nombre de jours ligne 15000",
+    ]
+    assert [candidate["printed_identifier_candidates"] for candidate in candidates] == [
+        ["23600"], ["15000"],
+    ]
+    assert [candidate["value_type_guess"] for candidate in candidates] == [
+        "decimal", "integer",
+    ]
+    assert all(candidate["label_evidence_methods"] == ["tesseract_ocr"]
+               and candidate["writable"] is False for candidate in candidates)
+
+
 def test_intake_ocr_spans_flow_into_database_backed_static_discovery(
     tmp_path, monkeypatch, capsys,
 ):
@@ -367,7 +439,7 @@ def test_intake_ocr_spans_flow_into_database_backed_static_discovery(
     monkeypatch.setattr(
         generic_intake,
         "_page_text_and_spans",
-        lambda page: (
+        lambda page, *, pdf_bytes=None: (
             "Net income on line 23600", "ocr_extracted",
             [{"bbox": [30, 86, 185, 102], "text": "Net income on line 23600",
               "extraction_method": "tesseract_ocr"}], None,
@@ -394,6 +466,95 @@ def test_intake_ocr_spans_flow_into_database_backed_static_discovery(
     assert candidate["label_evidence_methods"] == ["tesseract_ocr"]
     assert candidate["printed_identifier_candidates"] == ["23600"]
     assert candidate["writable"] is False
+
+
+def test_ocr_labeled_raster_cell_maps_and_fills_reviewed_candidate(tmp_path, monkeypatch, capsys):
+    pdf = tmp_path / "ocr-labeled-cra-style-form.pdf"
+    pdf.write_bytes(_rasterized_cell_pdf())
+    database = tmp_path / "ocr-static.sqlite"
+    manifest = {
+        "form_id": "TEST-OCR-STATIC", "family": "T1", "role": "schedule",
+        "title": "Synthetic OCR static form", "purpose": "Test OCR field I/O",
+        "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/test.html",
+        "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/test/test-e.pdf",
+        "language": "en", "edition": "TEST-OCR-STATIC-1",
+        "resource_kind": "standard_print_pdf_candidate",
+    }
+    ingest_pdf(pdf, manifest, database)
+    monkeypatch.setattr(
+        generic_intake, "_page_text_and_spans",
+        lambda page, *, pdf_bytes=None: (
+            "Net income on line 23600", "ocr_extracted",
+            [{"bbox": [30, 86, 185, 102], "text": "Net income on line 23600",
+              "extraction_method": "tesseract_ocr"}], None,
+        ),
+    )
+    monkeypatch.setattr(sys, "argv", [
+        "cra-forms", "intake-pdf", "--pdf", str(pdf),
+        "--form-id", "TEST-OCR-STATIC", "--language", "en",
+        "--title", "Synthetic OCR static form", "--database", str(database),
+        "--include-static-layout",
+    ])
+    cra_cli.main()
+    intake = json.loads(capsys.readouterr().out)
+    assert intake["sha256"] == hashlib.sha256(pdf.read_bytes()).hexdigest()
+    assert intake["static_layout"]["candidate_count"] == 1
+
+    monkeypatch.setattr(sys, "argv", [
+        "cra-forms", "discover-static-layout", "--pdf", str(pdf),
+        "--database", str(database),
+    ])
+    cra_cli.main()
+    report = json.loads(capsys.readouterr().out)
+    candidate = report["pages"][0]["candidates"][0]
+    assert candidate["label_text_candidate"] == "Net income on line 23600"
+    assert candidate["label_evidence_methods"] == ["tesseract_ocr"]
+    assert candidate["bbox"] == pytest.approx([200, 83, 280, 107], abs=1)
+    assert candidate["value_type_guess"] == "decimal"
+    assert candidate["review_status"] == "review_required" and not candidate["writable"]
+
+    field_id = "TEST-OCR-STATIC:TEST-OCR-STATIC-1:field_key:net_income_amount:0:decimal"
+    mapping_path = tmp_path / "ocr-static-review.json"
+    mapping_path.write_text(json.dumps({
+        "schema_version": "1",
+        "source_sha256": report["source_sha256"],
+        "extractor_version": report["extractor_version"],
+        "reviewer": "Test reviewer",
+        "mappings": [{
+            "candidate_id": candidate["candidate_id"],
+            "field_id": field_id,
+            "identifier_kind": "field_key",
+            "printed_identifier": None,
+            "occurrence": 0,
+            "value_type": "decimal",
+            "description": "Net income amount",
+            "rationale": "OCR label and raster-cell bounding box reviewed together.",
+        }],
+    }), encoding="utf-8")
+    monkeypatch.setattr(sys, "argv", [
+        "cra-forms", "review-static-layout", "--mapping", str(mapping_path),
+        "--database", str(database),
+    ])
+    cra_cli.main()
+    assert json.loads(capsys.readouterr().out)["mapping_count"] == 1
+
+    blank = read_static_form(
+        pdf, database, "TEST-OCR-STATIC", "TEST-OCR-STATIC-1", "en", [field_id],
+    )
+    validate(blank, READ_RESULT_SCHEMA)
+    assert blank["fields"][0]["value_status"] == "unresolved"
+    assert blank["fields"][0]["method"] == "static_pdf_text"
+    assert blank["fields"][0]["evidence"][0]["bbox"] == pytest.approx(
+        [200, 83, 280, 107], abs=1,
+    )
+
+    output = tmp_path / "ocr-static-filled.pdf"
+    fill = fill_static_form(
+        pdf, {field_id: "1234.56"}, output, database,
+        "TEST-OCR-STATIC", "TEST-OCR-STATIC-1", "en",
+    )
+    assert fill["fields"][0]["value"] == "1234.56"
+    assert "1234.56" in (PdfReader(output, strict=True).pages[0].extract_text() or "")
 
 
 def test_raster_cell_candidate_persists_without_becoming_writable(tmp_path):
@@ -486,13 +647,10 @@ def test_discovery_identifies_percentage_cells_from_localized_label_text():
 
 
 def test_discovery_identifies_plural_french_revenue_as_decimal():
-    document = pymupdf.open()
-    page = document.new_page(width=612, height=792)
-    page.insert_text((30, 98), "Autres revenus de la ligne 13000")
-    page.draw_rect(pymupdf.Rect(250, 83, 340, 107), color=(0, 0, 0), width=.5)
-    payload = document.tobytes()
-    document.close()
-
+    payload = _vector_fixture_pdf(
+        text=[(30, 98, "Autres revenus de la ligne 13000")],
+        rectangles=[(250, 83, 340, 107)],
+    )
     report = discover_static_layout(payload)
     candidate = report["pages"][0]["candidates"][0]
     assert candidate["label_text_candidate"] == "Autres revenus de la ligne 13000"
@@ -532,13 +690,7 @@ def test_address_with_word_number_is_not_mistyped_as_integer():
 
 
 def test_french_prenom_label_is_typed_as_text():
-    document = pymupdf.open()
-    page = document.new_page(width=612, height=792)
-    page.insert_text((30, 98), "Prénom")
-    page.draw_rect(pymupdf.Rect(200, 83, 280, 107), color=(0, 0, 0), width=.5)
-    payload = document.tobytes()
-    document.close()
-
+    payload = _vector_fixture_pdf(text=[(30, 98, "Prénom")], rectangles=[(200, 83, 280, 107)])
     report = discover_static_layout(payload)
     candidate = next(item for page in report["pages"] for item in page["candidates"])
     assert candidate["label_text_candidate"] == "Prénom"
@@ -549,12 +701,9 @@ def test_french_prenom_label_is_typed_as_text():
 
 def test_static_type_cue_migration_reuses_pinned_geometry(tmp_path):
     pdf = tmp_path / "french-name.pdf"
-    document = pymupdf.open()
-    page = document.new_page(width=612, height=792)
-    page.insert_text((30, 98), "Prénom")
-    page.draw_rect(pymupdf.Rect(200, 83, 280, 107), color=(0, 0, 0), width=.5)
-    document.save(pdf)
-    document.close()
+    pdf.write_bytes(_vector_fixture_pdf(
+        text=[(30, 98, "Prénom")], rectangles=[(200, 83, 280, 107)],
+    ))
 
     database = tmp_path / "intake.sqlite"
     intake = generic_intake.ingest_unclassified_pdf(pdf, database)
@@ -818,12 +967,99 @@ def test_reviewed_generic_static_mapping_survives_ingest_and_fills_roundtrip(tmp
         )
 
 
+def test_curated_static_candidate_requires_explicit_review_before_fill(tmp_path):
+    pdf = tmp_path / "curated-static.pdf"
+    pdf.write_bytes(_fixture_pdf())
+    database = tmp_path / "curated-static.sqlite"
+    field_id = "TEST-CURATED:TEST-CURATED-1:line:23600:0:decimal"
+    manifest = {
+        "form_id": "TEST-CURATED", "family": "T1", "role": "schedule",
+        "title": "Synthetic curated static form", "purpose": "Test explicit candidate review",
+        "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/test.html",
+        "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/test/test-e.pdf",
+        "language": "en", "edition": "TEST-CURATED-1",
+        "resource_kind": "standard_print_pdf_candidate",
+        "static_field_candidates": [{
+            "field_id": field_id, "identifier_kind": "line", "printed_identifier": "23600",
+            "occurrence": 0, "value_type": "decimal", "description": "Net income amount",
+            "page_index": 0, "bbox": [200.0, 83.0, 280.0, 107.0],
+            "label_bbox": [30.0, 84.0, 170.0, 100.0],
+            "coordinate_space": "page_top_left_points",
+            "extraction_method": "synthetic-curated-cell-v1",
+            "evidence": {"localized_label": "Net income on line 23600"},
+            "status": "geometry_candidate_review_required",
+        }],
+    }
+    ingest_pdf(pdf, manifest, database)
+    with pytest.raises(ValueError, match="not mapped on the selected artifact"):
+        fill_static_form(
+            pdf, {field_id: "1234.56"}, tmp_path / "premature.pdf", database,
+            "TEST-CURATED", "TEST-CURATED-1", "en",
+        )
+
+    source_sha256 = hashlib.sha256(pdf.read_bytes()).hexdigest()
+    rejected = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "review-static-candidates",
+         "--source-sha256", source_sha256, "--field-id", field_id,
+         "--field-id", "not-on-this-pdf", "--reviewer", "Test reviewer",
+         "--rationale", "This request includes an unknown candidate.",
+         "--database", str(database)],
+        cwd=ROOT, capture_output=True, text=True, check=False,
+    )
+    assert rejected.returncode == 2
+    with sqlite3.connect(database) as db:
+        assert db.execute(
+            "SELECT status FROM static_field_candidates WHERE sha256=? AND field_id=?",
+            (source_sha256, field_id),
+        ).fetchone() == ("geometry_candidate_review_required",)
+        assert db.execute("SELECT count(*) FROM static_field_candidate_reviews").fetchone() == (0,)
+
+    reviewed = subprocess.run(
+        [sys.executable, "-m", "cra_forms", "review-static-candidates",
+         "--source-sha256", source_sha256, "--field-id", field_id,
+         "--reviewer", "Test reviewer", "--rationale",
+         "Verified the localized line label and the selected cell bounding box.",
+         "--database", str(database)],
+        cwd=ROOT, capture_output=True, text=True, check=False,
+    )
+    assert reviewed.returncode == 0, reviewed.stderr
+    result = json.loads(reviewed.stdout)
+    assert result["review_status"] == "reviewed_static_mapping"
+    assert result["reviewed_field_ids"] == [field_id]
+    with sqlite3.connect(database) as db:
+        status, evidence_json = db.execute(
+            "SELECT status,evidence_json FROM static_field_candidates WHERE sha256=? AND field_id=?",
+            (source_sha256, field_id),
+        ).fetchone()
+        assert status == "reviewed_static_mapping"
+        assert db.execute(
+            "SELECT reviewer,rationale FROM static_field_candidate_reviews WHERE sha256=? AND field_id=?",
+            (source_sha256, field_id),
+        ).fetchone() == (
+            "Test reviewer", "Verified the localized line label and the selected cell bounding box.",
+        )
+        assert json.loads(evidence_json)["review"]["source_sha256"] == source_sha256
+        assert db.execute("PRAGMA foreign_key_check").fetchall() == []
+
+    output = tmp_path / "reviewed.pdf"
+    fill_static_form(
+        pdf, {field_id: "1234.56"}, output, database,
+        "TEST-CURATED", "TEST-CURATED-1", "en",
+    )
+    read = read_static_form(
+        output, database, "TEST-CURATED", "TEST-CURATED-1", "en", [field_id],
+    )
+    assert read["fields"][0]["value"] == "1234.56"
+
+
 def test_discover_static_layout_finds_real_cra_cells_without_a_form_mapping():
     source = Path(__file__).resolve().parents[1] / "data/sources/t1-t2203/t2203-25e.pdf"
-    full = pymupdf.open(source)
-    single_page = pymupdf.open()
-    single_page.insert_pdf(full, from_page=58, to_page=58)
-    report = discover_static_layout(single_page.tobytes())
+    full = PdfReader(source, strict=True)
+    single_page = PdfWriter()
+    single_page.add_page(full.pages[58])
+    page_bytes = BytesIO()
+    single_page.write(page_bytes)
+    report = discover_static_layout(page_bytes.getvalue())
     candidates = report["pages"][0]["candidates"]
     count_cell = next(candidate for candidate in candidates
                       if candidate["bbox"][0] == 381.0

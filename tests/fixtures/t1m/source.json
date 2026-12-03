@@ -1,0 +1,29 @@
+{
+  "schema_version": "1",
+  "form_id": "T1-M",
+  "edition": "2025",
+  "family": "T1",
+  "role": "supporting_input",
+  "languages": {
+    "en": {
+      "title": "Moving Expenses Deduction",
+      "purpose": "Complete this form to calculate your moving expenses deduction.",
+      "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t1-m.html",
+      "landing_snapshot": "landing-en.html",
+      "landing_sha256": "4443b09d473a1b2b0cc5c788aa7d0b2f6808f3780f9eb3a134212b34677728d1",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1-m/t1-m-fill-25e.pdf",
+      "pdf_file": "t1-m-fill-25e.pdf",
+      "pdf_sha256": "4355582c27c8d30aead563d70b577c56de0d301a0fd1e6bdc98ea7e048e297d9"
+    },
+    "fr": {
+      "title": "Déduction pour frais de déménagement",
+      "purpose": "Remplissez ce formulaire pour calculer votre déduction pour frais de déménagement.",
+      "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t1-m.html",
+      "landing_snapshot": "landing-fr.html",
+      "landing_sha256": "a15a38f65e1011158c24a2d9509c17969e5fed4fc92963a9a6cb67ecbf51ab83",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1-m/t1-m-fill-25f.pdf",
+      "pdf_file": "t1-m-fill-25f.pdf",
+      "pdf_sha256": "f66caacb9aa5cd93e6dd2386b82a9d9550d4e055bd34860d685b34056b04a457"
+    }
+  }
+}

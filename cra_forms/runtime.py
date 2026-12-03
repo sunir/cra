@@ -586,16 +586,22 @@ def _read_value_rows(
         # Its fill binding remains blocked because writing the shared dataset
         # value would also change the other field.
         if (
-            row["dataset_match_status"] in {"explicit_no_bind", "acroform_only_exact_path"}
+            row["dataset_match_status"] in {
+                "explicit_no_bind", "acroform_only_exact_path", "ambiguous_template_instances",
+                "ambiguous_name_candidates", "unique_name_candidate", "unmapped",
+            }
             and (row.get("bind_match") in {None, "none"}
-                 or row["dataset_match_status"] == "acroform_only_exact_path")
+                 or row["dataset_match_status"] in {
+                     "acroform_only_exact_path", "ambiguous_template_instances", "unmapped"
+                 })
             and row.get("binding_status") in {
                 "candidate_acroform_only", "candidate_read_only_calculated",
                 "candidate_read_only_instruction", "candidate_read_only_static",
                 "candidate_shared_xfa_alias_unwritable",
             }
             and (row.get("pdf_field_name_candidate") or (
-                row.get("input_type") == "enum" and row.get("pdf_match_status") == "verified_checkbox_group"
+                row.get("input_type") in {"enum", "multi_enum"}
+                and row.get("pdf_match_status") == "verified_checkbox_group"
             ))
         ):
             pdf_name = row["pdf_field_name_candidate"]
@@ -619,7 +625,8 @@ def _read_value_rows(
                 )
                 results.append(result)
                 continue
-            if row.get("input_type") == "enum" and row.get("pdf_match_status") == "verified_checkbox_group":
+            if (row.get("input_type") in {"enum", "multi_enum"}
+                    and row.get("pdf_match_status") == "verified_checkbox_group"):
                 options = [option for option in row.get("options", [])
                            if not option.get("is_placeholder") and not option.get("is_separator")]
                 group_widgets = row.get("pdf_widget_fields") or []
@@ -637,11 +644,18 @@ def _read_value_rows(
                     elif raw_state == on_states[0]:
                         selected.append(option["option_value"])
                     raw_states.append({"widget_index": widget["widget_index"], "state": raw_state})
-                value = selected[0] if valid and len(selected) == 1 else None
-                status = ("present" if value is not None else "blank" if valid and not selected
-                          else "conflicting" if valid else "unsupported_state_mapping")
+                if row.get("input_type") == "multi_enum":
+                    value = selected if valid else None
+                    status = ("present" if valid and selected else "blank" if valid
+                              else "unsupported_state_mapping")
+                    method = "acroform_only_checkbox_group"
+                else:
+                    value = selected[0] if valid and len(selected) == 1 else None
+                    status = ("present" if value is not None else "blank" if valid and not selected
+                              else "conflicting" if valid else "unsupported_state_mapping")
+                    method = "acroform_only_button_enum_group"
                 result.update(value=value, raw_value=raw_states, value_status=status,
-                              method="acroform_only_button_enum_group", pdf_field_name=pdf_name,
+                              method=method, pdf_field_name=pdf_name,
                               pdf_field_names=[widget["field_name"] for widget in group_widgets],
                               pdf_field_match_status="verified_checkbox_group",
                               evidence=[{"widget_id": f"widget:{widget['widget_index']}", **widget}
@@ -1274,37 +1288,52 @@ def _validate_input_value(field: Mapping[str, Any], value: Any) -> Any:
         )
         text_mask = None
         mask = ""
+        program_account_label = False
         if field.get("identifier_kind") == "gifi_code_slot":
             valid_identifier = re.fullmatch(r"[0-9]{4}", value)
         else:
-            text_mask = re.fullmatch(r"text\{([^}]+)\}", picture, re.IGNORECASE)
-            mask = text_mask.group(1) if text_mask else ""
-            if mask and re.search(r"[A9]", mask, re.IGNORECASE):
-                pieces = []
-                for character in mask:
-                    if character == "9":
-                        pieces.append(r"[0-9]")
-                    elif character.upper() == "A":
-                        pieces.append(r"[A-Za-z]")
-                    elif character.isspace():
-                        # XFA text pictures use spaces as visual grouping
-                        # separators; accept either the grouped or compact ID.
-                        pieces.append(r"\s?")
-                    else:
-                        pieces.append(re.escape(character))
-                valid_identifier = re.fullmatch("".join(pieces), value)
+            label = " ".join(str(field.get(key) or "") for key in
+                              ("accessible_label", "description", "filling_instructions")).casefold()
+            program_account_label = (
+                ("9 digits" in label and "2 letters" in label and "4 digits" in label)
+                or ("9 chiffres" in label and "2 lettres" in label and "4 chiffres" in label)
+            )
+            if program_account_label:
+                valid_identifier = re.fullmatch(
+                    r"[0-9]{9}\s?[A-Za-z]{2}\s?[0-9]{4}", value
+                )
             else:
-                valid_identifier = re.fullmatch(rf"[0-9]{{1,{max_digits}}}", value)
+                text_mask = re.fullmatch(r"text\{([^}]+)\}", picture, re.IGNORECASE)
+                mask = text_mask.group(1) if text_mask else ""
+                if mask and re.search(r"[A9]", mask, re.IGNORECASE):
+                    pieces = []
+                    for character in mask:
+                        if character == "9":
+                            pieces.append(r"[0-9]")
+                        elif character.upper() == "A":
+                            pieces.append(r"[A-Za-z]")
+                        elif character.isspace():
+                            # XFA text pictures use spaces as visual grouping
+                            # separators; accept either the grouped or compact ID.
+                            pieces.append(r"\s?")
+                        else:
+                            pieces.append(re.escape(character))
+                    valid_identifier = re.fullmatch("".join(pieces), value)
+                else:
+                    valid_identifier = re.fullmatch(rf"[0-9]{{1,{max_digits}}}", value)
         if not valid_identifier:
             if field.get("identifier_kind") == "gifi_code_slot":
                 requirement = "exactly four digits"
+            elif program_account_label:
+                requirement = "9 digits, 2 letters, and 4 digits"
             elif text_mask and re.search(r"[A9]", mask, re.IGNORECASE):
                 requirement = f"a string matching the source format {picture!r}"
             else:
                 requirement = f"at most {max_digits} digits"
             identifier_kind = (
                 "identifier string" if text_mask and re.search(r"[A9]", mask, re.IGNORECASE)
-                else "digit identifier string"
+                    else "identifier string" if program_account_label
+                    else "digit identifier string"
             )
             raise ValueError(f"field {field['field_id']!r} requires a {identifier_kind} of {requirement}")
     return value
@@ -1436,12 +1465,18 @@ def _fill_form_impl(
         if field.get("input_type") == "date" and field.get("format_picture") == "text{99999999}":
             binding_value = value.replace("-", "")
         if (
-            field["dataset_match_status"] in {"explicit_no_bind", "acroform_only_exact_path"}
+            field["dataset_match_status"] in {
+                "explicit_no_bind", "acroform_only_exact_path", "ambiguous_template_instances",
+                "ambiguous_name_candidates", "unique_name_candidate", "unmapped",
+            }
             and (field.get("bind_match") in {None, "none"}
-                 or field["dataset_match_status"] == "acroform_only_exact_path")
+                 or field["dataset_match_status"] in {
+                     "acroform_only_exact_path", "ambiguous_template_instances", "unmapped"
+                 })
             and field.get("binding_status") == "candidate_acroform_only"
             and (field.get("pdf_field_name_candidate") or (
-                field.get("input_type") == "enum" and field.get("pdf_match_status") == "verified_checkbox_group"
+                field.get("input_type") in {"enum", "multi_enum"}
+                and field.get("pdf_match_status") == "verified_checkbox_group"
             ))
         ):
             pdf_name = field["pdf_field_name_candidate"]
@@ -1455,6 +1490,24 @@ def _fill_form_impl(
                 selected_state = on_states[0] if value else "/Off"
                 acroform_values[pdf_name] = selected_state
                 acroform_button_states[pdf_name] = selected_state
+                continue
+            if (field.get("input_type") == "multi_enum"
+                    and field.get("pdf_match_status") == "verified_checkbox_group"):
+                options = [option for option in field.get("options", [])
+                           if not option.get("is_placeholder") and not option.get("is_separator")]
+                widgets = field.get("pdf_widget_fields") or []
+                if (not options or len(options) != len(widgets)
+                        or len({widget.get("field_name") for widget in widgets}) != len(widgets)):
+                    raise ValueError(f"field {field_id!r} has an incomplete multi-select checkbox mapping")
+                selected = set(value)
+                for option, widget in zip(options, widgets, strict=True):
+                    states = [state for state in widget.get("appearance_states", []) if state != "/Off"]
+                    if len(states) != 1 or "/Off" not in widget.get("appearance_states", []):
+                        raise ValueError(f"field {field_id!r} has an unverified checkbox appearance state")
+                    name = widget["field_name"]
+                    state = states[0] if option["option_value"] in selected else "/Off"
+                    acroform_values[name] = state
+                    acroform_button_states[name] = state
                 continue
             if field.get("input_type") == "enum" and field.get("pdf_match_status") == "verified_checkbox_group":
                 options = [option for option in field.get("options", [])

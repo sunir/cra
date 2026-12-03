@@ -18,8 +18,8 @@ from jsonschema import Draft202012Validator
 from jsonschema.exceptions import ValidationError
 import pypdf
 from pypdf import PdfReader
-import pymupdf
 from .geometry import pdf_rect_to_canonical_top_left
+from .pdf_geometry import read_pdf_geometry
 from .static_discovery import reviewed_static_label_anchor
 from .pdf_safety import signature_status as _pdf_signature_status
 from .static_layout import (
@@ -521,6 +521,9 @@ def _pdf_document_purpose_candidate(
     candidate = _pdf_purpose_candidate(page_text, language)
     if candidate:
         return candidate, "pdf-first-page-purpose-bullet-v1"
+    candidate = _pdf_form_purpose_instruction(page_text, language)
+    if candidate:
+        return candidate, "pdf-first-page-purpose-instruction-v1"
     if pdf_path is None:
         return None, None
     try:
@@ -534,6 +537,40 @@ def _pdf_document_purpose_candidate(
     if candidate:
         return candidate, "pdf-xfa-template-purpose-instruction-v1"
     return None, None
+
+
+def _pdf_form_purpose_instruction(page_text: str, language: str) -> str | None:
+    """Extract a direct first-page form-use statement from localized PDF text."""
+    if language == "en":
+        pattern = (
+            r"(?<!\w)(?:you\s+(?:must|should|have to|need to|are required to)\s+"
+            r"(?:(?:fully|completely)\s+)?(?:complete|fill out|fill in) this form\s+(?:to|if|when)|"
+            r"(?:you\s+(?:may|can|should|must)\s+)?use this (?:application )?form\s+(?:to|if|when)|"
+            r"this form is used to|this form is for (?!you\b)|"
+            r"(?:please\s+)?(?:complete|fill out|fill in) this (?:application )?form\s+"
+            r"(?:to|if|when|for each|only if)|"
+            r"(?:a dealer and a province|a province)\s+(?:may|can|should|must)\s+use this form\s+to)"
+            r"[\s\S]*?\.(?=\s|$)"
+        )
+    elif language == "fr":
+        pattern = (
+            r"(?<!\w)(?:utilisez ce formulaire\s+(?:pour|si)|"
+            r"vous pouvez utiliser ce formulaire\s+(?:pour|si)|"
+            r"(?:vous pouvez )?utiliser cette demande\s+(?:pour|afin de)|"
+            r"(?:vous devez|vous devriez|vous êtes tenu de|il faut)\s+"
+            r"(?:remplir|compléter) (?:ce|le présent) formulaire(?: au complet)?\s+"
+            r"(?:pour|si|lorsque|afin de)|"
+            r"(?:remplissez|veuillez remplir) (?:ce|le présent) formulaire\s+"
+            r"(?:pour|si|lorsque|afin de|seulement si)|"
+            r"ce formulaire (?:est utilisé pour|est utilise pour|est destiné à|sert à|permet de))"
+            r"[\s\S]*?\.(?=\s|$)"
+        )
+    else:
+        return None
+    match = re.search(pattern, page_text, flags=re.IGNORECASE)
+    if not match:
+        return None
+    return " ".join(match.group(0).split())
 
 
 def _validated_manifest(manifest: dict[str, Any]) -> None:
@@ -601,6 +638,8 @@ def _validated_manifest(manifest: dict[str, Any]) -> None:
     if not isinstance(xfa_mappings, list):
         raise ValueError("xfa_field_mappings must be a list")
     seen_mapping_paths: set[str] = set()
+    seen_mapping_path_without_exact_pdf: set[str] = set()
+    seen_mapping_path_pdf_names: set[tuple[str, str]] = set()
     seen_mapping_keys: set[tuple[str, str, int, str]] = set()
     supported_value_types = {
         "boolean", "date", "decimal", "enum", "identifier", "integer",
@@ -630,11 +669,25 @@ def _validated_manifest(manifest: dict[str, Any]) -> None:
         if not isinstance(occurrence, int) or isinstance(occurrence, bool) or occurrence < 0:
             raise ValueError("XFA mapping occurrence must be a non-negative integer")
         identity = (identifier_kind, mapping[identity_key], occurrence, mapping.get("value_type"))
-        if identity in seen_mapping_keys or mapping["template_path"] in seen_mapping_paths:
-            raise ValueError("XFA mapping identifiers and template paths must be unique")
+        path = mapping["template_path"]
+        exact_pdf_name = mapping.get("pdf_field_name")
+        if identity in seen_mapping_keys:
+            raise ValueError("XFA mapping identifiers and occurrences must be unique")
+        if path in seen_mapping_paths:
+            if (mapping.get("binding_mode") != "acroform_only"
+                    or not exact_pdf_name
+                    or path in seen_mapping_path_without_exact_pdf
+                    or (path, exact_pdf_name) in seen_mapping_path_pdf_names):
+                raise ValueError(
+                    "repeated XFA template paths require distinct exact AcroForm field names"
+                )
+        elif not exact_pdf_name:
+            seen_mapping_path_without_exact_pdf.add(path)
+        if exact_pdf_name:
+            seen_mapping_path_pdf_names.add((path, exact_pdf_name))
         if not isinstance(mapping["value_type"], str) or mapping["value_type"] not in supported_value_types:
             raise ValueError("XFA mapping uses an unsupported semantic value_type")
-        for key in ("format_picture", "pdf_template_path", "pdf_field_type", "dataset_path", "bind_match"):
+        for key in ("format_picture", "pdf_template_path", "pdf_field_name", "pdf_field_type", "dataset_path", "bind_match"):
             if key in mapping and mapping[key] is not None and (
                 not isinstance(mapping[key], str) or not mapping[key].strip()
             ):
@@ -643,12 +696,14 @@ def _validated_manifest(manifest: dict[str, Any]) -> None:
             raise ValueError("explicit XFA dataset paths require their exact bind-match evidence")
         if mapping.get("dataset_path") is not None and mapping.get("binding_mode", "xfa_dataset") != "xfa_dataset":
             raise ValueError("explicit dataset paths are valid only for XFA-dataset bindings")
+        if mapping.get("pdf_field_name") is not None and mapping.get("binding_mode", "xfa_dataset") != "acroform_only":
+            raise ValueError("exact native PDF field names are valid only for AcroForm-only bindings")
         if "description" in mapping and (
             not isinstance(mapping["description"], str) or not mapping["description"].strip()
         ):
             raise ValueError("XFA mapping description must be non-empty localized text")
         seen_mapping_keys.add(identity)
-        seen_mapping_paths.add(mapping["template_path"])
+        seen_mapping_paths.add(path)
     xfa_option_mappings = manifest.get("xfa_option_mappings", [])
     if not isinstance(xfa_option_mappings, list):
         raise ValueError("xfa_option_mappings must be a list")
@@ -691,19 +746,29 @@ def _validated_manifest(manifest: dict[str, Any]) -> None:
         raise ValueError("xfa_repeated_checkbox_group_mappings must be a list")
     repeated_paths: set[str] = set()
     for mapping in repeated_groups:
-        required = {"template_path", "identifier_kind", "printed_identifier", "occurrence",
+        identifier_kind = mapping.get("identifier_kind") if isinstance(mapping, dict) else None
+        identity_key = "semantic_key" if identifier_kind == "field_key" else "printed_identifier"
+        required = {"template_path", "identifier_kind", identity_key, "occurrence",
                     "accessible_label", "description", "options"}
         if not isinstance(mapping, dict) or not required <= mapping.keys():
             raise ValueError("each repeated checkbox mapping requires source, identity, description, and options")
-        for key in ("template_path", "printed_identifier", "accessible_label", "description"):
+        for key in ("template_path", identity_key, "accessible_label", "description"):
             if not isinstance(mapping[key], str) or not mapping[key].strip():
                 raise ValueError(f"repeated checkbox mapping {key} must be non-empty text")
-        if mapping["identifier_kind"] not in {"line", "box", "amount_code"}:
-            raise ValueError("repeated checkbox mapping requires a printed line/box identity")
+        if identifier_kind == "field_key":
+            if not re.fullmatch(r"[a-z][a-z0-9_]*", mapping[identity_key]):
+                raise ValueError("repeated checkbox field_key must be lowercase snake_case")
+        elif identifier_kind not in {"line", "box", "amount_code"}:
+            raise ValueError("repeated checkbox mapping requires a field key or printed line/box identity")
         if mapping.get("value_type", "multi_enum") not in {"enum", "multi_enum"}:
             raise ValueError("repeated checkbox mapping value_type must be enum or multi_enum")
         if mapping.get("binding_mode", "xfa_dataset") not in {"xfa_dataset", "acroform_only"}:
             raise ValueError("repeated checkbox mapping binding_mode is unsupported")
+        if mapping.get("binding_mode", "xfa_dataset") == "xfa_dataset":
+            if not isinstance(mapping.get("dataset_path"), str) or not mapping["dataset_path"].strip():
+                raise ValueError("XFA-dataset checkbox groups require an explicit dataset_path")
+        elif mapping.get("dataset_path") is not None:
+            raise ValueError("AcroForm-only checkbox groups cannot declare a dataset_path")
         native_choice_mode = mapping.get("native_choice_mode")
         if native_choice_mode not in {None, "acroform_radio_group"}:
             raise ValueError("repeated checkbox mapping native_choice_mode is unsupported")
@@ -741,7 +806,8 @@ def _validated_manifest(manifest: dict[str, Any]) -> None:
             off_value = option.get("xfa_off_value")
             if off_value is not None and (not isinstance(off_value, str) or not off_value.strip()):
                 raise ValueError("repeated checkbox option xfa_off_value must be non-empty text or null")
-            if off_value is None and mapping.get("binding_mode", "xfa_dataset") != "acroform_only":
+            if (off_value is None and mapping.get("binding_mode", "xfa_dataset") != "acroform_only"
+                    and mapping.get("value_type", "multi_enum") != "enum"):
                 raise ValueError("XFA-dataset checkbox groups require a sourced XFA off value")
             if native_choice_mode == "acroform_radio_group":
                 widget_index = option.get("pdf_widget_index")
@@ -1289,6 +1355,8 @@ def _extract_xfa_fields(
 
     walk(root, ())
     if form_id == "T2SCH8":
+        for row in rows:
+            row["native_accessible_label"] = row.get("accessible_label")
         _enrich_t2sch8_table_fields(root, rows, language or "en")
     template_name_counts = Counter(row["field_name"] for row in rows)
     template_path_counts = Counter(row["template_path"] for row in rows)
@@ -1396,6 +1464,7 @@ def _enrich_t2sch8_table_fields(
         r"^(?P<table>.+)\.P2_table_row(?P<row>\d+)\.(?P<cell>cell(?:ule)?\d+)$", re.I,
     )
     for field in xfa_fields:
+        field.setdefault("native_accessible_label", field.get("accessible_label"))
         match = row_pattern.fullmatch(field["template_path"])
         if not match:
             continue
@@ -1553,6 +1622,25 @@ def _normalize_semantic_fields(
         "AND COALESCE(mo.identifier_kind, x.identifier_kind) IS NOT NULL ORDER BY x.template_path",
         (sha256,),
     ).fetchall()
+    # A reviewed mapping can refine the semantic type inferred from the XFA
+    # widget. Do not also create a generic candidate for the same printed
+    # identity under the raw XFA input type (for example T1032 line 68030 is
+    # stored as decimal in XFA but represents a whole-number count).
+    reviewed_types = {
+        (mapping.get("template_path"), mapping.get("identifier_kind", "field_key"),
+         mapping.get("printed_identifier"), mapping.get("value_type"))
+        for mapping in manifest.get("xfa_field_mappings", [])
+        if mapping.get("identifier_kind", "field_key") != "field_key"
+    }
+    if manifest["form_id"] == "T1032":
+        raw_fields = [
+            row for row in raw_fields
+            if not any(
+                row[0] == path and row[4] == kind and row[3] == identifier
+                and row[2] != value_type
+                for path, kind, identifier, value_type in reviewed_types
+            )
+        ]
     if manifest["form_id"] == "5006-S11":
         # These two fields mention/source line 8 but are separate: one is the
         # ON428 line-8 operand inside line 2, and one is Schedule ON(S11)'s
@@ -9670,7 +9758,8 @@ def _normalize_manifest_repeated_checkbox_groups(
             source_path = option.get("xfa_template_path") or path
             source_paths.append(source_path)
             instances = db.execute(
-                "SELECT instance_index,input_type,control_type,accessible_label,control_states_json "
+                "SELECT instance_index,input_type,control_type,accessible_label,control_states_json,"
+                "dataset_path_candidate,dataset_match_status "
                 "FROM xfa_field_instances WHERE sha256=? AND template_path=? AND accessible_label=? "
                 "ORDER BY instance_index",
                 (sha256, source_path, option.get("xfa_accessible_label")),
@@ -9679,7 +9768,8 @@ def _normalize_manifest_repeated_checkbox_groups(
                 raise ValueError("reviewed checkbox option does not resolve to one distinct XFA instance")
             instance = instances[0]
             used_instances.add((source_path, instance[0]))
-            _, input_type, control_type, label, states_json = instance
+            (_, input_type, control_type, label, states_json,
+             instance_dataset_path, instance_dataset_status) = instance
             states = json.loads(states_json or "[]")
             on_values = [state.get("value") for state in states if not state.get("is_default")]
             off_values = [state.get("value") for state in states if state.get("is_default")]
@@ -9691,6 +9781,10 @@ def _normalize_manifest_repeated_checkbox_groups(
                     or expected_label not in (label or "").strip().casefold()
                     or option.get("xfa_accessible_label") != label):
                 raise ValueError("reviewed repeated checkbox option differs from extracted XFA evidence")
+            if (binding_mode == "xfa_dataset"
+                    and (instance_dataset_path != mapping["dataset_path"]
+                         or instance_dataset_status != "unique_name_candidate")):
+                raise ValueError("reviewed checkbox option differs from the pinned XFA dataset binding")
             if native_choice_mode == "acroform_radio_group":
                 widget_index = option["pdf_widget_index"]
                 native = radio_widgets_by_index.get(widget_index)
@@ -9720,13 +9814,17 @@ def _normalize_manifest_repeated_checkbox_groups(
         if (native_choice_mode == "acroform_radio_group"
                 and set(radio_widget_indices) != set(radio_widgets_by_index)):
             raise ValueError("radio-group mapping must account for every native PDF widget exactly once")
+        if (native_choice_mode != "acroform_radio_group"
+                and len({item[0] for item in verified}) != len(verified)):
+            raise ValueError("repeated checkbox choices must use distinct native PDF widgets")
 
         if (binding_mode == "xfa_dataset" and len(set(source_paths)) != 1):
             raise ValueError("XFA-dataset checkbox choices must share one repeated template path")
-        if (binding_mode == "acroform_only" and len(set(source_paths)) == 1):
-            raise ValueError("AcroForm-only checkbox choices must use distinct XFA source paths")
-        field_dataset_path = path if binding_mode == "xfa_dataset" else None
-        dataset_status = "verified_repeated_values" if binding_mode == "xfa_dataset" else "acroform_only_exact_path"
+        field_dataset_path = mapping.get("dataset_path") if binding_mode == "xfa_dataset" else None
+        dataset_status = (
+            ("unique_name_candidate" if value_type == "enum" else "verified_repeated_values")
+            if binding_mode == "xfa_dataset" else "acroform_only_exact_path"
+        )
         binding_status = "candidate" if binding_mode == "xfa_dataset" else "candidate_acroform_only"
         option_mapping_status = (
             "verified_widget_order_label" if value_type == "enum"
@@ -9734,10 +9832,12 @@ def _normalize_manifest_repeated_checkbox_groups(
         )
 
         identifier_kind = mapping["identifier_kind"]
-        printed_identifier = mapping["printed_identifier"]
+        printed_identifier = mapping.get("printed_identifier")
+        semantic_key = mapping.get("semantic_key")
         occurrence = mapping["occurrence"]
+        identity = semantic_key if identifier_kind == "field_key" else printed_identifier
         field_id = (f"{manifest['form_id']}:{manifest['edition']}:{identifier_kind}:"
-                    f"{printed_identifier}:{occurrence}:{value_type}")
+                    f"{identity}:{occurrence}:{value_type}")
         pdf_field_name = radio_field_name if native_choice_mode == "acroform_radio_group" else None
         db.execute(
             "INSERT INTO semantic_fields(field_id,form_id,edition_id,identifier_kind,printed_identifier,"
@@ -9799,6 +9899,8 @@ def _normalize_manifest_xfa_field_mappings(
     )]
     records = []
     seen_paths: set[str] = set()
+    seen_paths_without_exact_pdf: set[str] = set()
+    seen_path_pdf_names: set[tuple[str, str]] = set()
     seen_keys: set[tuple[str, str, int, str]] = set()
     for mapping in mappings:
         path = mapping["template_path"]
@@ -9811,8 +9913,19 @@ def _normalize_manifest_xfa_field_mappings(
         occurrence = mapping.get("occurrence", 0)
         value_type = mapping["value_type"]
         identity = (identifier_kind, identity_value, occurrence, value_type)
-        if path in seen_paths or identity in seen_keys:
+        if identity in seen_keys:
             return
+        exact_pdf_name = mapping.get("pdf_field_name")
+        if path in seen_paths:
+            if (binding_mode != "acroform_only"
+                    or not exact_pdf_name
+                    or path in seen_paths_without_exact_pdf
+                    or (path, exact_pdf_name) in seen_path_pdf_names):
+                return
+        elif not exact_pdf_name:
+            seen_paths_without_exact_pdf.add(path)
+        if exact_pdf_name:
+            seen_path_pdf_names.add((path, exact_pdf_name))
         seen_paths.add(path)
         seen_keys.add(identity)
         raw = db.execute(
@@ -9823,7 +9936,6 @@ def _normalize_manifest_xfa_field_mappings(
         if (raw is None or raw[0] != mapping["input_type"]
                 or raw[1] != mapping["control_type"]
                 or raw[2] != mapping.get("format_picture")
-                or raw[3] != mapping["accessible_label"]
                 or raw[6] == "protected"
                 or (raw[6] == "readOnly") != read_only):
             return
@@ -9837,11 +9949,23 @@ def _normalize_manifest_xfa_field_mappings(
                 return
             dataset_path, dataset_status, binding_status = raw[4], "unique_name_candidate", "candidate"
         else:
-            if raw[5] not in {"explicit_no_bind", "acroform_only_exact_path"}:
+            if raw[5] not in {"explicit_no_bind", "acroform_only_exact_path"} and not (
+                    raw[5] in {
+                        "ambiguous_template_instances", "ambiguous_name_candidates",
+                        "unique_name_candidate", "unmapped",
+                    }
+                    and mapping.get("pdf_field_name")):
                 return
             dataset_path, dataset_status, binding_status = raw[4], raw[5], "candidate_acroform_only"
-        pdf_path = mapping.get("pdf_template_path") or path
-        pdf_matches = [name for name in pdf_names if _canonical_xfa_path(name) == pdf_path]
+        pdf_name = mapping.get("pdf_field_name")
+        if pdf_name is not None:
+            expected_pdf_path = mapping.get("pdf_template_path") or path
+            if _canonical_xfa_path(pdf_name) != expected_pdf_path:
+                return
+            pdf_matches = [name for name in pdf_names if name == pdf_name]
+        else:
+            pdf_path = mapping.get("pdf_template_path") or path
+            pdf_matches = [name for name in pdf_names if _canonical_xfa_path(name) == pdf_path]
         if len(pdf_matches) != 1:
             return
         widgets = db.execute(
@@ -24914,6 +25038,10 @@ def _initialize(db: sqlite3.Connection) -> None:
     field_option_columns = {row[1] for row in db.execute("PRAGMA table_info(field_options)")}
     if "pdf_export_value" not in field_option_columns:
         db.execute("ALTER TABLE field_options ADD COLUMN pdf_export_value TEXT")
+    for table in ("xfa_fields", "xfa_field_instances"):
+        columns = {row[1] for row in db.execute(f"PRAGMA table_info({table})")}
+        if "native_accessible_label" not in columns:
+            db.execute(f"ALTER TABLE {table} ADD COLUMN native_accessible_label TEXT")
     rule_target_pk = [
         row[1] for row in sorted(
             (row for row in db.execute("PRAGMA table_info(rule_field_targets)") if row[5]),
@@ -30829,21 +30957,50 @@ def _validate_declared_capability_scope(
             "informational_endnote_not_tax_data", "page_metadata_not_tax_data",
             "validation_print_action_not_tax_data", "dynamic_table_row_action_not_tax_data",
             "reference_chart_not_tax_data", "internal_layout_metadata",
+            "cra_internal_use_not_taxpayer_input",
         }
+        excluded_xfa_statuses = scope.get("excluded_xfa_statuses")
+        if excluded_xfa_statuses is not None and (
+            not isinstance(excluded_xfa_statuses, dict)
+            or any(not isinstance(path, str) or not path.strip() for path in excluded_xfa_statuses)
+            or any(not isinstance(status, str) or not status.strip()
+                   for status in excluded_xfa_statuses.values())
+        ):
+            raise ValueError("catalog-evidence capability scope has invalid excluded XFA statuses")
+        excluded_widget_names = scope.get("excluded_widget_names")
         if (not isinstance(declared_excluded_values, list)
                 or any(not isinstance(path, str) or not path.strip() for path in declared_excluded_values)
                 or len(declared_excluded_values) != len(set(declared_excluded_values))
                 or not isinstance(excluded_widget_count, int) or isinstance(excluded_widget_count, bool)
                 or excluded_widget_count < 0
                 or not isinstance(allowed_widget_values, list)
-                or any(reason not in allowed_non_tax_reasons for reason in allowed_widget_values)
+                or any(reason not in allowed_non_tax_reasons | {"semantic_mapping_unreviewed"}
+                       for reason in allowed_widget_values)
                 or len(allowed_widget_values) != len(set(allowed_widget_values))
+                or ("semantic_mapping_unreviewed" in allowed_widget_values
+                    and (not isinstance(excluded_widget_names, list)
+                         or not excluded_widget_names
+                         or any(not isinstance(name, str) or not name.strip()
+                                for name in excluded_widget_names)
+                         or len(excluded_widget_names) != len(set(excluded_widget_names))))
+                or (excluded_widget_names is not None
+                    and (not isinstance(excluded_widget_names, list)
+                         or any(not isinstance(name, str) or not name.strip()
+                                for name in excluded_widget_names)
+                         or len(excluded_widget_names) != len(set(excluded_widget_names))))
                 or not isinstance(scope.get("reviewer"), str) or not scope["reviewer"].strip()):
             raise ValueError("catalog-evidence capability scope requires reviewed exclusions and counts")
         declared_excluded = set(declared_excluded_values)
         allowed_widget_reasons = set(allowed_widget_values)
-        unresolved_statuses = set(allowed_widget_values)
-        exclusion_description = "reviewed non-tax controls"
+        unresolved_statuses = (
+            set(excluded_xfa_statuses.values()) if excluded_xfa_statuses is not None
+            else set(allowed_widget_values)
+        )
+        exclusion_description = (
+            "exactly named out-of-scope controls and unreviewed fields"
+            if excluded_widget_names is not None or excluded_xfa_statuses is not None
+            else "reviewed non-tax controls"
+        )
     else:
         raise ValueError(f"unsupported declared capability scope for {form_id!r}")
     if (scope.get("scope_id") != expected_scope_id or sha256 != manifest.get("sha256")
@@ -30851,7 +31008,11 @@ def _validate_declared_capability_scope(
                 and scope.get("verification_mode") != "catalog-evidence-v1"
                 and scope.get("excluded_pdf_widget_status") != "action_button_not_tax_data")
             or (scope.get("verification_mode") == "catalog-evidence-v1"
-                and scope.get("excluded_pdf_widget_status") != "catalogued_non_tax_control")):
+                and scope.get("excluded_pdf_widget_status") != (
+                    "catalogued_reviewed_exclusion"
+                    if scope.get("excluded_widget_names") is not None
+                    else "catalogued_non_tax_control"
+                ))):
         raise ValueError(f"{form_id} capability scope does not match the pinned artifact")
 
     rows = db.execute(
@@ -30889,6 +31050,18 @@ def _validate_declared_capability_scope(
     finally:
         db.row_factory = row_factory
     unresolved_xfa_paths = set(coverage["unresolved_xfa_template_paths"])
+    if scope.get("verification_mode") == "catalog-evidence-v1":
+        declared_xfa_statuses = scope.get("excluded_xfa_statuses")
+        if declared_xfa_statuses is not None:
+            observed_xfa_statuses = {
+                item["template_path"]: item["status"]
+                for item in coverage["unresolved_xfa_fields"]
+            }
+            if observed_xfa_statuses != declared_xfa_statuses:
+                raise ValueError(f"{form_id} excluded XFA status evidence does not match catalog")
+        declared_widget_names = scope.get("excluded_widget_names")
+        if declared_widget_names is not None and set(declared_widget_names) != unmapped_widget_names:
+            raise ValueError(f"{form_id} excluded widget names do not match catalog")
     protected_alias_pdf_names = {
         item["pdf_field_name"] for item in coverage["accounted_xfa_aliases"]
         if item.get("method") in {
@@ -31023,51 +31196,74 @@ def ingest_pdf(
         tuple[int, int, int, str, tuple[float, float, float, float], str | None, str | None, float | None]
     ] = []
     if manifest["resource_kind"] == "standard_print_pdf_candidate" or has_xfa:
-        with pymupdf.open(stream=data, filetype="pdf") as text_document:
-            for page_index, page in enumerate(text_document):
-                span_index = 0
-                for block in page.get_text("dict").get("blocks", []):
-                    if block.get("type") != 0:
+        for page in read_pdf_geometry(data):
+            page_index = page.page_index
+            glyphs_by_line: dict[int, list[Any]] = {}
+            for glyph in page.of_kind("glyph"):
+                line_index = dict(glyph.metadata).get("line_index")
+                if line_index is not None:
+                    glyphs_by_line.setdefault(int(line_index), []).append(glyph)
+            span_index = 0
+            for line_index in sorted(glyphs_by_line):
+                chars = sorted(glyphs_by_line[line_index], key=lambda char: char.bbox.left)
+                groups: list[list[Any]] = []
+                for char in chars:
+                    if not groups:
+                        groups.append([char])
                         continue
-                    for line in block.get("lines", []):
-                        for span in line.get("spans", []):
-                            text = str(span.get("text", ""))
-                            if not text.strip():
-                                continue
-                            bbox = tuple(float(value) for value in span["bbox"])
-                            page_text_spans.append((
-                                page_index, span_index, bbox, text,
-                                str(span["font"]) if span.get("font") is not None else None,
-                                float(span["size"]) if span.get("size") is not None else None,
-                                int(span["flags"]) if span.get("flags") is not None else None,
-                                int(span["color"]) if span.get("color") is not None else None,
-                            ))
-                            span_index += 1
-                if manifest["resource_kind"] == "standard_print_pdf_candidate":
-                    drawing_iterator = enumerate(page.get_drawings())
-                else:
-                    drawing_iterator = ()
-                for drawing_index, drawing in drawing_iterator:
-                    for item_index, item in enumerate(drawing.get("items", [])):
-                        item_type = item[0]
-                        if item_type == "re":
-                            rect = item[1]
-                            bbox = (float(rect.x0), float(rect.y0), float(rect.x1), float(rect.y1))
-                            kind = "rect"
-                        elif item_type == "l":
-                            start, end = item[1], item[2]
-                            bbox = (
-                                float(min(start.x, end.x)), float(min(start.y, end.y)),
-                                float(max(start.x, end.x)), float(max(start.y, end.y)),
-                            )
-                            kind = "line"
-                        else:
-                            continue
-                        page_vector_items.append((
-                            page_index, drawing_index, item_index, kind, bbox,
-                            json.dumps(drawing.get("color")), json.dumps(drawing.get("fill")),
-                            float(drawing["width"]) if drawing.get("width") is not None else None,
-                        ))
+                    previous = groups[-1][-1]
+                    char_meta, previous_meta = dict(char.metadata), dict(previous.metadata)
+                    gap = char.bbox.left - previous.bbox.right
+                    same_style = (
+                        char_meta.get("fontname"), round(float(char_meta.get("size", 0)), 2)
+                    ) == (
+                        previous_meta.get("fontname"), round(float(previous_meta.get("size", 0)), 2)
+                    )
+                    if not same_style or gap > max(3.0, float(char_meta.get("size", 0)) * 0.35):
+                        groups.append([char])
+                    else:
+                        groups[-1].append(char)
+                for group in groups:
+                    text_parts: list[str] = []
+                    for char_index, char in enumerate(group):
+                        if char_index and char.bbox.left - group[char_index - 1].bbox.right > 0.5:
+                            text_parts.append(" ")
+                        text_parts.append(str(char.text or ""))
+                    text = "".join(text_parts)
+                    if not text.strip():
+                        continue
+                    bbox = (
+                        min(char.bbox.left for char in group),
+                        min(char.bbox.top for char in group),
+                        max(char.bbox.right for char in group),
+                        max(char.bbox.bottom for char in group),
+                    )
+                    first = dict(group[0].metadata)
+                    color = first.get("non_stroking_color")
+                    page_text_spans.append((
+                        page_index, span_index, bbox, text,
+                        str(first["fontname"]) if first.get("fontname") is not None else None,
+                        float(first["size"]) if first.get("size") is not None else None,
+                        None,
+                        int(color) if isinstance(color, (int, float)) else None,
+                    ))
+                    span_index += 1
+            if manifest["resource_kind"] == "standard_print_pdf_candidate":
+                vector_items = [("rect", item) for item in page.of_kind("rect")]
+                vector_items += [("line", item) for item in page.of_kind("line")]
+            else:
+                vector_items = []
+            for drawing_index, (kind, item) in enumerate(vector_items):
+                metadata = dict(item.metadata)
+                color = metadata.get("stroking_color")
+                fill = metadata.get("non_stroking_color") if kind == "rect" else None
+                width = metadata.get("linewidth")
+                page_vector_items.append((
+                    page_index, drawing_index, 0, kind,
+                    (item.bbox.left, item.bbox.top, item.bbox.right, item.bbox.bottom),
+                    json.dumps(color), json.dumps(fill),
+                    float(width) if width is not None else None,
+                ))
     if (
         not manifest.get("purpose", "").strip()
         and manifest["role"] == "schedule"
@@ -32619,12 +32815,14 @@ def ingest_pdf(
             db.execute(
                 "INSERT INTO xfa_field_instances(sha256, template_path, instance_index, field_name, "
                 "input_type, control_type, format_picture, printed_identifier, identifier_kind, "
-                "accessible_label, accessible_label_method, fill_instruction_candidate, instruction_extraction_method, "
+                "accessible_label, native_accessible_label, accessible_label_method, fill_instruction_candidate, instruction_extraction_method, "
                 "max_length, control_states_json, bind_match, bind_ref, dataset_path_candidate, "
-                "dataset_match_status, access) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                "dataset_match_status, access) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 (sha256, path, instance_index, field["field_name"], field["input_type"],
                  field["control_type"], field["format_picture"], field["printed_identifier"],
-                 field["identifier_kind"], field["accessible_label"], field["accessible_label_method"],
+                 field["identifier_kind"], field["accessible_label"],
+                 field.get("native_accessible_label", field["accessible_label"]),
+                 field["accessible_label_method"],
                  field["fill_instruction_candidate"], field["instruction_extraction_method"],
                  field["max_length"], json.dumps(field["control_states"], ensure_ascii=False),
                  field["bind_match"], field["bind_ref"], field["dataset_path_candidate"],
@@ -32634,12 +32832,13 @@ def ingest_pdf(
                 continue
             db.execute(
                 "INSERT INTO xfa_fields(sha256, template_path, field_name, input_type, control_type, format_picture, printed_identifier, "
-                "identifier_kind, accessible_label, accessible_label_method, fill_instruction_candidate, instruction_extraction_method, "
+                "identifier_kind, accessible_label, native_accessible_label, accessible_label_method, fill_instruction_candidate, instruction_extraction_method, "
                 "max_length, control_states_json, bind_match, bind_ref, dataset_path_candidate, dataset_match_status, access) "
-                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
                 "ON CONFLICT(sha256, template_path) DO UPDATE SET "
                 "printed_identifier=excluded.printed_identifier, "
                 "identifier_kind=excluded.identifier_kind, accessible_label=excluded.accessible_label, "
+                "native_accessible_label=excluded.native_accessible_label, "
                 "accessible_label_method=excluded.accessible_label_method, "
                 "fill_instruction_candidate=excluded.fill_instruction_candidate, "
                 "instruction_extraction_method=excluded.instruction_extraction_method, "
@@ -32649,6 +32848,7 @@ def ingest_pdf(
                 (sha256, field["template_path"], field["field_name"], field["input_type"],
                  field["control_type"], field["format_picture"],
                  field["printed_identifier"], field["identifier_kind"], field["accessible_label"],
+                 field.get("native_accessible_label", field["accessible_label"]),
                  field["accessible_label_method"],
                  field["fill_instruction_candidate"], field["instruction_extraction_method"],
                  field["max_length"], json.dumps(field["control_states"], ensure_ascii=False),

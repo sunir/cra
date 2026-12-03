@@ -200,7 +200,7 @@ def test_inspect_local_pdf_helper_fills_and_reads_t2_business_number(tmp_path):
     assert candidate["localization"]["description_candidate"].startswith(
         "Line 001. First 9 digits of the business number."
     )
-    assert candidate["value_type_candidate"] == "text"
+    assert candidate["value_type_candidate"] == "identifier"
     assert candidate["review_status"] == "review_required"
     assert candidate["pdf_binding_status"] == "unique_widget_path_candidate"
     assert candidate["widget_candidates"][0]["display_bbox"]

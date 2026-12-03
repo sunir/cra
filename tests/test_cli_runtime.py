@@ -759,6 +759,20 @@ def test_t4_complete_mapped_input_slice_through_cli(
         assert rejected.returncode != 0
         assert json.loads(rejected.stderr)["error"]["code"] == "INVALID_INPUT"
         assert not rejected_output.exists()
+    # These are common slip inputs whose XFA dataset nodes drive both printed
+    # copies: Box 12 is the employee SIN and Box 10 is the province/territory
+    # of employment. Keep the shared-node behavior explicit in this end-to-end
+    # contract instead of relying only on the generic all-fields copy loop.
+    shared_copy_fields = {
+        field["printed_identifier"]: field for field in fields
+        if field["identifier_kind"] == "box"
+        and field["printed_identifier"] in {"10", "12"}
+    }
+    assert set(shared_copy_fields) == {"10", "12"}
+    assert shared_copy_fields["10"]["value_type"] == "enum"
+    assert shared_copy_fields["12"]["value_type"] == "identifier"
+    assert values[shared_copy_fields["10"]["field_id"]] in {"ON", "BC", "AB", "MB", "NB", "NL", "NS", "NT", "NU", "PE", "QC", "SK", "YT", "US", "ZZ"}
+    assert values[shared_copy_fields["12"]["field_id"]] == "012345678"
     values_path = tmp_path / f"t4-values-{language}.json"
     values_path.write_text(json.dumps(values, ensure_ascii=False), encoding="utf-8")
     output = tmp_path / f"t4-filled-{language}.pdf"
@@ -780,6 +794,11 @@ def test_t4_complete_mapped_input_slice_through_cli(
             "/1" if values[field["field_id"]] else "/Off"
         ) if field["value_type"] == "boolean" else values[field["field_id"]]
         assert str(duplicate_value) == str(expected_duplicate_value), duplicate_name
+    for field in shared_copy_fields.values():
+        duplicate_name = field["pdf_field_name_candidate"].replace(
+            ".Slip1[0].", ".Slip2[0].", 1,
+        )
+        assert str(output_fields[duplicate_name]["/V"]) == str(values[field["field_id"]])
     populated = cli("read", "--pdf", output, "--database", database)
     assert populated.returncode == 0, populated.stderr
     populated_contract = json.loads(populated.stdout)

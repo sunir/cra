@@ -77,6 +77,137 @@ CREATE TABLE IF NOT EXISTS artifacts (
     UNIQUE(edition_id, language, sha256)
 );
 
+-- Layout profiles describe official output documents such as an NOA for which
+-- CRA publishes guidance and partial illustrations rather than a blank PDF.
+CREATE TABLE IF NOT EXISTS document_layout_profiles (
+    profile_id TEXT PRIMARY KEY,
+    family TEXT NOT NULL CHECK(family IN ('T1','T2')),
+    document_type TEXT NOT NULL,
+    role TEXT NOT NULL,
+    fill_supported INTEGER NOT NULL CHECK(fill_supported IN (0,1)),
+    geometry_status TEXT NOT NULL,
+    source_date TEXT NOT NULL,
+    profile_sha256 TEXT NOT NULL,
+    notes_json TEXT NOT NULL DEFAULT '[]'
+);
+
+CREATE TABLE IF NOT EXISTS document_layout_profile_localizations (
+    profile_id TEXT NOT NULL REFERENCES document_layout_profiles(profile_id),
+    language TEXT NOT NULL CHECK(language IN ('en','fr')),
+    title TEXT NOT NULL,
+    purpose TEXT NOT NULL,
+    source_url TEXT NOT NULL,
+    illustration_url TEXT NOT NULL,
+    illustration_alt TEXT NOT NULL,
+    source_snapshot_sha256 TEXT NOT NULL,
+    review_status TEXT NOT NULL,
+    PRIMARY KEY(profile_id, language)
+);
+
+CREATE TABLE IF NOT EXISTS document_layout_sections (
+    profile_id TEXT NOT NULL REFERENCES document_layout_profiles(profile_id),
+    section_key TEXT NOT NULL,
+    display_order INTEGER NOT NULL CHECK(display_order >= 0),
+    optional INTEGER NOT NULL CHECK(optional IN (0,1)),
+    location_hint TEXT NOT NULL,
+    geometry_status TEXT NOT NULL,
+    PRIMARY KEY(profile_id, section_key),
+    UNIQUE(profile_id, display_order)
+);
+
+CREATE TABLE IF NOT EXISTS document_layout_section_localizations (
+    profile_id TEXT NOT NULL,
+    section_key TEXT NOT NULL,
+    language TEXT NOT NULL CHECK(language IN ('en','fr')),
+    title TEXT NOT NULL,
+    description TEXT NOT NULL,
+    PRIMARY KEY(profile_id, section_key, language),
+    FOREIGN KEY(profile_id, section_key)
+        REFERENCES document_layout_sections(profile_id, section_key),
+    FOREIGN KEY(profile_id, language)
+        REFERENCES document_layout_profile_localizations(profile_id, language)
+);
+
+CREATE TABLE IF NOT EXISTS document_layout_fields (
+    profile_id TEXT NOT NULL,
+    field_key TEXT NOT NULL,
+    section_key TEXT NOT NULL,
+    value_type TEXT NOT NULL,
+    cardinality TEXT NOT NULL CHECK(cardinality IN ('one','optional','repeating')),
+    sensitivity TEXT NOT NULL,
+    normalization_pattern TEXT,
+    currency TEXT,
+    location_hint TEXT NOT NULL,
+    geometry_status TEXT NOT NULL,
+    PRIMARY KEY(profile_id, field_key),
+    FOREIGN KEY(profile_id, section_key)
+        REFERENCES document_layout_sections(profile_id, section_key)
+);
+
+CREATE TABLE IF NOT EXISTS document_layout_field_localizations (
+    profile_id TEXT NOT NULL,
+    field_key TEXT NOT NULL,
+    language TEXT NOT NULL CHECK(language IN ('en','fr')),
+    label TEXT NOT NULL,
+    description TEXT NOT NULL,
+    label_status TEXT NOT NULL,
+    PRIMARY KEY(profile_id, field_key, language),
+    FOREIGN KEY(profile_id, field_key)
+        REFERENCES document_layout_fields(profile_id, field_key),
+    FOREIGN KEY(profile_id, language)
+        REFERENCES document_layout_profile_localizations(profile_id, language)
+);
+
+CREATE TABLE IF NOT EXISTS document_layout_field_options (
+    profile_id TEXT NOT NULL,
+    field_key TEXT NOT NULL,
+    option_index INTEGER NOT NULL CHECK(option_index >= 0),
+    option_value TEXT NOT NULL,
+    PRIMARY KEY(profile_id, field_key, option_index),
+    UNIQUE(profile_id, field_key, option_value),
+    FOREIGN KEY(profile_id, field_key)
+        REFERENCES document_layout_fields(profile_id, field_key)
+);
+
+CREATE TABLE IF NOT EXISTS document_layout_field_option_localizations (
+    profile_id TEXT NOT NULL,
+    field_key TEXT NOT NULL,
+    option_index INTEGER NOT NULL,
+    language TEXT NOT NULL CHECK(language IN ('en','fr')),
+    label TEXT NOT NULL,
+    PRIMARY KEY(profile_id, field_key, option_index, language),
+    FOREIGN KEY(profile_id, field_key, option_index)
+        REFERENCES document_layout_field_options(profile_id, field_key, option_index),
+    FOREIGN KEY(profile_id, language)
+        REFERENCES document_layout_profile_localizations(profile_id, language)
+);
+
+CREATE TABLE IF NOT EXISTS document_layout_item_fields (
+    profile_id TEXT NOT NULL,
+    parent_field_key TEXT NOT NULL,
+    item_key TEXT NOT NULL,
+    value_type TEXT NOT NULL,
+    normalization_pattern TEXT,
+    currency TEXT,
+    PRIMARY KEY(profile_id, parent_field_key, item_key),
+    FOREIGN KEY(profile_id, parent_field_key)
+        REFERENCES document_layout_fields(profile_id, field_key)
+);
+
+CREATE TABLE IF NOT EXISTS document_layout_item_field_localizations (
+    profile_id TEXT NOT NULL,
+    parent_field_key TEXT NOT NULL,
+    item_key TEXT NOT NULL,
+    language TEXT NOT NULL CHECK(language IN ('en','fr')),
+    label TEXT NOT NULL,
+    description TEXT NOT NULL,
+    PRIMARY KEY(profile_id, parent_field_key, item_key, language),
+    FOREIGN KEY(profile_id, parent_field_key, item_key)
+        REFERENCES document_layout_item_fields(profile_id, parent_field_key, item_key),
+    FOREIGN KEY(profile_id, language)
+        REFERENCES document_layout_profile_localizations(profile_id, language)
+);
+
 CREATE TABLE IF NOT EXISTS pages (
     sha256 TEXT NOT NULL REFERENCES artifacts(sha256),
     page_index INTEGER NOT NULL CHECK(page_index >= 0),
@@ -160,6 +291,18 @@ CREATE TABLE IF NOT EXISTS static_field_candidates (
     FOREIGN KEY(sha256, page_index) REFERENCES pages(sha256, page_index)
 );
 
+CREATE TABLE IF NOT EXISTS static_field_candidate_reviews (
+    review_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    sha256 TEXT NOT NULL,
+    field_id TEXT NOT NULL,
+    candidate_fingerprint TEXT NOT NULL,
+    reviewer TEXT NOT NULL,
+    rationale TEXT NOT NULL,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY(sha256, field_id) REFERENCES static_field_candidates(sha256, field_id)
+        ON DELETE CASCADE
+);
+
 CREATE TABLE IF NOT EXISTS static_field_references (
     sha256 TEXT NOT NULL,
     source_field_id TEXT NOT NULL,
@@ -193,6 +336,7 @@ CREATE TABLE IF NOT EXISTS xfa_fields (
     printed_identifier TEXT,
     identifier_kind TEXT,
     accessible_label TEXT,
+    native_accessible_label TEXT,
     accessible_label_method TEXT NOT NULL DEFAULT 'none',
     fill_instruction_candidate TEXT,
     instruction_extraction_method TEXT,
@@ -220,6 +364,7 @@ CREATE TABLE IF NOT EXISTS xfa_field_instances (
     printed_identifier TEXT,
     identifier_kind TEXT,
     accessible_label TEXT,
+    native_accessible_label TEXT,
     accessible_label_method TEXT NOT NULL DEFAULT 'none',
     fill_instruction_candidate TEXT,
     instruction_extraction_method TEXT,

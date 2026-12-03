@@ -14,6 +14,9 @@ _VALUE_TYPES = {
 _IDENTIFIER_KINDS = {"field_key", "line", "box", "amount", "amount_code"}
 _TYPE_COMPATIBILITY = {
     "text": {"text", "date", "year", "identifier", "month_day"},
+    # XFA identifier controls can hold normalized identifiers such as SINs;
+    # the PDF's text widget is a transport detail, not a semantic text type.
+    "identifier": {"identifier", "text"},
     "date": {"date"},
     "decimal": {"decimal", "integer", "percentage"},
     "percentage": {"decimal", "integer", "percentage"},
@@ -74,21 +77,45 @@ def review_xfa_mapping_proposal(
             excluded.append({"template_path": path, "rationale": rationale})
             continue
 
-        if (not candidate.get("pdf_binding_status", "").startswith("unique_")
-                or len(candidate.get("pdf_binding_candidates", [])) != 1
-                or len(candidate["pdf_binding_candidates"][0].get("widgets", [])) != 1):
-            raise ValueError("approved candidates require one unique PDF binding and one widget")
         binding_mode = decision.get("binding_mode", "xfa_dataset")
         if binding_mode not in {"xfa_dataset", "acroform_only"}:
             raise ValueError("binding_mode must be xfa_dataset or acroform_only")
+        requested_pdf_name = decision.get("pdf_field_name")
+        binding_candidates = candidate.get("pdf_binding_candidates", [])
+        widget_count = (
+            2 if candidate.get("control_type") == "exclusiveGroup"
+            and candidate.get("input_type") == "boolean" else 1
+        )
+        if requested_pdf_name is None:
+            if (not candidate.get("pdf_binding_status", "").startswith("unique_")
+                    or len(binding_candidates) != 1
+                    or len(binding_candidates[0].get("widgets", [])) != widget_count):
+                raise ValueError(
+                    "approved candidates require one unique PDF binding and the verified widget count"
+                )
+            selected_pdf = binding_candidates[0]
+        else:
+            if binding_mode != "acroform_only" or not isinstance(requested_pdf_name, str):
+                raise ValueError("an exact PDF field selection requires an AcroForm-only binding")
+            selected = [item for item in binding_candidates
+                        if item.get("pdf_field_name") == requested_pdf_name
+                        and len(item.get("widgets", [])) == widget_count]
+            if len(selected) != 1:
+                raise ValueError("exact PDF field selection must identify one candidate and the verified widget count")
+            selected_pdf = selected[0]
         if candidate.get("access") in {"protected", "readOnly"}:
             raise ValueError("approved candidates cannot be protected or read-only")
         if (binding_mode == "xfa_dataset"
                 and candidate.get("dataset_match_status") != "unique_name_candidate"):
             raise ValueError("XFA dataset bindings require a unique writable dataset path")
         if (binding_mode == "acroform_only"
-                and candidate.get("dataset_match_status") not in {"explicit_no_bind", "acroform_only_exact_path"}):
-            raise ValueError("AcroForm-only bindings require explicit absence of an XFA dataset path")
+                and candidate.get("dataset_match_status") not in {"explicit_no_bind", "acroform_only_exact_path"}
+                and not (requested_pdf_name is not None
+                         and candidate.get("dataset_match_status") in {
+                             "ambiguous_template_instances", "ambiguous_name_candidates",
+                             "unique_name_candidate",
+                         })):
+            raise ValueError("AcroForm-only bindings require no dataset path or an exact native field selection for an ambiguous or runtime-unavailable XFA path")
 
         identifier_kind = decision.get("identifier_kind", "field_key")
         if identifier_kind not in _IDENTIFIER_KINDS:
@@ -96,7 +123,15 @@ def review_xfa_mapping_proposal(
         value_type = decision.get("value_type")
         if value_type not in _VALUE_TYPES:
             raise ValueError("approved candidate requires a supported reviewed value_type")
-        compatible_types = _TYPE_COMPATIBILITY.get(candidate.get("input_type"), set())
+        compatible_types = set(_TYPE_COMPATIBILITY.get(candidate.get("input_type"), set()))
+        label = (candidate.get("accessible_label") or "").casefold()
+        # A few CRA XFA templates misdeclare the signer role as a date. Keep
+        # the observed input type in the pinned evidence, while allowing the
+        # accessible role label to establish text semantics explicitly.
+        if (candidate.get("input_type") == "date"
+                and any(term in label for term in
+                        ("position or office", "titre ou poste"))):
+            compatible_types.add("text")
         if value_type not in compatible_types:
             raise ValueError("reviewed value_type is incompatible with the observed XFA input type")
 
@@ -107,13 +142,20 @@ def review_xfa_mapping_proposal(
             "control_type": candidate["control_type"],
             "format_picture": candidate.get("format_picture"),
             "accessible_label": candidate.get("accessible_label"),
-            "pdf_template_path": _canonical_xfa_path(
-                candidate["pdf_binding_candidates"][0]["pdf_field_name"]
-            ),
-            "pdf_field_type": candidate["pdf_binding_candidates"][0]["pdf_field_type"],
+            "pdf_template_path": _canonical_xfa_path(selected_pdf["pdf_field_name"]),
+            "pdf_field_type": selected_pdf["pdf_field_type"],
             "identifier_kind": identifier_kind,
             "binding_mode": binding_mode,
         }
+        if requested_pdf_name is not None:
+            mapping["pdf_field_name"] = requested_pdf_name
+        dataset_path = candidate.get("dataset_path_candidate")
+        if binding_mode == "xfa_dataset" and dataset_path and dataset_path != path:
+            bind_match = candidate.get("bind_match")
+            if not isinstance(bind_match, str) or not bind_match:
+                raise ValueError("non-template XFA dataset paths require explicit bind-match evidence")
+            mapping["dataset_path"] = dataset_path
+            mapping["bind_match"] = bind_match
         if identifier_kind == "field_key":
             semantic_key = decision.get("semantic_key")
             if not _valid_semantic_key(semantic_key):
@@ -129,6 +171,53 @@ def review_xfa_mapping_proposal(
             mapping["printed_identifier"] = printed_identifier
             mapping["occurrence"] = occurrence
         mappings.append(mapping)
+
+        # One XFA instance can back multiple independent native PDF fields.
+        # Keep the source XFA evidence shared, but require an exact native
+        # field selection and a distinct semantic occurrence for each extra
+        # output/input box.
+        additional_instances = decision.get("additional_instances", [])
+        if not isinstance(additional_instances, list):
+            raise ValueError("additional_instances must be a list")
+        if additional_instances and (
+            binding_mode != "acroform_only" or requested_pdf_name is None
+            or identifier_kind == "field_key"
+        ):
+            raise ValueError(
+                "additional native instances require a numbered AcroForm-only mapping"
+            )
+        used_pdf_names = {requested_pdf_name} if requested_pdf_name is not None else set()
+        for instance in additional_instances:
+            if not isinstance(instance, dict):
+                raise ValueError("each additional native instance must be an object")
+            pdf_name = instance.get("pdf_field_name")
+            instance_occurrence = instance.get("occurrence")
+            description = instance.get("description")
+            if (not isinstance(pdf_name, str) or not pdf_name.strip()
+                    or not isinstance(instance_occurrence, int)
+                    or isinstance(instance_occurrence, bool) or instance_occurrence < 0
+                    or not isinstance(description, str) or not description.strip()):
+                raise ValueError(
+                    "additional native instances require an exact PDF field, occurrence, and description"
+                )
+            if pdf_name in used_pdf_names:
+                raise ValueError("each native instance must select a distinct PDF field")
+            selected = [item for item in binding_candidates
+                        if item.get("pdf_field_name") == pdf_name
+                        and len(item.get("widgets", [])) == widget_count]
+            if len(selected) != 1:
+                raise ValueError(
+                    "additional native instance must identify one exact field with the verified widget count"
+                )
+            if instance_occurrence == mapping.get("occurrence", 0):
+                raise ValueError("additional native instances require distinct occurrences")
+            used_pdf_names.add(pdf_name)
+            extra_mapping = dict(mapping)
+            extra_mapping["pdf_field_name"] = pdf_name
+            extra_mapping["pdf_template_path"] = _canonical_xfa_path(pdf_name)
+            extra_mapping["occurrence"] = instance_occurrence
+            extra_mapping["description"] = description.strip()
+            mappings.append(extra_mapping)
 
     semantic_keys = [item.get("semantic_key") for item in mappings if item.get("semantic_key")]
     if len(semantic_keys) != len(set(semantic_keys)):
@@ -186,11 +275,17 @@ def merge_reviewed_xfa_fragment(manifest: dict[str, Any], fragment: dict[str, An
             or not isinstance(existing_checkbox_groups, list)
             or not isinstance(approved_checkbox_groups, list)):
         raise ValueError("manifest and review fragment XFA mappings must be lists")
-    by_path = {item.get("template_path"): item for item in existing if isinstance(item, dict)}
+    approved_paths = {
+        item.get("template_path") for item in approved if isinstance(item, dict)
+    }
+    merged_mappings = [
+        item for item in existing
+        if isinstance(item, dict) and item.get("template_path") not in approved_paths
+    ]
     for item in approved:
         if not isinstance(item, dict) or not isinstance(item.get("template_path"), str):
             raise ValueError("reviewed XFA mappings must identify a template_path")
-        by_path[item["template_path"]] = item
+        merged_mappings.append(item)
     options_by_path = {
         item.get("template_path"): item for item in existing_options if isinstance(item, dict)
     }
@@ -206,7 +301,7 @@ def merge_reviewed_xfa_fragment(manifest: dict[str, Any], fragment: dict[str, An
         if not isinstance(item, dict) or not isinstance(item.get("template_path"), str):
             raise ValueError("reviewed checkbox groups must identify a template_path")
         checkbox_groups_by_path[item["template_path"]] = item
-    merged = {**manifest, "xfa_field_mappings": list(by_path.values())}
+    merged = {**manifest, "xfa_field_mappings": merged_mappings}
     if "xfa_option_mappings" in manifest or approved_options:
         merged["xfa_option_mappings"] = list(options_by_path.values())
     if "xfa_repeated_checkbox_group_mappings" in manifest or approved_checkbox_groups:

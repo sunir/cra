@@ -89,6 +89,147 @@ def test_page_text_purpose_replay_does_not_require_a_local_pdf_path():
     assert _pdf_document_purpose_candidate(None, "Ordinary form body", "en") == (None, None)
 
 
+@pytest.mark.parametrize(("language", "page_text", "expected"), [
+    (
+        "en",
+        "Protected B when completed\nAuthorize a Representative\n"
+        "Use this form to authorize a representative to communicate on your behalf "
+        "with the Canada Revenue Agency (CRA) using only offline access.",
+        "Use this form to authorize a representative to communicate on your behalf "
+        "with the Canada Revenue Agency (CRA) using only offline access.",
+    ),
+    (
+        "fr",
+        "Protégé B une fois rempli\nAutoriser un représentant\n"
+        "Utilisez ce formulaire pour autoriser votre représentant à communiquer en votre "
+        "nom avec l'Agence du revenu du Canada (ARC) de façon hors ligne seulement.",
+        "Utilisez ce formulaire pour autoriser votre représentant à communiquer en votre "
+        "nom avec l'Agence du revenu du Canada (ARC) de façon hors ligne seulement.",
+    ),
+    (
+        "fr",
+        "Utilisez ce formulaire pour demander un remboursement des cotisations "
+        "excédentaires versées à un régime de pension déterminé (RPD) (partie X.1).\n"
+        "Les contribuables doivent joindre les documents requis.",
+        "Utilisez ce formulaire pour demander un remboursement des cotisations "
+        "excédentaires versées à un régime de pension déterminé (RPD) (partie X.1).",
+    ),
+])
+def test_pdf_form_purpose_candidate_uses_explicit_unbulleted_first_page_instruction(
+    language, page_text, expected,
+):
+    assert _pdf_document_purpose_candidate(None, page_text, language) == (
+        expected, "pdf-first-page-purpose-instruction-v1",
+    )
+
+
+@pytest.mark.parametrize(("language", "page_text", "expected"), [
+    (
+        "en",
+        "Exempt Self-Employed Earnings\nYou may use this form to choose not to contribute "
+        "to the Canada Pension Plan (CPP) on self-employed earnings. More information follows.",
+        "You may use this form to choose not to contribute to the Canada Pension Plan (CPP) "
+        "on self-employed earnings.",
+    ),
+    (
+        "en",
+        "RC230 Certificate\nA province may use this form to certify a purchase under section 68.19 "
+        "of the Excise Tax Act. Complete the next section.",
+        "A province may use this form to certify a purchase under section 68.19 "
+        "of the Excise Tax Act.",
+    ),
+    (
+        "en",
+        "GST/HST Reporting Period\nFill out this form if you want to revoke a previous election.",
+        "Fill out this form if you want to revoke a previous election.",
+    ),
+    (
+        "fr",
+        "Exemption pour travail autonome\nVous pouvez utiliser ce formulaire pour choisir de ne pas "
+        "cotiser au Régime de pensions du Canada (RPC). Consultez les instructions.",
+        "Vous pouvez utiliser ce formulaire pour choisir de ne pas cotiser au Régime de pensions "
+        "du Canada (RPC).",
+    ),
+    (
+        "fr",
+        "Certificat\nRemplissez le présent formulaire pour demander une licence de brasseur.",
+        "Remplissez le présent formulaire pour demander une licence de brasseur.",
+    ),
+])
+def test_pdf_purpose_instruction_finds_use_statement_after_first_page_heading(
+    language, page_text, expected,
+):
+    assert _pdf_document_purpose_candidate(None, page_text, language) == (
+        expected, "pdf-first-page-purpose-instruction-v1",
+    )
+
+
+@pytest.mark.parametrize(("language", "page_text", "expected"), [
+    (
+        "en",
+        "Non-Resident Employer Certification\nThis form is for employers who want to be certified "
+        "as qualifying non-resident employers.",
+        "This form is for employers who want to be certified as qualifying non-resident employers.",
+    ),
+    (
+        "en",
+        "FHSA Plan Identification\nYou can use this application form to request an identification "
+        "number for a specimen plan.",
+        "You can use this application form to request an identification number for a specimen plan.",
+    ),
+    (
+        "en",
+        "Application\nComplete this form only if you are applying for a refund.",
+        "Complete this form only if you are applying for a refund.",
+    ),
+    (
+        "fr",
+        "Demande\nVous pouvez utiliser cette demande pour obtenir un numéro d'identification.",
+        "Vous pouvez utiliser cette demande pour obtenir un numéro d'identification.",
+    ),
+    (
+        "fr",
+        "Demande\nRemplissez ce formulaire seulement si vous demandez un remboursement.",
+        "Remplissez ce formulaire seulement si vous demandez un remboursement.",
+    ),
+    (
+        "en",
+        "Registration application\nAs the pension plan administrator, you are required to complete "
+        "this form when you request registration of a plan under the Income Tax Act.",
+        "you are required to complete this form when you request registration of a plan under "
+        "the Income Tax Act.",
+    ),
+    (
+        "fr",
+        "Demande d'agrément\nEn tant qu'administrateur, vous devez remplir ce formulaire au complet "
+        "lorsque vous demandez l'agrément d'un régime de pension.",
+        "vous devez remplir ce formulaire au complet lorsque vous demandez l'agrément d'un "
+        "régime de pension.",
+    ),
+])
+def test_pdf_purpose_instruction_recognizes_application_and_audience_wording(
+    language, page_text, expected,
+):
+    assert _pdf_document_purpose_candidate(None, page_text, language) == (
+        expected, "pdf-first-page-purpose-instruction-v1",
+    )
+
+
+@pytest.mark.parametrize(("language", "page_text"), [
+    ("en", "Before completing this form, read the instructions on the back."),
+    ("en", "Please complete this section to authorize a representative."),
+    ("fr", "Avant de remplir ce formulaire, lisez les instructions au verso."),
+    ("fr", "Veuillez compléter cette section pour autoriser un représentant."),
+    ("fr", "Découvrez si ce formulaire s'adresse à vous."),
+])
+def test_pdf_purpose_instruction_does_not_capture_process_or_section_prompts(language, page_text):
+    assert _pdf_document_purpose_candidate(None, page_text, language) == (None, None)
+
+
+def test_pdf_purpose_instruction_does_not_capture_audience_prompt_heading():
+    assert _pdf_document_purpose_candidate(None, "Find out if this form is for you.", "en") == (None, None)
+
+
 @pytest.mark.parametrize(("language", "source", "expected"), [
     (
         "en",

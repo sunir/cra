@@ -17,7 +17,7 @@
     "pages"
   ],
   "properties": {
-    "contract_version": {"const": "7"},
+    "contract_version": {"const": "8"},
     "operation": {"const": "discover_static_layout"},
     "extractor_version": {"type": "string", "minLength": 1},
     "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
@@ -32,7 +32,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["page_index", "page_size_points", "raster_image_count", "raster_image_bboxes", "raster_layout_status", "candidate_count", "candidates", "identifier_cell_suggestion_count", "identifier_cell_suggestions"],
+        "required": ["page_index", "page_size_points", "raster_image_count", "raster_image_bboxes", "raster_layout_status", "raster_backend", "candidate_count", "candidates", "identifier_cell_suggestion_count", "identifier_cell_suggestions"],
         "properties": {
           "page_index": {"type": "integer", "minimum": 0},
           "page_size_points": {
@@ -56,6 +56,19 @@
             }
           },
           "raster_layout_status": {"enum": ["no_raster_images", "image_content_unprocessed", "full_page_image_requires_ocr", "raster_cells_detected"]},
+          "raster_backend": {
+            "oneOf": [
+              {"type": "null"},
+              {
+                "type": "object", "additionalProperties": false,
+                "required": ["name", "version"],
+                "properties": {
+                  "name": {"type": "string", "minLength": 1},
+                  "version": {"type": "string", "minLength": 1}
+                }
+              }
+            ]
+          },
           "candidate_count": {"type": "integer", "minimum": 0},
           "identifier_cell_suggestion_count": {"type": "integer", "minimum": 0},
           "identifier_cell_suggestions": {
@@ -116,7 +129,7 @@
                   "items": false
                 },
                 "boundary_status": {"enum": ["closed", "open_three_sided", "raster_closed"]},
-                "coordinate_space": {"const": "pymupdf_page_top_left_points"},
+                "coordinate_space": {"const": "page_top_left_points"},
                 "label_text_candidate": {"type": "string"},
                 "label_evidence_methods": {
                   "type": "array",

@@ -16,6 +16,7 @@ import pytest
 
 from cra_forms.bilingual_xfa_pairs import (
     build_bilingual_xfa_fill_request, draft_bilingual_xfa_mappings,
+    suggest_bilingual_xfa_pairs,
     persist_bilingual_xfa_mapping_draft,
 )
 from cra_forms.bilingual_xfa_pairs import _bilingual_xfa_path_key
@@ -41,6 +42,172 @@ def test_bilingual_path_key_collapses_only_redundant_subform_and_cell_aliases():
     assert _bilingual_xfa_path_key(english) == _bilingual_xfa_path_key(french)
     assert _bilingual_xfa_path_key("form1.Table_sf.Other.Cell1") != \
         _bilingual_xfa_path_key("form1.Table.Other.Cellule1")
+
+
+def test_t2sch8_pairs_unique_rate_table_rows_across_localized_wrapper_paths(tmp_path):
+    source = ROOT / "data/sources/t2-schedules"
+    database = tmp_path / "t2sch8-bilingual-generic.sqlite"
+    hashes = {}
+    for language, suffix in (("en", "e"), ("fr", "f")):
+        pdf = source / f"t2sch8-fill-26{suffix}.pdf"
+        result = json.loads(_cli(
+            "intake-pdf", "--pdf", str(pdf), "--database", str(database),
+            "--form-id", "T2SCH8", "--language", language,
+        ).stdout)
+        hashes[language] = result["sha256"]
+
+    crosswalk_path = tmp_path / "t2sch8-bilingual-pairs.json"
+    _cli(
+        "suggest-bilingual-xfa-pairs", "--database", str(database),
+        "--english-sha256", hashes["en"], "--french-sha256", hashes["fr"],
+        "--output", str(crosswalk_path),
+    )
+    report = json.loads(crosswalk_path.read_text(encoding="utf-8"))
+    rate_pairs = [
+        item for item in report["pairs"]
+        if item["pairing_basis"] == "unique_bilingual_table_row_suffix"
+        and item["path_match_key"].startswith("p2_table_4.p2_table_row")
+        and item["path_match_key"].endswith("cell18")
+    ]
+    assert len(rate_pairs) == 8
+    assert all(item["pairing_status"] == "unique_xfa_component_alias_match_requires_review"
+               for item in rate_pairs)
+    assert all(item["review_status"] == "review_required"
+               and item["semantic_equivalence_asserted"] is False
+               for item in rate_pairs)
+    assert all(item["english_candidate"]["value_type_candidate"] == "percentage"
+               and item["french_candidate"]["value_type_candidate"] == "percentage"
+               for item in rate_pairs)
+    draft_path = tmp_path / "t2sch8-bilingual-draft.json"
+    _cli(
+        "draft-bilingual-xfa-mappings", "--crosswalk", str(crosswalk_path),
+        "--edition", "T2SCH8-2026-fillable", "--identifier-kind", "line",
+        "--database", str(database), "--output", str(draft_path),
+    )
+    draft = json.loads(draft_path.read_text(encoding="utf-8"))
+    rate_keys = {item["path_match_key"] for item in rate_pairs}
+    rate_mappings = [
+        item for item in draft["mapping_candidates"]
+        if item["source_evidence"]["bilingual_pair_match_key"] in rate_keys
+    ]
+    assert len(rate_mappings) == 16
+    assert draft["review_required"] is True
+    assert draft["semantic_mapping_created"] is False
+    assert draft["applicable_to_ingest"] is False
+    for pair in rate_pairs:
+        mappings = [
+            item for item in rate_mappings
+            if item["source_evidence"]["bilingual_pair_match_key"] == pair["path_match_key"]
+        ]
+        assert {item["language"] for item in mappings} == {"en", "fr"}
+        assert len({item["field_id_candidate"] for item in mappings}) == 1
+        assert all(item["value_type_candidate"] == "percentage" for item in mappings)
+        assert all(item["description_candidate"].startswith((
+            "CCA rate % (row ", "Taux de la DPA % (rangée ",
+        )) for item in mappings)
+        assert all(item["source_evidence"]["description_method"] == "xfa_table_column_header_v1"
+                   for item in mappings)
+
+    # Human review is the gate between generic candidates and a normalized,
+    # executable catalog mapping. Approve these exact eight paired percentage
+    # cells, then exercise them in both localized CRA PDFs.
+    decisions = []
+    for path_key in sorted(rate_keys):
+        candidates = [item for item in rate_mappings
+                      if item["source_evidence"]["bilingual_pair_match_key"] == path_key]
+        row_number = int(path_key.rsplit("row", 1)[1].split(".", 1)[0])
+        decisions.append({
+            "field_id_candidate": candidates[0]["field_id_candidate"],
+            "decision": "approve",
+            "identifier_kind": "field_key",
+            "semantic_key": f"cca_rate_row_{row_number}",
+            "value_type": "percentage",
+            "descriptions": {
+                item["language"]: item["description_candidate"] for item in candidates
+            },
+        })
+    review_path = tmp_path / "t2sch8-review.json"
+    review_path.write_text(json.dumps({
+        "reviewer": "pipeline-test",
+        "decisions": decisions,
+    }, ensure_ascii=False), encoding="utf-8")
+    source_manifests = {
+        language: source / f"t2sch8-fill-26{suffix}.manifest.json"
+        for language, suffix in (("en", "e"), ("fr", "f"))
+    }
+    reviewed_dir = tmp_path / "t2sch8-reviewed"
+    _cli(
+        "review-bilingual-xfa-mappings", "--draft", str(draft_path),
+        "--review", str(review_path), "--database", str(database),
+        "--manifest-en", str(source_manifests["en"]),
+        "--manifest-fr", str(source_manifests["fr"]),
+        "--output-dir", str(reviewed_dir),
+    )
+    for language, suffix in (("en", "e"), ("fr", "f")):
+        pdf = source / f"t2sch8-fill-26{suffix}.pdf"
+        reviewed_manifest = reviewed_dir / f"{language}.reviewed.manifest.json"
+        reviewed_data = json.loads(reviewed_manifest.read_text(encoding="utf-8"))
+        reviewed_rates = {
+            item["semantic_key"]: item
+            for item in reviewed_data["xfa_field_mappings"]
+            if item.get("semantic_key", "").startswith("cca_rate_row_")
+        }
+        assert len(reviewed_rates) == 8
+        assert all(item["accessible_label"] == ("cell18" if language == "en" else "cellule18")
+                   and item.get("pdf_field_name")
+                   for item in reviewed_rates.values())
+        if language == "en":
+            tampered_manifest_data = deepcopy(reviewed_data)
+            tampered_rates = {
+                item["semantic_key"]: item
+                for item in tampered_manifest_data["xfa_field_mappings"]
+                if item.get("semantic_key", "").startswith("cca_rate_row_")
+            }
+            tampered_rates["cca_rate_row_1"]["pdf_field_name"] = tampered_rates[
+                "cca_rate_row_2"
+            ]["pdf_field_name"]
+            tampered_manifest = tmp_path / "t2sch8-tampered-reviewed.manifest.json"
+            tampered_manifest.write_text(
+                json.dumps(tampered_manifest_data, ensure_ascii=False), encoding="utf-8",
+            )
+            tampered_catalog = tmp_path / "t2sch8-tampered.sqlite"
+            _cli("ingest", "--manifest", str(tampered_manifest), "--pdf", str(pdf),
+                 "--database", str(tampered_catalog))
+            with sqlite3.connect(tampered_catalog) as db:
+                assert db.execute(
+                    "SELECT count(*) FROM semantic_fields WHERE field_id LIKE '%:cca_rate_row_%'"
+                ).fetchone() == (0,)
+        catalog = tmp_path / f"t2sch8-{language}.sqlite"
+        _cli("ingest", "--manifest", str(reviewed_manifest), "--pdf", str(pdf),
+             "--database", str(catalog))
+        values = {
+            f"T2SCH8:T2SCH8-2026-fillable:field_key:cca_rate_row_{row}:0:percentage":
+            f"{row + 0.25:.2f}"
+            for row in range(1, 9)
+        }
+        values_path = tmp_path / f"t2sch8-values-{language}.json"
+        values_path.write_text(json.dumps(values), encoding="utf-8")
+        output_pdf = tmp_path / f"t2sch8-filled-{language}.pdf"
+        _cli(
+            "fill", "--template", str(pdf), "--values", str(values_path),
+            "--output", str(output_pdf), "--form", "T2SCH8",
+            "--edition", "T2SCH8-2026-fillable", "--language", language,
+            "--database", str(catalog),
+        )
+        for row, expected in enumerate(values.values(), start=1):
+            field_id = f"T2SCH8:T2SCH8-2026-fillable:field_key:cca_rate_row_{row}:0:percentage"
+            readback = json.loads(_cli(
+                "read", "--pdf", str(output_pdf), "--database", str(catalog),
+                "--field", field_id,
+            ).stdout)
+            assert readback["fields"][0]["value"] == expected
+            assert readback["fields"][0]["description"] == reviewed_rates[
+                f"cca_rate_row_{row}"
+            ]["description"]
+            assert readback["fields"][0]["evidence"][0]["bbox"]
+        with sqlite3.connect(catalog) as db:
+            assert db.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
+            assert db.execute("PRAGMA foreign_key_check").fetchall() == []
 
 
 def _cli(*arguments: str, check: bool = True):
@@ -190,6 +357,9 @@ def test_real_t1_schedule3_repeated_checkbox_group_review_ingest_fill_readback(t
         manifest_path = reviewed_dir / f"{language}.reviewed.manifest.json"
         reviewed_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         assert len(reviewed_manifest["xfa_repeated_checkbox_group_mappings"]) == 1
+        group_mapping = reviewed_manifest["xfa_repeated_checkbox_group_mappings"][0]
+        assert group_mapping["binding_mode"] == "acroform_only"
+        assert "dataset_path" not in group_mapping
         if language == "en":
             tampered_manifest = deepcopy(reviewed_manifest)
             tampered_manifest["xfa_repeated_checkbox_group_mappings"][0]["options"][0][
@@ -206,6 +376,11 @@ def test_real_t1_schedule3_repeated_checkbox_group_review_ingest_fill_readback(t
         catalog_db = tmp_path / f"catalog-{language}.sqlite"
         _cli("ingest", "--manifest", str(manifest_path), "--pdf", str(pdfs[language]),
              "--database", str(catalog_db))
+        blank = json.loads(_cli(
+            "read", "--pdf", str(pdfs[language]), "--database", str(catalog_db),
+            "--field", field_id,
+        ).stdout)["fields"][0]
+        assert blank["value"] == [] and blank["value_status"] == "blank"
         values_path = tmp_path / f"values-{language}.json"
         values_path.write_text(json.dumps({field_id: ["2", "5", "9"]}), encoding="utf-8")
         output_pdf = tmp_path / f"filled-{language}.pdf"
@@ -219,6 +394,13 @@ def test_real_t1_schedule3_repeated_checkbox_group_review_ingest_fill_readback(t
         assert field["value"] == ["2", "5", "9"]
         assert len(field["evidence"]) == 9
         assert all(item["bbox"] for item in field["evidence"])
+        filled_native = PdfReader(str(output_pdf), strict=True).get_fields()
+        for option in group_mapping["options"]:
+            expected_state = (
+                f"/{option['pdf_export_value']}"
+                if option["option_value"] in {"2", "5", "9"} else "/Off"
+            )
+            assert str(filled_native[option["pdf_field_path"]]["/V"]) == expected_state
         with sqlite3.connect(catalog_db) as db:
             assert db.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
             assert db.execute("PRAGMA foreign_key_check").fetchall() == []
@@ -1231,8 +1413,8 @@ def test_manifest_free_t4_pairing_refines_numeric_identifiers_with_bilingual_lab
         (ROOT / "cra_forms/schemas/bilingual-xfa-pairs.schema.json").read_text()
     )).validate(crosswalk)
     assert crosswalk["pair_count"] == 85
-    assert crosswalk["counts"]["unique_xfa_path_match_requires_review"] == 29
-    assert crosswalk["counts"]["runtime_binding_unavailable"] == 53
+    assert crosswalk["counts"]["unique_xfa_path_match_requires_review"] == 32
+    assert crosswalk["counts"]["runtime_binding_unavailable"] == 50
     assert crosswalk["semantic_mapping_created"] is False
 
     draft_path = tmp_path / "t4-xfa-draft.json"
@@ -1245,9 +1427,9 @@ def test_manifest_free_t4_pairing_refines_numeric_identifiers_with_bilingual_lab
     Draft202012Validator(json.loads(
         (ROOT / "cra_forms/schemas/bilingual-xfa-mapping-draft.schema.json").read_text()
     )).validate(draft)
-    assert draft_result["mapping_candidate_count"] == 58
-    assert draft_result["unresolved_pair_count"] == 56
-    assert draft_result["persisted_proposal_set"]["proposal_candidate_count"] == 29
+    assert draft_result["mapping_candidate_count"] == 64
+    assert draft_result["unresolved_pair_count"] == 53
+    assert draft_result["persisted_proposal_set"]["proposal_candidate_count"] == 32
     assert draft["semantic_mapping_created"] is False
     assert draft["applicable_to_ingest"] is False
     assert all(candidate["review_status"] == "review_required"
@@ -1309,8 +1491,8 @@ def test_manifest_free_t4_pairing_refines_numeric_identifiers_with_bilingual_lab
         assert db.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
         assert db.execute("PRAGMA foreign_key_check").fetchall() == []
     coverage = intake_coverage_report(database)["bilingual_mapping_proposals"]
-    assert coverage["proposal_record_count"] == 29
-    assert coverage["localized_record_count"] == 58
+    assert coverage["proposal_record_count"] == 32
+    assert coverage["localized_record_count"] == 64
     assert coverage["semantic_mapping_created_set_count"] == 0
     assert coverage["applicable_set_count"] == 0
 
@@ -1352,6 +1534,11 @@ def test_manifest_free_t2sch11_review_supports_acroform_only_field_keys(tmp_path
                  == "form1.Page1.Table.Row1.Cell1"]
     assert {candidate["language"] for candidate in row_cells} == {"en", "fr"}
     assert len({candidate["field_id_candidate"] for candidate in row_cells}) == 1
+    native_labels = {
+        candidate["language"]: candidate["source_evidence"]["accessible_label"]
+        for candidate in row_cells
+    }
+    assert all(native_labels.values())
     field_id = row_cells[0]["field_id_candidate"]
     assert all(candidate["source_evidence"].get("binding_status_candidate") == "native_candidate"
                for candidate in row_cells)
@@ -1390,6 +1577,8 @@ def test_manifest_free_t2sch11_review_supports_acroform_only_field_keys(tmp_path
         reviewed_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         mapping = next(item for item in reviewed_manifest["xfa_field_mappings"]
                        if item.get("semantic_key") == "relationship_code_row_1")
+        assert mapping["accessible_label"] == native_labels[language]
+        assert mapping["accessible_label"] != mapping["description"]
         assert mapping["binding_mode"] == "acroform_only"
         assert mapping["pdf_template_path"] == "form1.Page1.Table.Row1.Cell1"
         assert mapping["pdf_field_type"] == "/Tx"

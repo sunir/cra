@@ -8,9 +8,10 @@ import sys
 import time
 from pathlib import Path
 
-import pymupdf
 import pytest
 from jsonschema import Draft202012Validator
+from pypdf import PdfReader
+from reportlab.pdfgen import canvas
 
 from cra_forms import harvest_index as module
 from cra_forms import __main__ as cli
@@ -24,6 +25,27 @@ from cra_forms.schema_validation import validate_contract
 
 
 ROOT = Path(__file__).parents[1]
+
+
+def _write_fixture_pdf(path, *, text=(), rectangles=(), widgets=()):
+    """Write deterministic, simple text/vector/form fixtures without PyMuPDF."""
+    page_width, page_height = 612, 792
+    document = canvas.Canvas(str(path), pagesize=(page_width, page_height), invariant=1)
+    document.setFont("Helvetica", 11)
+    for x, top_baseline, value in text:
+        text_object = document.beginText(x, page_height - top_baseline)
+        for line in value.splitlines():
+            text_object.textLine(line)
+        document.drawText(text_object)
+    for x0, top, x1, bottom in rectangles:
+        document.setLineWidth(0.5)
+        document.rect(x0, page_height - bottom, x1 - x0, bottom - top, stroke=1, fill=0)
+    for name, tooltip, (x0, top, x1, bottom) in widgets:
+        document.acroForm.textfield(
+            name=name, tooltip=tooltip,
+            x=x0, y=page_height - bottom, width=x1 - x0, height=bottom - top, value="",
+        )
+    document.save()
 
 
 def test_harvest_retries_transient_sqlite_lock_failures(monkeypatch):
@@ -89,7 +111,7 @@ def test_page_form_id_candidates_cover_the_pinned_bilingual_cra_index_exactly():
         )
     )
     entries = inventory["entries"]
-    assert len(entries) == 1267
+    assert len(entries) == 1265
 
     checked = 0
     for entry in entries:
@@ -101,7 +123,7 @@ def test_page_form_id_candidates_cover_the_pinned_bilingual_cra_index_exactly():
             )
             checked += 1
 
-    assert checked == 2534
+    assert checked == 2530
 
 
 @pytest.mark.parametrize(("boilerplate", "purpose"), [
@@ -291,8 +313,8 @@ def test_first_page_usage_purpose_extracts_bilingual_t2_schedule525_instructions
     }
     for language, fragments in expected_fragments.items():
         pdf = next((source_root / language).glob("*.pdf"))
-        with pymupdf.open(pdf) as document:
-            purpose = _pdf_purpose_candidate(document[0].get_text("text"), language)
+        source_text = PdfReader(pdf, strict=True).pages[0].extract_text() or ""
+        purpose = _pdf_purpose_candidate(source_text, language)
         assert purpose
         assert all(fragment.casefold() in purpose.casefold() for fragment in fragments)
         assert "file this schedule with" not in purpose.casefold()
@@ -399,48 +421,84 @@ def test_landing_evidence_is_retained_when_pdf_fetch_fails(tmp_path, monkeypatch
 def test_intake_cra_page_uses_pdf_purpose_when_landing_has_only_accessibility_text(
     tmp_path, monkeypatch,
 ):
-    landing = tmp_path / "t1-adj.html"
-    landing.write_text('''<html><main><h1>T1-ADJ T1 Adjustment Request</h1>
+    landing = tmp_path / "aut-01.html"
+    landing.write_text('''<html><main><h1>AUT-01 Authorize a Representative for Offline Access</h1>
       <p>You must download the accessible fillable PDF to your computer.</p>
       <p>Use your preferred screen reader to listen to the e-text file.</p>
       <p>You can order digital audio, electronic text, braille or large print versions.</p>
-      <a href="https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1-adj/t1-adj-fill-23e.pdf">Fillable PDF</a>
+      <a href="https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/aut-01/aut-01-fill-25e.pdf">Fillable PDF</a>
       </main></html>''', encoding="utf-8")
-    pdf = tmp_path / "t1-adj-fill-23e.pdf"
-    document = pymupdf.open()
-    page = document.new_page()
-    page.insert_text(
-        (40, 50),
-        "• Use this form to request an adjustment to an individual income tax return.",
-    )
-    document.save(pdf)
-    document.close()
+    pdf = tmp_path / "aut-01-fill-25e.pdf"
+    _write_fixture_pdf(pdf, text=[(
+        40, 50,
+        "Protected B when completed\nAuthorize a Representative\n"
+        "Use this form to authorize a representative to communicate on your behalf "
+        "\nwith the Canada Revenue Agency (CRA) using only offline access.",
+    )])
     landing_hash = hashlib.sha256(landing.read_bytes()).hexdigest()
     pdf_hash = hashlib.sha256(pdf.read_bytes()).hexdigest()
 
     monkeypatch.setattr(module, "fetch_html", lambda *_args, **_kwargs: (landing, landing_hash))
     monkeypatch.setattr(module, "fetch_pdf", lambda *_args, **_kwargs: (pdf, pdf_hash))
     database = tmp_path / "intake.sqlite"
+    landing_url = "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/aut-01.html"
+    pdf_url = "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/aut-01/aut-01-fill-25e.pdf"
     result = module.intake_cra_landing_page(
-        "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t1-adj.html",
-        "T1-ADJ", "en", database, tmp_path / "artifacts",
+        landing_url, "AUT-01", "en", database, tmp_path / "artifacts",
     )
 
     expected_purpose = (
-        "Use this form to request an adjustment to an individual income tax return."
+        "Use this form to authorize a representative to communicate on your behalf "
+        "with the Canada Revenue Agency (CRA) using only offline access."
     )
     assert result["status"] == "intake_complete"
-    assert result["pdf_url"].endswith("t1-adj-fill-23e.pdf")
-    assert result["landing_page_heading_candidate"] == "T1-ADJ T1 Adjustment Request"
+    assert result["pdf_url"] == pdf_url
+    assert result["landing_page_heading_candidate"] == "AUT-01 Authorize a Representative for Offline Access"
     assert result["landing_page_purpose_candidate"] == expected_purpose
-    assert result["landing_page_purpose_method"] == "pdf-first-page-purpose-bullet-v1"
+    assert result["landing_page_purpose_method"] == "pdf-first-page-purpose-instruction-v1"
     assert "screen reader" not in result["landing_page_purpose_candidate"].casefold()
     with sqlite3.connect(database) as db:
         assert db.execute(
             "SELECT landing_page_purpose_candidate,landing_page_purpose_method "
-            "FROM intake_discoveries WHERE form_id='T1-ADJ' AND language='en'"
-        ).fetchone() == (expected_purpose, "pdf-first-page-purpose-bullet-v1")
+            "FROM intake_discoveries WHERE form_id='AUT-01' AND language='en'"
+        ).fetchone() == (expected_purpose, "pdf-first-page-purpose-instruction-v1")
         assert db.execute("PRAGMA foreign_key_check").fetchall() == []
+    described = describe_intake(database, sha256=pdf_hash)
+    assert described["contract_version"] == "3"
+    validate_contract(
+        json.loads((ROOT / "cra_forms/schemas/generic-intake-result.schema.json").read_text()),
+        described,
+    )
+    description = described["documents"][0]
+    purpose_source = description["purpose_evidence_candidates"][0]
+    assert purpose_source["source_role"] == "form_pdf"
+    assert purpose_source["source_url"] == pdf_url
+    assert purpose_source["source_sha256"] == pdf_hash
+    assert purpose_source["purpose_candidate"] == expected_purpose
+
+
+@pytest.mark.parametrize(("new_purpose", "new_method", "cached_purpose", "cached_method", "expected"), [
+    (
+        None, None, "Complete this form to request a benefit.",
+        "pdf-xfa-template-purpose-instruction-v1",
+        ("Complete this form to request a benefit.", "pdf-xfa-template-purpose-instruction-v1"),
+    ),
+    (
+        "Use this form to report income.", "pdf-first-page-purpose-instruction-v1",
+        "Complete this form to request a benefit.", "pdf-xfa-template-purpose-instruction-v1",
+        ("Use this form to report income.", "pdf-first-page-purpose-instruction-v1"),
+    ),
+    (
+        None, None, "Use this form to report income.", "pdf-first-page-purpose-bullet-v1",
+        (None, None),
+    ),
+])
+def test_landing_evidence_refresh_preserves_only_cached_xfa_purpose_fallback(
+    new_purpose, new_method, cached_purpose, cached_method, expected,
+):
+    assert module._preserve_cached_xfa_purpose(
+        new_purpose, new_method, cached_purpose, cached_method,
+    ) == expected
 
 
 def test_intake_cra_page_requires_language_when_url_has_no_localized_prefix(tmp_path):
@@ -476,17 +534,10 @@ def test_intake_cra_page_runs_public_manifest_free_landing_to_sqlite_pipeline(
       <a href="https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4/t4-fill-26e-copy.pdf">Fillable PDF alternate</a>
       </main></html>''', encoding="utf-8")
     pdf = tmp_path / "t4-fill-26e.pdf"
-    doc = pymupdf.open()
-    page = doc.new_page()
-    page.insert_text((40, 50), "T4 Statement of Remuneration Paid")
-    widget = pymupdf.Widget()
-    widget.field_name = "employee_name"
-    widget.field_type = pymupdf.PDF_WIDGET_TYPE_TEXT
-    widget.field_label = "Employee name"
-    widget.rect = pymupdf.Rect(40, 100, 240, 122)
-    page.add_widget(widget)
-    doc.save(pdf)
-    doc.close()
+    _write_fixture_pdf(
+        pdf, text=[(40, 50, "T4 Statement of Remuneration Paid")],
+        widgets=[("employee_name", "Employee name", (40, 100, 240, 122))],
+    )
 
     landing_hash = hashlib.sha256(landing.read_bytes()).hexdigest()
     pdf_hash = hashlib.sha256(pdf.read_bytes()).hexdigest()
@@ -1079,7 +1130,21 @@ def test_t1_supporting_form_cra_page_auto_selects_fillable_pdf_and_replays_offli
         expected_title = f"{form_id} {expected_title}"
     assert description["identity"]["source_title"] == expected_title
     assert description["identity"]["source_language"] == language
-    assert description["landing_evidence"][0]["landing_sha256"] == landing_hash
+    landing_evidence = description["landing_evidence"][0]
+    assert landing_evidence["landing_url"] == localized["landing_url"]
+    assert landing_evidence["landing_sha256"] == landing_hash
+    assert landing_evidence["language"] == language
+    purpose_candidate = landing_evidence["purpose_candidate"].casefold()
+    assert purpose_candidate.strip()
+    if form_id in {"T4SUM", "T4ASUM", "T5SUM"}:
+        # These landing pages have an explicit meta description that is more
+        # detailed than the concise purpose note stored in source.json.
+        assert landing_evidence["purpose_method"] == "meta_description"
+        assert ("sommaire" if language == "fr" else "summary") in purpose_candidate
+    else:
+        assert landing_evidence["purpose_method"] == localized["purpose_method"]
+        assert landing_evidence["purpose_candidate"] == localized["purpose_candidate"]
+    assert landing_evidence["review_status"] == "review_required"
     assert any(
         field["printed_identifier"] == {
             "T776": "8141", "T1032": "22", "T4SUM": "14",
@@ -1374,13 +1439,12 @@ def test_index_harvest_finds_pdf_and_runs_manifest_free_intake(tmp_path, monkeyp
       <a href="https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4/t4-fill-25e.pdf">2025 - Fillable PDF</a>
       </main></html>''', encoding="utf-8")
     pdf_file = tmp_path / "t4.pdf"
-    doc = pymupdf.open()
-    page = doc.new_page()
-    page.insert_text((50, 50), "T4 Statement of Remuneration Paid")
-    page.insert_text((50, 100), "Taxable amount line 12345")
-    page.draw_rect(pymupdf.Rect(250, 85, 330, 109), color=(0, 0, 0), width=.5)
-    doc.save(pdf_file)
-    doc.close()
+    _write_fixture_pdf(
+        pdf_file,
+        text=[(50, 50, "T4 Statement of Remuneration Paid"),
+              (50, 100, "Taxable amount line 12345")],
+        rectangles=[(250, 85, 330, 109)],
+    )
 
     landing_hash = hashlib.sha256(page_file.read_bytes()).hexdigest()
     index_snapshot = tmp_path / "index-en.html"
@@ -1574,6 +1638,36 @@ def test_index_harvest_finds_pdf_and_runs_manifest_free_intake(tmp_path, monkeyp
     with sqlite3.connect(database) as db:
         assert db.execute("SELECT index_sha256 FROM intake_discoveries").fetchone() == (changed_index_hash,)
 
+    # A fast landing-only refresh must retain PDF/XFA purpose evidence when
+    # the refreshed landing page and persisted first-page text have no purpose.
+    no_purpose_html = "<html><body><h1>T4 Statement</h1></body></html>".encode()
+    no_purpose_hash = hashlib.sha256(no_purpose_html).hexdigest()
+    html_cache = tmp_path / "artifacts" / "html"
+    html_cache.mkdir(parents=True, exist_ok=True)
+    (html_cache / f"{no_purpose_hash}.html").write_bytes(no_purpose_html)
+    cached_xfa_purpose = "Complete this form to report employment income."
+    with sqlite3.connect(database) as db:
+        db.execute(
+            "UPDATE intake_discoveries SET landing_sha256=?,landing_page_purpose_candidate=?,"
+            "landing_page_purpose_method='pdf-xfa-template-purpose-instruction-v1',"
+            "landing_evidence_version=NULL WHERE form_id='T4' AND language='en'",
+            (no_purpose_hash, cached_xfa_purpose),
+        )
+        db.execute(
+            "UPDATE intake_document_sources SET landing_sha256=? "
+            "WHERE source_form_id='T4' AND language='en'",
+            (no_purpose_hash,),
+        )
+    preserved = module.harvest_index_pdfs(
+        inventory, database, tmp_path / "artifacts", offline=True, landing_evidence_only=True,
+    )
+    assert preserved["requested"] == 1
+    with sqlite3.connect(database) as db:
+        assert db.execute(
+            "SELECT landing_page_purpose_candidate,landing_page_purpose_method "
+            "FROM intake_discoveries WHERE form_id='T4' AND language='en'"
+        ).fetchone() == (cached_xfa_purpose, "pdf-xfa-template-purpose-instruction-v1")
+
 
 @pytest.mark.parametrize("identical_pdf_bytes", [True, False])
 def test_tied_pdf_candidates_are_resolved_only_when_content_hashes_match(
@@ -1593,10 +1687,7 @@ def test_tied_pdf_candidates_are_resolved_only_when_content_hashes_match(
     pdf_paths = []
     for index, text in enumerate(("T4 current", "T4 current" if identical_pdf_bytes else "T4 different")):
         path = tmp_path / f"candidate-{index}.pdf"
-        doc = pymupdf.open()
-        doc.new_page().insert_text((50, 50), text)
-        doc.save(path)
-        doc.close()
+        _write_fixture_pdf(path, text=[(50, 50, text)])
         pdf_paths.append(path)
     landing_hash = hashlib.sha256(page_file.read_bytes()).hexdigest()
     index_snapshot = tmp_path / "index.html"
@@ -1693,10 +1784,7 @@ def test_explicit_pdf_selection_resolves_a_reviewed_index_ambiguity(
     pdf_paths = []
     for label in ("January edition", "April revised edition"):
         path = tmp_path / f"{label.split()[0]}.pdf"
-        doc = pymupdf.open()
-        doc.new_page().insert_text((50, 50), f"T4 {label}")
-        doc.save(path)
-        doc.close()
+        _write_fixture_pdf(path, text=[(50, 50, f"T4 {label}")])
         pdf_paths.append(path)
     landing_hash = hashlib.sha256(page_file.read_bytes()).hexdigest()
     index_snapshot = tmp_path / "index-en.html"
@@ -1800,13 +1888,11 @@ def test_harvest_index_cli_parses_explicit_pdf_selections(tmp_path, monkeypatch,
 
 def test_parallel_batches_skip_no_pdf_and_retry_transient_failures(tmp_path, monkeypatch, capsys):
     pdf = tmp_path / "shared.pdf"
-    doc = pymupdf.open()
-    page = doc.new_page()
-    page.insert_text((48, 48), "CRA Form T4 - 2026")
-    page.insert_text((48, 100), "Taxable amount line 12345")
-    page.draw_rect(pymupdf.Rect(250, 85, 330, 109), color=(0, 0, 0), width=.5)
-    doc.save(pdf)
-    doc.close()
+    _write_fixture_pdf(
+        pdf, text=[(48, 48, "CRA Form T4 - 2026"),
+                  (48, 100, "Taxable amount line 12345")],
+        rectangles=[(250, 85, 330, 109)],
+    )
     landing_urls = {
         form_id: f"https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/{form_id.lower()}.html"
         for form_id in ("T3", "T4", "T5")
@@ -1959,13 +2045,11 @@ def test_offline_harvest_replays_stale_extractor_from_hash_pinned_artifacts(tmp_
     page_bytes = b'''<html><head><meta name="description" content="Replay a pinned return." /></head>
       <main><h1>T4 Statement</h1><a href="https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4/t4-fill-26e.pdf">2026 - Fillable PDF</a></main></html>'''
     pdf = tmp_path / "t4.pdf"
-    doc = pymupdf.open()
-    page = doc.new_page()
-    page.insert_text((48, 48), "T4 Statement of Remuneration Paid")
-    page.insert_text((48, 100), "Taxable amount")
-    page.draw_rect(pymupdf.Rect(250, 85, 330, 109), color=(0, 0, 0), width=.5)
-    doc.save(pdf)
-    doc.close()
+    _write_fixture_pdf(
+        pdf, text=[(48, 48, "T4 Statement of Remuneration Paid"),
+                  (48, 100, "Taxable amount")],
+        rectangles=[(250, 85, 330, 109)],
+    )
 
     landing_url = "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t4.html"
     pdf_url = "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4/t4-fill-26e.pdf"
@@ -2282,11 +2366,7 @@ def test_offline_harvest_replays_stale_extractor_from_hash_pinned_artifacts(tmp_
 
 def test_online_batches_prioritize_never_seen_forms_over_extractor_refreshes(tmp_path, monkeypatch):
     pdf = tmp_path / "return.pdf"
-    doc = pymupdf.open()
-    page = doc.new_page()
-    page.insert_text((48, 48), "CRA T4 information return")
-    doc.save(pdf)
-    doc.close()
+    _write_fixture_pdf(pdf, text=[(48, 48, "CRA T4 information return")])
     page_file = tmp_path / "landing.html"
     page_file.write_text('''<main><h1>Current form</h1><p>Return purpose.</p>
       <a href="https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4/shared-fill-26e.pdf">2026 - Fillable PDF</a>
@@ -2346,11 +2426,7 @@ def test_unavailable_newest_pdf_candidate_falls_back_and_persists_rejection(
       <a href="https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4/t4-fill-25e.pdf">2025 - Fillable PDF</a>
       </main>''', encoding="utf-8")
     pdf = tmp_path / "t4.pdf"
-    doc = pymupdf.open()
-    page = doc.new_page()
-    page.insert_text((48, 48), "T4 Statement of Remuneration Paid")
-    doc.save(pdf)
-    doc.close()
+    _write_fixture_pdf(pdf, text=[(48, 48, "T4 Statement of Remuneration Paid")])
     landing_url = "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t4.html"
     monkeypatch.setattr(
         module, "fetch_html",

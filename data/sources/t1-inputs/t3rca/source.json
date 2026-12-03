@@ -1,0 +1,30 @@
+{
+  "schema_version": "1",
+  "form_id": "T3-RCA",
+  "edition": "T3-RCA-2025",
+  "role": "supporting_output",
+  "languages": {
+    "en": {
+      "title": "T3-RCA Retirement Compensation Arrangement (RCA) Part XI.3 Tax Return",
+      "landing_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t3-rca.html",
+      "landing_sha256": "9a5ead4c54d67ee95c93a0d96b36b72879a07c14d897d221b461ffcb60fc74f2",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t3-rca/t3-rca-fill-25e.pdf",
+      "pdf_sha256": "68d967e5be58931a74d92cd5beead34e6a4a4a44c717e92d987770bdf6ea218b",
+      "pdf_path": "data/sources/t1-inputs/t3rca/en/t3-rca-fill-25e.pdf",
+      "landing_snapshot_path": "data/sources/t1-inputs/t3rca/en/landing.html",
+      "purpose_candidate": "Tax return for a custodian of a Retirement Compensation Arrangement (RCA) trust to calculate Part XI.3 tax.",
+      "purpose_method": "meta_description"
+    },
+    "fr": {
+      "title": "T3-RCA Convention de retraite (CR) - Déclaration de l'Impôt de la Partie XI.3",
+      "landing_url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t3-rca.html",
+      "landing_sha256": "42969bcdd7c781d28de2423a82dce2773efc6e876146a598c7ff152270b0bb02",
+      "pdf_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t3-rca/t3-rca-fill-25f.pdf",
+      "pdf_sha256": "9bda7d7ceb43b451484d8d2ae44db1e9777d34cc89dca40e546b20542e50f1ed",
+      "pdf_path": "data/sources/t1-inputs/t3rca/fr/t3-rca-fill-25f.pdf",
+      "landing_snapshot_path": "data/sources/t1-inputs/t3rca/fr/landing.html",
+      "purpose_candidate": "Déclaration de l'impôt d'un dépositaire d'une fiducie de convention de retraite pour calculer l'impôt de la Partie XI.3.",
+      "purpose_method": "meta_description"
+    }
+  }
+}

@@ -11,7 +11,7 @@
   ],
   "properties": {
     "contract_version": {
-      "const": "1"
+      "const": "3"
     },
     "operation": {
       "const": "describe-intake"
@@ -237,6 +237,7 @@
                     "meta_description",
                     "first_intro_paragraph",
                     "pdf-first-page-purpose-bullet-v1",
+                    "pdf-first-page-purpose-instruction-v1",
                     "pdf-xfa-template-purpose-instruction-v1",
                     null
                   ]
@@ -253,6 +254,7 @@
                     "intro_paragraphs",
                     "heading_only",
                     "pdf-first-page-purpose-bullet-v1",
+                    "pdf-first-page-purpose-instruction-v1",
                     "pdf-xfa-template-purpose-instruction-v1"
                   ]
                 },
@@ -331,7 +333,7 @@
               "type": "object",
               "required": ["source_role", "form_id", "language", "source_url", "source_sha256", "purpose_candidate", "extraction_method", "evidence_method", "review_status"],
               "properties": {
-                "source_role": {"enum": ["form_landing_page", "supporting_cra_source"]},
+                "source_role": {"enum": ["form_landing_page", "form_pdf", "supporting_cra_source"]},
                 "form_id": {"type": "string", "minLength": 1},
                 "language": {"enum": ["en", "fr"]},
                 "source_url": {"type": "string", "format": "uri"},
@@ -469,7 +471,7 @@
                 "language": {"enum": ["en", "fr", "und"]},
                 "text": {"type": "string"},
                 "kind_candidate": {"enum": ["eligibility_condition", "calculation_instruction", "form_instruction"]},
-                "extraction_method": {"const": "generic-pdf-directive-paragraph-v11"},
+                "extraction_method": {"const": "generic-pdf-directive-paragraph-v13"},
                 "review_status": {"const": "review_required"},
                 "logic_status": {"const": "text_only"},
                 "printed_reference_candidates": {
@@ -552,7 +554,7 @@
                   "type": "array",
                   "items": {
                     "type": "object",
-                    "required": ["relation_index", "source_reference_index", "source_mention_text", "source_identifiers", "source_field_candidate_ids", "destination_endpoint_kind", "destination_reference_index", "destination_identifiers", "destination_phrase_index", "destination_phrase_text", "destination_mention_text", "destination_field_candidate_ids", "relation_candidate", "relation_method", "review_status", "resolution_status"],
+                    "required": ["relation_index", "source_reference_index", "source_mention_text", "source_identifiers", "source_field_candidate_ids", "destination_endpoint_kind", "destination_reference_index", "destination_identifiers", "destination_phrase_index", "destination_phrase_text", "destination_mention_text", "destination_field_candidate_ids", "destination_form_id_candidates", "cross_document_target_status", "cross_document_field_match_candidates", "relation_candidate", "relation_method", "review_status", "resolution_status"],
                     "properties": {
                       "relation_index": {"type": "integer", "minimum": 0},
                       "source_reference_index": {"type": "integer", "minimum": 0},
@@ -566,6 +568,33 @@
                       "destination_phrase_text": {"type": ["string", "null"]},
                       "destination_mention_text": {"type": "string", "minLength": 1},
                       "destination_field_candidate_ids": {"type": "array", "items": {"type": "string"}},
+                      "destination_form_id_candidates": {
+                        "type": "array", "items": {"type": "string", "pattern": "^T[12]SCH[0-9]{1,3}$"}, "uniqueItems": true
+                      },
+                      "cross_document_target_status": {
+                        "enum": ["target_form_not_detected", "target_not_ingested", "target_ingested_without_matching_field", "field_candidates_found"]
+                      },
+                      "cross_document_field_match_candidates": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": ["target_form_id_candidate", "target_sha256", "target_title_candidate", "target_source_url", "field_candidate_id", "printed_identifier", "source_ref", "value_type_candidate", "description_candidate", "review_status", "target_status"],
+                          "properties": {
+                            "target_form_id_candidate": {"type": "string", "pattern": "^T[12]SCH[0-9]{1,3}$"},
+                            "target_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+                            "target_title_candidate": {"type": ["string", "null"]},
+                            "target_source_url": {"type": ["string", "null"]},
+                            "field_candidate_id": {"type": "string", "minLength": 1},
+                            "printed_identifier": {"type": "string", "pattern": "^[0-9]{1,6}$"},
+                            "source_ref": {"type": "string", "minLength": 1},
+                            "value_type_candidate": {"type": "string", "minLength": 1},
+                            "description_candidate": {"type": ["string", "null"]},
+                            "review_status": {"const": "review_required"},
+                            "target_status": {"const": "unresolved"}
+                          },
+                          "additionalProperties": false
+                        }
+                      },
                       "relation_candidate": {"const": "source_to_destination"},
                       "relation_method": {"enum": ["same_rule_directional_mention_cues_v1", "same_rule_directional_printed_reference_cues_v1"]},
                       "review_status": {"const": "review_required"},
@@ -666,6 +695,9 @@
                 "value_type_method",
                 "candidate_role",
                 "candidate_role_method",
+                "bbox_role_candidate",
+                "bbox_role_method",
+                "bbox_role_review_status",
                 "pdf_binding_status",
                 "printed_option_identifier_candidate",
                 "review_status",
@@ -690,6 +722,10 @@
                 "source_ref": {
                   "type": "string",
                   "minLength": 1
+                },
+                "rendered_geometry_candidates": {
+                  "type": "array",
+                  "items": {"$ref": "#/$defs/renderedGeometryCandidate"}
                 },
                 "dataset_path_candidate": {
                   "type": [
@@ -721,6 +757,7 @@
                     "date",
                     "boolean",
                     "enum",
+                    "year",
                     "unknown"
                   ]
                 },
@@ -745,6 +782,9 @@
                   ]
                 },
                 "candidate_role_method": {"type": "string", "minLength": 1},
+                "bbox_role_candidate": {"enum": ["page_counter", null]},
+                "bbox_role_method": {"enum": ["xfa_page_counter_path_candidate_v1", null]},
+                "bbox_role_review_status": {"enum": ["review_required", null]},
                 "printed_identifier": {
                   "type": [
                     "string",
@@ -868,6 +908,25 @@
       "items": {
         "type": "number"
       }
+    },
+    "renderedGeometryCandidate": {
+      "type": "object",
+      "required": ["renderer", "renderer_version", "page_index", "bbox", "page_size_points", "coordinate_space", "review_status"],
+      "properties": {
+        "renderer": {"type": "string"},
+        "renderer_version": {"type": "string"},
+        "page_index": {"type": "integer", "minimum": 0},
+        "bbox": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+        "page_size_points": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "exclusiveMinimum": 0}},
+        "coordinate_space": {"const": "xfa_page_top_left_pdf_points"},
+        "css_pixels_per_pdf_point": {"type": "number", "exclusiveMinimum": 0},
+        "pdfjs_field_id": {"type": ["string", "null"]},
+        "source_label": {"type": "string"},
+        "input_pdf_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "extraction_method": {"type": "string"},
+        "review_status": {"const": "review_required"}
+      },
+      "additionalProperties": false
     }
   }
 }
