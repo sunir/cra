@@ -1,0 +1,17 @@
+{
+  "experiment": "[NEW] Verify licensing contents of the standard CRA Python distributions",
+  "hypothesis": "The built CRA source distribution and wheel carry the Apache license while declaring PDF backends as separate dependencies with their upstream license files.",
+  "result": {
+    "command": "uv build --no-sources --out-dir /tmp/cra-license-build",
+    "artifacts": ["cra_form_pipeline-0.1.0.tar.gz", "cra_form_pipeline-0.1.0-py3-none-any.whl"],
+    "wheel_file_count": 90,
+    "wheel_license_expression": "Apache-2.0",
+    "wheel_license_file": "cra_form_pipeline-0.1.0.dist-info/licenses/LICENSE",
+    "pdf_backend_dependencies_vendored_in_project_wheel": false,
+    "pdf_backend_dependencies_declared_as_requires_dist": ["pdfplumber<1,>=0.11.10", "pypdfium2<6,>=5.13"],
+    "pypdfium2_dependency_wheel_license_notice_files_in_installed_locked_version": 37,
+    "reportlab_dependency_wheel_keeps_its_upstream_license_files": true
+  },
+  "assessment": "The standard project wheel carries the Apache-2.0 license and does not bundle third-party PDF backend files. Dependencies are installed separately from their own wheels, which retain their upstream license metadata and notices. This verifies source distribution and ordinary Python wheel delivery; a custom application bundle that flattens dependencies still needs its own notice-retention check.",
+  "date": "2026-12-03"
+}

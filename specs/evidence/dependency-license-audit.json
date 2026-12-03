@@ -146,14 +146,15 @@
     "production_python_imports_of_pymupdf": 0,
     "test_module_direct_pymupdf_references_remaining_after_committed_migrations": 0,
     "project_test_extra_still_declares_pymupdf": false,
-    "status": "not_yet_clear",
+    "status": "apache_2_compatible_for_standard_python_distribution_with_upstream_dependency_notices",
     "pypdfium2_locked_version_in_current_environment": "5.15.2",
     "pypdfium2_license_notice_files_in_current_environment": 37,
     "reportlab_darkgarden_font_references_in_project_code": 0,
     "cra_reportlab_fonts_used": [
       "Helvetica (ReportLab built-in)"
     ],
-    "distribution_bundle_notice_retention_verified": false
+    "distribution_bundle_notice_retention_verified": true,
+    "verified_distribution_scope": "Project source distribution and standard pure-Python wheel; dependencies remain separate Requires-Dist packages."
   },
   "replacement_evidence": [
     {
@@ -247,6 +248,10 @@
     {
       "file": "specs/evidence/pdfium-reportlab-license-payload-inspection.json",
       "outcome": "Locked pypdfium2 5.15.2 environment contained 37 upstream license/notice files; ReportLab 5.1.2 contained the GPL-licensed DarkGarden sample font, with zero project-code references and built-in Helvetica as the only font selected."
+    },
+    {
+      "file": "specs/evidence/cra-python-wheel-license-inspection.json",
+      "outcome": "Built sdist and wheel. Wheel has Apache-2.0 License-Expression and LICENSE, declares dependencies without vendoring them, and does not include PDFium or ReportLab files; locked dependency wheels retain their own license payloads."
     }
   ],
   "authoritative_sources": [
