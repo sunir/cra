@@ -1,0 +1,15 @@
+{
+  "experiment": "[P6] Probe PyPDF layout-mode text extraction for operator-bearing Nunavut page 106 rules",
+  "hypothesis": "PyPDF's layout-mode page text reorders the Nunavut page 106 formula instructions sufficiently to preserve the two remaining exact rule phrases.",
+  "result": {
+    "page": 106,
+    "languages": ["en", "fr"],
+    "rules_per_language": 10,
+    "plain_mode_missing": {"en": 2, "fr": 2},
+    "layout_mode_missing": {"en": 2, "fr": 2},
+    "missing_phrases": ["B Amount from line 12010 of your return – × 2.61% =", "C Amount A minus amount B = × 5.51% ="],
+    "conclusion": "Layout mode does not improve exact phrase parity for the two formula instructions in either language."
+  },
+  "assessment": "Kept the existing exact phrase checks on their current reader; did not loosen the assertions.",
+  "date": "2026-12-03"
+}
