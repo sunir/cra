@@ -1,0 +1,16 @@
+{
+  "experiment": "[P6] Migrate Alberta page 75 and carryforward page geometry checks to PageGeometry",
+  "hypothesis": "PDFium-backed PageGeometry preserves bilingual source rule text, visible bbox text, and page bounds for Alberta's adjustments worksheet and its prior-page carryforwards.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'ab428mj_page75_adjustments_roundtrip_bilingually'",
+    "passed": 2,
+    "failed": 0,
+    "deselected": 327,
+    "languages": ["en", "fr"],
+    "pages_checked": [73, 74],
+    "PyMuPDF_document_opens_removed": 1,
+    "assertions_preserved": ["source and carryforward text", "visible text within field bboxes", "page bounds", "operator exclusion", "bilingual fill/readback"]
+  },
+  "assessment": "Both bilingual end-to-end cases passed using intrinsic PageGeometry text, bbox extraction, and page dimensions. No assertions were weakened.",
+  "date": "2026-12-03"
+}

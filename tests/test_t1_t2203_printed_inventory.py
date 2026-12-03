@@ -4912,18 +4912,20 @@ def test_t2203_ab428mj_page75_adjustments_roundtrip_bilingually(
     rules = extract_t2203_ab428mj_page75_rules(
         manifest["edition"], language, [*prior, *fields],
     )
-    with pymupdf.open(stream=data, filetype="pdf") as document:
-        prior_page, page = document[73], document[74]
-        prior_text = " ".join(prior_page.get_text("text").split())
-        source = " ".join(page.get_text("text").split())
-        prior_visible = [" ".join(prior_page.get_textbox(pymupdf.Rect(*field["bbox"])).split())
-                         for field in prior]
-        visible = [" ".join(page.get_textbox(pymupdf.Rect(*field["bbox"])).split())
-                   for field in fields]
-        for field in [*prior, *fields]:
-            target_page = document[field["page_index"]]
-            assert 0 <= field["bbox"][0] < field["bbox"][2] <= target_page.rect.width
-            assert 0 <= field["bbox"][1] < field["bbox"][3] <= target_page.rect.height
+    prior_page, page = read_pdf_geometry(
+        data, PdfiumBackend(), page_indices=(73, 74),
+    )
+    page_by_index = {73: prior_page, 74: page}
+    prior_text = " ".join(prior_page.text.split())
+    source = " ".join(page.text.split())
+    prior_visible = [" ".join(prior_page.text_in_rect(Rect(*field["bbox"])).split())
+                     for field in prior]
+    visible = [" ".join(page.text_in_rect(Rect(*field["bbox"])).split())
+               for field in fields]
+    for field in [*prior, *fields]:
+        target_page = page_by_index[field["page_index"]]
+        assert 0 <= field["bbox"][0] < field["bbox"][2] <= target_page.width
+        assert 0 <= field["bbox"][1] < field["bbox"][3] <= target_page.height
     assert len(prior) == 3 and len(fields) == 16 and len(rules) == 17
     assert {(field["printed_identifier"], field["occurrence"], field["value_type"])
             for field in fields} == {
