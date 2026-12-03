@@ -1,0 +1,16 @@
+{
+  "experiment": "[P6] Probe PDFium PageGeometry for Saskatchewan S12MJ page 70 receipt-grid rule source text",
+  "hypothesis": "The existing PDFium PageGeometry text can replace the PyMuPDF page-text check without losing bilingual exact rule phrase coverage.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'sks12mj_page70_receipt_grid_and_credit_roundtrip'",
+    "cases": 2,
+    "passed": 1,
+    "failed": 1,
+    "english_rule_phrases_missing": 0,
+    "french_rule_phrases_missing": 1,
+    "missing_french_phrase": "Montant total payé selon tous les factures et contrats inclus dans le tableau ci-dessus (maximum 5 000 $)",
+    "field_bbox_and_operator_checks_passed_before_failure": true
+  },
+  "assessment": "Kept the exact bilingual source phrase assertion on PyMuPDF because PDFium text order lost one French rule phrase. No assertion was weakened; the existing geometry-based field visibility checks remain unchanged.",
+  "date": "2026-12-03"
+}
