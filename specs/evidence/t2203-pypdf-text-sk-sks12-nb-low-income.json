@@ -1,0 +1,20 @@
+{
+  "experiment": "[P6] Use PDFium geometry with PyPDF source text for SK S12MJ page 70 and NB428MJ page 39",
+  "hypothesis": "PyPDF text extraction preserves exact bilingual source phrases for the Saskatchewan receipt worksheet and New Brunswick low-income worksheet while PDFium supplies positioned text and field geometry.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'sks12mj_page70_receipt_grid_and_credit_roundtrip or nb428_low_income_page39_geometry_and_rules'",
+    "cases": 4,
+    "passed": 4,
+    "failed": 0,
+    "deselected": 325,
+    "languages": ["en", "fr"],
+    "migrated_families": ["SK(S12)MJ page 70 receipt-grid exact rules and field operator exclusions", "NB428MJ page 39 low-income exact rules and field operator exclusions"],
+    "exact_phrase_parity": "All 9 SK(S12)MJ rule phrases in French and all 13 NB428MJ low-income rule phrases in English and French passed.",
+    "geometry_source": "PDFium glyph and word bounds; the text_source=pypdf option changes only PageGeometry.text.",
+    "direct_PyMuPDF_document_opens_removed": 2,
+    "assertions_weakened": false,
+    "known_limit": "The same pypdf text source misses one exact NB428MJ page 40 tax-payable rule phrase in each language; those checks remain on PyMuPDF."
+  },
+  "assessment": "The composite backend preserves exact text and geometry checks for both migrated form pages. Tax-payable page 40 was excluded because its exact phrase inventory did not pass.",
+  "date": "2026-12-03"
+}

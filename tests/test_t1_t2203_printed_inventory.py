@@ -4488,8 +4488,10 @@ def test_t2203_sks12mj_page70_receipt_grid_and_credit_roundtrip(
         manifest["edition"], language, fields, central,
     )
     page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(69,))[0]
-    with pymupdf.open(stream=data, filetype="pdf") as document:
-        source = " ".join(document[69].get_text("text").split())
+    page = read_pdf_geometry(
+        data, PdfiumBackend(text_source="pypdf"), page_indices=(69,),
+    )[0]
+    source = " ".join(page.text.split())
     visible = [" ".join(page.text_in_rect(Rect(*field["bbox"])).split())
                for field in fields]
     receipt_fields = [field for field in fields if field["section_id"] == "SK(S12)MJ-receipts"]
@@ -6287,10 +6289,10 @@ def test_t2203_nb428_low_income_page39_geometry_and_rules(language, suffix):
     family = extract_t2203_nb428_family_income_candidates(data, manifest["edition"], language)
     fields = extract_t2203_nb428_low_income_candidates(data, manifest["edition"], language)
     rules = extract_t2203_nb428_low_income_rules(manifest["edition"], language, fields, family)
-    with pymupdf.open(pdf) as document:
-        page = document[38]
-        source = " ".join(page.get_text("text").split())
-        operators = [w for w in page.get_text("words") if w[4] in {"+", "−", "-", "=", "×"}]
+    page = read_pdf_geometry(data, PdfiumBackend(text_source="pypdf"), page_indices=(38,))[0]
+    source = " ".join(page.text.split())
+    operators = [word for word in page.of_kind("word")
+                 if word.text in {"+", "−", "-", "=", "×"}]
     assert len(fields) == len(rules) == 13
     assert [f["printed_identifier"] for f in fields] == [
         "31", "32", "33", "40", "41", "42", "43", "44", "45", "47", "49", "50", "51",
@@ -6310,8 +6312,9 @@ def test_t2203_nb428_low_income_page39_geometry_and_rules(language, suffix):
     for field in fields:
         if field["evidence"]["operator_excluded"]:
             x0, y0, x1, y1 = field["bbox"]
-            assert all(not (x0 < (w[0]+w[2])/2 < x1 and y0 < (w[1]+w[3])/2 < y1)
-                       for w in operators)
+            assert all(not (x0 < (word.bbox.left + word.bbox.right) / 2 < x1
+                            and y0 < (word.bbox.top + word.bbox.bottom) / 2 < y1)
+                       for word in operators)
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
