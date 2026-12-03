@@ -1,0 +1,16 @@
+{
+  "experiment": "[P6] Migrate Alberta caregiver, medical, and supplemental worksheet page checks to PageGeometry",
+  "hypothesis": "PDFium-backed PageGeometry preserves page bounds and source-rule phrase checks for Alberta's caregiver/disability, medical, and supplemental credit pages.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'ab428mj_page79_caregiver_disability_medical_roundtrip or ab428mj_page80_other_dependant_medical_roundtrip or ab428mj_page81_supplemental_credit_roundtrip'",
+    "passed": 6,
+    "failed": 0,
+    "deselected": 323,
+    "languages": ["en", "fr"],
+    "test_families": ["AB428MJ caregiver/disability/medical page 79", "AB428MJ dependant medical page 80", "AB428MJ supplemental credit page 81"],
+    "PyMuPDF_document_opens_removed": 3,
+    "assertions_preserved": ["intrinsic page bounds", "decimal divider placement", "exact source rule phrases", "transfer mappings", "bilingual fill/readback"]
+  },
+  "assessment": "All six bilingual end-to-end cases passed after replacing page metadata/text extraction with PageGeometry. No assertions were weakened.",
+  "date": "2026-12-03"
+}

@@ -5289,13 +5289,12 @@ def test_t2203_ab428mj_page79_caregiver_disability_medical_roundtrip(
     related += extract_t2203_central_58400_candidates(data, manifest["edition"], language)
     related += extract_t2203_western_special_rows(data, manifest["edition"], language)
     rules = extract_t2203_ab428mj_page79_rules(manifest["edition"], language, fields, [*fields, *related])
-    with pymupdf.open(stream=data, filetype="pdf") as document:
-        page=document[78]
-        text=" ".join(page.get_text("text").split())
-        assert all(0 <= f["bbox"][0] < f["bbox"][2] <= page.rect.width
-                   and 0 <= f["bbox"][1] < f["bbox"][3] <= page.rect.height for f in fields)
-        assert all(f["bbox"][0] < f["decimal_divider_x"] < f["bbox"][2]
-                   and f["label_bbox"] for f in fields)
+    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(78,))[0]
+    text = " ".join(page.text.split())
+    assert all(0 <= f["bbox"][0] < f["bbox"][2] <= page.width
+               and 0 <= f["bbox"][1] < f["bbox"][3] <= page.height for f in fields)
+    assert all(f["bbox"][0] < f["decimal_divider_x"] < f["bbox"][2]
+               and f["label_bbox"] for f in fields)
     assert len(fields)==29 and len(rules)==36
     assert {(f["section_id"],f["printed_identifier"],f["occurrence"]) for f in fields} == (
         {("58400",step,occ) for step in ("2","3","4","5") for occ in range(3)}
@@ -5357,12 +5356,11 @@ def test_t2203_ab428mj_page80_other_dependant_medical_roundtrip(tmp_path, langua
         {(step,occ) for step in ("1","2","3") for occ in range(3)} | {("4",0)})
     assert ("Frais médicaux" in fields[0]["description"] if language=="fr"
             else "medical expenses" in fields[0]["description"])
-    with pymupdf.open(stream=data,filetype="pdf") as document:
-        page=document[79]
-        assert all(0<=f["bbox"][0]<f["bbox"][2]<=page.rect.width
-                   and 0<=f["bbox"][1]<f["bbox"][3]<=page.rect.height for f in fields)
-        assert all(f["bbox"][0]<f["decimal_divider_x"]<f["bbox"][2] for f in fields)
-        text=" ".join(page.get_text("text").split())
+    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(79,))[0]
+    assert all(0 <= f["bbox"][0] < f["bbox"][2] <= page.width
+               and 0 <= f["bbox"][1] < f["bbox"][3] <= page.height for f in fields)
+    assert all(f["bbox"][0] < f["decimal_divider_x"] < f["bbox"][2] for f in fields)
+    text = " ".join(page.text.split())
     assert all(r["logic_status"]=="written_only" and r["source_page_index"]==79
                and r["rule_text"] in text for r in rules)
     database=tmp_path/f"t2203-ab428mj-page80-{language}.sqlite"
@@ -5401,11 +5399,10 @@ def test_t2203_ab428mj_page81_supplemental_credit_roundtrip(tmp_path, language, 
         | {(str(line),0,"percentage") for line in (20,26,27)} | {("27",1,"percentage")})
     assert all(f["page_index"]==80 and f["bbox"][0]<f["bbox"][2]
                and f["bbox"][1]<f["bbox"][3] for f in fields)
-    with pymupdf.open(stream=data,filetype="pdf") as document:
-        page=document[80]
-        assert all(f["bbox"][0]>=0 and f["bbox"][2]<=page.rect.width
-                   and f["bbox"][1]>=0 and f["bbox"][3]<=page.rect.height for f in fields)
-        text=" ".join(page.get_text("text").split())
+    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(80,))[0]
+    assert all(f["bbox"][0] >= 0 and f["bbox"][2] <= page.width
+               and f["bbox"][1] >= 0 and f["bbox"][3] <= page.height for f in fields)
+    text = " ".join(page.text.split())
     assert all(r["logic_status"]=="written_only" and r["source_page_index"]==80
                and r["rule_text"] in text for r in rules)
     database=tmp_path/f"t2203-ab428mj-page81-{language}.sqlite"
