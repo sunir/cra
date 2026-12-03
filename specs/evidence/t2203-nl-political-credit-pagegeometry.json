@@ -1,0 +1,16 @@
+{
+  "experiment": "[P6] Migrate NL428MJ political-credit worksheet source reads to PageGeometry",
+  "hypothesis": "PDFium-backed PageGeometry preserves exact localized rule text for the NL political-credit worksheet while removing a direct PyMuPDF read.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'political_credit_worksheet_bilingual_branches_and_transfer'",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "languages": ["en", "fr"],
+    "localized_source_phrase_checks_preserved": true,
+    "direct_PyMuPDF_document_opens_removed": 1,
+    "assertions_weakened": false
+  },
+  "assessment": "Both language variants passed exact localized rule text assertions using the intrinsic geometry adapter.",
+  "date": "2026-12-03"
+}

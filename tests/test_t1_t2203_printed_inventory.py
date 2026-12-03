@@ -1570,8 +1570,8 @@ def test_t2203_political_credit_worksheet_bilingual_branches_and_transfer(langua
         pdf.read_bytes(), manifest["edition"], language,
     )
     rules = extract_t2203_nl428_political_rules(manifest["edition"], language, fields)
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[20].get_text("text").split())
+    page = read_pdf_geometry(pdf.read_bytes(), PdfiumBackend(), page_indices=(20,))[0]
+    source = " ".join(page.text.split())
     assert len(fields) == 12
     assert {field["printed_identifier"] for field in fields} == {"1", "3", "5", "7"}
     assert {field["occurrence"] for field in fields} == {0, 1, 2}
