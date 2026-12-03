@@ -1,0 +1,21 @@
+{
+  "experiment": "[P6] Add a PyPDF text source to the PDFium PageGeometry backend",
+  "hypothesis": "PyPDF's page text extraction can restore exact source phrase parity on pages where PDFium text order fails, while PDFium continues to supply unchanged glyph and vector geometry.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_pdf_geometry.py tests/test_t1_t2203_printed_inventory.py -q -k 'pdfium_geometry_can_use_pypdf_page_text_without_changing_geometry or nb428_tax_table_bilingual_brackets_and_written_rules or sk428mj_tax_payable_and_dependent_children_page67_roundtrip'",
+    "cases": 5,
+    "passed": 5,
+    "failed": 0,
+    "deselected": 339,
+    "languages": ["en", "fr"],
+    "exact_source_phrase_cases": [
+      {"form_page": "NB428MJ page 38", "phrases": 18, "passed_languages": ["en", "fr"]},
+      {"form_page": "SK428MJ page 67", "phrases": 15, "passed_languages": ["en", "fr"]}
+    ],
+    "geometry_parity": "PDFium and PDFium+PyPDF modes returned identical page dimensions, rotation, coordinate space, and positioned object kinds, bounds, and text for the fixture.",
+    "direct_PyMuPDF_document_opens_removed": 2,
+    "assertions_weakened": false
+  },
+  "assessment": "The composite backend restores exact phrases for both migrated page families while keeping PDFium's intrinsic geometry unchanged. This is not universal: the recorded Nunavut page 106 probe still misses two operator-bearing phrases per language with PyPDF. The backend makes text-engine selection explicit without changing form extractor APIs.",
+  "date": "2026-12-03"
+}

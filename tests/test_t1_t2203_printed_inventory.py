@@ -4276,8 +4276,8 @@ def test_t2203_sk428mj_tax_payable_and_dependent_children_page67_roundtrip(tmp_p
     child_rules = extract_t2203_sk428mj_dependent_children_rules(
         manifest["edition"], language, children,
     )
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[66].get_text("text").split())
+    page = read_pdf_geometry(data, PdfiumBackend(text_source="pypdf"), page_indices=(66,))[0]
+    source = " ".join(page.text.split())
     assert len(amounts) == 14 and len(amount_rules) == 15
     assert len(children) == 12 and len(child_rules) == 1
     assert {field["printed_identifier"] for field in amounts} == {
@@ -6196,8 +6196,10 @@ def test_t2203_nb428_tax_table_bilingual_brackets_and_written_rules(language, su
         pdf.read_bytes(), manifest["edition"], language,
     )
     rules = extract_t2203_nb428_tax_table_rules(manifest["edition"], language, fields)
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[37].get_text("text").split())
+    page = read_pdf_geometry(
+        pdf.read_bytes(), PdfiumBackend(text_source="pypdf"), page_indices=(37,),
+    )[0]
+    source = " ".join(page.text.split())
     assert len(fields) == 18 and len(rules) == 18
     assert sum(field["printed_identifier"] == "1" for field in fields) == 1
     assert sum(field["printed_identifier"] == "13" for field in fields) == 1

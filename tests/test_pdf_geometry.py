@@ -127,6 +127,26 @@ def test_pdfium_adapter_maps_same_page_contract():
     assert page.of_kind("glyph")[0].bbox.top < 50
 
 
+def test_pdfium_geometry_can_use_pypdf_page_text_without_changing_geometry():
+    pdf = _pdf()
+    pdfium_page, composite_page = (
+        read_pdf_geometry(pdf, PdfiumBackend())[0],
+        read_pdf_geometry(pdf, PdfiumBackend(text_source="pypdf"))[0],
+    )
+
+    assert PdfiumBackend(text_source="pypdf").name == "pypdfium2+pypdf-text"
+    assert "CRA field" in composite_page.text
+    assert composite_page.text.strip() == pdfium_page.text.strip()
+    assert (composite_page.page_index, composite_page.width, composite_page.height,
+            composite_page.rotation, composite_page.coordinate_space) == (
+                pdfium_page.page_index, pdfium_page.width, pdfium_page.height,
+                pdfium_page.rotation, pdfium_page.coordinate_space,
+            )
+    assert [(item.kind, item.bbox, item.text) for item in composite_page.objects] == [
+        (item.kind, item.bbox, item.text) for item in pdfium_page.objects
+    ]
+
+
 def test_text_in_rect_uses_backend_neutral_positioned_words():
     pdf = _pdf()
     rect = Rect(25, 30, 110, 60)

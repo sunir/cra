@@ -13,7 +13,7 @@ from contextvars import ContextVar
 from dataclasses import dataclass
 from io import BytesIO
 import re
-from typing import Any, Iterable, Iterator, Protocol
+from typing import Any, Iterable, Iterator, Literal, Protocol
 
 
 @dataclass(frozen=True, slots=True)
@@ -371,16 +371,28 @@ class PdfiumBackend:
 
     PDFium exposes page text boxes in bottom-left coordinates and graphic
     objects as generic paths. Path internals are not decoded into line/curve
-    segments here; use PDFPlumber when that distinction is needed.
+    segments here; use PDFPlumber when that distinction is needed. ``text_source``
+    selects which permissively licensed engine supplies the page-level text
+    stream; positioned glyphs and vectors always come from PDFium.
     """
 
-    name = "pypdfium2"
+    def __init__(self, *, text_source: Literal["pdfium", "pypdf"] = "pdfium") -> None:
+        if text_source not in {"pdfium", "pypdf"}:
+            raise ValueError("text_source must be 'pdfium' or 'pypdf'")
+        self.text_source = text_source
+
+    @property
+    def name(self) -> str:
+        return "pypdfium2" if self.text_source == "pdfium" else "pypdfium2+pypdf-text"
 
     @property
     def version(self) -> str:
         from importlib.metadata import version
 
-        return version("pypdfium2")
+        pdfium_version = version("pypdfium2")
+        if self.text_source == "pdfium":
+            return pdfium_version
+        return f"pypdfium2={pdfium_version}; pypdf={version('pypdf')}"
 
     def read(self, pdf_bytes: bytes, page_indices: Iterable[int] | None = None) -> tuple[PageGeometry, ...]:
         import pypdfium2 as pdfium
@@ -419,7 +431,11 @@ class PdfiumBackend:
                     page_text = ""
                     text_page = page.get_textpage()
                     try:
-                        page_text = text_page.get_text_range()
+                        page_text = (
+                            pdf_pages[page_index].extract_text() or ""
+                            if self.text_source == "pypdf"
+                            else text_page.get_text_range()
+                        )
                         for source_order in range(text_page.count_chars()):
                             x0, y0, x1, y1 = map(float, text_page.get_charbox(source_order))
                             text = text_page.get_text_range(source_order, 1)
