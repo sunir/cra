@@ -3655,8 +3655,10 @@ def test_t2203_yt428mj_page90_continuation_roundtrip(tmp_path, language, suffix)
     rules = extract_t2203_yt428mj_page90_rules(
         manifest["edition"], language, fields, [*fields, part5_target],
     )
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[89].get_text("text").split())
+    page = read_pdf_geometry(
+        pdf.read_bytes(), PdfiumBackend(text_source="pypdf"), page_indices=(89,),
+    )[0]
+    source = " ".join(page.text.split())
     assert len(fields) == 18 and len(rules) == 18
     assert {field["printed_identifier"] for field in fields} == {
         "31", "32", "33", "34", "35", "36", "37", "38", "39",

@@ -1,0 +1,18 @@
+{
+  "experiment": "[P6] Migrate Yukon T2203 page 90 continuation rule text to PDFium geometry plus PyPDF text",
+  "hypothesis": "PyPDF preserves all exact English and French continuation rules on Yukon page 90 while PDFium continues to supply intrinsic geometry for fill/readback.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'yt428mj_page90_continuation_roundtrip'",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "languages": ["en", "fr"],
+    "exact_rule_phrase_checks_preserved": true,
+    "transfer_mapping_checks_preserved": true,
+    "fill_readback_passed": true,
+    "direct_PyMuPDF_document_opens_removed": 1,
+    "assertions_weakened": false
+  },
+  "assessment": "Both bilingual continuation roundtrips passed with the composite backend; PDFium geometry and PyPDF text extraction remained behind the intrinsic PageGeometry model.",
+  "date": "2026-12-03"
+}
