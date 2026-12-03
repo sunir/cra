@@ -1,0 +1,20 @@
+{
+  "experiment": "[P6] Test PDF.js raster rendering for scanned T1CSB candidate parity",
+  "hypothesis": "PDF.js rendering may preserve static-cell candidates on archived bilingual scans more closely than PDFium after removing PyMuPDF.",
+  "method": {
+    "renderer": "pdfjs-dist",
+    "version": "5.4.624",
+    "raster_scale": 2.0,
+    "fixtures": ["t1csb-93e.pdf", "t1csb-93f.pdf"],
+    "candidate_detection": "Existing static discovery pipeline under use_pdf_raster_backend(PdfJsRasterBackend())"
+  },
+  "result": {
+    "recorded_reference_counts": {"en": 118, "fr": 103},
+    "pdfium_counts": {"en": 108, "fr": 105},
+    "pdfjs_counts": {"en": 116, "fr": 106},
+    "absolute_count_delta": {"pdfium_total": 12, "pdfjs_total": 5},
+    "exact_bilingual_count_parity": false
+  },
+  "assessment": "PDF.js is closer to the recorded counts than PDFium on these two scans, but count parity is not exact and counts alone do not establish box-level accuracy. Do not select PDF.js as a parity-complete replacement based on this probe.",
+  "date": "2026-12-03"
+}
