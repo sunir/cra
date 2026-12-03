@@ -1,0 +1,18 @@
+{
+  "experiment": "[P6] Migrate PE428MJ page 23 family-income and adjustment text checks to PyPDF",
+  "hypothesis": "PDFium geometry plus PyPDF text preserves the exact bilingual localized source phrases on PE428MJ page 23 while leaving field geometry checks unchanged.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'pe428_family_income_two_column_geometry_and_rules or pe428_adjustment_lines_21_to_29_bilingual'",
+    "cases": 4,
+    "passed": 4,
+    "failed": 0,
+    "languages": ["en", "fr"],
+    "families": ["PE428MJ family income", "PE428MJ adjustment lines 21-29"],
+    "exact_source_phrase_checks_preserved": true,
+    "field_geometry_checks_preserved": true,
+    "direct_PyMuPDF_document_opens_removed": 2,
+    "assertions_weakened": false
+  },
+  "assessment": "All bilingual exact localized source phrases passed using PyPDF text; existing candidate bounding-box assertions were unchanged.",
+  "date": "2026-12-03"
+}

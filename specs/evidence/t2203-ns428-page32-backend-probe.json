@@ -1,0 +1,16 @@
+{
+  "experiment": "[P6] Probe PDFium geometry plus PyPDF text for NS428MJ page 32 source rules and operator positions",
+  "hypothesis": "The composite backend preserves the exact bilingual NS428MJ page 32 phrases and exposes the printed arithmetic operators needed for field exclusion checks.",
+  "result": {
+    "page_index": 31,
+    "languages": ["en", "fr"],
+    "rules_per_language": 19,
+    "exact_rule_phrases_missing": {"en": 16, "fr": 16},
+    "positioned_operator_words": 14,
+    "operator_tokens_exposed": ["×", "="],
+    "operator_tokens_expected_by_existing_check": ["−", "-", "×", "="],
+    "conclusion": "PyPDF text order and PDFium word objects do not preserve enough source phrase and operator evidence for a migration."
+  },
+  "assessment": "Kept the existing PyMuPDF text and word checks for this page. No assertions were weakened.",
+  "date": "2026-12-03"
+}

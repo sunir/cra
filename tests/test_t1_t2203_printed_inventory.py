@@ -6798,8 +6798,10 @@ def test_t2203_pe428_family_income_two_column_geometry_and_rules(language, suffi
     assert candidates[-1]["bbox"][1] == pytest.approx(477.5 if language == "fr" else 444.5)
     assert all(rule["logic_status"] == "written_only" and rule["source_page_index"] == 22
                for rule in rules)
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[22].get_text("text").split())
+    page = read_pdf_geometry(
+        pdf.read_bytes(), PdfiumBackend(text_source="pypdf"), page_indices=(22,),
+    )[0]
+    source = " ".join(page.text.split())
     assert all(" ".join(rule["evidence"]["localized_source_text"].split()) in source
                for rule in rules)
     assert {field_id for rule in rules for field_id in rule["output_field_ids"]} == {
@@ -6821,8 +6823,10 @@ def test_t2203_pe428_adjustment_lines_21_to_29_bilingual(language, suffix):
     rules = extract_t2203_pe428_adjustments_rules(
         manifest["edition"], language, candidates, source_candidates,
     )
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[22].get_text("text").split())
+    page = read_pdf_geometry(
+        pdf.read_bytes(), PdfiumBackend(text_source="pypdf"), page_indices=(22,),
+    )[0]
+    source = " ".join(page.text.split())
     assert len(candidates) == 9 and len(rules) == 10
     assert [(field["printed_identifier"], field["occurrence"]) for field in candidates[:2]] == [
         ("21", 0), ("21", 1),

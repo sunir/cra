@@ -39,7 +39,7 @@
   },
   "repository_findings": {
     "production_python_imports_of_pymupdf": 0,
-    "test_module_direct_pymupdf_references_remaining_after_committed_migrations": 20,
+    "test_module_direct_pymupdf_references_remaining_after_committed_migrations": 18,
     "project_test_extra_still_declares_pymupdf": true,
     "status": "not_yet_clear"
   },
@@ -58,6 +58,8 @@
     {"file": "specs/evidence/t2203-pypdf-text-nb428-page40.json", "outcome": "2/2 bilingual cases passed with literal-token-preserving whitespace tolerance"},
     {"file": "specs/evidence/t2203-pypdf-text-nu428-page106.json", "outcome": "2/2 bilingual cases passed; all ten rule phrases and page 99 residency check preserved"},
     {"file": "specs/evidence/t2203-pypdf-text-nt428-page99.json", "outcome": "2/2 bilingual page 99 roundtrips passed with operator and field-bound checks preserved"},
+    {"file": "specs/evidence/t2203-pypdf-text-pe428-page23.json", "outcome": "4/4 bilingual PE family-income and adjustment cases passed"},
+    {"file": "specs/evidence/t2203-ns428-page32-backend-probe.json", "outcome": "PDFium+PyPDF missed 16/19 phrases per language and exposed only 2 of 4 required operator tokens"},
     {"file": "specs/evidence/t2203-pypdf-text-nl428-pages14-18.json", "outcome": "2/2 bilingual cases passed across five pages; percentage glyph geometry check preserved"},
     {"file": "specs/evidence/t2203-nu428-page106-text-backend-comparison.json", "outcome": "PDFium and pdfplumber each miss two operator-bearing phrases per language; PyPDF plain/layout modes also miss them"},
     {"file": "specs/evidence/t2203-nb428-operator-text-backend-probe.json", "outcome": "PDFium failed exact phrase checks in 3/4 NB low-income and tax-payable cases"},
