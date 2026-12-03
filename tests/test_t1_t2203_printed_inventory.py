@@ -4730,15 +4730,18 @@ def test_t2203_sk428mj_page73_medical_dividend_political_roundtrip_bilingually(
     rules = extract_t2203_sk428mj_page73_rules(
         manifest["edition"], language, fields, related,
     )
-    with pymupdf.open(stream=data, filetype="pdf") as document:
-        source66 = " ".join(document[65].get_text("text").split())
-        source73 = " ".join(document[72].get_text("text").split())
-        source73_words = [word[4] for word in document[72].get_text("words")]
-        visible = [" ".join(document[field["page_index"]].get_textbox(
-            pymupdf.Rect(*field["bbox"])).split()) for field in [*destination, *fields]]
-        assert all(0 <= field["bbox"][0] < field["bbox"][2] <= document[field["page_index"]].rect.width
-                   and 0 <= field["bbox"][1] < field["bbox"][3] <= document[field["page_index"]].rect.height
-                   for field in [*destination, *fields])
+    source66_page, source73_page = read_pdf_geometry(
+        data, PdfiumBackend(), page_indices=(65, 72),
+    )
+    source66 = " ".join(source66_page.text.split())
+    source73 = " ".join(source73_page.text.split())
+    source73_words = [word.text for word in source73_page.of_kind("word")]
+    page_by_index = {65: source66_page, 72: source73_page}
+    visible = [" ".join(page_by_index[field["page_index"]].text_in_rect(
+        Rect(*field["bbox"])).split()) for field in [*destination, *fields]]
+    assert all(0 <= field["bbox"][0] < field["bbox"][2] <= page_by_index[field["page_index"]].width
+               and 0 <= field["bbox"][1] < field["bbox"][3] <= page_by_index[field["page_index"]].height
+               for field in [*destination, *fields])
     assert len(destination) == 1 and destination[0]["page_index"] == 65
     assert len(fields) == 21 and len(rules) == 28
     assert len({field["field_id"] for field in [*destination, *fields]}) == 22

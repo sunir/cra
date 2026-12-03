@@ -1,0 +1,16 @@
+{
+  "experiment": "[P6] Replace PyMuPDF text and bbox reads for Saskatchewan page 73 with PageGeometry",
+  "hypothesis": "PDFium-backed PageGeometry preserves bilingual source phrases, visible cell text, operator-exclusion checks, and page-bound checks for Saskatchewan medical/dividend/political fields.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'sk428mj_page73_medical_dividend_political_roundtrip_bilingually'",
+    "passed": 2,
+    "failed": 0,
+    "deselected": 327,
+    "languages": ["en", "fr"],
+    "pages_checked": [65, 72],
+    "checks_preserved": ["exact rule phrases except the existing explicit missing-step-marker case", "visible text within each candidate bbox", "source-page bounds", "source instruction", "database fill/readback"],
+    "PyMuPDF_document_opens_removed": 1
+  },
+  "assessment": "Both bilingual end-to-end cases passed using PageGeometry text, positioned words, and intrinsic page dimensions. Existing field and rule assertions remain active.",
+  "date": "2026-12-03"
+}
