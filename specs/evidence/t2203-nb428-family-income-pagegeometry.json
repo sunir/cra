@@ -1,0 +1,22 @@
+{
+  "experiment": "[P6] Migrate NB428MJ family-income source reads to PageGeometry",
+  "hypothesis": "PDFium-backed PageGeometry preserves NB428MJ family-income rule phrase checks while removing one direct PyMuPDF read.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'nb428_family_income_bilingual_fields_and_written_rules'",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "languages": ["en", "fr"],
+    "exact_rule_phrase_checks_preserved": true,
+    "direct_PyMuPDF_document_opens_removed": 1,
+    "assertions_weakened": false,
+    "companion_tax_table_probe": {
+      "cases": 2,
+      "passed": 0,
+      "failed": 2,
+      "finding": "The PDFium page text and visual word-row order both fail to contain the exact 'Line 4 multiplied by the percentage from line 5' phrase in English (4 rule instances) and the exact difference/rate phrases in French (8 instances). Those source phrase assertions remain on PyMuPDF pending a backend-neutral way to preserve this table's extraction order."
+    }
+  },
+  "assessment": "Family-income extraction passed bilingually through PageGeometry. The adjacent tax-table migration was rejected because the replacement backend loses exact source phrase parity; no checks were weakened.",
+  "date": "2026-12-03"
+}

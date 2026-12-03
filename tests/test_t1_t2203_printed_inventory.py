@@ -6226,8 +6226,8 @@ def test_t2203_nb428_family_income_bilingual_fields_and_written_rules(language, 
         pdf.read_bytes(), manifest["edition"], language,
     )
     rules = extract_t2203_nb428_family_income_rules(manifest["edition"], language, fields)
-    with pymupdf.open(pdf) as document:
-        source = " ".join(document[38].get_text("text").split())
+    page = read_pdf_geometry(pdf.read_bytes(), PdfiumBackend(), page_indices=(38,))[0]
+    source = " ".join(page.text.split())
     assert len(fields) == len(rules) == 11
     assert [(f["printed_identifier"], f["occurrence"]) for f in fields] == [
         ("34", 0), ("34", 1), ("35", 0), ("35", 1), ("36", 0), ("36", 1),
