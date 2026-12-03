@@ -3,68 +3,240 @@
   "scope": "Resolved Python runtime and test dependency distributions in uv.lock, cross-checked against the active project environment distribution metadata. This is a technical inventory, not a legal opinion.",
   "license_basis": "Apache-2.0-compatible or similarly permissive licenses are acceptable for project dependencies. Copyleft dependencies and bundled third-party data require separate review.",
   "direct_dependencies": {
-    "pypdf": {"version": "6.19.0", "license": "BSD-3-Clause", "status": "permissive"},
-    "requests": {"version": "2.34.2", "license": "Apache-2.0", "status": "permissive"},
-    "cryptography": {"version": "50.0.2", "license": "Apache-2.0 OR BSD-3-Clause", "status": "permissive"},
-    "fonttools": {"version": "4.66.1", "license": "MIT", "status": "permissive"},
-    "jsonschema": {"version": "4.26.0", "license": "MIT", "status": "permissive"},
-    "pdfplumber": {"version": "0.11.11", "license": "MIT", "status": "permissive", "note": "Depends on pdfminer.six (MIT)."},
-    "pypdfium2": {"version": "5.15.2", "license": "Apache-2.0 OR BSD-3-Clause; bundled PDFium BSD-style plus third-party dependency licenses", "status": "permissive_with_notice_obligation", "note": "The upstream license page says PDFium and its dependency notices must accompany binary distributions; exact binary build and its bundled notices need verification for each target platform."},
-    "Pillow": {"version": "13.0.0", "license": "MIT-CMU", "status": "permissive"},
-    "reportlab": {"version": "5.1.2", "license": "BSD", "status": "permissive_with_bundled_asset_review", "note": "The installed distribution includes DarkGarden example font files with a separate copying notice. CRA code does not intentionally use those sample fonts; confirm no CRA artifact redistributes them."}
+    "pypdf": {
+      "version": "6.19.0",
+      "license": "BSD-3-Clause",
+      "status": "permissive"
+    },
+    "requests": {
+      "version": "2.34.2",
+      "license": "Apache-2.0",
+      "status": "permissive"
+    },
+    "cryptography": {
+      "version": "50.0.2",
+      "license": "Apache-2.0 OR BSD-3-Clause",
+      "status": "permissive"
+    },
+    "fonttools": {
+      "version": "4.66.1",
+      "license": "MIT",
+      "status": "permissive"
+    },
+    "jsonschema": {
+      "version": "4.26.0",
+      "license": "MIT",
+      "status": "permissive"
+    },
+    "pdfplumber": {
+      "version": "0.11.11",
+      "license": "MIT",
+      "status": "permissive",
+      "note": "Depends on pdfminer.six (MIT)."
+    },
+    "pypdfium2": {
+      "version": "5.15.2",
+      "license": "Apache-2.0 OR BSD-3-Clause; bundled PDFium BSD-style plus third-party dependency licenses",
+      "status": "permissive_with_notice_obligation",
+      "note": "The upstream license page says PDFium and its dependency notices must accompany binary distributions; exact binary build and its bundled notices need verification for each target platform."
+    },
+    "Pillow": {
+      "version": "13.0.0",
+      "license": "MIT-CMU",
+      "status": "permissive"
+    },
+    "reportlab": {
+      "version": "5.1.2",
+      "license": "BSD",
+      "status": "permissive_with_bundled_asset_review",
+      "note": "The installed distribution includes DarkGarden example font files with a separate copying notice. CRA code does not intentionally use those sample fonts; confirm no CRA artifact redistributes them."
+    }
   },
   "transitive_and_test_dependencies": {
     "permissive_or_notice_based": [
-      {"name": "attrs", "version": "26.1.0", "license": "MIT"},
-      {"name": "certifi", "version": "2026.7.22", "license": "MPL-2.0"},
-      {"name": "cffi", "version": "2.1.1", "license": "MIT-0"},
-      {"name": "charset-normalizer", "version": "3.5.2", "license": "MIT"},
-      {"name": "data-grammar", "version": "1.0.0", "license": "MIT"},
-      {"name": "idna", "version": "3.20", "license": "BSD-3-Clause"},
-      {"name": "iniconfig", "version": "2.3.1", "license": "MIT"},
-      {"name": "jsonschema-specifications", "version": "2025.9.1", "license": "MIT"},
-      {"name": "packaging", "version": "26.3", "license": "Apache-2.0 OR BSD-2-Clause"},
-      {"name": "pdfminer.six", "version": "20260107", "license": "MIT"},
-      {"name": "pluggy", "version": "1.6.0", "license": "MIT"},
-      {"name": "pycparser", "version": "3.0", "license": "BSD-3-Clause"},
-      {"name": "Pygments", "version": "2.21.0", "license": "BSD-2-Clause"},
-      {"name": "pytest", "version": "9.1.1", "license": "MIT"},
-      {"name": "referencing", "version": "0.37.0", "license": "MIT"},
-      {"name": "rpds-py", "version": "2026.9.1", "license": "MIT"},
-      {"name": "urllib3", "version": "2.8.0", "license": "MIT"}
+      {
+        "name": "attrs",
+        "version": "26.1.0",
+        "license": "MIT"
+      },
+      {
+        "name": "certifi",
+        "version": "2026.7.22",
+        "license": "MPL-2.0"
+      },
+      {
+        "name": "cffi",
+        "version": "2.1.1",
+        "license": "MIT-0"
+      },
+      {
+        "name": "charset-normalizer",
+        "version": "3.5.2",
+        "license": "MIT"
+      },
+      {
+        "name": "data-grammar",
+        "version": "1.0.0",
+        "license": "MIT"
+      },
+      {
+        "name": "idna",
+        "version": "3.20",
+        "license": "BSD-3-Clause"
+      },
+      {
+        "name": "iniconfig",
+        "version": "2.3.1",
+        "license": "MIT"
+      },
+      {
+        "name": "jsonschema-specifications",
+        "version": "2025.9.1",
+        "license": "MIT"
+      },
+      {
+        "name": "packaging",
+        "version": "26.3",
+        "license": "Apache-2.0 OR BSD-2-Clause"
+      },
+      {
+        "name": "pdfminer.six",
+        "version": "20260107",
+        "license": "MIT"
+      },
+      {
+        "name": "pluggy",
+        "version": "1.6.0",
+        "license": "MIT"
+      },
+      {
+        "name": "pycparser",
+        "version": "3.0",
+        "license": "BSD-3-Clause"
+      },
+      {
+        "name": "Pygments",
+        "version": "2.21.0",
+        "license": "BSD-2-Clause"
+      },
+      {
+        "name": "pytest",
+        "version": "9.1.1",
+        "license": "MIT"
+      },
+      {
+        "name": "referencing",
+        "version": "0.37.0",
+        "license": "MIT"
+      },
+      {
+        "name": "rpds-py",
+        "version": "2026.9.1",
+        "license": "MIT"
+      },
+      {
+        "name": "urllib3",
+        "version": "2.8.0",
+        "license": "MIT"
+      }
     ],
-    "non_compatible_test_extra": [
-      {"name": "PyMuPDF", "version": "1.28.2", "license": "AGPL-3.0 OR Artifex commercial license", "status": "remove_from_test_extra", "evidence": "PyMuPDF is declared only in the test extra, and direct Python imports found in the repository are confined to tests/test_t1_t2203_printed_inventory.py."}
-    ]
+    "non_compatible_test_extra": []
   },
   "repository_findings": {
     "production_python_imports_of_pymupdf": 0,
-    "test_module_direct_pymupdf_references_remaining_after_committed_migrations": 18,
-    "project_test_extra_still_declares_pymupdf": true,
+    "test_module_direct_pymupdf_references_remaining_after_committed_migrations": 0,
+    "project_test_extra_still_declares_pymupdf": false,
     "status": "not_yet_clear"
   },
   "replacement_evidence": [
-    {"file": "specs/evidence/t2203-bc-page87-88-pagegeometry.json", "outcome": "6 bilingual cases passed"},
-    {"file": "specs/evidence/t2203-nb428-family-income-pagegeometry.json", "outcome": "2 bilingual cases passed; NB bracket table exact phrase replacement rejected"},
-    {"file": "specs/evidence/t2203-ns428-family-income-pagegeometry.json", "outcome": "2 bilingual cases passed"},
-    {"file": "specs/evidence/t2203-nl-political-credit-pagegeometry.json", "outcome": "2 bilingual cases passed"},
-    {"file": "specs/evidence/t2203-mbs2mj-page60-text-in-rect-pagegeometry.json", "outcome": "2 bilingual cases passed"},
-    {"file": "specs/evidence/t2203-nu428-page106-text-backend-comparison.json", "outcome": "PDFium missed 2/10 exact phrases per language; pdfplumber missed 3/10 English and 2/10 French"},
-    {"file": "specs/evidence/t2203-pypdf-text-pdfium-geometry.json", "outcome": "5/5 selected cases passed; PDFium geometry matched across text sources"},
-    {"file": "specs/evidence/t2203-pypdf-text-sk-sks12-nb-low-income.json", "outcome": "4/4 bilingual cases passed"},
-    {"file": "specs/evidence/t2203-pypdf-text-provincial-tax-tables.json", "outcome": "8/8 bilingual PE, NS, ON, and YT cases passed"},
-    {"file": "specs/evidence/t2203-pypdf-text-nu428-page100.json", "outcome": "2/2 bilingual fill/readback cases passed"},
-    {"file": "specs/evidence/t2203-pypdf-text-yt428-page90.json", "outcome": "2/2 bilingual fill/readback cases passed"},
-    {"file": "specs/evidence/t2203-pypdf-text-nb428-page40.json", "outcome": "2/2 bilingual cases passed with literal-token-preserving whitespace tolerance"},
-    {"file": "specs/evidence/t2203-pypdf-text-nu428-page106.json", "outcome": "2/2 bilingual cases passed; all ten rule phrases and page 99 residency check preserved"},
-    {"file": "specs/evidence/t2203-pypdf-text-nt428-page99.json", "outcome": "2/2 bilingual page 99 roundtrips passed with operator and field-bound checks preserved"},
-    {"file": "specs/evidence/t2203-pypdf-text-pe428-page23.json", "outcome": "4/4 bilingual PE family-income and adjustment cases passed"},
-    {"file": "specs/evidence/t2203-ns428-page32-backend-probe.json", "outcome": "PDFium+PyPDF missed 16/19 phrases per language and exposed only 2 of 4 required operator tokens"},
-    {"file": "specs/evidence/t2203-pypdf-text-nl428-pages14-18.json", "outcome": "2/2 bilingual cases passed across five pages; percentage glyph geometry check preserved"},
-    {"file": "specs/evidence/t2203-nu428-page106-text-backend-comparison.json", "outcome": "PDFium and pdfplumber each miss two operator-bearing phrases per language; PyPDF plain/layout modes also miss them"},
-    {"file": "specs/evidence/t2203-nb428-operator-text-backend-probe.json", "outcome": "PDFium failed exact phrase checks in 3/4 NB low-income and tax-payable cases"},
-    {"file": "specs/evidence/t2203-sk428-page67-text-backend-probe.json", "outcome": "PDFium failed exact tax-payable rule phrase checks in both languages"},
-    {"file": "specs/evidence/t2203-sks12mj-page70-text-backend-probe.json", "outcome": "PDFium missed one exact French phrase; PyPDF mode later passed both languages"}
+    {
+      "file": "specs/evidence/t2203-bc-page87-88-pagegeometry.json",
+      "outcome": "6 bilingual cases passed"
+    },
+    {
+      "file": "specs/evidence/t2203-nb428-family-income-pagegeometry.json",
+      "outcome": "2 bilingual cases passed; NB bracket table exact phrase replacement rejected"
+    },
+    {
+      "file": "specs/evidence/t2203-ns428-family-income-pagegeometry.json",
+      "outcome": "2 bilingual cases passed"
+    },
+    {
+      "file": "specs/evidence/t2203-nl-political-credit-pagegeometry.json",
+      "outcome": "2 bilingual cases passed"
+    },
+    {
+      "file": "specs/evidence/t2203-mbs2mj-page60-text-in-rect-pagegeometry.json",
+      "outcome": "2 bilingual cases passed"
+    },
+    {
+      "file": "specs/evidence/t2203-nu428-page106-text-backend-comparison.json",
+      "outcome": "PDFium missed 2/10 exact phrases per language; pdfplumber missed 3/10 English and 2/10 French"
+    },
+    {
+      "file": "specs/evidence/t2203-pypdf-text-pdfium-geometry.json",
+      "outcome": "5/5 selected cases passed; PDFium geometry matched across text sources"
+    },
+    {
+      "file": "specs/evidence/t2203-pypdf-text-sk-sks12-nb-low-income.json",
+      "outcome": "4/4 bilingual cases passed"
+    },
+    {
+      "file": "specs/evidence/t2203-pypdf-text-provincial-tax-tables.json",
+      "outcome": "8/8 bilingual PE, NS, ON, and YT cases passed"
+    },
+    {
+      "file": "specs/evidence/t2203-pypdf-text-nu428-page100.json",
+      "outcome": "2/2 bilingual fill/readback cases passed"
+    },
+    {
+      "file": "specs/evidence/t2203-pypdf-text-yt428-page90.json",
+      "outcome": "2/2 bilingual fill/readback cases passed"
+    },
+    {
+      "file": "specs/evidence/t2203-pypdf-text-nb428-page40.json",
+      "outcome": "2/2 bilingual cases passed with literal-token-preserving whitespace tolerance"
+    },
+    {
+      "file": "specs/evidence/t2203-pypdf-text-nu428-page106.json",
+      "outcome": "2/2 bilingual cases passed; all ten rule phrases and page 99 residency check preserved"
+    },
+    {
+      "file": "specs/evidence/t2203-pypdf-text-nt428-page99.json",
+      "outcome": "2/2 bilingual page 99 roundtrips passed with operator and field-bound checks preserved"
+    },
+    {
+      "file": "specs/evidence/t2203-pypdf-text-pe428-page23.json",
+      "outcome": "4/4 bilingual PE family-income and adjustment cases passed"
+    },
+    {
+      "file": "specs/evidence/t2203-ns428-page32-backend-probe.json",
+      "outcome": "PDFium+PyPDF missed 16/19 phrases per language and exposed only 2 of 4 required operator tokens"
+    },
+    {
+      "file": "specs/evidence/t2203-pypdf-text-nl428-pages14-18.json",
+      "outcome": "2/2 bilingual cases passed across five pages; percentage glyph geometry check preserved"
+    },
+    {
+      "file": "specs/evidence/t2203-nu428-page106-text-backend-comparison.json",
+      "outcome": "PDFium and pdfplumber each miss two operator-bearing phrases per language; PyPDF plain/layout modes also miss them"
+    },
+    {
+      "file": "specs/evidence/t2203-nb428-operator-text-backend-probe.json",
+      "outcome": "PDFium failed exact phrase checks in 3/4 NB low-income and tax-payable cases"
+    },
+    {
+      "file": "specs/evidence/t2203-sk428-page67-text-backend-probe.json",
+      "outcome": "PDFium failed exact tax-payable rule phrase checks in both languages"
+    },
+    {
+      "file": "specs/evidence/t2203-sks12mj-page70-text-backend-probe.json",
+      "outcome": "PDFium missed one exact French phrase; PyPDF mode later passed both languages"
+    },
+    {
+      "file": "specs/evidence/t2203-pdfium-page32-and-reportlab-ocr-fixtures.json",
+      "outcome": "PageGeometry preserved all 11 equals and 3 multiplication operator glyphs in both languages; bilingual NS428 page checks passed 2/2, and bilingual raster/shifted OCR integrations passed 4/4 without PyMuPDF."
+    }
   ],
   "authoritative_sources": [
     "https://pypi.org/project/pypdfium2/",

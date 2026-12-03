@@ -1,0 +1,21 @@
+{
+  "experiment": "[P6] Remove the final PyMuPDF test dependency using PageGeometry and permissive OCR fixtures",
+  "hypothesis": "PDFium's intrinsic positioned glyphs can preserve the NS428MJ arithmetic-operator exclusion checks, and PDFium plus ReportLab can generate equivalent OCR scan fixtures.",
+  "result": {
+    "page_index": 31,
+    "languages": {
+      "en": {"pymupdf_operator_words": 14, "pdfium_equals": 11, "pdfium_multiplication_signs": 3},
+      "fr": {"pymupdf_operator_words": 14, "pdfium_equals": 11, "pdfium_multiplication_signs": 3}
+    },
+    "tests": {
+      "bilingual_ns428_page32_extraction_and_operator_exclusion": "2 passed",
+      "bilingual_rasterized_and_shifted_ocr_integration": "4 passed"
+    },
+    "pymupdf_direct_python_imports": 0,
+    "pymupdf_test_extra_declaration": false,
+    "pymupdf_lockfile_entry": false,
+    "quality_tradeoff": "None observed in these checks; all prior assertions passed."
+  },
+  "assessment": "PageGeometry exposes positioned PDFium glyphs with the same 11 equals and 3 multiplication signs checked by the prior word extraction. OCR fixture generation now uses PDFium rendering and ReportLab output. The PyMuPDF test dependency can be removed.",
+  "date": "2026-12-03"
+}

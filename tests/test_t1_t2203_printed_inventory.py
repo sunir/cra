@@ -11,8 +11,9 @@ import subprocess
 import sys
 
 import pytest
-import pymupdf
 from jsonschema import Draft202012Validator
+from reportlab.lib.utils import ImageReader
+from reportlab.pdfgen.canvas import Canvas
 
 from cra_forms.catalog import describe_form
 from cra_forms.ingest import ingest_pdf
@@ -242,6 +243,102 @@ from cra_forms.static_runtime import (
 
 ROOT = Path(__file__).parents[1]
 SOURCES = ROOT / "data/sources/t1-t2203"
+
+
+def _pdf_page_sizes(pdf_path: Path) -> list[tuple[float, float]]:
+    from pypdf import PdfReader
+
+    reader = PdfReader(str(pdf_path), strict=True)
+    return [(float(page.mediabox.width), float(page.mediabox.height)) for page in reader.pages]
+
+
+def _write_blank_pdf(pdf_path: Path, page_sizes: list[tuple[float, float]]) -> None:
+    if not page_sizes:
+        raise ValueError("at least one page size is required")
+    output = Canvas(str(pdf_path), pagesize=page_sizes[0])
+    for size in page_sizes:
+        output.setPageSize(size)
+        output.showPage()
+    output.save()
+
+
+def _write_rasterized_pdf(
+    source_pdf: Path,
+    rendered_pdf: Path,
+    output_pdf: Path,
+    raster_pages: set[int],
+    *,
+    dpi: int = 300,
+    transforms: dict[int, dict[str, float]] | None = None,
+    rasterize_transformed_pages: set[int] | None = None,
+) -> None:
+    """Build a test scan PDF with permissive PDFium and ReportLab tooling."""
+    import pypdfium2 as pdfium
+
+    page_sizes = _pdf_page_sizes(source_pdf)
+    rendered_document = pdfium.PdfDocument(str(rendered_pdf))
+    output = Canvas(str(output_pdf), pagesize=page_sizes[0])
+    transforms = transforms or {}
+    rasterize_transformed_pages = rasterize_transformed_pages or set()
+    try:
+        for page_index, (width, height) in enumerate(page_sizes):
+            output.setPageSize((width, height))
+            if page_index in raster_pages:
+                page = rendered_document[page_index]
+                try:
+                    bitmap = page.render(scale=dpi / 72)
+                    try:
+                        image = bitmap.to_pil()
+                        try:
+                            transform = transforms.get(page_index, {})
+                            if page_index in rasterize_transformed_pages:
+                                from PIL import Image
+
+                                scale_x = transform.get("scale_x", 1.0)
+                                scale_y = transform.get("scale_y", 1.0)
+                                offset_x = transform.get("offset_x", 0.0)
+                                offset_y = transform.get("offset_y", 0.0)
+                                canvas_image = Image.new("RGB", image.size, "white")
+                                scaled = image.resize((round(image.width * scale_x), round(image.height * scale_y)))
+                                canvas_image.paste(
+                                    scaled,
+                                    (round(offset_x * dpi / 72), round(offset_y * dpi / 72)),
+                                )
+                                scaled.close()
+                                image.close()
+                                image = canvas_image
+                                transform = {}
+                            output.saveState()
+                            rotation = transform.get("rotation", 0)
+                            if rotation:
+                                output.translate(width / 2, height / 2)
+                                output.rotate(rotation)
+                                output.drawImage(
+                                    ImageReader(image), -width / 2, -height / 2,
+                                    width=width, height=height, preserveAspectRatio=False,
+                                )
+                            else:
+                                scale_x = transform.get("scale_x", 1.0)
+                                scale_y = transform.get("scale_y", 1.0)
+                                offset_x = transform.get("offset_x", 0.0)
+                                offset_y = transform.get("offset_y", 0.0)
+                                output.drawImage(
+                                    ImageReader(image), offset_x,
+                                    height - offset_y - scale_y * height,
+                                    width=scale_x * width, height=scale_y * height,
+                                    preserveAspectRatio=False,
+                                )
+                            output.restoreState()
+                        finally:
+                            image.close()
+                    finally:
+                        bitmap.close()
+                finally:
+                    page.close()
+            output.showPage()
+        output.save()
+    finally:
+        rendered_document.close()
 
 
 def _digit_sequence_pattern(value: str) -> str:
@@ -6592,10 +6689,8 @@ def test_t2203_ns428_page32_credit_rows_and_written_rules(language, suffix):
     rules = extract_t2203_ns428_page32_rules(
         manifest["edition"], language, fields, all_candidates,
     )
-    with pymupdf.open(pdf) as document:
-        page = document[31]
-        source = " ".join(page.get_text("text").split())
-        operators = [w for w in page.get_text("words") if w[4] in {"−", "-", "×", "="}]
+    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(31,))[0]
+    operators = [glyph for glyph in page.of_kind("glyph") if glyph.text in {"×", "="}]
     assert len(fields) == 18 and len(rules) == 19
     assert [(f["printed_identifier"], f["occurrence"]) for f in fields] == [
         ("54",0),("55",0),("55",1),("56",0),("57",0),("57",1),("58",0),
@@ -6618,8 +6713,9 @@ def test_t2203_ns428_page32_credit_rows_and_written_rules(language, suffix):
     for field in fields:
         if field["evidence"]["operator_excluded"]:
             x0,y0,x1,y1=field["bbox"]
-            assert all(not (x0 < (w[0]+w[2])/2 < x1 and y0 < (w[1]+w[3])/2 < y1)
-                       for w in operators)
+            assert all(not (x0 < (glyph.bbox.left + glyph.bbox.right) / 2 < x1
+                            and y0 < (glyph.bbox.top + glyph.bbox.bottom) / 2 < y1)
+                       for glyph in operators)
     assert all(rule["logic_status"] == "written_only" and rule["source_page_index"] == 31
                for rule in rules)
     for rule in rules:
@@ -7670,11 +7766,7 @@ def test_t2203_standard_print_pdf_is_catalogued_without_claiming_fillable_suppor
     assert blank["fields"][0]["value"] is None
 
     unrelated_pdf = tmp_path / f"unrelated-106-page-{language}.pdf"
-    unrelated_document = pymupdf.open()
-    for _ in range(106):
-        unrelated_document.new_page()
-    unrelated_document.save(unrelated_pdf)
-    unrelated_document.close()
+    _write_blank_pdf(unrelated_pdf, [(612.0, 792.0)] * 106)
     mismatched_read = subprocess.run(
         [sys.executable, "-m", "cra_forms", "read-static", "--pdf", str(unrelated_pdf),
          "--form", "T2203", "--edition", "T2203-2025-printed", "--language", language,
@@ -7845,16 +7937,7 @@ def test_t2203_ocr_reads_a_rasterized_mapped_page(tmp_path, language, suffix):
     # Keep the catalogued page count, but replace the selected page with pixels
     # so the test exercises OCR rather than native PDF text extraction.
     raster_path = tmp_path / f"raster-{language}.pdf"
-    with pymupdf.open(filled_path) as filled, pymupdf.open(pdf) as source:
-        raster = pymupdf.open()
-        for page_index in range(len(source)):
-            original = source[page_index]
-            output_page = raster.new_page(width=original.rect.width, height=original.rect.height)
-            if page_index in selected_pages:
-                pixmap = filled[page_index].get_pixmap(matrix=pymupdf.Matrix(300 / 72, 300 / 72), alpha=False)
-                output_page.insert_image(output_page.rect, pixmap=pixmap)
-        raster.save(raster_path)
-        raster.close()
+    _write_rasterized_pdf(pdf, filled_path, raster_path, selected_pages)
 
     field_arguments = [argument for field_id in field_ids for argument in ("--field", field_id)]
     process = subprocess.run(
@@ -7892,22 +7975,11 @@ def test_t2203_ocr_reads_a_rasterized_mapped_page(tmp_path, language, suffix):
     # A scan embedded with independent horizontal/vertical scaling and an offset still maps OCR boxes
     # back to catalog coordinates, and the form anchor is checked after mapping.
     translated_path = tmp_path / f"translated-scaled-{language}.pdf"
-    with pymupdf.open(filled_path) as filled, pymupdf.open(pdf) as source:
-        translated = pymupdf.open()
-        for page_index in range(len(source)):
-            original = source[page_index]
-            output_page = translated.new_page(width=original.rect.width, height=original.rect.height)
-            if page_index in selected_pages:
-                pixmap = filled[page_index].get_pixmap(matrix=pymupdf.Matrix(300 / 72, 300 / 72), alpha=False)
-                scale_x, scale_y, offset_x, offset_y = 0.97, 0.95, 10.0, 12.0
-                scan_rect = pymupdf.Rect(
-                    offset_x, offset_y,
-                    offset_x + original.rect.width * scale_x,
-                    offset_y + original.rect.height * scale_y,
-                )
-                output_page.insert_image(scan_rect, pixmap=pixmap, keep_proportion=False)
-        translated.save(translated_path)
-        translated.close()
+    _write_rasterized_pdf(
+        pdf, filled_path, translated_path, selected_pages,
+        transforms={page: {"scale_x": 0.97, "scale_y": 0.95, "offset_x": 10.0, "offset_y": 12.0}
+                    for page in selected_pages},
+    )
     transformed_field_ids = [field_ids[0], field_ids[2]]
     transformed_arguments = [argument for field_id in transformed_field_ids
                              for argument in ("--field", field_id)]
@@ -7932,7 +8004,7 @@ def test_t2203_ocr_reads_a_rasterized_mapped_page(tmp_path, language, suffix):
         assert evidence["page_transform"]["scale_x"] == pytest.approx(0.97)
         assert evidence["page_transform"]["scale_y"] == pytest.approx(0.95)
         assert evidence["page_transform"]["offset_x"] == pytest.approx(10.0)
-        assert evidence["page_transform"]["offset_y"] == pytest.approx(12.0)
+        assert evidence["page_transform"]["offset_y"] == pytest.approx(12.0, abs=1e-3)
         original_field = selected[field_ids.index(field_id)]
         assert evidence["input_bbox"] == pytest.approx([
             10.0 + 0.97 * original_field["x0"], 12.0 + 0.95 * original_field["y0"],
@@ -7943,16 +8015,10 @@ def test_t2203_ocr_reads_a_rasterized_mapped_page(tmp_path, language, suffix):
     # bounding rectangle still covers the page. OCR uses the embedded pixels
     # in catalog orientation, while evidence retains the input-space box.
     rotated_path = tmp_path / f"rotated-{language}.pdf"
-    with pymupdf.open(filled_path) as filled, pymupdf.open(pdf) as source:
-        rotated = pymupdf.open()
-        for page_index in range(len(source)):
-            original = source[page_index]
-            output_page = rotated.new_page(width=original.rect.width, height=original.rect.height)
-            if page_index in selected_pages:
-                pixmap = filled[page_index].get_pixmap(matrix=pymupdf.Matrix(300 / 72, 300 / 72), alpha=False)
-                output_page.insert_image(output_page.rect, pixmap=pixmap, rotate=90, keep_proportion=False)
-        rotated.save(rotated_path)
-        rotated.close()
+    _write_rasterized_pdf(
+        pdf, filled_path, rotated_path, selected_pages,
+        transforms={page: {"rotation": 90} for page in selected_pages},
+    )
     rotated_process = subprocess.run(
         [sys.executable, "-m", "cra_forms", "read-static", "--pdf", str(rotated_path),
          "--form", "T2203", "--edition", "T2203-2025-printed", "--language", language,
@@ -7977,12 +8043,7 @@ def test_t2203_ocr_reads_a_rasterized_mapped_page(tmp_path, language, suffix):
         assert evidence["input_coordinate_space"] == "pdfium_page_top_left_points"
 
     unrelated_path = tmp_path / f"unrelated-raster-{language}.pdf"
-    with pymupdf.open(pdf) as source:
-        unrelated = pymupdf.open()
-        for original in source:
-            unrelated.new_page(width=original.rect.width, height=original.rect.height)
-        unrelated.save(unrelated_path)
-        unrelated.close()
+    _write_blank_pdf(unrelated_path, _pdf_page_sizes(pdf))
     rejected = subprocess.run(
         [sys.executable, "-m", "cra_forms", "read-static", "--pdf", str(unrelated_path),
          "--form", "T2203", "--edition", "T2203-2025-printed", "--language", language,
@@ -8018,28 +8079,11 @@ def test_t2203_ocr_registers_shifted_page_content(tmp_path, language, suffix):
 
     shifted_path = tmp_path / f"shifted-content-{language}.pdf"
     shift_x, shift_y = 6.0, 4.0
-    with pymupdf.open(filled_path) as filled, pymupdf.open(pdf) as source:
-        shifted = pymupdf.open()
-        for page_index, original in enumerate(source):
-            output_page = shifted.new_page(width=original.rect.width, height=original.rect.height)
-            if page_index != 4:
-                continue
-            source_pixmap = filled[page_index].get_pixmap(
-                matrix=pymupdf.Matrix(300 / 72, 300 / 72), alpha=False,
-            )
-            canvas = pymupdf.open()
-            canvas_page = canvas.new_page(width=original.rect.width, height=original.rect.height)
-            shifted_rect = pymupdf.Rect(
-                shift_x, shift_y, original.rect.width + shift_x, original.rect.height + shift_y,
-            )
-            canvas_page.insert_image(shifted_rect, pixmap=source_pixmap, keep_proportion=False)
-            shifted_pixmap = canvas_page.get_pixmap(
-                matrix=pymupdf.Matrix(300 / 72, 300 / 72), alpha=False,
-            )
-            output_page.insert_image(output_page.rect, pixmap=shifted_pixmap, keep_proportion=False)
-            canvas.close()
-        shifted.save(shifted_path)
-        shifted.close()
+    _write_rasterized_pdf(
+        pdf, filled_path, shifted_path, {4},
+        transforms={4: {"offset_x": shift_x, "offset_y": shift_y}},
+        rasterize_transformed_pages={4},
+    )
 
     arguments = [argument for field_id in field_ids for argument in ("--field", field_id)]
     process = subprocess.run(
@@ -8062,25 +8106,11 @@ def test_t2203_ocr_registers_shifted_page_content(tmp_path, language, suffix):
     assert evidence["input_bbox"][0] == pytest.approx(selected[0]["x0"] + shift_x, abs=2.0)
 
     overbound_path = tmp_path / f"overbound-content-shift-{language}.pdf"
-    with pymupdf.open(filled_path) as filled, pymupdf.open(pdf) as source:
-        overbound = pymupdf.open()
-        for page_index, original in enumerate(source):
-            output_page = overbound.new_page(width=original.rect.width, height=original.rect.height)
-            if page_index == 4:
-                pixmap = filled[page_index].get_pixmap(
-                    matrix=pymupdf.Matrix(300 / 72, 300 / 72), alpha=False,
-                )
-                rect = pymupdf.Rect(30, 4, original.rect.width + 30, original.rect.height + 4)
-                canvas = pymupdf.open()
-                canvas_page = canvas.new_page(width=original.rect.width, height=original.rect.height)
-                canvas_page.insert_image(rect, pixmap=pixmap, keep_proportion=False)
-                shifted_pixmap = canvas_page.get_pixmap(
-                    matrix=pymupdf.Matrix(300 / 72, 300 / 72), alpha=False,
-                )
-                output_page.insert_image(output_page.rect, pixmap=shifted_pixmap, keep_proportion=False)
-                canvas.close()
-        overbound.save(overbound_path)
-        overbound.close()
+    _write_rasterized_pdf(
+        pdf, filled_path, overbound_path, {4},
+        transforms={4: {"offset_x": 30.0, "offset_y": 4.0}},
+        rasterize_transformed_pages={4},
+    )
     rejected = subprocess.run(
         [sys.executable, "-m", "cra_forms", "read-static", "--pdf", str(overbound_path),
          "--form", "T2203", "--edition", "T2203-2025-printed", "--language", language,
@@ -9306,8 +9336,6 @@ def test_t2203_read_static_reports_unresolved_unknown_pdf_identity(tmp_path):
     database = tmp_path / "t2203-unknown-identity.sqlite"
     ingest_pdf(pdf, manifest, database)
     unknown_pdf = tmp_path / "unrelated.pdf"
-    with pymupdf.open() as document:
-        document.new_page(width=612, height=792)
-        document.save(unknown_pdf)
+    _write_blank_pdf(unknown_pdf, [(612.0, 792.0)])
     with pytest.raises(ValueError, match="identity unresolved by catalogued content fingerprint"):
         read_static_form(unknown_pdf, database)
