@@ -1,0 +1,17 @@
+{
+  "experiment": "[P6] Migrate NS428MJ family-income source reads to PageGeometry",
+  "hypothesis": "PDFium-backed PageGeometry preserves NS428MJ family-income rule phrases and localized evidence while removing direct PyMuPDF access.",
+  "result": {
+    "test_command": "uv run --extra test pytest tests/test_t1_t2203_printed_inventory.py -q -k 'ns428_adjusted_family_income_two_column_worksheet'",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "languages": ["en", "fr"],
+    "exact_rule_phrase_checks_preserved": true,
+    "localized_source_text_checks_preserved": true,
+    "direct_PyMuPDF_document_opens_removed": 1,
+    "assertions_weakened": false
+  },
+  "assessment": "Both bilingual worksheet cases passed with the backend-neutral page text model, preserving source phrase and localized evidence assertions.",
+  "date": "2026-12-03"
+}
