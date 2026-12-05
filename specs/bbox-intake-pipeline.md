@@ -47,9 +47,9 @@ them; bbox cannot see invisible controls.
 
 ## Current evidence
 
-The final handoffs are English T2 2026, T2 Schedule 1 2025, T1 General 5000-R
-2025, and print-only T2203 2025. All four use bbox revision `5b5205e` and the
-same OCR build (`1.0.0+92d1a3c`) on every page. Field regions, full page trees,
+The current handoffs are English T2 2026, T2 Schedule 1 2025, T1 General
+5000-R 2025, and print-only T2203 2025. All four use bbox revision `9e5a0d0`
+and the same OCR build (`1.0.0+92d1a3c`) on every page. Field regions, full page trees,
 PDF widget matches, and provenance are tracked under `data/layout/bbox/`.
 
 | Form edition | bbox split | Regions (sure / total) | Fillable native controls | Matched controls | Sure-tier linked regions | Matches with correct kind |
@@ -61,10 +61,11 @@ PDF widget matches, and provenance are tracked under `data/layout/bbox/`.
 T2 and Schedule 1 are tuning data; they do not count as blind validation. The
 initial T1 handoff was in none of bbox's development or held-out splits when it
 was first scored: 186 of 278 fillable controls matched and 137 of 205 `sure`
-regions matched. bbox then examined a blank T1 and tuned the detector. Its final
-package now has 397 regions (211 sure, 112 likely, 74 review) and matches 190 of
-278 controls; 139 of 211 sure regions link. Treat the final score as a tuned
-diagnostic, not a blind result or general performance estimate.
+regions matched. bbox then examined a blank T1 and tuned the detector. The current
+package has 391 regions (207 sure, 109 likely, 75 review) and matches 198 of 278
+controls; 140 of 207 sure regions link. Treat the current score as a tuned
+diagnostic, not a blind result or general performance estimate. Package history
+and the independent original blind score are recorded in the evidence JSON.
 
 An independent CRA-side maximum one-to-one IoU scorer is also recorded in the
 evidence file. For T1 General, it matches 138/205 `sure` regions when scoring
@@ -72,10 +73,9 @@ that tier alone, and 186/406 regions across all tiers. The tier-only count can
 differ by one from bbox's whole-form assignment because the two scoring passes
 make different assignments around overlapping regions.
 
-T2203 has no native widget fields to score. The final frozen-OCR package yields
-3,111 valid candidates from 3,114 records across 106 pages; three degenerate
-records are retained as rejected evidence. The package is unseen by bbox tuning,
-but has no native controls for an accuracy comparison.
+T2203 has no native widget fields to score. The current frozen-OCR package has
+3,104 candidates across 106 pages, with no degenerate records. The package is
+unseen by bbox tuning, but has no native controls for an accuracy comparison.
 
 The experiment details, native PDF hashes, independent scores and reported
 handoff counts are in

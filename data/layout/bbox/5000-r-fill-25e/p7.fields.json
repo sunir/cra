@@ -26,17 +26,17 @@
    "id": "p7-1",
    "page": 7,
    "box": [
-    2036,
-    541,
-    2376,
-    585
+    2038,
+    540,
+    2373,
+    586
    ],
    "kind": "text",
    "label": "\u2014",
    "line_number": "122",
    "line_number_from": "same line, left",
    "letter": null,
-   "decimal_divider": null,
+   "decimal_divider": 2300,
    "comb": [],
    "confidence": "sure",
    "section": null,
@@ -45,27 +45,6 @@
   },
   {
    "id": "p7-2",
-   "page": 7,
-   "box": [
-    2300,
-    540,
-    2373,
-    586
-   ],
-   "kind": "text",
-   "label": "Add lines 122 to 124. \u2014",
-   "line_number": "122",
-   "line_number_from": "same line, left",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "likely",
-   "section": null,
-   "table": null,
-   "tick_label": null
-  },
-  {
-   "id": "p7-3",
    "page": 7,
    "box": [
     2037,
@@ -86,7 +65,7 @@
    "tick_label": null
   },
   {
-   "id": "p7-4",
+   "id": "p7-3",
    "page": 7,
    "box": [
     2036,
@@ -107,7 +86,7 @@
    "tick_label": null
   },
   {
-   "id": "p7-5",
+   "id": "p7-4",
    "page": 7,
    "box": [
     1924,
@@ -128,7 +107,7 @@
    "tick_label": null
   },
   {
-   "id": "p7-6",
+   "id": "p7-5",
    "page": 7,
    "box": [
     2035,
@@ -149,7 +128,7 @@
    "tick_label": null
   },
   {
-   "id": "p7-7",
+   "id": "p7-6",
    "page": 7,
    "box": [
     2300,
@@ -160,6 +139,27 @@
    "kind": "text",
    "label": "Line 126 plus line 127",
    "line_number": "127",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p7-7",
+   "page": 7,
+   "box": [
+    2037,
+    756,
+    2300,
+    811
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": "40500",
    "line_number_from": "same line, left",
    "letter": null,
    "decimal_divider": null,
@@ -404,6 +404,27 @@
    "id": "p7-19",
    "page": 7,
    "box": [
+    1587,
+    1250,
+    1850,
+    1306
+   ],
+   "kind": "text",
+   "label": "+",
+   "line_number": "41200",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p7-20",
+   "page": 7,
+   "box": [
     1474,
     1336.6,
     1588,
@@ -422,7 +443,7 @@
    "tick_label": null
   },
   {
-   "id": "p7-20",
+   "id": "p7-21",
    "page": 7,
    "box": [
     950,
@@ -443,7 +464,7 @@
    "tick_label": null
   },
   {
-   "id": "p7-21",
+   "id": "p7-22",
    "page": 7,
    "box": [
     1587,
@@ -464,7 +485,7 @@
    "tick_label": null
   },
   {
-   "id": "p7-22",
+   "id": "p7-23",
    "page": 7,
    "box": [
     1924,
@@ -485,43 +506,22 @@
    "tick_label": null
   },
   {
-   "id": "p7-23",
+   "id": "p7-24",
    "page": 7,
    "box": [
-    2036,
-    1472,
-    2376,
-    1517
+    2038,
+    1471,
+    2373,
+    1518
    ],
    "kind": "text",
    "label": "\u2014",
    "line_number": "41600",
    "line_number_from": "same line, left",
    "letter": null,
-   "decimal_divider": null,
+   "decimal_divider": 2300,
    "comb": [],
    "confidence": "sure",
-   "section": null,
-   "table": null,
-   "tick_label": null
-  },
-  {
-   "id": "p7-24",
-   "page": 7,
-   "box": [
-    2300,
-    1471,
-    2373,
-    1518
-   ],
-   "kind": "text",
-   "label": "Add lines 135 to 137. 41600 \u2014",
-   "line_number": "41600",
-   "line_number_from": "same line, left",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "likely",
    "section": null,
    "table": null,
    "tick_label": null

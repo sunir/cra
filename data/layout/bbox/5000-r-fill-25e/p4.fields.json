@@ -111,6 +111,32 @@
    "page": 4,
    "box": [
     1587,
+    475,
+    1850,
+    531
+   ],
+   "kind": "text",
+   "label": "+",
+   "line_number": "20800",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "RRSP (complete Schedule receipts) deduction 7 and attach",
+    "column_header": "+"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-6",
+   "page": 4,
+   "box": [
+    1587,
     531,
     1850,
     587
@@ -133,7 +159,7 @@
    "tick_label": null
   },
   {
-   "id": "p4-6",
+   "id": "p4-7",
    "page": 4,
    "box": [
     1475,
@@ -154,7 +180,7 @@
    "tick_label": null
   },
   {
-   "id": "p4-7",
+   "id": "p4-8",
    "page": 4,
    "box": [
     688,
@@ -175,7 +201,7 @@
    "tick_label": null
   },
   {
-   "id": "p4-8",
+   "id": "p4-9",
    "page": 4,
    "box": [
     1587,
@@ -196,7 +222,7 @@
    "tick_label": null
   },
   {
-   "id": "p4-9",
+   "id": "p4-10",
    "page": 4,
    "box": [
     1474,
@@ -217,7 +243,7 @@
    "tick_label": null
   },
   {
-   "id": "p4-10",
+   "id": "p4-11",
    "page": 4,
    "box": [
     687,
@@ -243,7 +269,7 @@
    "tick_label": null
   },
   {
-   "id": "p4-11",
+   "id": "p4-12",
    "page": 4,
    "box": [
     584,
@@ -269,7 +295,7 @@
    "tick_label": null
   },
   {
-   "id": "p4-12",
+   "id": "p4-13",
    "page": 4,
    "box": [
     687,
@@ -295,7 +321,7 @@
    "tick_label": null
   },
   {
-   "id": "p4-13",
+   "id": "p4-14",
    "page": 4,
    "box": [
     1093,
@@ -321,7 +347,7 @@
    "tick_label": null
   },
   {
-   "id": "p4-14",
+   "id": "p4-15",
    "page": 4,
    "box": [
     1951,
@@ -347,7 +373,7 @@
    "tick_label": null
   },
   {
-   "id": "p4-15",
+   "id": "p4-16",
    "page": 4,
    "box": [
     1474,
@@ -368,7 +394,7 @@
    "tick_label": null
   },
   {
-   "id": "p4-16",
+   "id": "p4-17",
    "page": 4,
    "box": [
     1474,
@@ -389,7 +415,7 @@
    "tick_label": null
   },
   {
-   "id": "p4-17",
+   "id": "p4-18",
    "page": 4,
    "box": [
     1587,
@@ -415,7 +441,7 @@
    "tick_label": null
   },
   {
-   "id": "p4-18",
+   "id": "p4-19",
    "page": 4,
    "box": [
     1587,
@@ -441,7 +467,7 @@
    "tick_label": null
   },
   {
-   "id": "p4-19",
+   "id": "p4-20",
    "page": 4,
    "box": [
     1587,
@@ -467,7 +493,7 @@
    "tick_label": null
   },
   {
-   "id": "p4-20",
+   "id": "p4-21",
    "page": 4,
    "box": [
     1587,
@@ -488,7 +514,7 @@
    "tick_label": null
   },
   {
-   "id": "p4-21",
+   "id": "p4-22",
    "page": 4,
    "box": [
     1924,
@@ -509,43 +535,22 @@
    "tick_label": null
   },
   {
-   "id": "p4-22",
+   "id": "p4-23",
    "page": 4,
    "box": [
-    2036,
-    1851,
-    2376,
-    1896
+    2038,
+    1850,
+    2373,
+    1897
    ],
    "kind": "text",
    "label": "\u2014",
    "line_number": "23300",
    "line_number_from": "same line, left",
    "letter": null,
-   "decimal_divider": null,
+   "decimal_divider": 2300,
    "comb": [],
    "confidence": "sure",
-   "section": null,
-   "table": null,
-   "tick_label": null
-  },
-  {
-   "id": "p4-23",
-   "page": 4,
-   "box": [
-    2300,
-    1850,
-    2373,
-    1897
-   ],
-   "kind": "text",
-   "label": "Add lines 35 to 52. 23300 \u2014",
-   "line_number": "23300",
-   "line_number_from": "same line, left",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "likely",
    "section": null,
    "table": null,
    "tick_label": null
@@ -771,11 +776,68 @@
    "comb": [],
    "confidence": "sure",
    "section": null,
-   "table": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "line 14600 and the amount on line 23400 is more than $93,454",
+    "column_header": null
+   },
    "tick_label": null
   },
   {
    "id": "p4-33",
+   "page": 4,
+   "box": [
+    2390,
+    2259.6,
+    2445,
+    2334
+   ],
+   "kind": "text",
+   "label": "line 14600 and the amount on line 23400 is more than $93,454",
+   "line_number": "23400",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "line 14600 and the amount on line 23400 is more than $93,454",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-34",
+   "page": 4,
+   "box": [
+    2037,
+    2287,
+    2300,
+    2384
+   ],
+   "kind": "text",
+   "label": "23500 \u2014",
+   "line_number": "23500",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "If \"O\" line 23500. not, enter on",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-35",
    "page": 4,
    "box": [
     1924,

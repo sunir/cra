@@ -1290,19 +1290,19 @@
    "id": "p11-60",
    "page": 11,
    "box": [
-    1975,
+    1763,
     1675,
     2049,
     1725
    ],
    "kind": "text",
-   "label": "NT and NU: Amount from line 58400 on worksheet 58400 56780 +",
+   "label": "+",
    "line_number": "56780",
    "line_number_from": "same line, left",
    "letter": null,
-   "decimal_divider": null,
+   "decimal_divider": 1975,
    "comb": [],
-   "confidence": "likely",
+   "confidence": "sure",
    "section": null,
    "table": null,
    "tick_label": null
@@ -1311,19 +1311,19 @@
    "id": "p11-61",
    "page": 11,
    "box": [
-    2375,
+    2163,
     1675,
     2449,
     1725
    ],
    "kind": "text",
-   "label": "NT and NU: Amount from line 58400 on worksheet 58400 56780 + 56790 +",
+   "label": "+",
    "line_number": "56790",
    "line_number_from": "same line, left",
    "letter": null,
-   "decimal_divider": null,
+   "decimal_divider": 2375,
    "comb": [],
-   "confidence": "likely",
+   "confidence": "sure",
    "section": null,
    "table": null,
    "tick_label": null
@@ -2088,25 +2088,25 @@
    "id": "p11-98",
    "page": 11,
    "box": [
-    1575,
+    1363,
     2175,
     1649,
     2225
    ],
    "kind": "text",
-   "label": "Amount from Schedule (S2)MJ 58640 59460 +",
+   "label": "+",
    "line_number": "59460",
    "line_number_from": "same line, left",
    "letter": null,
-   "decimal_divider": null,
+   "decimal_divider": 1575,
    "comb": [],
-   "confidence": "likely",
+   "confidence": "sure",
    "section": null,
    "table": {
     "row": 1,
-    "column": 4,
+    "column": 3,
     "row_label": "Amount from Schedule (S2)MJ",
-    "column_header": null
+    "column_header": "+"
    },
    "tick_label": null
   },
@@ -2114,25 +2114,25 @@
    "id": "p11-99",
    "page": 11,
    "box": [
-    1975,
+    1763,
     2175,
     2049,
     2225
    ],
    "kind": "text",
-   "label": "Amount from Schedule (S2)MJ 58640 59460 + 56840 +",
+   "label": "+",
    "line_number": "56840",
    "line_number_from": "same line, left",
    "letter": null,
-   "decimal_divider": null,
+   "decimal_divider": 1975,
    "comb": [],
-   "confidence": "likely",
+   "confidence": "sure",
    "section": null,
    "table": {
     "row": 1,
-    "column": 7,
+    "column": 6,
     "row_label": "Amount from Schedule (S2)MJ",
-    "column_header": null
+    "column_header": "+"
    },
    "tick_label": null
   },
@@ -2140,25 +2140,25 @@
    "id": "p11-100",
    "page": 11,
    "box": [
-    2375,
+    2163,
     2175,
     2449,
     2225
    ],
    "kind": "text",
-   "label": "Amount from Schedule (S2)MJ 58640 59460 + 56840 + 56850 +",
+   "label": "+",
    "line_number": "56850",
    "line_number_from": "same line, left",
    "letter": null,
-   "decimal_divider": null,
+   "decimal_divider": 2375,
    "comb": [],
-   "confidence": "likely",
+   "confidence": "sure",
    "section": null,
    "table": {
     "row": 1,
-    "column": 10,
+    "column": 9,
     "row_label": "Amount from Schedule (S2)MJ",
-    "column_header": null
+    "column_header": "+"
    },
    "tick_label": null
   },

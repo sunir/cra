@@ -4,7 +4,7 @@
   "experiment": {
     "project": "P6",
     "hypothesis": "bbox field records and page trees can be imported and matched to CRA-native PDF controls with code-only geometry, without an LLM",
-    "result": "The code-only importer loaded all four final frozen-OCR packages. T2 and Schedule 1 development packages matched 334/346 and 143/145 fillable controls. Final T1 package matched 190/278 controls (139/211 sure regions linked) after bbox tuning on a blank form; the earlier frozen blind score remains 186/278 before tuning. Print-only T2203 imported 3,111 valid regions from 3,114 records across 106 pages, with 3 rejected degenerate boxes."
+    "result": "The CRA importer loaded the four final frozen-OCR packages. T2 and Schedule 1 development handoffs matched 334/346 and 143/145 fillable controls. Current T1 package (bbox 9e5a0d0, tuned after blank-form review) matches 198/278 controls, with 140/207 sure regions linked; the original pre-tuning blind score of 186/278 remains separately recorded. Print-only T2203 imported 3,104 regions across 106 pages with no degenerate records."
   },
   "method": {
     "geometry": "same-page maximum one-to-one bipartite matching",
@@ -19,7 +19,7 @@
       "source_pdf": "data/sources/t2/t2-fill-26e.pdf",
       "source_sha256": "0b242d7ea6f05b532dcb6718d8a7946981b212aa598b679064171a02ba94aaa1",
       "bbox_split": "dev",
-      "bbox_version": "5b5205e7e5dc496926749935c4d0ce95e04a3e83 2026-12-05 02:54:37 -0500",
+      "bbox_version": "9e5a0d02ec4ecb9747d6aa90774cbaca7e933f93 2026-12-05 03:33:11 -0500",
       "ocr_version": "1.0.0+92d1a3c",
       "ocr_mixed": false,
       "page_count": 9,
@@ -111,7 +111,7 @@
       "source_pdf": "data/sources/t2-schedules/t2sch1-fill-25e.pdf",
       "source_sha256": "d439f64ad3477ed2f6bead8a67f2401942bd881fb3b224222f5a9d93de010514",
       "bbox_split": "dev",
-      "bbox_version": "5b5205e7e5dc496926749935c4d0ce95e04a3e83 2026-12-05 02:54:37 -0500",
+      "bbox_version": "9e5a0d02ec4ecb9747d6aa90774cbaca7e933f93 2026-12-05 03:33:11 -0500",
       "ocr_version": "1.0.0+92d1a3c",
       "ocr_mixed": false,
       "page_count": 4,
@@ -203,47 +203,47 @@
       "source_pdf": "data/sources/t1-national/5000-r-fill-25e.pdf",
       "source_sha256": "7ae0da92bce93773648c3ff52da87e2d37b4aab467503cf9d99ef0034239c591",
       "bbox_split": "tuned-after-blank",
-      "bbox_version": "5b5205e7e5dc496926749935c4d0ce95e04a3e83 2026-12-05 02:54:37 -0500",
+      "bbox_version": "9e5a0d02ec4ecb9747d6aa90774cbaca7e933f93 2026-12-05 03:33:11 -0500",
       "ocr_version": "1.0.0+92d1a3c",
       "ocr_mixed": false,
       "page_count": 8,
-      "imported_candidate_count": 397,
+      "imported_candidate_count": 391,
       "imported_page_tree_count": 8,
       "confidence_counts": {
-        "sure": 211,
-        "likely": 112,
-        "review": 74
+        "sure": 207,
+        "likely": 109,
+        "review": 75
       },
       "rejected_candidate_count": 0,
       "bbox_handoff_match_counts": {
         "controls": 286,
         "buttons": 8,
-        "matched": 190,
-        "unmatched": 88,
-        "matched_kind_agrees": 190,
-        "records": 397,
-        "records_with_no_control": 207,
+        "matched": 198,
+        "unmatched": 80,
+        "matched_kind_agrees": 198,
+        "records": 391,
+        "records_with_no_control": 193,
         "records_by_confidence": {
-          "sure": 211,
-          "likely": 112,
-          "review": 74
+          "sure": 207,
+          "likely": 109,
+          "review": 75
         },
-        "sure_records_with_a_control": 139
+        "sure_records_with_a_control": 140
       },
       "native_match_counts": {
         "controls": 286,
         "buttons": 8,
-        "matched": 190,
-        "unmatched": 88,
-        "matched_kind_agrees": 190,
-        "records": 397,
-        "records_with_no_control": 207,
+        "matched": 198,
+        "unmatched": 80,
+        "matched_kind_agrees": 198,
+        "records": 391,
+        "records_with_no_control": 193,
         "records_by_confidence": {
-          "sure": 211,
-          "likely": 112,
-          "review": 74
+          "sure": 207,
+          "likely": 109,
+          "review": 75
         },
-        "sure_records_with_a_control": 139
+        "sure_records_with_a_control": 140
       },
       "geometry_score": {
         "schema": "cra.bbox-widget-score/1",
@@ -289,18 +289,18 @@
       "review_status": "review_required",
       "writable": false,
       "bbox_split_meaning": "first read blind (2026-12-05, bbox 7561055); bbox tuned on it since",
-      "geometry_score_note": "The 186/278 score is the earlier blind handoff. This final package was tuned after examining a blank T1 and is diagnostic, not blind."
+      "geometry_score_note": "The independent geometry_score in this record is the original blind 7561055 snapshot. Current 9e5a0d0 package is tuned-after-blank; current controls matched 198/278, with 140/207 sure regions linked."
     },
     {
       "form": "t2203-25e",
       "source_pdf": "data/sources/t1-t2203/t2203-25e.pdf",
       "source_sha256": "a78d849d0dfe286e7b9750acf8bfccc494c9e59ae3e1d9415c64e379c8d7c48d",
-      "imported_candidate_count": 3114,
+      "imported_candidate_count": 3104,
       "imported_page_tree_count": 106,
       "confidence_counts": {
-        "sure": 2296,
-        "likely": 453,
-        "review": 365
+        "sure": 2331,
+        "likely": 417,
+        "review": 356
       },
       "rejected_candidate_count": 0,
       "native_match_counts": null,
@@ -309,7 +309,7 @@
       "writable": false,
       "status": "superseded_provisional_mixed_ocr_replacement_pending",
       "ocr_mixed": false,
-      "bbox_version": "5b5205e7e5dc496926749935c4d0ce95e04a3e83 2026-12-05 02:54:37 -0500",
+      "bbox_version": "9e5a0d02ec4ecb9747d6aa90774cbaca7e933f93 2026-12-05 03:33:11 -0500",
       "ocr_version": "1.0.0+92d1a3c",
       "bbox_split": "unseen",
       "bbox_split_meaning": "in no bbox split; bbox never tuned on it",
@@ -320,12 +320,12 @@
         "matched": 0,
         "unmatched": 0,
         "matched_kind_agrees": 0,
-        "records": 3114,
-        "records_with_no_control": 3114,
+        "records": 3104,
+        "records_with_no_control": 3104,
         "records_by_confidence": {
-          "sure": 2296,
-          "likely": 453,
-          "review": 365
+          "sure": 2331,
+          "likely": 417,
+          "review": 356
         },
         "sure_records_with_a_control": 0
       }
@@ -338,5 +338,31 @@
     "T2203 starter is mixed-OCR provisional, has no native widgets, and is excluded from current accuracy evidence.",
     "Geometry agreement does not verify tax meaning, bilingual text, OCR correctness, rules, or fill/readback behavior.",
     "All imported records remain review-required and non-writable."
+  ],
+  "t1_package_history": [
+    {
+      "bbox_revision": "7561055",
+      "status": "original blind snapshot",
+      "matched_controls": 186,
+      "fillable_controls": 278,
+      "sure_regions_linked": 137,
+      "sure_regions": 205
+    },
+    {
+      "bbox_revision": "5b5205e",
+      "status": "tuned-after-blank diagnostic",
+      "matched_controls": 190,
+      "fillable_controls": 278,
+      "sure_regions_linked": 139,
+      "sure_regions": 211
+    },
+    {
+      "bbox_revision": "9e5a0d0",
+      "status": "tuned-after-blank diagnostic, current",
+      "matched_controls": 198,
+      "fillable_controls": 278,
+      "sure_regions_linked": 140,
+      "sure_regions": 207
+    }
   ]
 }

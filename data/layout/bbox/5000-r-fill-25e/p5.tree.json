@@ -770,7 +770,7 @@
                   "metadata": {
                     "blank_cell": true,
                     "made_by": "rule_fields",
-                    "blank_id": "b16"
+                    "blank_id": "b17"
                   }
                 }
               ],
@@ -1817,7 +1817,7 @@
                       "metadata": {
                         "blank_cell": true,
                         "made_by": "rule_fields",
-                        "blank_id": "b17"
+                        "blank_id": "b18"
                       }
                     }
                   ],
@@ -2560,7 +2560,7 @@
                       "metadata": {
                         "blank_cell": true,
                         "made_by": "rule_fields",
-                        "blank_id": "b18"
+                        "blank_id": "b19"
                       }
                     }
                   ],
@@ -4640,7 +4640,7 @@
                       "metadata": {
                         "blank_cell": true,
                         "made_by": "rule_fields",
-                        "blank_id": "b19"
+                        "blank_id": "b20"
                       }
                     }
                   ],
@@ -6345,10 +6345,10 @@
                 "height": 3
               },
               "source_bounds": {
-                "left": 2036,
-                "top": 984,
-                "right": 2376,
-                "bottom": 1029
+                "left": 2038,
+                "top": 983,
+                "right": 2300,
+                "bottom": 1030
               },
               "is_leaf": false,
               "split_direction": "row",
@@ -6362,10 +6362,10 @@
                     "height": 3
                   },
                   "source_bounds": {
-                    "left": 2036,
-                    "top": 984,
-                    "right": 2376,
-                    "bottom": 1029
+                    "left": 2038,
+                    "top": 983,
+                    "right": 2300,
+                    "bottom": 1030
                   },
                   "is_leaf": true,
                   "split_direction": null,
@@ -6374,16 +6374,17 @@
                     {
                       "text": "",
                       "bbox": {
-                        "left": 2036,
-                        "top": 984,
-                        "right": 2376,
-                        "bottom": 1029
+                        "left": 2038,
+                        "top": 983,
+                        "right": 2300,
+                        "bottom": 1030
                       },
                       "confidence": 1.0,
                       "metadata": {
                         "blank_cell": true,
-                        "made_by": "rule_fields",
-                        "blank_id": "b20"
+                        "made_by": "blank_cells",
+                        "frame": 21,
+                        "blank_id": "b10"
                       }
                     }
                   ],
@@ -6483,7 +6484,7 @@
                     "blank_cell": true,
                     "made_by": "blank_cells",
                     "frame": 22,
-                    "blank_id": "b10"
+                    "blank_id": "b11"
                   }
                 }
               ],
@@ -17413,7 +17414,7 @@
                         "blank_cell": true,
                         "made_by": "blank_cells",
                         "frame": 40,
-                        "blank_id": "b11"
+                        "blank_id": "b12"
                       }
                     }
                   ],
@@ -17474,7 +17475,7 @@
                     "blank_cell": true,
                     "made_by": "blank_cells",
                     "frame": 41,
-                    "blank_id": "b12"
+                    "blank_id": "b13"
                   }
                 }
               ],
@@ -18000,7 +18001,7 @@
                         "blank_cell": true,
                         "made_by": "blank_cells",
                         "frame": 43,
-                        "blank_id": "b13"
+                        "blank_id": "b14"
                       }
                     }
                   ],
@@ -18354,7 +18355,7 @@
                         "blank_cell": true,
                         "made_by": "blank_cells",
                         "frame": 45,
-                        "blank_id": "b14"
+                        "blank_id": "b15"
                       }
                     }
                   ],
@@ -20054,7 +20055,7 @@
                     "blank_cell": true,
                     "made_by": "blank_cells",
                     "frame": 49,
-                    "blank_id": "b15"
+                    "blank_id": "b16"
                   }
                 }
               ],

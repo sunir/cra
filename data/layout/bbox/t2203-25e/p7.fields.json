@@ -1347,25 +1347,25 @@
    "id": "p7-57",
    "page": 7,
    "box": [
-    1575,
+    1363,
     1525,
     1649,
     1575
    ],
    "kind": "text",
-   "label": "NB and MB: Amount from line 58400 on worksheet 58400 59320 +",
+   "label": "+",
    "line_number": "59320",
    "line_number_from": "same line, left",
    "letter": null,
-   "decimal_divider": null,
+   "decimal_divider": 1575,
    "comb": [],
-   "confidence": "likely",
+   "confidence": "sure",
    "section": null,
    "table": {
     "row": 0,
-    "column": 4,
+    "column": 3,
     "row_label": "NB and MB: Amount from line 58400 on worksheet",
-    "column_header": null
+    "column_header": "+"
    },
    "tick_label": null
   },
@@ -1425,25 +1425,25 @@
    "id": "p7-60",
    "page": 7,
    "box": [
-    2375,
+    2163,
     1525,
     2449,
     1575
    ],
    "kind": "text",
-   "label": "NB and MB: Amount from line 58400 on worksheet 58400 59320 + 56870 +",
+   "label": "+",
    "line_number": "56870",
    "line_number_from": "same line, left",
    "letter": null,
-   "decimal_divider": null,
+   "decimal_divider": 2375,
    "comb": [],
-   "confidence": "likely",
+   "confidence": "sure",
    "section": null,
    "table": {
     "row": 0,
-    "column": 10,
+    "column": 9,
     "row_label": "NB and MB: Amount from line 58400 on worksheet",
-    "column_header": null
+    "column_header": "+"
    },
    "tick_label": null
   },
@@ -1451,25 +1451,25 @@
    "id": "p7-61",
    "page": 7,
    "box": [
-    1575,
+    1363,
     1575,
     1649,
     1625
    ],
    "kind": "text",
-   "label": "Amount from line 58440 on worksheet 58440 59330 +",
+   "label": "+",
    "line_number": "59330",
    "line_number_from": "same line, left",
    "letter": null,
-   "decimal_divider": null,
+   "decimal_divider": 1575,
    "comb": [],
-   "confidence": "likely",
+   "confidence": "sure",
    "section": null,
    "table": {
     "row": 1,
-    "column": 4,
+    "column": 3,
     "row_label": "Amount from line 58440 worksheet on",
-    "column_header": null
+    "column_header": "+"
    },
    "tick_label": null
   },
@@ -1503,25 +1503,25 @@
    "id": "p7-63",
    "page": 7,
    "box": [
-    2375,
+    2163,
     1575,
     2449,
     1625
    ],
    "kind": "text",
-   "label": "Amount from line 58440 on worksheet 58440 59330 + 56320 + 56880 +",
+   "label": "+",
    "line_number": "56880",
    "line_number_from": "same line, left",
    "letter": null,
-   "decimal_divider": null,
+   "decimal_divider": 2375,
    "comb": [],
-   "confidence": "likely",
+   "confidence": "sure",
    "section": null,
    "table": {
     "row": 1,
-    "column": 10,
+    "column": 9,
     "row_label": "Amount from line 58440 worksheet on",
-    "column_header": null
+    "column_header": "+"
    },
    "tick_label": null
   },
@@ -2104,53 +2104,42 @@
    "comb": [],
    "confidence": "sure",
    "section": null,
-   "table": null,
+   "table": {
+    "row": 1,
+    "column": 3,
+    "row_label": "Amount from Schedule (S2)MJ",
+    "column_header": "+"
+   },
    "tick_label": null
   },
   {
    "id": "p7-91",
    "page": 7,
    "box": [
-    2164,
-    1926,
-    2452,
-    1974
+    2163,
+    1925,
+    2449,
+    1975
    ],
    "kind": "text",
    "label": "+",
    "line_number": "56910",
    "line_number_from": "same line, left",
    "letter": null,
-   "decimal_divider": null,
+   "decimal_divider": 2375,
    "comb": [],
    "confidence": "sure",
    "section": null,
-   "table": null,
+   "table": {
+    "row": 1,
+    "column": 8,
+    "row_label": "Amount from Schedule (S2)MJ",
+    "column_header": "+"
+   },
    "tick_label": null
   },
   {
    "id": "p7-92",
-   "page": 7,
-   "box": [
-    2375,
-    1925,
-    2449,
-    1975
-   ],
-   "kind": "text",
-   "label": "Amount from Schedule (S2)MJ 58640 59360 56460 + 56910 +",
-   "line_number": "56910",
-   "line_number_from": "same line, left",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "likely",
-   "section": null,
-   "table": null,
-   "tick_label": null
-  },
-  {
-   "id": "p7-93",
    "page": 7,
    "box": [
     1250,
@@ -2171,7 +2160,7 @@
    "tick_label": null
   },
   {
-   "id": "p7-94",
+   "id": "p7-93",
    "page": 7,
    "box": [
     2164,
@@ -2192,7 +2181,7 @@
    "tick_label": null
   },
   {
-   "id": "p7-95",
+   "id": "p7-94",
    "page": 7,
    "box": [
     2375,
@@ -2213,7 +2202,7 @@
    "tick_label": null
   },
   {
-   "id": "p7-96",
+   "id": "p7-95",
    "page": 7,
    "box": [
     2375,
@@ -2234,22 +2223,43 @@
    "tick_label": null
   },
   {
-   "id": "p7-97",
+   "id": "p7-96",
    "page": 7,
    "box": [
-    1575,
+    1363,
     2075,
     1649,
     2125
    ],
    "kind": "text",
-   "label": "Amount from line 58729 on worksheet 58729 59370 +",
+   "label": "+",
    "line_number": "59370",
    "line_number_from": "same line, left",
    "letter": null,
-   "decimal_divider": null,
+   "decimal_divider": 1575,
    "comb": [],
-   "confidence": "likely",
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p7-97",
+   "page": 7,
+   "box": [
+    1763,
+    2075,
+    2049,
+    2125
+   ],
+   "kind": "text",
+   "label": "+",
+   "line_number": "57840",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": 1975,
+   "comb": [],
+   "confidence": "sure",
    "section": null,
    "table": null,
    "tick_label": null
@@ -2258,46 +2268,25 @@
    "id": "p7-98",
    "page": 7,
    "box": [
-    1975,
+    2163,
     2075,
-    2049,
+    2449,
     2125
    ],
    "kind": "text",
-   "label": "Amount from line 58729 on worksheet 58729 59370 + 57840 +",
-   "line_number": "57840",
+   "label": "+",
+   "line_number": "56920",
    "line_number_from": "same line, left",
    "letter": null,
-   "decimal_divider": null,
+   "decimal_divider": 2375,
    "comb": [],
-   "confidence": "likely",
+   "confidence": "sure",
    "section": null,
    "table": null,
    "tick_label": null
   },
   {
    "id": "p7-99",
-   "page": 7,
-   "box": [
-    2375,
-    2075,
-    2449,
-    2125
-   ],
-   "kind": "text",
-   "label": "Amount from line 58729 on worksheet 58729 59370 + 57840 + 56920 +",
-   "line_number": "56920",
-   "line_number_from": "same line, left",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "likely",
-   "section": null,
-   "table": null,
-   "tick_label": null
-  },
-  {
-   "id": "p7-100",
    "page": 7,
    "box": [
     1361,
@@ -2318,7 +2307,7 @@
    "tick_label": null
   },
   {
-   "id": "p7-101",
+   "id": "p7-100",
    "page": 7,
    "box": [
     1575,
@@ -2339,7 +2328,7 @@
    "tick_label": null
   },
   {
-   "id": "p7-102",
+   "id": "p7-101",
    "page": 7,
    "box": [
     1761,
@@ -2360,7 +2349,7 @@
    "tick_label": null
   },
   {
-   "id": "p7-103",
+   "id": "p7-102",
    "page": 7,
    "box": [
     1975,
@@ -2381,7 +2370,7 @@
    "tick_label": null
   },
   {
-   "id": "p7-104",
+   "id": "p7-103",
    "page": 7,
    "box": [
     2161,
@@ -2402,7 +2391,7 @@
    "tick_label": null
   },
   {
-   "id": "p7-105",
+   "id": "p7-104",
    "page": 7,
    "box": [
     2375,
@@ -2423,7 +2412,7 @@
    "tick_label": null
   },
   {
-   "id": "p7-106",
+   "id": "p7-105",
    "page": 7,
    "box": [
     1575,
@@ -2434,6 +2423,27 @@
    "kind": "text",
    "label": "Subtotal",
    "line_number": "59370",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p7-106",
+   "page": 7,
+   "box": [
+    1975,
+    2176,
+    2049,
+    2225
+   ],
+   "kind": "text",
+   "label": "Subtotal",
+   "line_number": "57840",
    "line_number_from": "list heading",
    "letter": null,
    "decimal_divider": null,
@@ -2447,14 +2457,14 @@
    "id": "p7-107",
    "page": 7,
    "box": [
-    1975,
+    2375,
     2176,
-    2049,
+    2449,
     2225
    ],
    "kind": "text",
    "label": "Subtotal",
-   "line_number": "57840",
+   "line_number": "56920",
    "line_number_from": "list heading",
    "letter": null,
    "decimal_divider": null,
@@ -2468,14 +2478,14 @@
    "id": "p7-108",
    "page": 7,
    "box": [
-    2375,
-    2176,
-    2449,
-    2225
+    1575,
+    2276,
+    1649,
+    2325
    ],
    "kind": "text",
-   "label": "Subtotal",
-   "line_number": "56920",
+   "label": "A",
+   "line_number": "59370",
    "line_number_from": "list heading",
    "letter": null,
    "decimal_divider": null,
@@ -2489,14 +2499,14 @@
    "id": "p7-109",
    "page": 7,
    "box": [
-    1575,
+    1975,
     2276,
-    1649,
+    2049,
     2325
    ],
    "kind": "text",
    "label": "A",
-   "line_number": "59370",
+   "line_number": "57840",
    "line_number_from": "list heading",
    "letter": null,
    "decimal_divider": null,
@@ -2510,27 +2520,6 @@
    "id": "p7-110",
    "page": 7,
    "box": [
-    1975,
-    2276,
-    2049,
-    2325
-   ],
-   "kind": "text",
-   "label": "A",
-   "line_number": "57840",
-   "line_number_from": "list heading",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "likely",
-   "section": null,
-   "table": null,
-   "tick_label": null
-  },
-  {
-   "id": "p7-111",
-   "page": 7,
-   "box": [
     2375,
     2276,
     2449,
@@ -2549,7 +2538,7 @@
    "tick_label": null
   },
   {
-   "id": "p7-112",
+   "id": "p7-111",
    "page": 7,
    "box": [
     1575,
@@ -2570,7 +2559,7 @@
    "tick_label": null
   },
   {
-   "id": "p7-113",
+   "id": "p7-112",
    "page": 7,
    "box": [
     1975,
@@ -2591,7 +2580,7 @@
    "tick_label": null
   },
   {
-   "id": "p7-114",
+   "id": "p7-113",
    "page": 7,
    "box": [
     2375,
@@ -2612,7 +2601,7 @@
    "tick_label": null
   },
   {
-   "id": "p7-115",
+   "id": "p7-114",
    "page": 7,
    "box": [
     1360,
@@ -2633,7 +2622,7 @@
    "tick_label": null
   },
   {
-   "id": "p7-116",
+   "id": "p7-115",
    "page": 7,
    "box": [
     1575,
@@ -2654,7 +2643,7 @@
    "tick_label": null
   },
   {
-   "id": "p7-117",
+   "id": "p7-116",
    "page": 7,
    "box": [
     1760,
@@ -2675,7 +2664,7 @@
    "tick_label": null
   },
   {
-   "id": "p7-118",
+   "id": "p7-117",
    "page": 7,
    "box": [
     1975,
@@ -2696,7 +2685,7 @@
    "tick_label": null
   },
   {
-   "id": "p7-119",
+   "id": "p7-118",
    "page": 7,
    "box": [
     2160,
@@ -2717,7 +2706,7 @@
    "tick_label": null
   },
   {
-   "id": "p7-120",
+   "id": "p7-119",
    "page": 7,
    "box": [
     2375,
@@ -2738,7 +2727,7 @@
    "tick_label": null
   },
   {
-   "id": "p7-121",
+   "id": "p7-120",
    "page": 7,
    "box": [
     1249,
@@ -2759,7 +2748,7 @@
    "tick_label": null
   },
   {
-   "id": "p7-122",
+   "id": "p7-121",
    "page": 7,
    "box": [
     1364,
@@ -2780,7 +2769,7 @@
    "tick_label": null
   },
   {
-   "id": "p7-123",
+   "id": "p7-122",
    "page": 7,
    "box": [
     1648,
@@ -2801,7 +2790,7 @@
    "tick_label": null
   },
   {
-   "id": "p7-124",
+   "id": "p7-123",
    "page": 7,
    "box": [
     1764,
@@ -2822,7 +2811,7 @@
    "tick_label": null
   },
   {
-   "id": "p7-125",
+   "id": "p7-124",
    "page": 7,
    "box": [
     2048,
@@ -2843,7 +2832,7 @@
    "tick_label": null
   },
   {
-   "id": "p7-126",
+   "id": "p7-125",
    "page": 7,
    "box": [
     2164,
@@ -2864,7 +2853,7 @@
    "tick_label": null
   },
   {
-   "id": "p7-127",
+   "id": "p7-126",
    "page": 7,
    "box": [
     1250,
@@ -2885,7 +2874,7 @@
    "tick_label": null
   },
   {
-   "id": "p7-128",
+   "id": "p7-127",
    "page": 7,
    "box": [
     2051,
