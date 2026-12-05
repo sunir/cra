@@ -48146,7 +48146,8 @@
           "fill": 0.9,
           "close": 2,
           "min_confidence": 0.97
-        }
+        },
+        "inside_median": 255
       },
       "source_index": 0
     },
@@ -48165,7 +48166,8 @@
           "fill": 0.9,
           "close": 2,
           "min_confidence": 0.97
-        }
+        },
+        "inside_median": 255
       },
       "source_index": 1
     },

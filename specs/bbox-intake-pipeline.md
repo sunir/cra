@@ -56,7 +56,7 @@ them; bbox cannot see invisible controls.
 The focused evidence table below shows five representative handoffs: English T2
 2026, T2 Schedule 1 2025, T1 General 5000-R 2025, print-only T2203 2025, and
 checkbox-heavy T1 Schedule 6 2025. The separate 40-form development batch also
-uses bbox revision `ca66935` and OCR build `060c0d4` on every page. Field regions,
+uses bbox revision `4e99411` and OCR build `61eb97d` on every page. Field regions,
 full page trees, PDF widget matches, and provenance are tracked under
 `data/layout/bbox/`.
 
@@ -70,8 +70,8 @@ full page trees, PDF widget matches, and provenance are tracked under
 T2, Schedule 1, and T1 Schedule 6 are development data; they do not count as
 blind validation. Correction: T1 General was in bbox's held-out check split at
 its first score: 186 of 278 fillable controls matched and 137 of 205 `sure`
-regions matched. bbox retired it from held-out use after that score. bbox then examined a blank T1 and tuned the detector. The current package has 392 regions (152 sure, 145 likely, 95 review) and
-matches 258 of 278 controls; 129 of 152 sure regions link. All previously
+regions matched. bbox retired it from held-out use after that score. bbox then examined a blank T1 and tuned the detector. The current package has 392 regions (147 sure, 145 likely, 100 review) and
+matches 258 of 278 controls; 129 of 147 sure regions link. All previously
 prioritized T1 fields now match. The Schedule 6 sample matched every checkbox
 and 53 of 62 text controls. The remaining misses are mostly printed tax
 chart constants and the province dropdown; day-cell geometry still needs OCR review. Treat the current score as a tuned
@@ -82,7 +82,8 @@ and the independent original blind score are recorded in the evidence JSON.
 
 bbox supplied a reproducible development batch covering 40 forms. CRA imported
 all **6,472 handoff records and 153 page trees**; bbox removed three zero-width
-T4 page-edge slivers before delivery, so there were no rejected records. The batch reports 4,685 of
+T4 page-edge slivers before delivery, so there were no rejected records. The current
+confidence totals are 4,748 sure, 572 likely, and 1,152 review. The batch reports 4,685 of
 5,187 fillable controls matched; 36 PDFs had exact catalog artifact/widget
 records, allowing CRA to verify 4,487 matches. Four PDFs had no catalog artifact
 rows, and their original bbox manifest lacked form identity. Their exact hashes
@@ -106,14 +107,16 @@ Comparing bbox `7561055` with `e98e731` (then confidence-only `53c4619`), review
 rose from **3,801/4,791 (79.3%)** to **3,934/4,791 (82.1%)**. Before confidence
 recalibration, sure-tier text field detection rose from **3,497/4,791 (73.0%)**
 to **3,531/4,791 (73.7%)**. Across that geometry update, records on no PDF
-field fell from 1,729 to 1,474. A later confidence-only change raised reported
-sure precision from **91.5%** to **93.8%**, then to **95.5%**. The second confidence
-revision moved 81 records on no PDF field and 71 real fields from sure to review.
-Sure now covers 72% of text fields; review-or-better stays 82%. Geometry, record
-count, OCR and tick matches did not change; ticks remain **469/476**. The packages remain
-sealed, so CRA cannot independently inspect or reproduce per-form scores. These
-are geometry results, not semantic-field or tax-rule accuracy. The report and
-limitations are recorded in the evidence JSON.
+field fell from 1,729 to 1,474. Confidence-only revisions on the earlier OCR build raised reported sure precision
+from **91.5%** to **93.8%**, then **95.5%**; the latter moved 81 non-field records
+and 71 real fields from sure to review. bbox has now rebuilt the 42 handoffs with
+OCR `61eb97d` and bbox `4e99411`. On the same 44 sealed check forms, bbox reports
+**94.2% to 94.9%** sure precision for this new OCR/confidence revision, with 28
+non-field records still sure and no real field lost; review-or-better is unchanged.
+Because OCR changed, this result is not directly comparable to the earlier build’s
+95.5%. The packages remain sealed, so CRA cannot independently inspect or
+reproduce per-form scores. These are geometry results, not semantic-field or
+tax-rule accuracy. The report and limitations are recorded in the evidence JSON.
 
 An independent CRA-side maximum one-to-one IoU scorer is also recorded in the
 evidence file. For T1 General, it matches 138/205 `sure` regions when scoring

@@ -12146,7 +12146,8 @@
                       "min_height": 6,
                       "max_height": 67,
                       "min_box": 60
-                    }
+                    },
+                    "inside_median": 240
                   },
                   "source_index": 8
                 }
@@ -14271,7 +14272,8 @@
           "fill": 0.9,
           "close": 2,
           "min_confidence": 0.97
-        }
+        },
+        "inside_median": 255
       },
       "source_index": 0
     },
@@ -14290,7 +14292,8 @@
           "fill": 0.9,
           "close": 2,
           "min_confidence": 0.97
-        }
+        },
+        "inside_median": 240
       },
       "source_index": 1
     },
@@ -14310,7 +14313,8 @@
           "min_height": 6,
           "max_height": 67,
           "min_box": 60
-        }
+        },
+        "inside_median": 240
       },
       "source_index": 6
     },
@@ -14330,7 +14334,8 @@
           "min_height": 6,
           "max_height": 67,
           "min_box": 60
-        }
+        },
+        "inside_median": 240
       },
       "source_index": 7
     },

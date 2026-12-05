@@ -3,23 +3,23 @@
  "source_sha256": "32827b2773fce2d4caab493809e2874949c5d5d2c800b7a7b2b2177c91534656",
  "split": "dev",
  "split_meaning": "bbox used this form to tune; not a blind result",
- "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
- "ocr_version": "1.0.0+060c0d4",
+ "bbox_version": "4e9941169dcc9617134fd7cc3214cbc236f74f3e 2026-12-05 12:36:31 -0500",
+ "ocr_version": "1.0.0+61eb97d",
  "ocr_builds": [
-  "1.0.0+060c0d4"
+  "1.0.0+61eb97d"
  ],
  "ocr_build_by_page": {
-  "1": "1.0.0+060c0d4",
-  "2": "1.0.0+060c0d4",
-  "3": "1.0.0+060c0d4",
-  "4": "1.0.0+060c0d4",
-  "5": "1.0.0+060c0d4",
-  "6": "1.0.0+060c0d4",
-  "7": "1.0.0+060c0d4",
-  "8": "1.0.0+060c0d4",
-  "9": "1.0.0+060c0d4",
-  "10": "1.0.0+060c0d4",
-  "11": "1.0.0+060c0d4"
+  "1": "1.0.0+61eb97d",
+  "2": "1.0.0+61eb97d",
+  "3": "1.0.0+61eb97d",
+  "4": "1.0.0+61eb97d",
+  "5": "1.0.0+61eb97d",
+  "6": "1.0.0+61eb97d",
+  "7": "1.0.0+61eb97d",
+  "8": "1.0.0+61eb97d",
+  "9": "1.0.0+61eb97d",
+  "10": "1.0.0+61eb97d",
+  "11": "1.0.0+61eb97d"
  },
  "ocr_mixed": false,
  "coordinates": "page pixels at 300 dpi, top-left origin, crop-relative like your display_bbox; points = px * 72 / 300",
@@ -30,6 +30,6 @@
   "bbox pN.doc.json render fields > pN.fields.json",
   "tmp/cra/handoff.py (bbox repo) matches records to description.json controls, IoU >= 0.5 on the same page"
  ],
- "made": "2026-12-05T09:48:31-05:00",
+ "made": "2026-12-05T12:39:18-05:00",
  "status_rule": "every record is a candidate (sure) or review_required (likely, review); none is an approved mapping"
 }

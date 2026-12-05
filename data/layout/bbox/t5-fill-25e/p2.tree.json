@@ -1038,7 +1038,8 @@
                   "fill": 0.9,
                   "close": 2,
                   "min_confidence": 0.97
-                }
+                },
+                "inside_median": 255
               },
               "source_index": 1
             }
@@ -2131,7 +2132,8 @@
                   "fill": 0.9,
                   "close": 2,
                   "min_confidence": 0.97
-                }
+                },
+                "inside_median": 255
               },
               "source_index": 2
             }
@@ -3894,7 +3896,8 @@
                   "fill": 0.9,
                   "close": 2,
                   "min_confidence": 0.97
-                }
+                },
+                "inside_median": 255
               },
               "source_index": 4
             }
@@ -4374,7 +4377,8 @@
                   "fill": 0.9,
                   "close": 2,
                   "min_confidence": 0.97
-                }
+                },
+                "inside_median": 255
               },
               "source_index": 3
             }
@@ -11964,7 +11968,8 @@
                           "fill": 0.9,
                           "close": 2,
                           "min_confidence": 0.97
-                        }
+                        },
+                        "inside_median": 255
                       },
                       "source_index": 5
                     }
@@ -16933,7 +16938,8 @@
                               "fill": 0.9,
                               "close": 2,
                               "min_confidence": 0.97
-                            }
+                            },
+                            "inside_median": 255
                           },
                           "source_index": 6
                         }
@@ -17595,7 +17601,8 @@
                               "fill": 0.9,
                               "close": 2,
                               "min_confidence": 0.97
-                            }
+                            },
+                            "inside_median": 255
                           },
                           "source_index": 7
                         }
@@ -21958,7 +21965,8 @@
                           "SIDE_BOUND": 0.8,
                           "TINT_SIDES": 2,
                           "RECT_FILL": 0.85
-                        }
+                        },
+                        "inside_median": 255
                       },
                       "source_index": 16
                     }
@@ -25465,7 +25473,8 @@
                       "SIDE_BOUND": 0.8,
                       "TINT_SIDES": 2,
                       "RECT_FILL": 0.85
-                    }
+                    },
+                    "inside_median": 255
                   },
                   "source_index": 17
                 }
@@ -31186,7 +31195,8 @@
                                   "fill": 0.9,
                                   "close": 2,
                                   "min_confidence": 0.97
-                                }
+                                },
+                                "inside_median": 255
                               },
                               "source_index": 8
                             }
@@ -32572,7 +32582,8 @@
                               "fill": 0.9,
                               "close": 2,
                               "min_confidence": 0.97
-                            }
+                            },
+                            "inside_median": 255
                           },
                           "source_index": 10
                         }
@@ -33684,7 +33695,8 @@
                                   "fill": 0.9,
                                   "close": 2,
                                   "min_confidence": 0.97
-                                }
+                                },
+                                "inside_median": 255
                               },
                               "source_index": 11
                             }
@@ -34667,7 +34679,8 @@
                                   "fill": 0.9,
                                   "close": 2,
                                   "min_confidence": 0.97
-                                }
+                                },
+                                "inside_median": 255
                               },
                               "source_index": 12
                             }
@@ -35718,7 +35731,8 @@
                           "fill": 0.9,
                           "close": 2,
                           "min_confidence": 0.97
-                        }
+                        },
+                        "inside_median": 255
                       },
                       "source_index": 13
                     }
@@ -37166,7 +37180,8 @@
                               "min_height": 4,
                               "max_height": 47,
                               "min_box": 42
-                            }
+                            },
+                            "inside_median": 255
                           },
                           "source_index": 15
                         }
@@ -39074,7 +39089,8 @@
           "fill": 0.9,
           "close": 2,
           "min_confidence": 0.97
-        }
+        },
+        "inside_median": 255
       },
       "source_index": 0
     },
@@ -39093,7 +39109,8 @@
           "fill": 0.9,
           "close": 2,
           "min_confidence": 0.97
-        }
+        },
+        "inside_median": 255
       },
       "source_index": 9
     },

@@ -930,7 +930,8 @@
                                       "min_height": 5,
                                       "max_height": 53,
                                       "min_box": 47
-                                    }
+                                    },
+                                    "inside_median": 255
                                   },
                                   "source_index": 4
                                 }
@@ -1309,7 +1310,8 @@
                                       "min_height": 5,
                                       "max_height": 53,
                                       "min_box": 47
-                                    }
+                                    },
+                                    "inside_median": 255
                                   },
                                   "source_index": 5
                                 }
@@ -1586,7 +1588,8 @@
                                       "min_height": 5,
                                       "max_height": 53,
                                       "min_box": 47
-                                    }
+                                    },
+                                    "inside_median": 255
                                   },
                                   "source_index": 6
                                 }
@@ -2014,7 +2017,8 @@
                                   "min_height": 5,
                                   "max_height": 53,
                                   "min_box": 47
-                                }
+                                },
+                                "inside_median": 255
                               },
                               "source_index": 7
                             }
@@ -2090,7 +2094,8 @@
                                       "min_height": 5,
                                       "max_height": 53,
                                       "min_box": 47
-                                    }
+                                    },
+                                    "inside_median": 255
                                   },
                                   "source_index": 8
                                 }
@@ -2684,7 +2689,8 @@
                                       "min_height": 5,
                                       "max_height": 53,
                                       "min_box": 47
-                                    }
+                                    },
+                                    "inside_median": 255
                                   },
                                   "source_index": 9
                                 }
@@ -3166,7 +3172,8 @@
                               "min_height": 5,
                               "max_height": 53,
                               "min_box": 47
-                            }
+                            },
+                            "inside_median": 255
                           },
                           "source_index": 10
                         }
@@ -3928,7 +3935,8 @@
                           "min_height": 5,
                           "max_height": 53,
                           "min_box": 47
-                        }
+                        },
+                        "inside_median": 255
                       },
                       "source_index": 11
                     }
@@ -4656,7 +4664,8 @@
                   "fill": 0.9,
                   "close": 2,
                   "min_confidence": 0.97
-                }
+                },
+                "inside_median": 255
               },
               "legends": [
                 {
@@ -5391,7 +5400,8 @@
                               "fill": 0.9,
                               "close": 2,
                               "min_confidence": 0.97
-                            }
+                            },
+                            "inside_median": 255
                           },
                           "source_index": 2
                         }
@@ -7571,7 +7581,8 @@
                       "fill": 0.9,
                       "close": 2,
                       "min_confidence": 0.97
-                    }
+                    },
+                    "inside_median": 255
                   },
                   "legends": [
                     {

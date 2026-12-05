@@ -4,7 +4,7 @@
   "experiment": {
     "project": "P6",
     "hypothesis": "bbox field records and page trees can be imported and matched to CRA-native PDF controls with code-only geometry, without an LLM",
-    "result": "The CRA importer loaded four final full-form OCR handoffs plus a checkbox-heavy T1 Schedule 6 sample. T2 and Schedule 1 development handoffs matched 334/346 and 143/145 fillable controls. Current T1 General package (bbox 29e3d54, tuned after blank-form review) matches 258/278 controls; its original 186/278 result was a genuine first blind read while on bbox held-out check, and all later T1 General results are tuned. T1 Schedule 6 development sample matched 65/82 controls (all 12 checkboxes and 53/62 text controls); T2203 imported 2,948 regions across 106 pages. A 40-form dev-half batch was also imported (bbox e98e731, OCR 060c0d4): 6,472 handoff records across 153 pages; all 6,472 valid candidates were stored with zero rejections after bbox removed the T4 page-edge slivers. Thirty-six source PDFs had catalog artifact rows; four exact-hash PDFs were accepted directly and their bbox-reported widget links remain unverified. The four uncatalogued sources were joined to the bilingual form index by filename/form identity where available: T5008, T5SUM, T4 2026, and local T2202 2025. Their layout candidates now appear in the all-form ledger; only the T2202 source URL remains unresolved against the pinned index snapshot. The two focused packages (T1 General and T2203) were also refreshed at e98e731 without rereading OCR pages; their counts and scores are unchanged. Separately, bbox reports a one-time aggregate score on 44 sealed check forms (excluding breached T1 General): review-or-better text-field recall improved from 3,801/4,791 (79.3%) to 3,934/4,791 (82.1%); sure-tier recall from 3,497/4,791 (73.0%) to 3,531/4,791 (73.7%), with 91% sure precision; non-field records fell 1,729 to 1,474; tick matches remained 469/476. A subsequent confidence-only revision (bbox 53c4619) raised reported sure precision on the same sealed check set from 91.5% to 93.8%: 112 no-field records and 18 real-field records were moved from sure to review. Review-or-better detection stayed 3,934/4,791; boxes, IDs, record counts, OCR build, and tick matches did not change. A further confidence-only revision (bbox ca66935) raised reported sure precision on the same sealed check set from 93.8% to 95.5%; 81 records on no PDF field and 71 real fields moved from sure to review. Sure now covers 72% of text fields, while review-or-better remains 82%; boxes, IDs, counts, OCR and ticks are unchanged."
+    "result": "The CRA importer loaded four final full-form OCR handoffs plus a checkbox-heavy T1 Schedule 6 sample. T2 and Schedule 1 development handoffs matched 334/346 and 143/145 fillable controls. The current T1 General package (bbox 4e99411, OCR 61eb97d, tuned after blank-form review) matches 258/278 controls; its original 186/278 result was a genuine first blind read while on bbox held-out check, and all later T1 General results are tuned. T1 Schedule 6 development sample matched 65/82 controls (all 12 checkboxes and 53/62 text controls); T2203 imported 2,948 regions across 106 pages. A 40-form dev-half batch was also imported (bbox e98e731, OCR 060c0d4): 6,472 handoff records across 153 pages; all 6,472 valid candidates were stored with zero rejections after bbox removed the T4 page-edge slivers. Thirty-six source PDFs had catalog artifact rows; four exact-hash PDFs were accepted directly and their bbox-reported widget links remain unverified. The four uncatalogued sources were joined to the bilingual form index by filename/form identity where available: T5008, T5SUM, T4 2026, and local T2202 2025. Their layout candidates now appear in the all-form ledger; only the T2202 source URL remains unresolved against the pinned index snapshot. The two focused packages (T1 General and T2203) were also refreshed at e98e731 without rereading OCR pages; their counts and scores are unchanged. Separately, bbox reports a one-time aggregate score on 44 sealed check forms (excluding breached T1 General): review-or-better text-field recall improved from 3,801/4,791 (79.3%) to 3,934/4,791 (82.1%); sure-tier recall from 3,497/4,791 (73.0%) to 3,531/4,791 (73.7%), with 91% sure precision; non-field records fell 1,729 to 1,474; tick matches remained 469/476. A subsequent confidence-only revision (bbox 53c4619) raised reported sure precision on the same sealed check set from 91.5% to 93.8%: 112 no-field records and 18 real-field records were moved from sure to review. Review-or-better detection stayed 3,934/4,791; boxes, IDs, record counts, OCR build, and tick matches did not change. A further confidence-only revision (bbox ca66935) raised reported sure precision on the same sealed check set from 93.8% to 95.5%; 81 records on no PDF field and 71 real fields moved from sure to review. Sure now covers 72% of text fields, while review-or-better remains 82%; boxes, IDs, counts, OCR and ticks are unchanged. New bbox handoffs were imported for all 42 packages at bbox 4e99411 and OCR 61eb97d, with no mixed OCR pages. The 40-form batch remains 6,472 candidates across 153 pages and zero rejects; confidence totals are 4,748 sure, 572 likely, and 1,152 review. Focused control matches are unchanged (T2 334/346, Schedule 1 143/145, T1 General 258/278, Schedule 6 65/82); T2203 remains 2,948 regions. bbox separately reports the 44-form sealed-check result at 94.2% to 94.9% sure precision on the new OCR/confidence revision, with 28 non-field records still sure, no real field lost, and review-or-better unchanged. This is not directly comparable to the prior OCR build’s reported 95.5%."
   },
   "method": {
     "geometry": "same-page maximum one-to-one bipartite matching",
@@ -19,8 +19,8 @@
       "source_pdf": "data/sources/t2/t2-fill-26e.pdf",
       "source_sha256": "0b242d7ea6f05b532dcb6718d8a7946981b212aa598b679064171a02ba94aaa1",
       "bbox_split": "dev",
-      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
-      "ocr_version": "1.0.0+060c0d4",
+      "bbox_version": "4e9941169dcc9617134fd7cc3214cbc236f74f3e 2026-12-05 12:36:31 -0500",
+      "ocr_version": "1.0.0+61eb97d",
       "ocr_mixed": false,
       "page_count": 9,
       "imported_candidate_count": 442,
@@ -47,19 +47,19 @@
         "sure_records_with_a_control": 333
       },
       "native_match_counts": {
-        "controls": 368,
         "buttons": 22,
+        "controls": 368,
         "matched": 334,
-        "unmatched": 12,
         "matched_kind_agrees": 330,
         "records": 442,
-        "records_with_no_control": 108,
         "records_by_confidence": {
-          "sure": 369,
           "likely": 0,
-          "review": 73
+          "review": 73,
+          "sure": 369
         },
-        "sure_records_with_a_control": 333
+        "records_with_no_control": 108,
+        "sure_records_with_a_control": 333,
+        "unmatched": 12
       },
       "geometry_score": {
         "schema": "cra.bbox-widget-score/1",
@@ -111,8 +111,8 @@
       "source_pdf": "data/sources/t2-schedules/t2sch1-fill-25e.pdf",
       "source_sha256": "d439f64ad3477ed2f6bead8a67f2401942bd881fb3b224222f5a9d93de010514",
       "bbox_split": "dev",
-      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
-      "ocr_version": "1.0.0+060c0d4",
+      "bbox_version": "4e9941169dcc9617134fd7cc3214cbc236f74f3e 2026-12-05 12:36:31 -0500",
+      "ocr_version": "1.0.0+61eb97d",
       "ocr_mixed": false,
       "page_count": 4,
       "imported_candidate_count": 160,
@@ -139,19 +139,19 @@
         "sure_records_with_a_control": 143
       },
       "native_match_counts": {
-        "controls": 149,
         "buttons": 4,
+        "controls": 149,
         "matched": 143,
-        "unmatched": 2,
         "matched_kind_agrees": 143,
         "records": 160,
-        "records_with_no_control": 17,
         "records_by_confidence": {
-          "sure": 147,
           "likely": 0,
-          "review": 13
+          "review": 13,
+          "sure": 147
         },
-        "sure_records_with_a_control": 143
+        "records_with_no_control": 17,
+        "sure_records_with_a_control": 143,
+        "unmatched": 2
       },
       "geometry_score": {
         "schema": "cra.bbox-widget-score/1",
@@ -203,16 +203,16 @@
       "source_pdf": "data/sources/t1-national/5000-r-fill-25e.pdf",
       "source_sha256": "7ae0da92bce93773648c3ff52da87e2d37b4aab467503cf9d99ef0034239c591",
       "bbox_split": "tuned-after-blank",
-      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
-      "ocr_version": "1.0.0+060c0d4",
+      "bbox_version": "4e9941169dcc9617134fd7cc3214cbc236f74f3e 2026-12-05 12:36:31 -0500",
+      "ocr_version": "1.0.0+61eb97d",
       "ocr_mixed": false,
       "page_count": 8,
       "imported_candidate_count": 392,
       "imported_page_tree_count": 8,
       "confidence_counts": {
-        "sure": 152,
+        "sure": 147,
         "likely": 145,
-        "review": 95
+        "review": 100
       },
       "rejected_candidate_count": 0,
       "bbox_handoff_match_counts": {
@@ -231,19 +231,19 @@
         "sure_records_with_a_control": 129
       },
       "native_match_counts": {
-        "controls": 286,
         "buttons": 8,
+        "controls": 286,
         "matched": 258,
-        "unmatched": 20,
         "matched_kind_agrees": 258,
         "records": 392,
-        "records_with_no_control": 134,
         "records_by_confidence": {
-          "sure": 152,
           "likely": 145,
-          "review": 95
+          "review": 100,
+          "sure": 147
         },
-        "sure_records_with_a_control": 129
+        "records_with_no_control": 134,
+        "sure_records_with_a_control": 129,
+        "unmatched": 20
       },
       "geometry_score": {
         "schema": "cra.bbox-widget-score/1",
@@ -289,7 +289,7 @@
       "review_status": "review_required",
       "writable": false,
       "bbox_split_meaning": "first read blind (2026-12-05, bbox 7561055); bbox tuned on it since",
-      "geometry_score_note": "The independent geometry_score is the original blind 7561055 snapshot. Current 29e3d54 package (OCR 060c0d4) is tuned-after-blank; it matches 258/278 controls and includes all previously prioritized T1 controls."
+      "geometry_score_note": "The independent geometry_score is the original blind 7561055 snapshot. Current 4e99411 package (OCR 61eb97d) is tuned-after-blank; it matches 258/278 controls. Current confidence is 147 sure, 145 likely, 100 review; 129/147 sure records link."
     },
     {
       "form": "t2203-25e",
@@ -303,14 +303,28 @@
         "review": 521
       },
       "rejected_candidate_count": 0,
-      "native_match_counts": null,
+      "native_match_counts": {
+        "buttons": 0,
+        "controls": 0,
+        "matched": 0,
+        "matched_kind_agrees": 0,
+        "records": 2948,
+        "records_by_confidence": {
+          "likely": 265,
+          "review": 521,
+          "sure": 2162
+        },
+        "records_with_no_control": 2948,
+        "sure_records_with_a_control": 0,
+        "unmatched": 0
+      },
       "geometry_score": null,
       "review_status": "review_required",
       "writable": false,
-      "status": "superseded_provisional_mixed_ocr_replacement_pending",
+      "status": "current frozen OCR package; no native widgets; review-only",
       "ocr_mixed": false,
-      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
-      "ocr_version": "1.0.0+060c0d4",
+      "bbox_version": "4e9941169dcc9617134fd7cc3214cbc236f74f3e 2026-12-05 12:36:31 -0500",
+      "ocr_version": "1.0.0+61eb97d",
       "bbox_split": "unseen",
       "bbox_split_meaning": "in no bbox split; bbox never tuned on it",
       "page_count": 106,
@@ -335,8 +349,8 @@
       "source_pdf": "data/sources/t1-ontario/5000-s6-fill-25e.pdf",
       "source_sha256": "a31ecaf0c664485b616c6726ba14b0194891ae81e6297abfd28adcee3da78574",
       "bbox_split": "dev",
-      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
-      "ocr_version": "1.0.0+060c0d4",
+      "bbox_version": "4e9941169dcc9617134fd7cc3214cbc236f74f3e 2026-12-05 12:36:31 -0500",
+      "ocr_version": "1.0.0+61eb97d",
       "ocr_mixed": false,
       "page_count": 5,
       "imported_candidate_count": 104,
@@ -363,19 +377,19 @@
         "sure_records_with_a_control": 56
       },
       "native_match_counts": {
-        "controls": 82,
         "buttons": 8,
+        "controls": 82,
         "matched": 65,
-        "unmatched": 9,
         "matched_kind_agrees": 65,
         "records": 104,
-        "records_with_no_control": 39,
         "records_by_confidence": {
-          "sure": 62,
           "likely": 27,
-          "review": 15
+          "review": 15,
+          "sure": 62
         },
-        "sure_records_with_a_control": 56
+        "records_with_no_control": 39,
+        "sure_records_with_a_control": 56,
+        "unmatched": 9
       },
       "review_status": "review_required",
       "writable": false,
@@ -387,7 +401,7 @@
     "T2 and T2 Schedule 1 were used to tune bbox and are development data.",
     "T1 General 5000-R is one blind form only and is not a general performance estimate; bbox recorded the initial score before tuning on it.",
     "The blind T1 bbox handoff linked 137/205 sure-tier records (66.8%); an independent sure-only maximum matching assigns 138/205 (67.3%) due to different assignment among overlapping regions.",
-    "T2203 starter is mixed-OCR provisional, has no native widgets, and is excluded from current accuracy evidence.",
+    "T2203 now uses a uniform frozen OCR build 61eb97d across all 106 pages; it remains a print-only form with no native widgets and is excluded from accuracy evidence.",
     "Geometry agreement does not verify tax meaning, bilingual text, OCR correctness, rules, or fill/readback behavior.",
     "All imported records remain review-required and non-writable."
   ],
@@ -476,26 +490,50 @@
     {
       "bbox_revision": "ca66935",
       "ocr_version": "060c0d4",
-      "status": "tuned-after-blank diagnostic, current; confidence-only change",
+      "status": "superseded; confidence-only change on OCR 060c0d4",
       "matched_controls": 258,
       "fillable_controls": 278,
       "sure_regions_linked": 129,
       "sure_regions": 152
+    },
+    {
+      "bbox_revision": "4e99411",
+      "ocr_version": "61eb97d",
+      "status": "current tuned-after-blank diagnostic; OCR rebuild and confidence update",
+      "matched_controls": 258,
+      "fillable_controls": 278,
+      "sure_regions_linked": 129,
+      "sure_regions": 147,
+      "likely_regions": 145,
+      "review_regions": 100,
+      "priority_fields_matched": [
+        "DOB",
+        "date of death",
+        "marital status change date",
+        "Canada entry date",
+        "Canada departure date",
+        "line 23600",
+        "line 26000",
+        "line 96",
+        "line 167",
+        "lines 21900-22200",
+        "lines 42100/42120"
+      ]
     }
   ],
   "dev40_batch": {
     "manifest": "data/layout/bbox/DEV40_MANIFEST.json",
-    "manifest_sha256": "ac992cf46a060f7fb48cfc3d2bc172d15a572592ec76add6051ca6405e06a6c4",
+    "manifest_sha256": "6919f8b26c5e9e6c05f0c7d07edaedbb0f8d0eb7b362eb8cb685513b11eebebe",
     "bbox_split": "dev (bbox tuned on these forms; not held-out evidence)",
-    "bbox_version": "ca66935",
-    "ocr_version": "1.0.0+060c0d4",
+    "bbox_version": "4e99411",
+    "ocr_version": "1.0.0+61eb97d",
     "package_count": 40,
     "page_count": 153,
     "record_count": 6472,
     "confidence_counts": {
-      "sure": 4800,
+      "sure": 4748,
       "likely": 572,
-      "review": 1100
+      "review": 1152
     },
     "native_controls_including_buttons": 5551,
     "native_buttons": 364,
@@ -591,8 +629,8 @@
       }
     },
     "sure_precision_pct_at_e98": 91.5,
-    "sure_precision_pct_reported": 95.5,
-    "confidence_precision_change_note": "bbox reports confidence-only revisions: first 112 no-field records and 18 real-field records, then 81 no-field records and 71 real-field records were moved from sure into review. Packages remain sealed.",
+    "sure_precision_pct_reported": 94.9,
+    "confidence_precision_change_note": "bbox reports confidence-only revisions: first 112 no-field records and 18 real-field records, then 81 no-field records and 71 real-field records were moved from sure into review. Packages remain sealed. Latest OCR+confidence rebuild 61eb97d/4e99411 is separately reported by bbox as 94.2% to 94.9%, with 28 non-field records left in sure and no real field lost; review-or-better is unchanged.",
     "confidence_revision_history": [
       {
         "from": "e98e731",
@@ -616,7 +654,31 @@
         "real_field_records_demoted_to_review": 71,
         "sure_text_field_coverage_pct": 72,
         "review_or_better_unchanged_pct": 82
+      },
+      {
+        "from": "OCR+confidence baseline (bbox report)",
+        "to": "OCR 61eb97d + bbox 4e99411",
+        "sure_precision_pct": {
+          "from": 94.2,
+          "to": 94.9
+        },
+        "non_field_records_remaining_sure": 28,
+        "real_field_records_demoted": 0,
+        "review_or_better_unchanged": true,
+        "comparison_note": "new OCR build; not directly comparable to prior-build 95.5%"
       }
-    ]
+    ],
+    "latest_revision": {
+      "ocr_version": "1.0.0+61eb97d",
+      "bbox_version": "4e99411",
+      "comparison_sure_precision_pct": {
+        "from": 94.2,
+        "to": 94.9
+      },
+      "non_field_records_remaining_sure": 28,
+      "real_field_records_demoted": 0,
+      "review_or_better_unchanged": true,
+      "scoring_note": "bbox-reported aggregate on the same 44 sealed check forms; this revision changed OCR as well as confidence, so it is not directly comparable to prior-build 95.5%"
+    }
   }
 }
