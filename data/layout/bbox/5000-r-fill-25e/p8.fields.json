@@ -182,17 +182,17 @@
    "id": "p8-7",
    "page": 8,
    "box": [
-    1474,
+    1638,
     657,
-    1588,
-    711
+    2018,
+    761
    ],
    "kind": "text",
    "label": "Multigenerational home renovation tax credit (MHRTC)",
-   "line_number": "45350",
-   "line_number_from": "column header",
+   "line_number": "45355",
+   "line_number_from": "same line, left",
    "letter": null,
-   "decimal_divider": null,
+   "decimal_divider": 1925,
    "comb": [],
    "confidence": "sure",
    "section": null,
@@ -208,15 +208,41 @@
    "id": "p8-8",
    "page": 8,
    "box": [
-    1587,
+    99,
     657,
-    1850,
-    712
+    1577,
+    761
    ],
    "kind": "text",
    "label": "Multigenerational home renovation tax credit (MHRTC)",
-   "line_number": "45350",
-   "line_number_from": "list heading",
+   "line_number": "45355",
+   "line_number_from": "same line, left",
+   "letter": "I",
+   "decimal_divider": 1484,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 7,
+    "column": 1,
+    "row_label": "Multigenerational home renovation tax credit (MHRTC)",
+    "column_header": "43700"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-9",
+   "page": 8,
+   "box": [
+    1587,
+    657,
+    1850,
+    761
+   ],
+   "kind": "text",
+   "label": "Multigenerational home renovation tax credit (MHRTC)",
+   "line_number": "45355",
+   "line_number_from": "same line, left",
    "letter": null,
    "decimal_divider": null,
    "comb": [],
@@ -227,32 +253,6 @@
     "column": 2,
     "row_label": "Multigenerational home renovation tax credit (MHRTC)",
     "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p8-9",
-   "page": 8,
-   "box": [
-    1936,
-    657,
-    2018,
-    712
-   ],
-   "kind": "text",
-   "label": "Multigenerational home renovation tax credit (MHRTC)",
-   "line_number": "156",
-   "line_number_from": "column header",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "review",
-   "section": null,
-   "table": {
-    "row": 7,
-    "column": 3,
-    "row_label": "Multigenerational home renovation tax credit (MHRTC)",
-    "column_header": "150"
    },
    "tick_label": null
   },
@@ -380,13 +380,13 @@
    "id": "p8-15",
    "page": 8,
    "box": [
-    1588,
+    1638,
     938,
     1925,
     1036
    ],
    "kind": "text",
-   "label": "Supplies expenses (maximum $1,000) 46800 X 25% = 46900",
+   "label": "X 25% = 46900",
    "line_number": "46900",
    "line_number_from": "same line, left",
    "letter": null,
@@ -526,7 +526,7 @@
    "id": "p8-21",
    "page": 8,
    "box": [
-    2038,
+    2090,
     1269,
     2375,
     1317
@@ -547,6 +547,27 @@
    "id": "p8-22",
    "page": 8,
    "box": [
+    2088,
+    1327,
+    2373,
+    1473
+   ],
+   "kind": "text",
+   "label": "If the amount is negative, enter it on line 48400 below.",
+   "line_number": "166",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-23",
+   "page": 8,
+   "box": [
     662,
     1533,
     925,
@@ -565,7 +586,28 @@
    "tick_label": null
   },
   {
-   "id": "p8-23",
+   "id": "p8-24",
+   "page": 8,
+   "box": [
+    1974,
+    1533,
+    2237,
+    1581
+   ],
+   "kind": "text",
+   "label": "Refund 48400 Balance owing 48500",
+   "line_number": "48500",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-25",
    "page": 8,
    "box": [
     352,
@@ -586,7 +628,7 @@
    "tick_label": null
   },
   {
-   "id": "p8-24",
+   "id": "p8-26",
    "page": 8,
    "box": [
     498.5,
@@ -607,7 +649,7 @@
    "tick_label": null
   },
   {
-   "id": "p8-25",
+   "id": "p8-27",
    "page": 8,
    "box": [
     237.5,
@@ -623,48 +665,6 @@
    "decimal_divider": null,
    "comb": [],
    "confidence": "sure",
-   "section": null,
-   "table": null,
-   "tick_label": null
-  },
-  {
-   "id": "p8-26",
-   "page": 8,
-   "box": [
-    2035,
-    1398.6,
-    2377,
-    1473
-   ],
-   "kind": "text",
-   "label": "Refund or balance owing",
-   "line_number": "165",
-   "line_number_from": "list heading",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": null,
-   "table": null,
-   "tick_label": null
-  },
-  {
-   "id": "p8-27",
-   "page": 8,
-   "box": [
-    1974,
-    1533,
-    2237,
-    1581
-   ],
-   "kind": "text",
-   "label": "Balance owing 48500",
-   "line_number": "48500",
-   "line_number_from": "same line, left",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "likely",
    "section": null,
    "table": null,
    "tick_label": null

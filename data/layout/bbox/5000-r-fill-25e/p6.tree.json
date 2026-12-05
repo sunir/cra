@@ -2462,7 +2462,7 @@
                     "height": 3
                   },
                   "source_bounds": {
-                    "left": 1588,
+                    "left": 1638,
                     "top": 419,
                     "right": 1925,
                     "bottom": 518
@@ -2474,7 +2474,7 @@
                     {
                       "text": "",
                       "bbox": {
-                        "left": 1588,
+                        "left": 1638,
                         "top": 419,
                         "right": 1925,
                         "bottom": 518
@@ -2494,9 +2494,9 @@
                   "frames": [
                     {
                       "label": "cell",
-                      "x": 1588,
+                      "x": 1638,
                       "y": 419,
-                      "width": 337,
+                      "width": 287,
                       "height": 99,
                       "score": 1.0,
                       "evidence": {
@@ -3816,7 +3816,7 @@
                         "height": 3
                       },
                       "source_bounds": {
-                        "left": 1588,
+                        "left": 1638,
                         "top": 694,
                         "right": 1925,
                         "bottom": 793
@@ -3828,7 +3828,7 @@
                         {
                           "text": "",
                           "bbox": {
-                            "left": 1588,
+                            "left": 1638,
                             "top": 694,
                             "right": 1925,
                             "bottom": 793
@@ -3844,6 +3844,30 @@
                       ],
                       "content": [
                         ""
+                      ],
+                      "frames": [
+                        {
+                          "label": "cell",
+                          "x": 1638,
+                          "y": 694,
+                          "width": 287,
+                          "height": 99,
+                          "score": 1.0,
+                          "evidence": {
+                            "source": "ocr.seams",
+                            "method": "tone_box",
+                            "params": {
+                              "TINT_MIN": 8,
+                              "TINT_MAX": 70,
+                              "TONE_WHITE": 3,
+                              "SIDE_TINT": 0.8,
+                              "SIDE_BOUND": 0.8,
+                              "TINT_SIDES": 2,
+                              "RECT_FILL": 0.85
+                            }
+                          },
+                          "source_index": 81
+                        }
                       ]
                     }
                   ],
@@ -6089,30 +6113,6 @@
               },
               "source_index": 173
             }
-          ],
-          "frames": [
-            {
-              "label": "cell",
-              "x": 1588,
-              "y": 694,
-              "width": 337,
-              "height": 99,
-              "score": 1.0,
-              "evidence": {
-                "source": "ocr.seams",
-                "method": "tone_box",
-                "params": {
-                  "TINT_MIN": 8,
-                  "TINT_MAX": 70,
-                  "TONE_WHITE": 3,
-                  "SIDE_TINT": 0.8,
-                  "SIDE_BOUND": 0.8,
-                  "TINT_SIDES": 2,
-                  "RECT_FILL": 0.85
-                }
-              },
-              "source_index": 81
-            }
           ]
         },
         {
@@ -6264,7 +6264,7 @@
                     "height": 3
                   },
                   "source_bounds": {
-                    "left": 1588,
+                    "left": 1638,
                     "top": 970,
                     "right": 1925,
                     "bottom": 1019
@@ -6276,7 +6276,7 @@
                     {
                       "text": "",
                       "bbox": {
-                        "left": 1588,
+                        "left": 1638,
                         "top": 970,
                         "right": 1925,
                         "bottom": 1019
@@ -6296,9 +6296,9 @@
                   "frames": [
                     {
                       "label": "cell",
-                      "x": 1588,
+                      "x": 1638,
                       "y": 970,
-                      "width": 337,
+                      "width": 287,
                       "height": 49,
                       "score": 1.0,
                       "evidence": {
@@ -6355,7 +6355,7 @@
                 {
                   "text": "",
                   "bbox": {
-                    "left": 2038,
+                    "left": 2088,
                     "top": 970,
                     "right": 2299,
                     "bottom": 1019
@@ -6375,9 +6375,9 @@
               "frames": [
                 {
                   "label": "cell",
-                  "x": 2038,
+                  "x": 2088,
                   "y": 970,
-                  "width": 261,
+                  "width": 211,
                   "height": 49,
                   "score": 1.0,
                   "evidence": {
@@ -7748,7 +7748,7 @@
                     "height": 3
                   },
                   "source_bounds": {
-                    "left": 2038,
+                    "left": 2088,
                     "top": 1138,
                     "right": 2375,
                     "bottom": 1237
@@ -7760,7 +7760,7 @@
                     {
                       "text": "",
                       "bbox": {
-                        "left": 2038,
+                        "left": 2088,
                         "top": 1138,
                         "right": 2375,
                         "bottom": 1237
@@ -7780,9 +7780,9 @@
                   "frames": [
                     {
                       "label": "cell",
-                      "x": 2038,
+                      "x": 2088,
                       "y": 1138,
-                      "width": 337,
+                      "width": 287,
                       "height": 99,
                       "score": 1.0,
                       "evidence": {
@@ -8612,7 +8612,7 @@
                     "height": 3
                   },
                   "source_bounds": {
-                    "left": 2038,
+                    "left": 2088,
                     "top": 1301,
                     "right": 2299,
                     "bottom": 1350
@@ -8624,7 +8624,7 @@
                     {
                       "text": "",
                       "bbox": {
-                        "left": 2038,
+                        "left": 2088,
                         "top": 1301,
                         "right": 2299,
                         "bottom": 1350
@@ -8644,9 +8644,9 @@
                   "frames": [
                     {
                       "label": "cell",
-                      "x": 2038,
+                      "x": 2088,
                       "y": 1301,
-                      "width": 261,
+                      "width": 211,
                       "height": 49,
                       "score": 1.0,
                       "evidence": {
@@ -13241,9 +13241,9 @@
           "frames": [
             {
               "label": "field",
-              "x": 1586,
+              "x": 1638,
               "y": 1834,
-              "width": 340,
+              "width": 288,
               "height": 74,
               "score": 1.0,
               "evidence": {
@@ -13481,7 +13481,7 @@
                 "height": 3
               },
               "source_bounds": {
-                "left": 1588,
+                "left": 1638,
                 "top": 1913,
                 "right": 1925,
                 "bottom": 2011
@@ -13493,7 +13493,7 @@
                 {
                   "text": "",
                   "bbox": {
-                    "left": 1588,
+                    "left": 1638,
                     "top": 1913,
                     "right": 1925,
                     "bottom": 2011
@@ -13513,9 +13513,9 @@
               "frames": [
                 {
                   "label": "cell",
-                  "x": 1588,
+                  "x": 1638,
                   "y": 1913,
-                  "width": 337,
+                  "width": 287,
                   "height": 98,
                   "score": 1.0,
                   "evidence": {
@@ -14191,7 +14191,7 @@
                     {
                       "text": "",
                       "bbox": {
-                        "left": 2038,
+                        "left": 2088,
                         "top": 2020,
                         "right": 2299,
                         "bottom": 2068
@@ -14211,9 +14211,9 @@
                   "frames": [
                     {
                       "label": "cell",
-                      "x": 2038,
+                      "x": 2088,
                       "y": 2020,
-                      "width": 261,
+                      "width": 211,
                       "height": 48,
                       "score": 1.0,
                       "evidence": {
@@ -14337,6 +14337,37 @@
           "rules": [
             {
               "kind": "rule",
+              "orientation": "h",
+              "x": 1474,
+              "y": 2019,
+              "width": 116,
+              "height": 2,
+              "score": 0.991,
+              "evidence": {
+                "source": "ocr.seams",
+                "method": "ruling_line",
+                "params": {
+                  "min_line": 20,
+                  "text_height": 24,
+                  "length_floor": 48,
+                  "max_thickness": 8
+                }
+              },
+              "ends": [
+                [
+                  1474,
+                  2020.0
+                ],
+                [
+                  1590,
+                  2020.0
+                ]
+              ],
+              "thickness": 2,
+              "source_index": 68
+            },
+            {
+              "kind": "rule",
               "orientation": "v",
               "x": 1474,
               "y": 1962,
@@ -14365,6 +14396,37 @@
               ],
               "thickness": 2,
               "source_index": 96
+            },
+            {
+              "kind": "rule",
+              "orientation": "v",
+              "x": 1585,
+              "y": 1962,
+              "width": 3,
+              "height": 109,
+              "score": 0.969,
+              "evidence": {
+                "source": "ocr.seams",
+                "method": "ruling_line",
+                "params": {
+                  "min_line": 20,
+                  "text_height": 24,
+                  "length_floor": 48,
+                  "max_thickness": 8
+                }
+              },
+              "ends": [
+                [
+                  1586.5,
+                  1962
+                ],
+                [
+                  1586.5,
+                  2071
+                ]
+              ],
+              "thickness": 3,
+              "source_index": 106
             }
           ]
         },
@@ -15053,6 +15115,30 @@
               ],
               "content": [
                 "14.5%"
+              ],
+              "frames": [
+                {
+                  "label": "cell",
+                  "x": 2086,
+                  "y": 2132,
+                  "width": 290,
+                  "height": 48,
+                  "score": 1.0,
+                  "evidence": {
+                    "source": "ocr.seams",
+                    "method": "tone_box",
+                    "params": {
+                      "TINT_MIN": 8,
+                      "TINT_MAX": 70,
+                      "TONE_WHITE": 3,
+                      "SIDE_TINT": 0.8,
+                      "SIDE_BOUND": 0.8,
+                      "TINT_SIDES": 2,
+                      "RECT_FILL": 0.85
+                    }
+                  },
+                  "source_index": 88
+                }
               ]
             },
             {
@@ -15093,30 +15179,6 @@
               "content": [
                 "114"
               ]
-            }
-          ],
-          "frames": [
-            {
-              "label": "cell",
-              "x": 2038,
-              "y": 2132,
-              "width": 338,
-              "height": 48,
-              "score": 1.0,
-              "evidence": {
-                "source": "ocr.seams",
-                "method": "tone_box",
-                "params": {
-                  "TINT_MIN": 8,
-                  "TINT_MAX": 70,
-                  "TONE_WHITE": 3,
-                  "SIDE_TINT": 0.8,
-                  "SIDE_BOUND": 0.8,
-                  "TINT_SIDES": 2,
-                  "RECT_FILL": 0.85
-                }
-              },
-              "source_index": 88
             }
           ]
         },
@@ -18465,37 +18527,6 @@
         {
           "kind": "rule",
           "orientation": "h",
-          "x": 1474,
-          "y": 2019,
-          "width": 116,
-          "height": 2,
-          "score": 0.991,
-          "evidence": {
-            "source": "ocr.seams",
-            "method": "ruling_line",
-            "params": {
-              "min_line": 20,
-              "text_height": 24,
-              "length_floor": 48,
-              "max_thickness": 8
-            }
-          },
-          "ends": [
-            [
-              1474,
-              2020.0
-            ],
-            [
-              1590,
-              2020.0
-            ]
-          ],
-          "thickness": 2,
-          "source_index": 68
-        },
-        {
-          "kind": "rule",
-          "orientation": "h",
           "x": 2036,
           "y": 2068,
           "width": 340,
@@ -18895,37 +18926,6 @@
           ],
           "thickness": 4,
           "source_index": 104
-        },
-        {
-          "kind": "rule",
-          "orientation": "v",
-          "x": 1585,
-          "y": 1962,
-          "width": 3,
-          "height": 109,
-          "score": 0.969,
-          "evidence": {
-            "source": "ocr.seams",
-            "method": "ruling_line",
-            "params": {
-              "min_line": 20,
-              "text_height": 24,
-              "length_floor": 48,
-              "max_thickness": 8
-            }
-          },
-          "ends": [
-            [
-              1586.5,
-              1962
-            ],
-            [
-              1586.5,
-              2071
-            ]
-          ],
-          "thickness": 3,
-          "source_index": 106
         },
         {
           "kind": "rule",

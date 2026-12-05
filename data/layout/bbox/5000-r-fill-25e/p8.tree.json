@@ -13,7 +13,7 @@
   },
   "is_leaf": false,
   "split_direction": "horizontal",
-  "node_id": "n171",
+  "node_id": "n169",
   "children": [
     {
       "bounds": {
@@ -30,7 +30,7 @@
       },
       "is_leaf": true,
       "split_direction": null,
-      "node_id": "n172",
+      "node_id": "n170",
       "textboxes": [
         {
           "text": "Clear",
@@ -167,7 +167,7 @@
       },
       "is_leaf": false,
       "split_direction": "vertical",
-      "node_id": "n224",
+      "node_id": "n221",
       "role": "page_header",
       "children": [
         {
@@ -185,7 +185,7 @@
           },
           "is_leaf": true,
           "split_direction": null,
-          "node_id": "n225",
+          "node_id": "n222",
           "textboxes": [
             {
               "text": "Protected",
@@ -257,7 +257,7 @@
           },
           "is_leaf": true,
           "split_direction": null,
-          "node_id": "n226",
+          "node_id": "n223",
           "textboxes": [
             {
               "text": "B",
@@ -316,7 +316,7 @@
           },
           "is_leaf": true,
           "split_direction": null,
-          "node_id": "n227",
+          "node_id": "n224",
           "textboxes": [
             {
               "text": "when",
@@ -374,7 +374,7 @@
       },
       "is_leaf": true,
       "split_direction": null,
-      "node_id": "n174",
+      "node_id": "n172",
       "textboxes": [
         {
           "text": "Step",
@@ -1131,7 +1131,7 @@
           },
           "is_leaf": false,
           "split_direction": "grid",
-          "node_id": "n219",
+          "node_id": "n22",
           "children": [
             {
               "bounds": {
@@ -3279,35 +3279,35 @@
               "bounds": {
                 "x": 420,
                 "y": 12,
-                "width": 62,
+                "width": 64,
                 "height": 3
               },
               "source_bounds": {
                 "left": 100,
                 "top": 657,
                 "right": 2018,
-                "bottom": 712
+                "bottom": 761
               },
               "is_leaf": false,
               "split_direction": "row",
-              "node_id": "n220",
+              "node_id": "n58",
               "children": [
                 {
                   "bounds": {
                     "x": 420,
                     "y": 12,
-                    "width": 56,
+                    "width": 58,
                     "height": 3
                   },
                   "source_bounds": {
                     "left": 105,
                     "top": 657,
-                    "right": 1588,
-                    "bottom": 712
+                    "right": 1925,
+                    "bottom": 761
                   },
                   "is_leaf": false,
                   "split_direction": "row",
-                  "node_id": "n58",
+                  "node_id": "n59",
                   "children": [
                     {
                       "bounds": {
@@ -3324,7 +3324,7 @@
                       },
                       "is_leaf": true,
                       "split_direction": null,
-                      "node_id": "n59",
+                      "node_id": "n186",
                       "textboxes": [
                         {
                           "text": "Multigenerational",
@@ -3448,7 +3448,7 @@
                       },
                       "is_leaf": true,
                       "split_direction": null,
-                      "node_id": "n60",
+                      "node_id": "n187",
                       "textboxes": [
                         {
                           "text": "",
@@ -3462,34 +3462,77 @@
                           "metadata": {
                             "blank_cell": true,
                             "made_by": "rule_fields",
-                            "blank_id": "b36"
+                            "blank_id": "b38"
                           }
                         }
                       ],
                       "content": [
                         ""
                       ]
+                    },
+                    {
+                      "bounds": {
+                        "x": 476,
+                        "y": 12,
+                        "width": 2,
+                        "height": 3
+                      },
+                      "source_bounds": {
+                        "left": 1638,
+                        "top": 663,
+                        "right": 1925,
+                        "bottom": 761
+                      },
+                      "is_leaf": true,
+                      "split_direction": null,
+                      "node_id": "n188",
+                      "textboxes": [
+                        {
+                          "text": "",
+                          "bbox": {
+                            "left": 1638,
+                            "top": 663,
+                            "right": 1925,
+                            "bottom": 761
+                          },
+                          "confidence": 1.0,
+                          "metadata": {
+                            "blank_cell": true,
+                            "made_by": "blank_cells",
+                            "frame": 76,
+                            "blank_id": "b30"
+                          }
+                        }
+                      ],
+                      "content": [
+                        ""
+                      ],
+                      "frames": [
+                        {
+                          "label": "cell",
+                          "x": 1638,
+                          "y": 663,
+                          "width": 287,
+                          "height": 98,
+                          "score": 1.0,
+                          "evidence": {
+                            "source": "ocr.seams",
+                            "method": "tone_box",
+                            "params": {
+                              "TINT_MIN": 8,
+                              "TINT_MAX": 70,
+                              "TONE_WHITE": 3,
+                              "SIDE_TINT": 0.8,
+                              "SIDE_BOUND": 0.8,
+                              "TINT_SIDES": 2,
+                              "RECT_FILL": 0.85
+                            }
+                          },
+                          "source_index": 76
+                        }
+                      ]
                     }
                   ]
-                },
-                {
-                  "bounds": {
-                    "x": 476,
-                    "y": 12,
-                    "width": 2,
-                    "height": 2
-                  },
-                  "source_bounds": {
-                    "left": 1484,
-                    "top": 657,
-                    "right": 1577,
-                    "bottom": 712
-                  },
-                  "is_leaf": true,
-                  "split_direction": null,
-                  "node_id": "n221",
-                  "textboxes": [],
-                  "content": []
                 },
                 {
                   "bounds": {
@@ -3499,14 +3542,14 @@
                     "height": 2
                   },
                   "source_bounds": {
-                    "left": 1587,
+                    "left": 1484,
                     "top": 657,
-                    "right": 1850,
-                    "bottom": 712
+                    "right": 1577,
+                    "bottom": 761
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n222",
+                  "node_id": "n60",
                   "textboxes": [],
                   "content": []
                 },
@@ -3518,14 +3561,33 @@
                     "height": 2
                   },
                   "source_bounds": {
-                    "left": 1936,
+                    "left": 1587,
                     "top": 657,
-                    "right": 2018,
-                    "bottom": 712
+                    "right": 1850,
+                    "bottom": 761
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n223",
+                  "node_id": "n61",
+                  "textboxes": [],
+                  "content": []
+                },
+                {
+                  "bounds": {
+                    "x": 482,
+                    "y": 12,
+                    "width": 2,
+                    "height": 2
+                  },
+                  "source_bounds": {
+                    "left": 1936,
+                    "top": 657,
+                    "right": 2018,
+                    "bottom": 761
+                  },
+                  "is_leaf": true,
+                  "split_direction": null,
+                  "node_id": "n62",
                   "textboxes": [],
                   "content": []
                 }
@@ -3533,7 +3595,7 @@
             },
             {
               "bounds": {
-                "x": 482,
+                "x": 484,
                 "y": 12,
                 "width": 39,
                 "height": 3
@@ -3546,11 +3608,11 @@
               },
               "is_leaf": false,
               "split_direction": "row",
-              "node_id": "n62",
+              "node_id": "n63",
               "children": [
                 {
                   "bounds": {
-                    "x": 482,
+                    "x": 484,
                     "y": 12,
                     "width": 24,
                     "height": 3
@@ -3563,7 +3625,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n63",
+                  "node_id": "n64",
                   "textboxes": [
                     {
                       "text": "(complete",
@@ -3623,7 +3685,7 @@
                 },
                 {
                   "bounds": {
-                    "x": 506,
+                    "x": 508,
                     "y": 12,
                     "width": 7,
                     "height": 3
@@ -3636,7 +3698,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n64",
+                  "node_id": "n65",
                   "textboxes": [
                     {
                       "text": "45355",
@@ -3683,7 +3745,7 @@
                 },
                 {
                   "bounds": {
-                    "x": 513,
+                    "x": 515,
                     "y": 12,
                     "width": 3,
                     "height": 3
@@ -3696,7 +3758,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n65",
+                  "node_id": "n66",
                   "textboxes": [
                     {
                       "text": "I",
@@ -3718,35 +3780,11 @@
                   ],
                   "content": [
                     "I"
-                  ],
-                  "frames": [
-                    {
-                      "label": "cell",
-                      "x": 1588,
-                      "y": 663,
-                      "width": 337,
-                      "height": 98,
-                      "score": 1.0,
-                      "evidence": {
-                        "source": "ocr.seams",
-                        "method": "tone_box",
-                        "params": {
-                          "TINT_MIN": 8,
-                          "TINT_MAX": 70,
-                          "TONE_WHITE": 3,
-                          "SIDE_TINT": 0.8,
-                          "SIDE_BOUND": 0.8,
-                          "TINT_SIDES": 2,
-                          "RECT_FILL": 0.85
-                        }
-                      },
-                      "source_index": 76
-                    }
                   ]
                 },
                 {
                   "bounds": {
-                    "x": 516,
+                    "x": 518,
                     "y": 12,
                     "width": 5,
                     "height": 3
@@ -3759,7 +3797,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n66",
+                  "node_id": "n67",
                   "textboxes": [
                     {
                       "text": "157",
@@ -3787,7 +3825,7 @@
             },
             {
               "bounds": {
-                "x": 521,
+                "x": 523,
                 "y": 12,
                 "width": 74,
                 "height": 3
@@ -3800,11 +3838,11 @@
               },
               "is_leaf": false,
               "split_direction": "row",
-              "node_id": "n67",
+              "node_id": "n68",
               "children": [
                 {
                   "bounds": {
-                    "x": 521,
+                    "x": 523,
                     "y": 12,
                     "width": 60,
                     "height": 3
@@ -3817,7 +3855,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n68",
+                  "node_id": "n69",
                   "textboxes": [
                     {
                       "text": "Refund",
@@ -3962,7 +4000,7 @@
                 },
                 {
                   "bounds": {
-                    "x": 581,
+                    "x": 583,
                     "y": 12,
                     "width": 7,
                     "height": 3
@@ -3975,7 +4013,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n69",
+                  "node_id": "n70",
                   "textboxes": [
                     {
                       "text": "45400",
@@ -4022,7 +4060,7 @@
                 },
                 {
                   "bounds": {
-                    "x": 588,
+                    "x": 590,
                     "y": 12,
                     "width": 2,
                     "height": 3
@@ -4035,7 +4073,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n70",
+                  "node_id": "n71",
                   "textboxes": [
                     {
                       "text": "",
@@ -4081,7 +4119,7 @@
                 },
                 {
                   "bounds": {
-                    "x": 590,
+                    "x": 592,
                     "y": 12,
                     "width": 5,
                     "height": 3
@@ -4094,7 +4132,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n71",
+                  "node_id": "n72",
                   "textboxes": [
                     {
                       "text": "158",
@@ -4122,7 +4160,7 @@
             },
             {
               "bounds": {
-                "x": 595,
+                "x": 597,
                 "y": 12,
                 "width": 93,
                 "height": 3
@@ -4135,11 +4173,11 @@
               },
               "is_leaf": false,
               "split_direction": "row",
-              "node_id": "n72",
+              "node_id": "n73",
               "children": [
                 {
                   "bounds": {
-                    "x": 595,
+                    "x": 597,
                     "y": 12,
                     "width": 79,
                     "height": 3
@@ -4152,7 +4190,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n73",
+                  "node_id": "n74",
                   "textboxes": [
                     {
                       "text": "Part",
@@ -4450,7 +4488,7 @@
                 },
                 {
                   "bounds": {
-                    "x": 674,
+                    "x": 676,
                     "y": 12,
                     "width": 7,
                     "height": 3
@@ -4463,7 +4501,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n74",
+                  "node_id": "n75",
                   "textboxes": [
                     {
                       "text": "45600",
@@ -4510,7 +4548,7 @@
                 },
                 {
                   "bounds": {
-                    "x": 681,
+                    "x": 683,
                     "y": 12,
                     "width": 2,
                     "height": 3
@@ -4523,7 +4561,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n75",
+                  "node_id": "n76",
                   "textboxes": [
                     {
                       "text": "",
@@ -4569,7 +4607,7 @@
                 },
                 {
                   "bounds": {
-                    "x": 683,
+                    "x": 685,
                     "y": 12,
                     "width": 5,
                     "height": 3
@@ -4582,7 +4620,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n76",
+                  "node_id": "n77",
                   "textboxes": [
                     {
                       "text": "159",
@@ -4632,7 +4670,7 @@
             },
             {
               "bounds": {
-                "x": 688,
+                "x": 690,
                 "y": 12,
                 "width": 74,
                 "height": 3
@@ -4645,11 +4683,11 @@
               },
               "is_leaf": false,
               "split_direction": "row",
-              "node_id": "n77",
+              "node_id": "n78",
               "children": [
                 {
                   "bounds": {
-                    "x": 688,
+                    "x": 690,
                     "y": 12,
                     "width": 60,
                     "height": 3
@@ -4662,7 +4700,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n78",
+                  "node_id": "n79",
                   "textboxes": [
                     {
                       "text": "Employee",
@@ -4807,7 +4845,7 @@
                 },
                 {
                   "bounds": {
-                    "x": 748,
+                    "x": 750,
                     "y": 12,
                     "width": 7,
                     "height": 3
@@ -4820,7 +4858,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n79",
+                  "node_id": "n80",
                   "textboxes": [
                     {
                       "text": "45700",
@@ -4867,7 +4905,7 @@
                 },
                 {
                   "bounds": {
-                    "x": 755,
+                    "x": 757,
                     "y": 12,
                     "width": 2,
                     "height": 3
@@ -4880,7 +4918,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n80",
+                  "node_id": "n81",
                   "textboxes": [
                     {
                       "text": "",
@@ -4926,7 +4964,7 @@
                 },
                 {
                   "bounds": {
-                    "x": 757,
+                    "x": 759,
                     "y": 12,
                     "width": 5,
                     "height": 3
@@ -4939,7 +4977,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n81",
+                  "node_id": "n82",
                   "textboxes": [
                     {
                       "text": "160",
@@ -5929,7 +5967,7 @@
           },
           "is_leaf": false,
           "split_direction": "row",
-          "node_id": "n82",
+          "node_id": "n83",
           "children": [
             {
               "bounds": {
@@ -5946,7 +5984,7 @@
               },
               "is_leaf": true,
               "split_direction": null,
-              "node_id": "n83",
+              "node_id": "n189",
               "textboxes": [
                 {
                   "text": "Eligible",
@@ -6070,7 +6108,7 @@
               },
               "is_leaf": true,
               "split_direction": null,
-              "node_id": "n84",
+              "node_id": "n190",
               "textboxes": [
                 {
                   "text": "",
@@ -6084,7 +6122,7 @@
                   "metadata": {
                     "blank_cell": true,
                     "made_by": "rule_fields",
-                    "blank_id": "b37"
+                    "blank_id": "b39"
                   }
                 }
               ],
@@ -6098,7 +6136,7 @@
           "bounds": {
             "x": 0,
             "y": 65,
-            "width": 70,
+            "width": 69,
             "height": 3
           },
           "source_bounds": {
@@ -6109,7 +6147,7 @@
           },
           "is_leaf": false,
           "split_direction": "row",
-          "node_id": "n85",
+          "node_id": "n84",
           "children": [
             {
               "bounds": {
@@ -6126,7 +6164,7 @@
               },
               "is_leaf": false,
               "split_direction": "row",
-              "node_id": "n86",
+              "node_id": "n85",
               "children": [
                 {
                   "bounds": {
@@ -6143,7 +6181,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n87",
+                  "node_id": "n86",
                   "textboxes": [
                     {
                       "text": "Supplies",
@@ -6233,7 +6271,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n88",
+                  "node_id": "n87",
                   "textboxes": [
                     {
                       "text": "46800",
@@ -6293,7 +6331,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n89",
+                  "node_id": "n88",
                   "textboxes": [
                     {
                       "text": "",
@@ -6407,18 +6445,18 @@
               "bounds": {
                 "x": 45,
                 "y": 65,
-                "width": 11,
+                "width": 19,
                 "height": 3
               },
               "source_bounds": {
                 "left": 1200,
-                "top": 989,
-                "right": 1463,
+                "top": 938,
+                "right": 1925,
                 "bottom": 1037
               },
               "is_leaf": false,
               "split_direction": "row",
-              "node_id": "n90",
+              "node_id": "n89",
               "children": [
                 {
                   "bounds": {
@@ -6435,7 +6473,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n188",
+                  "node_id": "n191",
                   "textboxes": [
                     {
                       "text": "",
@@ -6483,18 +6521,18 @@
                   "bounds": {
                     "x": 47,
                     "y": 65,
-                    "width": 9,
+                    "width": 15,
                     "height": 3
                   },
                   "source_bounds": {
                     "left": 1288,
                     "top": 994,
-                    "right": 1463,
-                    "bottom": 1025
+                    "right": 1577,
+                    "bottom": 1028
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n189",
+                  "node_id": "n192",
                   "textboxes": [
                     {
                       "text": "X",
@@ -6546,10 +6584,110 @@
                         "source_index": 146,
                         "source_format": "ocr"
                       }
+                    },
+                    {
+                      "text": "46900",
+                      "bbox": {
+                        "left": 1484,
+                        "top": 997,
+                        "right": 1577,
+                        "bottom": 1028
+                      },
+                      "confidence": 1.0,
+                      "metadata": {
+                        "line_number": 42,
+                        "word_number": 4,
+                        "engine_confidence": 99.54,
+                        "source_index": 147,
+                        "source_format": "ocr"
+                      }
                     }
                   ],
                   "content": [
-                    "X 25% ="
+                    "X 25% = 46900"
+                  ],
+                  "frames": [
+                    {
+                      "label": "cell",
+                      "x": 1475,
+                      "y": 988,
+                      "width": 111,
+                      "height": 49,
+                      "score": 1.0,
+                      "evidence": {
+                        "source": "ocr.seams",
+                        "method": "closed_frame",
+                        "params": {
+                          "min_cell": 8,
+                          "fill": 0.9,
+                          "close": 2,
+                          "min_confidence": 0.97
+                        }
+                      },
+                      "source_index": 24
+                    }
+                  ]
+                },
+                {
+                  "bounds": {
+                    "x": 62,
+                    "y": 65,
+                    "width": 2,
+                    "height": 3
+                  },
+                  "source_bounds": {
+                    "left": 1638,
+                    "top": 938,
+                    "right": 1925,
+                    "bottom": 1036
+                  },
+                  "is_leaf": true,
+                  "split_direction": null,
+                  "node_id": "n193",
+                  "textboxes": [
+                    {
+                      "text": "",
+                      "bbox": {
+                        "left": 1638,
+                        "top": 938,
+                        "right": 1925,
+                        "bottom": 1036
+                      },
+                      "confidence": 1.0,
+                      "metadata": {
+                        "blank_cell": true,
+                        "made_by": "blank_cells",
+                        "frame": 77,
+                        "blank_id": "b31"
+                      }
+                    }
+                  ],
+                  "content": [
+                    ""
+                  ],
+                  "frames": [
+                    {
+                      "label": "cell",
+                      "x": 1638,
+                      "y": 938,
+                      "width": 287,
+                      "height": 98,
+                      "score": 1.0,
+                      "evidence": {
+                        "source": "ocr.seams",
+                        "method": "tone_box",
+                        "params": {
+                          "TINT_MIN": 8,
+                          "TINT_MAX": 70,
+                          "TONE_WHITE": 3,
+                          "SIDE_TINT": 0.8,
+                          "SIDE_BOUND": 0.8,
+                          "TINT_SIDES": 2,
+                          "RECT_FILL": 0.85
+                        }
+                      },
+                      "source_index": 77
+                    }
                   ]
                 }
               ],
@@ -6589,148 +6727,7 @@
             },
             {
               "bounds": {
-                "x": 56,
-                "y": 65,
-                "width": 9,
-                "height": 3
-              },
-              "source_bounds": {
-                "left": 1484,
-                "top": 938,
-                "right": 1925,
-                "bottom": 1036
-              },
-              "is_leaf": false,
-              "split_direction": "row",
-              "node_id": "n91",
-              "children": [
-                {
-                  "bounds": {
-                    "x": 56,
-                    "y": 65,
-                    "width": 7,
-                    "height": 3
-                  },
-                  "source_bounds": {
-                    "left": 1484,
-                    "top": 997,
-                    "right": 1577,
-                    "bottom": 1028
-                  },
-                  "is_leaf": true,
-                  "split_direction": null,
-                  "node_id": "n190",
-                  "textboxes": [
-                    {
-                      "text": "46900",
-                      "bbox": {
-                        "left": 1484,
-                        "top": 997,
-                        "right": 1577,
-                        "bottom": 1028
-                      },
-                      "confidence": 1.0,
-                      "metadata": {
-                        "line_number": 42,
-                        "word_number": 4,
-                        "engine_confidence": 99.54,
-                        "source_index": 147,
-                        "source_format": "ocr"
-                      }
-                    }
-                  ],
-                  "content": [
-                    "46900"
-                  ],
-                  "frames": [
-                    {
-                      "label": "cell",
-                      "x": 1475,
-                      "y": 988,
-                      "width": 111,
-                      "height": 49,
-                      "score": 1.0,
-                      "evidence": {
-                        "source": "ocr.seams",
-                        "method": "closed_frame",
-                        "params": {
-                          "min_cell": 8,
-                          "fill": 0.9,
-                          "close": 2,
-                          "min_confidence": 0.97
-                        }
-                      },
-                      "source_index": 24
-                    }
-                  ]
-                },
-                {
-                  "bounds": {
-                    "x": 63,
-                    "y": 65,
-                    "width": 2,
-                    "height": 3
-                  },
-                  "source_bounds": {
-                    "left": 1588,
-                    "top": 938,
-                    "right": 1925,
-                    "bottom": 1036
-                  },
-                  "is_leaf": true,
-                  "split_direction": null,
-                  "node_id": "n191",
-                  "textboxes": [
-                    {
-                      "text": "",
-                      "bbox": {
-                        "left": 1588,
-                        "top": 938,
-                        "right": 1925,
-                        "bottom": 1036
-                      },
-                      "confidence": 1.0,
-                      "metadata": {
-                        "blank_cell": true,
-                        "made_by": "blank_cells",
-                        "frame": 77,
-                        "blank_id": "b30"
-                      }
-                    }
-                  ],
-                  "content": [
-                    ""
-                  ],
-                  "frames": [
-                    {
-                      "label": "cell",
-                      "x": 1588,
-                      "y": 938,
-                      "width": 337,
-                      "height": 98,
-                      "score": 1.0,
-                      "evidence": {
-                        "source": "ocr.seams",
-                        "method": "tone_box",
-                        "params": {
-                          "TINT_MIN": 8,
-                          "TINT_MAX": 70,
-                          "TONE_WHITE": 3,
-                          "SIDE_TINT": 0.8,
-                          "SIDE_BOUND": 0.8,
-                          "TINT_SIDES": 2,
-                          "RECT_FILL": 0.85
-                        }
-                      },
-                      "source_index": 77
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "bounds": {
-                "x": 65,
+                "x": 64,
                 "y": 65,
                 "width": 5,
                 "height": 3
@@ -6743,7 +6740,7 @@
               },
               "is_leaf": true,
               "split_direction": null,
-              "node_id": "n92",
+              "node_id": "n90",
               "textboxes": [
                 {
                   "text": "161",
@@ -6848,7 +6845,7 @@
           },
           "is_leaf": false,
           "split_direction": "grid",
-          "node_id": "n93",
+          "node_id": "n91",
           "children": [
             {
               "bounds": {
@@ -6865,7 +6862,7 @@
               },
               "is_leaf": false,
               "split_direction": "row",
-              "node_id": "n94",
+              "node_id": "n92",
               "children": [
                 {
                   "bounds": {
@@ -6882,7 +6879,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n95",
+                  "node_id": "n93",
                   "textboxes": [
                     {
                       "text": "Canadian",
@@ -7091,7 +7088,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n96",
+                  "node_id": "n94",
                   "textboxes": [
                     {
                       "text": "47555",
@@ -7151,7 +7148,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n97",
+                  "node_id": "n95",
                   "textboxes": [
                     {
                       "text": "",
@@ -7210,7 +7207,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n98",
+                  "node_id": "n96",
                   "textboxes": [
                     {
                       "text": "162",
@@ -7251,7 +7248,7 @@
               },
               "is_leaf": false,
               "split_direction": "row",
-              "node_id": "n99",
+              "node_id": "n97",
               "children": [
                 {
                   "bounds": {
@@ -7268,7 +7265,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n100",
+                  "node_id": "n98",
                   "textboxes": [
                     {
                       "text": "Return",
@@ -7494,7 +7491,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n101",
+                  "node_id": "n99",
                   "textboxes": [
                     {
                       "text": "47556",
@@ -7554,7 +7551,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n102",
+                  "node_id": "n100",
                   "textboxes": [
                     {
                       "text": "",
@@ -7613,7 +7610,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n103",
+                  "node_id": "n101",
                   "textboxes": [
                     {
                       "text": "163",
@@ -7676,7 +7673,7 @@
               },
               "is_leaf": false,
               "split_direction": "row",
-              "node_id": "n104",
+              "node_id": "n102",
               "children": [
                 {
                   "bounds": {
@@ -7693,7 +7690,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n105",
+                  "node_id": "n103",
                   "textboxes": [
                     {
                       "text": "Tax",
@@ -7783,7 +7780,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n106",
+                  "node_id": "n104",
                   "textboxes": [
                     {
                       "text": "47600",
@@ -7843,7 +7840,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n107",
+                  "node_id": "n105",
                   "textboxes": [
                     {
                       "text": "",
@@ -7902,7 +7899,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n108",
+                  "node_id": "n106",
                   "textboxes": [
                     {
                       "text": "164",
@@ -7943,7 +7940,7 @@
               },
               "is_leaf": false,
               "split_direction": "row",
-              "node_id": "n109",
+              "node_id": "n107",
               "children": [
                 {
                   "bounds": {
@@ -7960,7 +7957,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n110",
+                  "node_id": "n108",
                   "textboxes": [
                     {
                       "text": "Provincial",
@@ -8152,7 +8149,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n111",
+                  "node_id": "n109",
                   "textboxes": [
                     {
                       "text": "47900",
@@ -8212,7 +8209,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n112",
+                  "node_id": "n110",
                   "textboxes": [
                     {
                       "text": "",
@@ -8271,7 +8268,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n113",
+                  "node_id": "n111",
                   "textboxes": [
                     {
                       "text": "165",
@@ -8553,7 +8550,7 @@
           },
           "is_leaf": false,
           "split_direction": "row",
-          "node_id": "n114",
+          "node_id": "n112",
           "children": [
             {
               "bounds": {
@@ -8570,7 +8567,7 @@
               },
               "is_leaf": true,
               "split_direction": null,
-              "node_id": "n115",
+              "node_id": "n113",
               "textboxes": [
                 {
                   "text": "Add",
@@ -8677,7 +8674,7 @@
               },
               "is_leaf": true,
               "split_direction": null,
-              "node_id": "n116",
+              "node_id": "n114",
               "textboxes": [
                 {
                   "text": "Total",
@@ -8733,7 +8730,7 @@
               },
               "is_leaf": true,
               "split_direction": null,
-              "node_id": "n117",
+              "node_id": "n115",
               "textboxes": [
                 {
                   "text": "48200",
@@ -8793,7 +8790,7 @@
               },
               "is_leaf": true,
               "split_direction": null,
-              "node_id": "n118",
+              "node_id": "n116",
               "textboxes": [
                 {
                   "text": "",
@@ -8852,7 +8849,7 @@
               },
               "is_leaf": true,
               "split_direction": null,
-              "node_id": "n119",
+              "node_id": "n117",
               "textboxes": [
                 {
                   "text": "",
@@ -8904,56 +8901,18 @@
                 "height": 3
               },
               "source_bounds": {
-                "left": 2038,
+                "left": 2047,
                 "top": 1269,
                 "right": 2375,
                 "bottom": 1317
               },
               "is_leaf": false,
               "split_direction": "row",
-              "node_id": "n120",
+              "node_id": "n118",
               "children": [
                 {
                   "bounds": {
                     "x": 49,
-                    "y": 85,
-                    "width": 2,
-                    "height": 3
-                  },
-                  "source_bounds": {
-                    "left": 2038,
-                    "top": 1269,
-                    "right": 2375,
-                    "bottom": 1317
-                  },
-                  "is_leaf": true,
-                  "split_direction": null,
-                  "node_id": "n192",
-                  "textboxes": [
-                    {
-                      "text": "",
-                      "bbox": {
-                        "left": 2038,
-                        "top": 1269,
-                        "right": 2375,
-                        "bottom": 1317
-                      },
-                      "confidence": 1.0,
-                      "metadata": {
-                        "blank_cell": true,
-                        "made_by": "blank_cells",
-                        "frame": 78,
-                        "blank_id": "b31"
-                      }
-                    }
-                  ],
-                  "content": [
-                    ""
-                  ]
-                },
-                {
-                  "bounds": {
-                    "x": 51,
                     "y": 85,
                     "width": 3,
                     "height": 3
@@ -8966,7 +8925,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n193",
+                  "node_id": "n194",
                   "textboxes": [
                     {
                       "text": "\u2014",
@@ -8989,30 +8948,68 @@
                   "content": [
                     "\u2014"
                   ]
-                }
-              ],
-              "frames": [
+                },
                 {
-                  "label": "cell",
-                  "x": 2038,
-                  "y": 1269,
-                  "width": 337,
-                  "height": 48,
-                  "score": 1.0,
-                  "evidence": {
-                    "source": "ocr.seams",
-                    "method": "tone_box",
-                    "params": {
-                      "TINT_MIN": 8,
-                      "TINT_MAX": 70,
-                      "TONE_WHITE": 3,
-                      "SIDE_TINT": 0.8,
-                      "SIDE_BOUND": 0.8,
-                      "TINT_SIDES": 2,
-                      "RECT_FILL": 0.85
-                    }
+                  "bounds": {
+                    "x": 52,
+                    "y": 85,
+                    "width": 2,
+                    "height": 3
                   },
-                  "source_index": 78
+                  "source_bounds": {
+                    "left": 2090,
+                    "top": 1269,
+                    "right": 2375,
+                    "bottom": 1317
+                  },
+                  "is_leaf": true,
+                  "split_direction": null,
+                  "node_id": "n195",
+                  "textboxes": [
+                    {
+                      "text": "",
+                      "bbox": {
+                        "left": 2090,
+                        "top": 1269,
+                        "right": 2375,
+                        "bottom": 1317
+                      },
+                      "confidence": 1.0,
+                      "metadata": {
+                        "blank_cell": true,
+                        "made_by": "blank_cells",
+                        "frame": 78,
+                        "blank_id": "b32"
+                      }
+                    }
+                  ],
+                  "content": [
+                    ""
+                  ],
+                  "frames": [
+                    {
+                      "label": "cell",
+                      "x": 2090,
+                      "y": 1269,
+                      "width": 285,
+                      "height": 48,
+                      "score": 1.0,
+                      "evidence": {
+                        "source": "ocr.seams",
+                        "method": "tone_box",
+                        "params": {
+                          "TINT_MIN": 8,
+                          "TINT_MAX": 70,
+                          "TONE_WHITE": 3,
+                          "SIDE_TINT": 0.8,
+                          "SIDE_BOUND": 0.8,
+                          "TINT_SIDES": 2,
+                          "RECT_FILL": 0.85
+                        }
+                      },
+                      "source_index": 78
+                    }
+                  ]
                 }
               ]
             },
@@ -9031,7 +9028,7 @@
               },
               "is_leaf": true,
               "split_direction": null,
-              "node_id": "n121",
+              "node_id": "n119",
               "textboxes": [
                 {
                   "text": "166",
@@ -9094,6 +9091,296 @@
           "bounds": {
             "x": 0,
             "y": 88,
+            "width": 60,
+            "height": 3
+          },
+          "source_bounds": {
+            "left": 104,
+            "top": 1327,
+            "right": 2373,
+            "bottom": 1473
+          },
+          "is_leaf": false,
+          "split_direction": "row",
+          "node_id": "n120",
+          "children": [
+            {
+              "bounds": {
+                "x": 0,
+                "y": 88,
+                "width": 58,
+                "height": 3
+              },
+              "source_bounds": {
+                "left": 104,
+                "top": 1383,
+                "right": 1101,
+                "bottom": 1422
+              },
+              "is_leaf": true,
+              "split_direction": null,
+              "node_id": "n121",
+              "textboxes": [
+                {
+                  "text": "If",
+                  "bbox": {
+                    "left": 104,
+                    "top": 1383,
+                    "right": 122,
+                    "bottom": 1413
+                  },
+                  "confidence": 1.0,
+                  "metadata": {
+                    "line_number": 59,
+                    "word_number": 1,
+                    "engine_confidence": 97.61,
+                    "source_index": 208,
+                    "source_format": "ocr"
+                  }
+                },
+                {
+                  "text": "the",
+                  "bbox": {
+                    "left": 134,
+                    "top": 1383,
+                    "right": 191,
+                    "bottom": 1414
+                  },
+                  "confidence": 1.0,
+                  "metadata": {
+                    "line_number": 59,
+                    "word_number": 2,
+                    "engine_confidence": 99.9,
+                    "source_index": 209,
+                    "source_format": "ocr"
+                  }
+                },
+                {
+                  "text": "amount",
+                  "bbox": {
+                    "left": 205,
+                    "top": 1385,
+                    "right": 342,
+                    "bottom": 1414
+                  },
+                  "confidence": 1.0,
+                  "metadata": {
+                    "line_number": 59,
+                    "word_number": 3,
+                    "engine_confidence": 81.97,
+                    "source_index": 210,
+                    "source_format": "ocr"
+                  }
+                },
+                {
+                  "text": "is",
+                  "bbox": {
+                    "left": 356,
+                    "top": 1383,
+                    "right": 383,
+                    "bottom": 1414
+                  },
+                  "confidence": 1.0,
+                  "metadata": {
+                    "line_number": 59,
+                    "word_number": 4,
+                    "engine_confidence": 85.13,
+                    "source_index": 211,
+                    "source_format": "ocr"
+                  }
+                },
+                {
+                  "text": "negative,",
+                  "bbox": {
+                    "left": 398,
+                    "top": 1383,
+                    "right": 561,
+                    "bottom": 1422
+                  },
+                  "confidence": 1.0,
+                  "metadata": {
+                    "line_number": 59,
+                    "word_number": 5,
+                    "engine_confidence": 67.0,
+                    "source_index": 212,
+                    "source_format": "ocr"
+                  }
+                },
+                {
+                  "text": "enter",
+                  "bbox": {
+                    "left": 578,
+                    "top": 1385,
+                    "right": 672,
+                    "bottom": 1414
+                  },
+                  "confidence": 1.0,
+                  "metadata": {
+                    "line_number": 59,
+                    "word_number": 6,
+                    "engine_confidence": 51.03,
+                    "source_index": 213,
+                    "source_format": "ocr"
+                  }
+                },
+                {
+                  "text": "it",
+                  "bbox": {
+                    "left": 685,
+                    "top": 1383,
+                    "right": 703,
+                    "bottom": 1414
+                  },
+                  "confidence": 1.0,
+                  "metadata": {
+                    "line_number": 59,
+                    "word_number": 7,
+                    "engine_confidence": 95.35,
+                    "source_index": 214,
+                    "source_format": "ocr"
+                  }
+                },
+                {
+                  "text": "on",
+                  "bbox": {
+                    "left": 717,
+                    "top": 1390,
+                    "right": 760,
+                    "bottom": 1414
+                  },
+                  "confidence": 1.0,
+                  "metadata": {
+                    "line_number": 59,
+                    "word_number": 8,
+                    "engine_confidence": 99.6,
+                    "source_index": 215,
+                    "source_format": "ocr"
+                  }
+                },
+                {
+                  "text": "line",
+                  "bbox": {
+                    "left": 777,
+                    "top": 1383,
+                    "right": 844,
+                    "bottom": 1414
+                  },
+                  "confidence": 1.0,
+                  "metadata": {
+                    "line_number": 59,
+                    "word_number": 9,
+                    "engine_confidence": 77.68,
+                    "source_index": 216,
+                    "source_format": "ocr"
+                  }
+                },
+                {
+                  "text": "48400",
+                  "bbox": {
+                    "left": 858,
+                    "top": 1384,
+                    "right": 972,
+                    "bottom": 1414
+                  },
+                  "confidence": 1.0,
+                  "metadata": {
+                    "line_number": 59,
+                    "word_number": 10,
+                    "engine_confidence": 99.83,
+                    "source_index": 217,
+                    "source_format": "ocr"
+                  }
+                },
+                {
+                  "text": "below.",
+                  "bbox": {
+                    "left": 986,
+                    "top": 1383,
+                    "right": 1101,
+                    "bottom": 1414
+                  },
+                  "confidence": 1.0,
+                  "metadata": {
+                    "line_number": 59,
+                    "word_number": 11,
+                    "engine_confidence": 57.56,
+                    "source_index": 218,
+                    "source_format": "ocr"
+                  }
+                }
+              ],
+              "content": [
+                "If the amount is negative, enter it on line 48400 below."
+              ]
+            },
+            {
+              "bounds": {
+                "x": 58,
+                "y": 88,
+                "width": 2,
+                "height": 3
+              },
+              "source_bounds": {
+                "left": 2088,
+                "top": 1327,
+                "right": 2373,
+                "bottom": 1473
+              },
+              "is_leaf": true,
+              "split_direction": null,
+              "node_id": "n122",
+              "textboxes": [
+                {
+                  "text": "",
+                  "bbox": {
+                    "left": 2088,
+                    "top": 1327,
+                    "right": 2373,
+                    "bottom": 1473
+                  },
+                  "confidence": 1.0,
+                  "metadata": {
+                    "blank_cell": true,
+                    "made_by": "blank_cells",
+                    "frame": 79,
+                    "blank_id": "b33"
+                  }
+                }
+              ],
+              "content": [
+                ""
+              ],
+              "frames": [
+                {
+                  "label": "cell",
+                  "x": 2088,
+                  "y": 1327,
+                  "width": 285,
+                  "height": 146,
+                  "score": 1.0,
+                  "evidence": {
+                    "source": "ocr.seams",
+                    "method": "tone_box",
+                    "params": {
+                      "TINT_MIN": 8,
+                      "TINT_MAX": 70,
+                      "TONE_WHITE": 3,
+                      "SIDE_TINT": 0.8,
+                      "SIDE_BOUND": 0.8,
+                      "TINT_SIDES": 2,
+                      "RECT_FILL": 0.85
+                    }
+                  },
+                  "source_index": 79
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "bounds": {
+            "x": 0,
+            "y": 91,
             "width": 25,
             "height": 3
           },
@@ -9105,7 +9392,7 @@
           },
           "is_leaf": true,
           "split_direction": null,
-          "node_id": "n122",
+          "node_id": "n123",
           "textboxes": [
             {
               "text": "Line",
@@ -9200,696 +9487,969 @@
         {
           "bounds": {
             "x": 0,
-            "y": 91,
-            "width": 58,
+            "y": 94,
+            "width": 88,
             "height": 3
           },
           "source_bounds": {
             "left": 104,
-            "top": 1383,
-            "right": 1101,
-            "bottom": 1422
-          },
-          "is_leaf": true,
-          "split_direction": null,
-          "node_id": "n123",
-          "textboxes": [
-            {
-              "text": "If",
-              "bbox": {
-                "left": 104,
-                "top": 1383,
-                "right": 122,
-                "bottom": 1413
-              },
-              "confidence": 1.0,
-              "metadata": {
-                "line_number": 59,
-                "word_number": 1,
-                "engine_confidence": 97.61,
-                "source_index": 208,
-                "source_format": "ocr"
-              }
-            },
-            {
-              "text": "the",
-              "bbox": {
-                "left": 134,
-                "top": 1383,
-                "right": 191,
-                "bottom": 1414
-              },
-              "confidence": 1.0,
-              "metadata": {
-                "line_number": 59,
-                "word_number": 2,
-                "engine_confidence": 99.9,
-                "source_index": 209,
-                "source_format": "ocr"
-              }
-            },
-            {
-              "text": "amount",
-              "bbox": {
-                "left": 205,
-                "top": 1385,
-                "right": 342,
-                "bottom": 1414
-              },
-              "confidence": 1.0,
-              "metadata": {
-                "line_number": 59,
-                "word_number": 3,
-                "engine_confidence": 81.97,
-                "source_index": 210,
-                "source_format": "ocr"
-              }
-            },
-            {
-              "text": "is",
-              "bbox": {
-                "left": 356,
-                "top": 1383,
-                "right": 383,
-                "bottom": 1414
-              },
-              "confidence": 1.0,
-              "metadata": {
-                "line_number": 59,
-                "word_number": 4,
-                "engine_confidence": 85.13,
-                "source_index": 211,
-                "source_format": "ocr"
-              }
-            },
-            {
-              "text": "negative,",
-              "bbox": {
-                "left": 398,
-                "top": 1383,
-                "right": 561,
-                "bottom": 1422
-              },
-              "confidence": 1.0,
-              "metadata": {
-                "line_number": 59,
-                "word_number": 5,
-                "engine_confidence": 67.0,
-                "source_index": 212,
-                "source_format": "ocr"
-              }
-            },
-            {
-              "text": "enter",
-              "bbox": {
-                "left": 578,
-                "top": 1385,
-                "right": 672,
-                "bottom": 1414
-              },
-              "confidence": 1.0,
-              "metadata": {
-                "line_number": 59,
-                "word_number": 6,
-                "engine_confidence": 51.03,
-                "source_index": 213,
-                "source_format": "ocr"
-              }
-            },
-            {
-              "text": "it",
-              "bbox": {
-                "left": 685,
-                "top": 1383,
-                "right": 703,
-                "bottom": 1414
-              },
-              "confidence": 1.0,
-              "metadata": {
-                "line_number": 59,
-                "word_number": 7,
-                "engine_confidence": 95.35,
-                "source_index": 214,
-                "source_format": "ocr"
-              }
-            },
-            {
-              "text": "on",
-              "bbox": {
-                "left": 717,
-                "top": 1390,
-                "right": 760,
-                "bottom": 1414
-              },
-              "confidence": 1.0,
-              "metadata": {
-                "line_number": 59,
-                "word_number": 8,
-                "engine_confidence": 99.6,
-                "source_index": 215,
-                "source_format": "ocr"
-              }
-            },
-            {
-              "text": "line",
-              "bbox": {
-                "left": 777,
-                "top": 1383,
-                "right": 844,
-                "bottom": 1414
-              },
-              "confidence": 1.0,
-              "metadata": {
-                "line_number": 59,
-                "word_number": 9,
-                "engine_confidence": 77.68,
-                "source_index": 216,
-                "source_format": "ocr"
-              }
-            },
-            {
-              "text": "48400",
-              "bbox": {
-                "left": 858,
-                "top": 1384,
-                "right": 972,
-                "bottom": 1414
-              },
-              "confidence": 1.0,
-              "metadata": {
-                "line_number": 59,
-                "word_number": 10,
-                "engine_confidence": 99.83,
-                "source_index": 217,
-                "source_format": "ocr"
-              }
-            },
-            {
-              "text": "below.",
-              "bbox": {
-                "left": 986,
-                "top": 1383,
-                "right": 1101,
-                "bottom": 1414
-              },
-              "confidence": 1.0,
-              "metadata": {
-                "line_number": 59,
-                "word_number": 11,
-                "engine_confidence": 57.56,
-                "source_index": 218,
-                "source_format": "ocr"
-              }
-            }
-          ],
-          "content": [
-            "If the amount is negative, enter it on line 48400 below."
-          ]
-        },
-        {
-          "bounds": {
-            "x": 0,
-            "y": 94,
-            "width": 124,
-            "height": 33
-          },
-          "source_bounds": {
-            "left": 104,
-            "top": 1398.6,
+            "top": 1429,
             "right": 2468,
-            "bottom": 2182
+            "bottom": 1468
           },
           "is_leaf": false,
-          "split_direction": "vertical",
+          "split_direction": "row",
           "node_id": "n124",
           "children": [
             {
               "bounds": {
                 "x": 0,
                 "y": 94,
-                "width": 62,
-                "height": 33
+                "width": 58,
+                "height": 3
               },
               "source_bounds": {
                 "left": 104,
                 "top": 1429,
+                "right": 1085,
+                "bottom": 1468
+              },
+              "is_leaf": true,
+              "split_direction": null,
+              "node_id": "n125",
+              "textboxes": [
+                {
+                  "text": "If",
+                  "bbox": {
+                    "left": 104,
+                    "top": 1429,
+                    "right": 122,
+                    "bottom": 1459
+                  },
+                  "confidence": 1.0,
+                  "metadata": {
+                    "line_number": 60,
+                    "word_number": 1,
+                    "engine_confidence": 99.95,
+                    "source_index": 219,
+                    "source_format": "ocr"
+                  }
+                },
+                {
+                  "text": "the",
+                  "bbox": {
+                    "left": 134,
+                    "top": 1429,
+                    "right": 191,
+                    "bottom": 1460
+                  },
+                  "confidence": 1.0,
+                  "metadata": {
+                    "line_number": 60,
+                    "word_number": 2,
+                    "engine_confidence": 99.96,
+                    "source_index": 220,
+                    "source_format": "ocr"
+                  }
+                },
+                {
+                  "text": "amount",
+                  "bbox": {
+                    "left": 205,
+                    "top": 1431,
+                    "right": 342,
+                    "bottom": 1460
+                  },
+                  "confidence": 1.0,
+                  "metadata": {
+                    "line_number": 60,
+                    "word_number": 3,
+                    "engine_confidence": 82.02,
+                    "source_index": 221,
+                    "source_format": "ocr"
+                  }
+                },
+                {
+                  "text": "is",
+                  "bbox": {
+                    "left": 356,
+                    "top": 1429,
+                    "right": 383,
+                    "bottom": 1460
+                  },
+                  "confidence": 1.0,
+                  "metadata": {
+                    "line_number": 60,
+                    "word_number": 4,
+                    "engine_confidence": 99.83,
+                    "source_index": 222,
+                    "source_format": "ocr"
+                  }
+                },
+                {
+                  "text": "positive,",
+                  "bbox": {
+                    "left": 398,
+                    "top": 1429,
+                    "right": 545,
+                    "bottom": 1468
+                  },
+                  "confidence": 1.0,
+                  "metadata": {
+                    "line_number": 60,
+                    "word_number": 5,
+                    "engine_confidence": 83.29,
+                    "source_index": 223,
+                    "source_format": "ocr"
+                  }
+                },
+                {
+                  "text": "enter",
+                  "bbox": {
+                    "left": 561,
+                    "top": 1431,
+                    "right": 655,
+                    "bottom": 1460
+                  },
+                  "confidence": 1.0,
+                  "metadata": {
+                    "line_number": 60,
+                    "word_number": 6,
+                    "engine_confidence": 75.95,
+                    "source_index": 224,
+                    "source_format": "ocr"
+                  }
+                },
+                {
+                  "text": "it",
+                  "bbox": {
+                    "left": 669,
+                    "top": 1429,
+                    "right": 687,
+                    "bottom": 1460
+                  },
+                  "confidence": 1.0,
+                  "metadata": {
+                    "line_number": 60,
+                    "word_number": 7,
+                    "engine_confidence": 89.5,
+                    "source_index": 225,
+                    "source_format": "ocr"
+                  }
+                },
+                {
+                  "text": "on",
+                  "bbox": {
+                    "left": 700,
+                    "top": 1436,
+                    "right": 744,
+                    "bottom": 1460
+                  },
+                  "confidence": 1.0,
+                  "metadata": {
+                    "line_number": 60,
+                    "word_number": 8,
+                    "engine_confidence": 99.97,
+                    "source_index": 226,
+                    "source_format": "ocr"
+                  }
+                },
+                {
+                  "text": "line",
+                  "bbox": {
+                    "left": 760,
+                    "top": 1429,
+                    "right": 828,
+                    "bottom": 1460
+                  },
+                  "confidence": 1.0,
+                  "metadata": {
+                    "line_number": 60,
+                    "word_number": 9,
+                    "engine_confidence": 98.34,
+                    "source_index": 227,
+                    "source_format": "ocr"
+                  }
+                },
+                {
+                  "text": "48500",
+                  "bbox": {
+                    "left": 842,
+                    "top": 1430,
+                    "right": 955,
+                    "bottom": 1460
+                  },
+                  "confidence": 1.0,
+                  "metadata": {
+                    "line_number": 60,
+                    "word_number": 10,
+                    "engine_confidence": 99.87,
+                    "source_index": 228,
+                    "source_format": "ocr"
+                  }
+                },
+                {
+                  "text": "below.",
+                  "bbox": {
+                    "left": 970,
+                    "top": 1429,
+                    "right": 1085,
+                    "bottom": 1460
+                  },
+                  "confidence": 1.0,
+                  "metadata": {
+                    "line_number": 60,
+                    "word_number": 11,
+                    "engine_confidence": 90.88,
+                    "source_index": 229,
+                    "source_format": "ocr"
+                  }
+                }
+              ],
+              "content": [
+                "If the amount is positive, enter it on line 48500 below."
+              ]
+            },
+            {
+              "bounds": {
+                "x": 58,
+                "y": 94,
+                "width": 25,
+                "height": 3
+              },
+              "source_bounds": {
+                "left": 1437,
+                "top": 1429,
+                "right": 1920,
+                "bottom": 1468
+              },
+              "is_leaf": true,
+              "split_direction": null,
+              "node_id": "n126",
+              "textboxes": [
+                {
+                  "text": "Refund",
+                  "bbox": {
+                    "left": 1437,
+                    "top": 1429,
+                    "right": 1573,
+                    "bottom": 1460
+                  },
+                  "confidence": 1.0,
+                  "metadata": {
+                    "line_number": 61,
+                    "word_number": 1,
+                    "engine_confidence": 96.39,
+                    "source_index": 230,
+                    "source_format": "ocr"
+                  }
+                },
+                {
+                  "text": "or",
+                  "bbox": {
+                    "left": 1590,
+                    "top": 1436,
+                    "right": 1626,
+                    "bottom": 1460
+                  },
+                  "confidence": 1.0,
+                  "metadata": {
+                    "line_number": 61,
+                    "word_number": 2,
+                    "engine_confidence": 99.74,
+                    "source_index": 231,
+                    "source_format": "ocr"
+                  }
+                },
+                {
+                  "text": "balance",
+                  "bbox": {
+                    "left": 1639,
+                    "top": 1429,
+                    "right": 1791,
+                    "bottom": 1460
+                  },
+                  "confidence": 1.0,
+                  "metadata": {
+                    "line_number": 61,
+                    "word_number": 3,
+                    "engine_confidence": 88.39,
+                    "source_index": 232,
+                    "source_format": "ocr"
+                  }
+                },
+                {
+                  "text": "owing",
+                  "bbox": {
+                    "left": 1805,
+                    "top": 1429,
+                    "right": 1920,
+                    "bottom": 1468
+                  },
+                  "confidence": 1.0,
+                  "metadata": {
+                    "line_number": 61,
+                    "word_number": 4,
+                    "engine_confidence": 97.32,
+                    "source_index": 233,
+                    "source_format": "ocr"
+                  }
+                }
+              ],
+              "content": [
+                "Refund or balance owing"
+              ]
+            },
+            {
+              "bounds": {
+                "x": 83,
+                "y": 94,
+                "width": 5,
+                "height": 3
+              },
+              "source_bounds": {
+                "left": 2404,
+                "top": 1436,
+                "right": 2468,
+                "bottom": 1466
+              },
+              "is_leaf": true,
+              "split_direction": null,
+              "node_id": "n127",
+              "textboxes": [
+                {
+                  "text": "167",
+                  "bbox": {
+                    "left": 2404,
+                    "top": 1436,
+                    "right": 2468,
+                    "bottom": 1466
+                  },
+                  "confidence": 1.0,
+                  "metadata": {
+                    "line_number": 62,
+                    "word_number": 1,
+                    "engine_confidence": 62.17,
+                    "source_index": 234,
+                    "source_format": "ocr"
+                  }
+                }
+              ],
+              "content": [
+                "167"
+              ],
+              "rules": [
+                {
+                  "kind": "rule",
+                  "orientation": "v",
+                  "x": 2472,
+                  "y": 1447,
+                  "width": 6,
+                  "height": 1778,
+                  "score": 0.997,
+                  "evidence": {
+                    "source": "ocr.seams",
+                    "method": "tone_edge",
+                    "params": {
+                      "min_line": 20,
+                      "text_height": 24,
+                      "length_floor": 48,
+                      "max_thickness": 8
+                    }
+                  },
+                  "ends": [
+                    [
+                      2475.0,
+                      1447
+                    ],
+                    [
+                      2475.0,
+                      3225
+                    ]
+                  ],
+                  "thickness": 6,
+                  "source_index": 156
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "bounds": {
+            "x": 0,
+            "y": 97,
+            "width": 41,
+            "height": 3
+          },
+          "source_bounds": {
+            "left": 397,
+            "top": 1533,
+            "right": 2237,
+            "bottom": 1581
+          },
+          "is_leaf": false,
+          "split_direction": "row",
+          "node_id": "n128",
+          "children": [
+            {
+              "bounds": {
+                "x": 0,
+                "y": 97,
+                "width": 8,
+                "height": 3
+              },
+              "source_bounds": {
+                "left": 397,
+                "top": 1535,
+                "right": 533,
+                "bottom": 1566
+              },
+              "is_leaf": true,
+              "split_direction": null,
+              "node_id": "n129",
+              "textboxes": [
+                {
+                  "text": "Refund",
+                  "bbox": {
+                    "left": 397,
+                    "top": 1535,
+                    "right": 533,
+                    "bottom": 1566
+                  },
+                  "confidence": 1.0,
+                  "metadata": {
+                    "line_number": 63,
+                    "word_number": 1,
+                    "engine_confidence": 97.89,
+                    "source_index": 235,
+                    "source_format": "ocr"
+                  }
+                }
+              ],
+              "content": [
+                "Refund"
+              ]
+            },
+            {
+              "bounds": {
+                "x": 8,
+                "y": 97,
+                "width": 7,
+                "height": 3
+              },
+              "source_bounds": {
+                "left": 559,
+                "top": 1541,
+                "right": 652,
+                "bottom": 1572
+              },
+              "is_leaf": true,
+              "split_direction": null,
+              "node_id": "n130",
+              "textboxes": [
+                {
+                  "text": "48400",
+                  "bbox": {
+                    "left": 559,
+                    "top": 1541,
+                    "right": 652,
+                    "bottom": 1572
+                  },
+                  "confidence": 1.0,
+                  "metadata": {
+                    "line_number": 63,
+                    "word_number": 2,
+                    "engine_confidence": 99.83,
+                    "source_index": 236,
+                    "source_format": "ocr"
+                  }
+                }
+              ],
+              "content": [
+                "48400"
+              ],
+              "frames": [
+                {
+                  "label": "cell",
+                  "x": 550,
+                  "y": 1531,
+                  "width": 111,
+                  "height": 50,
+                  "score": 1.0,
+                  "evidence": {
+                    "source": "ocr.seams",
+                    "method": "closed_frame",
+                    "params": {
+                      "min_cell": 8,
+                      "fill": 0.9,
+                      "close": 2,
+                      "min_confidence": 0.97
+                    }
+                  },
+                  "source_index": 39
+                }
+              ]
+            },
+            {
+              "bounds": {
+                "x": 15,
+                "y": 97,
+                "width": 2,
+                "height": 3
+              },
+              "source_bounds": {
+                "left": 662,
+                "top": 1533,
+                "right": 925,
+                "bottom": 1581
+              },
+              "is_leaf": true,
+              "split_direction": null,
+              "node_id": "n131",
+              "textboxes": [
+                {
+                  "text": "",
+                  "bbox": {
+                    "left": 662,
+                    "top": 1533,
+                    "right": 925,
+                    "bottom": 1581
+                  },
+                  "confidence": 1.0,
+                  "metadata": {
+                    "blank_cell": true,
+                    "made_by": "blank_cells",
+                    "frame": 41,
+                    "blank_id": "b21"
+                  }
+                }
+              ],
+              "content": [
+                ""
+              ],
+              "frames": [
+                {
+                  "label": "cell",
+                  "x": 662,
+                  "y": 1533,
+                  "width": 263,
+                  "height": 48,
+                  "score": 1.0,
+                  "evidence": {
+                    "source": "ocr.seams",
+                    "method": "closed_frame",
+                    "params": {
+                      "min_cell": 8,
+                      "fill": 0.9,
+                      "close": 2,
+                      "min_confidence": 0.97
+                    }
+                  },
+                  "source_index": 41
+                }
+              ]
+            },
+            {
+              "bounds": {
+                "x": 17,
+                "y": 97,
+                "width": 15,
+                "height": 3
+              },
+              "source_bounds": {
+                "left": 1561,
+                "top": 1535,
+                "right": 1845,
+                "bottom": 1574
+              },
+              "is_leaf": true,
+              "split_direction": null,
+              "node_id": "n132",
+              "textboxes": [
+                {
+                  "text": "Balance",
+                  "bbox": {
+                    "left": 1561,
+                    "top": 1536,
+                    "right": 1715,
+                    "bottom": 1566
+                  },
+                  "confidence": 1.0,
+                  "metadata": {
+                    "line_number": 64,
+                    "word_number": 1,
+                    "engine_confidence": 98.86,
+                    "source_index": 237,
+                    "source_format": "ocr"
+                  }
+                },
+                {
+                  "text": "owing",
+                  "bbox": {
+                    "left": 1730,
+                    "top": 1535,
+                    "right": 1845,
+                    "bottom": 1574
+                  },
+                  "confidence": 1.0,
+                  "metadata": {
+                    "line_number": 64,
+                    "word_number": 2,
+                    "engine_confidence": 99.79,
+                    "source_index": 238,
+                    "source_format": "ocr"
+                  }
+                }
+              ],
+              "content": [
+                "Balance owing"
+              ]
+            },
+            {
+              "bounds": {
+                "x": 32,
+                "y": 97,
+                "width": 7,
+                "height": 3
+              },
+              "source_bounds": {
+                "left": 1872,
+                "top": 1541,
+                "right": 1965,
+                "bottom": 1572
+              },
+              "is_leaf": true,
+              "split_direction": null,
+              "node_id": "n133",
+              "textboxes": [
+                {
+                  "text": "48500",
+                  "bbox": {
+                    "left": 1872,
+                    "top": 1541,
+                    "right": 1965,
+                    "bottom": 1572
+                  },
+                  "confidence": 1.0,
+                  "metadata": {
+                    "line_number": 64,
+                    "word_number": 3,
+                    "engine_confidence": 99.87,
+                    "source_index": 239,
+                    "source_format": "ocr"
+                  }
+                }
+              ],
+              "content": [
+                "48500"
+              ],
+              "frames": [
+                {
+                  "label": "cell",
+                  "x": 1863,
+                  "y": 1531,
+                  "width": 111,
+                  "height": 50,
+                  "score": 1.0,
+                  "evidence": {
+                    "source": "ocr.seams",
+                    "method": "closed_frame",
+                    "params": {
+                      "min_cell": 8,
+                      "fill": 0.9,
+                      "close": 2,
+                      "min_confidence": 0.97
+                    }
+                  },
+                  "source_index": 40
+                }
+              ]
+            },
+            {
+              "bounds": {
+                "x": 39,
+                "y": 97,
+                "width": 2,
+                "height": 3
+              },
+              "source_bounds": {
+                "left": 1974,
+                "top": 1533,
+                "right": 2237,
+                "bottom": 1581
+              },
+              "is_leaf": true,
+              "split_direction": null,
+              "node_id": "n134",
+              "textboxes": [
+                {
+                  "text": "",
+                  "bbox": {
+                    "left": 1974,
+                    "top": 1533,
+                    "right": 2237,
+                    "bottom": 1581
+                  },
+                  "confidence": 1.0,
+                  "metadata": {
+                    "blank_cell": true,
+                    "made_by": "blank_cells",
+                    "frame": 42,
+                    "blank_id": "b22"
+                  }
+                }
+              ],
+              "content": [
+                ""
+              ],
+              "rules": [
+                {
+                  "kind": "rule",
+                  "orientation": "v",
+                  "x": 2236,
+                  "y": 1530,
+                  "width": 3,
+                  "height": 52,
+                  "score": 1.0,
+                  "evidence": {
+                    "source": "ocr.seams",
+                    "method": "ruling_line",
+                    "params": {
+                      "min_line": 20,
+                      "text_height": 24,
+                      "length_floor": 48,
+                      "max_thickness": 8
+                    }
+                  },
+                  "ends": [
+                    [
+                      2237.5,
+                      1530
+                    ],
+                    [
+                      2237.5,
+                      1582
+                    ]
+                  ],
+                  "thickness": 3,
+                  "source_index": 139
+                }
+              ],
+              "frames": [
+                {
+                  "label": "cell",
+                  "x": 1974,
+                  "y": 1533,
+                  "width": 263,
+                  "height": 48,
+                  "score": 1.0,
+                  "evidence": {
+                    "source": "ocr.seams",
+                    "method": "closed_frame",
+                    "params": {
+                      "min_cell": 8,
+                      "fill": 0.9,
+                      "close": 2,
+                      "min_confidence": 0.97
+                    }
+                  },
+                  "source_index": 42
+                }
+              ]
+            }
+          ],
+          "rules": [
+            {
+              "kind": "rule",
+              "orientation": "v",
+              "x": 549,
+              "y": 1530,
+              "width": 2,
+              "height": 52,
+              "score": 1.0,
+              "evidence": {
+                "source": "ocr.seams",
+                "method": "ruling_line",
+                "params": {
+                  "min_line": 20,
+                  "text_height": 24,
+                  "length_floor": 48,
+                  "max_thickness": 8
+                }
+              },
+              "ends": [
+                [
+                  550.0,
+                  1530
+                ],
+                [
+                  550.0,
+                  1582
+                ]
+              ],
+              "thickness": 2,
+              "source_index": 98
+            },
+            {
+              "kind": "rule",
+              "orientation": "v",
+              "x": 660,
+              "y": 1530,
+              "width": 3,
+              "height": 52,
+              "score": 1.0,
+              "evidence": {
+                "source": "ocr.seams",
+                "method": "ruling_line",
+                "params": {
+                  "min_line": 20,
+                  "text_height": 24,
+                  "length_floor": 48,
+                  "max_thickness": 8
+                }
+              },
+              "ends": [
+                [
+                  661.5,
+                  1530
+                ],
+                [
+                  661.5,
+                  1582
+                ]
+              ],
+              "thickness": 3,
+              "source_index": 100
+            },
+            {
+              "kind": "rule",
+              "orientation": "v",
+              "x": 924,
+              "y": 1530,
+              "width": 2,
+              "height": 52,
+              "score": 1.0,
+              "evidence": {
+                "source": "ocr.seams",
+                "method": "ruling_line",
+                "params": {
+                  "min_line": 20,
+                  "text_height": 24,
+                  "length_floor": 48,
+                  "max_thickness": 8
+                }
+              },
+              "ends": [
+                [
+                  925.0,
+                  1530
+                ],
+                [
+                  925.0,
+                  1582
+                ]
+              ],
+              "thickness": 2,
+              "source_index": 105
+            },
+            {
+              "kind": "rule",
+              "orientation": "v",
+              "x": 1861,
+              "y": 1530,
+              "width": 3,
+              "height": 52,
+              "score": 1.0,
+              "evidence": {
+                "source": "ocr.seams",
+                "method": "ruling_line",
+                "params": {
+                  "min_line": 20,
+                  "text_height": 24,
+                  "length_floor": 48,
+                  "max_thickness": 8
+                }
+              },
+              "ends": [
+                [
+                  1862.5,
+                  1530
+                ],
+                [
+                  1862.5,
+                  1582
+                ]
+              ],
+              "thickness": 3,
+              "source_index": 124
+            },
+            {
+              "kind": "rule",
+              "orientation": "v",
+              "x": 1973,
+              "y": 1530,
+              "width": 2,
+              "height": 52,
+              "score": 1.0,
+              "evidence": {
+                "source": "ocr.seams",
+                "method": "ruling_line",
+                "params": {
+                  "min_line": 20,
+                  "text_height": 24,
+                  "length_floor": 48,
+                  "max_thickness": 8
+                }
+              },
+              "ends": [
+                [
+                  1974.0,
+                  1530
+                ],
+                [
+                  1974.0,
+                  1582
+                ]
+              ],
+              "thickness": 2,
+              "source_index": 131
+            }
+          ]
+        },
+        {
+          "bounds": {
+            "x": 0,
+            "y": 100,
+            "width": 124,
+            "height": 27
+          },
+          "source_bounds": {
+            "left": 125,
+            "top": 1606,
+            "right": 2414,
+            "bottom": 2182
+          },
+          "is_leaf": false,
+          "split_direction": "vertical",
+          "node_id": "n135",
+          "children": [
+            {
+              "bounds": {
+                "x": 0,
+                "y": 100,
+                "width": 62,
+                "height": 27
+              },
+              "source_bounds": {
+                "left": 125,
+                "top": 1606,
                 "right": 1239,
                 "bottom": 2182
               },
               "is_leaf": false,
               "split_direction": "horizontal",
-              "node_id": "n125",
+              "node_id": "n136",
               "children": [
-                {
-                  "bounds": {
-                    "x": 0,
-                    "y": 94,
-                    "width": 58,
-                    "height": 3
-                  },
-                  "source_bounds": {
-                    "left": 104,
-                    "top": 1429,
-                    "right": 1085,
-                    "bottom": 1468
-                  },
-                  "is_leaf": true,
-                  "split_direction": null,
-                  "node_id": "n126",
-                  "textboxes": [
-                    {
-                      "text": "If",
-                      "bbox": {
-                        "left": 104,
-                        "top": 1429,
-                        "right": 122,
-                        "bottom": 1459
-                      },
-                      "confidence": 1.0,
-                      "metadata": {
-                        "line_number": 60,
-                        "word_number": 1,
-                        "engine_confidence": 99.95,
-                        "source_index": 219,
-                        "source_format": "ocr"
-                      }
-                    },
-                    {
-                      "text": "the",
-                      "bbox": {
-                        "left": 134,
-                        "top": 1429,
-                        "right": 191,
-                        "bottom": 1460
-                      },
-                      "confidence": 1.0,
-                      "metadata": {
-                        "line_number": 60,
-                        "word_number": 2,
-                        "engine_confidence": 99.96,
-                        "source_index": 220,
-                        "source_format": "ocr"
-                      }
-                    },
-                    {
-                      "text": "amount",
-                      "bbox": {
-                        "left": 205,
-                        "top": 1431,
-                        "right": 342,
-                        "bottom": 1460
-                      },
-                      "confidence": 1.0,
-                      "metadata": {
-                        "line_number": 60,
-                        "word_number": 3,
-                        "engine_confidence": 82.02,
-                        "source_index": 221,
-                        "source_format": "ocr"
-                      }
-                    },
-                    {
-                      "text": "is",
-                      "bbox": {
-                        "left": 356,
-                        "top": 1429,
-                        "right": 383,
-                        "bottom": 1460
-                      },
-                      "confidence": 1.0,
-                      "metadata": {
-                        "line_number": 60,
-                        "word_number": 4,
-                        "engine_confidence": 99.83,
-                        "source_index": 222,
-                        "source_format": "ocr"
-                      }
-                    },
-                    {
-                      "text": "positive,",
-                      "bbox": {
-                        "left": 398,
-                        "top": 1429,
-                        "right": 545,
-                        "bottom": 1468
-                      },
-                      "confidence": 1.0,
-                      "metadata": {
-                        "line_number": 60,
-                        "word_number": 5,
-                        "engine_confidence": 83.29,
-                        "source_index": 223,
-                        "source_format": "ocr"
-                      }
-                    },
-                    {
-                      "text": "enter",
-                      "bbox": {
-                        "left": 561,
-                        "top": 1431,
-                        "right": 655,
-                        "bottom": 1460
-                      },
-                      "confidence": 1.0,
-                      "metadata": {
-                        "line_number": 60,
-                        "word_number": 6,
-                        "engine_confidence": 75.95,
-                        "source_index": 224,
-                        "source_format": "ocr"
-                      }
-                    },
-                    {
-                      "text": "it",
-                      "bbox": {
-                        "left": 669,
-                        "top": 1429,
-                        "right": 687,
-                        "bottom": 1460
-                      },
-                      "confidence": 1.0,
-                      "metadata": {
-                        "line_number": 60,
-                        "word_number": 7,
-                        "engine_confidence": 89.5,
-                        "source_index": 225,
-                        "source_format": "ocr"
-                      }
-                    },
-                    {
-                      "text": "on",
-                      "bbox": {
-                        "left": 700,
-                        "top": 1436,
-                        "right": 744,
-                        "bottom": 1460
-                      },
-                      "confidence": 1.0,
-                      "metadata": {
-                        "line_number": 60,
-                        "word_number": 8,
-                        "engine_confidence": 99.97,
-                        "source_index": 226,
-                        "source_format": "ocr"
-                      }
-                    },
-                    {
-                      "text": "line",
-                      "bbox": {
-                        "left": 760,
-                        "top": 1429,
-                        "right": 828,
-                        "bottom": 1460
-                      },
-                      "confidence": 1.0,
-                      "metadata": {
-                        "line_number": 60,
-                        "word_number": 9,
-                        "engine_confidence": 98.34,
-                        "source_index": 227,
-                        "source_format": "ocr"
-                      }
-                    },
-                    {
-                      "text": "48500",
-                      "bbox": {
-                        "left": 842,
-                        "top": 1430,
-                        "right": 955,
-                        "bottom": 1460
-                      },
-                      "confidence": 1.0,
-                      "metadata": {
-                        "line_number": 60,
-                        "word_number": 10,
-                        "engine_confidence": 99.87,
-                        "source_index": 228,
-                        "source_format": "ocr"
-                      }
-                    },
-                    {
-                      "text": "below.",
-                      "bbox": {
-                        "left": 970,
-                        "top": 1429,
-                        "right": 1085,
-                        "bottom": 1460
-                      },
-                      "confidence": 1.0,
-                      "metadata": {
-                        "line_number": 60,
-                        "word_number": 11,
-                        "engine_confidence": 90.88,
-                        "source_index": 229,
-                        "source_format": "ocr"
-                      }
-                    }
-                  ],
-                  "content": [
-                    "If the amount is positive, enter it on line 48500 below."
-                  ]
-                },
-                {
-                  "bounds": {
-                    "x": 0,
-                    "y": 97,
-                    "width": 17,
-                    "height": 3
-                  },
-                  "source_bounds": {
-                    "left": 397,
-                    "top": 1533,
-                    "right": 925,
-                    "bottom": 1581
-                  },
-                  "is_leaf": false,
-                  "split_direction": "row",
-                  "node_id": "n127",
-                  "children": [
-                    {
-                      "bounds": {
-                        "x": 0,
-                        "y": 97,
-                        "width": 8,
-                        "height": 3
-                      },
-                      "source_bounds": {
-                        "left": 397,
-                        "top": 1535,
-                        "right": 533,
-                        "bottom": 1566
-                      },
-                      "is_leaf": true,
-                      "split_direction": null,
-                      "node_id": "n128",
-                      "textboxes": [
-                        {
-                          "text": "Refund",
-                          "bbox": {
-                            "left": 397,
-                            "top": 1535,
-                            "right": 533,
-                            "bottom": 1566
-                          },
-                          "confidence": 1.0,
-                          "metadata": {
-                            "line_number": 63,
-                            "word_number": 1,
-                            "engine_confidence": 97.89,
-                            "source_index": 235,
-                            "source_format": "ocr"
-                          }
-                        }
-                      ],
-                      "content": [
-                        "Refund"
-                      ]
-                    },
-                    {
-                      "bounds": {
-                        "x": 8,
-                        "y": 97,
-                        "width": 7,
-                        "height": 3
-                      },
-                      "source_bounds": {
-                        "left": 559,
-                        "top": 1541,
-                        "right": 652,
-                        "bottom": 1572
-                      },
-                      "is_leaf": true,
-                      "split_direction": null,
-                      "node_id": "n129",
-                      "textboxes": [
-                        {
-                          "text": "48400",
-                          "bbox": {
-                            "left": 559,
-                            "top": 1541,
-                            "right": 652,
-                            "bottom": 1572
-                          },
-                          "confidence": 1.0,
-                          "metadata": {
-                            "line_number": 63,
-                            "word_number": 2,
-                            "engine_confidence": 99.83,
-                            "source_index": 236,
-                            "source_format": "ocr"
-                          }
-                        }
-                      ],
-                      "content": [
-                        "48400"
-                      ],
-                      "frames": [
-                        {
-                          "label": "cell",
-                          "x": 550,
-                          "y": 1531,
-                          "width": 111,
-                          "height": 50,
-                          "score": 1.0,
-                          "evidence": {
-                            "source": "ocr.seams",
-                            "method": "closed_frame",
-                            "params": {
-                              "min_cell": 8,
-                              "fill": 0.9,
-                              "close": 2,
-                              "min_confidence": 0.97
-                            }
-                          },
-                          "source_index": 39
-                        }
-                      ]
-                    },
-                    {
-                      "bounds": {
-                        "x": 15,
-                        "y": 97,
-                        "width": 2,
-                        "height": 3
-                      },
-                      "source_bounds": {
-                        "left": 662,
-                        "top": 1533,
-                        "right": 925,
-                        "bottom": 1581
-                      },
-                      "is_leaf": true,
-                      "split_direction": null,
-                      "node_id": "n130",
-                      "textboxes": [
-                        {
-                          "text": "",
-                          "bbox": {
-                            "left": 662,
-                            "top": 1533,
-                            "right": 925,
-                            "bottom": 1581
-                          },
-                          "confidence": 1.0,
-                          "metadata": {
-                            "blank_cell": true,
-                            "made_by": "blank_cells",
-                            "frame": 41,
-                            "blank_id": "b21"
-                          }
-                        }
-                      ],
-                      "content": [
-                        ""
-                      ],
-                      "frames": [
-                        {
-                          "label": "cell",
-                          "x": 662,
-                          "y": 1533,
-                          "width": 263,
-                          "height": 48,
-                          "score": 1.0,
-                          "evidence": {
-                            "source": "ocr.seams",
-                            "method": "closed_frame",
-                            "params": {
-                              "min_cell": 8,
-                              "fill": 0.9,
-                              "close": 2,
-                              "min_confidence": 0.97
-                            }
-                          },
-                          "source_index": 41
-                        }
-                      ]
-                    }
-                  ],
-                  "rules": [
-                    {
-                      "kind": "rule",
-                      "orientation": "v",
-                      "x": 549,
-                      "y": 1530,
-                      "width": 2,
-                      "height": 52,
-                      "score": 1.0,
-                      "evidence": {
-                        "source": "ocr.seams",
-                        "method": "ruling_line",
-                        "params": {
-                          "min_line": 20,
-                          "text_height": 24,
-                          "length_floor": 48,
-                          "max_thickness": 8
-                        }
-                      },
-                      "ends": [
-                        [
-                          550.0,
-                          1530
-                        ],
-                        [
-                          550.0,
-                          1582
-                        ]
-                      ],
-                      "thickness": 2,
-                      "source_index": 98
-                    },
-                    {
-                      "kind": "rule",
-                      "orientation": "v",
-                      "x": 660,
-                      "y": 1530,
-                      "width": 3,
-                      "height": 52,
-                      "score": 1.0,
-                      "evidence": {
-                        "source": "ocr.seams",
-                        "method": "ruling_line",
-                        "params": {
-                          "min_line": 20,
-                          "text_height": 24,
-                          "length_floor": 48,
-                          "max_thickness": 8
-                        }
-                      },
-                      "ends": [
-                        [
-                          661.5,
-                          1530
-                        ],
-                        [
-                          661.5,
-                          1582
-                        ]
-                      ],
-                      "thickness": 3,
-                      "source_index": 100
-                    }
-                  ]
-                },
                 {
                   "bounds": {
                     "x": 0,
@@ -9905,7 +10465,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n131",
+                  "node_id": "n137",
                   "textboxes": [
                     {
                       "text": "For",
@@ -10097,7 +10657,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n132",
+                  "node_id": "n138",
                   "textboxes": [
                     {
                       "text": "go",
@@ -10170,7 +10730,7 @@
                   },
                   "is_leaf": false,
                   "split_direction": "horizontal",
-                  "node_id": "n133",
+                  "node_id": "n139",
                   "children": [
                     {
                       "bounds": {
@@ -10187,7 +10747,7 @@
                       },
                       "is_leaf": true,
                       "split_direction": null,
-                      "node_id": "n134",
+                      "node_id": "n140",
                       "textboxes": [
                         {
                           "text": "certify",
@@ -10396,7 +10956,7 @@
                       },
                       "is_leaf": true,
                       "split_direction": null,
-                      "node_id": "n135",
+                      "node_id": "n141",
                       "textboxes": [
                         {
                           "text": "attached",
@@ -10554,7 +11114,7 @@
                       },
                       "is_leaf": true,
                       "split_direction": null,
-                      "node_id": "n136",
+                      "node_id": "n142",
                       "textboxes": [
                         {
                           "text": "all",
@@ -10646,7 +11206,7 @@
                   },
                   "is_leaf": false,
                   "split_direction": "row",
-                  "node_id": "n137",
+                  "node_id": "n143",
                   "children": [
                     {
                       "bounds": {
@@ -10663,7 +11223,7 @@
                       },
                       "is_leaf": true,
                       "split_direction": null,
-                      "node_id": "n138",
+                      "node_id": "n144",
                       "textboxes": [
                         {
                           "text": "Sign",
@@ -10719,7 +11279,7 @@
                       },
                       "is_leaf": true,
                       "split_direction": null,
-                      "node_id": "n139",
+                      "node_id": "n145",
                       "textboxes": [
                         {
                           "text": "",
@@ -10813,7 +11373,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n140",
+                  "node_id": "n146",
                   "textboxes": [
                     {
                       "text": "It",
@@ -11005,7 +11565,7 @@
                   },
                   "is_leaf": false,
                   "split_direction": "row",
-                  "node_id": "n141",
+                  "node_id": "n147",
                   "children": [
                     {
                       "bounds": {
@@ -11022,7 +11582,7 @@
                       },
                       "is_leaf": true,
                       "split_direction": null,
-                      "node_id": "n194",
+                      "node_id": "n196",
                       "textboxes": [
                         {
                           "text": "Telephone",
@@ -11078,7 +11638,7 @@
                       },
                       "is_leaf": true,
                       "split_direction": null,
-                      "node_id": "n195",
+                      "node_id": "n197",
                       "textboxes": [
                         {
                           "text": "",
@@ -11093,7 +11653,7 @@
                             "blank_cell": true,
                             "made_by": "caption_room",
                             "frame": 62,
-                            "blank_id": "b32"
+                            "blank_id": "b34"
                           }
                         }
                       ],
@@ -11140,7 +11700,7 @@
                   },
                   "is_leaf": false,
                   "split_direction": "row",
-                  "node_id": "n142",
+                  "node_id": "n148",
                   "children": [
                     {
                       "bounds": {
@@ -11157,7 +11717,7 @@
                       },
                       "is_leaf": true,
                       "split_direction": null,
-                      "node_id": "n196",
+                      "node_id": "n198",
                       "textboxes": [
                         {
                           "text": "Date:",
@@ -11196,7 +11756,7 @@
                       },
                       "is_leaf": true,
                       "split_direction": null,
-                      "node_id": "n197",
+                      "node_id": "n199",
                       "textboxes": [
                         {
                           "text": "",
@@ -11211,7 +11771,7 @@
                             "blank_cell": true,
                             "made_by": "caption_room",
                             "frame": 64,
-                            "blank_id": "b34"
+                            "blank_id": "b36"
                           }
                         }
                       ],
@@ -11245,99 +11805,6 @@
                 }
               ],
               "rules": [
-                {
-                  "kind": "rule",
-                  "orientation": "h",
-                  "x": 650,
-                  "y": 1528,
-                  "width": 350,
-                  "height": 6,
-                  "score": 0.986,
-                  "evidence": {
-                    "source": "ocr.seams",
-                    "method": "tone_edge",
-                    "params": {
-                      "min_line": 20,
-                      "text_height": 24,
-                      "length_floor": 48,
-                      "max_thickness": 8
-                    }
-                  },
-                  "ends": [
-                    [
-                      650,
-                      1531.0
-                    ],
-                    [
-                      1000,
-                      1531.0
-                    ]
-                  ],
-                  "thickness": 6,
-                  "source_index": 47
-                },
-                {
-                  "kind": "rule",
-                  "orientation": "h",
-                  "x": 549,
-                  "y": 1530,
-                  "width": 116,
-                  "height": 2,
-                  "score": 0.991,
-                  "evidence": {
-                    "source": "ocr.seams",
-                    "method": "ruling_line",
-                    "params": {
-                      "min_line": 20,
-                      "text_height": 24,
-                      "length_floor": 48,
-                      "max_thickness": 8
-                    }
-                  },
-                  "ends": [
-                    [
-                      549,
-                      1531.0
-                    ],
-                    [
-                      665,
-                      1531.0
-                    ]
-                  ],
-                  "thickness": 2,
-                  "source_index": 49
-                },
-                {
-                  "kind": "rule",
-                  "orientation": "h",
-                  "x": 549,
-                  "y": 1580,
-                  "width": 452,
-                  "height": 2,
-                  "score": 1.0,
-                  "evidence": {
-                    "source": "ocr.seams",
-                    "method": "ruling_line",
-                    "params": {
-                      "min_line": 20,
-                      "text_height": 24,
-                      "length_floor": 48,
-                      "max_thickness": 8
-                    }
-                  },
-                  "ends": [
-                    [
-                      549,
-                      1581.0
-                    ],
-                    [
-                      1001,
-                      1581.0
-                    ]
-                  ],
-                  "thickness": 2,
-                  "source_index": 51
-                },
                 {
                   "kind": "rule",
                   "orientation": "h",
@@ -11529,562 +11996,20 @@
             {
               "bounds": {
                 "x": 62,
-                "y": 94,
+                "y": 100,
                 "width": 62,
-                "height": 30
+                "height": 24
               },
               "source_bounds": {
                 "left": 1300,
-                "top": 1398.6,
-                "right": 2468,
+                "top": 1606,
+                "right": 2414,
                 "bottom": 2182
               },
               "is_leaf": false,
               "split_direction": "horizontal",
-              "node_id": "n143",
+              "node_id": "n149",
               "children": [
-                {
-                  "bounds": {
-                    "x": 62,
-                    "y": 94,
-                    "width": 32,
-                    "height": 3
-                  },
-                  "source_bounds": {
-                    "left": 1437,
-                    "top": 1398.6,
-                    "right": 2468,
-                    "bottom": 1473
-                  },
-                  "is_leaf": false,
-                  "split_direction": "row",
-                  "node_id": "n144",
-                  "children": [
-                    {
-                      "bounds": {
-                        "x": 62,
-                        "y": 94,
-                        "width": 25,
-                        "height": 3
-                      },
-                      "source_bounds": {
-                        "left": 1437,
-                        "top": 1429,
-                        "right": 1920,
-                        "bottom": 1468
-                      },
-                      "is_leaf": true,
-                      "split_direction": null,
-                      "node_id": "n145",
-                      "textboxes": [
-                        {
-                          "text": "Refund",
-                          "bbox": {
-                            "left": 1437,
-                            "top": 1429,
-                            "right": 1573,
-                            "bottom": 1460
-                          },
-                          "confidence": 1.0,
-                          "metadata": {
-                            "line_number": 61,
-                            "word_number": 1,
-                            "engine_confidence": 96.39,
-                            "source_index": 230,
-                            "source_format": "ocr"
-                          }
-                        },
-                        {
-                          "text": "or",
-                          "bbox": {
-                            "left": 1590,
-                            "top": 1436,
-                            "right": 1626,
-                            "bottom": 1460
-                          },
-                          "confidence": 1.0,
-                          "metadata": {
-                            "line_number": 61,
-                            "word_number": 2,
-                            "engine_confidence": 99.74,
-                            "source_index": 231,
-                            "source_format": "ocr"
-                          }
-                        },
-                        {
-                          "text": "balance",
-                          "bbox": {
-                            "left": 1639,
-                            "top": 1429,
-                            "right": 1791,
-                            "bottom": 1460
-                          },
-                          "confidence": 1.0,
-                          "metadata": {
-                            "line_number": 61,
-                            "word_number": 3,
-                            "engine_confidence": 88.39,
-                            "source_index": 232,
-                            "source_format": "ocr"
-                          }
-                        },
-                        {
-                          "text": "owing",
-                          "bbox": {
-                            "left": 1805,
-                            "top": 1429,
-                            "right": 1920,
-                            "bottom": 1468
-                          },
-                          "confidence": 1.0,
-                          "metadata": {
-                            "line_number": 61,
-                            "word_number": 4,
-                            "engine_confidence": 97.32,
-                            "source_index": 233,
-                            "source_format": "ocr"
-                          }
-                        }
-                      ],
-                      "content": [
-                        "Refund or balance owing"
-                      ]
-                    },
-                    {
-                      "bounds": {
-                        "x": 87,
-                        "y": 94,
-                        "width": 2,
-                        "height": 3
-                      },
-                      "source_bounds": {
-                        "left": 2035,
-                        "top": 1398.6,
-                        "right": 2377,
-                        "bottom": 1473
-                      },
-                      "is_leaf": true,
-                      "split_direction": null,
-                      "node_id": "n146",
-                      "textboxes": [
-                        {
-                          "text": "",
-                          "bbox": {
-                            "left": 2035,
-                            "top": 1398.6,
-                            "right": 2377,
-                            "bottom": 1473
-                          },
-                          "confidence": 1.0,
-                          "metadata": {
-                            "blank_cell": true,
-                            "made_by": "rule_fields",
-                            "blank_id": "b38"
-                          }
-                        }
-                      ],
-                      "content": [
-                        ""
-                      ]
-                    },
-                    {
-                      "bounds": {
-                        "x": 89,
-                        "y": 94,
-                        "width": 5,
-                        "height": 3
-                      },
-                      "source_bounds": {
-                        "left": 2404,
-                        "top": 1436,
-                        "right": 2468,
-                        "bottom": 1466
-                      },
-                      "is_leaf": true,
-                      "split_direction": null,
-                      "node_id": "n147",
-                      "textboxes": [
-                        {
-                          "text": "167",
-                          "bbox": {
-                            "left": 2404,
-                            "top": 1436,
-                            "right": 2468,
-                            "bottom": 1466
-                          },
-                          "confidence": 1.0,
-                          "metadata": {
-                            "line_number": 62,
-                            "word_number": 1,
-                            "engine_confidence": 62.17,
-                            "source_index": 234,
-                            "source_format": "ocr"
-                          }
-                        }
-                      ],
-                      "content": [
-                        "167"
-                      ],
-                      "rules": [
-                        {
-                          "kind": "rule",
-                          "orientation": "v",
-                          "x": 2472,
-                          "y": 1447,
-                          "width": 6,
-                          "height": 1778,
-                          "score": 0.997,
-                          "evidence": {
-                            "source": "ocr.seams",
-                            "method": "tone_edge",
-                            "params": {
-                              "min_line": 20,
-                              "text_height": 24,
-                              "length_floor": 48,
-                              "max_thickness": 8
-                            }
-                          },
-                          "ends": [
-                            [
-                              2475.0,
-                              1447
-                            ],
-                            [
-                              2475.0,
-                              3225
-                            ]
-                          ],
-                          "thickness": 6,
-                          "source_index": 156
-                        }
-                      ]
-                    }
-                  ],
-                  "rules": [
-                    {
-                      "kind": "rule",
-                      "orientation": "v",
-                      "x": 2373,
-                      "y": 1317,
-                      "width": 4,
-                      "height": 160,
-                      "score": 0.981,
-                      "evidence": {
-                        "source": "ocr.seams",
-                        "method": "ruling_line",
-                        "params": {
-                          "min_line": 20,
-                          "text_height": 24,
-                          "length_floor": 48,
-                          "max_thickness": 8
-                        }
-                      },
-                      "ends": [
-                        [
-                          2375.0,
-                          1317
-                        ],
-                        [
-                          2375.0,
-                          1477
-                        ]
-                      ],
-                      "thickness": 4,
-                      "source_index": 147
-                    }
-                  ]
-                },
-                {
-                  "bounds": {
-                    "x": 62,
-                    "y": 97,
-                    "width": 24,
-                    "height": 3
-                  },
-                  "source_bounds": {
-                    "left": 1561,
-                    "top": 1533,
-                    "right": 2237,
-                    "bottom": 1581
-                  },
-                  "is_leaf": false,
-                  "split_direction": "row",
-                  "node_id": "n148",
-                  "children": [
-                    {
-                      "bounds": {
-                        "x": 62,
-                        "y": 97,
-                        "width": 15,
-                        "height": 3
-                      },
-                      "source_bounds": {
-                        "left": 1561,
-                        "top": 1535,
-                        "right": 1845,
-                        "bottom": 1574
-                      },
-                      "is_leaf": true,
-                      "split_direction": null,
-                      "node_id": "n149",
-                      "textboxes": [
-                        {
-                          "text": "Balance",
-                          "bbox": {
-                            "left": 1561,
-                            "top": 1536,
-                            "right": 1715,
-                            "bottom": 1566
-                          },
-                          "confidence": 1.0,
-                          "metadata": {
-                            "line_number": 64,
-                            "word_number": 1,
-                            "engine_confidence": 98.86,
-                            "source_index": 237,
-                            "source_format": "ocr"
-                          }
-                        },
-                        {
-                          "text": "owing",
-                          "bbox": {
-                            "left": 1730,
-                            "top": 1535,
-                            "right": 1845,
-                            "bottom": 1574
-                          },
-                          "confidence": 1.0,
-                          "metadata": {
-                            "line_number": 64,
-                            "word_number": 2,
-                            "engine_confidence": 99.79,
-                            "source_index": 238,
-                            "source_format": "ocr"
-                          }
-                        }
-                      ],
-                      "content": [
-                        "Balance owing"
-                      ]
-                    },
-                    {
-                      "bounds": {
-                        "x": 77,
-                        "y": 97,
-                        "width": 7,
-                        "height": 3
-                      },
-                      "source_bounds": {
-                        "left": 1872,
-                        "top": 1541,
-                        "right": 1965,
-                        "bottom": 1572
-                      },
-                      "is_leaf": true,
-                      "split_direction": null,
-                      "node_id": "n150",
-                      "textboxes": [
-                        {
-                          "text": "48500",
-                          "bbox": {
-                            "left": 1872,
-                            "top": 1541,
-                            "right": 1965,
-                            "bottom": 1572
-                          },
-                          "confidence": 1.0,
-                          "metadata": {
-                            "line_number": 64,
-                            "word_number": 3,
-                            "engine_confidence": 99.87,
-                            "source_index": 239,
-                            "source_format": "ocr"
-                          }
-                        }
-                      ],
-                      "content": [
-                        "48500"
-                      ],
-                      "frames": [
-                        {
-                          "label": "cell",
-                          "x": 1863,
-                          "y": 1531,
-                          "width": 111,
-                          "height": 50,
-                          "score": 1.0,
-                          "evidence": {
-                            "source": "ocr.seams",
-                            "method": "closed_frame",
-                            "params": {
-                              "min_cell": 8,
-                              "fill": 0.9,
-                              "close": 2,
-                              "min_confidence": 0.97
-                            }
-                          },
-                          "source_index": 40
-                        }
-                      ]
-                    },
-                    {
-                      "bounds": {
-                        "x": 84,
-                        "y": 97,
-                        "width": 2,
-                        "height": 3
-                      },
-                      "source_bounds": {
-                        "left": 1974,
-                        "top": 1533,
-                        "right": 2237,
-                        "bottom": 1581
-                      },
-                      "is_leaf": true,
-                      "split_direction": null,
-                      "node_id": "n151",
-                      "textboxes": [
-                        {
-                          "text": "",
-                          "bbox": {
-                            "left": 1974,
-                            "top": 1533,
-                            "right": 2237,
-                            "bottom": 1581
-                          },
-                          "confidence": 1.0,
-                          "metadata": {
-                            "blank_cell": true,
-                            "made_by": "blank_cells",
-                            "frame": 42,
-                            "blank_id": "b22"
-                          }
-                        }
-                      ],
-                      "content": [
-                        ""
-                      ],
-                      "rules": [
-                        {
-                          "kind": "rule",
-                          "orientation": "v",
-                          "x": 2236,
-                          "y": 1530,
-                          "width": 3,
-                          "height": 52,
-                          "score": 1.0,
-                          "evidence": {
-                            "source": "ocr.seams",
-                            "method": "ruling_line",
-                            "params": {
-                              "min_line": 20,
-                              "text_height": 24,
-                              "length_floor": 48,
-                              "max_thickness": 8
-                            }
-                          },
-                          "ends": [
-                            [
-                              2237.5,
-                              1530
-                            ],
-                            [
-                              2237.5,
-                              1582
-                            ]
-                          ],
-                          "thickness": 3,
-                          "source_index": 139
-                        }
-                      ],
-                      "frames": [
-                        {
-                          "label": "cell",
-                          "x": 1974,
-                          "y": 1533,
-                          "width": 263,
-                          "height": 48,
-                          "score": 1.0,
-                          "evidence": {
-                            "source": "ocr.seams",
-                            "method": "closed_frame",
-                            "params": {
-                              "min_cell": 8,
-                              "fill": 0.9,
-                              "close": 2,
-                              "min_confidence": 0.97
-                            }
-                          },
-                          "source_index": 42
-                        }
-                      ]
-                    }
-                  ],
-                  "rules": [
-                    {
-                      "kind": "rule",
-                      "orientation": "v",
-                      "x": 1861,
-                      "y": 1530,
-                      "width": 3,
-                      "height": 52,
-                      "score": 1.0,
-                      "evidence": {
-                        "source": "ocr.seams",
-                        "method": "ruling_line",
-                        "params": {
-                          "min_line": 20,
-                          "text_height": 24,
-                          "length_floor": 48,
-                          "max_thickness": 8
-                        }
-                      },
-                      "ends": [
-                        [
-                          1862.5,
-                          1530
-                        ],
-                        [
-                          1862.5,
-                          1582
-                        ]
-                      ],
-                      "thickness": 3,
-                      "source_index": 124
-                    },
-                    {
-                      "kind": "rule",
-                      "orientation": "v",
-                      "x": 1973,
-                      "y": 1530,
-                      "width": 2,
-                      "height": 52,
-                      "score": 1.0,
-                      "evidence": {
-                        "source": "ocr.seams",
-                        "method": "ruling_line",
-                        "params": {
-                          "min_line": 20,
-                          "text_height": 24,
-                          "length_floor": 48,
-                          "max_thickness": 8
-                        }
-                      },
-                      "ends": [
-                        [
-                          1974.0,
-                          1530
-                        ],
-                        [
-                          1974.0,
-                          1582
-                        ]
-                      ],
-                      "thickness": 2,
-                      "source_index": 131
-                    }
-                  ]
-                },
                 {
                   "bounds": {
                     "x": 62,
@@ -12100,7 +12025,7 @@
                   },
                   "is_leaf": false,
                   "split_direction": "horizontal",
-                  "node_id": "n152",
+                  "node_id": "n150",
                   "children": [
                     {
                       "bounds": {
@@ -12117,7 +12042,7 @@
                       },
                       "is_leaf": true,
                       "split_direction": null,
-                      "node_id": "n153",
+                      "node_id": "n151",
                       "textboxes": [
                         {
                           "text": "Your",
@@ -12326,7 +12251,7 @@
                       },
                       "is_leaf": true,
                       "split_direction": null,
-                      "node_id": "n154",
+                      "node_id": "n152",
                       "textboxes": [
                         {
                           "text": "For",
@@ -12503,7 +12428,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n155",
+                  "node_id": "n153",
                   "textboxes": [
                     {
                       "text": "go",
@@ -12576,7 +12501,7 @@
                   },
                   "is_leaf": false,
                   "split_direction": "horizontal",
-                  "node_id": "n156",
+                  "node_id": "n154",
                   "children": [
                     {
                       "bounds": {
@@ -12593,7 +12518,7 @@
                       },
                       "is_leaf": true,
                       "split_direction": null,
-                      "node_id": "n157",
+                      "node_id": "n155",
                       "textboxes": [
                         {
                           "text": "If",
@@ -12802,7 +12727,7 @@
                       },
                       "is_leaf": true,
                       "split_direction": null,
-                      "node_id": "n158",
+                      "node_id": "n156",
                       "textboxes": [
                         {
                           "text": "applicable",
@@ -12945,7 +12870,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n159",
+                  "node_id": "n157",
                   "textboxes": [
                     {
                       "text": "No",
@@ -12984,7 +12909,7 @@
                   },
                   "is_leaf": false,
                   "split_direction": "row",
-                  "node_id": "n160",
+                  "node_id": "n158",
                   "children": [
                     {
                       "bounds": {
@@ -13001,7 +12926,7 @@
                       },
                       "is_leaf": true,
                       "split_direction": null,
-                      "node_id": "n198",
+                      "node_id": "n200",
                       "textboxes": [
                         {
                           "text": "Name",
@@ -13091,7 +13016,7 @@
                       },
                       "is_leaf": true,
                       "split_direction": null,
-                      "node_id": "n199",
+                      "node_id": "n201",
                       "textboxes": [
                         {
                           "text": "",
@@ -13106,7 +13031,7 @@
                             "blank_cell": true,
                             "made_by": "caption_room",
                             "frame": 63,
-                            "blank_id": "b33"
+                            "blank_id": "b35"
                           }
                         }
                       ],
@@ -13153,7 +13078,7 @@
                   },
                   "is_leaf": false,
                   "split_direction": "row",
-                  "node_id": "n161",
+                  "node_id": "n159",
                   "children": [
                     {
                       "bounds": {
@@ -13170,7 +13095,7 @@
                       },
                       "is_leaf": true,
                       "split_direction": null,
-                      "node_id": "n200",
+                      "node_id": "n202",
                       "textboxes": [
                         {
                           "text": "Telephone",
@@ -13226,7 +13151,7 @@
                       },
                       "is_leaf": true,
                       "split_direction": null,
-                      "node_id": "n201",
+                      "node_id": "n203",
                       "textboxes": [
                         {
                           "text": "",
@@ -13241,7 +13166,7 @@
                             "blank_cell": true,
                             "made_by": "caption_room",
                             "frame": 65,
-                            "blank_id": "b35"
+                            "blank_id": "b37"
                           }
                         }
                       ],
@@ -13308,130 +13233,6 @@
                 }
               ],
               "rules": [
-                {
-                  "kind": "rule",
-                  "orientation": "h",
-                  "x": 2035,
-                  "y": 1473,
-                  "width": 342,
-                  "height": 4,
-                  "score": 1.0,
-                  "evidence": {
-                    "source": "ocr.seams",
-                    "method": "ruling_line",
-                    "params": {
-                      "min_line": 20,
-                      "text_height": 24,
-                      "length_floor": 48,
-                      "max_thickness": 8
-                    }
-                  },
-                  "ends": [
-                    [
-                      2035,
-                      1475.0
-                    ],
-                    [
-                      2377,
-                      1475.0
-                    ]
-                  ],
-                  "thickness": 4,
-                  "source_index": 44
-                },
-                {
-                  "kind": "rule",
-                  "orientation": "h",
-                  "x": 1963,
-                  "y": 1528,
-                  "width": 350,
-                  "height": 6,
-                  "score": 0.986,
-                  "evidence": {
-                    "source": "ocr.seams",
-                    "method": "tone_edge",
-                    "params": {
-                      "min_line": 20,
-                      "text_height": 24,
-                      "length_floor": 48,
-                      "max_thickness": 8
-                    }
-                  },
-                  "ends": [
-                    [
-                      1963,
-                      1531.0
-                    ],
-                    [
-                      2313,
-                      1531.0
-                    ]
-                  ],
-                  "thickness": 6,
-                  "source_index": 48
-                },
-                {
-                  "kind": "rule",
-                  "orientation": "h",
-                  "x": 1861,
-                  "y": 1530,
-                  "width": 116,
-                  "height": 2,
-                  "score": 0.991,
-                  "evidence": {
-                    "source": "ocr.seams",
-                    "method": "ruling_line",
-                    "params": {
-                      "min_line": 20,
-                      "text_height": 24,
-                      "length_floor": 48,
-                      "max_thickness": 8
-                    }
-                  },
-                  "ends": [
-                    [
-                      1861,
-                      1531.0
-                    ],
-                    [
-                      1977,
-                      1531.0
-                    ]
-                  ],
-                  "thickness": 2,
-                  "source_index": 50
-                },
-                {
-                  "kind": "rule",
-                  "orientation": "h",
-                  "x": 1861,
-                  "y": 1580,
-                  "width": 453,
-                  "height": 2,
-                  "score": 1.0,
-                  "evidence": {
-                    "source": "ocr.seams",
-                    "method": "ruling_line",
-                    "params": {
-                      "min_line": 20,
-                      "text_height": 24,
-                      "length_floor": 48,
-                      "max_thickness": 8
-                    }
-                  },
-                  "ends": [
-                    [
-                      1861,
-                      1581.0
-                    ],
-                    [
-                      2314,
-                      1581.0
-                    ]
-                  ],
-                  "thickness": 2,
-                  "source_index": 52
-                },
                 {
                   "kind": "rule",
                   "orientation": "h",
@@ -13564,68 +13365,6 @@
               "kind": "rule",
               "orientation": "h",
               "x": 99,
-              "y": 1474,
-              "width": 1827,
-              "height": 2,
-              "score": 1.0,
-              "evidence": {
-                "source": "ocr.seams",
-                "method": "ruling_line",
-                "params": {
-                  "min_line": 20,
-                  "text_height": 24,
-                  "length_floor": 48,
-                  "max_thickness": 8
-                }
-              },
-              "ends": [
-                [
-                  99,
-                  1475.0
-                ],
-                [
-                  1926,
-                  1475.0
-                ]
-              ],
-              "thickness": 2,
-              "source_index": 45
-            },
-            {
-              "kind": "rule",
-              "orientation": "h",
-              "x": 99,
-              "y": 1505,
-              "width": 2352,
-              "height": 2,
-              "score": 1.0,
-              "evidence": {
-                "source": "ocr.seams",
-                "method": "ruling_line",
-                "params": {
-                  "min_line": 20,
-                  "text_height": 24,
-                  "length_floor": 48,
-                  "max_thickness": 8
-                }
-              },
-              "ends": [
-                [
-                  99,
-                  1506.0
-                ],
-                [
-                  2451,
-                  1506.0
-                ]
-              ],
-              "thickness": 2,
-              "source_index": 46
-            },
-            {
-              "kind": "rule",
-              "orientation": "h",
-              "x": 99,
               "y": 1768,
               "width": 2352,
               "height": 2,
@@ -13652,37 +13391,6 @@
               ],
               "thickness": 2,
               "source_index": 55
-            },
-            {
-              "kind": "rule",
-              "orientation": "v",
-              "x": 924,
-              "y": 1530,
-              "width": 2,
-              "height": 52,
-              "score": 1.0,
-              "evidence": {
-                "source": "ocr.seams",
-                "method": "ruling_line",
-                "params": {
-                  "min_line": 20,
-                  "text_height": 24,
-                  "length_floor": 48,
-                  "max_thickness": 8
-                }
-              },
-              "ends": [
-                [
-                  925.0,
-                  1530
-                ],
-                [
-                  925.0,
-                  1582
-                ]
-              ],
-              "thickness": 2,
-              "source_index": 105
             },
             {
               "kind": "rule",
@@ -13750,40 +13458,6 @@
               "kind": "gap",
               "orientation": "h",
               "x": 0,
-              "y": 1468,
-              "width": 2550,
-              "height": 65,
-              "score": 1.0,
-              "evidence": {
-                "source": "ocr.seams",
-                "method": "ink_gap",
-                "params": {
-                  "min_gap": 6
-                }
-              },
-              "source_index": 182
-            },
-            {
-              "kind": "gap",
-              "orientation": "h",
-              "x": 0,
-              "y": 1574,
-              "width": 2550,
-              "height": 30,
-              "score": 1.0,
-              "evidence": {
-                "source": "ocr.seams",
-                "method": "ink_gap",
-                "params": {
-                  "min_gap": 6
-                }
-              },
-              "source_index": 183
-            },
-            {
-              "kind": "gap",
-              "orientation": "h",
-              "x": 0,
               "y": 1692,
               "width": 2550,
               "height": 8,
@@ -13830,27 +13504,6 @@
                 }
               },
               "source_index": 187
-            }
-          ],
-          "frames": [
-            {
-              "label": "cell",
-              "x": 100,
-              "y": 1506,
-              "width": 2350,
-              "height": 263,
-              "score": 1.0,
-              "evidence": {
-                "source": "ocr.seams",
-                "method": "closed_frame",
-                "params": {
-                  "min_cell": 8,
-                  "fill": 0.9,
-                  "close": 2,
-                  "min_confidence": 0.97
-                }
-              },
-              "source_index": 38
             }
           ]
         }
@@ -14230,6 +13883,285 @@
         },
         {
           "kind": "rule",
+          "orientation": "h",
+          "x": 2035,
+          "y": 1473,
+          "width": 342,
+          "height": 4,
+          "score": 1.0,
+          "evidence": {
+            "source": "ocr.seams",
+            "method": "ruling_line",
+            "params": {
+              "min_line": 20,
+              "text_height": 24,
+              "length_floor": 48,
+              "max_thickness": 8
+            }
+          },
+          "ends": [
+            [
+              2035,
+              1475.0
+            ],
+            [
+              2377,
+              1475.0
+            ]
+          ],
+          "thickness": 4,
+          "source_index": 44
+        },
+        {
+          "kind": "rule",
+          "orientation": "h",
+          "x": 99,
+          "y": 1474,
+          "width": 1827,
+          "height": 2,
+          "score": 1.0,
+          "evidence": {
+            "source": "ocr.seams",
+            "method": "ruling_line",
+            "params": {
+              "min_line": 20,
+              "text_height": 24,
+              "length_floor": 48,
+              "max_thickness": 8
+            }
+          },
+          "ends": [
+            [
+              99,
+              1475.0
+            ],
+            [
+              1926,
+              1475.0
+            ]
+          ],
+          "thickness": 2,
+          "source_index": 45
+        },
+        {
+          "kind": "rule",
+          "orientation": "h",
+          "x": 99,
+          "y": 1505,
+          "width": 2352,
+          "height": 2,
+          "score": 1.0,
+          "evidence": {
+            "source": "ocr.seams",
+            "method": "ruling_line",
+            "params": {
+              "min_line": 20,
+              "text_height": 24,
+              "length_floor": 48,
+              "max_thickness": 8
+            }
+          },
+          "ends": [
+            [
+              99,
+              1506.0
+            ],
+            [
+              2451,
+              1506.0
+            ]
+          ],
+          "thickness": 2,
+          "source_index": 46
+        },
+        {
+          "kind": "rule",
+          "orientation": "h",
+          "x": 650,
+          "y": 1528,
+          "width": 350,
+          "height": 6,
+          "score": 0.986,
+          "evidence": {
+            "source": "ocr.seams",
+            "method": "tone_edge",
+            "params": {
+              "min_line": 20,
+              "text_height": 24,
+              "length_floor": 48,
+              "max_thickness": 8
+            }
+          },
+          "ends": [
+            [
+              650,
+              1531.0
+            ],
+            [
+              1000,
+              1531.0
+            ]
+          ],
+          "thickness": 6,
+          "source_index": 47
+        },
+        {
+          "kind": "rule",
+          "orientation": "h",
+          "x": 1963,
+          "y": 1528,
+          "width": 350,
+          "height": 6,
+          "score": 0.986,
+          "evidence": {
+            "source": "ocr.seams",
+            "method": "tone_edge",
+            "params": {
+              "min_line": 20,
+              "text_height": 24,
+              "length_floor": 48,
+              "max_thickness": 8
+            }
+          },
+          "ends": [
+            [
+              1963,
+              1531.0
+            ],
+            [
+              2313,
+              1531.0
+            ]
+          ],
+          "thickness": 6,
+          "source_index": 48
+        },
+        {
+          "kind": "rule",
+          "orientation": "h",
+          "x": 549,
+          "y": 1530,
+          "width": 116,
+          "height": 2,
+          "score": 0.991,
+          "evidence": {
+            "source": "ocr.seams",
+            "method": "ruling_line",
+            "params": {
+              "min_line": 20,
+              "text_height": 24,
+              "length_floor": 48,
+              "max_thickness": 8
+            }
+          },
+          "ends": [
+            [
+              549,
+              1531.0
+            ],
+            [
+              665,
+              1531.0
+            ]
+          ],
+          "thickness": 2,
+          "source_index": 49
+        },
+        {
+          "kind": "rule",
+          "orientation": "h",
+          "x": 1861,
+          "y": 1530,
+          "width": 116,
+          "height": 2,
+          "score": 0.991,
+          "evidence": {
+            "source": "ocr.seams",
+            "method": "ruling_line",
+            "params": {
+              "min_line": 20,
+              "text_height": 24,
+              "length_floor": 48,
+              "max_thickness": 8
+            }
+          },
+          "ends": [
+            [
+              1861,
+              1531.0
+            ],
+            [
+              1977,
+              1531.0
+            ]
+          ],
+          "thickness": 2,
+          "source_index": 50
+        },
+        {
+          "kind": "rule",
+          "orientation": "h",
+          "x": 549,
+          "y": 1580,
+          "width": 452,
+          "height": 2,
+          "score": 1.0,
+          "evidence": {
+            "source": "ocr.seams",
+            "method": "ruling_line",
+            "params": {
+              "min_line": 20,
+              "text_height": 24,
+              "length_floor": 48,
+              "max_thickness": 8
+            }
+          },
+          "ends": [
+            [
+              549,
+              1581.0
+            ],
+            [
+              1001,
+              1581.0
+            ]
+          ],
+          "thickness": 2,
+          "source_index": 51
+        },
+        {
+          "kind": "rule",
+          "orientation": "h",
+          "x": 1861,
+          "y": 1580,
+          "width": 453,
+          "height": 2,
+          "score": 1.0,
+          "evidence": {
+            "source": "ocr.seams",
+            "method": "ruling_line",
+            "params": {
+              "min_line": 20,
+              "text_height": 24,
+              "length_floor": 48,
+              "max_thickness": 8
+            }
+          },
+          "ends": [
+            [
+              1861,
+              1581.0
+            ],
+            [
+              2314,
+              1581.0
+            ]
+          ],
+          "thickness": 2,
+          "source_index": 52
+        },
+        {
+          "kind": "rule",
           "orientation": "v",
           "x": 1474,
           "y": 986,
@@ -14415,6 +14347,37 @@
           "source_index": 142
         },
         {
+          "kind": "rule",
+          "orientation": "v",
+          "x": 2373,
+          "y": 1317,
+          "width": 4,
+          "height": 160,
+          "score": 0.981,
+          "evidence": {
+            "source": "ocr.seams",
+            "method": "ruling_line",
+            "params": {
+              "min_line": 20,
+              "text_height": 24,
+              "length_floor": 48,
+              "max_thickness": 8
+            }
+          },
+          "ends": [
+            [
+              2375.0,
+              1317
+            ],
+            [
+              2375.0,
+              1477
+            ]
+          ],
+          "thickness": 4,
+          "source_index": 147
+        },
+        {
           "kind": "gap",
           "orientation": "h",
           "x": 0,
@@ -14552,6 +14515,40 @@
         },
         {
           "kind": "gap",
+          "orientation": "h",
+          "x": 0,
+          "y": 1468,
+          "width": 2550,
+          "height": 65,
+          "score": 1.0,
+          "evidence": {
+            "source": "ocr.seams",
+            "method": "ink_gap",
+            "params": {
+              "min_gap": 6
+            }
+          },
+          "source_index": 182
+        },
+        {
+          "kind": "gap",
+          "orientation": "h",
+          "x": 0,
+          "y": 1574,
+          "width": 2550,
+          "height": 30,
+          "score": 1.0,
+          "evidence": {
+            "source": "ocr.seams",
+            "method": "ink_gap",
+            "params": {
+              "min_gap": 6
+            }
+          },
+          "source_index": 183
+        },
+        {
+          "kind": "gap",
           "orientation": "v",
           "x": 2468,
           "y": 0,
@@ -14569,6 +14566,25 @@
         }
       ],
       "frames": [
+        {
+          "label": "cell",
+          "x": 100,
+          "y": 1506,
+          "width": 2350,
+          "height": 263,
+          "score": 1.0,
+          "evidence": {
+            "source": "ocr.seams",
+            "method": "closed_frame",
+            "params": {
+              "min_cell": 8,
+              "fill": 0.9,
+              "close": 2,
+              "min_confidence": 0.97
+            }
+          },
+          "source_index": 38
+        },
         {
           "label": "field",
           "x": 99,
@@ -15513,7 +15529,7 @@
       },
       "is_leaf": false,
       "split_direction": "horizontal",
-      "node_id": "n177",
+      "node_id": "n175",
       "children": [
         {
           "bounds": {
@@ -15530,7 +15546,7 @@
           },
           "is_leaf": true,
           "split_direction": null,
-          "node_id": "n178",
+          "node_id": "n176",
           "textboxes": [
             {
               "text": "Personal",
@@ -15909,7 +15925,7 @@
           },
           "is_leaf": true,
           "split_direction": null,
-          "node_id": "n179",
+          "node_id": "n177",
           "textboxes": [
             {
               "text": "activities",
@@ -16237,7 +16253,7 @@
           },
           "is_leaf": true,
           "split_direction": null,
-          "node_id": "n180",
+          "node_id": "n178",
           "textboxes": [
             {
               "text": "provincial,",
@@ -16582,7 +16598,7 @@
           },
           "is_leaf": true,
           "split_direction": null,
-          "node_id": "n181",
+          "node_id": "n179",
           "textboxes": [
             {
               "text": "result",
@@ -17012,7 +17028,7 @@
           },
           "is_leaf": true,
           "split_direction": null,
-          "node_id": "n182",
+          "node_id": "n180",
           "textboxes": [
             {
               "text": "of",
@@ -17391,7 +17407,7 @@
           },
           "is_leaf": true,
           "split_direction": null,
-          "node_id": "n183",
+          "node_id": "n181",
           "textboxes": [
             {
               "text": "information.",
@@ -17653,7 +17669,7 @@
       },
       "is_leaf": false,
       "split_direction": "row",
-      "node_id": "n162",
+      "node_id": "n160",
       "children": [
         {
           "bounds": {
@@ -17670,7 +17686,7 @@
           },
           "is_leaf": false,
           "split_direction": "horizontal",
-          "node_id": "n163",
+          "node_id": "n161",
           "children": [
             {
               "bounds": {
@@ -17687,7 +17703,7 @@
               },
               "is_leaf": true,
               "split_direction": null,
-              "node_id": "n164",
+              "node_id": "n162",
               "textboxes": [
                 {
                   "text": "Do",
@@ -17760,7 +17776,7 @@
               },
               "is_leaf": true,
               "split_direction": null,
-              "node_id": "n165",
+              "node_id": "n163",
               "textboxes": [
                 {
                   "text": "this",
@@ -17872,7 +17888,7 @@
           },
           "is_leaf": false,
           "split_direction": "row",
-          "node_id": "n166",
+          "node_id": "n164",
           "children": [
             {
               "bounds": {
@@ -17889,7 +17905,7 @@
               },
               "is_leaf": true,
               "split_direction": null,
-              "node_id": "n167",
+              "node_id": "n165",
               "textboxes": [
                 {
                   "text": "48700",
@@ -17928,7 +17944,7 @@
               },
               "is_leaf": true,
               "split_direction": null,
-              "node_id": "n168",
+              "node_id": "n166",
               "textboxes": [
                 {
                   "text": "",
@@ -18055,7 +18071,7 @@
           },
           "is_leaf": false,
           "split_direction": "row",
-          "node_id": "n169",
+          "node_id": "n167",
           "children": [
             {
               "bounds": {
@@ -18072,7 +18088,7 @@
               },
               "is_leaf": true,
               "split_direction": null,
-              "node_id": "n202",
+              "node_id": "n204",
               "textboxes": [
                 {
                   "text": "488001",
@@ -18111,7 +18127,7 @@
               },
               "is_leaf": true,
               "split_direction": null,
-              "node_id": "n203",
+              "node_id": "n205",
               "textboxes": [
                 {
                   "text": "",
@@ -18203,7 +18219,7 @@
               },
               "is_leaf": true,
               "split_direction": null,
-              "node_id": "n204",
+              "node_id": "n206",
               "textboxes": [
                 {
                   "text": "",
@@ -18217,7 +18233,7 @@
                   "metadata": {
                     "blank_cell": true,
                     "made_by": "rule_fields",
-                    "blank_id": "b39"
+                    "blank_id": "b40"
                   }
                 }
               ],
@@ -18262,7 +18278,7 @@
               },
               "is_leaf": true,
               "split_direction": null,
-              "node_id": "n205",
+              "node_id": "n207",
               "textboxes": [
                 {
                   "text": "",
@@ -18276,7 +18292,7 @@
                   "metadata": {
                     "blank_cell": true,
                     "made_by": "rule_fields",
-                    "blank_id": "b45"
+                    "blank_id": "b46"
                   }
                 }
               ],
@@ -18354,7 +18370,7 @@
               },
               "is_leaf": true,
               "split_direction": null,
-              "node_id": "n206",
+              "node_id": "n208",
               "textboxes": [
                 {
                   "text": "",
@@ -18368,7 +18384,7 @@
                   "metadata": {
                     "blank_cell": true,
                     "made_by": "rule_fields",
-                    "blank_id": "b40"
+                    "blank_id": "b41"
                   }
                 }
               ],
@@ -18413,7 +18429,7 @@
               },
               "is_leaf": true,
               "split_direction": null,
-              "node_id": "n207",
+              "node_id": "n209",
               "textboxes": [
                 {
                   "text": "",
@@ -18427,7 +18443,7 @@
                   "metadata": {
                     "blank_cell": true,
                     "made_by": "rule_fields",
-                    "blank_id": "b46"
+                    "blank_id": "b47"
                   }
                 }
               ],
@@ -18633,7 +18649,7 @@
           },
           "is_leaf": false,
           "split_direction": "horizontal",
-          "node_id": "n170",
+          "node_id": "n168",
           "children": [
             {
               "bounds": {
@@ -18650,7 +18666,7 @@
               },
               "is_leaf": true,
               "split_direction": null,
-              "node_id": "n208",
+              "node_id": "n210",
               "textboxes": [
                 {
                   "text": "",
@@ -18664,7 +18680,7 @@
                   "metadata": {
                     "blank_cell": true,
                     "made_by": "rule_fields",
-                    "blank_id": "b41"
+                    "blank_id": "b42"
                   }
                 }
               ],
@@ -18709,7 +18725,7 @@
               },
               "is_leaf": true,
               "split_direction": null,
-              "node_id": "n209",
+              "node_id": "n211",
               "textboxes": [
                 {
                   "text": "",
@@ -18723,7 +18739,7 @@
                   "metadata": {
                     "blank_cell": true,
                     "made_by": "rule_fields",
-                    "blank_id": "b42"
+                    "blank_id": "b43"
                   }
                 }
               ],
@@ -18768,7 +18784,7 @@
               },
               "is_leaf": true,
               "split_direction": null,
-              "node_id": "n210",
+              "node_id": "n212",
               "textboxes": [
                 {
                   "text": "",
@@ -18782,7 +18798,7 @@
                   "metadata": {
                     "blank_cell": true,
                     "made_by": "rule_fields",
-                    "blank_id": "b43"
+                    "blank_id": "b44"
                   }
                 }
               ],
@@ -18827,7 +18843,7 @@
               },
               "is_leaf": true,
               "split_direction": null,
-              "node_id": "n211",
+              "node_id": "n213",
               "textboxes": [
                 {
                   "text": "48600",
@@ -18899,7 +18915,7 @@
               },
               "is_leaf": true,
               "split_direction": null,
-              "node_id": "n212",
+              "node_id": "n214",
               "textboxes": [
                 {
                   "text": "",
@@ -18913,7 +18929,7 @@
                   "metadata": {
                     "blank_cell": true,
                     "made_by": "rule_fields",
-                    "blank_id": "b47"
+                    "blank_id": "b48"
                   }
                 }
               ],
@@ -18991,7 +19007,7 @@
               },
               "is_leaf": true,
               "split_direction": null,
-              "node_id": "n213",
+              "node_id": "n215",
               "textboxes": [
                 {
                   "text": "",
@@ -19005,7 +19021,7 @@
                   "metadata": {
                     "blank_cell": true,
                     "made_by": "rule_fields",
-                    "blank_id": "b48"
+                    "blank_id": "b49"
                   }
                 }
               ],
@@ -19083,7 +19099,7 @@
               },
               "is_leaf": true,
               "split_direction": null,
-              "node_id": "n214",
+              "node_id": "n216",
               "textboxes": [
                 {
                   "text": "",
@@ -19175,7 +19191,7 @@
               },
               "is_leaf": true,
               "split_direction": null,
-              "node_id": "n215",
+              "node_id": "n217",
               "textboxes": [
                 {
                   "text": "",
@@ -19234,7 +19250,7 @@
               },
               "is_leaf": true,
               "split_direction": null,
-              "node_id": "n216",
+              "node_id": "n218",
               "textboxes": [
                 {
                   "text": "",
@@ -19293,7 +19309,7 @@
               },
               "is_leaf": true,
               "split_direction": null,
-              "node_id": "n217",
+              "node_id": "n219",
               "textboxes": [
                 {
                   "text": "",
@@ -19352,7 +19368,7 @@
               },
               "is_leaf": true,
               "split_direction": null,
-              "node_id": "n218",
+              "node_id": "n220",
               "textboxes": [
                 {
                   "text": "",
@@ -19366,7 +19382,7 @@
                   "metadata": {
                     "blank_cell": true,
                     "made_by": "rule_fields",
-                    "blank_id": "b44"
+                    "blank_id": "b45"
                   }
                 }
               ],
@@ -19955,7 +19971,7 @@
       },
       "is_leaf": false,
       "split_direction": "row",
-      "node_id": "n185",
+      "node_id": "n183",
       "children": [
         {
           "bounds": {
@@ -19972,7 +19988,7 @@
           },
           "is_leaf": true,
           "split_direction": null,
-          "node_id": "n186",
+          "node_id": "n184",
           "role": "page_footer",
           "textboxes": [
             {
@@ -20046,7 +20062,7 @@
           },
           "is_leaf": true,
           "split_direction": null,
-          "node_id": "n187",
+          "node_id": "n185",
           "role": "page_footer",
           "textboxes": [
             {
@@ -21009,7 +21025,7 @@
           "room": 0.8
         }
       },
-      "source_index": 79
+      "source_index": 80
     },
     {
       "label": "bullet",
@@ -21045,7 +21061,7 @@
           "room": 0.8
         }
       },
-      "source_index": 80
+      "source_index": 81
     },
     {
       "label": "bullet",
@@ -21081,7 +21097,7 @@
           "room": 0.8
         }
       },
-      "source_index": 81
+      "source_index": 82
     },
     {
       "label": "bullet",
@@ -21117,7 +21133,7 @@
           "room": 0.8
         }
       },
-      "source_index": 82
+      "source_index": 83
     },
     {
       "label": "bullet",
@@ -21153,7 +21169,7 @@
           "room": 0.8
         }
       },
-      "source_index": 83
+      "source_index": 84
     },
     {
       "label": "bullet",
@@ -21189,7 +21205,7 @@
           "room": 0.8
         }
       },
-      "source_index": 84
+      "source_index": 85
     },
     {
       "label": "bullet",
@@ -21225,7 +21241,7 @@
           "room": 0.8
         }
       },
-      "source_index": 85
+      "source_index": 86
     }
   ]
 }

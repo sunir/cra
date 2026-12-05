@@ -2023,9 +2023,9 @@
                           "frames": [
                             {
                               "label": "field",
-                              "x": 2036,
+                              "x": 2087,
                               "y": 597,
-                              "width": 340,
+                              "width": 289,
                               "height": 68,
                               "score": 1.0,
                               "evidence": {
@@ -2288,9 +2288,9 @@
                           "frames": [
                             {
                               "label": "field",
-                              "x": 2036,
+                              "x": 2087,
                               "y": 648,
-                              "width": 340,
+                              "width": 289,
                               "height": 66,
                               "score": 1.0,
                               "evidence": {
@@ -2697,9 +2697,9 @@
                       "frames": [
                         {
                           "label": "field",
-                          "x": 2036,
+                          "x": 2085,
                           "y": 697,
-                          "width": 340,
+                          "width": 291,
                           "height": 68,
                           "score": 1.0,
                           "evidence": {
@@ -3062,9 +3062,9 @@
                           "frames": [
                             {
                               "label": "field",
-                              "x": 2036,
+                              "x": 2087,
                               "y": 748,
-                              "width": 340,
+                              "width": 289,
                               "height": 66,
                               "score": 1.0,
                               "evidence": {
@@ -6141,28 +6141,6 @@
                   ],
                   "content": [
                     "\u2014"
-                  ],
-                  "frames": [
-                    {
-                      "label": "field",
-                      "x": 1624,
-                      "y": 1435,
-                      "width": 340,
-                      "height": 67,
-                      "score": 1.0,
-                      "evidence": {
-                        "source": "ocr.seams",
-                        "method": "underline_field",
-                        "params": {
-                          "text_height": 21,
-                          "min_length": 63,
-                          "min_height": 5,
-                          "max_height": 58,
-                          "min_box": 52
-                        }
-                      },
-                      "source_index": 28
-                    }
                   ]
                 },
                 {
@@ -9295,9 +9273,9 @@
           "frames": [
             {
               "label": "field",
-              "x": 1624,
+              "x": 1676,
               "y": 2072,
-              "width": 340,
+              "width": 288,
               "height": 68,
               "score": 1.0,
               "evidence": {
@@ -9741,6 +9719,28 @@
               ],
               "content": [
                 "5%"
+              ],
+              "frames": [
+                {
+                  "label": "field",
+                  "x": 1672,
+                  "y": 2172,
+                  "width": 292,
+                  "height": 68,
+                  "score": 1.0,
+                  "evidence": {
+                    "source": "ocr.seams",
+                    "method": "underline_field",
+                    "params": {
+                      "text_height": 21,
+                      "min_length": 63,
+                      "min_height": 5,
+                      "max_height": 58,
+                      "min_box": 52
+                    }
+                  },
+                  "source_index": 42
+                }
               ]
             },
             {
@@ -9781,28 +9781,6 @@
               "content": [
                 "18"
               ]
-            }
-          ],
-          "frames": [
-            {
-              "label": "field",
-              "x": 1624,
-              "y": 2172,
-              "width": 340,
-              "height": 68,
-              "score": 1.0,
-              "evidence": {
-                "source": "ocr.seams",
-                "method": "underline_field",
-                "params": {
-                  "text_height": 21,
-                  "min_length": 63,
-                  "min_height": 5,
-                  "max_height": 58,
-                  "min_box": 52
-                }
-              },
-              "source_index": 42
             }
           ]
         },
@@ -12520,9 +12498,9 @@
     },
     {
       "label": "field",
-      "x": 1211,
+      "x": 1262,
       "y": 1048,
-      "width": 340,
+      "width": 289,
       "height": 66,
       "score": 1.0,
       "evidence": {
@@ -12540,9 +12518,9 @@
     },
     {
       "label": "field",
-      "x": 1211,
+      "x": 1262,
       "y": 1147,
-      "width": 340,
+      "width": 289,
       "height": 68,
       "score": 1.0,
       "evidence": {
@@ -12560,9 +12538,9 @@
     },
     {
       "label": "field",
-      "x": 1211,
+      "x": 1262,
       "y": 1198,
-      "width": 340,
+      "width": 289,
       "height": 66,
       "score": 1.0,
       "evidence": {
@@ -12620,9 +12598,9 @@
     },
     {
       "label": "field",
-      "x": 1211,
+      "x": 1262,
       "y": 1385,
-      "width": 340,
+      "width": 289,
       "height": 67,
       "score": 1.0,
       "evidence": {
@@ -12640,9 +12618,29 @@
     },
     {
       "label": "field",
-      "x": 1211,
+      "x": 1676,
+      "y": 1435,
+      "width": 288,
+      "height": 67,
+      "score": 1.0,
+      "evidence": {
+        "source": "ocr.seams",
+        "method": "underline_field",
+        "params": {
+          "text_height": 21,
+          "min_length": 63,
+          "min_height": 5,
+          "max_height": 58,
+          "min_box": 52
+        }
+      },
+      "source_index": 28
+    },
+    {
+      "label": "field",
+      "x": 1262,
       "y": 1436,
-      "width": 340,
+      "width": 289,
       "height": 65,
       "score": 1.0,
       "evidence": {
@@ -12660,9 +12658,9 @@
     },
     {
       "label": "field",
-      "x": 1623,
+      "x": 1674,
       "y": 1536,
-      "width": 342,
+      "width": 291,
       "height": 65,
       "score": 1.0,
       "evidence": {
@@ -12680,9 +12678,9 @@
     },
     {
       "label": "field",
-      "x": 99,
+      "x": 109,
       "y": 1836,
-      "width": 2352,
+      "width": 2342,
       "height": 65,
       "score": 1.0,
       "evidence": {
@@ -12700,9 +12698,9 @@
     },
     {
       "label": "field",
-      "x": 1624,
+      "x": 1674,
       "y": 2123,
-      "width": 340,
+      "width": 290,
       "height": 66,
       "score": 1.0,
       "evidence": {
@@ -12720,9 +12718,9 @@
     },
     {
       "label": "field",
-      "x": 1624,
+      "x": 1674,
       "y": 2223,
-      "width": 340,
+      "width": 290,
       "height": 66,
       "score": 1.0,
       "evidence": {

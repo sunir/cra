@@ -68,7 +68,7 @@
    "id": "p5-3",
    "page": 5,
    "box": [
-    1588,
+    1638,
     325,
     1925,
     424
@@ -89,7 +89,7 @@
    "id": "p5-4",
    "page": 5,
    "box": [
-    1588,
+    1638,
     538,
     1925,
     587
@@ -188,7 +188,7 @@
    "id": "p5-8",
    "page": 5,
    "box": [
-    1588,
+    1638,
     431,
     1925,
     530
@@ -230,7 +230,7 @@
    "id": "p5-10",
    "page": 5,
    "box": [
-    1588,
+    1638,
     706,
     1925,
     805
@@ -251,7 +251,7 @@
    "id": "p5-11",
    "page": 5,
    "box": [
-    1588,
+    1638,
     813,
     1925,
     862
@@ -408,7 +408,7 @@
    "id": "p5-18",
    "page": 5,
    "box": [
-    2038,
+    2088,
     1040,
     2375,
     1089
@@ -534,27 +534,6 @@
    "id": "p5-24",
    "page": 5,
    "box": [
-    588,
-    1596,
-    849,
-    1644
-   ],
-   "kind": "text",
-   "label": "\u2014",
-   "line_number": null,
-   "line_number_from": null,
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "likely",
-   "section": "Step 5 Federal tax I",
-   "table": null,
-   "tick_label": null
-  },
-  {
-   "id": "p5-25",
-   "page": 5,
-   "box": [
     586,
     1647,
     923,
@@ -569,11 +548,16 @@
    "comb": [],
    "confidence": "likely",
    "section": "Step 5 Federal tax I",
-   "table": null,
+   "table": {
+    "row": 1,
+    "column": 2,
+    "row_label": "(cannot be negative)",
+    "column_header": "0l00"
+   },
    "tick_label": null
   },
   {
-   "id": "p5-26",
+   "id": "p5-25",
    "page": 5,
    "box": [
     949,
@@ -590,11 +574,16 @@
    "comb": [],
    "confidence": "likely",
    "section": "Step 5 Federal tax I",
-   "table": null,
+   "table": {
+    "row": 1,
+    "column": 4,
+    "row_label": "(cannot be negative)",
+    "column_header": "57,375100"
+   },
    "tick_label": null
   },
   {
-   "id": "p5-27",
+   "id": "p5-26",
    "page": 5,
    "box": [
     1311,
@@ -611,11 +600,16 @@
    "comb": [],
    "confidence": "likely",
    "section": "Step 5 Federal tax I",
-   "table": null,
+   "table": {
+    "row": 1,
+    "column": 6,
+    "row_label": "(cannot be negative)",
+    "column_header": "114,750.00"
+   },
    "tick_label": null
   },
   {
-   "id": "p5-28",
+   "id": "p5-27",
    "page": 5,
    "box": [
     1674,
@@ -632,11 +626,16 @@
    "comb": [],
    "confidence": "likely",
    "section": "Step 5 Federal tax I",
-   "table": null,
+   "table": {
+    "row": 1,
+    "column": 8,
+    "row_label": "(cannot be negative)",
+    "column_header": "177,88200"
+   },
    "tick_label": null
   },
   {
-   "id": "p5-29",
+   "id": "p5-28",
    "page": 5,
    "box": [
     2036,
@@ -653,11 +652,16 @@
    "comb": [],
    "confidence": "likely",
    "section": "Step 5 Federal tax I",
-   "table": null,
+   "table": {
+    "row": 1,
+    "column": 10,
+    "row_label": "(cannot be negative)",
+    "column_header": "253,414,00"
+   },
    "tick_label": null
   },
   {
-   "id": "p5-30",
+   "id": "p5-29",
    "page": 5,
    "box": [
     586,
@@ -674,17 +678,126 @@
    "comb": [],
    "confidence": "likely",
    "section": "Step 5 Federal tax I",
-   "table": null,
+   "table": {
+    "row": 3,
+    "column": 2,
+    "row_label": "from line percentage 73",
+    "column_header": "0l00"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-30",
+   "page": 5,
+   "box": [
+    949,
+    1765,
+    1288,
+    1813
+   ],
+   "kind": "text",
+   "label": "percentage from line 73",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1214,
+   "comb": [],
+   "confidence": "likely",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 3,
+    "column": 4,
+    "row_label": "from line percentage 73",
+    "column_header": "57,375100"
+   },
    "tick_label": null
   },
   {
    "id": "p5-31",
    "page": 5,
    "box": [
-    588,
-    1821,
-    849,
-    1869
+    1311,
+    1765,
+    1650,
+    1813
+   ],
+   "kind": "text",
+   "label": "percentage from line 73",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1576,
+   "comb": [],
+   "confidence": "likely",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 3,
+    "column": 6,
+    "row_label": "from line percentage 73",
+    "column_header": "114,750.00"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-32",
+   "page": 5,
+   "box": [
+    1674,
+    1765,
+    2013,
+    1813
+   ],
+   "kind": "text",
+   "label": "percentage from line 73",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1939,
+   "comb": [],
+   "confidence": "likely",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 3,
+    "column": 8,
+    "row_label": "from line percentage 73",
+    "column_header": "177,88200"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-33",
+   "page": 5,
+   "box": [
+    2036,
+    1765,
+    2375,
+    1813
+   ],
+   "kind": "text",
+   "label": "percentage from line 73",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2301,
+   "comb": [],
+   "confidence": "likely",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 3,
+    "column": 10,
+    "row_label": "from line percentage 73",
+    "column_header": "253,414,00"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-34",
+   "page": 5,
+   "box": [
+    597,
+    1826,
+    626,
+    1868
    ],
    "kind": "text",
    "label": "Line 74 plus line 75",
@@ -693,81 +806,101 @@
    "letter": null,
    "decimal_divider": null,
    "comb": [],
-   "confidence": "likely",
+   "confidence": "review",
    "section": "Step 5 Federal tax I",
-   "table": null,
-   "tick_label": null
-  },
-  {
-   "id": "p5-32",
-   "page": 5,
-   "box": [
-    948,
-    1900.6,
-    1290,
-    1975
-   ],
-   "kind": "text",
-   "label": "taxable Federal income tax on",
-   "line_number": null,
-   "line_number_from": null,
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": "Step 5 Federal tax I",
-   "table": null,
-   "tick_label": null
-  },
-  {
-   "id": "p5-33",
-   "page": 5,
-   "box": [
-    1310,
-    1900.6,
-    1652,
-    1975
-   ],
-   "kind": "text",
-   "label": "taxable Federal income tax on",
-   "line_number": null,
-   "line_number_from": null,
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": "Step 5 Federal tax I",
-   "table": null,
-   "tick_label": null
-  },
-  {
-   "id": "p5-34",
-   "page": 5,
-   "box": [
-    1673,
-    1900.6,
-    2015,
-    1975
-   ],
-   "kind": "text",
-   "label": "taxable Federal income tax on",
-   "line_number": null,
-   "line_number_from": null,
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": "Step 5 Federal tax I",
-   "table": null,
+   "table": {
+    "row": 4,
+    "column": 1,
+    "row_label": "Line 74 plus line 75",
+    "column_header": "\u2014"
+   },
    "tick_label": null
   },
   {
    "id": "p5-35",
    "page": 5,
    "box": [
-    2035,
-    1900.6,
-    2377,
+    1322,
+    1826,
+    1351,
+    1868
+   ],
+   "kind": "text",
+   "label": "Line 74 plus line 75 0l00 T 8,319/38",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 4,
+    "column": 5,
+    "row_label": "Line 74 plus line 75",
+    "column_header": "\u2014"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-36",
+   "page": 5,
+   "box": [
+    1685,
+    1826,
+    1714,
+    1868
+   ],
+   "kind": "text",
+   "label": "Line 74 plus line 75 0l00 T 8,319/38 20,081.25",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 4,
+    "column": 7,
+    "row_label": "Line 74 plus line 75",
+    "column_header": "\u2014"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-37",
+   "page": 5,
+   "box": [
+    2047,
+    1826,
+    2076,
+    1868
+   ],
+   "kind": "text",
+   "label": "Line 74 plus line 75 0l00 T 8,319/38 20,081.25 36,495157",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 4,
+    "column": 9,
+    "row_label": "Line 74 plus line 75",
+    "column_header": "\u2014"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-38",
+   "page": 5,
+   "box": [
+    597,
+    1879,
+    626,
     1975
    ],
    "kind": "text",
@@ -777,13 +910,252 @@
    "letter": null,
    "decimal_divider": null,
    "comb": [],
-   "confidence": "sure",
+   "confidence": "review",
    "section": "Step 5 Federal tax I",
-   "table": null,
+   "table": {
+    "row": 5,
+    "column": 1,
+    "row_label": "Federal tax on taxable income",
+    "column_header": "\u2014"
+   },
    "tick_label": null
   },
   {
-   "id": "p5-36",
+   "id": "p5-39",
+   "page": 5,
+   "box": [
+    638,
+    1879,
+    923,
+    1975
+   ],
+   "kind": "text",
+   "label": "taxable Federal income tax on",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": "T",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 5,
+    "column": 2,
+    "row_label": "Federal tax on taxable income",
+    "column_header": "0l00"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-40",
+   "page": 5,
+   "box": [
+    960,
+    1879,
+    989,
+    1975
+   ],
+   "kind": "text",
+   "label": "taxable Federal income tax on",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": "T",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 5,
+    "column": 3,
+    "row_label": "Federal tax on taxable income",
+    "column_header": "\u2014"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-41",
+   "page": 5,
+   "box": [
+    1001,
+    1879,
+    1285,
+    1975
+   ],
+   "kind": "text",
+   "label": "taxable Federal income tax on",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 5,
+    "column": 4,
+    "row_label": "Federal tax on taxable income",
+    "column_header": "57,375100"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-42",
+   "page": 5,
+   "box": [
+    1322,
+    1879,
+    1351,
+    1975
+   ],
+   "kind": "text",
+   "label": "taxable Federal income tax on",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 5,
+    "column": 5,
+    "row_label": "Federal tax on taxable income",
+    "column_header": "\u2014"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-43",
+   "page": 5,
+   "box": [
+    1363,
+    1879,
+    1648,
+    1975
+   ],
+   "kind": "text",
+   "label": "taxable Federal income tax on",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 5,
+    "column": 6,
+    "row_label": "Federal tax on taxable income",
+    "column_header": "114,750.00"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-44",
+   "page": 5,
+   "box": [
+    1685,
+    1879,
+    1714,
+    1975
+   ],
+   "kind": "text",
+   "label": "taxable Federal income tax on",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 5,
+    "column": 7,
+    "row_label": "Federal tax on taxable income",
+    "column_header": "\u2014"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-45",
+   "page": 5,
+   "box": [
+    1726,
+    1879,
+    2010,
+    1975
+   ],
+   "kind": "text",
+   "label": "taxable Federal income tax on",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 5,
+    "column": 8,
+    "row_label": "Federal tax on taxable income",
+    "column_header": "177,88200"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-46",
+   "page": 5,
+   "box": [
+    2047,
+    1879,
+    2076,
+    1975
+   ],
+   "kind": "text",
+   "label": "taxable Federal income tax on",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 5,
+    "column": 9,
+    "row_label": "Federal tax on taxable income",
+    "column_header": "\u2014"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-47",
+   "page": 5,
+   "box": [
+    2088,
+    1879,
+    2373,
+    1975
+   ],
+   "kind": "text",
+   "label": "taxable Federal income tax on",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 5,
+    "column": 10,
+    "row_label": "Federal tax on taxable income",
+    "column_header": "253,414,00"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-48",
    "page": 5,
    "box": [
     2037,
@@ -804,7 +1176,7 @@
    "tick_label": null
   },
   {
-   "id": "p5-37",
+   "id": "p5-49",
    "page": 5,
    "box": [
     2037,
@@ -830,7 +1202,7 @@
    "tick_label": null
   },
   {
-   "id": "p5-38",
+   "id": "p5-50",
    "page": 5,
    "box": [
     1589,
@@ -856,7 +1228,7 @@
    "tick_label": null
   },
   {
-   "id": "p5-39",
+   "id": "p5-51",
    "page": 5,
    "box": [
     2037,
@@ -882,7 +1254,7 @@
    "tick_label": null
   },
   {
-   "id": "p5-40",
+   "id": "p5-52",
    "page": 5,
    "box": [
     1589,
@@ -908,10 +1280,10 @@
    "tick_label": null
   },
   {
-   "id": "p5-41",
+   "id": "p5-53",
    "page": 5,
    "box": [
-    2038,
+    2088,
     2490,
     2375,
     2538
@@ -934,7 +1306,7 @@
    "tick_label": null
   },
   {
-   "id": "p5-42",
+   "id": "p5-54",
    "page": 5,
    "box": [
     1924,
@@ -960,7 +1332,7 @@
    "tick_label": null
   },
   {
-   "id": "p5-43",
+   "id": "p5-55",
    "page": 5,
    "box": [
     2401,
@@ -986,7 +1358,7 @@
    "tick_label": null
   },
   {
-   "id": "p5-44",
+   "id": "p5-56",
    "page": 5,
    "box": [
     2037,
@@ -1007,7 +1379,7 @@
    "tick_label": null
   },
   {
-   "id": "p5-45",
+   "id": "p5-57",
    "page": 5,
    "box": [
     1924,
@@ -1028,12 +1400,12 @@
    "tick_label": null
   },
   {
-   "id": "p5-46",
+   "id": "p5-58",
    "page": 5,
    "box": [
     2035,
-    2810,
-    2377,
+    2815,
+    2375,
     2863
    ],
    "kind": "text",
@@ -1041,7 +1413,7 @@
    "line_number": "30500",
    "line_number_from": "list heading",
    "letter": null,
-   "decimal_divider": null,
+   "decimal_divider": 2301,
    "comb": [],
    "confidence": "sure",
    "section": "Step 5 Federal tax I",

@@ -68,7 +68,28 @@
    "id": "p1-3",
    "page": 1,
    "box": [
-    1377,
+    1314,
+    840,
+    1502,
+    886
+   ],
+   "kind": "text",
+   "label": "Mailing address (apartment number, street)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1439,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-4",
+   "page": 1,
+   "box": [
+    1502,
     840,
     1878,
     886
@@ -80,8 +101,6 @@
    "letter": null,
    "decimal_divider": null,
    "comb": [
-    1439,
-    1502,
     1564,
     1627,
     1689,
@@ -94,7 +113,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-4",
+   "id": "p1-5",
    "page": 1,
    "box": [
     1974,
@@ -115,7 +134,7 @@
    "tick_label": "Living common-law"
   },
   {
-   "id": "p1-5",
+   "id": "p1-6",
    "page": 1,
    "box": [
     1974,
@@ -136,7 +155,7 @@
    "tick_label": "Widowed"
   },
   {
-   "id": "p1-6",
+   "id": "p1-7",
    "page": 1,
    "box": [
     124,
@@ -157,33 +176,12 @@
    "tick_label": null
   },
   {
-   "id": "p1-7",
-   "page": 1,
-   "box": [
-    1392,
-    1045,
-    1587,
-    1097
-   ],
-   "kind": "text",
-   "label": "",
-   "line_number": null,
-   "line_number_from": null,
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "likely",
-   "section": null,
-   "table": null,
-   "tick_label": null
-  },
-  {
    "id": "p1-8",
    "page": 1,
    "box": [
-    1587,
-    1045,
-    1687,
+    1390,
+    1043,
+    1784,
     1097
    ],
    "kind": "text",
@@ -192,7 +190,11 @@
    "line_number_from": null,
    "letter": null,
    "decimal_divider": null,
-   "comb": [],
+   "comb": [
+    1587,
+    1687,
+    1688
+   ],
    "confidence": "likely",
    "section": null,
    "table": null,
@@ -398,8 +400,8 @@
    "page": 1,
    "box": [
     1388,
-    1364,
-    1587,
+    1362,
+    1784,
     1412
    ],
    "kind": "text",
@@ -408,7 +410,11 @@
    "line_number_from": null,
    "letter": null,
    "decimal_divider": null,
-   "comb": [],
+   "comb": [
+    1587,
+    1687,
+    1688
+   ],
    "confidence": "likely",
    "section": null,
    "table": {
@@ -423,35 +429,9 @@
    "id": "p1-19",
    "page": 1,
    "box": [
-    1587,
-    1364,
-    1687,
-    1412
-   ],
-   "kind": "text",
-   "label": "By providing email address, will stop receiving",
-   "line_number": null,
-   "line_number_from": null,
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "likely",
-   "section": null,
-   "table": {
-    "row": 0,
-    "column": 1,
-    "row_label": "By providing email address, will stop receiving your you CRA paper mail from the and will instead receive an email",
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-20",
-   "page": 1,
-   "box": [
     2052,
-    1380,
-    2177,
+    1378,
+    2286,
     1428
    ],
    "kind": "text",
@@ -460,7 +440,9 @@
    "line_number_from": null,
    "letter": null,
    "decimal_divider": null,
-   "comb": [],
+   "comb": [
+    2177
+   ],
    "confidence": "likely",
    "section": null,
    "table": {
@@ -472,7 +454,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-21",
+   "id": "p1-20",
    "page": 1,
    "box": [
     2134,
@@ -498,7 +480,7 @@
    "tick_label": "English"
   },
   {
-   "id": "p1-22",
+   "id": "p1-21",
    "page": 1,
    "box": [
     2134,
@@ -524,12 +506,12 @@
    "tick_label": "Fran\u00e7ais"
   },
   {
-   "id": "p1-23",
+   "id": "p1-22",
    "page": 1,
    "box": [
     2137,
-    1886,
-    2262,
+    1884,
+    2371,
     1934
    ],
    "kind": "text",
@@ -538,7 +520,9 @@
    "line_number_from": null,
    "letter": null,
    "decimal_divider": null,
-   "comb": [],
+   "comb": [
+    2262
+   ],
    "confidence": "likely",
    "section": null,
    "table": {
@@ -550,7 +534,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-24",
+   "id": "p1-23",
    "page": 1,
    "box": [
     125,
@@ -576,7 +560,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-25",
+   "id": "p1-24",
    "page": 1,
    "box": [
     2052,
@@ -602,7 +586,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-26",
+   "id": "p1-25",
    "page": 1,
    "box": [
     125,
@@ -628,12 +612,12 @@
    "tick_label": null
   },
   {
-   "id": "p1-27",
+   "id": "p1-26",
    "page": 1,
    "box": [
     2137,
-    2157,
-    2262,
+    2155,
+    2371,
     2205
    ],
    "kind": "text",
@@ -642,7 +626,9 @@
    "line_number_from": null,
    "letter": null,
    "decimal_divider": null,
-   "comb": [],
+   "comb": [
+    2262
+   ],
    "confidence": "likely",
    "section": null,
    "table": {
@@ -654,7 +640,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-28",
+   "id": "p1-27",
    "page": 1,
    "box": [
     126,
@@ -675,10 +661,31 @@
    "tick_label": null
   },
   {
+   "id": "p1-28",
+   "page": 1,
+   "box": [
+    712,
+    2431,
+    1087,
+    2479
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1024,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
    "id": "p1-29",
    "page": 1,
    "box": [
-    713,
+    1087,
     2431,
     1274,
     2479
@@ -690,12 +697,6 @@
    "letter": null,
    "decimal_divider": null,
    "comb": [
-    775,
-    837,
-    900,
-    962,
-    1024,
-    1087,
     1150,
     1212
    ],

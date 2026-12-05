@@ -6721,9 +6721,9 @@
               "frames": [
                 {
                   "label": "field",
-                  "x": 136,
+                  "x": 137,
                   "y": 1058,
-                  "width": 600,
+                  "width": 599,
                   "height": 68,
                   "score": 1.0,
                   "evidence": {
@@ -20425,6 +20425,28 @@
               ],
               "content": [
                 "6.4%"
+              ],
+              "frames": [
+                {
+                  "label": "field",
+                  "x": 1412,
+                  "y": 2456,
+                  "width": 240,
+                  "height": 71,
+                  "score": 1.0,
+                  "evidence": {
+                    "source": "ocr.seams",
+                    "method": "underline_field",
+                    "params": {
+                      "text_height": 22,
+                      "min_length": 66,
+                      "min_height": 6,
+                      "max_height": 61,
+                      "min_box": 55
+                    }
+                  },
+                  "source_index": 139
+                }
               ]
             },
             {
@@ -20503,6 +20525,28 @@
               ],
               "content": [
                 "5.9%"
+              ],
+              "frames": [
+                {
+                  "label": "field",
+                  "x": 1812,
+                  "y": 2456,
+                  "width": 240,
+                  "height": 71,
+                  "score": 1.0,
+                  "evidence": {
+                    "source": "ocr.seams",
+                    "method": "underline_field",
+                    "params": {
+                      "text_height": 22,
+                      "min_length": 66,
+                      "min_height": 6,
+                      "max_height": 61,
+                      "min_box": 55
+                    }
+                  },
+                  "source_index": 140
+                }
               ]
             },
             {
@@ -20581,69 +20625,29 @@
               ],
               "content": [
                 "4%"
+              ],
+              "frames": [
+                {
+                  "label": "field",
+                  "x": 2212,
+                  "y": 2456,
+                  "width": 240,
+                  "height": 71,
+                  "score": 1.0,
+                  "evidence": {
+                    "source": "ocr.seams",
+                    "method": "underline_field",
+                    "params": {
+                      "text_height": 22,
+                      "min_length": 66,
+                      "min_height": 6,
+                      "max_height": 61,
+                      "min_box": 55
+                    }
+                  },
+                  "source_index": 141
+                }
               ]
-            }
-          ],
-          "frames": [
-            {
-              "label": "field",
-              "x": 1361,
-              "y": 2456,
-              "width": 291,
-              "height": 71,
-              "score": 1.0,
-              "evidence": {
-                "source": "ocr.seams",
-                "method": "underline_field",
-                "params": {
-                  "text_height": 22,
-                  "min_length": 66,
-                  "min_height": 6,
-                  "max_height": 61,
-                  "min_box": 55
-                }
-              },
-              "source_index": 139
-            },
-            {
-              "label": "field",
-              "x": 1761,
-              "y": 2456,
-              "width": 291,
-              "height": 71,
-              "score": 1.0,
-              "evidence": {
-                "source": "ocr.seams",
-                "method": "underline_field",
-                "params": {
-                  "text_height": 22,
-                  "min_length": 66,
-                  "min_height": 6,
-                  "max_height": 61,
-                  "min_box": 55
-                }
-              },
-              "source_index": 140
-            },
-            {
-              "label": "field",
-              "x": 2161,
-              "y": 2456,
-              "width": 291,
-              "height": 71,
-              "score": 1.0,
-              "evidence": {
-                "source": "ocr.seams",
-                "method": "underline_field",
-                "params": {
-                  "text_height": 22,
-                  "min_length": 66,
-                  "min_height": 6,
-                  "max_height": 61,
-                  "min_box": 55
-                }
-              },
-              "source_index": 141
             }
           ]
         },
@@ -21408,6 +21412,28 @@
               ],
               "content": [
                 "12.8%"
+              ],
+              "frames": [
+                {
+                  "label": "field",
+                  "x": 1410,
+                  "y": 2656,
+                  "width": 242,
+                  "height": 71,
+                  "score": 1.0,
+                  "evidence": {
+                    "source": "ocr.seams",
+                    "method": "underline_field",
+                    "params": {
+                      "text_height": 22,
+                      "min_length": 66,
+                      "min_height": 6,
+                      "max_height": 61,
+                      "min_box": 55
+                    }
+                  },
+                  "source_index": 146
+                }
               ]
             },
             {
@@ -21486,6 +21512,28 @@
               ],
               "content": [
                 "14.05%"
+              ],
+              "frames": [
+                {
+                  "label": "field",
+                  "x": 1810,
+                  "y": 2656,
+                  "width": 242,
+                  "height": 71,
+                  "score": 1.0,
+                  "evidence": {
+                    "source": "ocr.seams",
+                    "method": "underline_field",
+                    "params": {
+                      "text_height": 22,
+                      "min_length": 66,
+                      "min_height": 6,
+                      "max_height": 61,
+                      "min_box": 55
+                    }
+                  },
+                  "source_index": 147
+                }
               ]
             },
             {
@@ -21529,9 +21577,9 @@
               "frames": [
                 {
                   "label": "field",
-                  "x": 2161,
+                  "x": 2210,
                   "y": 2656,
-                  "width": 291,
+                  "width": 242,
                   "height": 71,
                   "score": 1.0,
                   "evidence": {
@@ -21548,48 +21596,6 @@
                   "source_index": 148
                 }
               ]
-            }
-          ],
-          "frames": [
-            {
-              "label": "field",
-              "x": 1361,
-              "y": 2656,
-              "width": 291,
-              "height": 71,
-              "score": 1.0,
-              "evidence": {
-                "source": "ocr.seams",
-                "method": "underline_field",
-                "params": {
-                  "text_height": 22,
-                  "min_length": 66,
-                  "min_height": 6,
-                  "max_height": 61,
-                  "min_box": 55
-                }
-              },
-              "source_index": 146
-            },
-            {
-              "label": "field",
-              "x": 1761,
-              "y": 2656,
-              "width": 291,
-              "height": 71,
-              "score": 1.0,
-              "evidence": {
-                "source": "ocr.seams",
-                "method": "underline_field",
-                "params": {
-                  "text_height": 22,
-                  "min_length": 66,
-                  "min_height": 6,
-                  "max_height": 61,
-                  "min_box": 55
-                }
-              },
-              "source_index": 147
             }
           ]
         },

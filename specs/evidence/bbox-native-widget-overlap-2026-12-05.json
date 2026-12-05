@@ -4,7 +4,7 @@
   "experiment": {
     "project": "P6",
     "hypothesis": "bbox field records and page trees can be imported and matched to CRA-native PDF controls with code-only geometry, without an LLM",
-    "result": "The CRA importer loaded the four current single-build OCR handoffs (OCR bb98715). T2 and Schedule 1 development handoffs matched 334/346 and 143/145 fillable controls. Current T1 package (bbox fc80f84, tuned after blank-form review) matches 246/278 controls, with 146/193 sure regions linked; the original pre-tuning blind score of 186/278 remains separately recorded. Print-only T2203 imported 2,949 regions across 106 pages with no rejected geometry."
+    "result": "The CRA importer loaded the four current single-build OCR handoffs (OCR 060c0d4). T2 and Schedule 1 development handoffs matched 334/346 and 143/145 fillable controls. Current T1 package (bbox 29e3d54, tuned after blank-form review) matches 258/278 controls, including all previously prioritized T1 fields; 141/186 sure regions are linked. The original pre-tuning blind score of 186/278 remains separately recorded. Print-only T2203 imported 2,948 regions across 106 pages with no rejected geometry."
   },
   "method": {
     "geometry": "same-page maximum one-to-one bipartite matching",
@@ -19,16 +19,16 @@
       "source_pdf": "data/sources/t2/t2-fill-26e.pdf",
       "source_sha256": "0b242d7ea6f05b532dcb6718d8a7946981b212aa598b679064171a02ba94aaa1",
       "bbox_split": "dev",
-      "bbox_version": "fc80f8411eb5d5ce61c89cf84f966cfe411aa619 2026-12-05 05:46:30 -0500",
-      "ocr_version": "1.0.0+bb98715",
+      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "page_count": 9,
       "imported_candidate_count": 442,
       "imported_page_tree_count": 9,
       "confidence_counts": {
-        "sure": 397,
+        "sure": 396,
         "likely": 0,
-        "review": 45
+        "review": 46
       },
       "rejected_candidate_count": 0,
       "bbox_handoff_match_counts": {
@@ -40,9 +40,9 @@
         "records": 442,
         "records_with_no_control": 108,
         "records_by_confidence": {
-          "sure": 397,
+          "sure": 396,
           "likely": 0,
-          "review": 45
+          "review": 46
         },
         "sure_records_with_a_control": 334
       },
@@ -55,9 +55,9 @@
         "records": 442,
         "records_with_no_control": 108,
         "records_by_confidence": {
-          "sure": 397,
+          "sure": 396,
           "likely": 0,
-          "review": 45
+          "review": 46
         },
         "sure_records_with_a_control": 334
       },
@@ -111,8 +111,8 @@
       "source_pdf": "data/sources/t2-schedules/t2sch1-fill-25e.pdf",
       "source_sha256": "d439f64ad3477ed2f6bead8a67f2401942bd881fb3b224222f5a9d93de010514",
       "bbox_split": "dev",
-      "bbox_version": "fc80f8411eb5d5ce61c89cf84f966cfe411aa619 2026-12-05 05:46:30 -0500",
-      "ocr_version": "1.0.0+bb98715",
+      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "page_count": 4,
       "imported_candidate_count": 160,
@@ -203,47 +203,47 @@
       "source_pdf": "data/sources/t1-national/5000-r-fill-25e.pdf",
       "source_sha256": "7ae0da92bce93773648c3ff52da87e2d37b4aab467503cf9d99ef0034239c591",
       "bbox_split": "tuned-after-blank",
-      "bbox_version": "fc80f8411eb5d5ce61c89cf84f966cfe411aa619 2026-12-05 05:46:30 -0500",
-      "ocr_version": "1.0.0+bb98715",
+      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "page_count": 8,
-      "imported_candidate_count": 377,
+      "imported_candidate_count": 392,
       "imported_page_tree_count": 8,
       "confidence_counts": {
-        "sure": 193,
-        "likely": 128,
-        "review": 56
+        "sure": 186,
+        "likely": 145,
+        "review": 61
       },
       "rejected_candidate_count": 0,
       "bbox_handoff_match_counts": {
         "controls": 286,
         "buttons": 8,
-        "matched": 246,
-        "unmatched": 32,
-        "matched_kind_agrees": 246,
-        "records": 377,
-        "records_with_no_control": 131,
+        "matched": 258,
+        "unmatched": 20,
+        "matched_kind_agrees": 258,
+        "records": 392,
+        "records_with_no_control": 134,
         "records_by_confidence": {
-          "sure": 193,
-          "likely": 128,
-          "review": 56
+          "sure": 186,
+          "likely": 145,
+          "review": 61
         },
-        "sure_records_with_a_control": 146
+        "sure_records_with_a_control": 141
       },
       "native_match_counts": {
         "controls": 286,
         "buttons": 8,
-        "matched": 246,
-        "unmatched": 32,
-        "matched_kind_agrees": 246,
-        "records": 377,
-        "records_with_no_control": 131,
+        "matched": 258,
+        "unmatched": 20,
+        "matched_kind_agrees": 258,
+        "records": 392,
+        "records_with_no_control": 134,
         "records_by_confidence": {
-          "sure": 193,
-          "likely": 128,
-          "review": 56
+          "sure": 186,
+          "likely": 145,
+          "review": 61
         },
-        "sure_records_with_a_control": 146
+        "sure_records_with_a_control": 141
       },
       "geometry_score": {
         "schema": "cra.bbox-widget-score/1",
@@ -289,16 +289,16 @@
       "review_status": "review_required",
       "writable": false,
       "bbox_split_meaning": "first read blind (2026-12-05, bbox 7561055); bbox tuned on it since",
-      "geometry_score_note": "The independent geometry_score in this record is the original blind 7561055 snapshot. Current fc80f84 package (OCR bb98715) is tuned-after-blank; it matches 246/278 controls, with 146/193 sure regions linked."
+      "geometry_score_note": "The independent geometry_score is the original blind 7561055 snapshot. Current 29e3d54 package (OCR 060c0d4) is tuned-after-blank; it matches 258/278 controls and includes all previously prioritized T1 controls."
     },
     {
       "form": "t2203-25e",
       "source_pdf": "data/sources/t1-t2203/t2203-25e.pdf",
       "source_sha256": "a78d849d0dfe286e7b9750acf8bfccc494c9e59ae3e1d9415c64e379c8d7c48d",
-      "imported_candidate_count": 2949,
+      "imported_candidate_count": 2948,
       "imported_page_tree_count": 106,
       "confidence_counts": {
-        "sure": 2330,
+        "sure": 2329,
         "likely": 265,
         "review": 354
       },
@@ -309,8 +309,8 @@
       "writable": false,
       "status": "superseded_provisional_mixed_ocr_replacement_pending",
       "ocr_mixed": false,
-      "bbox_version": "fc80f8411eb5d5ce61c89cf84f966cfe411aa619 2026-12-05 05:46:30 -0500",
-      "ocr_version": "1.0.0+bb98715",
+      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "ocr_version": "1.0.0+060c0d4",
       "bbox_split": "unseen",
       "bbox_split_meaning": "in no bbox split; bbox never tuned on it",
       "page_count": 106,
@@ -320,10 +320,10 @@
         "matched": 0,
         "unmatched": 0,
         "matched_kind_agrees": 0,
-        "records": 2949,
-        "records_with_no_control": 2949,
+        "records": 2948,
+        "records_with_no_control": 2948,
         "records_by_confidence": {
-          "sure": 2330,
+          "sure": 2329,
           "likely": 265,
           "review": 354
         },
@@ -380,6 +380,28 @@
       "fillable_controls": 278,
       "sure_regions_linked": 146,
       "sure_regions": 193
+    },
+    {
+      "bbox_revision": "29e3d54",
+      "ocr_version": "060c0d4",
+      "status": "tuned-after-blank diagnostic, current",
+      "matched_controls": 258,
+      "fillable_controls": 278,
+      "sure_regions_linked": 141,
+      "sure_regions": 186,
+      "priority_fields_matched": [
+        "DOB",
+        "date of death",
+        "marital status change date",
+        "Canada entry date",
+        "Canada departure date",
+        "line 23600",
+        "line 26000",
+        "line 96",
+        "line 167",
+        "lines 21900-22200",
+        "lines 42100/42120"
+      ]
     }
   ]
 }
