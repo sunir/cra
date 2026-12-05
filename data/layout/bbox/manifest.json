@@ -41,16 +41,16 @@
         "p9.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "60ae125af4c731d55f6f11ea5859fba370abad89dac4f2a5a19bc092e8425a7c",
-        "match.json": "1898e4e379e0a1302a9fd2a8d7db901c463cb0b4c00bde869ee9b961738e475a",
-        "p1.fields.json": "6ec448d72deca09074237d94c01f1fca52c4d416b94ca7468af5cb7262eef356",
-        "p2.fields.json": "cedda5ff88fed53ff408e99264838839125363d42ec774b5e7da150349abc62f",
-        "p3.fields.json": "b320900ded3d02274696e915cc6f948aa0a7c0d9fc55f18ace129e2c54bc20d7",
+        "PROVENANCE.json": "369ba223fdd92b7c1dc769d9c8014f030d6cc157834234a833723b7d02252637",
+        "match.json": "f8693d76756466a607942699b943cc5b6dab76a406d261b3726d198dd2272272",
+        "p1.fields.json": "269469c39019a3f305c6986c693d76bbd37c6d85141bfca9c30f602fbbc50e26",
+        "p2.fields.json": "120ed6decc5bf23faaae83d8f2a75b9a66feba118603b4728c9ccdd6ec36d4c8",
+        "p3.fields.json": "0ef6a3b564d6723a00c4958e6c7dd2f23833d5d0556e4cce3891a7223ad81a98",
         "p4.fields.json": "5f3f48a12386a6e4d425469cccbe4397e6f3162a992377c761a1423a5affb9cd",
-        "p5.fields.json": "0c01e4cd6778677a79b6e71c5405e92bd50593c2967d88f81df4857b75b94991",
-        "p6.fields.json": "03392953f2f0be46f5d126d80bae6e4c055ee4cd7c6bc4923131ee9a8fb82feb",
-        "p7.fields.json": "cfd641b9a9257bc7d0bfd61a18f0a9513c04568195439ce31382a3dfbea6d685",
-        "p8.fields.json": "932ad46c482eeb12df2e4cd85274e748f971ada03ff6699203e2e326c3d0bb5a",
+        "p5.fields.json": "dce9e2f55392a082df11738ace34aa308b15bba79b41d0074348eda1a11c36b1",
+        "p6.fields.json": "abc8c9dcd201cfa3bed62b509438d8829bd01c3feb8075a3b90e49a8feb53514",
+        "p7.fields.json": "9d68c80450f2645398e41f446f935c7e8b0ba1192a0164bc310e17246a8549f9",
+        "p8.fields.json": "5b4e6c55f2fc275058134fa52e56af873ab379d0a8a75193ab4abdc015465d43",
         "p9.fields.json": "2158bd8af8035d2ffb7a8d4fc73ed521403a0580f54044fcced92f5bb79b2d63",
         "p1.tree.json": "4cc914fc5f97bee784e48fa370350b98f8c459001f913d9aa9bd64bd71eb76f8",
         "p2.tree.json": "f6bb69c9ce29ec83dbd37b798a93d34e3cfda31f349d49068f34a5b5557623a9",
@@ -65,11 +65,11 @@
       "page_count": 9,
       "field_count": 442,
       "confidence_counts": {
-        "sure": 383,
+        "sure": 369,
         "likely": 0,
-        "review": 59
+        "review": 73
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -82,8 +82,8 @@
         "records": 442,
         "records_by_confidence": {
           "likely": 0,
-          "review": 59,
-          "sure": 383
+          "review": 73,
+          "sure": 369
         },
         "records_with_no_control": 108,
         "sure_records_with_a_control": 333,
@@ -122,11 +122,11 @@
         "p4.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "7b805cbe7c942ab01208cd1578cfc4809e7c4931a580165c2fbd0b49a777bcff",
-        "match.json": "83cf698ec3093055f65b6a2e7151cacf7cf60627d98dddc192b47bc2fc889a26",
+        "PROVENANCE.json": "03ab9eee59391e1cdefa08ead2042b28472fca41821fe91714cca394b41afe2e",
+        "match.json": "1c56adf85ea9944938280454d39842de09a74c36dfc5cf48d2baa06c94c29f3f",
         "p1.fields.json": "42895c4baa6fa245aab24d996b4154c5d4abedd972c84d6b40518e20c9b6083f",
         "p2.fields.json": "8fc3dd18242dbda96071d054f1931312745d234f218153b5bd7119d7e6817da7",
-        "p3.fields.json": "dd8a7f08794c2911fda6e8ab3851ea2e31f023749837460e2f90de984b50feb5",
+        "p3.fields.json": "34c0ab1f99b1cf78200e4e456942f86e59e429b023d30027356a82b10ef19e12",
         "p4.fields.json": "4ac6110b8e4c904edc5a1085645bee01e7268827c7e5a7eb65cc892077a56ad6",
         "p1.tree.json": "d5d4145a30a1426a1a41a152696bad9853103abd421acf75fd4232b8015bfdd7",
         "p2.tree.json": "62cbc406338d0afa7f9bb487db6ab0926442c40b8299c51cc52919023ce9d112",
@@ -136,11 +136,11 @@
       "page_count": 4,
       "field_count": 160,
       "confidence_counts": {
-        "sure": 148,
+        "sure": 147,
         "likely": 0,
-        "review": 12
+        "review": 13
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -153,8 +153,8 @@
         "records": 160,
         "records_by_confidence": {
           "likely": 0,
-          "review": 12,
-          "sure": 148
+          "review": 13,
+          "sure": 147
         },
         "records_with_no_control": 17,
         "sure_records_with_a_control": 143,
@@ -192,8 +192,8 @@
         "p8.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "060317fff1fcf7439cb653af0aedad08d0e13de00fef19270cc8ccc61460a325",
-        "match.json": "2d79c235007e973b13723f884962ef4169bd9fd1ceddc5153a4f89193aae7150",
+        "PROVENANCE.json": "13c6a298bb5fe69cb661e448a467852b979bf5f92b5fc86e530fcb97adc232b4",
+        "match.json": "545c27c7e072b9fe62d853f16efa58bcb26579e03ae9b5288e15b03bfc6c0068",
         "p1.fields.json": "bab3f3b486ddbe86786df29f263440317b6893b22632856f11eeca5917c90874",
         "p2.fields.json": "136c025025874cf71051ed4946a37b0357cad81b794654752b43b860d22ff409",
         "p3.fields.json": "f17a6718084a691b899ed52b7230e5ef077fb42ab53acdccb1738a50893ab1ff",
@@ -201,7 +201,7 @@
         "p5.fields.json": "1e840973c378b715187e9dfd416179681c55dabf1d8376637af1ae512194b2b5",
         "p6.fields.json": "d9077a47b7e7c0d402c59daa448a80b8470379a94144e1648cccee41ca043d22",
         "p7.fields.json": "4366b72994931c6e519623fcdce3b333018b9c32504a30907ca773b1da97fc53",
-        "p8.fields.json": "9f769c3471b2f539ab813532f6d73a8b860145272394756195a34745d425cc23",
+        "p8.fields.json": "a60e05f8f71a987b7e1ec8e5e9933b3b543d32abd69f8b4f9d0ca198400ad360",
         "p1.tree.json": "bbf2cd1918957cbbc55e944fad8f3f48f87f1a6923c409e9b6e76872012f6de6",
         "p2.tree.json": "b4ad3e82f339abb775a782acee12dd73c93d8dc6450408e5e47c1984bf09df03",
         "p3.tree.json": "f81c7014bc464bad0f91129ad65cffb8f6b359c61548fbcbbec0814922e4b083",
@@ -214,11 +214,11 @@
       "page_count": 8,
       "field_count": 392,
       "confidence_counts": {
-        "sure": 153,
+        "sure": 152,
         "likely": 145,
-        "review": 94
+        "review": 95
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "tuned-after-blank",
@@ -231,11 +231,11 @@
         "records": 392,
         "records_by_confidence": {
           "likely": 145,
-          "review": 94,
-          "sure": 153
+          "review": 95,
+          "sure": 152
         },
         "records_with_no_control": 134,
-        "sure_records_with_a_control": 130,
+        "sure_records_with_a_control": 129,
         "unmatched": 20
       },
       "imported_candidate_count": 392,
@@ -465,8 +465,8 @@
         "p106.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "85c556fc62dfa82f8c1135b42b3bcf5f1de0b933740cbf8c91e2f0cbfe607d9d",
-        "match.json": "1d01d1ac5a0df51de8a219f669e40bfb244b61654037739d551dcb63c041118d",
+        "PROVENANCE.json": "5d89a82db799d4770228628a385e0394d4bef6547c6ebd2b29b593f557750480",
+        "match.json": "aaecb6a77256518c7289ebd502b4d2835035fb6ee870fd14325cf2e91048c32d",
         "p1.fields.json": "0300214776ff0a4da87185bd84d885ea48512c70694d32178810db330baa0ec3",
         "p2.fields.json": "f17a4872bd28e587389a0a870c02a4967c92320d685f0a7063466f5af0ada6fa",
         "p3.fields.json": "0433349dadedaddbb63316c5b32ce2d52962f5f2e3f42fd7db1d91a05a1e17da",
@@ -536,7 +536,7 @@
         "p67.fields.json": "af5aa28adfcf04ccce019148800091cc093439c581076ec9712adc92ac7076d8",
         "p68.fields.json": "fd46e16e88ae70cf23a66ea701fdba8efbeaadd04e3e1907ae038ffdffea0bbb",
         "p69.fields.json": "b360b779036d3ae6f26f24c0b265d06c9dc08a2f717f38a0f335fa9bbcd01149",
-        "p70.fields.json": "54ad189afbfbb38b3e27af55f54badf3acd4521af6cace659c677f6356ca1a8e",
+        "p70.fields.json": "4bc844ebd11cfe35ceb636cce545c456abb7ccb91428db54e78e47215f5c260c",
         "p71.fields.json": "37fde8831d474ede9eb6ac4a8a06c17985d81e4996899ea903858a77f79d5499",
         "p72.fields.json": "e17d89b38765294e131f9f1b1f013e39b42533c46053be3f22f0c684e215fb77",
         "p73.fields.json": "7ecf84d07755cbc244f420ed1310721fbca9ac6c58fbbf08b5a3777b07d6ac55",
@@ -683,11 +683,11 @@
       "page_count": 106,
       "field_count": 2948,
       "confidence_counts": {
-        "sure": 2163,
+        "sure": 2162,
         "likely": 265,
-        "review": 520
+        "review": 521
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "note": "Three zero-width candidates are excluded by CRA importer; await frozen-OCR handoff.",
@@ -702,8 +702,8 @@
         "records": 2948,
         "records_by_confidence": {
           "likely": 265,
-          "review": 520,
-          "sure": 2163
+          "review": 521,
+          "sure": 2162
         },
         "records_with_no_control": 2948,
         "sure_records_with_a_control": 0,
@@ -755,7 +755,7 @@
         "p5.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "5b007b83f28f2d7062ec1f49dd702f905bdf3f7c9222ac96465ea2b84aec7382",
+        "PROVENANCE.json": "61574c6bf22172f677ebdae68bef1313961e4faf701b9aaf430f0879d8e08650",
         "match.json": "6abd53287e7223ea2af7b6b854d32da37bce0452aba6e236a0b69a831f80fa01",
         "p1.fields.json": "0300214776ff0a4da87185bd84d885ea48512c70694d32178810db330baa0ec3",
         "p2.fields.json": "f7934324704317f536bea4651456074b7e0af9cf1c36f53474176f74d8a8c1ed",
@@ -775,7 +775,7 @@
         "likely": 27,
         "review": 15
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -834,7 +834,7 @@
         "p7.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "fc0363f9c683f4373b34400fe15590fabfa82ee18e7ade39e83cc986e5a4219c",
+        "PROVENANCE.json": "369df41ee3a6e67f09d393d228647091bafc1f65d12c6a8f686327f5e3cfb609",
         "match.json": "3e2862a3fb8fc9eaad6ddecbe70899a5782686e64ca8e6ccac6e36c7320ca4d9",
         "p1.fields.json": "6c6c6963959774fddc66ef1b26a90436a318f8e8aef645bcf4e8f2d04b8aabcd",
         "p2.fields.json": "c0549f1b840f45ed8b232c3d87cb777d37d8e6104b81bc1583d6a230d2b395b7",
@@ -858,7 +858,7 @@
         "likely": 0,
         "review": 54
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -911,12 +911,12 @@
         "p4.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "8f372a6dc5db88e4b05124a0c235ab5a70c557152059f30337ef28836c695d90",
-        "match.json": "6ebd617da654a9985db2836e9240dcc765d7a1ec81fae6b0ac5bc40f5bfc2ac2",
-        "p1.fields.json": "c11beae8bf47b11541a6eb44d16275adf1c74aea5386c6c00ab4ec92072d85b5",
-        "p2.fields.json": "0dbee16f94cfc74c56cc2ef02c81b1d1a5019712220d5f5944286ab40e11b4da",
-        "p3.fields.json": "716b6748a269ab9f157087ce2967d6631583c0fbe35c3ee5320567249ff05ca6",
-        "p4.fields.json": "c80b9befc058d30c66fd03dfb8de1497137963950e413112df2cc30b8bdf0fef",
+        "PROVENANCE.json": "fc23b12ccca056753add2ca1c89e5ac6698e8ebb9f048b766b0fedc2ae257a6a",
+        "match.json": "d403e2815d5b0991208216f80238113f2ba84de1dfc7e7ffc08084087ebe4be4",
+        "p1.fields.json": "1222e0528a25a387015aaea0f5691c211657229a80e63b1f180925d1d56cc829",
+        "p2.fields.json": "4b92d4fb930a65bce9f1fd8ae67d50dc19cb9b54dc6cb4199ad84d31a30b0e3e",
+        "p3.fields.json": "ff7c4b0ee3891ec582dbf7d9292c37b65365e982bbb12a7ba6d880035cbca576",
+        "p4.fields.json": "aa613a366ad2cf635a7105863db6b3a630a85609c7c915a2182584ca5c6c95d4",
         "p1.tree.json": "2abd9e47666ec7adbc3f60169f020139da9b2b1cbc032eaf0bd824a8e42eae15",
         "p2.tree.json": "cbe9c3b96667ed177ce446fd6d4723d12b2b3a860445607a3ceed55bfa8ca198",
         "p3.tree.json": "d11f45d9235b85a313353f2044c85d82f57486df3b5bd06965f2aafa280fd7ff",
@@ -925,11 +925,11 @@
       "page_count": 4,
       "field_count": 173,
       "confidence_counts": {
-        "sure": 166,
+        "sure": 158,
         "likely": 0,
-        "review": 7
+        "review": 15
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -942,8 +942,8 @@
         "records": 173,
         "records_by_confidence": {
           "likely": 0,
-          "review": 7,
-          "sure": 166
+          "review": 15,
+          "sure": 158
         },
         "records_with_no_control": 27,
         "sure_records_with_a_control": 146,
@@ -982,7 +982,7 @@
         "p4.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "2a91c36aedc1a223d6a6870c025c2d759beff8d54581abba2360b6e66e6bba9a",
+        "PROVENANCE.json": "a11bd44adb6c3739e6b0f5c802faeafeb72873c49fac50c61fea1bbd210bd646",
         "match.json": "8a938fc82e937e6a99d902f20f99e5055e0c6bd42b11d1ac4026bec7f817dbfc",
         "p1.fields.json": "fba62e6247528ed5e7f26ed69b90b76f0b2be100216f8ee047037ae1ee371752",
         "p2.fields.json": "9639ddd0ccc3bdc0316e0fd4ad28c2ef694d3981c63598b215913dbeea2d6463",
@@ -1000,7 +1000,7 @@
         "likely": 82,
         "review": 39
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -1049,7 +1049,7 @@
         "p2.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "45a5293d7d50836e9ca0a02eb6fd5933cfcecc4d077fd235c992f067db22201a",
+        "PROVENANCE.json": "0fc0025188504457c90451b0da131b1f7929a21a6cfd16fbc375eb786ff2462b",
         "match.json": "4397b99e077fe11a33849b388cba037e046f5213fa91710ca48f32f7d910d7d1",
         "p1.fields.json": "c942279fdca1b82af3c71249cdc77198648ab7b9f13213e1cd5487b02f6cac30",
         "p2.fields.json": "b9b78461546a55ffda477efd3286d5c5c59aadeff11f26b215ca2818b061268c",
@@ -1063,7 +1063,7 @@
         "likely": 54,
         "review": 4
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -1127,16 +1127,16 @@
         "p9.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "d0b6bb12cbdbcdb50f9f565b8366b7fe6eeb7450bbc6e4b856a65eb3d3444058",
-        "match.json": "cabfff76060577e3910e2ed28364d51080bd6d61a825ff6eb2d6ae1da4b0722e",
-        "p1.fields.json": "b7d6416cdd3313f964991d9745c66a772e4bb004ff77b8f559093c7c9771f8bd",
-        "p2.fields.json": "702c6040f14389a82a088f69544c5118a8e70ae089ff5979a98f5b3895b16444",
-        "p3.fields.json": "513bdf4b9dd1166d87e34cdb063fa376c66d48f48be3af67524820f10e19ef46",
-        "p4.fields.json": "5c364a3d17019dc73588134db3ae14777d4ba582525e6640a46ec8e63123b2f5",
-        "p5.fields.json": "dfb7ce53cd403d5218023aea42c91ee6e3aba92659c099332377e133d56404ae",
-        "p6.fields.json": "e9340e17bfa6d01f4a0e426a8f02f56d0a6a12229a86cff6b3a6f20d01a15f77",
-        "p7.fields.json": "b43d439884cb733df0451e5be99fd27da25dd10df953312a3e063319446afa30",
-        "p8.fields.json": "dbe438dc510568fad0087dd3bca2faef1dd319b93c4378fdf0702a43d334a8d9",
+        "PROVENANCE.json": "37d33a944eb5a62bcde7601d59c829129f55271e3b7cfaef2c6162ee33ae51c0",
+        "match.json": "26ff787e5fff11a7aec070b87503b5fb41aae37bdb8c091581445242b633bef2",
+        "p1.fields.json": "be33ab8616dd64b78ceedfcdf1e9d79e36396f7698d8bf00042e836597974318",
+        "p2.fields.json": "9b1f97ca00cfa87694b046fd054f3ce50a576414eef56c8e6b33f44ad08dc3a3",
+        "p3.fields.json": "b83f7cf7ccb76e68de4e885fdba29fac37ee80038107a6dd4d515f59b453aeb3",
+        "p4.fields.json": "18d005f0e7a6e3120f192ad3eb36e6c75b1cb2bafd9c1fbfb15e971f0e1b3c0a",
+        "p5.fields.json": "47e6849d233f9f0f52012ecd69bd2837e2faa6bc0545fd5b61d22f19b4aac5f0",
+        "p6.fields.json": "4b3e79d0ceb9a75736cbc5c9c34d26cccbe11ff1325ba7858c3d26d1c23b2582",
+        "p7.fields.json": "e1cc0f20604cc58676518a70cb11a8f94dfd9bdcf3c0b432aa2d880d7702c330",
+        "p8.fields.json": "49bcb699038b3912ac31a7b4194a8dfc235498ad9757701b02528f1667bed60e",
         "p9.fields.json": "38ac6560eb054a8bf4f975c9ab3180c2d41021d31a10bc5921483bc816d489d6",
         "p1.tree.json": "29fc452cd24ba13280c37391437e4819df0e21207457a242937e3cf24b66a72a",
         "p2.tree.json": "f12e06038aa9d0a0431f80e70b7e770d58ebb18a74eceee59618f1549d139f50",
@@ -1151,11 +1151,11 @@
       "page_count": 9,
       "field_count": 563,
       "confidence_counts": {
-        "sure": 483,
+        "sure": 470,
         "likely": 0,
-        "review": 80
+        "review": 93
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -1168,8 +1168,8 @@
         "records": 563,
         "records_by_confidence": {
           "likely": 0,
-          "review": 80,
-          "sure": 483
+          "review": 93,
+          "sure": 470
         },
         "records_with_no_control": 102,
         "sure_records_with_a_control": 422,
@@ -1204,7 +1204,7 @@
         "p2.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "e54e72c852706237a0c4077025e920f92dc9aa2edf79fbcd43b9f68d1271b0f0",
+        "PROVENANCE.json": "f76582ee98efb591397ff1e5937049de2b82d429e6695bbb88b848c0941a67c0",
         "match.json": "07bf8df079075c01855e356ba2d02bb5c3d714f2a0e867a22a196b37727bf22f",
         "p1.fields.json": "54487875ea7ba0df6f098111b687ea1c435e3b186a749e44ea0eb36be50cc83e",
         "p2.fields.json": "dc5cc4600ee92450598aec5683c4c7f6716940d9e2c7e6c41b9c387ee97b2559",
@@ -1218,7 +1218,7 @@
         "likely": 4,
         "review": 9
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -1265,7 +1265,7 @@
         "p1.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "6e440090d30c4539f44e169f6f205f37e40b67b9c24d2b1115d924eb2c7b8845",
+        "PROVENANCE.json": "9ca596e22614e116f5fbe1786f026be3b66dd5f48eb74bd7fedee4bfb66760c0",
         "match.json": "dc793d14d706b0ca7de4c16b5a230150623fdecbf2f5baef0a8748f67fc4cb8c",
         "p1.fields.json": "4ad9f0a28fc0116cb35b38f19c729644d00ed3a3eb624005d8a47f456a1c93d7",
         "p1.tree.json": "6dafe9a6bd804ad7c34cc813313875c0df0916f04bb6d3dd042fbd825dcea9e7"
@@ -1277,7 +1277,7 @@
         "likely": 0,
         "review": 9
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -1330,7 +1330,7 @@
         "p4.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "08e3c75b70322e1d22081f9fffeab150da6e1b8292eda362376c5f9af56bd147",
+        "PROVENANCE.json": "25c84d928c523aef1aad589a8aaf210d375631866d964416e06414a1941ac8ca",
         "match.json": "0e63a84320c8042da016694f627a7ae377c1a846f9ba0bca44421c07114f02f9",
         "p1.fields.json": "3b6cd06dfb092d8211845f2c60f1e6cb1bba091a98ccc0538a2c40fa76335a92",
         "p2.fields.json": "74094f03149368616a12aa69b1ad913dcd313e561bb2caf623076e9f567e6d6d",
@@ -1348,7 +1348,7 @@
         "likely": 0,
         "review": 21
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -1415,7 +1415,7 @@
         "p11.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "a596c92f59851c705f09411e232b226bea158badcce54028cc88205ab10837a2",
+        "PROVENANCE.json": "3d54434fa270ef0dd6bd7f1127ec748abadf8b582179195b4f6d9fd1a118d53f",
         "match.json": "7e6fd02b6ae9e29ab01ce47347b0ec2cef36409ce07f91a0a24a5bf9a1fe2846",
         "p1.fields.json": "0300214776ff0a4da87185bd84d885ea48512c70694d32178810db330baa0ec3",
         "p2.fields.json": "a11669de933aa9c2fffc6485ec7487b02d0d5f0a0b09a975712ec242840c50b6",
@@ -1447,7 +1447,7 @@
         "likely": 71,
         "review": 42
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -1508,16 +1508,16 @@
         "p8.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "b43c5e60577d1c5b175c30731dd1582f19434ddb209515828aa94a9c1e4fec79",
-        "match.json": "a3af22c72ed943c4053f833065729bb1be31c4d84e0401e2bb08c4a6daa7b030",
-        "p1.fields.json": "c7678bfe4f00ca2b4de0b0b87d027035d86a1dd4648ada8932e2050aa5a06149",
-        "p2.fields.json": "2cfd2719ee012b520f0ac5fd084cb3359d6f350fa0558e7b97de6917a33d136c",
-        "p3.fields.json": "c594a6dfd0cd424323be2e9f206e907bfc35d4fbf0a8557fa710e78dcc037071",
-        "p4.fields.json": "244c7d04c2c9c39b8df31174cf48e2d6c7b4cdb5a410f80278b85d1d2a9636f6",
-        "p5.fields.json": "10289c0b44f979e0f44879e1757231e1430aba58cb1401c66c561e9d398975e1",
-        "p6.fields.json": "d1b0b6474c9fe6c076b7c01d58f674845145d78c7b5e4e9c70e4eb9c0dea1967",
-        "p7.fields.json": "f2f0e1f2fa19467536f426187323189a24ccdf9405e82b1e27c550a0522ae4a1",
-        "p8.fields.json": "cebbb8ee4f16a9dda1810e80a406d924a78d64b019bb8943bb718a9c89a9a9ff",
+        "PROVENANCE.json": "9a896a7db0d1d5f31a1ad5ba8c940e5bc359216fef3cd5d20d1d0acb75976f38",
+        "match.json": "4709d3ba2017ea69e369e6350f28bd7a995c56d483dd20d4e250ec7b61886033",
+        "p1.fields.json": "370910ea7488556af9597cbda3b8407fccc0dcfb0986548a520a61aadff85e23",
+        "p2.fields.json": "770ea5a709b119f14984d417c359ec55fd226806db47d1f09cbe0e551a508ab3",
+        "p3.fields.json": "0d3cb164a54dba84eb2a220044e431a701b1ea3680fc78623fc58eb6feba895d",
+        "p4.fields.json": "4bc6c346ee7fa4b3126741ae1a627035092401e691803da8cfcc4778b3129c24",
+        "p5.fields.json": "272b72406748a41dc081d32d4c53747f798407e156b0a81ea76bc0bf7569a1d0",
+        "p6.fields.json": "d008798b238e0391761dafde10b2a6f9f6f192c86252abeafa85dd1b23b8c635",
+        "p7.fields.json": "0c904e62a1ade31c61252e0726f771b97afb43ca9b0cdef95a76cd5799d4c21d",
+        "p8.fields.json": "5c37f446d468ad4e76363bd0f7ea8125e65dab3a2394f06ea563b9f97748745a",
         "p1.tree.json": "318b0c29b8191085dd8edc0e08922e415f021697f012e485e4150929808d0be0",
         "p2.tree.json": "1d319e2e253310b7e69d3537fe52fb2c42661650ec6c1f78d870f03a3007b9d3",
         "p3.tree.json": "0ea1f240cc8c3b5131938ad77ede7282b79ded83850888e84ea32e6d8fdfc82b",
@@ -1530,11 +1530,11 @@
       "page_count": 8,
       "field_count": 271,
       "confidence_counts": {
-        "sure": 226,
+        "sure": 204,
         "likely": 6,
-        "review": 39
+        "review": 61
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -1547,8 +1547,8 @@
         "records": 271,
         "records_by_confidence": {
           "likely": 6,
-          "review": 39,
-          "sure": 226
+          "review": 61,
+          "sure": 204
         },
         "records_with_no_control": 90,
         "sure_records_with_a_control": 181,
@@ -1583,9 +1583,9 @@
         "p2.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "a74db359254c0dd73b614cab1afb11073e6f5c1d290c467239d6090c6002cae1",
-        "match.json": "55b045d137ba8cfc41fe763924da981f1fdc8b66e9f910a18d52c9b9e52c7ac5",
-        "p1.fields.json": "9ea71b8cb2291853bb1e1c9cb735d40f1a829a1e4874e79fbde9721cb4be72c7",
+        "PROVENANCE.json": "787e59263905b02b387162f9bbd2873dcbdb0abd7b1431aedc6d63a87178dd65",
+        "match.json": "9c3ab1b0598e0e68b2852b16f391994501b0c346706d5b6d0e397ec9a9c7db69",
+        "p1.fields.json": "3de467fbccf32a4c306b60cc8d52769fe7366d4adde4fa7b8283e139a955636d",
         "p2.fields.json": "3edadf121671798f8a77068bae6e214f3ed5779d5e2db87c831368302141df0c",
         "p1.tree.json": "4b5ad25fb22376e528dc95a81b9f4d0b051e6cf7fd44c3779be08f10053f2aad",
         "p2.tree.json": "545d643476149f1816e3e3ade76fb3d3ae6fd127326f7b91c47c3501976e750e"
@@ -1593,11 +1593,11 @@
       "page_count": 2,
       "field_count": 60,
       "confidence_counts": {
-        "sure": 18,
+        "sure": 15,
         "likely": 20,
-        "review": 22
+        "review": 25
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -1611,8 +1611,8 @@
         "records": 60,
         "records_by_confidence": {
           "likely": 20,
-          "review": 22,
-          "sure": 18
+          "review": 25,
+          "sure": 15
         },
         "records_with_no_control": 29,
         "sure_records_with_a_control": 11,
@@ -1647,7 +1647,7 @@
         "p2.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "905f7ae6f78f6ad10b408ff762caa192ac0933de49e6e2c6c01db7daff01c4e9",
+        "PROVENANCE.json": "30f6a3663c4aeb7304a820696bc795859b6feecbab71ba368f265a5b82373a3e",
         "match.json": "835bd0e90ea1d10e9f067789ecc87159c5dab27fbf903cb3e1f066ee32bfcf12",
         "p1.fields.json": "5921d87b339f0f00a07c2b3f81cb002e9f96279e4e026e00668d4e4c1bc73186",
         "p2.fields.json": "d1b9453420c63c01cf27d91a6f683609c3c1cbfde8169b153a8361e2b9494a76",
@@ -1661,7 +1661,7 @@
         "likely": 6,
         "review": 6
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -1708,7 +1708,7 @@
         "p1.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "612cbf3a848406fbc39493762c3d91cd4efb1e5bd66477592f0a2f3a72eb610a",
+        "PROVENANCE.json": "389404c15d17d0d4509a068efaef754d7ddf0acc2f323bf0fb7eecb366454b77",
         "match.json": "8df2c0588a005610c734c86438a03b674aa84c6d90a65e8e3b1a74205c7acaf1",
         "p1.fields.json": "1735b33ebe000f7ea6b9a845897ec94ca828c74ccb7cac9d3ac1b56a45a15521",
         "p1.tree.json": "411b7f2f7070beb6003ce634489509a91c18f91e1b9e49a9bf8becd659696964"
@@ -1720,7 +1720,7 @@
         "likely": 4,
         "review": 1
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -1773,12 +1773,12 @@
         "p4.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "5df2f04d935ebadf6170a23d03d55d9ce701758f67d6c5a085f5a03c950ec5ce",
-        "match.json": "433d9b83070f6e07122c1a8bf6c0ee946de3fa075f50c5d19072c87a0692340a",
-        "p1.fields.json": "3e6aee9619cf04de82e1fed46e117bcda9a03f91858a097e45e267d892b1d2a2",
+        "PROVENANCE.json": "75caf73dfc2cc814420b4f2d7014efc39018086a751de9da902be3dc67de864f",
+        "match.json": "c011fb86bcfcb57f953ecdfd830e56020e54f99cb342492e509d6a7caad34758",
+        "p1.fields.json": "f726f66d2f7de0c0d48af0541b53d7725d961a610c54e62958bf0e33d693ea39",
         "p2.fields.json": "6794a8184177f7042dec7dfc9c0afe13355b744ed60183ba1e34f2ee7bc1d392",
-        "p3.fields.json": "f2b9cef8d0f4a16f2dde41a37c7ce37007a7dfbdde78c0463affecff2179939e",
-        "p4.fields.json": "22a73c0176db86c25eb93c2dbb1593db4f6b1d81cd1625e76404500beee8b10d",
+        "p3.fields.json": "321edae31219bfe9f60d34e83760b5370b09f5195d0f46889e7c2d195e8b1539",
+        "p4.fields.json": "795ab7aa04246f7ea58b068d332c74f0c9a2e85bf14c44d3bcaf66a096d76a69",
         "p1.tree.json": "d7cb301ba80a545f2442aa4e2f77b8b6b9185a58ea8865a29cc779768311c07f",
         "p2.tree.json": "f122d4cfcc1781d2bda082b5a5b58ba4e2913d26e1b33ef6495be981352cd5ac",
         "p3.tree.json": "ac022e75508cebb69923c9b27f81a7032cda9dc87919fa0aeb6eff82509cbc5e",
@@ -1787,11 +1787,11 @@
       "page_count": 4,
       "field_count": 340,
       "confidence_counts": {
-        "sure": 318,
+        "sure": 310,
         "likely": 0,
-        "review": 22
+        "review": 30
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -1804,8 +1804,8 @@
         "records": 340,
         "records_by_confidence": {
           "likely": 0,
-          "review": 22,
-          "sure": 318
+          "review": 30,
+          "sure": 310
         },
         "records_with_no_control": 31,
         "sure_records_with_a_control": 309,
@@ -1842,7 +1842,7 @@
         "p3.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "791baeac1406ee6678dfd9bf3cac469bd1e12a3b89aedee0793fb7c848388b08",
+        "PROVENANCE.json": "122c417d85cf16f83287753423dd710e13816c6e14bc98a2ecf4638a5e840caf",
         "match.json": "8f3adff857a908295eaff6fee3e0f06ae61abc3ff5dece955409e9ebff1ae7a8",
         "p1.fields.json": "d5f1e1b33b6cdbf59eb767b7ac32ed624b3b5fa3c7bed31f168e5f58bde3d4cb",
         "p2.fields.json": "8a83c9080887978102d89f727038461392a38fc6e6996ac9143bff7c5d983f48",
@@ -1858,7 +1858,7 @@
         "likely": 38,
         "review": 36
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -1907,9 +1907,9 @@
         "p2.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "2b65afb55b962d1a3002740270bb032246592c235e9a92c285b196be5e3d14fb",
-        "match.json": "9dcdb3e361dbb253882d7aab292eec828b85d0f5af1514411326a8c14926991d",
-        "p1.fields.json": "fc8d5de3d4fa97f12da2ac0201fddc1a873d2fb07077adb3fd70b7a774e9e310",
+        "PROVENANCE.json": "11b21ad69ff8918181bc43702f88e212e791720395a25da26ea5b04246834fc9",
+        "match.json": "7fa09bc97d0d11d9991dd1ae28166c322404a9c001cf3c42e2e7ab573cdd9101",
+        "p1.fields.json": "888f30acc7b90f37143b7bc22027ec43ecf94793234b8f7321de0ae40370d37d",
         "p2.fields.json": "1530858f472d28ba66f5f8ada2e96ac923c32b0d1bda8989dee9e537b63152e2",
         "p1.tree.json": "e6c5d0e55d3f8cd915dc200feec7d6a695c4d148484d650c827439103cb6c9db",
         "p2.tree.json": "4885dec6db0ed2bd99efe4a962836e2ad2af0a6b50d2e0988f754d50e39f1d25"
@@ -1917,11 +1917,11 @@
       "page_count": 2,
       "field_count": 142,
       "confidence_counts": {
-        "sure": 64,
+        "sure": 62,
         "likely": 24,
-        "review": 54
+        "review": 56
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -1934,8 +1934,8 @@
         "records": 142,
         "records_by_confidence": {
           "likely": 24,
-          "review": 54,
-          "sure": 64
+          "review": 56,
+          "sure": 62
         },
         "records_with_no_control": 70,
         "sure_records_with_a_control": 58,
@@ -1968,7 +1968,7 @@
         "p1.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "decfd883f7a9cf6ca3ed6d8d16e2cab60887e4a82813a8e164618890c408338f",
+        "PROVENANCE.json": "c73f8c8d688ba329ac16f94fc399ed44b839e75d32082778da93dbeabee6d8fd",
         "match.json": "3a2e5cc0355421e50e09d8b595f595a3b8d421b18844f9edaee9352b8ed5ee8d",
         "p1.fields.json": "11007c82b7bd0d185964a012b06ed5b728d6edcfb36eb45b04063f1216222393",
         "p1.tree.json": "778e58ff4d22276af14e307a289eb694d9722cf4f4a67ea4f797f6e60e809d3f"
@@ -1980,7 +1980,7 @@
         "likely": 9,
         "review": 0
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -2029,9 +2029,9 @@
         "p2.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "f8061193aa939b2ae0716a37788805e2ab6ec34e7e24fc269c69a1ea91e92e80",
-        "match.json": "ae1f74e57a633d1c2a6d5e2cf47fc3bbe5c0bb977565f8ffca2a840b8c14b48b",
-        "p1.fields.json": "03cdd173c0606e2ac354fb90697b28acd6de508a1bae6f6032bd2e3e5d185bec",
+        "PROVENANCE.json": "e6ad7e5af94de988b8d6b68b06d1607bd06a88fea113b70925af14d87863efeb",
+        "match.json": "d15590d8b9e601609815dcdb013cdfaa847e4a6db71258442f4cd27f13c06a0f",
+        "p1.fields.json": "0360246f6c6f9f286099175e7a82bd9f81111c3e918b1f28c653c6440da48150",
         "p2.fields.json": "3edadf121671798f8a77068bae6e214f3ed5779d5e2db87c831368302141df0c",
         "p1.tree.json": "d9caec2ca912728fb7303815ed550134edafffbcf17364d3c06a56571773aa3c",
         "p2.tree.json": "b34f8d6256e53a0c2251324ae64beaaae789ea6ae2ec6b0f7cfef726b80adccf"
@@ -2039,11 +2039,11 @@
       "page_count": 2,
       "field_count": 129,
       "confidence_counts": {
-        "sure": 22,
+        "sure": 20,
         "likely": 78,
-        "review": 29
+        "review": 31
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -2056,8 +2056,8 @@
         "records": 129,
         "records_by_confidence": {
           "likely": 78,
-          "review": 29,
-          "sure": 22
+          "review": 31,
+          "sure": 20
         },
         "records_with_no_control": 57,
         "sure_records_with_a_control": 18,
@@ -2093,9 +2093,9 @@
         "p2.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "ef0ecf91d7adbf2ad0e34e0c42c6a7299756d346f7208d98de39b68710708f1f",
-        "match.json": "f04c72636446985c20ddc2db7ba29cb7ef54bdafa0e9ef7ee36a4b1b2d4d6573",
-        "p1.fields.json": "1f59822b9e98b773cac1cc386105357575c07220df7eee479ca5616674df014e",
+        "PROVENANCE.json": "1b48f200b2d65c8277919750f56e5be34d23aaf5a19bd43198129737ba96a8f7",
+        "match.json": "b0b0a956a3771e5623fb4516d41302f9f369cf4b5e912657faea1e5cf76eb442",
+        "p1.fields.json": "015cc72e8a05409aea6c3d3408120f70e970987429c62337db2cba71fc2125dc",
         "p2.fields.json": "468322c641e696d070f1c49510d99ce3b2403d1e02eb1105c889230f4e29f7d1",
         "p1.tree.json": "7b3d3907459c4778c5da9b2ae9ffdc319861129420a57db8c5f0c0169c743e20",
         "p2.tree.json": "6f4e9e6c1bbd3046e623e2fe4efa8b23756ba3ac8b3dec57c1e95dff3b5634ff"
@@ -2103,11 +2103,11 @@
       "page_count": 2,
       "field_count": 143,
       "confidence_counts": {
-        "sure": 64,
+        "sure": 62,
         "likely": 26,
-        "review": 53
+        "review": 55
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -2121,8 +2121,8 @@
         "records": 143,
         "records_by_confidence": {
           "likely": 26,
-          "review": 53,
-          "sure": 64
+          "review": 55,
+          "sure": 62
         },
         "records_with_no_control": 71,
         "sure_records_with_a_control": 58,
@@ -2155,19 +2155,19 @@
         "p1.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "9af45bbc6fa7da1af198dc77f3414e21fc20a1a9675f43aff33c664bd3452772",
-        "match.json": "753f668df23f27f5c00cf6307f17eb4a69d31e78eb8d929c245323e3bda134e1",
-        "p1.fields.json": "81db69fdb419db55950686ae8cacfd7ade6428a26a3570421be4280f38f399dc",
+        "PROVENANCE.json": "4018fdec2e4002b6854ba3a8fe18045caf210111a6ec327cc4dc1bce5b4aebb6",
+        "match.json": "246600fb3aca71d65ecc2790940844d3d66196828b433b450d2eeced2893ce3c",
+        "p1.fields.json": "3507bfc58e6bc424dc570f10ec8903556236db561c456ac7333e6343cf75f8ca",
         "p1.tree.json": "eb2f564308f497d9b32fca5eca277a9de2a4523be575c20598dce09958597251"
       },
       "page_count": 1,
       "field_count": 16,
       "confidence_counts": {
-        "sure": 16,
+        "sure": 14,
         "likely": 0,
-        "review": 0
+        "review": 2
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -2180,8 +2180,8 @@
         "records": 16,
         "records_by_confidence": {
           "likely": 0,
-          "review": 0,
-          "sure": 16
+          "review": 2,
+          "sure": 14
         },
         "records_with_no_control": 3,
         "sure_records_with_a_control": 13,
@@ -2216,21 +2216,21 @@
         "p2.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "2ca7e7d0891a6af5b03029a53e66752d58da9be14716f4f76f9b2179a1d6dc9f",
-        "match.json": "80949cff224c4084c6d79dbadc1d51e26a05bcc972243756c98c9d0c263d3646",
+        "PROVENANCE.json": "ce5c1bde14910841effbb70f229e7fd8a84bb16b270b51047456ebc98c7878d1",
+        "match.json": "d4921eccd52fcab0a01749dbe729a4631a64f83a2d865d663ac84db933d59277",
         "p1.fields.json": "12a2096d68cb59005897613d51041580008739f0aad5206cae1ce08a3df95087",
-        "p2.fields.json": "b1331b6dccaa352d04c3010536f2032459c1010b95c5db72b47b9137a5ec43f2",
+        "p2.fields.json": "73eda683c76eb7eebaf0c0ddc52a07bf670749ff125738c99049f7fc9dafdad8",
         "p1.tree.json": "b41c1f6307427141520254d79940d71420e98e9fc72fecafaf21e1b89f695d08",
         "p2.tree.json": "67cd4dd0c2114ada8cade7c64d1904638c886f9264b76badab490bb42f11ff92"
       },
       "page_count": 2,
       "field_count": 231,
       "confidence_counts": {
-        "sure": 220,
+        "sure": 218,
         "likely": 0,
-        "review": 11
+        "review": 13
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -2243,8 +2243,8 @@
         "records": 231,
         "records_by_confidence": {
           "likely": 0,
-          "review": 11,
-          "sure": 220
+          "review": 13,
+          "sure": 218
         },
         "records_with_no_control": 13,
         "sure_records_with_a_control": 218,
@@ -2277,7 +2277,7 @@
         "p1.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "c0f851521702c5fb96522cbd20c8b871ecf9498e52ce9c41986f6002534c2893",
+        "PROVENANCE.json": "909c625a1306d61d17fdc1ddf5df4e7d03f55d896c09c4b88669fe32389fbde9",
         "match.json": "4738b7ed941eca5862f0b0d8248fc0521a666cd5107afb8b7cf4051734edcd7c",
         "p1.fields.json": "ce410c655e90ef7fe8bf14965a331e75e7de7ddf8d7a4d0dc7645e93d4315dda",
         "p1.tree.json": "71cb3355cc2730107aecdddd359770b64ba409ea756c38deb79c832dc9edbd09"
@@ -2289,7 +2289,7 @@
         "likely": 0,
         "review": 4
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -2338,7 +2338,7 @@
         "p2.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "563a0e48afffffae8346274d91fd6f6fc703a621867524a428dab9f3d3c12486",
+        "PROVENANCE.json": "fad9f7c70484c8f3be1b895092ed947d669fa18e615d02d5790f8e0d6470ffcb",
         "match.json": "eb32965f8078a231b3ee94430c807b4ed92f77243b06fa8717033876426292d0",
         "p1.fields.json": "19b7b7b9a9feb6387b040ef34d9555208ba843bf0a432d6a1271f6af5965b072",
         "p2.fields.json": "3edadf121671798f8a77068bae6e214f3ed5779d5e2db87c831368302141df0c",
@@ -2352,7 +2352,7 @@
         "likely": 20,
         "review": 1
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -2402,7 +2402,7 @@
         "p2.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "04c8146c7dcba2320676a325bd660212a90d3f532158155847789a45cc06d6e3",
+        "PROVENANCE.json": "ccfcb10c2ecad904fef472259b0d60de7bc3aea84174554672d60b638465611f",
         "match.json": "78f312c3aad0fb95d6225e898545c6d4bb252e413925a47e974c7d45ab19805c",
         "p1.fields.json": "e1bda3817624c1a9cca647ddeefb384ec120db8fff0a06bfe31f90b9c8dc79e0",
         "p2.fields.json": "f75fa4900bfed44ec576ac6ad34dd9752e698d387dbbbc79e88eaca9a7a87b0b",
@@ -2416,7 +2416,7 @@
         "likely": 17,
         "review": 10
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -2465,21 +2465,21 @@
         "p2.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "d9b00c0ceb8d99eeccbdbb38145a5a7c02ccc129e358def56929ce3bd0482d44",
-        "match.json": "2707ab112bd1aec2806216bb9b7717d2b4b45ad9d08da6a75a2576c68ccfdab6",
+        "PROVENANCE.json": "ee6a88a6ffa51c354caac18181d87fb30ab5113045960d6a19814b9e987f94ea",
+        "match.json": "b59660e6f3c5334772a903a339d93e91186efd451b2a92958ae9def503d9b9c7",
         "p1.fields.json": "6c5165158989dcba49459f22ce60e09c99b24ff7b006e739c298265d516895f2",
-        "p2.fields.json": "637a6ac51a5d1f2ecf53153e54fd638efd1b758fe836db17db3dc46c4ce47f99",
+        "p2.fields.json": "85967ad7168a352cb7ff0cb8a6847a88284a1ab07b368aba74ef0293bc59bc86",
         "p1.tree.json": "c8fe33daab1625fa779230f10145e0d194b121d8b32d5360cd26d7f3a5eb69e1",
         "p2.tree.json": "2533f2dcf225fb3fe90c6b5a33109c960b850648a9f3b343ad14bc2e82a0ebaa"
       },
       "page_count": 2,
       "field_count": 135,
       "confidence_counts": {
-        "sure": 47,
+        "sure": 36,
         "likely": 32,
-        "review": 56
+        "review": 67
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -2493,11 +2493,11 @@
         "records": 135,
         "records_by_confidence": {
           "likely": 32,
-          "review": 56,
-          "sure": 47
+          "review": 67,
+          "sure": 36
         },
         "records_with_no_control": 94,
-        "sure_records_with_a_control": 23,
+        "sure_records_with_a_control": 14,
         "unmatched": 43
       },
       "status_note": "Imported from exact hash-pinned PDF; bbox native widget links remain unverified because this PDF has no catalog widget record.",
@@ -2538,13 +2538,13 @@
         "p6.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "8d5dc74bb1eb91995d1e08d4aa982e3f83b80551e1ba06cf0a5a9620b10b868a",
-        "match.json": "3b181d5cab37a0a866a81d42d8b6cd91b1b2a170f5d395234f0c4345b88155bf",
+        "PROVENANCE.json": "571d3b7722caaa006ac18e0067e5552e2a8ac438ae0a32ae0d43a85e06f52159",
+        "match.json": "c8e531db56a8a3148e0c66a30358d4104299c9d5caca05bd67228ffba1282370",
         "p1.fields.json": "0a18c16a2e0e16c01a2301b8e8965aa706a405a827c1387d2fba2fc8b578c58f",
         "p2.fields.json": "66321c3a64bf365627cbe06e6368d39862b9bb0bc5d520488e9da633894c8713",
         "p3.fields.json": "8b31306c4e988a9a36c1f2bbe0aa563ab1e6dac32f2b1b36038bca71d139c4c7",
         "p4.fields.json": "002b705797594af2350d849fad77ab3db2bbc580f5382bc440d7242237b4c57a",
-        "p5.fields.json": "39ee24d5b8a6e9daf625c395c360692bdc9fd03481231414b7e3fe5229030972",
+        "p5.fields.json": "dd6d9bccdcf13cd9fcdf8c3af3c5a0d9501b312aaf5ec0530bf7c6c5d90be93f",
         "p6.fields.json": "00b5839bd80941427aa05e38375c4ebae5d5eb7453e87a70f1d1a0385efb9c03",
         "p1.tree.json": "8fb8d69a8e340b32c06742eec5405518c7c72c6fd48c40cf407140864756369b",
         "p2.tree.json": "4115b5ee07da99b710398789e88ba309f4329c4cf5e7a0ea82f3fe349229aa79",
@@ -2556,11 +2556,11 @@
       "page_count": 6,
       "field_count": 27,
       "confidence_counts": {
-        "sure": 21,
+        "sure": 20,
         "likely": 0,
-        "review": 6
+        "review": 7
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -2573,8 +2573,8 @@
         "records": 27,
         "records_by_confidence": {
           "likely": 0,
-          "review": 6,
-          "sure": 21
+          "review": 7,
+          "sure": 20
         },
         "records_with_no_control": 6,
         "sure_records_with_a_control": 20,
@@ -2609,7 +2609,7 @@
         "p2.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "e86d74e4b7c44d20fa64a2203a01d133345c4ee6b2ffb2b2bd6e4051f3c9cdfc",
+        "PROVENANCE.json": "d34d6872fbbe34c25b8172f090463608bd0725742fd21ba5f3aa33e4ef138226",
         "match.json": "ee90cb6dbd2628fce7b724720837ed1dc39ee32ed7e2e02c843015a0f4c8bce0",
         "p1.fields.json": "d250e83dbb078b19f705e580cf266b2357a72aeced37423f8298c937cfb48663",
         "p2.fields.json": "4c984721cbc4caf4bfaab96601d9bb0e695bb687a0d163e7cd07a9492ba257cb",
@@ -2623,7 +2623,7 @@
         "likely": 2,
         "review": 13
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -2670,7 +2670,7 @@
         "p1.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "d997f637e32245da8eefd700728a7d4e229d0516c290a4c5061d0af91bcc15dc",
+        "PROVENANCE.json": "b51da7b4ad0c6ec2ddbbe81c3efe796178b7e351251cbddd5f114cfcbe563dd7",
         "match.json": "dbcac6f3e80c3ff492671b4e5cd12847e7a0881641bd1f4f2d4d7b9fd450400c",
         "p1.fields.json": "d3a58a8b74c485eb4fcb6cc845a39faf6ce42b624ad979b9711980b6f129e29a",
         "p1.tree.json": "34058ea58d0eb975dd79097034dd3c097c4f378e0ff5f6979339b906845896db"
@@ -2682,7 +2682,7 @@
         "likely": 0,
         "review": 7
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -2735,11 +2735,11 @@
         "p4.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "92a8a581264ab5f1e49a9a8215f70a2b3dde5b987af73db575f984c06a8732e6",
-        "match.json": "5395f134ec73793ea8162dbb6295f6e23747030932875c829595de23880448ba",
+        "PROVENANCE.json": "3323210a15f481ced9ad3b8cba3f32585a0d7cec05dacf1ce958b5a0f534d3a9",
+        "match.json": "d5155168259e5d4a8684c7e6e91a209d96f6248e8b82129b569cdd3beac3b45b",
         "p1.fields.json": "d517483b21d60f7a5a0ef5ab34f90a1eb053c6a6fdda0a0d780b0ec9b2a8d479",
         "p2.fields.json": "e95252f50566c93d916570cc6c95a7e927d1e4902cd30082bff45fc28c47ccbf",
-        "p3.fields.json": "7d7d16921613dd51b64844a5fa243fbd98b22c1647433e2febc7131c58bb6ee8",
+        "p3.fields.json": "4c7f511911e52b8f45aae9f3dc78b614ccc34a4944b71db246a13a9f880ec36a",
         "p4.fields.json": "295e8e30121b51ea3d01fcb3e3a576c3d07ea0f40d0969337e65b56887b2e9c4",
         "p1.tree.json": "daaf788a7b543a350fb5b5446ff31b084857a90b5c0bbd59f367a9487b007ca0",
         "p2.tree.json": "f063a4bcf3768ee49478818b11cc9ae5116a3c99f4da00778d4bcda044e57f43",
@@ -2749,11 +2749,11 @@
       "page_count": 4,
       "field_count": 178,
       "confidence_counts": {
-        "sure": 147,
+        "sure": 146,
         "likely": 0,
-        "review": 31
+        "review": 32
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -2766,8 +2766,8 @@
         "records": 178,
         "records_by_confidence": {
           "likely": 0,
-          "review": 31,
-          "sure": 147
+          "review": 32,
+          "sure": 146
         },
         "records_with_no_control": 40,
         "sure_records_with_a_control": 138,
@@ -2800,7 +2800,7 @@
         "p1.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "06cb735d8202949fa1866c023656ed6d9ea5476deb3a3bf4cd49a7418de44197",
+        "PROVENANCE.json": "bfdae17141befebf087c6258196d9770b3bdef208786ebd6a8a9f3bc2977a02a",
         "match.json": "5c8a704e9a60a392e07cce9da7c8fbf7f3e1246991c92dcca58daf926b028f4c",
         "p1.fields.json": "ede9f950e5c82ee2f8ec238e830c8483bace306bc62c72c86d270afe646d0228",
         "p1.tree.json": "807be507d053ba254293fd346fe0a5fae19d90ffb9adbb44aecda67f013920cd"
@@ -2812,7 +2812,7 @@
         "likely": 11,
         "review": 0
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -2875,16 +2875,16 @@
         "p9.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "4e3974e3b6444d41dcb0c6072759c23c2e4f8b142729e7958d7f67546c65c90b",
-        "match.json": "9ef77778b4059261cc46a88285a605a513e7884b56baceec008b0bcddab5bcf8",
-        "p1.fields.json": "5de4419b06eb7410f8d29dc488fc80b93f4664c8451350dd12f246a1affb65e4",
-        "p2.fields.json": "673917baaaf4969625c2756d8beb15b2b354b5496612d654d67ac31be352ad74",
-        "p3.fields.json": "b44487a2f0657ba137c84a44bbd293d96aeeeeace06b3e89bc57bd2a687df772",
-        "p4.fields.json": "e469582cb19be85daa9fb1d1a1f8147f9c938b9f30e2757a7bcfa14aa13d8a46",
-        "p5.fields.json": "2a6f0d70c84280d50171c07222913b6721a7c15460413662298d88edb2e90d5e",
-        "p6.fields.json": "5ce9ad995605f95c4c19010ecaf1d42a9d8d91dc1e0fd6c3d8dcd25d640a4c30",
-        "p7.fields.json": "a37c44234cc6172a15b6ca0682cc956f5b6964472c7c8cb6ac96610ac1d84063",
-        "p8.fields.json": "908e00fd925fd793295184b482a9066634a598d44bb8e911b328a475939d2412",
+        "PROVENANCE.json": "773765246656a13ec751df76a239b824a9d7754c5b8f9fc43577b49c4dd4db1f",
+        "match.json": "5edcc1e612f490c6fe02ab87686cd9860b58d85e533897eb881e1abdf0acd8ae",
+        "p1.fields.json": "fd08b25db0a2dd9f282b5700ff9dd6ea07be5993a235a4540d29749c6af67f86",
+        "p2.fields.json": "304cde60e0a1d621c33ce9db1ad2799d5032539a2d43cc0b1a6e5accc6797db3",
+        "p3.fields.json": "86904439a3fbc8b5096e77c7f2836e5e149cd6c172fde54ab40e70f89b35c5b8",
+        "p4.fields.json": "f0a8003ef090b0a8feb4f72270acbbddd52c2a1f937da32e6e61c8b6c113f735",
+        "p5.fields.json": "07d2dfa97c14913d06e69b67012485f1ee1e781fc708d01e0151d381d90ef01e",
+        "p6.fields.json": "9c7d3c7b812be870f48ebf7a9d87f65c685edfa501d796430738674f7fb7706a",
+        "p7.fields.json": "7523b9e9ba54814c76e5cde185984859a1a2f032e7e25135a7a7f40be73affe5",
+        "p8.fields.json": "3ada95658233031cd7c52d001d1f8e6073bf6bf9d3cea680d255e0ac98edf44a",
         "p9.fields.json": "bd63843140a00883aa026c796cf18b0f9f5c20b6cc45c0567e76b5cd857a9f2a",
         "p1.tree.json": "3bb0499e7c43e5be6e5863f1c373e83dd8eee552ac5f4607063986453002b270",
         "p2.tree.json": "f302e3c2115e56bd823b6d793f8f6eb314e8d456cca15c5f3500b72f3705a12c",
@@ -2899,11 +2899,11 @@
       "page_count": 9,
       "field_count": 236,
       "confidence_counts": {
-        "sure": 204,
+        "sure": 175,
         "likely": 0,
-        "review": 32
+        "review": 61
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -2916,8 +2916,8 @@
         "records": 236,
         "records_by_confidence": {
           "likely": 0,
-          "review": 32,
-          "sure": 204
+          "review": 61,
+          "sure": 175
         },
         "records_with_no_control": 102,
         "sure_records_with_a_control": 134,
@@ -2954,7 +2954,7 @@
         "p3.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "22ace286e3bfe1cae5d8f123008b8a952198cbe65a3efb78b77ed37701b712c2",
+        "PROVENANCE.json": "627568f190c0faefd56c57fe16f50a053a470d6202bf404457487a3029e23896",
         "match.json": "2dc936d54962db03cd553e027c437639be3d211779c250dee6279f34c54f3b93",
         "p1.fields.json": "947bd2183820465da1efc17b5c444966c6d6324112b4b607e43134b2efb0562f",
         "p2.fields.json": "c5687d50ed4415d855c91f6046e380cac5639810eded50e1923055961b2f15d9",
@@ -2970,7 +2970,7 @@
         "likely": 0,
         "review": 27
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -3030,12 +3030,12 @@
         "p7.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "8dcce4a3440dac53614798c6188c59dc97c74294dffb7dbd33fbe7bccf513c2a",
-        "match.json": "87d75e00cf2296c64d4d733a8948d68125cdae2c0cd54824157cd895036edda9",
+        "PROVENANCE.json": "ea012ddf216671e43cdaa29d9653149cb33b159a64c712375ad2b7d6d90c1248",
+        "match.json": "5edb7450d71461dacfef758e2d7758e9ea4e420b810ea824b038f369413e18ca",
         "p1.fields.json": "bb493e0a01a7be014460b43dda37dfd5e75a8895bceaa17014f9bc2b7da0b811",
         "p2.fields.json": "7591560d2651d1f5079bc9c37373dbe8050a0ec186a2149e1246c1fd4d2ecaae",
         "p3.fields.json": "9694d9c28f2db5fe6872f1067767fc5a6c6604ccb17b0100fdd912cce974102c",
-        "p4.fields.json": "f52bd48127cc34a5725c43c9c193117e893d78ba4245c92a29f7f5c39e682f0d",
+        "p4.fields.json": "ba0c713573195058ae3f245b2e2a3afed18e9900546007c8d54ad5924a4b5949",
         "p5.fields.json": "d7d5ff1bb510e67886132eb89e51e0958d03df3713088ba9173234742c3b8152",
         "p6.fields.json": "00b5839bd80941427aa05e38375c4ebae5d5eb7453e87a70f1d1a0385efb9c03",
         "p7.fields.json": "655de7e5002a6d16c47178d068444975521b000a4ebc5709c5a349fe207428e5",
@@ -3050,11 +3050,11 @@
       "page_count": 7,
       "field_count": 274,
       "confidence_counts": {
-        "sure": 246,
+        "sure": 245,
         "likely": 0,
-        "review": 28
+        "review": 29
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -3067,8 +3067,8 @@
         "records": 274,
         "records_by_confidence": {
           "likely": 0,
-          "review": 28,
-          "sure": 246
+          "review": 29,
+          "sure": 245
         },
         "records_with_no_control": 46,
         "sure_records_with_a_control": 228,
@@ -3103,7 +3103,7 @@
         "p2.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "215d60c90eb211347998520e5a2a665e36214cd5fdbaf060f0bae1e8ebdcff75",
+        "PROVENANCE.json": "2f0bbe693d3f5b9966695f346c930f0280c5f8271d9550b29a2154ae3bf76276",
         "match.json": "7a51dad4a8c4fcb692fd7f32ad82edd2535a72f89d85d16731c8b0e8eb123488",
         "p1.fields.json": "60519da13cc46803be983dbb5f08054564ad54a4c6808d473b95804ba5e2c564",
         "p2.fields.json": "51a2d2a3736d6783fc17eff6d003f147ebca2f7fc743570d44e45bdb89628d0e",
@@ -3117,7 +3117,7 @@
         "likely": 30,
         "review": 42
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -3166,7 +3166,7 @@
         "p2.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "232299ac49efdd4b0fa300d97b4405e44d880af9f7a62161b7d332cc9e86058e",
+        "PROVENANCE.json": "310d0ae2372464e77b4b7a5c583828955c18e6ab51719025382f69020f045e62",
         "match.json": "5edd626b44685c524fb4a78abbc608cec9d6eb0f76762ce69867bbb2bd1b98dc",
         "p1.fields.json": "47cb1e558b5227df4c8cd223334874acbfc0c6dde07c6e5ea2977f37914867ff",
         "p2.fields.json": "1026f4ff198673810163a37388cb922b56fd78019b26511b31350576e9558bb6",
@@ -3180,7 +3180,7 @@
         "likely": 6,
         "review": 5
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -3253,11 +3253,11 @@
         "p14.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "4be570e499abf2fa59fa246ffd932bafc045cf603dc81fb730c756114d02bdeb",
-        "match.json": "963e0fb33b54cd5bf45e4986b471b29192b713c87fa5ad9c68bc1278fa8d63de",
-        "p1.fields.json": "0c5e6d73dd986224d2132a541dbd44bc95a7ab38005b769ceb7b23df88521b40",
+        "PROVENANCE.json": "b6c249fc9b1599a5c139564703582d38a9c74929c8d235a9d6d1ac5c58a3e4e0",
+        "match.json": "dc8116fdcd645d2f8d6bc06b0c23de88e362ff694ca7a6e91891083a4d971305",
+        "p1.fields.json": "8f6adb352e6f51b089c8d32d895ba243cf75cb7f0a63d229e1325bc4e4ea81a6",
         "p2.fields.json": "13726cd4d15dd10781987fb1b1abfd735c3b62d253ea8743ce3f82b97c63048c",
-        "p3.fields.json": "cc986a71fe4d54835ee4a2ff5c882cb44fcbd8151fd24b03b17cd04a79c96a24",
+        "p3.fields.json": "48cc95e1ed5dbd677444e0b2d0035ad2493328ab8a4a440ec5ff0e7aefc376d7",
         "p4.fields.json": "dc73bbed8ba7671ab0b94f283228877f4af324cdb3a8199c737912a81f7a3f05",
         "p5.fields.json": "0b7b2273e8107031ff455d4022a779b6031353ae75a1bbba159a1b8382207383",
         "p6.fields.json": "f6892c8e5f1fe9608f7812614a5539f12afa6f866b0ce3a6a0326959b523d7b9",
@@ -3266,7 +3266,7 @@
         "p9.fields.json": "b98bf5689fcc8927834845930171c7d63be6c206e29dee29be0406f25191cc33",
         "p10.fields.json": "9dc65f2bca1fac4a470c07e5fcd180fb84d207b1fa0b140570335dfa6edcbb57",
         "p11.fields.json": "45228be07773fbb01449a21d6ab97168b38c41df6e8f126417cdae1a5ef43ceb",
-        "p12.fields.json": "1448f7d64d2b94769598f9d851964579a04750e80737f0a10da122dc897dda9f",
+        "p12.fields.json": "4bf7385d0ebbe5b1daac5e1edb09b73f06afd29a5abe3c08245e7e69fceb91cb",
         "p13.fields.json": "50906a9dacd77d266fd80826fc542fcde410893f4178946469a888873f3982e3",
         "p14.fields.json": "5f9a1eb2234b77943859030bfd55d78b135ec8dde023ebc474adaa1c815767d6",
         "p1.tree.json": "41e5f9cd0392469b900afaae06676990260b953e2714ba3d0d2987c9032ad839",
@@ -3287,11 +3287,11 @@
       "page_count": 14,
       "field_count": 574,
       "confidence_counts": {
-        "sure": 496,
+        "sure": 493,
         "likely": 1,
-        "review": 77
+        "review": 80
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -3304,8 +3304,8 @@
         "records": 574,
         "records_by_confidence": {
           "likely": 1,
-          "review": 77,
-          "sure": 496
+          "review": 80,
+          "sure": 493
         },
         "records_with_no_control": 120,
         "sure_records_with_a_control": 443,
@@ -3342,7 +3342,7 @@
         "p3.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "02f6222d68808dfe01957e762472ee170b32f047c9400e89886e65fdbf5d504e",
+        "PROVENANCE.json": "05372e403debd005943f8431b7c2da672a0177222a748aca39433ba6570956ff",
         "match.json": "d28a50f7be201e191120080b4c4c210f8de140598446cc48aa60623b42c5c41f",
         "p1.fields.json": "2b5edd78fb5588ecc2e6e8795d72ab786a767dfd4485e23efc187dc00a4dbb60",
         "p2.fields.json": "077a68b38441349b5eefd02277bb29249b17d5be5777565bc664fafbea446cdd",
@@ -3358,7 +3358,7 @@
         "likely": 4,
         "review": 12
       },
-      "bbox_version": "53c4619832c1fc380c8977cd8f32df3e9bb4e8e9 2026-12-05 09:32:12 -0500",
+      "bbox_version": "ca669350b5f4bc93a20004afb307e14678d91a40 2026-12-05 09:46:30 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -3385,5 +3385,5 @@
     }
   ],
   "dev40_manifest": "DEV40_MANIFEST.json",
-  "dev40_manifest_sha256": "eb172429cab85f4d5afe084474aea60406c66c727141e60e311c35ce1ff3188f"
+  "dev40_manifest_sha256": "ac992cf46a060f7fb48cfc3d2bc172d15a572592ec76add6051ca6405e06a6c4"
 }

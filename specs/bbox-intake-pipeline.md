@@ -56,22 +56,22 @@ them; bbox cannot see invisible controls.
 The focused evidence table below shows five representative handoffs: English T2
 2026, T2 Schedule 1 2025, T1 General 5000-R 2025, print-only T2203 2025, and
 checkbox-heavy T1 Schedule 6 2025. The separate 40-form development batch also
-uses bbox revision `53c4619` and OCR build `060c0d4` on every page. Field regions,
+uses bbox revision `ca66935` and OCR build `060c0d4` on every page. Field regions,
 full page trees, PDF widget matches, and provenance are tracked under
 `data/layout/bbox/`.
 
 | Form edition | bbox split | Regions (sure / total) | Fillable native controls | Matched controls | Sure-tier linked regions | Matches with correct kind |
 |---|---|---:|---:|---:|---:|---:|
-| T2 2026 | dev/tuned | 383 / 442 | 346 | 334 (96.5%) | 333 / 383 (86.9%) | 330 / 334 |
-| T2 Schedule 1 2025 | dev/tuned | 148 / 160 | 145 | 143 (98.6%) | 143 / 148 (96.6%) | 143 / 143 |
+| T2 2026 | dev/tuned | 369 / 442 | 346 | 334 (96.5%) | 333 / 369 (90.2%) | 330 / 334 |
+| T2 Schedule 1 2025 | dev/tuned | 147 / 160 | 145 | 143 (98.6%) | 143 / 147 (97.3%) | 143 / 143 |
 | T1 General 5000-R 2025, original blind handoff | held-out check at first score; now retired | 205 / 406 | 278 | 186 (66.9%) | 137 / 205 (66.8%) | 186 / 186 |
 | T1 Schedule 6 5000-S6 2025 | dev/tuned | 62 / 104 | 74 text + 8 checkbox | 65 (all 12 checkboxes; 53/62 text) | 56 / 62 (90.3%) | 65 / 65 |
 
 T2, Schedule 1, and T1 Schedule 6 are development data; they do not count as
 blind validation. Correction: T1 General was in bbox's held-out check split at
 its first score: 186 of 278 fillable controls matched and 137 of 205 `sure`
-regions matched. bbox retired it from held-out use after that score. bbox then examined a blank T1 and tuned the detector. The current package has 392 regions (153 sure, 145 likely, 94 review) and
-matches 258 of 278 controls; 130 of 153 sure regions link. All previously
+regions matched. bbox retired it from held-out use after that score. bbox then examined a blank T1 and tuned the detector. The current package has 392 regions (152 sure, 145 likely, 95 review) and
+matches 258 of 278 controls; 129 of 152 sure regions link. All previously
 prioritized T1 fields now match. The Schedule 6 sample matched every checkbox
 and 53 of 62 text controls. The remaining misses are mostly printed tax
 chart constants and the province dropdown; day-cell geometry still needs OCR review. Treat the current score as a tuned
@@ -107,10 +107,10 @@ rose from **3,801/4,791 (79.3%)** to **3,934/4,791 (82.1%)**. Before confidence
 recalibration, sure-tier text field detection rose from **3,497/4,791 (73.0%)**
 to **3,531/4,791 (73.7%)**. Across that geometry update, records on no PDF
 field fell from 1,729 to 1,474. A later confidence-only change raised reported
-sure precision from **91.5%** to **93.8%**: 112 records on no PDF field and 18
-real fields moved from sure to review. Review-or-better detection stayed
-3,934/4,791; geometry, record count, OCR and tick matches did not change. Tick
-matches were unchanged at **469/476**. The packages remain
+sure precision from **91.5%** to **93.8%**, then to **95.5%**. The second confidence
+revision moved 81 records on no PDF field and 71 real fields from sure to review.
+Sure now covers 72% of text fields; review-or-better stays 82%. Geometry, record
+count, OCR and tick matches did not change; ticks remain **469/476**. The packages remain
 sealed, so CRA cannot independently inspect or reproduce per-form scores. These
 are geometry results, not semantic-field or tax-rule accuracy. The report and
 limitations are recorded in the evidence JSON.

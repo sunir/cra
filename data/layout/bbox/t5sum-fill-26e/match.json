@@ -8,9 +8,9 @@
   "records": 60,
   "records_with_no_control": 29,
   "records_by_confidence": {
-   "sure": 18,
+   "sure": 15,
    "likely": 20,
-   "review": 22
+   "review": 25
   },
   "sure_records_with_a_control": 11
  },
@@ -695,7 +695,7 @@
     1380
    ],
    "kind": "text",
-   "confidence": "sure"
+   "confidence": "review"
   },
   {
    "record": "p1-18",
@@ -863,7 +863,7 @@
     2437
    ],
    "kind": "text",
-   "confidence": "sure"
+   "confidence": "review"
   },
   {
    "record": "p1-37",
@@ -911,7 +911,7 @@
     3130
    ],
    "kind": "text",
-   "confidence": "sure"
+   "confidence": "review"
   },
   {
    "record": "p1-54",

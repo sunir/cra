@@ -8,9 +8,9 @@
   "records": 340,
   "records_with_no_control": 31,
   "records_by_confidence": {
-   "sure": 318,
+   "sure": 310,
    "likely": 0,
-   "review": 22
+   "review": 30
   },
   "sure_records_with_a_control": 309
  },
@@ -6021,7 +6021,7 @@
     712
    ],
    "kind": "text",
-   "confidence": "sure"
+   "confidence": "review"
   },
   {
    "record": "p1-2",
@@ -6045,7 +6045,7 @@
     712
    ],
    "kind": "text",
-   "confidence": "sure"
+   "confidence": "review"
   },
   {
    "record": "p1-4",
@@ -6225,7 +6225,7 @@
     148
    ],
    "kind": "text",
-   "confidence": "sure"
+   "confidence": "review"
   },
   {
    "record": "p3-1",
@@ -6237,7 +6237,7 @@
     148
    ],
    "kind": "text",
-   "confidence": "sure"
+   "confidence": "review"
   },
   {
    "record": "p3-2",
@@ -6261,7 +6261,7 @@
     398
    ],
    "kind": "text",
-   "confidence": "sure"
+   "confidence": "review"
   },
   {
    "record": "p3-4",
@@ -6273,7 +6273,7 @@
     398
    ],
    "kind": "text",
-   "confidence": "sure"
+   "confidence": "review"
   },
   {
    "record": "p3-5",
@@ -6309,7 +6309,7 @@
     148
    ],
    "kind": "text",
-   "confidence": "sure"
+   "confidence": "review"
   },
   {
    "record": "p4-1",
@@ -6321,7 +6321,7 @@
     148
    ],
    "kind": "text",
-   "confidence": "sure"
+   "confidence": "review"
   },
   {
    "record": "p4-2",

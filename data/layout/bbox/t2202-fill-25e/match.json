@@ -8,11 +8,11 @@
   "records": 135,
   "records_with_no_control": 94,
   "records_by_confidence": {
-   "sure": 47,
+   "sure": 36,
    "likely": 32,
-   "review": 56
+   "review": 67
   },
-  "sure_records_with_a_control": 23
+  "sure_records_with_a_control": 14
  },
  "controls": [
   {
@@ -1306,7 +1306,7 @@
    "match": "matched",
    "record": "p2-4",
    "iou": 0.846,
-   "confidence": "sure",
+   "confidence": "review",
    "kind_agrees": true
   },
   {
@@ -1324,7 +1324,7 @@
    "match": "matched",
    "record": "p2-5",
    "iou": 0.845,
-   "confidence": "sure",
+   "confidence": "review",
    "kind_agrees": true
   },
   {
@@ -1342,7 +1342,7 @@
    "match": "matched",
    "record": "p2-6",
    "iou": 0.806,
-   "confidence": "sure",
+   "confidence": "review",
    "kind_agrees": true
   },
   {
@@ -1360,7 +1360,7 @@
    "match": "matched",
    "record": "p2-7",
    "iou": 0.828,
-   "confidence": "sure",
+   "confidence": "review",
    "kind_agrees": true
   },
   {
@@ -1378,7 +1378,7 @@
    "match": "matched",
    "record": "p2-9",
    "iou": 0.733,
-   "confidence": "sure",
+   "confidence": "review",
    "kind_agrees": true
   },
   {
@@ -1396,7 +1396,7 @@
    "match": "matched",
    "record": "p2-10",
    "iou": 0.825,
-   "confidence": "sure",
+   "confidence": "review",
    "kind_agrees": true
   },
   {
@@ -1432,7 +1432,7 @@
    "match": "matched",
    "record": "p2-13",
    "iou": 0.828,
-   "confidence": "sure",
+   "confidence": "review",
    "kind_agrees": true
   },
   {
@@ -1450,7 +1450,7 @@
    "match": "matched",
    "record": "p2-14",
    "iou": 0.762,
-   "confidence": "sure",
+   "confidence": "review",
    "kind_agrees": true
   },
   {
@@ -1468,7 +1468,7 @@
    "match": "matched",
    "record": "p2-16",
    "iou": 0.762,
-   "confidence": "sure",
+   "confidence": "review",
    "kind_agrees": true
   }
  ],
@@ -2575,7 +2575,7 @@
     2691
    ],
    "kind": "text",
-   "confidence": "sure"
+   "confidence": "review"
   },
   {
    "record": "p2-12",
@@ -2599,7 +2599,7 @@
     2713
    ],
    "kind": "text",
-   "confidence": "sure"
+   "confidence": "review"
   }
  ]
 }
