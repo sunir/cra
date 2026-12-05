@@ -1,0 +1,1923 @@
+{
+ "counts": {
+  "controls": 82,
+  "buttons": 8,
+  "matched": 65,
+  "unmatched": 9,
+  "matched_kind_agrees": 65,
+  "records": 104,
+  "records_with_no_control": 39,
+  "records_by_confidence": {
+   "sure": 63,
+   "likely": 27,
+   "review": 14
+  },
+  "sure_records_with_a_control": 56
+ },
+ "controls": [
+  {
+   "control_index": 0,
+   "field_name": "form1[0].#pageSet[0].Page1[0].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 1,
+   "box": [
+    2050.0,
+    12.5,
+    2450.0,
+    75.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 1,
+   "field_name": "form1[0].#pageSet[0].Page1[1].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 2,
+   "box": [
+    2050.0,
+    12.5,
+    2450.0,
+    75.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 2,
+   "field_name": "form1[0].Page2[0].Step1_tickboxes[0].Questions[0].Line38100[0].Line38100_CheckBoxGroup[0].Line38100_CheckBox_EN[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 38100. Do you have an eligible dependant? Yes.",
+   "page": 2,
+   "box": [
+    2087.5,
+    216.7,
+    2129.2,
+    258.3
+   ],
+   "match": "matched",
+   "record": "p2-0",
+   "iou": 0.918,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 3,
+   "field_name": "form1[0].Page2[0].Step1_tickboxes[0].Questions[0].Line38100[0].Line38100_CheckBoxGroup[0].Line38100_CheckBox_EN[1]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 38100. Do you have an eligible dependant? No.",
+   "page": 2,
+   "box": [
+    2300.0,
+    216.7,
+    2341.7,
+    258.3
+   ],
+   "match": "matched",
+   "record": "p2-1",
+   "iou": 0.918,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 4,
+   "field_name": "form1[0].Page2[0].Step1_tickboxes[0].Questions[0].Line38101[0].Line38101_CheckBoxGroup[0].Line38101_CheckBox_EN[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 38101. Do you have an eligible spouse? Yes.",
+   "page": 2,
+   "box": [
+    2087.5,
+    279.2,
+    2129.2,
+    320.8
+   ],
+   "match": "matched",
+   "record": "p2-2",
+   "iou": 0.897,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 5,
+   "field_name": "form1[0].Page2[0].Step1_tickboxes[0].Questions[0].Line38101[0].Line38101_CheckBoxGroup[0].Line38101_CheckBox_EN[1]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 38101. Do you have an eligible spouse? No.",
+   "page": 2,
+   "box": [
+    2300.0,
+    279.2,
+    2341.7,
+    320.8
+   ],
+   "match": "matched",
+   "record": "p2-3",
+   "iou": 0.897,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 6,
+   "field_name": "form1[0].Page2[0].Step1_tickboxes[0].Questions[0].Line38102[0].Line38102_CheckBoxGroup[0].Line38102_CheckBox_EN[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 38102. Are you claiming the basic Canada workers benefit? Yes. If yes, complete parts A and B, then, if applicable, complete Step 2.",
+   "page": 2,
+   "box": [
+    2087.5,
+    391.7,
+    2129.2,
+    433.3
+   ],
+   "match": "matched",
+   "record": "p2-5",
+   "iou": 0.918,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 7,
+   "field_name": "form1[0].Page2[0].Step1_tickboxes[0].Questions[0].Line38102[0].Line38102_CheckBoxGroup[0].Line38102_CheckBox_EN[1]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 38102. Are you claiming the basic Canada workers benefit? No.",
+   "page": 2,
+   "box": [
+    2300.0,
+    391.7,
+    2341.7,
+    433.3
+   ],
+   "match": "matched",
+   "record": "p2-6",
+   "iou": 0.918,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 8,
+   "field_name": "form1[0].Page2[0].Step1_tickboxes[0].Questions[0].Line38103[0].Line38103_CheckBoxGroup[0].Line38103_CheckBox_EN[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 38103. Are you eligible for the disability tax credit? Yes. If yes, complete parts A and B, then, if applicable, complete Step 3.",
+   "page": 2,
+   "box": [
+    2087.5,
+    504.2,
+    2129.2,
+    545.8
+   ],
+   "match": "matched",
+   "record": "p2-8",
+   "iou": 0.897,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 9,
+   "field_name": "form1[0].Page2[0].Step1_tickboxes[0].Questions[0].Line38103[0].Line38103_CheckBoxGroup[0].Line38103_CheckBox_EN[1]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 38103. Are you eligible for the disability tax credit? No.",
+   "page": 2,
+   "box": [
+    2300.0,
+    504.2,
+    2341.7,
+    545.8
+   ],
+   "match": "matched",
+   "record": "p2-9",
+   "iou": 0.897,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 10,
+   "field_name": "form1[0].Page2[0].Step1_tickboxes[0].Questions[0].Line38104[0].Line38104_CheckBoxGroup[0].Line38104_CheckBox_EN[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 38104. Is your eligible spouse eligible for the disability tax credit for themselves? Yes. If yes, your eligible spouse must complete Steps 1 and 3 on a separate Schedule 6.",
+   "page": 2,
+   "box": [
+    2087.5,
+    616.7,
+    2129.2,
+    658.3
+   ],
+   "match": "matched",
+   "record": "p2-11",
+   "iou": 0.918,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 11,
+   "field_name": "form1[0].Page2[0].Step1_tickboxes[0].Questions[0].Line38104[0].Line38104_CheckBoxGroup[0].Line38104_CheckBox_EN[1]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 38104. Is your eligible spouse eligible for the disability tax credit for themselves? No.",
+   "page": 2,
+   "box": [
+    2300.0,
+    616.7,
+    2341.7,
+    658.3
+   ],
+   "match": "matched",
+   "record": "p2-12",
+   "iou": 0.918,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 12,
+   "field_name": "form1[0].Page2[0].Step1_tickboxes[0].Questions[0].Line38105[0].Footnote1[0]",
+   "field_type": "Button",
+   "tooltip": "Footnote1",
+   "page": 2,
+   "box": [
+    1350.0,
+    675.0,
+    1500.0,
+    725.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 13,
+   "field_name": "form1[0].Page2[0].Step1_tickboxes[0].Questions[0].Line38105[0].Line38105_CheckBoxGroup[0].Line38105_CheckBox_EN[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 38105. Are you choosing to include tax-exempt income to calculate the Canada workers benefit? Yes.",
+   "page": 2,
+   "box": [
+    2087.5,
+    679.2,
+    2129.2,
+    720.8
+   ],
+   "match": "matched",
+   "record": "p2-13",
+   "iou": 0.897,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 14,
+   "field_name": "form1[0].Page2[0].Step1_tickboxes[0].Questions[0].Line38105[0].Line38105_CheckBoxGroup[0].Line38105_CheckBox_EN[1]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 38105. Are you choosing to include tax-exempt income to calculate the Canada workers benefit? No.",
+   "page": 2,
+   "box": [
+    2300.0,
+    679.2,
+    2341.7,
+    720.8
+   ],
+   "match": "matched",
+   "record": "p2-14",
+   "iou": 0.897,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 15,
+   "field_name": "form1[0].Page2[0].PartA[0].Chart[0].Line1[0].Amount1[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 1. Column 1. You. Employment income and other employment income from line 10100 and line 10400 of the return.",
+   "page": 2,
+   "box": [
+    1586.8,
+    1087.6,
+    1924.3,
+    1184.6
+   ],
+   "match": "matched",
+   "record": "p2-19",
+   "iou": 0.961,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 16,
+   "field_name": "form1[0].Page2[0].PartA[0].Chart[0].Line1[0].Amount2[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 1. Column 2. Your eligible spouse. Employment income and other employment income from line 10100 and line 10400 of the return.",
+   "page": 2,
+   "box": [
+    2036.8,
+    1087.6,
+    2374.3,
+    1184.6
+   ],
+   "match": "matched",
+   "record": "p2-23",
+   "iou": 0.961,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 17,
+   "field_name": "form1[0].Page2[0].PartA[0].Chart[0].Line2[0].Amount1[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 38106. Line 2. Column 1. You. Taxable scholarships, fellowships, bursaries, and artists' project grants from line 13010 of the return.",
+   "page": 2,
+   "box": [
+    1636.8,
+    1200.1,
+    1924.3,
+    1297.1
+   ],
+   "match": "matched",
+   "record": "p2-20",
+   "iou": 0.737,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 18,
+   "field_name": "form1[0].Page2[0].PartA[0].Chart[0].Line2[0].Amount2[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 38106. Line 2. Column 2. Your eligible spouse. Taxable scholarships, fellowships, bursaries, and artists' project grants from line 13010 of the return.",
+   "page": 2,
+   "box": [
+    2086.8,
+    1200.1,
+    2374.3,
+    1297.1
+   ],
+   "match": "matched",
+   "record": "p2-25",
+   "iou": 0.826,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 19,
+   "field_name": "form1[0].Page2[0].PartA[0].Chart[0].Line3[0].Footnote2[0]",
+   "field_type": "Button",
+   "tooltip": "Footnote2",
+   "page": 2,
+   "box": [
+    825.0,
+    1362.6,
+    975.0,
+    1412.6
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 20,
+   "field_name": "form1[0].Page2[0].PartA[0].Chart[0].Line3[0].Amount1[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 3. Column 1. You. Total self-employment income from lines 13500, 13700, 13900, 14100, and 14300 of the return, excluding losses.",
+   "page": 2,
+   "box": [
+    1636.8,
+    1312.6,
+    1924.3,
+    1409.6
+   ],
+   "match": "matched",
+   "record": "p2-22",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 21,
+   "field_name": "form1[0].Page2[0].PartA[0].Chart[0].Line3[0].Amount2[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 3. Column 2. Your eligible spouse. Total self-employment income from lines 13500, 13700, 13900, 14100, and 14300 of the return, excluding losses.",
+   "page": 2,
+   "box": [
+    2086.8,
+    1312.6,
+    2374.3,
+    1409.6
+   ],
+   "match": "matched",
+   "record": "p2-27",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 22,
+   "field_name": "form1[0].Page2[0].PartA[0].Chart[0].line4[0].Footnote1[0]",
+   "field_type": "Button",
+   "tooltip": "Footnote1",
+   "page": 2,
+   "box": [
+    1112.5,
+    1475.1,
+    1262.5,
+    1525.1
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 23,
+   "field_name": "form1[0].Page2[0].PartA[0].Chart[0].line4[0].Amount1[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 38107. Line 4. Column 1. You. Tax-exempt working income earned on a reserve, from line 10000 of Form T90, Income Exempt from Tax under the Indian Act and the tax-exempt portion of any allowance received as an emergency volunteer from line 10105 of the return.",
+   "page": 2,
+   "box": [
+    1636.8,
+    1425.1,
+    1924.3,
+    1622.1
+   ],
+   "match": "matched",
+   "record": "p2-16",
+   "iou": 0.99,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 24,
+   "field_name": "form1[0].Page2[0].PartA[0].Chart[0].line4[0].Amount2[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 38107. Line 4. Column 2. Your eligible spouse. Tax-exempt working income earned on a reserve, from line 10000 of Form T90, Income Exempt from Tax under the Indian Act, and the tax-exempt portion of any allowance received as an emergency volunteer from line 10105 of the return.",
+   "page": 2,
+   "box": [
+    2086.8,
+    1425.1,
+    2374.3,
+    1622.1
+   ],
+   "match": "matched",
+   "record": "p2-29",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 25,
+   "field_name": "form1[0].Page2[0].PartA[0].Chart[0].Line5_Sub[0].Amount1[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 38108. Line 5. Column 1. You. Working income. Add lines 1 to 4. Enter the result, even if it is 0.",
+   "page": 2,
+   "box": [
+    1636.8,
+    1637.6,
+    1924.3,
+    1684.6
+   ],
+   "match": "matched",
+   "record": "p2-17",
+   "iou": 0.665,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 26,
+   "field_name": "form1[0].Page2[0].PartA[0].Chart[0].Line5_Sub[0].Amount2[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 38108. Line 5. Column 2. Your eligible spouse. Working income. Add lines 1 to 4. Enter the result, even if it is 0.",
+   "page": 2,
+   "box": [
+    2086.8,
+    1637.6,
+    2374.3,
+    1684.6
+   ],
+   "match": "unmatched",
+   "nearest_record": "p2-30",
+   "iou": 0.498
+  },
+  {
+   "control_index": 27,
+   "field_name": "form1[0].Page2[0].PartA[0].Line6[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 6. Family working income. Add the amounts from line 5 in columns 1 and 2. Enter this amount on line 16.",
+   "page": 2,
+   "box": [
+    2037.5,
+    1725.0,
+    2375.0,
+    1822.0
+   ],
+   "match": "matched",
+   "record": "p2-18",
+   "iou": 0.938,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 28,
+   "field_name": "form1[0].#pageSet[0].Page1[2].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 3,
+   "box": [
+    2050.0,
+    12.5,
+    2450.0,
+    75.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 29,
+   "field_name": "form1[0].Page3[0].PartB[0].Chart[0].Line7[0].Amount1[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 7. Column 1. You. Net income from line 23600 of the return or the amount you would have entered if the instructions on line 23600 said if negative, show in brackets.",
+   "page": 3,
+   "box": [
+    1587.5,
+    450.0,
+    1925.0,
+    547.0
+   ],
+   "match": "matched",
+   "record": "p3-0",
+   "iou": 0.94,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 30,
+   "field_name": "form1[0].Page3[0].PartB[0].Chart[0].Line7[0].Amount2[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 7. Column 2. Your eligible spouse. Net income from line 23600 of the return or the amount you would have entered if the instructions on line 23600 said if negative, show in brackets.",
+   "page": 3,
+   "box": [
+    2037.5,
+    450.0,
+    2375.0,
+    547.0
+   ],
+   "match": "matched",
+   "record": "p3-1",
+   "iou": 0.94,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 31,
+   "field_name": "form1[0].Page3[0].PartB[0].Chart[0].Line8[0].Amount1[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 38109. Line 8. Column 1. You. Total of net exempt income earned on a reserve, line 10026 of Form T90, and the tax-exempt portion of any allowance received as an emergency volunteer, line 10105 of the return.",
+   "page": 3,
+   "box": [
+    1637.5,
+    562.5,
+    1925.0,
+    709.5
+   ],
+   "match": "matched",
+   "record": "p3-2",
+   "iou": 0.985,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 32,
+   "field_name": "form1[0].Page3[0].PartB[0].Chart[0].Line8[0].Amount2[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 38109. Line 8. Column 2. Your eligible spouse. Total of net exempt income earned on a reserve, line 10026 of Form T90, and the tax-exempt portion of any allowance received as an emergency volunteer, line 10105 of the return.",
+   "page": 3,
+   "box": [
+    2087.5,
+    562.5,
+    2375.0,
+    709.5
+   ],
+   "match": "matched",
+   "record": "p3-3",
+   "iou": 0.985,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 33,
+   "field_name": "form1[0].Page3[0].PartB[0].Chart[0].Line9[0].Amount1[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 9. Column 1. You. Total of universal child care benefit repayment, line 21300 of the return, and registered disability savings plan income repayment, included on line 23200 of the return.",
+   "page": 3,
+   "box": [
+    1637.5,
+    725.0,
+    1925.0,
+    872.0
+   ],
+   "match": "matched",
+   "record": "p3-17",
+   "iou": 0.978,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 34,
+   "field_name": "form1[0].Page3[0].PartB[0].Chart[0].Line9[0].Amount2[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 9. Column 2. Your eligible spouse. Total of universal child care benefit repayment, line 21300 of the return, and registered disability savings plan income repayment, included on line 23200 of the return.",
+   "page": 3,
+   "box": [
+    2087.5,
+    725.0,
+    2375.0,
+    872.0
+   ],
+   "match": "matched",
+   "record": "p3-4",
+   "iou": 0.991,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 35,
+   "field_name": "form1[0].Page3[0].PartB[0].Chart[0].Line10[0].Amount1[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 10. Column 1. You. Add lines 7 to 9.",
+   "page": 3,
+   "box": [
+    1637.5,
+    887.5,
+    1925.0,
+    934.5
+   ],
+   "match": "matched",
+   "record": "p3-18",
+   "iou": 0.502,
+   "confidence": "review",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 36,
+   "field_name": "form1[0].Page3[0].PartB[0].Chart[0].Line10[0].Amount2[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 10. Column 2. Your eligible spouse. Add lines 7 to 9.",
+   "page": 3,
+   "box": [
+    2087.5,
+    887.5,
+    2375.0,
+    934.5
+   ],
+   "match": "matched",
+   "record": "p3-5",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 37,
+   "field_name": "form1[0].Page3[0].PartB[0].Chart[0].Line11[0].Amount1[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 11. Column 1. You. Total of universal child care benefit, line 11700 of the return, and registered disability savings plan income, line 12500 of the return.",
+   "page": 3,
+   "box": [
+    1637.5,
+    950.0,
+    1925.0,
+    1047.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p3-20",
+   "iou": 0.259
+  },
+  {
+   "control_index": 38,
+   "field_name": "form1[0].Page3[0].PartB[0].Chart[0].Line11[0].Amount2[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 11. Column 2. Your eligible spouse. Total of universal child care benefit, line 11700 of the return, and registered disability savings plan income, line 12500 of the return.",
+   "page": 3,
+   "box": [
+    2087.5,
+    950.0,
+    2375.0,
+    1047.0
+   ],
+   "match": "matched",
+   "record": "p3-7",
+   "iou": 0.658,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 39,
+   "field_name": "form1[0].Page3[0].PartB[0].Chart[0].Line12[0].Amount1[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 38110. Line 12. Column 1. You. Line 10 minus line 11. If negative, enter 0. ",
+   "page": 3,
+   "box": [
+    1637.5,
+    1062.5,
+    1925.0,
+    1109.5
+   ],
+   "match": "matched",
+   "record": "p3-9",
+   "iou": 0.676,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 40,
+   "field_name": "form1[0].Page3[0].PartB[0].Chart[0].Line12[0].Amount2[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 38110. Line 12. Column 2. Your eligible spouse. Line 10 minus line 11. If negative, enter 0. ",
+   "page": 3,
+   "box": [
+    2087.5,
+    1062.5,
+    2375.0,
+    1109.5
+   ],
+   "match": "matched",
+   "record": "p3-10",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 41,
+   "field_name": "form1[0].Page3[0].PartB[0].Line13[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 13. Add the amounts from line 12 in columns 1 and 2. If you had an eligible spouse, continue at line 14. If not, continue at line 15.",
+   "page": 3,
+   "box": [
+    2037.5,
+    1150.0,
+    2375.0,
+    1247.0
+   ],
+   "match": "matched",
+   "record": "p3-12",
+   "iou": 0.938,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 42,
+   "field_name": "form1[0].Page3[0].PartB[0].Line14[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 14. Secondary earner exemption. If your working income, line 5, is less than your eligible spouse's working income, enter whichever is less from column 1. Amount from line 5 or line 12. If your working income, line 5, is equal to or more than your eligible spouse's working income, enter whichever is less from column 2. Amount from line 5 or line 12. Maximum $16,386. ",
+   "page": 3,
+   "box": [
+    2087.5,
+    1262.5,
+    2375.0,
+    1534.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p3-13",
+   "iou": 0.258
+  },
+  {
+   "control_index": 43,
+   "field_name": "form1[0].Page3[0].PartB[0].Line15[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 15. Adjusted family net income. Line 13 minus line 14. Enter this amount on line 23 and line 35.",
+   "page": 3,
+   "box": [
+    2087.5,
+    1550.0,
+    2375.0,
+    1647.0
+   ],
+   "match": "matched",
+   "record": "p3-14",
+   "iou": 0.643,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 44,
+   "field_name": "form1[0].#pageSet[0].Page1[3].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 4,
+   "box": [
+    2050.0,
+    12.5,
+    2450.0,
+    75.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 45,
+   "field_name": "form1[0].Page4[0].Step2[0].Line16[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 16. Family working income from line 6.",
+   "page": 4,
+   "box": [
+    1587.5,
+    537.5,
+    1925.0,
+    584.5
+   ],
+   "match": "matched",
+   "record": "p4-0",
+   "iou": 0.895,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 46,
+   "field_name": "form1[0].Page4[0].Step2[0].Line17[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 17. Base amount.",
+   "page": 4,
+   "box": [
+    1637.5,
+    600.0,
+    1925.0,
+    643.7
+   ],
+   "match": "unmatched",
+   "nearest_record": "p4-1",
+   "iou": 0.251
+  },
+  {
+   "control_index": 47,
+   "field_name": "form1[0].Page4[0].Step2[0].Line18[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 18. Line 16 minus line 17. If negative, enter 0.",
+   "page": 4,
+   "box": [
+    1637.5,
+    662.5,
+    1925.0,
+    709.5
+   ],
+   "match": "matched",
+   "record": "p4-2",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 48,
+   "field_name": "form1[0].Page4[0].Step2[0].Line19[0].Percent[0]",
+   "field_type": "Text",
+   "tooltip": "Line 19. Rate.",
+   "page": 4,
+   "box": [
+    1637.5,
+    725.0,
+    1925.0,
+    775.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p4-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 49,
+   "field_name": "form1[0].Page4[0].Step2[0].Line20[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 20. Line 18 multiplied by the percentage from line 19.",
+   "page": 4,
+   "box": [
+    1637.5,
+    787.5,
+    1925.0,
+    834.5
+   ],
+   "match": "matched",
+   "record": "p4-4",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 50,
+   "field_name": "form1[0].Page4[0].Step2[0].Line21[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 21. Maximum benefit. If you had an eligible spouse or an eligible dependant, enter $2,813. If not, enter $1,633.",
+   "page": 4,
+   "box": [
+    1587.5,
+    862.5,
+    1925.0,
+    1009.5
+   ],
+   "match": "matched",
+   "record": "p4-6",
+   "iou": 0.954,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 51,
+   "field_name": "form1[0].Page4[0].Step2[0].Line22[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 22. Enter whichever is less. Amount from line 20 or line 21.",
+   "page": 4,
+   "box": [
+    2037.5,
+    1037.5,
+    2375.0,
+    1084.5
+   ],
+   "match": "matched",
+   "record": "p4-7",
+   "iou": 0.895,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 52,
+   "field_name": "form1[0].Page4[0].Step2[0].Line23[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 23. Adjusted family net income from line 15.",
+   "page": 4,
+   "box": [
+    1587.5,
+    1112.5,
+    1925.0,
+    1159.5
+   ],
+   "match": "matched",
+   "record": "p4-8",
+   "iou": 0.895,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 53,
+   "field_name": "form1[0].Page4[0].Step2[0].Line24[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 24. Base amount. If you had an eligible spouse or an eligible dependant, enter $30,639. If not, enter $26,855.",
+   "page": 4,
+   "box": [
+    1637.5,
+    1175.0,
+    1925.0,
+    1322.0
+   ],
+   "match": "matched",
+   "record": "p4-9",
+   "iou": 0.985,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 54,
+   "field_name": "form1[0].Page4[0].Step2[0].Line25[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 25. Line 23 minus line 24. If negative, enter 0.",
+   "page": 4,
+   "box": [
+    1637.5,
+    1337.5,
+    1925.0,
+    1384.5
+   ],
+   "match": "matched",
+   "record": "p4-10",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 55,
+   "field_name": "form1[0].Page4[0].Step2[0].Line26[0].Percent[0]",
+   "field_type": "Text",
+   "tooltip": "Line 26. Rate.",
+   "page": 4,
+   "box": [
+    1637.5,
+    1400.0,
+    1925.0,
+    1450.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p4-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 56,
+   "field_name": "form1[0].Page4[0].Step2[0].Line27[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Line 27. Line 25 multiplied by the percentage from line 26. Instance 1.",
+   "page": 4,
+   "box": [
+    1637.5,
+    1462.5,
+    1925.0,
+    1509.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p4-12",
+   "iou": 0.253
+  },
+  {
+   "control_index": 57,
+   "field_name": "form1[0].Page4[0].Step2[0].Line27[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 27. Instance 2.",
+   "page": 4,
+   "box": [
+    2087.5,
+    1462.5,
+    2375.0,
+    1509.5
+   ],
+   "match": "matched",
+   "record": "p4-13",
+   "iou": 0.786,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 58,
+   "field_name": "form1[0].Page4[0].Step2[0].Line28[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 28. Line 22 minus line 27. If negative, enter 0. If you are not completing Step 3, enter this amount on line 45300 of your return.",
+   "page": 4,
+   "box": [
+    2087.5,
+    1528.0,
+    2375.0,
+    1622.0
+   ],
+   "match": "matched",
+   "record": "p4-15",
+   "iou": 0.818,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 59,
+   "field_name": "form1[0].Page4[0].Step3[0].Line29[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 29. Amount from line 5 in column 1. ",
+   "page": 4,
+   "box": [
+    1587.5,
+    1950.0,
+    1925.0,
+    1997.0
+   ],
+   "match": "matched",
+   "record": "p4-16",
+   "iou": 0.889,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 60,
+   "field_name": "form1[0].Page4[0].Step3[0].Line30[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 30. Base amount.",
+   "page": 4,
+   "box": [
+    1637.5,
+    2012.5,
+    1925.0,
+    2056.2
+   ],
+   "match": "unmatched",
+   "nearest_record": "p4-17",
+   "iou": 0.249
+  },
+  {
+   "control_index": 61,
+   "field_name": "form1[0].Page4[0].Step3[0].Line31[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 31. Line 29 minus line 30. If negative, enter 0.",
+   "page": 4,
+   "box": [
+    1637.5,
+    2075.0,
+    1925.0,
+    2122.0
+   ],
+   "match": "matched",
+   "record": "p4-18",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 62,
+   "field_name": "form1[0].Page4[0].Step3[0].Line32[0].Percent[0]",
+   "field_type": "Text",
+   "tooltip": "Line 32. Rate.",
+   "page": 4,
+   "box": [
+    1637.5,
+    2137.5,
+    1925.0,
+    2187.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p4-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 63,
+   "field_name": "form1[0].Page4[0].Step3[0].Line33[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 33. Line 31 multiplied by the percentage from line 32.",
+   "page": 4,
+   "box": [
+    1637.5,
+    2200.0,
+    1925.0,
+    2247.0
+   ],
+   "match": "matched",
+   "record": "p4-20",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 64,
+   "field_name": "form1[0].Page4[0].Step3[0].Line34[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 34. Enter whichever is less. Amount from line 33 or $843.",
+   "page": 4,
+   "box": [
+    2037.5,
+    2275.0,
+    2375.0,
+    2322.0
+   ],
+   "match": "matched",
+   "record": "p4-22",
+   "iou": 0.889,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 65,
+   "field_name": "form1[0].Page4[0].Step3[0].Line35[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 35. Adjusted family net income from line 15. ",
+   "page": 4,
+   "box": [
+    1587.5,
+    2350.0,
+    1925.0,
+    2397.0
+   ],
+   "match": "matched",
+   "record": "p4-23",
+   "iou": 0.889,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 66,
+   "field_name": "form1[0].Page4[0].Step3[0].Line36[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 36. Base amount. If you had an eligible spouse or an eligible dependant, enter $49,389. If not, enter $37,740.",
+   "page": 4,
+   "box": [
+    1637.5,
+    2412.5,
+    1925.0,
+    2547.0
+   ],
+   "match": "matched",
+   "record": "p4-33",
+   "iou": 0.966,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 67,
+   "field_name": "form1[0].Page4[0].Step3[0].Line37[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 37. Line 35 minus line 36. If negative, enter 0.",
+   "page": 4,
+   "box": [
+    1637.5,
+    2562.5,
+    1925.0,
+    2609.5
+   ],
+   "match": "matched",
+   "record": "p4-34",
+   "iou": 0.502,
+   "confidence": "review",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 68,
+   "field_name": "form1[0].Page4[0].Step3[0].Line38[0].Percent[0]",
+   "field_type": "Text",
+   "tooltip": "Line 38. Rate. If you had an eligible spouse who is also eligible for the disability tax credit, enter 7.5 %. If not, enter 15 %.",
+   "page": 4,
+   "box": [
+    1637.5,
+    2625.0,
+    1925.0,
+    2722.0
+   ],
+   "match": "matched",
+   "record": "p4-36",
+   "iou": 0.736,
+   "confidence": "review",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 69,
+   "field_name": "form1[0].Page4[0].Step3[0].Line39[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Line 39. Line 37 multiplied by the percentage from line 38. Instance 1.",
+   "page": 4,
+   "box": [
+    1637.5,
+    2737.5,
+    1925.0,
+    2784.5
+   ],
+   "match": "matched",
+   "record": "p4-37",
+   "iou": 0.502,
+   "confidence": "review",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 70,
+   "field_name": "form1[0].Page4[0].Step3[0].Line39[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 39. Instance 2.",
+   "page": 4,
+   "box": [
+    2087.5,
+    2737.5,
+    2375.0,
+    2784.5
+   ],
+   "match": "matched",
+   "record": "p4-26",
+   "iou": 0.786,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 71,
+   "field_name": "form1[0].Page4[0].Step3[0].Line40[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 40. Line 34 minus line 39. If negative, enter 0.",
+   "page": 4,
+   "box": [
+    2087.5,
+    2800.0,
+    2375.0,
+    2847.0
+   ],
+   "match": "matched",
+   "record": "p4-27",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 72,
+   "field_name": "form1[0].Page4[0].Step3[0].Line41[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 41. If you completed Step 2, enter the amount from line 28. If not, enter 0.",
+   "page": 4,
+   "box": [
+    2087.5,
+    2862.5,
+    2375.0,
+    2909.5
+   ],
+   "match": "matched",
+   "record": "p4-29",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 73,
+   "field_name": "form1[0].Page4[0].Step3[0].Line42[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 42. Line 40 plus line 41. Enter this amount on line 45300 of your return.",
+   "page": 4,
+   "box": [
+    2087.5,
+    2928.0,
+    2375.0,
+    3022.0
+   ],
+   "match": "matched",
+   "record": "p4-31",
+   "iou": 0.818,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 74,
+   "field_name": "form1[0].#pageSet[0].Page1[4].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 5,
+   "box": [
+    2050.0,
+    12.5,
+    2450.0,
+    75.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 75,
+   "field_name": "form1[0].Page5[0].Step4[0].Line43[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 43. Enter whichever is more. Amount from line 28 or line 42. If you are not claiming the basic Canada workers benefit or the Canada workers benefit disability supplement, enter 0.",
+   "page": 5,
+   "box": [
+    2037.5,
+    400.0,
+    2375.0,
+    447.0
+   ],
+   "match": "matched",
+   "record": "p5-0",
+   "iou": 0.889,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 76,
+   "field_name": "form1[0].Page5[0].Step4[0].Line44[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 38120. Line 44. Total basic advanced Canada workers benefit paid to you. Box 10 of your RC210 slip.",
+   "page": 5,
+   "box": [
+    1587.5,
+    837.5,
+    1925.0,
+    884.5
+   ],
+   "match": "matched",
+   "record": "p5-1",
+   "iou": 0.958,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 77,
+   "field_name": "form1[0].Page5[0].Step4[0].Line45[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 38121. Line 45. Total basic advanced Canada workers benefit paid to your spouse or common-law partner. Box 10 of their RC210 slip.",
+   "page": 5,
+   "box": [
+    1637.5,
+    900.0,
+    1925.0,
+    997.0
+   ],
+   "match": "matched",
+   "record": "p5-2",
+   "iou": 0.658,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 78,
+   "field_name": "form1[0].Page5[0].Step4[0].Line46[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 46. Line 44 plus line 45.",
+   "page": 5,
+   "box": [
+    1637.5,
+    1012.5,
+    1925.0,
+    1059.5
+   ],
+   "match": "matched",
+   "record": "p5-4",
+   "iou": 0.672,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 79,
+   "field_name": "form1[0].Page5[0].Step4[0].Line47[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 38122. Line 47. Total advanced Canada workers benefit disability supplement paid to you. Box 11 of your RC210 slip.",
+   "page": 5,
+   "box": [
+    1637.5,
+    1075.0,
+    1925.0,
+    1172.0
+   ],
+   "match": "matched",
+   "record": "p5-6",
+   "iou": 0.658,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 80,
+   "field_name": "form1[0].Page5[0].Step4[0].Line48[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 48. Line 46 plus line 47.",
+   "page": 5,
+   "box": [
+    1637.5,
+    1187.5,
+    1925.0,
+    1234.5
+   ],
+   "match": "matched",
+   "record": "p5-8",
+   "iou": 0.672,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 81,
+   "field_name": "form1[0].Page5[0].Step4[0].Line49[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 49. Advanced Canada workers benefit. Enter whichever is less. Amount from line 43 or line 48. Enter this amount on line 41500 of your return.",
+   "page": 5,
+   "box": [
+    2037.5,
+    1275.0,
+    2375.0,
+    1372.0
+   ],
+   "match": "matched",
+   "record": "p5-10",
+   "iou": 0.963,
+   "confidence": "sure",
+   "kind_agrees": true
+  }
+ ],
+ "records_with_no_control": [
+  {
+   "record": "p2-4",
+   "page": 2,
+   "box": [
+    2365,
+    341,
+    2414,
+    381
+   ],
+   "kind": "tick",
+   "confidence": "likely"
+  },
+  {
+   "record": "p2-7",
+   "page": 2,
+   "box": [
+    2365,
+    453,
+    2414,
+    493
+   ],
+   "kind": "tick",
+   "confidence": "likely"
+  },
+  {
+   "record": "p2-10",
+   "page": 2,
+   "box": [
+    2365,
+    566,
+    2414,
+    606
+   ],
+   "kind": "tick",
+   "confidence": "likely"
+  },
+  {
+   "record": "p2-15",
+   "page": 2,
+   "box": [
+    1928,
+    1362,
+    2032,
+    1404
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-21",
+   "page": 2,
+   "box": [
+    1587.0,
+    1300.0,
+    1849.5,
+    1413.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-24",
+   "page": 2,
+   "box": [
+    2037.0,
+    1188.0,
+    2299.5,
+    1300.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-26",
+   "page": 2,
+   "box": [
+    2037.0,
+    1300.0,
+    2299.5,
+    1413.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-28",
+   "page": 2,
+   "box": [
+    2037.0,
+    1425.0,
+    2088.0,
+    1625.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-30",
+   "page": 2,
+   "box": [
+    2037.0,
+    1625.0,
+    2299.5,
+    1688.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-31",
+   "page": 2,
+   "box": [
+    2299.5,
+    1638.0,
+    2374.0,
+    1688.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p3-6",
+   "page": 3,
+   "box": [
+    2301,
+    888,
+    2375,
+    936
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p3-8",
+   "page": 3,
+   "box": [
+    2301,
+    950,
+    2375,
+    1048
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p3-11",
+   "page": 3,
+   "box": [
+    2301,
+    1062,
+    2375,
+    1111
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p3-13",
+   "page": 3,
+   "box": [
+    2036,
+    1460.6,
+    2376,
+    1535
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p3-15",
+   "page": 3,
+   "box": [
+    2301,
+    1550,
+    2375,
+    1649
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p3-16",
+   "page": 3,
+   "box": [
+    1587.8,
+    725.0,
+    1638.0,
+    875.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p3-19",
+   "page": 3,
+   "box": [
+    1850.0,
+    888.0,
+    1925.5,
+    937.5
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p3-20",
+   "page": 3,
+   "box": [
+    1850.0,
+    950.0,
+    1925.0,
+    1050.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p4-1",
+   "page": 4,
+   "box": [
+    1851,
+    600,
+    1925,
+    648
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p4-3",
+   "page": 4,
+   "box": [
+    1851,
+    663,
+    1925,
+    711
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p4-5",
+   "page": 4,
+   "box": [
+    1851,
+    788,
+    1925,
+    836
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p4-11",
+   "page": 4,
+   "box": [
+    1851,
+    1338,
+    1925,
+    1386
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p4-12",
+   "page": 4,
+   "box": [
+    1851,
+    1463,
+    1925,
+    1511
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p4-14",
+   "page": 4,
+   "box": [
+    1851,
+    1526,
+    1925,
+    1624
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p4-17",
+   "page": 4,
+   "box": [
+    1851,
+    2013,
+    1925,
+    2060
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p4-19",
+   "page": 4,
+   "box": [
+    1851,
+    2075,
+    1925,
+    2124
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p4-21",
+   "page": 4,
+   "box": [
+    1851,
+    2200,
+    1925,
+    2249
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p4-24",
+   "page": 4,
+   "box": [
+    1597,
+    2565,
+    1626,
+    2605
+   ],
+   "kind": "tick",
+   "confidence": "likely"
+  },
+  {
+   "record": "p4-25",
+   "page": 4,
+   "box": [
+    1597,
+    2629,
+    1626,
+    2716
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p4-28",
+   "page": 4,
+   "box": [
+    2301,
+    2800,
+    2375,
+    2849
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p4-30",
+   "page": 4,
+   "box": [
+    2301,
+    2863,
+    2375,
+    2910
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p4-32",
+   "page": 4,
+   "box": [
+    1588.0,
+    2413.0,
+    1640.0,
+    2550.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p4-35",
+   "page": 4,
+   "box": [
+    1850.0,
+    2563.0,
+    1925.5,
+    2612.5
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p4-38",
+   "page": 4,
+   "box": [
+    1850.0,
+    2738.0,
+    1925.5,
+    2787.5
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p5-3",
+   "page": 5,
+   "box": [
+    1851,
+    900,
+    1925,
+    998
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p5-5",
+   "page": 5,
+   "box": [
+    1851,
+    1013,
+    1925,
+    1061
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p5-7",
+   "page": 5,
+   "box": [
+    1851,
+    1075,
+    1925,
+    1173
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p5-9",
+   "page": 5,
+   "box": [
+    1851,
+    1188,
+    1925,
+    1236
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p5-11",
+   "page": 5,
+   "box": [
+    2035,
+    1198.6,
+    2377,
+    1273
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  }
+ ]
+}

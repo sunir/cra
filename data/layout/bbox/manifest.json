@@ -690,6 +690,68 @@
         "t2sch1-fill-25e.starter-provisional.json": "4baa9fa18c120994fefd41188781bf1091e1e2a6b1673e5acaafe45c5e60f98a"
       },
       "note": "Replaced by current single-build package in t2sch1-fill-25e/."
+    },
+    {
+      "form": "5000-s6-fill-25e",
+      "status": "current",
+      "source_pdf": "data/sources/t1-ontario/5000-s6-fill-25e.pdf",
+      "source_sha256": "a31ecaf0c664485b616c6726ba14b0194891ae81e6297abfd28adcee3da78574",
+      "record_dir": "5000-s6-fill-25e",
+      "record_files": [
+        "PROVENANCE.json",
+        "match.json",
+        "p1.fields.json",
+        "p2.fields.json",
+        "p3.fields.json",
+        "p4.fields.json",
+        "p5.fields.json",
+        "p1.tree.json",
+        "p2.tree.json",
+        "p3.tree.json",
+        "p4.tree.json",
+        "p5.tree.json"
+      ],
+      "record_sha256": {
+        "PROVENANCE.json": "fb5216879f9c50aacace916766f92d66e66278b05e356dd25fe4ef2d2d6e5eab",
+        "match.json": "e4a9133b67673458d70223a107e4740a502ed9708ee2e730491ba75f7fee5166",
+        "p1.fields.json": "0300214776ff0a4da87185bd84d885ea48512c70694d32178810db330baa0ec3",
+        "p2.fields.json": "f7934324704317f536bea4651456074b7e0af9cf1c36f53474176f74d8a8c1ed",
+        "p3.fields.json": "2e740a691a4bfe1cf66dff71e3a6d798be64d1db0511f73a74a683c691a50514",
+        "p4.fields.json": "e632958592f0c5d4449593869146fe0bada2b60de26156fb1e018655cbebde6e",
+        "p5.fields.json": "f9f9065cae8df82bead841dc8a1a6abc1a11d1e39dbf0ca823c462a82f7efb9a",
+        "p1.tree.json": "15a5c0e2257ac45e2eba28f82826c40228c1c5c1c2e3166789c4871f08b48051",
+        "p2.tree.json": "36006b8a3db12a8e9d951c51f7cf93cf215c644634e7a1e4c0ff9ee1f7049bcc",
+        "p3.tree.json": "e84d54eb5dd227e023094e3c9fadc632039343cd7d7ebba066812229bccb2fd6",
+        "p4.tree.json": "fbf51ccc9bff2a42a16d66729d45c0a907e2c161f2ff00faee3c6510abe23e6e",
+        "p5.tree.json": "10ed48e95c437e046239c3457b749bdaba770babc743a635e4f22b84db7f0ea4"
+      },
+      "page_count": 5,
+      "field_count": 104,
+      "confidence_counts": {
+        "sure": 63,
+        "likely": 27,
+        "review": 14
+      },
+      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "ocr_version": "1.0.0+060c0d4",
+      "ocr_mixed": false,
+      "bbox_split": "dev",
+      "bbox_split_meaning": "bbox used this form to tune; not a blind result",
+      "native_match_counts": {
+        "controls": 82,
+        "buttons": 8,
+        "matched": 65,
+        "unmatched": 9,
+        "matched_kind_agrees": 65,
+        "records": 104,
+        "records_with_no_control": 39,
+        "records_by_confidence": {
+          "sure": 63,
+          "likely": 27,
+          "review": 14
+        },
+        "sure_records_with_a_control": 56
+      }
     }
   ]
 }

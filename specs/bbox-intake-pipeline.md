@@ -48,23 +48,26 @@ them; bbox cannot see invisible controls.
 ## Current evidence
 
 The current handoffs are English T2 2026, T2 Schedule 1 2025, T1 General
-5000-R 2025, and print-only T2203 2025. All four use bbox revision `29e3d54` and the same OCR build
-(`060c0d4`) on every page. Field regions, full page trees,
-PDF widget matches, and provenance are tracked under `data/layout/bbox/`.
+5000-R 2025, print-only T2203 2025, and checkbox-heavy T1 Schedule 6 2025.
+All five use bbox revision `29e3d54` and OCR build `060c0d4` on every page.
+Field regions, full page trees, PDF widget matches, and provenance are tracked
+under `data/layout/bbox/`.
 
 | Form edition | bbox split | Regions (sure / total) | Fillable native controls | Matched controls | Sure-tier linked regions | Matches with correct kind |
 |---|---|---:|---:|---:|---:|---:|
 | T2 2026 | dev/tuned | 397 / 442 | 346 | 334 (96.5%) | 334 / 397 (84.1%) | 330 / 334 |
 | T2 Schedule 1 2025 | dev/tuned | 148 / 160 | 145 | 143 (98.6%) | 143 / 148 (96.6%) | 143 / 143 |
-| T1 General 5000-R 2025, original blind handoff | unseen at scoring time | 205 / 406 | 278 | 186 (66.9%) | 137 / 205 (66.8%) | 186 / 186 |
+| T1 General 5000-R 2025, original blind handoff | held-out check at first score; now retired | 205 / 406 | 278 | 186 (66.9%) | 137 / 205 (66.8%) | 186 / 186 |
+| T1 Schedule 6 5000-S6 2025 | dev/tuned | 63 / 104 | 74 text + 8 checkbox | 65 (all 12 checkboxes; 53/62 text) | 56 / 63 (88.9%) | 65 / 65 |
 
-T2 and Schedule 1 are tuning data; they do not count as blind validation. The
-initial T1 handoff was in none of bbox's development or held-out splits when it
-was first scored: 186 of 278 fillable controls matched and 137 of 205 `sure`
-regions matched. bbox then examined a blank T1 and tuned the detector. The current package has 392 regions (186 sure, 145 likely, 61 review) and
+T2, Schedule 1, and T1 Schedule 6 are development data; they do not count as
+blind validation. Correction: T1 General was in bbox's held-out check split at
+its first score: 186 of 278 fillable controls matched and 137 of 205 `sure`
+regions matched. bbox retired it from held-out use after that score. bbox then examined a blank T1 and tuned the detector. The current package has 392 regions (186 sure, 145 likely, 61 review) and
 matches 258 of 278 controls; 141 of 186 sure regions link. All previously
-prioritized T1 fields now match. The remaining misses are mostly printed tax
-chart constants and the province dropdown/date comb details. Treat the current score as a tuned
+prioritized T1 fields now match. The Schedule 6 sample matched every checkbox
+and 53 of 62 text controls. The remaining misses are mostly printed tax
+chart constants and the province dropdown; day-cell geometry still needs OCR review. Treat the current score as a tuned
 diagnostic, not a blind result or general performance estimate. Package history
 and the independent original blind score are recorded in the evidence JSON.
 
@@ -86,7 +89,7 @@ handoff counts are in
 
 The import stage works without an LLM, but full-form readiness still needs
 bilingual descriptions, semantic identity mapping, reviewer approval, and
-field-level read/fill tests. Current bbox handoffs cover T2, T2 Schedule 1 and
-T1 General in English; there are no French counterparts yet. The complete `pdf -> OCR/upright -> bbox
+field-level read/fill tests. Current bbox handoffs cover T2, T2 Schedule 1, T1 General, T1 Schedule 6, and
+T2203 in English; there are no French counterparts yet. The complete `pdf -> OCR/upright -> bbox
 -> SQLite` workflow also depends on the external rendering and layout tools;
 the CRA command consumes their handoff and does not launch those tools itself.

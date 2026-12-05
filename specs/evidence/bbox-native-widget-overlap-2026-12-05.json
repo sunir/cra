@@ -4,7 +4,7 @@
   "experiment": {
     "project": "P6",
     "hypothesis": "bbox field records and page trees can be imported and matched to CRA-native PDF controls with code-only geometry, without an LLM",
-    "result": "The CRA importer loaded the four current single-build OCR handoffs (OCR 060c0d4). T2 and Schedule 1 development handoffs matched 334/346 and 143/145 fillable controls. Current T1 package (bbox 29e3d54, tuned after blank-form review) matches 258/278 controls, including all previously prioritized T1 fields; 141/186 sure regions are linked. The original pre-tuning blind score of 186/278 remains separately recorded. Print-only T2203 imported 2,948 regions across 106 pages with no rejected geometry."
+    "result": "The CRA importer loaded four final full-form OCR handoffs plus a checkbox-heavy T1 Schedule 6 sample. T2 and Schedule 1 development handoffs matched 334/346 and 143/145 fillable controls. Current T1 General package (bbox 29e3d54, tuned after blank-form review) matches 258/278 controls; its original 186/278 result was a genuine first blind read while on bbox held-out check, and all later T1 General results are tuned. T1 Schedule 6 development sample matched 65/82 controls (all 12 checkboxes and 53/62 text controls); T2203 imported 2,948 regions across 106 pages."
   },
   "method": {
     "geometry": "same-page maximum one-to-one bipartite matching",
@@ -329,6 +329,57 @@
         },
         "sure_records_with_a_control": 0
       }
+    },
+    {
+      "form": "5000-s6-fill-25e",
+      "source_pdf": "data/sources/t1-ontario/5000-s6-fill-25e.pdf",
+      "source_sha256": "a31ecaf0c664485b616c6726ba14b0194891ae81e6297abfd28adcee3da78574",
+      "bbox_split": "dev",
+      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "ocr_version": "1.0.0+060c0d4",
+      "ocr_mixed": false,
+      "page_count": 5,
+      "imported_candidate_count": 104,
+      "imported_page_tree_count": 5,
+      "confidence_counts": {
+        "sure": 63,
+        "likely": 27,
+        "review": 14
+      },
+      "rejected_candidate_count": 0,
+      "bbox_handoff_match_counts": {
+        "controls": 82,
+        "buttons": 8,
+        "matched": 65,
+        "unmatched": 9,
+        "matched_kind_agrees": 65,
+        "records": 104,
+        "records_with_no_control": 39,
+        "records_by_confidence": {
+          "sure": 63,
+          "likely": 27,
+          "review": 14
+        },
+        "sure_records_with_a_control": 56
+      },
+      "native_match_counts": {
+        "controls": 82,
+        "buttons": 8,
+        "matched": 65,
+        "unmatched": 9,
+        "matched_kind_agrees": 65,
+        "records": 104,
+        "records_with_no_control": 39,
+        "records_by_confidence": {
+          "sure": 63,
+          "likely": 27,
+          "review": 14
+        },
+        "sure_records_with_a_control": 56
+      },
+      "review_status": "review_required",
+      "writable": false,
+      "notes": "All 12 CheckBoxes matched with correct kind; 53/62 text controls matched; 56/63 sure regions linked."
     }
   ],
   "limitations": [
@@ -342,7 +393,7 @@
   "t1_package_history": [
     {
       "bbox_revision": "7561055",
-      "status": "original blind snapshot",
+      "status": "first blind read on bbox held-out check; bbox retired it from held-out after scoring",
       "matched_controls": 186,
       "fillable_controls": 278,
       "sure_regions_linked": 137,
