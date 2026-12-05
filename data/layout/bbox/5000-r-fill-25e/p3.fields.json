@@ -5,27 +5,6 @@
    "id": "p3-0",
    "page": 3,
    "box": [
-    1924,
-    433,
-    2040,
-    474
-   ],
-   "kind": "text",
-   "label": "Canada, you report your",
-   "line_number": null,
-   "line_number_from": null,
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "review",
-   "section": "Step 2 Total income I",
-   "table": null,
-   "tick_label": null
-  },
-  {
-   "id": "p3-1",
-   "page": 3,
-   "box": [
     2036.5,
     475.0,
     2375.0,
@@ -49,7 +28,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-2",
+   "id": "p3-1",
    "page": 3,
    "box": [
     1586.5,
@@ -75,7 +54,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-3",
+   "id": "p3-2",
    "page": 3,
    "box": [
     1925.0,
@@ -101,7 +80,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-4",
+   "id": "p3-3",
    "page": 3,
    "box": [
     1586.5,
@@ -127,7 +106,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-5",
+   "id": "p3-4",
    "page": 3,
    "box": [
     1586.5,
@@ -153,7 +132,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-6",
+   "id": "p3-5",
    "page": 3,
    "box": [
     2036.5,
@@ -179,7 +158,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-7",
+   "id": "p3-6",
    "page": 3,
    "box": [
     2036.5,
@@ -205,7 +184,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-8",
+   "id": "p3-7",
    "page": 3,
    "box": [
     2036.5,
@@ -231,7 +210,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-9",
+   "id": "p3-8",
    "page": 3,
    "box": [
     1586.5,
@@ -257,7 +236,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-10",
+   "id": "p3-9",
    "page": 3,
    "box": [
     1925.0,
@@ -283,7 +262,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-11",
+   "id": "p3-10",
    "page": 3,
    "box": [
     2036.5,
@@ -309,7 +288,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-12",
+   "id": "p3-11",
    "page": 3,
    "box": [
     2036.5,
@@ -335,7 +314,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-13",
+   "id": "p3-12",
    "page": 3,
    "box": [
     2036.5,
@@ -361,7 +340,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-14",
+   "id": "p3-13",
    "page": 3,
    "box": [
     1586.5,
@@ -387,7 +366,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-15",
+   "id": "p3-14",
    "page": 3,
    "box": [
     1925.0,
@@ -413,7 +392,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-16",
+   "id": "p3-15",
    "page": 3,
    "box": [
     2036.5,
@@ -439,7 +418,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-17",
+   "id": "p3-16",
    "page": 3,
    "box": [
     99.0,
@@ -465,7 +444,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-18",
+   "id": "p3-17",
    "page": 3,
    "box": [
     1587.2,
@@ -491,7 +470,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-19",
+   "id": "p3-18",
    "page": 3,
    "box": [
     1925.0,
@@ -517,7 +496,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-20",
+   "id": "p3-19",
    "page": 3,
    "box": [
     99.0,
@@ -543,7 +522,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-21",
+   "id": "p3-20",
    "page": 3,
    "box": [
     1924,
@@ -564,7 +543,49 @@
    "tick_label": null
   },
   {
+   "id": "p3-21",
+   "page": 3,
+   "box": [
+    1024,
+    1751,
+    1140,
+    1806
+   ],
+   "kind": "text",
+   "label": "Support payments received",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Step 2 Total income I",
+   "table": null,
+   "tick_label": null
+  },
+  {
    "id": "p3-22",
+   "page": 3,
+   "box": [
+    1924,
+    1751,
+    2038,
+    1806
+   ],
+   "kind": "text",
+   "label": "Support payments received",
+   "line_number": "12010",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Step 2 Total income I",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p3-23",
    "page": 3,
    "box": [
     1474,
@@ -581,194 +602,11 @@
    "comb": [],
    "confidence": "sure",
    "section": "Step 2 Total income I",
-   "table": {
-    "row": 0,
-    "column": 1,
-    "row_label": "Self-employment income (see Guide T4002):",
-    "column_header": "22 23 24 25 26"
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p3-23",
-   "page": 3,
-   "box": [
-    2401,
-    2199,
-    2445,
-    2259
-   ],
-   "kind": "tick",
-   "label": "Self-employment income (see Guide T4002):",
-   "line_number": "12800",
-   "line_number_from": "list heading",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "likely",
-   "section": "Step 2 Total income I",
-   "table": {
-    "row": 0,
-    "column": 2,
-    "row_label": "Self-employment income (see Guide T4002):",
-    "column_header": null
-   },
+   "table": null,
    "tick_label": null
   },
   {
    "id": "p3-24",
-   "page": 3,
-   "box": [
-    1474,
-    2593,
-    1590,
-    2653
-   ],
-   "kind": "text",
-   "label": "Line 21 plus line 27",
-   "line_number": "14299",
-   "line_number_from": "list heading",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": "Step 2 Total income I",
-   "table": {
-    "row": 2,
-    "column": 1,
-    "row_label": "Line 21 plus line 27",
-    "column_header": "22 23 24 25 26"
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p3-25",
-   "page": 3,
-   "box": [
-    1587,
-    2656,
-    1923,
-    2704
-   ],
-   "kind": "text",
-   "label": "Workers' compensation benefits (box 10 of the T5007 slip) 14400",
-   "line_number": "14400",
-   "line_number_from": "same line, left",
-   "letter": null,
-   "decimal_divider": 1850,
-   "comb": [],
-   "confidence": "sure",
-   "section": "Step 2 Total income I",
-   "table": null,
-   "tick_label": null
-  },
-  {
-   "id": "p3-26",
-   "page": 3,
-   "box": [
-    1587,
-    2704,
-    1923,
-    2760
-   ],
-   "kind": "text",
-   "label": "Social assistance payments 14500",
-   "line_number": "14500",
-   "line_number_from": "same line, left",
-   "letter": null,
-   "decimal_divider": 1850,
-   "comb": [],
-   "confidence": "sure",
-   "section": "Step 2 Total income I",
-   "table": null,
-   "tick_label": null
-  },
-  {
-   "id": "p3-27",
-   "page": 3,
-   "box": [
-    1587,
-    2818,
-    1923,
-    2873
-   ],
-   "kind": "text",
-   "label": "Add lines 29 to 31 (see line 25000 in Step 4). 14700",
-   "line_number": "14700",
-   "line_number_from": "same line, left",
-   "letter": null,
-   "decimal_divider": 1850,
-   "comb": [],
-   "confidence": "sure",
-   "section": "Step 2 Total income I",
-   "table": null,
-   "tick_label": null
-  },
-  {
-   "id": "p3-28",
-   "page": 3,
-   "box": [
-    1924,
-    2826,
-    2376,
-    2878
-   ],
-   "kind": "text",
-   "label": "Add lines 29 to 31 (see line 25000 in Step 4). 14700",
-   "line_number": "14700",
-   "line_number_from": "same line, left",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": "Step 2 Total income I",
-   "table": null,
-   "tick_label": null
-  },
-  {
-   "id": "p3-29",
-   "page": 3,
-   "box": [
-    2300,
-    2825,
-    2373,
-    2872
-   ],
-   "kind": "text",
-   "label": "Add lines 29 to 31 (see line 25000 in Step 4). 14700",
-   "line_number": "14700",
-   "line_number_from": "same line, left",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "likely",
-   "section": "Step 2 Total income I",
-   "table": null,
-   "tick_label": null
-  },
-  {
-   "id": "p3-30",
-   "page": 3,
-   "box": [
-    2037,
-    2874,
-    2373,
-    2929
-   ],
-   "kind": "text",
-   "label": "Line 28 plus line 32 Total income 15000",
-   "line_number": "15000",
-   "line_number_from": "same line, left",
-   "letter": null,
-   "decimal_divider": 2300,
-   "comb": [],
-   "confidence": "sure",
-   "section": "Step 2 Total income I",
-   "table": null,
-   "tick_label": null
-  },
-  {
-   "id": "p3-31",
    "page": 3,
    "box": [
     2036.5,
@@ -794,7 +632,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-32",
+   "id": "p3-25",
    "page": 3,
    "box": [
     1586.5,
@@ -820,7 +658,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-33",
+   "id": "p3-26",
    "page": 3,
    "box": [
     1925.0,
@@ -846,7 +684,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-34",
+   "id": "p3-27",
    "page": 3,
    "box": [
     2036.0,
@@ -872,7 +710,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-35",
+   "id": "p3-28",
    "page": 3,
    "box": [
     2036.0,
@@ -898,7 +736,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-36",
+   "id": "p3-29",
    "page": 3,
    "box": [
     2036.0,
@@ -924,7 +762,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-37",
+   "id": "p3-30",
    "page": 3,
    "box": [
     1136.0,
@@ -950,7 +788,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-38",
+   "id": "p3-31",
    "page": 3,
    "box": [
     2036.0,
@@ -976,7 +814,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-39",
+   "id": "p3-32",
    "page": 3,
    "box": [
     2036.0,
@@ -1002,198 +840,42 @@
    "tick_label": null
   },
   {
-   "id": "p3-40",
+   "id": "p3-33",
    "page": 3,
    "box": [
     99.0,
-    1750.0,
-    1136.2,
-    1807.0
+    1807.0,
+    550.0,
+    1857.5
    ],
    "kind": "text",
    "label": "",
    "line_number": null,
    "line_number_from": null,
    "letter": null,
-   "decimal_divider": 1025.0,
+   "decimal_divider": null,
    "comb": [],
-   "confidence": "sure",
+   "confidence": "review",
    "section": "Step 2 Total income I",
    "table": {
-    "row": 7,
+    "row": 0,
     "column": 0,
     "row_label": null,
-    "column_header": "Amount of dividends (eligible and other than eligible)"
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p3-41",
-   "page": 3,
-   "box": [
-    1136.2,
-    1750.0,
-    1475.0,
-    1807.0
-   ],
-   "kind": "text",
-   "label": "Support payments received",
-   "line_number": "131",
-   "line_number_from": "column header",
-   "letter": null,
-   "decimal_divider": 1400.0,
-   "comb": [],
-   "confidence": "sure",
-   "section": "Step 2 Total income I",
-   "table": {
-    "row": 7,
-    "column": 2,
-    "row_label": null,
     "column_header": null
    },
    "tick_label": null
   },
   {
-   "id": "p3-42",
+   "id": "p3-34",
    "page": 3,
    "box": [
-    1475.0,
-    1750.0,
-    1586.5,
-    1807.0
-   ],
-   "kind": "text",
-   "label": "Support payments received",
-   "line_number": "12010",
-   "line_number_from": "column header",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "review",
-   "section": "Step 2 Total income I",
-   "table": {
-    "row": 7,
-    "column": 4,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p3-43",
-   "page": 3,
-   "box": [
-    1586.5,
-    1750.0,
-    1924.9,
-    1807.0
-   ],
-   "kind": "text",
-   "label": "Support payments received",
-   "line_number": "12010",
-   "line_number_from": "list heading",
-   "letter": null,
-   "decimal_divider": 1850.0,
-   "comb": [],
-   "confidence": "sure",
-   "section": "Step 2 Total income I",
-   "table": {
-    "row": 7,
-    "column": 5,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p3-44",
-   "page": 3,
-   "box": [
-    1924.9,
-    1750.0,
-    2036.3,
-    1807.0
-   ],
-   "kind": "text",
-   "label": "Support payments received",
-   "line_number": "12700",
-   "line_number_from": "column header",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "review",
-   "section": "Step 2 Total income I",
-   "table": {
-    "row": 7,
-    "column": 7,
-    "row_label": null,
-    "column_header": "12000"
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p3-45",
-   "page": 3,
-   "box": [
-    2036.3,
-    1750.0,
-    2300.0,
-    1807.0
-   ],
-   "kind": "text",
-   "label": "Support payments received",
-   "line_number": "12700",
-   "line_number_from": "list heading",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "review",
-   "section": "Step 2 Total income I",
-   "table": {
-    "row": 7,
-    "column": 8,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p3-46",
-   "page": 3,
-   "box": [
-    2300.0,
-    1750.0,
-    2375.0,
-    1857.5
-   ],
-   "kind": "text",
-   "label": "Support (go to canada.ca/taxes-support-payments) payments received Total 12799 Taxable amount 12800",
-   "line_number": "12799",
-   "line_number_from": "same line, left",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "review",
-   "section": "Step 2 Total income I",
-   "table": {
-    "row": 7,
-    "column": 9,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p3-47",
-   "page": 3,
-   "box": [
-    99.0,
+    550.0,
     1807.0,
     1025.0,
     1857.5
    ],
    "kind": "text",
-   "label": "",
+   "label": "(go to",
    "line_number": null,
    "line_number_from": null,
    "letter": null,
@@ -1202,15 +884,15 @@
    "confidence": "review",
    "section": "Step 2 Total income I",
    "table": {
-    "row": 8,
-    "column": 0,
+    "row": 0,
+    "column": 1,
     "row_label": null,
-    "column_header": "Amount of dividends (eligible and other than eligible)"
+    "column_header": null
    },
    "tick_label": null
   },
   {
-   "id": "p3-48",
+   "id": "p3-35",
    "page": 3,
    "box": [
     1136.5,
@@ -1228,20 +910,20 @@
    "confidence": "sure",
    "section": "Step 2 Total income I",
    "table": {
-    "row": 8,
-    "column": 2,
+    "row": 0,
+    "column": 3,
     "row_label": null,
     "column_header": null
    },
    "tick_label": null
   },
   {
-   "id": "p3-49",
+   "id": "p3-36",
    "page": 3,
    "box": [
     1475.0,
     1807.0,
-    1586.5,
+    1925.0,
     1857.5
    ],
    "kind": "text",
@@ -1249,38 +931,12 @@
    "line_number": "12799",
    "line_number_from": "same line, left",
    "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "review",
-   "section": "Step 2 Total income I",
-   "table": {
-    "row": 8,
-    "column": 4,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p3-50",
-   "page": 3,
-   "box": [
-    1586.5,
-    1807.0,
-    1924.9,
-    1857.5
-   ],
-   "kind": "text",
-   "label": "(go to canada.ca/taxes-support-payments) Total 12799",
-   "line_number": "12799",
-   "line_number_from": "same line, left",
-   "letter": null,
-   "decimal_divider": 1850.0,
+   "decimal_divider": 1912.0,
    "comb": [],
    "confidence": "sure",
    "section": "Step 2 Total income I",
    "table": {
-    "row": 8,
+    "row": 0,
     "column": 5,
     "row_label": null,
     "column_header": null
@@ -1288,12 +944,12 @@
    "tick_label": null
   },
   {
-   "id": "p3-51",
+   "id": "p3-37",
    "page": 3,
    "box": [
-    1924.9,
+    1925.0,
     1807.0,
-    2036.3,
+    2036.5,
     1857.5
    ],
    "kind": "text",
@@ -1306,20 +962,20 @@
    "confidence": "sure",
    "section": "Step 2 Total income I",
    "table": {
-    "row": 8,
+    "row": 0,
     "column": 7,
     "row_label": null,
-    "column_header": "12000"
+    "column_header": null
    },
    "tick_label": null
   },
   {
-   "id": "p3-52",
+   "id": "p3-38",
    "page": 3,
    "box": [
-    2036.3,
+    2036.5,
     1807.0,
-    2300.0,
+    2375.0,
     1857.5
    ],
    "kind": "text",
@@ -1327,12 +983,12 @@
    "line_number": "12799",
    "line_number_from": "same line, left",
    "letter": null,
-   "decimal_divider": null,
+   "decimal_divider": 2300.0,
    "comb": [],
-   "confidence": "review",
+   "confidence": "sure",
    "section": "Step 2 Total income I",
    "table": {
-    "row": 8,
+    "row": 0,
     "column": 8,
     "row_label": null,
     "column_header": null
@@ -1340,36 +996,10 @@
    "tick_label": null
   },
   {
-   "id": "p3-53",
+   "id": "p3-39",
    "page": 3,
    "box": [
-    2036.3,
-    1857.5,
-    2375.0,
-    1920.0
-   ],
-   "kind": "text",
-   "label": "Registered retirement savings plan (RRSP) income (from all T4RSP slips)",
-   "line_number": "12900",
-   "line_number_from": "same line, left",
-   "letter": null,
-   "decimal_divider": 2300.0,
-   "comb": [],
-   "confidence": "sure",
-   "section": "Step 2 Total income I",
-   "table": {
-    "row": 9,
-    "column": 8,
-    "row_label": "Registered retirement savings plan (RRSP) income (from all T4RSP slips)",
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p3-54",
-   "page": 3,
-   "box": [
-    2036.3,
+    2036.5,
     1867.0,
     2375.0,
     1920.0
@@ -1379,12 +1009,12 @@
    "line_number": "12900",
    "line_number_from": "same line, left",
    "letter": null,
-   "decimal_divider": 2300.0,
+   "decimal_divider": null,
    "comb": [],
    "confidence": "sure",
    "section": "Step 2 Total income I",
    "table": {
-    "row": 10,
+    "row": 2,
     "column": 8,
     "row_label": null,
     "column_header": null
@@ -1392,7 +1022,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-55",
+   "id": "p3-40",
    "page": 3,
    "box": [
     2036.5,
@@ -1410,7 +1040,7 @@
    "confidence": "sure",
    "section": "Step 2 Total income I",
    "table": {
-    "row": 11,
+    "row": 3,
     "column": 8,
     "row_label": "Taxable first home savings account (FHSA) income (see the T4FHSA slip)",
     "column_header": null
@@ -1418,13 +1048,13 @@
    "tick_label": null
   },
   {
-   "id": "p3-56",
+   "id": "p3-41",
    "page": 3,
    "box": [
     2036.5,
     1976.0,
     2375.0,
-    2033.5
+    2033.8
    ],
    "kind": "text",
    "label": "Taxable FHSA income = other (see the T4FHSA slip) 12906",
@@ -1436,7 +1066,7 @@
    "confidence": "sure",
    "section": "Step 2 Total income I",
    "table": {
-    "row": 12,
+    "row": 4,
     "column": 8,
     "row_label": "Taxable FHSA income other (see the T4FHSA slip) =",
     "column_header": null
@@ -1444,13 +1074,65 @@
    "tick_label": null
   },
   {
-   "id": "p3-57",
+   "id": "p3-42",
+   "page": 3,
+   "box": [
+    99.0,
+    2033.8,
+    550.0,
+    2087.6
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Step 2 Total income I",
+   "table": {
+    "row": 5,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p3-43",
+   "page": 3,
+   "box": [
+    550,
+    2033.8,
+    1925.0,
+    2087.6
+   ],
+   "kind": "text",
+   "label": "Other income (specify):",
+   "line_number": "12799",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": 1912,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Step 2 Total income I",
+   "table": {
+    "row": 5,
+    "column": 1,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p3-44",
    "page": 3,
    "box": [
     2036.5,
-    2033.5,
+    2033.8,
     2375.0,
-    2088.1
+    2087.6
    ],
    "kind": "text",
    "label": "Other income (specify): 13000",
@@ -1462,19 +1144,19 @@
    "confidence": "sure",
    "section": "Step 2 Total income I",
    "table": {
-    "row": 13,
+    "row": 5,
     "column": 8,
-    "row_label": "Other (specify): income",
+    "row_label": null,
     "column_header": null
    },
    "tick_label": null
   },
   {
-   "id": "p3-58",
+   "id": "p3-45",
    "page": 3,
    "box": [
     2036.3,
-    2088.1,
+    2087.6,
     2375.0,
     2142.0
    ],
@@ -1488,7 +1170,7 @@
    "confidence": "sure",
    "section": "Step 2 Total income I",
    "table": {
-    "row": 14,
+    "row": 6,
     "column": 8,
     "row_label": "Taxable scholarships, fellowships, bursaries and artists' project grants",
     "column_header": null
@@ -1496,10 +1178,10 @@
    "tick_label": null
   },
   {
-   "id": "p3-59",
+   "id": "p3-46",
    "page": 3,
    "box": [
-    2300.0,
+    2035,
     2142.0,
     2375.0,
     2198.0
@@ -1509,12 +1191,12 @@
    "line_number": "13010",
    "line_number_from": "list heading",
    "letter": null,
-   "decimal_divider": null,
+   "decimal_divider": 2300.0,
    "comb": [],
    "confidence": "sure",
    "section": "Step 2 Total income I",
    "table": {
-    "row": 15,
+    "row": 7,
     "column": 9,
     "row_label": "Add lines 1 to 20.",
     "column_header": null
@@ -1522,7 +1204,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-60",
+   "id": "p3-47",
    "page": 3,
    "box": [
     899.0,
@@ -1548,7 +1230,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-61",
+   "id": "p3-48",
    "page": 3,
    "box": [
     1586.5,
@@ -1574,7 +1256,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-62",
+   "id": "p3-49",
    "page": 3,
    "box": [
     899.0,
@@ -1600,7 +1282,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-63",
+   "id": "p3-50",
    "page": 3,
    "box": [
     1586.5,
@@ -1626,7 +1308,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-64",
+   "id": "p3-51",
    "page": 3,
    "box": [
     899.0,
@@ -1652,7 +1334,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-65",
+   "id": "p3-52",
    "page": 3,
    "box": [
     1586.5,
@@ -1678,7 +1360,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-66",
+   "id": "p3-53",
    "page": 3,
    "box": [
     899.0,
@@ -1704,7 +1386,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-67",
+   "id": "p3-54",
    "page": 3,
    "box": [
     1586.5,
@@ -1730,7 +1412,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-68",
+   "id": "p3-55",
    "page": 3,
    "box": [
     899.0,
@@ -1756,7 +1438,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-69",
+   "id": "p3-56",
    "page": 3,
    "box": [
     1586.5,
@@ -1782,10 +1464,10 @@
    "tick_label": null
   },
   {
-   "id": "p3-70",
+   "id": "p3-57",
    "page": 3,
    "box": [
-    1850.0,
+    1585,
     2535.0,
     1925.0,
     2592.0
@@ -1795,7 +1477,7 @@
    "line_number": "14300",
    "line_number_from": "list heading",
    "letter": null,
-   "decimal_divider": null,
+   "decimal_divider": 1850.0,
    "comb": [],
    "confidence": "review",
    "section": "Step 2 Total income I",
@@ -1808,7 +1490,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-71",
+   "id": "p3-58",
    "page": 3,
    "box": [
     2035.5,
@@ -1834,7 +1516,7 @@
    "tick_label": null
   },
   {
-   "id": "p3-72",
+   "id": "p3-59",
    "page": 3,
    "box": [
     2035.5,
@@ -1855,6 +1537,344 @@
     "row": 1,
     "column": 0,
     "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p3-60",
+   "page": 3,
+   "box": [
+    1586.5,
+    2654.2,
+    1925.0,
+    2706.6
+   ],
+   "kind": "text",
+   "label": "Workers' compensation benefits (box 10 of the T5007 slip) 14400",
+   "line_number": "14400",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": 1850.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Step 2 Total income I",
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "Workers' compensation benefits (box of the T5007 slip) 10",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p3-61",
+   "page": 3,
+   "box": [
+    1925.0,
+    2654.2,
+    2037.0,
+    2706.6
+   ],
+   "kind": "text",
+   "label": "Workers' compensation benefits (box 10 of the T5007 slip) 14400",
+   "line_number": "14400",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Step 2 Total income I",
+   "table": {
+    "row": 0,
+    "column": 4,
+    "row_label": "Workers' compensation benefits (box of the T5007 slip) 10",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p3-62",
+   "page": 3,
+   "box": [
+    2037.0,
+    2654.2,
+    2375.0,
+    2706.6
+   ],
+   "kind": "text",
+   "label": "Workers' compensation benefits (box 10 of the T5007 slip) 14400",
+   "line_number": "14400",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Step 2 Total income I",
+   "table": {
+    "row": 0,
+    "column": 5,
+    "row_label": "Workers' compensation benefits (box of the T5007 slip) 10",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p3-63",
+   "page": 3,
+   "box": [
+    1586.5,
+    2706.6,
+    1925.0,
+    2763.1
+   ],
+   "kind": "text",
+   "label": "Social assistance payments 14500",
+   "line_number": "14500",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": 1850.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Step 2 Total income I",
+   "table": {
+    "row": 1,
+    "column": 2,
+    "row_label": "Social assistance payments",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p3-64",
+   "page": 3,
+   "box": [
+    1925.0,
+    2706.6,
+    2037.0,
+    2763.1
+   ],
+   "kind": "text",
+   "label": "Social assistance payments 14500",
+   "line_number": "14500",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Step 2 Total income I",
+   "table": {
+    "row": 1,
+    "column": 4,
+    "row_label": "Social assistance payments",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p3-65",
+   "page": 3,
+   "box": [
+    2037.0,
+    2706.6,
+    2375.0,
+    2763.1
+   ],
+   "kind": "text",
+   "label": "Social assistance payments 14500",
+   "line_number": "14500",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Step 2 Total income I",
+   "table": {
+    "row": 1,
+    "column": 5,
+    "row_label": "Social assistance payments",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p3-66",
+   "page": 3,
+   "box": [
+    1586.5,
+    2763.1,
+    1925.0,
+    2820.9
+   ],
+   "kind": "text",
+   "label": "Net federal supplements paid (box 21 of the T4A(OAS) slip) 14600",
+   "line_number": "14600",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": 1850.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Step 2 Total income I",
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "Net federal supplements paid (box 21 of the T4A(OAS) slip)",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p3-67",
+   "page": 3,
+   "box": [
+    1925.0,
+    2763.1,
+    2037.0,
+    2820.9
+   ],
+   "kind": "text",
+   "label": "Net federal supplements paid (box 21 of the T4A(OAS) slip) 14600",
+   "line_number": "14600",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Step 2 Total income I",
+   "table": {
+    "row": 2,
+    "column": 4,
+    "row_label": "Net federal supplements paid (box 21 of the T4A(OAS) slip)",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p3-68",
+   "page": 3,
+   "box": [
+    2037.0,
+    2763.1,
+    2375.0,
+    2820.9
+   ],
+   "kind": "text",
+   "label": "Net federal supplements paid (box 21 of the T4A(OAS) slip) 14600",
+   "line_number": "14600",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Step 2 Total income I",
+   "table": {
+    "row": 2,
+    "column": 5,
+    "row_label": "Net federal supplements paid (box 21 of the T4A(OAS) slip)",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p3-69",
+   "page": 3,
+   "box": [
+    1586.5,
+    2820.9,
+    1925.0,
+    2873.9
+   ],
+   "kind": "text",
+   "label": "Add lines 29 to 31 (see line 25000 in Step 4). 14700",
+   "line_number": "14700",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": 1850.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Step 2 Total income I",
+   "table": {
+    "row": 3,
+    "column": 2,
+    "row_label": "Add lines (see line in Step 4). 29 to 31 25000",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p3-70",
+   "page": 3,
+   "box": [
+    1925.0,
+    2820.9,
+    2037.0,
+    2873.9
+   ],
+   "kind": "text",
+   "label": "Add lines 29 to 31 (see line 25000 in Step 4). 14700",
+   "line_number": "14700",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Step 2 Total income I",
+   "table": {
+    "row": 3,
+    "column": 4,
+    "row_label": "Add lines (see line in Step 4). 29 to 31 25000",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p3-71",
+   "page": 3,
+   "box": [
+    2038,
+    2820.9,
+    2375.0,
+    2873.9
+   ],
+   "kind": "text",
+   "label": "Add lines 29 to 31 (see line 25000 in Step 4). 14700",
+   "line_number": "14700",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Step 2 Total income I",
+   "table": {
+    "row": 3,
+    "column": 5,
+    "row_label": "Add lines (see line in Step 4). 29 to 31 25000",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p3-72",
+   "page": 3,
+   "box": [
+    2036.5,
+    2873.9,
+    2375.0,
+    2929.0
+   ],
+   "kind": "text",
+   "label": "Line 28 plus line 32 Total income 15000",
+   "line_number": "15000",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Step 2 Total income I",
+   "table": {
+    "row": 4,
+    "column": 5,
+    "row_label": "Line 28 plus line 32",
     "column_header": null
    },
    "tick_label": null

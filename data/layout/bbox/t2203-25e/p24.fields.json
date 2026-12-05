@@ -691,7 +691,7 @@
    "id": "p24-31",
    "page": 24,
    "box": [
-    2300,
+    2035,
     2164,
     2374,
     2261
@@ -701,9 +701,9 @@
    "line_number": "63510",
    "line_number_from": "same line, left",
    "letter": null,
-   "decimal_divider": null,
+   "decimal_divider": 2300,
    "comb": [],
-   "confidence": "likely",
+   "confidence": "sure",
    "section": null,
    "table": {
     "row": 0,
@@ -743,32 +743,6 @@
    "id": "p24-33",
    "page": 24,
    "box": [
-    2035,
-    2192.8,
-    2377,
-    2260
-   ],
-   "kind": "text",
-   "label": "Claim $1,000 63510",
-   "line_number": "63510",
-   "line_number_from": "same line, left",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": null,
-   "table": {
-    "row": 1,
-    "column": 1,
-    "row_label": "Enter this amount on line 47900 of your return.",
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p24-34",
-   "page": 24,
-   "box": [
     2036,
     2368.8,
     2377,
@@ -787,7 +761,7 @@
    "tick_label": null
   },
   {
-   "id": "p24-35",
+   "id": "p24-34",
    "page": 24,
    "box": [
     2035,
@@ -808,7 +782,7 @@
    "tick_label": null
   },
   {
-   "id": "p24-36",
+   "id": "p24-35",
    "page": 24,
    "box": [
     2039,

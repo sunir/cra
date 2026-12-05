@@ -167,7 +167,7 @@
       },
       "is_leaf": false,
       "split_direction": "vertical",
-      "node_id": "n81",
+      "node_id": "n79",
       "children": [
         {
           "bounds": {
@@ -184,7 +184,7 @@
           },
           "is_leaf": true,
           "split_direction": null,
-          "node_id": "n82",
+          "node_id": "n80",
           "textboxes": [
             {
               "text": "Protected",
@@ -256,7 +256,7 @@
           },
           "is_leaf": true,
           "split_direction": null,
-          "node_id": "n83",
+          "node_id": "n81",
           "textboxes": [
             {
               "text": "B",
@@ -315,7 +315,7 @@
           },
           "is_leaf": true,
           "split_direction": null,
-          "node_id": "n84",
+          "node_id": "n82",
           "textboxes": [
             {
               "text": "when",
@@ -1174,7 +1174,7 @@
                   },
                   "is_leaf": false,
                   "split_direction": "vertical",
-                  "node_id": "n85",
+                  "node_id": "n83",
                   "children": [
                     {
                       "bounds": {
@@ -1191,7 +1191,7 @@
                       },
                       "is_leaf": true,
                       "split_direction": null,
-                      "node_id": "n86",
+                      "node_id": "n84",
                       "textboxes": [
                         {
                           "text": "If",
@@ -1298,7 +1298,7 @@
                       },
                       "is_leaf": true,
                       "split_direction": null,
-                      "node_id": "n87",
+                      "node_id": "n85",
                       "textboxes": [
                         {
                           "text": "B.",
@@ -1357,7 +1357,7 @@
                       },
                       "is_leaf": true,
                       "split_direction": null,
-                      "node_id": "n88",
+                      "node_id": "n86",
                       "textboxes": [
                         {
                           "text": "If",
@@ -1447,7 +1447,7 @@
                       },
                       "is_leaf": true,
                       "split_direction": null,
-                      "node_id": "n89",
+                      "node_id": "n87",
                       "textboxes": [
                         {
                           "text": "B.",
@@ -2370,7 +2370,7 @@
               },
               "is_leaf": false,
               "split_direction": "vertical",
-              "node_id": "n90",
+              "node_id": "n88",
               "children": [
                 {
                   "bounds": {
@@ -2387,7 +2387,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n91",
+                  "node_id": "n89",
                   "textboxes": [
                     {
                       "text": "B)",
@@ -2446,7 +2446,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n92",
+                  "node_id": "n90",
                   "textboxes": [
                     {
                       "text": "As",
@@ -7636,367 +7636,311 @@
           "bounds": {
             "x": 0,
             "y": 87,
-            "width": 100,
+            "width": 98,
             "height": 3
           },
           "source_bounds": {
             "left": 128,
-            "top": 1818.6,
-            "right": 2039,
-            "bottom": 1893
+            "top": 1852,
+            "right": 1867,
+            "bottom": 1891
           },
-          "is_leaf": false,
-          "split_direction": "row",
+          "is_leaf": true,
+          "split_direction": null,
           "node_id": "n44",
-          "children": [
+          "textboxes": [
             {
-              "bounds": {
-                "x": 0,
-                "y": 87,
-                "width": 98,
-                "height": 3
-              },
-              "source_bounds": {
+              "text": "Did",
+              "bbox": {
                 "left": 128,
                 "top": 1852,
+                "right": 185,
+                "bottom": 1883
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 36,
+                "word_number": 1,
+                "engine_confidence": 96.26,
+                "source_index": 325,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "you",
+              "bbox": {
+                "left": 199,
+                "top": 1859,
+                "right": 263,
+                "bottom": 1891
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 36,
+                "word_number": 2,
+                "engine_confidence": 97.43,
+                "source_index": 326,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "own",
+              "bbox": {
+                "left": 278,
+                "top": 1859,
+                "right": 352,
+                "bottom": 1883
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 36,
+                "word_number": 3,
+                "engine_confidence": 99.98,
+                "source_index": 327,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "or",
+              "bbox": {
+                "left": 366,
+                "top": 1859,
+                "right": 403,
+                "bottom": 1883
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 36,
+                "word_number": 4,
+                "engine_confidence": 99.98,
+                "source_index": 328,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "hold",
+              "bbox": {
+                "left": 416,
+                "top": 1852,
+                "right": 491,
+                "bottom": 1883
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 36,
+                "word_number": 5,
+                "engine_confidence": 99.86,
+                "source_index": 329,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "specified",
+              "bbox": {
+                "left": 505,
+                "top": 1852,
+                "right": 667,
+                "bottom": 1891
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 36,
+                "word_number": 6,
+                "engine_confidence": 90.1,
+                "source_index": 330,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "foreign",
+              "bbox": {
+                "left": 680,
+                "top": 1852,
+                "right": 806,
+                "bottom": 1891
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 36,
+                "word_number": 7,
+                "engine_confidence": 99.97,
+                "source_index": 331,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "property",
+              "bbox": {
+                "left": 821,
+                "top": 1854,
+                "right": 971,
+                "bottom": 1891
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 36,
+                "word_number": 8,
+                "engine_confidence": 62.32,
+                "source_index": 332,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "where",
+              "bbox": {
+                "left": 984,
+                "top": 1852,
+                "right": 1096,
+                "bottom": 1883
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 36,
+                "word_number": 9,
+                "engine_confidence": 99.45,
+                "source_index": 333,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "the",
+              "bbox": {
+                "left": 1109,
+                "top": 1852,
+                "right": 1165,
+                "bottom": 1883
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 36,
+                "word_number": 10,
+                "engine_confidence": 99.96,
+                "source_index": 334,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "total",
+              "bbox": {
+                "left": 1178,
+                "top": 1852,
+                "right": 1255,
+                "bottom": 1883
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 36,
+                "word_number": 11,
+                "engine_confidence": 98.19,
+                "source_index": 335,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "cost",
+              "bbox": {
+                "left": 1270,
+                "top": 1854,
+                "right": 1344,
+                "bottom": 1883
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 36,
+                "word_number": 12,
+                "engine_confidence": 99.99,
+                "source_index": 336,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "amount",
+              "bbox": {
+                "left": 1359,
+                "top": 1854,
+                "right": 1495,
+                "bottom": 1883
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 36,
+                "word_number": 13,
+                "engine_confidence": 75.21,
+                "source_index": 337,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "of",
+              "bbox": {
+                "left": 1508,
+                "top": 1852,
+                "right": 1541,
+                "bottom": 1883
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 36,
+                "word_number": 14,
+                "engine_confidence": 62.62,
+                "source_index": 338,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "all",
+              "bbox": {
+                "left": 1554,
+                "top": 1852,
+                "right": 1593,
+                "bottom": 1883
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 36,
+                "word_number": 15,
+                "engine_confidence": 90.64,
+                "source_index": 339,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "such",
+              "bbox": {
+                "left": 1608,
+                "top": 1852,
+                "right": 1693,
+                "bottom": 1883
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 36,
+                "word_number": 16,
+                "engine_confidence": 99.97,
+                "source_index": 340,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "property,",
+              "bbox": {
+                "left": 1708,
+                "top": 1854,
                 "right": 1867,
                 "bottom": 1891
               },
-              "is_leaf": true,
-              "split_direction": null,
-              "node_id": "n75",
-              "textboxes": [
-                {
-                  "text": "Did",
-                  "bbox": {
-                    "left": 128,
-                    "top": 1852,
-                    "right": 185,
-                    "bottom": 1883
-                  },
-                  "confidence": 1.0,
-                  "metadata": {
-                    "line_number": 36,
-                    "word_number": 1,
-                    "engine_confidence": 96.26,
-                    "source_index": 325,
-                    "source_format": "ocr"
-                  }
-                },
-                {
-                  "text": "you",
-                  "bbox": {
-                    "left": 199,
-                    "top": 1859,
-                    "right": 263,
-                    "bottom": 1891
-                  },
-                  "confidence": 1.0,
-                  "metadata": {
-                    "line_number": 36,
-                    "word_number": 2,
-                    "engine_confidence": 97.43,
-                    "source_index": 326,
-                    "source_format": "ocr"
-                  }
-                },
-                {
-                  "text": "own",
-                  "bbox": {
-                    "left": 278,
-                    "top": 1859,
-                    "right": 352,
-                    "bottom": 1883
-                  },
-                  "confidence": 1.0,
-                  "metadata": {
-                    "line_number": 36,
-                    "word_number": 3,
-                    "engine_confidence": 99.98,
-                    "source_index": 327,
-                    "source_format": "ocr"
-                  }
-                },
-                {
-                  "text": "or",
-                  "bbox": {
-                    "left": 366,
-                    "top": 1859,
-                    "right": 403,
-                    "bottom": 1883
-                  },
-                  "confidence": 1.0,
-                  "metadata": {
-                    "line_number": 36,
-                    "word_number": 4,
-                    "engine_confidence": 99.98,
-                    "source_index": 328,
-                    "source_format": "ocr"
-                  }
-                },
-                {
-                  "text": "hold",
-                  "bbox": {
-                    "left": 416,
-                    "top": 1852,
-                    "right": 491,
-                    "bottom": 1883
-                  },
-                  "confidence": 1.0,
-                  "metadata": {
-                    "line_number": 36,
-                    "word_number": 5,
-                    "engine_confidence": 99.86,
-                    "source_index": 329,
-                    "source_format": "ocr"
-                  }
-                },
-                {
-                  "text": "specified",
-                  "bbox": {
-                    "left": 505,
-                    "top": 1852,
-                    "right": 667,
-                    "bottom": 1891
-                  },
-                  "confidence": 1.0,
-                  "metadata": {
-                    "line_number": 36,
-                    "word_number": 6,
-                    "engine_confidence": 90.1,
-                    "source_index": 330,
-                    "source_format": "ocr"
-                  }
-                },
-                {
-                  "text": "foreign",
-                  "bbox": {
-                    "left": 680,
-                    "top": 1852,
-                    "right": 806,
-                    "bottom": 1891
-                  },
-                  "confidence": 1.0,
-                  "metadata": {
-                    "line_number": 36,
-                    "word_number": 7,
-                    "engine_confidence": 99.97,
-                    "source_index": 331,
-                    "source_format": "ocr"
-                  }
-                },
-                {
-                  "text": "property",
-                  "bbox": {
-                    "left": 821,
-                    "top": 1854,
-                    "right": 971,
-                    "bottom": 1891
-                  },
-                  "confidence": 1.0,
-                  "metadata": {
-                    "line_number": 36,
-                    "word_number": 8,
-                    "engine_confidence": 62.32,
-                    "source_index": 332,
-                    "source_format": "ocr"
-                  }
-                },
-                {
-                  "text": "where",
-                  "bbox": {
-                    "left": 984,
-                    "top": 1852,
-                    "right": 1096,
-                    "bottom": 1883
-                  },
-                  "confidence": 1.0,
-                  "metadata": {
-                    "line_number": 36,
-                    "word_number": 9,
-                    "engine_confidence": 99.45,
-                    "source_index": 333,
-                    "source_format": "ocr"
-                  }
-                },
-                {
-                  "text": "the",
-                  "bbox": {
-                    "left": 1109,
-                    "top": 1852,
-                    "right": 1165,
-                    "bottom": 1883
-                  },
-                  "confidence": 1.0,
-                  "metadata": {
-                    "line_number": 36,
-                    "word_number": 10,
-                    "engine_confidence": 99.96,
-                    "source_index": 334,
-                    "source_format": "ocr"
-                  }
-                },
-                {
-                  "text": "total",
-                  "bbox": {
-                    "left": 1178,
-                    "top": 1852,
-                    "right": 1255,
-                    "bottom": 1883
-                  },
-                  "confidence": 1.0,
-                  "metadata": {
-                    "line_number": 36,
-                    "word_number": 11,
-                    "engine_confidence": 98.19,
-                    "source_index": 335,
-                    "source_format": "ocr"
-                  }
-                },
-                {
-                  "text": "cost",
-                  "bbox": {
-                    "left": 1270,
-                    "top": 1854,
-                    "right": 1344,
-                    "bottom": 1883
-                  },
-                  "confidence": 1.0,
-                  "metadata": {
-                    "line_number": 36,
-                    "word_number": 12,
-                    "engine_confidence": 99.99,
-                    "source_index": 336,
-                    "source_format": "ocr"
-                  }
-                },
-                {
-                  "text": "amount",
-                  "bbox": {
-                    "left": 1359,
-                    "top": 1854,
-                    "right": 1495,
-                    "bottom": 1883
-                  },
-                  "confidence": 1.0,
-                  "metadata": {
-                    "line_number": 36,
-                    "word_number": 13,
-                    "engine_confidence": 75.21,
-                    "source_index": 337,
-                    "source_format": "ocr"
-                  }
-                },
-                {
-                  "text": "of",
-                  "bbox": {
-                    "left": 1508,
-                    "top": 1852,
-                    "right": 1541,
-                    "bottom": 1883
-                  },
-                  "confidence": 1.0,
-                  "metadata": {
-                    "line_number": 36,
-                    "word_number": 14,
-                    "engine_confidence": 62.62,
-                    "source_index": 338,
-                    "source_format": "ocr"
-                  }
-                },
-                {
-                  "text": "all",
-                  "bbox": {
-                    "left": 1554,
-                    "top": 1852,
-                    "right": 1593,
-                    "bottom": 1883
-                  },
-                  "confidence": 1.0,
-                  "metadata": {
-                    "line_number": 36,
-                    "word_number": 15,
-                    "engine_confidence": 90.64,
-                    "source_index": 339,
-                    "source_format": "ocr"
-                  }
-                },
-                {
-                  "text": "such",
-                  "bbox": {
-                    "left": 1608,
-                    "top": 1852,
-                    "right": 1693,
-                    "bottom": 1883
-                  },
-                  "confidence": 1.0,
-                  "metadata": {
-                    "line_number": 36,
-                    "word_number": 16,
-                    "engine_confidence": 99.97,
-                    "source_index": 340,
-                    "source_format": "ocr"
-                  }
-                },
-                {
-                  "text": "property,",
-                  "bbox": {
-                    "left": 1708,
-                    "top": 1854,
-                    "right": 1867,
-                    "bottom": 1891
-                  },
-                  "confidence": 1.0,
-                  "metadata": {
-                    "line_number": 36,
-                    "word_number": 17,
-                    "engine_confidence": 88.41,
-                    "source_index": 341,
-                    "source_format": "ocr"
-                  }
-                }
-              ],
-              "content": [
-                "Did you own or hold specified foreign property where the total cost amount of all such property,"
-              ]
-            },
-            {
-              "bounds": {
-                "x": 98,
-                "y": 87,
-                "width": 2,
-                "height": 3
-              },
-              "source_bounds": {
-                "left": 1924,
-                "top": 1818.6,
-                "right": 2039,
-                "bottom": 1893
-              },
-              "is_leaf": true,
-              "split_direction": null,
-              "node_id": "n76",
-              "textboxes": [
-                {
-                  "text": "",
-                  "bbox": {
-                    "left": 1924,
-                    "top": 1818.6,
-                    "right": 2039,
-                    "bottom": 1893
-                  },
-                  "confidence": 1.0,
-                  "metadata": {
-                    "blank_cell": true,
-                    "made_by": "rule_fields",
-                    "blank_id": "b10"
-                  }
-                }
-              ],
-              "content": [
-                ""
-              ]
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 36,
+                "word_number": 17,
+                "engine_confidence": 88.41,
+                "source_index": 341,
+                "source_format": "ocr"
+              }
             }
+          ],
+          "content": [
+            "Did you own or hold specified foreign property where the total cost amount of all such property,"
           ]
         },
         {
@@ -8283,7 +8227,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n77",
+                  "node_id": "n75",
                   "textboxes": [
                     {
                       "text": "1",
@@ -8322,7 +8266,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n78",
+                  "node_id": "n76",
                   "textboxes": [
                     {
                       "text": "",
@@ -8400,7 +8344,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n79",
+                  "node_id": "n77",
                   "textboxes": [
                     {
                       "text": "Yes",
@@ -8456,7 +8400,7 @@
                   },
                   "is_leaf": true,
                   "split_direction": null,
-                  "node_id": "n80",
+                  "node_id": "n78",
                   "textboxes": [
                     {
                       "text": "",

@@ -204,7 +204,7 @@
    "id": "p93-9",
    "page": 93,
    "box": [
-    1450,
+    1211,
     1877,
     1520,
     1924
@@ -214,9 +214,9 @@
    "line_number": null,
    "line_number_from": null,
    "letter": null,
-   "decimal_divider": null,
+   "decimal_divider": 1450,
    "comb": [],
-   "confidence": "review",
+   "confidence": "sure",
    "section": "Line 47 Yukon political contribution tax credit I",
    "table": {
     "row": 0,
@@ -386,7 +386,7 @@
    "id": "p93-16",
    "page": 93,
    "box": [
-    2300.0,
+    2036,
     1725.0,
     2377.0,
     1775.0
@@ -396,7 +396,7 @@
    "line_number": "75000",
    "line_number_from": "same line, left",
    "letter": null,
-   "decimal_divider": null,
+   "decimal_divider": 2300.0,
    "comb": [],
    "confidence": "review",
    "section": "Line 47 Yukon political contribution tax credit I",
@@ -465,32 +465,6 @@
    "page": 93,
    "box": [
     1212.5,
-    1875.0,
-    1550.0,
-    1925.0
-   ],
-   "kind": "text",
-   "label": "Line 3 multiplied by the percentage from line 4",
-   "line_number": null,
-   "line_number_from": null,
-   "letter": null,
-   "decimal_divider": 1475.0,
-   "comb": [],
-   "confidence": "sure",
-   "section": "Line 47 Yukon political contribution tax credit I",
-   "table": {
-    "row": 0,
-    "column": 0,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p93-20",
-   "page": 93,
-   "box": [
-    1212.5,
     1925.0,
     1550.0,
     1975.0
@@ -513,7 +487,7 @@
    "tick_label": null
   },
   {
-   "id": "p93-21",
+   "id": "p93-20",
    "page": 93,
    "box": [
     1212.5,

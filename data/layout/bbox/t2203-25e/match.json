@@ -5,12 +5,12 @@
   "matched": 0,
   "unmatched": 0,
   "matched_kind_agrees": 0,
-  "records": 3104,
-  "records_with_no_control": 3104,
+  "records": 2949,
+  "records_with_no_control": 2949,
   "records_by_confidence": {
-   "sure": 2331,
-   "likely": 417,
-   "review": 356
+   "sure": 2330,
+   "likely": 265,
+   "review": 354
   },
   "sure_records_with_a_control": 0
  },
@@ -1028,52 +1028,28 @@
    "record": "p5-14",
    "page": 5,
    "box": [
-    1975,
+    1761,
     838,
     2049,
     987
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
    "record": "p5-15",
    "page": 5,
    "box": [
-    2375,
+    2161,
     838,
     2449,
     987
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
    "record": "p5-16",
-   "page": 5,
-   "box": [
-    1761,
-    918.8,
-    2052,
-    986
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p5-17",
-   "page": 5,
-   "box": [
-    2161,
-    918.8,
-    2452,
-    986
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p5-18",
    "page": 5,
    "box": [
     1361,
@@ -1085,13 +1061,37 @@
    "confidence": "sure"
   },
   {
-   "record": "p5-19",
+   "record": "p5-17",
    "page": 5,
    "box": [
     1761,
-    989,
-    2052,
-    1036
+    988,
+    2049,
+    1037
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p5-18",
+   "page": 5,
+   "box": [
+    2161,
+    988,
+    2449,
+    1037
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p5-19",
+   "page": 5,
+   "box": [
+    1361,
+    1038,
+    1650,
+    1087
    ],
    "kind": "text",
    "confidence": "sure"
@@ -1100,22 +1100,22 @@
    "record": "p5-20",
    "page": 5,
    "box": [
-    1975,
-    988,
+    1761,
+    1038,
     2049,
-    1037
+    1087
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
    "record": "p5-21",
    "page": 5,
    "box": [
     2161,
-    989,
-    2452,
-    1036
+    1038,
+    2449,
+    1087
    ],
    "kind": "text",
    "confidence": "sure"
@@ -1124,22 +1124,22 @@
    "record": "p5-22",
    "page": 5,
    "box": [
-    2375,
-    988,
-    2449,
-    1037
+    1361,
+    1088,
+    1650,
+    1137
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
    "record": "p5-23",
    "page": 5,
    "box": [
-    1361,
-    1039,
-    1652,
-    1086
+    1761,
+    1088,
+    2049,
+    1137
    ],
    "kind": "text",
    "confidence": "sure"
@@ -1148,22 +1148,22 @@
    "record": "p5-24",
    "page": 5,
    "box": [
-    1575,
-    1038,
-    1650,
-    1087
+    2161,
+    1088,
+    2449,
+    1137
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
    "record": "p5-25",
    "page": 5,
    "box": [
-    1761,
-    1039,
-    2052,
-    1086
+    1364,
+    1138,
+    1650,
+    1187
    ],
    "kind": "text",
    "confidence": "sure"
@@ -1172,22 +1172,22 @@
    "record": "p5-26",
    "page": 5,
    "box": [
-    1975,
-    1038,
+    1761,
+    1138,
     2049,
-    1087
+    1187
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
    "record": "p5-27",
    "page": 5,
    "box": [
     2161,
-    1039,
-    2452,
-    1086
+    1138,
+    2449,
+    1187
    ],
    "kind": "text",
    "confidence": "sure"
@@ -1196,22 +1196,22 @@
    "record": "p5-28",
    "page": 5,
    "box": [
-    2375,
-    1038,
-    2449,
-    1087
+    1364,
+    1188,
+    1650,
+    1237
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
    "record": "p5-29",
    "page": 5,
    "box": [
-    1361,
-    1089,
-    1652,
-    1136
+    1364,
+    1238,
+    1650,
+    1287
    ],
    "kind": "text",
    "confidence": "sure"
@@ -1220,22 +1220,22 @@
    "record": "p5-30",
    "page": 5,
    "box": [
-    1575,
-    1088,
+    1364,
+    1288,
     1650,
-    1137
+    1337
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
    "record": "p5-31",
    "page": 5,
    "box": [
-    1761,
-    1089,
-    2052,
-    1136
+    1364,
+    1338,
+    1650,
+    1387
    ],
    "kind": "text",
    "confidence": "sure"
@@ -1244,211 +1244,7 @@
    "record": "p5-32",
    "page": 5,
    "box": [
-    1975,
-    1088,
-    2049,
-    1137
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p5-33",
-   "page": 5,
-   "box": [
-    2161,
-    1089,
-    2452,
-    1136
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p5-34",
-   "page": 5,
-   "box": [
-    2375,
-    1088,
-    2449,
-    1137
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p5-35",
-   "page": 5,
-   "box": [
     1364,
-    1139,
-    1652,
-    1186
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p5-36",
-   "page": 5,
-   "box": [
-    1575,
-    1138,
-    1650,
-    1187
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p5-37",
-   "page": 5,
-   "box": [
-    1761,
-    1139,
-    2052,
-    1186
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p5-38",
-   "page": 5,
-   "box": [
-    1975,
-    1138,
-    2049,
-    1187
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p5-39",
-   "page": 5,
-   "box": [
-    2161,
-    1139,
-    2452,
-    1186
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p5-40",
-   "page": 5,
-   "box": [
-    2375,
-    1138,
-    2449,
-    1187
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p5-41",
-   "page": 5,
-   "box": [
-    1364,
-    1189,
-    1652,
-    1236
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p5-42",
-   "page": 5,
-   "box": [
-    1575,
-    1188,
-    1650,
-    1237
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p5-43",
-   "page": 5,
-   "box": [
-    1364,
-    1239,
-    1652,
-    1286
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p5-44",
-   "page": 5,
-   "box": [
-    1575,
-    1238,
-    1650,
-    1287
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p5-45",
-   "page": 5,
-   "box": [
-    1364,
-    1289,
-    1652,
-    1336
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p5-46",
-   "page": 5,
-   "box": [
-    1575,
-    1288,
-    1650,
-    1337
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p5-47",
-   "page": 5,
-   "box": [
-    1364,
-    1339,
-    1652,
-    1386
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p5-48",
-   "page": 5,
-   "box": [
-    1575,
-    1338,
-    1650,
-    1387
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p5-49",
-   "page": 5,
-   "box": [
-    1575,
     1388,
     1650,
     1587
@@ -1457,7 +1253,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p5-50",
+   "record": "p5-33",
    "page": 5,
    "box": [
     1136,
@@ -1469,7 +1265,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p5-51",
+   "record": "p5-34",
    "page": 5,
    "box": [
     1363,
@@ -1481,7 +1277,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p5-52",
+   "record": "p5-35",
    "page": 5,
    "box": [
     1763,
@@ -1493,7 +1289,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p5-53",
+   "record": "p5-36",
    "page": 5,
    "box": [
     2163,
@@ -1505,7 +1301,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p5-54",
+   "record": "p5-37",
    "page": 5,
    "box": [
     1363,
@@ -1517,7 +1313,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p5-55",
+   "record": "p5-38",
    "page": 5,
    "box": [
     1763,
@@ -1529,7 +1325,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p5-56",
+   "record": "p5-39",
    "page": 5,
    "box": [
     2163,
@@ -1541,7 +1337,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p5-57",
+   "record": "p5-40",
    "page": 5,
    "box": [
     1363,
@@ -1553,7 +1349,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p5-58",
+   "record": "p5-41",
    "page": 5,
    "box": [
     1763,
@@ -1565,7 +1361,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p5-59",
+   "record": "p5-42",
    "page": 5,
    "box": [
     2163,
@@ -1577,55 +1373,31 @@
    "confidence": "sure"
   },
   {
-   "record": "p5-60",
+   "record": "p5-43",
    "page": 5,
    "box": [
     1764,
-    1740,
-    2052,
-    1786
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p5-61",
-   "page": 5,
-   "box": [
-    1975,
     1739,
     2049,
     1787
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p5-62",
-   "page": 5,
-   "box": [
-    1761,
-    1817.8,
-    2052,
-    1885
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p5-63",
+   "record": "p5-44",
    "page": 5,
    "box": [
-    1975,
+    1764,
     1788,
     2049,
     1886
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
-   "record": "p5-64",
+   "record": "p5-45",
    "page": 5,
    "box": [
     1136,
@@ -1637,7 +1409,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p5-65",
+   "record": "p5-46",
    "page": 5,
    "box": [
     1361,
@@ -1649,31 +1421,19 @@
    "confidence": "sure"
   },
   {
-   "record": "p5-66",
+   "record": "p5-47",
    "page": 5,
    "box": [
     1761,
-    1890,
-    2051,
-    1936
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p5-67",
-   "page": 5,
-   "box": [
-    1975,
     1889,
     2049,
     1937
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
-   "record": "p5-68",
+   "record": "p5-48",
    "page": 5,
    "box": [
     2161,
@@ -1685,151 +1445,79 @@
    "confidence": "sure"
   },
   {
-   "record": "p5-69",
+   "record": "p5-49",
    "page": 5,
    "box": [
     1361,
-    1939,
-    1652,
-    1986
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p5-70",
-   "page": 5,
-   "box": [
-    1575,
     1938,
     1649,
     1987
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p5-71",
-   "page": 5,
-   "box": [
-    1761,
-    1939,
-    2052,
-    1986
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p5-72",
+   "record": "p5-50",
    "page": 5,
    "box": [
-    1975,
+    1761,
     1938,
     2049,
     1987
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p5-73",
-   "page": 5,
-   "box": [
-    2161,
-    1939,
-    2452,
-    1986
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p5-74",
+   "record": "p5-51",
    "page": 5,
    "box": [
-    2375,
+    2161,
     1938,
     2449,
     1987
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p5-75",
-   "page": 5,
-   "box": [
-    1361,
-    1989,
-    1652,
-    2036
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p5-76",
+   "record": "p5-52",
    "page": 5,
    "box": [
-    1575,
+    1361,
     1988,
     1649,
     2037
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p5-77",
-   "page": 5,
-   "box": [
-    1761,
-    1989,
-    2052,
-    2036
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p5-78",
+   "record": "p5-53",
    "page": 5,
    "box": [
-    1975,
+    1761,
     1988,
     2049,
     2037
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p5-79",
-   "page": 5,
-   "box": [
-    2161,
-    1989,
-    2452,
-    2036
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p5-80",
+   "record": "p5-54",
    "page": 5,
    "box": [
-    2375,
+    2161,
     1988,
     2449,
     2037
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
-   "record": "p5-81",
+   "record": "p5-55",
    "page": 5,
    "box": [
     1136,
@@ -1841,7 +1529,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p5-82",
+   "record": "p5-56",
    "page": 5,
    "box": [
     1575,
@@ -1853,7 +1541,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p5-83",
+   "record": "p5-57",
    "page": 5,
    "box": [
     1649,
@@ -1865,7 +1553,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p5-84",
+   "record": "p5-58",
    "page": 5,
    "box": [
     1975,
@@ -1877,7 +1565,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p5-85",
+   "record": "p5-59",
    "page": 5,
    "box": [
     2049,
@@ -1889,7 +1577,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p5-86",
+   "record": "p5-60",
    "page": 5,
    "box": [
     2375,
@@ -1901,7 +1589,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p5-87",
+   "record": "p5-61",
    "page": 5,
    "box": [
     1363,
@@ -1913,7 +1601,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p5-88",
+   "record": "p5-62",
    "page": 5,
    "box": [
     1763,
@@ -1925,7 +1613,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p5-89",
+   "record": "p5-63",
    "page": 5,
    "box": [
     2163,
@@ -1937,7 +1625,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p5-90",
+   "record": "p5-64",
    "page": 5,
    "box": [
     1260,
@@ -1949,7 +1637,7 @@
    "confidence": "review"
   },
   {
-   "record": "p5-91",
+   "record": "p5-65",
    "page": 5,
    "box": [
     1575,
@@ -1961,7 +1649,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p5-92",
+   "record": "p5-66",
    "page": 5,
    "box": [
     1660,
@@ -1973,7 +1661,7 @@
    "confidence": "review"
   },
   {
-   "record": "p5-93",
+   "record": "p5-67",
    "page": 5,
    "box": [
     1975,
@@ -1985,7 +1673,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p5-94",
+   "record": "p5-68",
    "page": 5,
    "box": [
     2060,
@@ -1997,7 +1685,7 @@
    "confidence": "review"
   },
   {
-   "record": "p5-95",
+   "record": "p5-69",
    "page": 5,
    "box": [
     2375,
@@ -2009,7 +1697,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p5-96",
+   "record": "p5-70",
    "page": 5,
    "box": [
     1363,
@@ -2021,7 +1709,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p5-97",
+   "record": "p5-71",
    "page": 5,
    "box": [
     1763,
@@ -2033,7 +1721,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p5-98",
+   "record": "p5-72",
    "page": 5,
    "box": [
     2163,
@@ -2045,82 +1733,46 @@
    "confidence": "sure"
   },
   {
-   "record": "p5-99",
+   "record": "p5-73",
    "page": 5,
    "box": [
     1361,
-    2289,
-    1652,
-    2335
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p5-100",
-   "page": 5,
-   "box": [
-    1575,
     2288,
     1649,
     2336
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p5-101",
-   "page": 5,
-   "box": [
-    1761,
-    2289,
-    2052,
-    2335
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p5-102",
+   "record": "p5-74",
    "page": 5,
    "box": [
-    1975,
+    1761,
     2288,
     2049,
     2336
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p5-103",
-   "page": 5,
-   "box": [
-    2161,
-    2289,
-    2452,
-    2335
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p5-104",
+   "record": "p5-75",
    "page": 5,
    "box": [
-    2375,
+    2161,
     2288,
     2449,
     2336
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
-   "record": "p5-105",
+   "record": "p5-76",
    "page": 5,
    "box": [
-    1575,
+    1361,
     2339,
     1649,
     2387
@@ -2129,58 +1781,34 @@
    "confidence": "likely"
   },
   {
-   "record": "p5-106",
+   "record": "p5-77",
    "page": 5,
    "box": [
     1761,
-    2340,
-    2052,
-    2386
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p5-107",
-   "page": 5,
-   "box": [
-    1975,
     2339,
     2049,
     2387
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p5-108",
-   "page": 5,
-   "box": [
-    2161,
-    2340,
-    2452,
-    2386
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p5-109",
+   "record": "p5-78",
    "page": 5,
    "box": [
-    2375,
+    2161,
     2339,
     2449,
     2387
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
-   "record": "p5-110",
+   "record": "p5-79",
    "page": 5,
    "box": [
-    1575,
+    1361,
     2439,
     1649,
     2487
@@ -2189,58 +1817,34 @@
    "confidence": "likely"
   },
   {
-   "record": "p5-111",
+   "record": "p5-80",
    "page": 5,
    "box": [
     1761,
-    2440,
-    2052,
-    2486
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p5-112",
-   "page": 5,
-   "box": [
-    1975,
     2439,
     2049,
     2487
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
-   "record": "p5-113",
+   "record": "p5-81",
    "page": 5,
    "box": [
     2161,
-    2440,
-    2452,
-    2486
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p5-114",
-   "page": 5,
-   "box": [
-    2375,
     2439,
     2449,
     2487
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
-   "record": "p5-115",
+   "record": "p5-82",
    "page": 5,
    "box": [
-    1575,
+    1361,
     2639,
     1649,
     2687
@@ -2249,10 +1853,10 @@
    "confidence": "likely"
   },
   {
-   "record": "p5-116",
+   "record": "p5-83",
    "page": 5,
    "box": [
-    1975,
+    1761,
     2639,
     2049,
     2687
@@ -2261,10 +1865,10 @@
    "confidence": "likely"
   },
   {
-   "record": "p5-117",
+   "record": "p5-84",
    "page": 5,
    "box": [
-    2375,
+    2161,
     2639,
     2449,
     2687
@@ -2273,79 +1877,43 @@
    "confidence": "likely"
   },
   {
-   "record": "p5-118",
+   "record": "p5-85",
    "page": 5,
    "box": [
-    1360,
-    2689,
-    1652,
-    2735
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p5-119",
-   "page": 5,
-   "box": [
-    1575,
+    1361,
     2688,
     1649,
     2736
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p5-120",
-   "page": 5,
-   "box": [
-    1760,
-    2689,
-    2052,
-    2735
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p5-121",
+   "record": "p5-86",
    "page": 5,
    "box": [
-    1975,
+    1761,
     2688,
     2049,
     2736
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p5-122",
-   "page": 5,
-   "box": [
-    2160,
-    2689,
-    2452,
-    2735
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p5-123",
+   "record": "p5-87",
    "page": 5,
    "box": [
-    2375,
+    2161,
     2688,
     2449,
     2736
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
-   "record": "p5-124",
+   "record": "p5-88",
    "page": 5,
    "box": [
     1249,
@@ -2357,7 +1925,7 @@
    "confidence": "review"
   },
   {
-   "record": "p5-125",
+   "record": "p5-89",
    "page": 5,
    "box": [
     1364,
@@ -2369,7 +1937,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p5-126",
+   "record": "p5-90",
    "page": 5,
    "box": [
     1648,
@@ -2381,7 +1949,7 @@
    "confidence": "review"
   },
   {
-   "record": "p5-127",
+   "record": "p5-91",
    "page": 5,
    "box": [
     1764,
@@ -2393,7 +1961,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p5-128",
+   "record": "p5-92",
    "page": 5,
    "box": [
     2048,
@@ -2405,7 +1973,7 @@
    "confidence": "review"
   },
   {
-   "record": "p5-129",
+   "record": "p5-93",
    "page": 5,
    "box": [
     2164,
@@ -2540,46 +2108,46 @@
    "record": "p7-10",
    "page": 7,
    "box": [
-    1575,
+    1361,
     575,
     1650,
     675
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
    "record": "p7-11",
    "page": 7,
    "box": [
-    1975,
+    1764,
     575,
     2050,
     675
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
    "record": "p7-12",
    "page": 7,
    "box": [
-    2375,
+    2161,
     575,
     2449,
     675
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
    "record": "p7-13",
    "page": 7,
    "box": [
-    1361,
-    606.8,
-    1649,
-    674
+    1764,
+    675,
+    2050,
+    725
    ],
    "kind": "text",
    "confidence": "sure"
@@ -2588,10 +2156,10 @@
    "record": "p7-14",
    "page": 7,
    "box": [
-    1764,
-    606.8,
-    2052,
-    674
+    1361,
+    775,
+    1649,
+    825
    ],
    "kind": "text",
    "confidence": "sure"
@@ -2600,10 +2168,10 @@
    "record": "p7-15",
    "page": 7,
    "box": [
-    2161,
-    606.8,
-    2452,
-    674
+    1761,
+    776,
+    2052,
+    824
    ],
    "kind": "text",
    "confidence": "sure"
@@ -2612,10 +2180,10 @@
    "record": "p7-16",
    "page": 7,
    "box": [
-    1764,
-    676,
-    2164,
-    724
+    2161,
+    775,
+    2449,
+    825
    ],
    "kind": "text",
    "confidence": "sure"
@@ -2624,22 +2192,22 @@
    "record": "p7-17",
    "page": 7,
    "box": [
-    1975,
-    675,
-    2050,
-    725
+    1361,
+    825,
+    1649,
+    875
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
    "record": "p7-18",
    "page": 7,
    "box": [
-    1361,
-    776,
-    1652,
-    824
+    1761,
+    825,
+    2050,
+    875
    ],
    "kind": "text",
    "confidence": "sure"
@@ -2648,22 +2216,22 @@
    "record": "p7-19",
    "page": 7,
    "box": [
-    1575,
-    775,
-    1649,
-    825
+    2161,
+    825,
+    2449,
+    875
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
    "record": "p7-20",
    "page": 7,
    "box": [
-    1761,
-    776,
-    2052,
-    824
+    1361,
+    875,
+    1649,
+    925
    ],
    "kind": "text",
    "confidence": "sure"
@@ -2672,10 +2240,10 @@
    "record": "p7-21",
    "page": 7,
    "box": [
-    2161,
-    776,
-    2452,
-    824
+    1761,
+    875,
+    2050,
+    925
    ],
    "kind": "text",
    "confidence": "sure"
@@ -2684,22 +2252,22 @@
    "record": "p7-22",
    "page": 7,
    "box": [
-    2375,
-    775,
+    2161,
+    875,
     2449,
-    825
+    925
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
    "record": "p7-23",
    "page": 7,
    "box": [
     1361,
-    826,
-    1652,
-    874
+    925,
+    1649,
+    975
    ],
    "kind": "text",
    "confidence": "sure"
@@ -2708,22 +2276,22 @@
    "record": "p7-24",
    "page": 7,
    "box": [
-    1575,
-    825,
-    1649,
-    875
+    1761,
+    925,
+    2050,
+    975
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
    "record": "p7-25",
    "page": 7,
    "box": [
-    1761,
-    826,
-    2052,
-    874
+    2161,
+    925,
+    2449,
+    975
    ],
    "kind": "text",
    "confidence": "sure"
@@ -2732,22 +2300,22 @@
    "record": "p7-26",
    "page": 7,
    "box": [
-    1975,
-    825,
-    2050,
-    875
+    1361,
+    975,
+    1649,
+    1075
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
    "record": "p7-27",
    "page": 7,
    "box": [
     2161,
-    826,
-    2452,
-    874
+    975,
+    2449,
+    1075
    ],
    "kind": "text",
    "confidence": "sure"
@@ -2756,22 +2324,22 @@
    "record": "p7-28",
    "page": 7,
    "box": [
-    2375,
-    825,
-    2449,
-    875
+    1361,
+    1075,
+    1649,
+    1175
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
    "record": "p7-29",
    "page": 7,
    "box": [
-    1361,
-    876,
-    1652,
-    924
+    2164,
+    1075,
+    2449,
+    1175
    ],
    "kind": "text",
    "confidence": "sure"
@@ -2780,292 +2348,28 @@
    "record": "p7-30",
    "page": 7,
    "box": [
-    1575,
-    875,
-    1649,
-    925
+    2164,
+    1175,
+    2449,
+    1225
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
    "record": "p7-31",
    "page": 7,
    "box": [
-    1761,
-    876,
-    2052,
-    924
+    2164,
+    1225,
+    2449,
+    1275
    ],
    "kind": "text",
    "confidence": "sure"
   },
   {
    "record": "p7-32",
-   "page": 7,
-   "box": [
-    1975,
-    875,
-    2050,
-    925
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p7-33",
-   "page": 7,
-   "box": [
-    2161,
-    876,
-    2452,
-    924
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p7-34",
-   "page": 7,
-   "box": [
-    2375,
-    875,
-    2449,
-    925
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p7-35",
-   "page": 7,
-   "box": [
-    1361,
-    926,
-    1652,
-    974
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p7-36",
-   "page": 7,
-   "box": [
-    1575,
-    925,
-    1649,
-    975
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p7-37",
-   "page": 7,
-   "box": [
-    1761,
-    926,
-    2052,
-    974
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p7-38",
-   "page": 7,
-   "box": [
-    1975,
-    925,
-    2050,
-    975
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p7-39",
-   "page": 7,
-   "box": [
-    2161,
-    926,
-    2452,
-    974
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p7-40",
-   "page": 7,
-   "box": [
-    2375,
-    925,
-    2449,
-    975
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p7-41",
-   "page": 7,
-   "box": [
-    1575,
-    975,
-    1649,
-    1075
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p7-42",
-   "page": 7,
-   "box": [
-    2375,
-    975,
-    2449,
-    1075
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p7-43",
-   "page": 7,
-   "box": [
-    1361,
-    1006.8,
-    1652,
-    1074
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p7-44",
-   "page": 7,
-   "box": [
-    2161,
-    1006.8,
-    2452,
-    1074
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p7-45",
-   "page": 7,
-   "box": [
-    1575,
-    1075,
-    1649,
-    1175
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p7-46",
-   "page": 7,
-   "box": [
-    2375,
-    1075,
-    2449,
-    1175
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p7-47",
-   "page": 7,
-   "box": [
-    1361,
-    1106.8,
-    1652,
-    1174
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p7-48",
-   "page": 7,
-   "box": [
-    2164,
-    1106.8,
-    2452,
-    1174
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p7-49",
-   "page": 7,
-   "box": [
-    2375,
-    1175,
-    2449,
-    1225
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p7-50",
-   "page": 7,
-   "box": [
-    2164,
-    1176,
-    2452,
-    1224
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p7-51",
-   "page": 7,
-   "box": [
-    2375,
-    1225,
-    2449,
-    1275
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p7-52",
-   "page": 7,
-   "box": [
-    2164,
-    1226,
-    2452,
-    1274
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p7-53",
-   "page": 7,
-   "box": [
-    1761,
-    1256.8,
-    2452,
-    1325
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p7-54",
    "page": 7,
    "box": [
     1975,
@@ -3077,7 +2381,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p7-55",
+   "record": "p7-33",
    "page": 7,
    "box": [
     1136,
@@ -3089,7 +2393,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p7-56",
+   "record": "p7-34",
    "page": 7,
    "box": [
     1761,
@@ -3101,7 +2405,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p7-57",
+   "record": "p7-35",
    "page": 7,
    "box": [
     1363,
@@ -3113,7 +2417,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p7-58",
+   "record": "p7-36",
    "page": 7,
    "box": [
     1660,
@@ -3125,7 +2429,7 @@
    "confidence": "review"
   },
   {
-   "record": "p7-59",
+   "record": "p7-37",
    "page": 7,
    "box": [
     1763,
@@ -3137,7 +2441,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p7-60",
+   "record": "p7-38",
    "page": 7,
    "box": [
     2163,
@@ -3149,7 +2453,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p7-61",
+   "record": "p7-39",
    "page": 7,
    "box": [
     1363,
@@ -3161,7 +2465,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p7-62",
+   "record": "p7-40",
    "page": 7,
    "box": [
     1975,
@@ -3173,7 +2477,7 @@
    "confidence": "review"
   },
   {
-   "record": "p7-63",
+   "record": "p7-41",
    "page": 7,
    "box": [
     2163,
@@ -3185,7 +2489,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p7-64",
+   "record": "p7-42",
    "page": 7,
    "box": [
     1363,
@@ -3197,7 +2501,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p7-65",
+   "record": "p7-43",
    "page": 7,
    "box": [
     1763,
@@ -3209,7 +2513,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p7-66",
+   "record": "p7-44",
    "page": 7,
    "box": [
     2163,
@@ -3221,7 +2525,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p7-67",
+   "record": "p7-45",
    "page": 7,
    "box": [
     1136,
@@ -3233,223 +2537,115 @@
    "confidence": "sure"
   },
   {
-   "record": "p7-68",
+   "record": "p7-46",
    "page": 7,
    "box": [
     1361,
-    1677,
-    1652,
-    1724
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p7-69",
-   "page": 7,
-   "box": [
-    1575,
     1676,
     1649,
     1725
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p7-70",
-   "page": 7,
-   "box": [
-    1761,
-    1677,
-    2052,
-    1724
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p7-71",
+   "record": "p7-47",
    "page": 7,
    "box": [
-    1975,
+    1761,
     1676,
     2050,
     1725
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p7-72",
-   "page": 7,
-   "box": [
-    2161,
-    1677,
-    2452,
-    1724
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p7-73",
+   "record": "p7-48",
    "page": 7,
    "box": [
-    2375,
+    2161,
     1676,
     2449,
     1725
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p7-74",
-   "page": 7,
-   "box": [
-    1361,
-    1726,
-    1652,
-    1774
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p7-75",
+   "record": "p7-49",
    "page": 7,
    "box": [
-    1575,
+    1361,
     1725,
     1649,
     1775
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p7-76",
-   "page": 7,
-   "box": [
-    1761,
-    1726,
-    2052,
-    1774
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p7-77",
+   "record": "p7-50",
    "page": 7,
    "box": [
-    1975,
+    1761,
     1725,
     2050,
     1775
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p7-78",
-   "page": 7,
-   "box": [
-    2161,
-    1726,
-    2452,
-    1774
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p7-79",
+   "record": "p7-51",
    "page": 7,
    "box": [
-    2375,
+    2161,
     1725,
     2449,
     1775
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p7-80",
-   "page": 7,
-   "box": [
-    1361,
-    1776,
-    1652,
-    1824
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p7-81",
+   "record": "p7-52",
    "page": 7,
    "box": [
-    1575,
+    1361,
     1775,
     1649,
     1825
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p7-82",
-   "page": 7,
-   "box": [
-    1761,
-    1776,
-    2052,
-    1824
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p7-83",
+   "record": "p7-53",
    "page": 7,
    "box": [
-    1975,
+    1761,
     1775,
     2050,
     1825
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p7-84",
-   "page": 7,
-   "box": [
-    2161,
-    1776,
-    2452,
-    1824
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p7-85",
+   "record": "p7-54",
    "page": 7,
    "box": [
-    2375,
+    2161,
     1775,
     2449,
     1825
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
-   "record": "p7-86",
+   "record": "p7-55",
    "page": 7,
    "box": [
     1136,
@@ -3461,7 +2657,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p7-87",
+   "record": "p7-56",
    "page": 7,
    "box": [
     1575,
@@ -3473,7 +2669,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p7-88",
+   "record": "p7-57",
    "page": 7,
    "box": [
     2049,
@@ -3485,7 +2681,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p7-89",
+   "record": "p7-58",
    "page": 7,
    "box": [
     2375,
@@ -3497,7 +2693,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p7-90",
+   "record": "p7-59",
    "page": 7,
    "box": [
     1363,
@@ -3509,7 +2705,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p7-91",
+   "record": "p7-60",
    "page": 7,
    "box": [
     2163,
@@ -3521,7 +2717,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p7-92",
+   "record": "p7-61",
    "page": 7,
    "box": [
     1250,
@@ -3533,34 +2729,22 @@
    "confidence": "likely"
   },
   {
-   "record": "p7-93",
+   "record": "p7-62",
    "page": 7,
    "box": [
     2164,
-    1976,
-    2452,
-    2024
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p7-94",
-   "page": 7,
-   "box": [
-    2375,
     1975,
     2449,
     2025
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
-   "record": "p7-95",
+   "record": "p7-63",
    "page": 7,
    "box": [
-    2375,
+    2164,
     2025,
     2449,
     2075
@@ -3569,7 +2753,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p7-96",
+   "record": "p7-64",
    "page": 7,
    "box": [
     1363,
@@ -3581,7 +2765,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p7-97",
+   "record": "p7-65",
    "page": 7,
    "box": [
     1763,
@@ -3593,7 +2777,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p7-98",
+   "record": "p7-66",
    "page": 7,
    "box": [
     2163,
@@ -3605,82 +2789,46 @@
    "confidence": "sure"
   },
   {
-   "record": "p7-99",
+   "record": "p7-67",
    "page": 7,
    "box": [
     1361,
-    2126,
-    1652,
-    2173
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p7-100",
-   "page": 7,
-   "box": [
-    1575,
     2125,
     1649,
     2174
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
-   "record": "p7-101",
+   "record": "p7-68",
    "page": 7,
    "box": [
     1761,
-    2126,
-    2052,
-    2173
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p7-102",
-   "page": 7,
-   "box": [
-    1975,
     2125,
     2049,
     2174
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
-   "record": "p7-103",
+   "record": "p7-69",
    "page": 7,
    "box": [
     2161,
-    2126,
-    2452,
-    2173
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p7-104",
-   "page": 7,
-   "box": [
-    2375,
     2125,
     2449,
     2174
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
-   "record": "p7-105",
+   "record": "p7-70",
    "page": 7,
    "box": [
-    1575,
+    1361,
     2176,
     1649,
     2225
@@ -3689,10 +2837,10 @@
    "confidence": "likely"
   },
   {
-   "record": "p7-106",
+   "record": "p7-71",
    "page": 7,
    "box": [
-    1975,
+    1761,
     2176,
     2049,
     2225
@@ -3701,10 +2849,10 @@
    "confidence": "likely"
   },
   {
-   "record": "p7-107",
+   "record": "p7-72",
    "page": 7,
    "box": [
-    2375,
+    2161,
     2176,
     2449,
     2225
@@ -3713,10 +2861,10 @@
    "confidence": "likely"
   },
   {
-   "record": "p7-108",
+   "record": "p7-73",
    "page": 7,
    "box": [
-    1575,
+    1361,
     2276,
     1649,
     2325
@@ -3725,10 +2873,10 @@
    "confidence": "likely"
   },
   {
-   "record": "p7-109",
+   "record": "p7-74",
    "page": 7,
    "box": [
-    1975,
+    1761,
     2276,
     2049,
     2325
@@ -3737,10 +2885,10 @@
    "confidence": "likely"
   },
   {
-   "record": "p7-110",
+   "record": "p7-75",
    "page": 7,
    "box": [
-    2375,
+    2161,
     2276,
     2449,
     2325
@@ -3749,10 +2897,10 @@
    "confidence": "likely"
   },
   {
-   "record": "p7-111",
+   "record": "p7-76",
    "page": 7,
    "box": [
-    1575,
+    1361,
     2476,
     1649,
     2525
@@ -3761,10 +2909,10 @@
    "confidence": "likely"
   },
   {
-   "record": "p7-112",
+   "record": "p7-77",
    "page": 7,
    "box": [
-    1975,
+    1761,
     2476,
     2049,
     2525
@@ -3773,10 +2921,10 @@
    "confidence": "likely"
   },
   {
-   "record": "p7-113",
+   "record": "p7-78",
    "page": 7,
    "box": [
-    2375,
+    2161,
     2476,
     2449,
     2525
@@ -3785,79 +2933,43 @@
    "confidence": "likely"
   },
   {
-   "record": "p7-114",
+   "record": "p7-79",
    "page": 7,
    "box": [
-    1360,
-    2526,
-    1652,
-    2573
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p7-115",
-   "page": 7,
-   "box": [
-    1575,
+    1361,
     2525,
     1649,
     2574
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p7-116",
-   "page": 7,
-   "box": [
-    1760,
-    2526,
-    2052,
-    2573
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p7-117",
+   "record": "p7-80",
    "page": 7,
    "box": [
-    1975,
+    1761,
     2525,
     2049,
     2574
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p7-118",
-   "page": 7,
-   "box": [
-    2160,
-    2526,
-    2452,
-    2573
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p7-119",
+   "record": "p7-81",
    "page": 7,
    "box": [
-    2375,
+    2161,
     2525,
     2449,
     2574
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
-   "record": "p7-120",
+   "record": "p7-82",
    "page": 7,
    "box": [
     1249,
@@ -3869,7 +2981,7 @@
    "confidence": "review"
   },
   {
-   "record": "p7-121",
+   "record": "p7-83",
    "page": 7,
    "box": [
     1364,
@@ -3881,7 +2993,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p7-122",
+   "record": "p7-84",
    "page": 7,
    "box": [
     1648,
@@ -3893,7 +3005,7 @@
    "confidence": "review"
   },
   {
-   "record": "p7-123",
+   "record": "p7-85",
    "page": 7,
    "box": [
     1764,
@@ -3905,7 +3017,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p7-124",
+   "record": "p7-86",
    "page": 7,
    "box": [
     2048,
@@ -3917,7 +3029,7 @@
    "confidence": "review"
   },
   {
-   "record": "p7-125",
+   "record": "p7-87",
    "page": 7,
    "box": [
     2164,
@@ -3929,7 +3041,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p7-126",
+   "record": "p7-88",
    "page": 7,
    "box": [
     1250,
@@ -3941,7 +3053,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p7-127",
+   "record": "p7-89",
    "page": 7,
    "box": [
     2051,
@@ -4076,76 +3188,40 @@
    "record": "p9-10",
    "page": 9,
    "box": [
-    1576,
+    1362,
     488,
     1650,
     588
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
    "record": "p9-11",
    "page": 9,
    "box": [
-    1976,
+    1762,
     488,
     2050,
     588
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
    "record": "p9-12",
    "page": 9,
    "box": [
-    2376,
+    2162,
     488,
     2450,
     588
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
    "record": "p9-13",
-   "page": 9,
-   "box": [
-    1362,
-    519.8,
-    1653,
-    587
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p9-14",
-   "page": 9,
-   "box": [
-    1762,
-    519.8,
-    2053,
-    587
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p9-15",
-   "page": 9,
-   "box": [
-    2162,
-    519.8,
-    2453,
-    587
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p9-16",
    "page": 9,
    "box": [
     1252,
@@ -4157,7 +3233,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p9-17",
+   "record": "p9-14",
    "page": 9,
    "box": [
     1649,
@@ -4169,13 +3245,49 @@
    "confidence": "sure"
   },
   {
-   "record": "p9-18",
+   "record": "p9-15",
    "page": 9,
    "box": [
     2162,
-    589,
-    2453,
-    637
+    588,
+    2450,
+    638
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p9-16",
+   "page": 9,
+   "box": [
+    1364,
+    688,
+    1650,
+    838
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p9-17",
+   "page": 9,
+   "box": [
+    1364,
+    838,
+    1650,
+    975
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p9-18",
+   "page": 9,
+   "box": [
+    1364,
+    975,
+    1650,
+    1025
    ],
    "kind": "text",
    "confidence": "sure"
@@ -4184,34 +3296,34 @@
    "record": "p9-19",
    "page": 9,
    "box": [
-    2376,
-    588,
-    2450,
-    638
+    1362,
+    1025,
+    1650,
+    1075
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
    "record": "p9-20",
    "page": 9,
    "box": [
-    1576,
-    688,
-    1650,
-    838
+    1762,
+    956.8,
+    2053,
+    1024
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
    "record": "p9-21",
    "page": 9,
    "box": [
-    1364,
-    769.8,
-    1653,
-    837
+    1762,
+    1025,
+    2050,
+    1075
    ],
    "kind": "text",
    "confidence": "sure"
@@ -4220,22 +3332,22 @@
    "record": "p9-22",
    "page": 9,
    "box": [
-    1576,
-    838,
-    1650,
-    975
+    2162,
+    956.8,
+    2453,
+    1024
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
    "record": "p9-23",
    "page": 9,
    "box": [
-    1364,
-    906.8,
-    1653,
-    974
+    2162,
+    1025,
+    2450,
+    1075
    ],
    "kind": "text",
    "confidence": "sure"
@@ -4245,9 +3357,9 @@
    "page": 9,
    "box": [
     1362,
-    976,
-    1653,
-    1024
+    1075,
+    1650,
+    1125
    ],
    "kind": "text",
    "confidence": "sure"
@@ -4257,9 +3369,9 @@
    "page": 9,
    "box": [
     1362,
-    1026,
-    1653,
-    1074
+    1125,
+    1650,
+    1175
    ],
    "kind": "text",
    "confidence": "sure"
@@ -4268,34 +3380,34 @@
    "record": "p9-26",
    "page": 9,
    "box": [
-    1576,
-    975,
+    1362,
+    1175,
     1650,
-    1025
+    1275
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
    "record": "p9-27",
    "page": 9,
    "box": [
-    1576,
-    1025,
-    1650,
-    1075
+    1762,
+    1075,
+    2050,
+    1125
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
    "record": "p9-28",
    "page": 9,
    "box": [
     1762,
-    956.8,
-    2053,
-    1024
+    1125,
+    2050,
+    1175
    ],
    "kind": "text",
    "confidence": "sure"
@@ -4304,10 +3416,10 @@
    "record": "p9-29",
    "page": 9,
    "box": [
-    1762,
-    1026,
-    2053,
-    1074
+    2162,
+    1075,
+    2450,
+    1125
    ],
    "kind": "text",
    "confidence": "sure"
@@ -4316,22 +3428,22 @@
    "record": "p9-30",
    "page": 9,
    "box": [
-    1976,
-    1025,
-    2050,
-    1075
+    2162,
+    1125,
+    2450,
+    1175
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
    "record": "p9-31",
    "page": 9,
    "box": [
     2162,
-    956.8,
-    2453,
-    1024
+    1175,
+    2450,
+    1275
    ],
    "kind": "text",
    "confidence": "sure"
@@ -4340,10 +3452,10 @@
    "record": "p9-32",
    "page": 9,
    "box": [
-    2162,
-    1026,
-    2453,
-    1074
+    1362,
+    1275,
+    1650,
+    1375
    ],
    "kind": "text",
    "confidence": "sure"
@@ -4352,259 +3464,19 @@
    "record": "p9-33",
    "page": 9,
    "box": [
-    2376,
-    1025,
+    2162,
+    1275,
     2450,
-    1075
+    1375
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
    "record": "p9-34",
    "page": 9,
    "box": [
-    1362,
-    1076,
-    1653,
-    1124
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p9-35",
-   "page": 9,
-   "box": [
-    1362,
-    1126,
-    1653,
-    1174
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p9-36",
-   "page": 9,
-   "box": [
-    1576,
-    1075,
-    1650,
-    1125
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p9-37",
-   "page": 9,
-   "box": [
-    1576,
-    1125,
-    1650,
-    1175
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p9-38",
-   "page": 9,
-   "box": [
-    1576,
-    1175,
-    1650,
-    1275
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p9-39",
-   "page": 9,
-   "box": [
-    1762,
-    1076,
-    2053,
-    1124
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p9-40",
-   "page": 9,
-   "box": [
-    1976,
-    1075,
-    2050,
-    1125
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p9-41",
-   "page": 9,
-   "box": [
-    1762,
-    1126,
-    2053,
-    1174
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p9-42",
-   "page": 9,
-   "box": [
-    1976,
-    1125,
-    2050,
-    1175
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p9-43",
-   "page": 9,
-   "box": [
-    2162,
-    1076,
-    2453,
-    1124
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p9-44",
-   "page": 9,
-   "box": [
-    2162,
-    1126,
-    2453,
-    1174
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p9-45",
-   "page": 9,
-   "box": [
-    2376,
-    1075,
-    2450,
-    1125
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p9-46",
-   "page": 9,
-   "box": [
-    2376,
-    1125,
-    2450,
-    1175
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p9-47",
-   "page": 9,
-   "box": [
-    2376,
-    1175,
-    2450,
-    1275
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p9-48",
-   "page": 9,
-   "box": [
-    1362,
-    1206.8,
-    1653,
-    1274
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p9-49",
-   "page": 9,
-   "box": [
-    2162,
-    1206.8,
-    2453,
-    1274
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p9-50",
-   "page": 9,
-   "box": [
-    1576,
-    1275,
-    1650,
-    1375
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p9-51",
-   "page": 9,
-   "box": [
-    2376,
-    1275,
-    2450,
-    1375
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p9-52",
-   "page": 9,
-   "box": [
-    1362,
-    1306.8,
-    1653,
-    1374
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p9-53",
-   "page": 9,
-   "box": [
-    2162,
-    1306.8,
-    2453,
-    1374
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p9-54",
-   "page": 9,
-   "box": [
-    1576,
+    1364,
     1375,
     1650,
     1475
@@ -4613,7 +3485,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p9-55",
+   "record": "p9-35",
    "page": 9,
    "box": [
     2162,
@@ -4625,31 +3497,19 @@
    "confidence": "review"
   },
   {
-   "record": "p9-56",
+   "record": "p9-36",
    "page": 9,
    "box": [
-    1362,
-    1476,
-    1653,
-    1524
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p9-57",
-   "page": 9,
-   "box": [
-    1576,
+    1364,
     1475,
     1650,
     1525
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
-   "record": "p9-58",
+   "record": "p9-37",
    "page": 9,
    "box": [
     832,
@@ -4661,31 +3521,19 @@
    "confidence": "review"
   },
   {
-   "record": "p9-59",
+   "record": "p9-38",
    "page": 9,
    "box": [
-    1576,
+    1364,
     1526,
     1650,
     1625
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p9-60",
-   "page": 9,
-   "box": [
-    1364,
-    1556.8,
-    1653,
-    1624
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p9-61",
+   "record": "p9-39",
    "page": 9,
    "box": [
     836,
@@ -4697,7 +3545,7 @@
    "confidence": "review"
   },
   {
-   "record": "p9-62",
+   "record": "p9-40",
    "page": 9,
    "box": [
     1762,
@@ -4709,7 +3557,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p9-63",
+   "record": "p9-41",
    "page": 9,
    "box": [
     2162,
@@ -4721,7 +3569,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p9-64",
+   "record": "p9-42",
    "page": 9,
    "box": [
     1143,
@@ -4733,10 +3581,10 @@
    "confidence": "review"
   },
   {
-   "record": "p9-65",
+   "record": "p9-43",
    "page": 9,
    "box": [
-    1976,
+    1762,
     1725,
     2050,
     1925
@@ -4745,10 +3593,10 @@
    "confidence": "likely"
   },
   {
-   "record": "p9-66",
+   "record": "p9-44",
    "page": 9,
    "box": [
-    2376,
+    2162,
     1725,
     2450,
     1925
@@ -4757,7 +3605,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p9-67",
+   "record": "p9-45",
    "page": 9,
    "box": [
     1137,
@@ -4769,7 +3617,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p9-68",
+   "record": "p9-46",
    "page": 9,
    "box": [
     1363,
@@ -4781,7 +3629,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p9-69",
+   "record": "p9-47",
    "page": 9,
    "box": [
     1763,
@@ -4793,7 +3641,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p9-70",
+   "record": "p9-48",
    "page": 9,
    "box": [
     2061,
@@ -4805,7 +3653,7 @@
    "confidence": "review"
   },
   {
-   "record": "p9-71",
+   "record": "p9-49",
    "page": 9,
    "box": [
     2163,
@@ -4817,7 +3665,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p9-72",
+   "record": "p9-50",
    "page": 9,
    "box": [
     1363,
@@ -4829,7 +3677,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p9-73",
+   "record": "p9-51",
    "page": 9,
    "box": [
     1763,
@@ -4841,7 +3689,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p9-74",
+   "record": "p9-52",
    "page": 9,
    "box": [
     2376,
@@ -4853,7 +3701,7 @@
    "confidence": "review"
   },
   {
-   "record": "p9-75",
+   "record": "p9-53",
    "page": 9,
    "box": [
     1363,
@@ -4865,7 +3713,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p9-76",
+   "record": "p9-54",
    "page": 9,
    "box": [
     1763,
@@ -4877,7 +3725,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p9-77",
+   "record": "p9-55",
    "page": 9,
    "box": [
     2163,
@@ -4889,7 +3737,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p9-78",
+   "record": "p9-56",
    "page": 9,
    "box": [
     1137,
@@ -4901,223 +3749,115 @@
    "confidence": "sure"
   },
   {
-   "record": "p9-79",
+   "record": "p9-57",
    "page": 9,
    "box": [
     1362,
-    2077,
-    1653,
-    2124
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p9-80",
-   "page": 9,
-   "box": [
-    1576,
     2076,
     1650,
     2125
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p9-81",
-   "page": 9,
-   "box": [
-    1762,
-    2077,
-    2053,
-    2124
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p9-82",
+   "record": "p9-58",
    "page": 9,
    "box": [
-    1976,
+    1762,
     2076,
     2050,
     2125
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p9-83",
-   "page": 9,
-   "box": [
-    2162,
-    2077,
-    2453,
-    2124
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p9-84",
+   "record": "p9-59",
    "page": 9,
    "box": [
-    2376,
+    2162,
     2076,
     2450,
     2125
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p9-85",
-   "page": 9,
-   "box": [
-    1362,
-    2126,
-    1653,
-    2174
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p9-86",
+   "record": "p9-60",
    "page": 9,
    "box": [
-    1576,
+    1362,
     2125,
     1650,
     2175
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p9-87",
-   "page": 9,
-   "box": [
-    1762,
-    2126,
-    2053,
-    2174
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p9-88",
+   "record": "p9-61",
    "page": 9,
    "box": [
-    1976,
+    1762,
     2125,
     2050,
     2175
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p9-89",
-   "page": 9,
-   "box": [
-    2162,
-    2126,
-    2453,
-    2174
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p9-90",
+   "record": "p9-62",
    "page": 9,
    "box": [
-    2376,
+    2162,
     2125,
     2450,
     2175
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p9-91",
-   "page": 9,
-   "box": [
-    1362,
-    2176,
-    1653,
-    2224
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p9-92",
+   "record": "p9-63",
    "page": 9,
    "box": [
-    1576,
+    1362,
     2175,
     1650,
     2225
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p9-93",
-   "page": 9,
-   "box": [
-    1762,
-    2176,
-    2053,
-    2224
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p9-94",
+   "record": "p9-64",
    "page": 9,
    "box": [
-    1976,
+    1762,
     2175,
     2050,
     2225
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p9-95",
-   "page": 9,
-   "box": [
-    2162,
-    2176,
-    2453,
-    2224
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p9-96",
+   "record": "p9-65",
    "page": 9,
    "box": [
-    2376,
+    2162,
     2175,
     2450,
     2225
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
-   "record": "p9-97",
+   "record": "p9-66",
    "page": 9,
    "box": [
     1137,
@@ -5129,7 +3869,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p9-98",
+   "record": "p9-67",
    "page": 9,
    "box": [
     2049,
@@ -5141,7 +3881,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p9-99",
+   "record": "p9-68",
    "page": 9,
    "box": [
     2376,
@@ -5153,7 +3893,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p9-100",
+   "record": "p9-69",
    "page": 9,
    "box": [
     1261,
@@ -5165,7 +3905,7 @@
    "confidence": "review"
   },
   {
-   "record": "p9-101",
+   "record": "p9-70",
    "page": 9,
    "box": [
     1376,
@@ -5177,7 +3917,7 @@
    "confidence": "review"
   },
   {
-   "record": "p9-102",
+   "record": "p9-71",
    "page": 9,
    "box": [
     1650,
@@ -5189,7 +3929,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p9-103",
+   "record": "p9-72",
    "page": 9,
    "box": [
     2376,
@@ -5201,7 +3941,7 @@
    "confidence": "review"
   },
   {
-   "record": "p9-104",
+   "record": "p9-73",
    "page": 9,
    "box": [
     2163,
@@ -5213,79 +3953,43 @@
    "confidence": "sure"
   },
   {
-   "record": "p9-105",
+   "record": "p9-74",
    "page": 9,
    "box": [
     1362,
-    2376,
-    1653,
-    2424
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p9-106",
-   "page": 9,
-   "box": [
-    1576,
     2375,
     1650,
     2425
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p9-107",
-   "page": 9,
-   "box": [
-    1762,
-    2376,
-    2053,
-    2424
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p9-108",
+   "record": "p9-75",
    "page": 9,
    "box": [
-    1976,
+    1762,
     2375,
     2050,
     2425
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p9-109",
-   "page": 9,
-   "box": [
-    2162,
-    2376,
-    2453,
-    2424
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p9-110",
+   "record": "p9-76",
    "page": 9,
    "box": [
-    2376,
+    2162,
     2375,
     2450,
     2425
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
-   "record": "p9-111",
+   "record": "p9-77",
    "page": 9,
    "box": [
     1137,
@@ -5297,7 +4001,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p9-112",
+   "record": "p9-78",
    "page": 9,
    "box": [
     1576,
@@ -5309,7 +4013,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p9-113",
+   "record": "p9-79",
    "page": 9,
    "box": [
     1650,
@@ -5321,7 +4025,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p9-114",
+   "record": "p9-80",
    "page": 9,
    "box": [
     1976,
@@ -5333,7 +4037,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p9-115",
+   "record": "p9-81",
    "page": 9,
    "box": [
     2049,
@@ -5345,7 +4049,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p9-116",
+   "record": "p9-82",
    "page": 9,
    "box": [
     2376,
@@ -5357,7 +4061,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p9-117",
+   "record": "p9-83",
    "page": 9,
    "box": [
     1576,
@@ -5369,7 +4073,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p9-118",
+   "record": "p9-84",
    "page": 9,
    "box": [
     1251,
@@ -5381,7 +4085,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p9-119",
+   "record": "p9-85",
    "page": 9,
    "box": [
     1576,
@@ -5393,7 +4097,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p9-120",
+   "record": "p9-86",
    "page": 9,
    "box": [
     1652,
@@ -5405,7 +4109,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p9-121",
+   "record": "p9-87",
    "page": 9,
    "box": [
     2051,
@@ -5432,7 +4136,7 @@
    "record": "p10-1",
    "page": 10,
    "box": [
-    1575,
+    1361,
     251,
     1649,
     300
@@ -5445,9 +4149,9 @@
    "page": 10,
    "box": [
     1761,
-    252,
-    2052,
-    299
+    251,
+    2050,
+    300
    ],
    "kind": "text",
    "confidence": "sure"
@@ -5456,9 +4160,9 @@
    "record": "p10-3",
    "page": 10,
    "box": [
-    1975,
+    2161,
     251,
-    2050,
+    2449,
     300
    ],
    "kind": "text",
@@ -5468,19 +4172,7 @@
    "record": "p10-4",
    "page": 10,
    "box": [
-    2375,
-    251,
-    2449,
-    300
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p10-5",
-   "page": 10,
-   "box": [
-    1975,
+    1761,
     300,
     2050,
     350
@@ -5489,10 +4181,10 @@
    "confidence": "likely"
   },
   {
-   "record": "p10-6",
+   "record": "p10-5",
    "page": 10,
    "box": [
-    1975,
+    1761,
     401,
     2050,
     450
@@ -5501,7 +4193,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p10-7",
+   "record": "p10-6",
    "page": 10,
    "box": [
     1361,
@@ -5513,10 +4205,10 @@
    "confidence": "sure"
   },
   {
-   "record": "p10-8",
+   "record": "p10-7",
    "page": 10,
    "box": [
-    1975,
+    1761,
     450,
     2050,
     500
@@ -5525,10 +4217,10 @@
    "confidence": "likely"
   },
   {
-   "record": "p10-9",
+   "record": "p10-8",
    "page": 10,
    "box": [
-    1575,
+    1361,
     551,
     1649,
     600
@@ -5537,10 +4229,10 @@
    "confidence": "likely"
   },
   {
-   "record": "p10-10",
+   "record": "p10-9",
    "page": 10,
    "box": [
-    1975,
+    1761,
     551,
     2050,
     600
@@ -5549,7 +4241,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p10-11",
+   "record": "p10-10",
    "page": 10,
    "box": [
     2164,
@@ -5561,31 +4253,19 @@
    "confidence": "sure"
   },
   {
-   "record": "p10-12",
+   "record": "p10-11",
    "page": 10,
    "box": [
-    2161,
-    680.8,
-    2452,
-    748
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p10-13",
-   "page": 10,
-   "box": [
-    2375,
+    2164,
     650,
     2449,
     749
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
-   "record": "p10-14",
+   "record": "p10-12",
    "page": 10,
    "box": [
     1360,
@@ -5597,7 +4277,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p10-15",
+   "record": "p10-13",
    "page": 10,
    "box": [
     1760,
@@ -5609,7 +4289,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p10-16",
+   "record": "p10-14",
    "page": 10,
    "box": [
     2160,
@@ -5621,7 +4301,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p10-17",
+   "record": "p10-15",
    "page": 10,
    "box": [
     1249,
@@ -5633,7 +4313,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p10-18",
+   "record": "p10-16",
    "page": 10,
    "box": [
     1364,
@@ -5645,7 +4325,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p10-19",
+   "record": "p10-17",
    "page": 10,
    "box": [
     1648,
@@ -5657,7 +4337,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p10-20",
+   "record": "p10-18",
    "page": 10,
    "box": [
     1764,
@@ -5669,7 +4349,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p10-21",
+   "record": "p10-19",
    "page": 10,
    "box": [
     2048,
@@ -5681,7 +4361,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p10-22",
+   "record": "p10-20",
    "page": 10,
    "box": [
     2164,
@@ -5732,25 +4412,25 @@
    "record": "p11-3",
    "page": 11,
    "box": [
-    1975,
+    1761,
     425,
     2050,
     525
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
    "record": "p11-4",
    "page": 11,
    "box": [
-    2375,
+    2161,
     425,
     2449,
     525
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
    "record": "p11-5",
@@ -5768,30 +4448,6 @@
    "record": "p11-6",
    "page": 11,
    "box": [
-    1761,
-    456.8,
-    2052,
-    524
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p11-7",
-   "page": 11,
-   "box": [
-    2161,
-    456.8,
-    2452,
-    524
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p11-8",
-   "page": 11,
-   "box": [
     1136,
     526,
     1251,
@@ -5801,103 +4457,55 @@
    "confidence": "sure"
   },
   {
-   "record": "p11-9",
+   "record": "p11-7",
    "page": 11,
    "box": [
-    1575,
+    1361,
     525,
     1649,
     625
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
-   "record": "p11-10",
+   "record": "p11-8",
    "page": 11,
    "box": [
-    1975,
+    1761,
     525,
     2050,
     625
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
-   "record": "p11-11",
+   "record": "p11-9",
    "page": 11,
    "box": [
-    2375,
+    2161,
     525,
     2449,
     625
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
-   "record": "p11-12",
+   "record": "p11-10",
    "page": 11,
    "box": [
     1361,
-    556.8,
-    1652,
-    624
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p11-13",
-   "page": 11,
-   "box": [
-    1761,
-    556.8,
-    2052,
-    624
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p11-14",
-   "page": 11,
-   "box": [
-    2161,
-    556.8,
-    2452,
-    624
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p11-15",
-   "page": 11,
-   "box": [
-    1361,
-    626,
-    1652,
-    674
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p11-16",
-   "page": 11,
-   "box": [
-    1575,
     625,
     1649,
     675
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
-   "record": "p11-17",
+   "record": "p11-11",
    "page": 11,
    "box": [
     850,
@@ -5909,7 +4517,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p11-18",
+   "record": "p11-12",
    "page": 11,
    "box": [
     1136,
@@ -5921,31 +4529,19 @@
    "confidence": "sure"
   },
   {
-   "record": "p11-19",
+   "record": "p11-13",
    "page": 11,
    "box": [
-    1575,
+    1361,
     675,
     1649,
     825
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p11-20",
-   "page": 11,
-   "box": [
-    1361,
-    756.8,
-    1652,
-    824
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p11-21",
+   "record": "p11-14",
    "page": 11,
    "box": [
     1761,
@@ -5957,7 +4553,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p11-22",
+   "record": "p11-15",
    "page": 11,
    "box": [
     2161,
@@ -5969,55 +4565,31 @@
    "confidence": "sure"
   },
   {
-   "record": "p11-23",
+   "record": "p11-16",
    "page": 11,
    "box": [
     1364,
-    826,
-    1652,
-    874
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p11-24",
-   "page": 11,
-   "box": [
-    1575,
     825,
     1649,
     875
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p11-25",
-   "page": 11,
-   "box": [
-    1364,
-    876,
-    1764,
-    924
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p11-26",
+   "record": "p11-17",
    "page": 11,
    "box": [
-    1575,
+    1364,
     875,
     1649,
     925
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
-   "record": "p11-27",
+   "record": "p11-18",
    "page": 11,
    "box": [
     2049,
@@ -6029,25 +4601,133 @@
    "confidence": "sure"
   },
   {
-   "record": "p11-28",
+   "record": "p11-19",
    "page": 11,
    "box": [
-    2375,
+    2164,
     975,
     2449,
     1125
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
+  },
+  {
+   "record": "p11-20",
+   "page": 11,
+   "box": [
+    1361,
+    1106.8,
+    1652,
+    1174
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p11-21",
+   "page": 11,
+   "box": [
+    1761,
+    1106.8,
+    2052,
+    1174
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p11-22",
+   "page": 11,
+   "box": [
+    2164,
+    1125,
+    2449,
+    1175
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p11-23",
+   "page": 11,
+   "box": [
+    1361,
+    1175,
+    1649,
+    1225
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p11-24",
+   "page": 11,
+   "box": [
+    1761,
+    1175,
+    2049,
+    1225
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p11-25",
+   "page": 11,
+   "box": [
+    2161,
+    1175,
+    2449,
+    1225
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p11-26",
+   "page": 11,
+   "box": [
+    1361,
+    1225,
+    1649,
+    1275
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p11-27",
+   "page": 11,
+   "box": [
+    1761,
+    1225,
+    2049,
+    1275
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p11-28",
+   "page": 11,
+   "box": [
+    2161,
+    1225,
+    2449,
+    1275
+   ],
+   "kind": "text",
+   "confidence": "sure"
   },
   {
    "record": "p11-29",
    "page": 11,
    "box": [
-    2164,
-    1056.8,
-    2452,
-    1124
+    1364,
+    1275,
+    1649,
+    1325
    ],
    "kind": "text",
    "confidence": "sure"
@@ -6056,10 +4736,10 @@
    "record": "p11-30",
    "page": 11,
    "box": [
-    1361,
-    1106.8,
-    1652,
-    1174
+    1761,
+    1275,
+    2049,
+    1325
    ],
    "kind": "text",
    "confidence": "sure"
@@ -6068,10 +4748,10 @@
    "record": "p11-31",
    "page": 11,
    "box": [
-    1761,
-    1106.8,
-    2052,
-    1174
+    2161,
+    1275,
+    2449,
+    1325
    ],
    "kind": "text",
    "confidence": "sure"
@@ -6080,10 +4760,10 @@
    "record": "p11-32",
    "page": 11,
    "box": [
-    2161,
-    1126,
-    2452,
-    1174
+    1364,
+    1325,
+    1649,
+    1375
    ],
    "kind": "text",
    "confidence": "sure"
@@ -6092,22 +4772,22 @@
    "record": "p11-33",
    "page": 11,
    "box": [
-    2375,
-    1125,
-    2449,
-    1175
+    1364,
+    1375,
+    1649,
+    1425
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
    "record": "p11-34",
    "page": 11,
    "box": [
-    1361,
-    1176,
-    1652,
-    1224
+    1364,
+    1425,
+    1649,
+    1475
    ],
    "kind": "text",
    "confidence": "sure"
@@ -6116,283 +4796,7 @@
    "record": "p11-35",
    "page": 11,
    "box": [
-    1575,
-    1175,
-    1649,
-    1225
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p11-36",
-   "page": 11,
-   "box": [
-    1761,
-    1176,
-    2052,
-    1224
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p11-37",
-   "page": 11,
-   "box": [
-    1975,
-    1175,
-    2049,
-    1225
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p11-38",
-   "page": 11,
-   "box": [
-    2161,
-    1176,
-    2452,
-    1224
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p11-39",
-   "page": 11,
-   "box": [
-    2375,
-    1175,
-    2449,
-    1225
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p11-40",
-   "page": 11,
-   "box": [
-    1361,
-    1226,
-    1652,
-    1274
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p11-41",
-   "page": 11,
-   "box": [
-    1575,
-    1225,
-    1649,
-    1275
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p11-42",
-   "page": 11,
-   "box": [
-    1761,
-    1226,
-    2052,
-    1274
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p11-43",
-   "page": 11,
-   "box": [
-    1975,
-    1225,
-    2049,
-    1275
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p11-44",
-   "page": 11,
-   "box": [
-    2161,
-    1226,
-    2452,
-    1274
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p11-45",
-   "page": 11,
-   "box": [
-    2375,
-    1225,
-    2449,
-    1275
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p11-46",
-   "page": 11,
-   "box": [
     1364,
-    1276,
-    1652,
-    1324
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p11-47",
-   "page": 11,
-   "box": [
-    1575,
-    1275,
-    1649,
-    1325
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p11-48",
-   "page": 11,
-   "box": [
-    1761,
-    1276,
-    2052,
-    1324
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p11-49",
-   "page": 11,
-   "box": [
-    1975,
-    1275,
-    2049,
-    1325
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p11-50",
-   "page": 11,
-   "box": [
-    2161,
-    1276,
-    2452,
-    1324
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p11-51",
-   "page": 11,
-   "box": [
-    2375,
-    1275,
-    2449,
-    1325
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p11-52",
-   "page": 11,
-   "box": [
-    1364,
-    1326,
-    1652,
-    1374
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p11-53",
-   "page": 11,
-   "box": [
-    1575,
-    1325,
-    1649,
-    1375
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p11-54",
-   "page": 11,
-   "box": [
-    1364,
-    1376,
-    1652,
-    1424
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p11-55",
-   "page": 11,
-   "box": [
-    1575,
-    1375,
-    1649,
-    1425
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p11-56",
-   "page": 11,
-   "box": [
-    1364,
-    1426,
-    1652,
-    1474
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p11-57",
-   "page": 11,
-   "box": [
-    1575,
-    1425,
-    1649,
-    1475
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p11-58",
-   "page": 11,
-   "box": [
-    1575,
     1475,
     1649,
     1675
@@ -6401,7 +4805,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p11-59",
+   "record": "p11-36",
    "page": 11,
    "box": [
     1136,
@@ -6413,7 +4817,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p11-60",
+   "record": "p11-37",
    "page": 11,
    "box": [
     1763,
@@ -6425,7 +4829,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p11-61",
+   "record": "p11-38",
    "page": 11,
    "box": [
     2163,
@@ -6437,7 +4841,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p11-62",
+   "record": "p11-39",
    "page": 11,
    "box": [
     1136,
@@ -6449,7 +4853,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p11-63",
+   "record": "p11-40",
    "page": 11,
    "box": [
     1649,
@@ -6461,7 +4865,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p11-64",
+   "record": "p11-41",
    "page": 11,
    "box": [
     1975,
@@ -6473,7 +4877,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p11-65",
+   "record": "p11-42",
    "page": 11,
    "box": [
     2049,
@@ -6485,7 +4889,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p11-66",
+   "record": "p11-43",
    "page": 11,
    "box": [
     2375,
@@ -6497,7 +4901,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p11-67",
+   "record": "p11-44",
    "page": 11,
    "box": [
     1136,
@@ -6509,7 +4913,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p11-68",
+   "record": "p11-45",
    "page": 11,
    "box": [
     1575,
@@ -6521,7 +4925,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p11-69",
+   "record": "p11-46",
    "page": 11,
    "box": [
     1649,
@@ -6533,7 +4937,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p11-70",
+   "record": "p11-47",
    "page": 11,
    "box": [
     1975,
@@ -6545,7 +4949,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p11-71",
+   "record": "p11-48",
    "page": 11,
    "box": [
     2049,
@@ -6557,7 +4961,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p11-72",
+   "record": "p11-49",
    "page": 11,
    "box": [
     2375,
@@ -6569,7 +4973,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p11-73",
+   "record": "p11-50",
    "page": 11,
    "box": [
     1136,
@@ -6581,223 +4985,115 @@
    "confidence": "sure"
   },
   {
-   "record": "p11-74",
+   "record": "p11-51",
    "page": 11,
    "box": [
     1361,
-    1927,
-    1652,
-    1974
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p11-75",
-   "page": 11,
-   "box": [
-    1575,
     1926,
     1649,
     1975
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p11-76",
-   "page": 11,
-   "box": [
-    1761,
-    1927,
-    2052,
-    1974
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p11-77",
+   "record": "p11-52",
    "page": 11,
    "box": [
-    1975,
+    1761,
     1926,
     2049,
     1975
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p11-78",
-   "page": 11,
-   "box": [
-    2161,
-    1927,
-    2452,
-    1974
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p11-79",
+   "record": "p11-53",
    "page": 11,
    "box": [
-    2375,
+    2161,
     1926,
     2449,
     1975
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p11-80",
-   "page": 11,
-   "box": [
-    1361,
-    1976,
-    1652,
-    2024
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p11-81",
+   "record": "p11-54",
    "page": 11,
    "box": [
-    1575,
+    1361,
     1975,
     1649,
     2025
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p11-82",
-   "page": 11,
-   "box": [
-    1761,
-    1976,
-    2052,
-    2024
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p11-83",
+   "record": "p11-55",
    "page": 11,
    "box": [
-    1975,
+    1761,
     1975,
     2049,
     2025
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p11-84",
-   "page": 11,
-   "box": [
-    2161,
-    1976,
-    2452,
-    2024
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p11-85",
+   "record": "p11-56",
    "page": 11,
    "box": [
-    2375,
+    2161,
     1975,
     2449,
     2025
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p11-86",
-   "page": 11,
-   "box": [
-    1361,
-    2026,
-    1652,
-    2074
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p11-87",
+   "record": "p11-57",
    "page": 11,
    "box": [
-    1575,
+    1361,
     2025,
     1649,
     2075
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p11-88",
-   "page": 11,
-   "box": [
-    1761,
-    2026,
-    2052,
-    2074
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p11-89",
+   "record": "p11-58",
    "page": 11,
    "box": [
-    1975,
+    1761,
     2025,
     2049,
     2075
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p11-90",
-   "page": 11,
-   "box": [
-    2161,
-    2026,
-    2452,
-    2074
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p11-91",
+   "record": "p11-59",
    "page": 11,
    "box": [
-    2375,
+    2161,
     2025,
     2449,
     2075
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
-   "record": "p11-92",
+   "record": "p11-60",
    "page": 11,
    "box": [
     1136,
@@ -6809,7 +5105,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p11-93",
+   "record": "p11-61",
    "page": 11,
    "box": [
     1575,
@@ -6821,7 +5117,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p11-94",
+   "record": "p11-62",
    "page": 11,
    "box": [
     1649,
@@ -6833,7 +5129,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p11-95",
+   "record": "p11-63",
    "page": 11,
    "box": [
     1975,
@@ -6845,7 +5141,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p11-96",
+   "record": "p11-64",
    "page": 11,
    "box": [
     2049,
@@ -6857,7 +5153,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p11-97",
+   "record": "p11-65",
    "page": 11,
    "box": [
     2375,
@@ -6869,7 +5165,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p11-98",
+   "record": "p11-66",
    "page": 11,
    "box": [
     1363,
@@ -6881,7 +5177,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p11-99",
+   "record": "p11-67",
    "page": 11,
    "box": [
     1763,
@@ -6893,7 +5189,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p11-100",
+   "record": "p11-68",
    "page": 11,
    "box": [
     2163,
@@ -6905,79 +5201,43 @@
    "confidence": "sure"
   },
   {
-   "record": "p11-101",
+   "record": "p11-69",
    "page": 11,
    "box": [
     1361,
-    2226,
-    1652,
-    2274
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p11-102",
-   "page": 11,
-   "box": [
-    1575,
     2225,
     1649,
     2275
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p11-103",
-   "page": 11,
-   "box": [
-    1761,
-    2226,
-    2052,
-    2274
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p11-104",
+   "record": "p11-70",
    "page": 11,
    "box": [
-    1975,
+    1761,
     2225,
     2049,
     2275
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p11-105",
-   "page": 11,
-   "box": [
-    2161,
-    2226,
-    2452,
-    2274
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p11-106",
+   "record": "p11-71",
    "page": 11,
    "box": [
-    2375,
+    2161,
     2225,
     2449,
     2275
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
-   "record": "p11-107",
+   "record": "p11-72",
    "page": 11,
    "box": [
     1136,
@@ -6989,7 +5249,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p11-108",
+   "record": "p11-73",
    "page": 11,
    "box": [
     1575,
@@ -7001,7 +5261,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p11-109",
+   "record": "p11-74",
    "page": 11,
    "box": [
     1649,
@@ -7013,7 +5273,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p11-110",
+   "record": "p11-75",
    "page": 11,
    "box": [
     1975,
@@ -7025,7 +5285,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p11-111",
+   "record": "p11-76",
    "page": 11,
    "box": [
     2049,
@@ -7037,7 +5297,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p11-112",
+   "record": "p11-77",
    "page": 11,
    "box": [
     2375,
@@ -7049,82 +5309,46 @@
    "confidence": "likely"
   },
   {
-   "record": "p11-113",
+   "record": "p11-78",
    "page": 11,
    "box": [
     1361,
-    2376,
-    1652,
-    2423
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p11-114",
-   "page": 11,
-   "box": [
-    1575,
     2375,
     1649,
     2424
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
-   "record": "p11-115",
+   "record": "p11-79",
    "page": 11,
    "box": [
     1761,
-    2376,
-    2052,
-    2423
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p11-116",
-   "page": 11,
-   "box": [
-    1975,
     2375,
     2049,
     2424
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
-   "record": "p11-117",
+   "record": "p11-80",
    "page": 11,
    "box": [
     2161,
-    2376,
-    2452,
-    2423
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p11-118",
-   "page": 11,
-   "box": [
-    2375,
     2375,
     2449,
     2424
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
-   "record": "p11-119",
+   "record": "p11-81",
    "page": 11,
    "box": [
-    1575,
+    1361,
     2426,
     1649,
     2475
@@ -7133,10 +5357,10 @@
    "confidence": "likely"
   },
   {
-   "record": "p11-120",
+   "record": "p11-82",
    "page": 11,
    "box": [
-    1975,
+    1761,
     2426,
     2049,
     2475
@@ -7145,10 +5369,10 @@
    "confidence": "likely"
   },
   {
-   "record": "p11-121",
+   "record": "p11-83",
    "page": 11,
    "box": [
-    2375,
+    2161,
     2426,
     2449,
     2475
@@ -7157,10 +5381,10 @@
    "confidence": "likely"
   },
   {
-   "record": "p11-122",
+   "record": "p11-84",
    "page": 11,
    "box": [
-    1575,
+    1361,
     2526,
     1649,
     2575
@@ -7169,10 +5393,10 @@
    "confidence": "likely"
   },
   {
-   "record": "p11-123",
+   "record": "p11-85",
    "page": 11,
    "box": [
-    1975,
+    1761,
     2526,
     2049,
     2575
@@ -7181,10 +5405,10 @@
    "confidence": "likely"
   },
   {
-   "record": "p11-124",
+   "record": "p11-86",
    "page": 11,
    "box": [
-    2375,
+    2161,
     2526,
     2449,
     2575
@@ -7193,7 +5417,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p11-125",
+   "record": "p11-87",
    "page": 11,
    "box": [
     2161,
@@ -7205,10 +5429,10 @@
    "confidence": "sure"
   },
   {
-   "record": "p11-126",
+   "record": "p11-88",
    "page": 11,
    "box": [
-    1575,
+    1361,
     2726,
     1649,
     2775
@@ -7217,10 +5441,10 @@
    "confidence": "likely"
   },
   {
-   "record": "p11-127",
+   "record": "p11-89",
    "page": 11,
    "box": [
-    1975,
+    1761,
     2726,
     2049,
     2775
@@ -7229,103 +5453,55 @@
    "confidence": "likely"
   },
   {
-   "record": "p11-128",
+   "record": "p11-90",
    "page": 11,
    "box": [
     2161,
-    2727,
-    2452,
-    2774
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p11-129",
-   "page": 11,
-   "box": [
-    2375,
     2726,
     2449,
     2775
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p11-130",
-   "page": 11,
-   "box": [
-    1360,
-    2776,
-    1652,
-    2823
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p11-131",
+   "record": "p11-91",
    "page": 11,
    "box": [
-    1575,
+    1361,
     2775,
     1649,
     2824
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p11-132",
-   "page": 11,
-   "box": [
-    1760,
-    2776,
-    2052,
-    2823
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p11-133",
+   "record": "p11-92",
    "page": 11,
    "box": [
-    1975,
+    1761,
     2775,
     2049,
     2824
    ],
    "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p11-134",
-   "page": 11,
-   "box": [
-    2160,
-    2776,
-    2452,
-    2823
-   ],
-   "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p11-135",
+   "record": "p11-93",
    "page": 11,
    "box": [
-    2375,
+    2161,
     2775,
     2449,
     2824
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
-   "record": "p11-136",
+   "record": "p11-94",
    "page": 11,
    "box": [
     1249,
@@ -7337,7 +5513,7 @@
    "confidence": "review"
   },
   {
-   "record": "p11-137",
+   "record": "p11-95",
    "page": 11,
    "box": [
     1364,
@@ -7349,7 +5525,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p11-138",
+   "record": "p11-96",
    "page": 11,
    "box": [
     1648,
@@ -7361,7 +5537,7 @@
    "confidence": "review"
   },
   {
-   "record": "p11-139",
+   "record": "p11-97",
    "page": 11,
    "box": [
     1764,
@@ -7373,7 +5549,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p11-140",
+   "record": "p11-98",
    "page": 11,
    "box": [
     2048,
@@ -7385,7 +5561,7 @@
    "confidence": "review"
   },
   {
-   "record": "p11-141",
+   "record": "p11-99",
    "page": 11,
    "box": [
     2164,
@@ -8000,7 +6176,7 @@
    "record": "p14-26",
    "page": 14,
    "box": [
-    2300.0,
+    2036,
     750.0,
     2377.0,
     812.5
@@ -8156,7 +6332,7 @@
    "record": "p14-39",
    "page": 14,
    "box": [
-    2300.0,
+    2036,
     1500.0,
     2377.0,
     1562.5
@@ -8216,7 +6392,7 @@
    "record": "p14-44",
    "page": 14,
    "box": [
-    1175.0,
+    911,
     1750.0,
     1250.0,
     1818.8
@@ -9356,7 +7532,7 @@
    "record": "p18-17",
    "page": 18,
    "box": [
-    1887.5,
+    1624,
     1687.5,
     1964.0,
     1737.5
@@ -9368,7 +7544,7 @@
    "record": "p18-18",
    "page": 18,
    "box": [
-    1887.5,
+    1624,
     1737.5,
     1964.0,
     1787.5
@@ -9380,7 +7556,7 @@
    "record": "p18-19",
    "page": 18,
    "box": [
-    1887.5,
+    1624,
     1787.5,
     1964.0,
     1887.5
@@ -9392,7 +7568,7 @@
    "record": "p18-20",
    "page": 18,
    "box": [
-    1887.5,
+    1624,
     1887.5,
     1964.0,
     1937.5
@@ -9848,7 +8024,7 @@
    "record": "p20-17",
    "page": 20,
    "box": [
-    1887.5,
+    1624,
     1125.0,
     1965.0,
     1175.0
@@ -9860,7 +8036,7 @@
    "record": "p20-18",
    "page": 20,
    "box": [
-    1887.5,
+    1624,
     1375.0,
     1965.0,
     1425.0
@@ -10268,7 +8444,7 @@
    "record": "p21-22",
    "page": 21,
    "box": [
-    2300.0,
+    2036,
     1987.5,
     2377.0,
     2037.5
@@ -10628,7 +8804,7 @@
    "record": "p22-24",
    "page": 22,
    "box": [
-    2300.0,
+    2036,
     750.0,
     2377.0,
     800.0
@@ -11552,13 +9728,13 @@
    "record": "p24-31",
    "page": 24,
    "box": [
-    2300,
+    2035,
     2164,
     2374,
     2261
    ],
    "kind": "text",
-   "confidence": "likely"
+   "confidence": "sure"
   },
   {
    "record": "p24-32",
@@ -11576,18 +9752,6 @@
    "record": "p24-33",
    "page": 24,
    "box": [
-    2035,
-    2192.8,
-    2377,
-    2260
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p24-34",
-   "page": 24,
-   "box": [
     2036,
     2368.8,
     2377,
@@ -11597,7 +9761,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p24-35",
+   "record": "p24-34",
    "page": 24,
    "box": [
     2035,
@@ -11609,7 +9773,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p24-36",
+   "record": "p24-35",
    "page": 24,
    "box": [
     2039,
@@ -11984,7 +10148,7 @@
    "record": "p26-13",
    "page": 26,
    "box": [
-    2300.0,
+    2036,
     1462.5,
     2376.0,
     1512.5
@@ -11996,7 +10160,7 @@
    "record": "p26-14",
    "page": 26,
    "box": [
-    2300.0,
+    2036,
     1512.5,
     2376.0,
     1562.5
@@ -12428,7 +10592,7 @@
    "record": "p28-16",
    "page": 28,
    "box": [
-    1887.5,
+    1624,
     1125.0,
     1964.5,
     1175.0
@@ -12440,7 +10604,7 @@
    "record": "p28-17",
    "page": 28,
    "box": [
-    1887.5,
+    1624,
     1375.0,
     1964.5,
     1425.0
@@ -12800,13 +10964,13 @@
    "record": "p29-18",
    "page": 29,
    "box": [
-    1450,
+    1211,
     2090,
     1520,
     2136
    ],
    "kind": "text",
-   "confidence": "review"
+   "confidence": "sure"
   },
   {
    "record": "p29-19",
@@ -12884,7 +11048,7 @@
    "record": "p29-25",
    "page": 29,
    "box": [
-    2300.0,
+    2036,
     1937.5,
     2377.0,
     1987.5
@@ -12921,18 +11085,6 @@
    "page": 29,
    "box": [
     1212.5,
-    2087.5,
-    1550.0,
-    2137.5
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p29-29",
-   "page": 29,
-   "box": [
-    1212.5,
     2137.5,
     1550.0,
     2187.5
@@ -12941,7 +11093,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p29-30",
+   "record": "p29-29",
    "page": 29,
    "box": [
     1212.5,
@@ -13292,7 +11444,7 @@
    "record": "p30-28",
    "page": 30,
    "box": [
-    2300.0,
+    2036,
     737.5,
     2377.0,
     787.5
@@ -14864,7 +13016,7 @@
    "record": "p34-22",
    "page": 34,
    "box": [
-    1887.5,
+    1624,
     1625.0,
     1964.0,
     1675.0
@@ -14876,7 +13028,7 @@
    "record": "p34-23",
    "page": 34,
    "box": [
-    1887.5,
+    1624,
     1675.0,
     1964.0,
     1725.0
@@ -14888,7 +13040,7 @@
    "record": "p34-24",
    "page": 34,
    "box": [
-    1887.5,
+    1624,
     1725.0,
     1964.0,
     1825.0
@@ -14900,7 +13052,7 @@
    "record": "p34-25",
    "page": 34,
    "box": [
-    1887.5,
+    1624,
     1825.0,
     1964.0,
     1875.0
@@ -14960,7 +13112,7 @@
    "record": "p35-4",
    "page": 35,
    "box": [
-    2300.0,
+    2036,
     1137.5,
     2377.0,
     1237.5
@@ -15176,7 +13328,7 @@
    "record": "p36-1",
    "page": 36,
    "box": [
-    2300.0,
+    2036,
     387.5,
     2375.0,
     437.5
@@ -15212,7 +13364,7 @@
    "record": "p36-4",
    "page": 36,
    "box": [
-    2300.0,
+    2036,
     537.5,
     2375.0,
     637.5
@@ -15308,7 +13460,7 @@
    "record": "p36-12",
    "page": 36,
    "box": [
-    1887.5,
+    1624,
     1087.5,
     1964.5,
     1137.5
@@ -15320,7 +13472,7 @@
    "record": "p36-13",
    "page": 36,
    "box": [
-    1887.5,
+    1624,
     1337.5,
     1964.5,
     1387.5
@@ -16004,7 +14156,7 @@
    "record": "p38-26",
    "page": 38,
    "box": [
-    2300.0,
+    2035,
     762.5,
     2377.0,
     812.5
@@ -17144,7 +15296,7 @@
    "record": "p42-17",
    "page": 42,
    "box": [
-    1887.5,
+    1624,
     1325.0,
     1964.0,
     1375.0
@@ -17156,7 +15308,7 @@
    "record": "p42-18",
    "page": 42,
    "box": [
-    1887.5,
+    1624,
     1375.0,
     1964.0,
     1425.0
@@ -17168,7 +15320,7 @@
    "record": "p42-19",
    "page": 42,
    "box": [
-    1887.5,
+    1624,
     1425.0,
     1964.0,
     1525.0
@@ -17180,7 +15332,7 @@
    "record": "p42-20",
    "page": 42,
    "box": [
-    1887.5,
+    1624,
     1525.0,
     1964.0,
     1575.0
@@ -17612,7 +15764,7 @@
    "record": "p44-15",
    "page": 44,
    "box": [
-    1887.5,
+    1624,
     1137.5,
     1964.5,
     1187.5
@@ -17624,7 +15776,7 @@
    "record": "p44-16",
    "page": 44,
    "box": [
-    1887.5,
+    1624,
     1387.5,
     1964.5,
     1437.5
@@ -18032,7 +16184,7 @@
    "record": "p45-22",
    "page": 45,
    "box": [
-    2300.0,
+    2036,
     2000.0,
     2377.0,
     2050.0
@@ -18248,7 +16400,7 @@
    "record": "p46-12",
    "page": 46,
    "box": [
-    2300.0,
+    2036,
     762.5,
     2377.0,
     812.5
@@ -19016,7 +17168,7 @@
    "record": "p47-33",
    "page": 47,
    "box": [
-    1339,
+    1136,
     2777,
     1408,
     2824
@@ -19436,7 +17588,7 @@
    "record": "p49-5",
    "page": 49,
    "box": [
-    1887.5,
+    1624,
     1500.0,
     1964.5,
     1600.0
@@ -20180,7 +18332,7 @@
    "record": "p53-4",
    "page": 53,
    "box": [
-    1887.5,
+    1624,
     325.0,
     1964.5,
     375.0
@@ -20192,7 +18344,7 @@
    "record": "p53-5",
    "page": 53,
    "box": [
-    1887.5,
+    1624,
     575.0,
     1964.5,
     625.0
@@ -20648,7 +18800,7 @@
    "record": "p54-23",
    "page": 54,
    "box": [
-    1887.5,
+    1624,
     2300.0,
     1965.0,
     2350.0
@@ -20660,7 +18812,7 @@
    "record": "p54-24",
    "page": 54,
    "box": [
-    1887.5,
+    1624,
     2350.0,
     1965.0,
     2400.0
@@ -20672,7 +18824,7 @@
    "record": "p54-25",
    "page": 54,
    "box": [
-    1887.5,
+    1624,
     2400.0,
     1965.0,
     2450.0
@@ -20684,7 +18836,7 @@
    "record": "p54-26",
    "page": 54,
    "box": [
-    1887.5,
+    1624,
     2450.0,
     1965.0,
     2500.0
@@ -21596,7 +19748,7 @@
    "record": "p56-33",
    "page": 56,
    "box": [
-    1850.0,
+    1586,
     937.5,
     1925.0,
     987.5
@@ -22940,7 +21092,7 @@
    "record": "p61-22",
    "page": 61,
    "box": [
-    1887.5,
+    1624,
     1637.5,
     1964.0,
     1687.5
@@ -22952,7 +21104,7 @@
    "record": "p61-23",
    "page": 61,
    "box": [
-    1887.5,
+    1624,
     1687.5,
     1964.0,
     1737.5
@@ -22964,7 +21116,7 @@
    "record": "p61-24",
    "page": 61,
    "box": [
-    1887.5,
+    1624,
     1737.5,
     1964.0,
     1837.5
@@ -22976,7 +21128,7 @@
    "record": "p61-25",
    "page": 61,
    "box": [
-    1887.5,
+    1624,
     1837.5,
     1964.0,
     1887.5
@@ -23456,7 +21608,7 @@
    "record": "p64-16",
    "page": 64,
    "box": [
-    1887.5,
+    1624,
     1237.5,
     1964.5,
     1287.5
@@ -23468,7 +21620,7 @@
    "record": "p64-17",
    "page": 64,
    "box": [
-    1887.5,
+    1624,
     1487.5,
     1964.5,
     1537.5
@@ -23912,7 +22064,7 @@
    "record": "p65-24",
    "page": 65,
    "box": [
-    2300.0,
+    2036,
     1887.5,
     2377.0,
     1937.5
@@ -24476,7 +22628,7 @@
    "record": "p66-41",
    "page": 66,
    "box": [
-    1850.0,
+    1586,
     937.5,
     1925.0,
     987.5
@@ -25076,7 +23228,7 @@
    "record": "p69-2",
    "page": 69,
    "box": [
-    1887.5,
+    1624,
     1012.5,
     1964.0,
     1062.5
@@ -25088,7 +23240,7 @@
    "record": "p69-3",
    "page": 69,
    "box": [
-    1887.5,
+    1624,
     1062.5,
     1964.0,
     1112.5
@@ -26924,7 +25076,7 @@
    "record": "p72-17",
    "page": 72,
    "box": [
-    1887.5,
+    1624,
     1150.0,
     1964.5,
     1200.0
@@ -26936,7 +25088,7 @@
    "record": "p72-18",
    "page": 72,
    "box": [
-    1887.5,
+    1624,
     1400.0,
     1964.5,
     1450.0
@@ -27248,7 +25400,7 @@
    "record": "p73-13",
    "page": 73,
    "box": [
-    2300.0,
+    2036,
     1375.0,
     2377.0,
     1425.0
@@ -27728,7 +25880,7 @@
    "record": "p74-34",
    "page": 74,
    "box": [
-    1500.0,
+    1236,
     1612.5,
     1575.0,
     1662.5
@@ -28148,7 +26300,7 @@
    "record": "p77-3",
    "page": 77,
    "box": [
-    1887.5,
+    1624,
     1212.5,
     1964.0,
     1262.5
@@ -28160,7 +26312,7 @@
    "record": "p77-4",
    "page": 77,
    "box": [
-    1887.5,
+    1624,
     1262.5,
     1964.0,
     1312.5
@@ -28616,7 +26768,7 @@
    "record": "p79-16",
    "page": 79,
    "box": [
-    1887.5,
+    1624,
     1112.5,
     1964.5,
     1162.5
@@ -28628,7 +26780,7 @@
    "record": "p79-17",
    "page": 79,
    "box": [
-    1887.5,
+    1624,
     1362.5,
     1964.5,
     1412.5
@@ -29048,7 +27200,7 @@
    "record": "p80-20",
    "page": 80,
    "box": [
-    2300.0,
+    2036,
     1925.0,
     2377.0,
     1975.0
@@ -29468,7 +27620,7 @@
    "record": "p81-29",
    "page": 81,
    "box": [
-    2300.0,
+    2036,
     1725.0,
     2377.0,
     1775.0
@@ -29564,7 +27716,7 @@
    "record": "p82-7",
    "page": 82,
    "box": [
-    2300.0,
+    2036,
     787.5,
     2377.0,
     837.5
@@ -29696,7 +27848,7 @@
    "record": "p82-18",
    "page": 82,
    "box": [
-    2300.0,
+    2036,
     1437.5,
     2377.0,
     1487.5
@@ -29744,7 +27896,7 @@
    "record": "p82-22",
    "page": 82,
    "box": [
-    1550.0,
+    1286,
     1637.5,
     1625.0,
     1687.5
@@ -30812,7 +28964,7 @@
    "record": "p85-16",
    "page": 85,
    "box": [
-    1887.5,
+    1624,
     1337.5,
     1964.0,
     1387.5
@@ -30824,7 +28976,7 @@
    "record": "p85-17",
    "page": 85,
    "box": [
-    1887.5,
+    1624,
     1387.5,
     1964.0,
     1437.5
@@ -30836,7 +28988,7 @@
    "record": "p85-18",
    "page": 85,
    "box": [
-    1887.5,
+    1624,
     1437.5,
     1964.0,
     1537.5
@@ -30848,7 +29000,7 @@
    "record": "p85-19",
    "page": 85,
    "box": [
-    1887.5,
+    1624,
     1537.5,
     1964.0,
     1587.5
@@ -31124,7 +29276,7 @@
    "record": "p87-3",
    "page": 87,
    "box": [
-    1887.5,
+    1624,
     350.0,
     1964.5,
     400.0
@@ -31136,7 +29288,7 @@
    "record": "p87-4",
    "page": 87,
    "box": [
-    1887.5,
+    1624,
     600.0,
     1964.5,
     650.0
@@ -31712,7 +29864,7 @@
    "record": "p88-24",
    "page": 88,
    "box": [
-    2300.0,
+    2036,
     1812.5,
     2377.0,
     1862.5
@@ -32300,7 +30452,7 @@
    "record": "p89-43",
    "page": 89,
    "box": [
-    2300.0,
+    2036,
     762.5,
     2377.0,
     812.5
@@ -32900,7 +31052,7 @@
    "record": "p92-7",
    "page": 92,
    "box": [
-    1887.5,
+    1624,
     1387.5,
     1964.0,
     1437.5
@@ -32912,7 +31064,7 @@
    "record": "p92-8",
    "page": 92,
    "box": [
-    1887.5,
+    1624,
     1437.5,
     1964.0,
     1487.5
@@ -32924,7 +31076,7 @@
    "record": "p92-9",
    "page": 92,
    "box": [
-    1887.5,
+    1624,
     1487.5,
     1964.0,
     1587.5
@@ -32936,7 +31088,7 @@
    "record": "p92-10",
    "page": 92,
    "box": [
-    1887.5,
+    1624,
     1587.5,
     1964.0,
     1637.5
@@ -33188,13 +31340,13 @@
    "record": "p93-9",
    "page": 93,
    "box": [
-    1450,
+    1211,
     1877,
     1520,
     1924
    ],
    "kind": "text",
-   "confidence": "review"
+   "confidence": "sure"
   },
   {
    "record": "p93-10",
@@ -33272,7 +31424,7 @@
    "record": "p93-16",
    "page": 93,
    "box": [
-    2300.0,
+    2036,
     1725.0,
     2377.0,
     1775.0
@@ -33309,18 +31461,6 @@
    "page": 93,
    "box": [
     1212.5,
-    1875.0,
-    1550.0,
-    1925.0
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p93-20",
-   "page": 93,
-   "box": [
-    1212.5,
     1925.0,
     1550.0,
     1975.0
@@ -33329,7 +31469,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p93-21",
+   "record": "p93-20",
    "page": 93,
    "box": [
     1212.5,
@@ -33404,7 +31544,7 @@
    "record": "p94-5",
    "page": 94,
    "box": [
-    2300.0,
+    2036,
     750.0,
     2377.0,
     800.0
@@ -34184,7 +32324,7 @@
    "record": "p96-11",
    "page": 96,
    "box": [
-    1887.5,
+    1624,
     1662.5,
     1964.0,
     1712.5
@@ -34196,7 +32336,7 @@
    "record": "p96-12",
    "page": 96,
    "box": [
-    1887.5,
+    1624,
     1712.5,
     1964.0,
     1762.5
@@ -34208,7 +32348,7 @@
    "record": "p96-13",
    "page": 96,
    "box": [
-    1887.5,
+    1624,
     1762.5,
     1964.0,
     1862.5
@@ -34220,7 +32360,7 @@
    "record": "p96-14",
    "page": 96,
    "box": [
-    1887.5,
+    1624,
     1862.5,
     1964.0,
     1912.5
@@ -34832,7 +32972,7 @@
    "record": "p98-17",
    "page": 98,
    "box": [
-    1887.5,
+    1624,
     1137.5,
     1964.5,
     1187.5
@@ -34844,7 +32984,7 @@
    "record": "p98-18",
    "page": 98,
    "box": [
-    1887.5,
+    1624,
     1387.5,
     1964.5,
     1437.5
@@ -35312,7 +33452,7 @@
    "record": "p100-5",
    "page": 100,
    "box": [
-    2300.0,
+    2036,
     662.5,
     2377.0,
     712.5
@@ -36404,7 +34544,7 @@
    "record": "p103-1",
    "page": 103,
    "box": [
-    1887.5,
+    1624,
     350.0,
     1964.0,
     400.0
@@ -36416,7 +34556,7 @@
    "record": "p103-2",
    "page": 103,
    "box": [
-    1887.5,
+    1624,
     400.0,
     1964.0,
     450.0
@@ -36428,7 +34568,7 @@
    "record": "p103-3",
    "page": 103,
    "box": [
-    1887.5,
+    1624,
     450.0,
     1964.0,
     550.0
@@ -36440,7 +34580,7 @@
    "record": "p103-4",
    "page": 103,
    "box": [
-    1887.5,
+    1624,
     550.0,
     1964.0,
     600.0
@@ -37004,7 +35144,7 @@
    "record": "p105-16",
    "page": 105,
    "box": [
-    1887.5,
+    1624,
     1125.0,
     1964.5,
     1175.0
@@ -37016,7 +35156,7 @@
    "record": "p105-17",
    "page": 105,
    "box": [
-    1887.5,
+    1624,
     1375.0,
     1964.5,
     1425.0

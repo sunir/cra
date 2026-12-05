@@ -26,6 +26,32 @@
    "id": "p6-1",
    "page": 6,
    "box": [
+    1588,
+    306,
+    1925,
+    355
+   ],
+   "kind": "text",
+   "label": "through employment income 30800",
+   "line_number": "30800",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "through employment income",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p6-2",
+   "page": 6,
+   "box": [
     1587,
     356,
     1850,
@@ -49,7 +75,7 @@
    "tick_label": null
   },
   {
-   "id": "p6-2",
+   "id": "p6-3",
    "page": 6,
    "box": [
     1474,
@@ -59,71 +85,35 @@
    ],
    "kind": "text",
    "label": "Employment insurance premiums:",
-   "line_number": "31000",
-   "line_number_from": "column header",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": null,
-   "table": {
-    "row": 2,
-    "column": 0,
-    "row_label": null,
-    "column_header": "through employment income"
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p6-3",
-   "page": 6,
-   "box": [
-    1587,
-    414,
-    1850,
-    468
-   ],
-   "kind": "text",
-   "label": "Employment insurance premiums:",
-   "line_number": "31000",
-   "line_number_from": "list heading",
+   "line_number": null,
+   "line_number_from": null,
    "letter": null,
    "decimal_divider": null,
    "comb": [],
    "confidence": "review",
    "section": null,
-   "table": {
-    "row": 2,
-    "column": 2,
-    "row_label": "Employment insurance premiums:",
-    "column_header": null
-   },
+   "table": null,
    "tick_label": null
   },
   {
    "id": "p6-4",
    "page": 6,
    "box": [
-    1933,
-    414,
-    1995,
-    468
+    1588,
+    419,
+    1925,
+    518
    ],
-   "kind": "tick",
-   "label": "Employment insurance premiums:",
-   "line_number": "31000",
-   "line_number_from": "list heading",
+   "kind": "text",
+   "label": "through employment (boxes 18 and 55 of all T4 slips) (maximum $1,077.48) 31200",
+   "line_number": "31200",
+   "line_number_from": "same line, left",
    "letter": null,
    "decimal_divider": null,
    "comb": [],
    "confidence": "likely",
    "section": null,
-   "table": {
-    "row": 2,
-    "column": 3,
-    "row_label": "Employment insurance premiums:",
-    "column_header": "86"
-   },
+   "table": null,
    "tick_label": null
   },
   {
@@ -145,7 +135,7 @@
    "confidence": "likely",
    "section": null,
    "table": {
-    "row": 4,
+    "row": 0,
     "column": 2,
     "row_label": "self-employment and other eligible earnings (complete Schedule 13) on",
     "column_header": null
@@ -171,7 +161,7 @@
    "confidence": "likely",
    "section": null,
    "table": {
-    "row": 5,
+    "row": 1,
     "column": 2,
     "row_label": "Volunteer firefighters' amount (VFA)",
     "column_header": null
@@ -197,7 +187,7 @@
    "confidence": "likely",
    "section": null,
    "table": {
-    "row": 6,
+    "row": 2,
     "column": 2,
     "row_label": "Search and volunteers' amount (SRVA) rescue",
     "column_header": null
@@ -208,25 +198,25 @@
    "id": "p6-8",
    "page": 6,
    "box": [
-    1474,
-    689,
     1588,
-    743
+    689,
+    1995,
+    793
    ],
    "kind": "text",
    "label": "Canada employment amount:",
-   "line_number": "31240",
-   "line_number_from": "column header",
+   "line_number": "31260",
+   "line_number_from": "same line, left",
    "letter": null,
-   "decimal_divider": null,
+   "decimal_divider": 1925,
    "comb": [],
    "confidence": "sure",
    "section": null,
    "table": {
-    "row": 7,
+    "row": 3,
     "column": 0,
     "row_label": null,
-    "column_header": "through employment income"
+    "column_header": "self-employment and other eligible earnings (complete Schedule 13) on"
    },
    "tick_label": null
   },
@@ -234,56 +224,30 @@
    "id": "p6-9",
    "page": 6,
    "box": [
-    1587,
+    99,
     689,
-    1850,
-    743
+    1577,
+    793
    ],
    "kind": "text",
    "label": "Canada employment amount:",
-   "line_number": "31240",
-   "line_number_from": "list heading",
+   "line_number": "31260",
+   "line_number_from": "same line, left",
    "letter": null,
-   "decimal_divider": null,
+   "decimal_divider": 1484,
    "comb": [],
    "confidence": "review",
    "section": null,
    "table": {
-    "row": 7,
-    "column": 2,
+    "row": 3,
+    "column": 1,
     "row_label": "Canada employment amount:",
-    "column_header": null
+    "column_header": "31217"
    },
    "tick_label": null
   },
   {
    "id": "p6-10",
-   "page": 6,
-   "box": [
-    1933,
-    689,
-    1995,
-    743
-   ],
-   "kind": "tick",
-   "label": "Canada employment amount:",
-   "line_number": "31240",
-   "line_number_from": "list heading",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "likely",
-   "section": null,
-   "table": {
-    "row": 7,
-    "column": 3,
-    "row_label": "Canada employment amount:",
-    "column_header": "86"
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p6-11",
    "page": 6,
    "box": [
     1587,
@@ -301,18 +265,18 @@
    "confidence": "likely",
    "section": null,
    "table": {
-    "row": 9,
+    "row": 5,
     "column": 0,
     "row_label": null,
-    "column_header": "through employment income"
+    "column_header": "self-employment and other eligible earnings (complete Schedule 13) on"
    },
    "tick_label": null
   },
   {
-   "id": "p6-12",
+   "id": "p6-11",
    "page": 6,
    "box": [
-    1484,
+    99,
     794,
     1577,
     850
@@ -322,20 +286,20 @@
    "line_number": "31260",
    "line_number_from": "column header",
    "letter": null,
-   "decimal_divider": null,
+   "decimal_divider": 1484,
    "comb": [],
    "confidence": "review",
    "section": null,
    "table": {
-    "row": 9,
+    "row": 5,
     "column": 1,
     "row_label": "Home buyers' amount (maximum $10,000) 31270 93",
-    "column_header": "30800"
+    "column_header": "31217"
    },
    "tick_label": null
   },
   {
-   "id": "p6-13",
+   "id": "p6-12",
    "page": 6,
    "box": [
     1587,
@@ -353,7 +317,7 @@
    "confidence": "sure",
    "section": null,
    "table": {
-    "row": 9,
+    "row": 5,
     "column": 2,
     "row_label": "Home buyers' amount (maximum $10,000) 31270 93",
     "column_header": null
@@ -361,7 +325,7 @@
    "tick_label": null
   },
   {
-   "id": "p6-14",
+   "id": "p6-13",
    "page": 6,
    "box": [
     1933,
@@ -379,15 +343,15 @@
    "confidence": "likely",
    "section": null,
    "table": {
-    "row": 9,
+    "row": 5,
     "column": 3,
     "row_label": "Home buyers' amount (maximum $10,000) 31270 93",
-    "column_header": "86"
+    "column_header": "89"
    },
    "tick_label": null
   },
   {
-   "id": "p6-15",
+   "id": "p6-14",
    "page": 6,
    "box": [
     1587,
@@ -405,7 +369,7 @@
    "confidence": "likely",
    "section": null,
    "table": {
-    "row": 10,
+    "row": 6,
     "column": 2,
     "row_label": "(use Worksheet) Home accessibility expenses Federal (maximum $20,000)",
     "column_header": null
@@ -413,7 +377,7 @@
    "tick_label": null
   },
   {
-   "id": "p6-16",
+   "id": "p6-15",
    "page": 6,
    "box": [
     1587,
@@ -431,7 +395,7 @@
    "confidence": "likely",
    "section": null,
    "table": {
-    "row": 11,
+    "row": 7,
     "column": 2,
     "row_label": "Adoption expenses",
     "column_header": null
@@ -439,34 +403,13 @@
    "tick_label": null
   },
   {
-   "id": "p6-17",
+   "id": "p6-16",
    "page": 6,
    "box": [
-    1924,
-    973,
-    2376,
-    1025
-   ],
-   "kind": "text",
-   "label": "Add lines 86 to 95.",
-   "line_number": "31300",
-   "line_number_from": "list heading",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": null,
-   "table": null,
-   "tick_label": null
-  },
-  {
-   "id": "p6-18",
-   "page": 6,
-   "box": [
-    2300,
-    972,
-    2373,
-    1020
+    1588,
+    970,
+    1925,
+    1019
    ],
    "kind": "text",
    "label": "Add lines 86 to 95.",
@@ -481,7 +424,28 @@
    "tick_label": null
   },
   {
-   "id": "p6-19",
+   "id": "p6-17",
+   "page": 6,
+   "box": [
+    1924,
+    970,
+    2373,
+    1025
+   ],
+   "kind": "text",
+   "label": "Add lines 86 to 95.",
+   "line_number": "31300",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": 2299,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p6-18",
    "page": 6,
    "box": [
     2037,
@@ -502,31 +466,10 @@
    "tick_label": null
   },
   {
-   "id": "p6-20",
+   "id": "p6-19",
    "page": 6,
    "box": [
     2036,
-    1078,
-    2376,
-    1131
-   ],
-   "kind": "text",
-   "label": "Add lines 85, 96, and 97.",
-   "line_number": "31400",
-   "line_number_from": "list heading",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": null,
-   "table": null,
-   "tick_label": null
-  },
-  {
-   "id": "p6-21",
-   "page": 6,
-   "box": [
-    2300,
     1077,
     2373,
     1132
@@ -536,15 +479,15 @@
    "line_number": "31400",
    "line_number_from": "list heading",
    "letter": null,
-   "decimal_divider": null,
+   "decimal_divider": 2300,
    "comb": [],
-   "confidence": "likely",
+   "confidence": "sure",
    "section": null,
    "table": null,
    "tick_label": null
   },
   {
-   "id": "p6-22",
+   "id": "p6-20",
    "page": 6,
    "box": [
     1924,
@@ -565,7 +508,28 @@
    "tick_label": null
   },
   {
-   "id": "p6-23",
+   "id": "p6-21",
+   "page": 6,
+   "box": [
+    2038,
+    1138,
+    2375,
+    1237
+   ],
+   "kind": "text",
+   "label": "Disability (if you were amount under for 18 self years of age, use Federal Worksheet; if not, claim $10,138) 31600",
+   "line_number": "31600",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p6-22",
    "page": 6,
    "box": [
     2037,
@@ -586,7 +550,7 @@
    "tick_label": null
   },
   {
-   "id": "p6-24",
+   "id": "p6-23",
    "page": 6,
    "box": [
     1924,
@@ -607,31 +571,10 @@
    "tick_label": null
   },
   {
-   "id": "p6-25",
+   "id": "p6-24",
    "page": 6,
    "box": [
-    2036,
-    1297,
-    2376,
-    1350
-   ],
-   "kind": "text",
-   "label": "Add lines 98 to 100.",
-   "line_number": "31800",
-   "line_number_from": "list heading",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": null,
-   "table": null,
-   "tick_label": null
-  },
-  {
-   "id": "p6-26",
-   "page": 6,
-   "box": [
-    2300,
+    2038,
     1296,
     2373,
     1351
@@ -641,15 +584,15 @@
    "line_number": "31800",
    "line_number_from": "list heading",
    "letter": null,
-   "decimal_divider": null,
+   "decimal_divider": 2299,
    "comb": [],
-   "confidence": "likely",
+   "confidence": "sure",
    "section": null,
    "table": null,
    "tick_label": null
   },
   {
-   "id": "p6-27",
+   "id": "p6-25",
    "page": 6,
    "box": [
     2037,
@@ -675,7 +618,7 @@
    "tick_label": null
   },
   {
-   "id": "p6-28",
+   "id": "p6-26",
    "page": 6,
    "box": [
     2037,
@@ -701,7 +644,7 @@
    "tick_label": null
   },
   {
-   "id": "p6-29",
+   "id": "p6-27",
    "page": 6,
    "box": [
     2037,
@@ -727,7 +670,7 @@
    "tick_label": null
   },
   {
-   "id": "p6-30",
+   "id": "p6-28",
    "page": 6,
    "box": [
     2037,
@@ -753,31 +696,10 @@
    "tick_label": null
   },
   {
-   "id": "p6-31",
+   "id": "p6-29",
    "page": 6,
    "box": [
     2036,
-    1578,
-    2376,
-    1631
-   ],
-   "kind": "text",
-   "label": "Add lines 101 to 105.",
-   "line_number": "101",
-   "line_number_from": "same line, left",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": null,
-   "table": null,
-   "tick_label": null
-  },
-  {
-   "id": "p6-32",
-   "page": 6,
-   "box": [
-    2300,
     1577,
     2373,
     1632
@@ -787,15 +709,15 @@
    "line_number": "101",
    "line_number_from": "same line, left",
    "letter": null,
-   "decimal_divider": null,
+   "decimal_divider": 2300,
    "comb": [],
-   "confidence": "likely",
+   "confidence": "sure",
    "section": null,
    "table": null,
    "tick_label": null
   },
   {
-   "id": "p6-33",
+   "id": "p6-30",
    "page": 6,
    "box": [
     1474,
@@ -816,7 +738,7 @@
    "tick_label": null
   },
   {
-   "id": "p6-34",
+   "id": "p6-31",
    "page": 6,
    "box": [
     1587,
@@ -837,11 +759,11 @@
    "tick_label": null
   },
   {
-   "id": "p6-35",
+   "id": "p6-32",
    "page": 6,
    "box": [
-    850,
-    1747,
+    588,
+    1745,
     923,
     1795
    ],
@@ -850,15 +772,15 @@
    "line_number": "101",
    "line_number_from": "list heading",
    "letter": null,
-   "decimal_divider": null,
+   "decimal_divider": 849,
    "comb": [],
-   "confidence": "likely",
+   "confidence": "sure",
    "section": null,
    "table": null,
    "tick_label": null
   },
   {
-   "id": "p6-36",
+   "id": "p6-33",
    "page": 6,
    "box": [
     1140,
@@ -879,7 +801,7 @@
    "tick_label": null
   },
   {
-   "id": "p6-37",
+   "id": "p6-34",
    "page": 6,
    "box": [
     1588,
@@ -900,31 +822,10 @@
    "tick_label": null
   },
   {
-   "id": "p6-38",
+   "id": "p6-35",
    "page": 6,
    "box": [
     1586,
-    1853,
-    1926,
-    1906
-   ],
-   "kind": "text",
-   "label": "Line 107 minus line 109 (if negative, enter \"0\")",
-   "line_number": "109",
-   "line_number_from": "same line, left",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": null,
-   "table": null,
-   "tick_label": null
-  },
-  {
-   "id": "p6-39",
-   "page": 6,
-   "box": [
-    1850,
     1852,
     1923,
     1907
@@ -934,15 +835,15 @@
    "line_number": "109",
    "line_number_from": "same line, left",
    "letter": null,
-   "decimal_divider": null,
+   "decimal_divider": 1850,
    "comb": [],
-   "confidence": "likely",
+   "confidence": "sure",
    "section": null,
    "table": null,
    "tick_label": null
   },
   {
-   "id": "p6-40",
+   "id": "p6-36",
    "page": 6,
    "box": [
     1474,
@@ -963,7 +864,28 @@
    "tick_label": null
   },
   {
-   "id": "p6-41",
+   "id": "p6-37",
+   "page": 6,
+   "box": [
+    1588,
+    1913,
+    1925,
+    2011
+   ],
+   "kind": "text",
+   "label": "Allowable amount of medical expenses for other dependants",
+   "line_number": "33199",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p6-38",
    "page": 6,
    "box": [
     1587,
@@ -980,16 +902,21 @@
    "comb": [],
    "confidence": "sure",
    "section": null,
-   "table": null,
+   "table": {
+    "row": 1,
+    "column": 2,
+    "row_label": "Line 110 plus line 111",
+    "column_header": null
+   },
    "tick_label": null
   },
   {
-   "id": "p6-42",
+   "id": "p6-39",
    "page": 6,
    "box": [
     1924,
-    2023,
-    2376,
+    2020,
+    2373,
     2075
    ],
    "kind": "text",
@@ -997,36 +924,20 @@
    "line_number": "33200",
    "line_number_from": "same line, left",
    "letter": null,
-   "decimal_divider": null,
+   "decimal_divider": 2299,
    "comb": [],
    "confidence": "sure",
    "section": null,
-   "table": null,
+   "table": {
+    "row": 1,
+    "column": 4,
+    "row_label": "Line 110 plus line 111",
+    "column_header": "111"
+   },
    "tick_label": null
   },
   {
-   "id": "p6-43",
-   "page": 6,
-   "box": [
-    2300,
-    2022,
-    2373,
-    2069
-   ],
-   "kind": "text",
-   "label": "Line 110 plus line 111 33200",
-   "line_number": "33200",
-   "line_number_from": "same line, left",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "likely",
-   "section": null,
-   "table": null,
-   "tick_label": null
-  },
-  {
-   "id": "p6-44",
+   "id": "p6-40",
    "page": 6,
    "box": [
     2037,
@@ -1047,7 +958,7 @@
    "tick_label": null
   },
   {
-   "id": "p6-45",
+   "id": "p6-41",
    "page": 6,
    "box": [
     1924,
@@ -1068,7 +979,7 @@
    "tick_label": null
   },
   {
-   "id": "p6-46",
+   "id": "p6-42",
    "page": 6,
    "box": [
     1129,
@@ -1094,7 +1005,7 @@
    "tick_label": null
   },
   {
-   "id": "p6-47",
+   "id": "p6-43",
    "page": 6,
    "box": [
     2037,
@@ -1120,7 +1031,7 @@
    "tick_label": null
   },
   {
-   "id": "p6-48",
+   "id": "p6-44",
    "page": 6,
    "box": [
     1129,
@@ -1146,7 +1057,7 @@
    "tick_label": null
   },
   {
-   "id": "p6-49",
+   "id": "p6-45",
    "page": 6,
    "box": [
     2037,
@@ -1172,7 +1083,7 @@
    "tick_label": null
   },
   {
-   "id": "p6-50",
+   "id": "p6-46",
    "page": 6,
    "box": [
     2037,

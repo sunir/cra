@@ -2,15 +2,15 @@
  "counts": {
   "controls": 286,
   "buttons": 8,
-  "matched": 207,
-  "unmatched": 71,
-  "matched_kind_agrees": 207,
-  "records": 395,
-  "records_with_no_control": 188,
+  "matched": 246,
+  "unmatched": 32,
+  "matched_kind_agrees": 246,
+  "records": 377,
+  "records_with_no_control": 131,
   "records_by_confidence": {
-   "sure": 210,
-   "likely": 109,
-   "review": 76
+   "sure": 193,
+   "likely": 128,
+   "review": 56
   },
   "sure_records_with_a_control": 146
  },
@@ -712,7 +712,7 @@
     1939.6
    ],
    "match": "matched",
-   "record": "p2-9",
+   "record": "p2-8",
    "iou": 0.897,
    "confidence": "sure",
    "kind_agrees": true
@@ -730,7 +730,7 @@
     1939.6
    ],
    "match": "matched",
-   "record": "p2-10",
+   "record": "p2-9",
    "iou": 0.897,
    "confidence": "sure",
    "kind_agrees": true
@@ -763,7 +763,7 @@
     522.0
    ],
    "match": "matched",
-   "record": "p3-1",
+   "record": "p3-0",
    "iou": 0.866,
    "confidence": "sure",
    "kind_agrees": true
@@ -781,7 +781,7 @@
     578.2
    ],
    "match": "matched",
-   "record": "p3-2",
+   "record": "p3-1",
    "iou": 0.857,
    "confidence": "sure",
    "kind_agrees": true
@@ -799,7 +799,7 @@
     634.5
    ],
    "match": "matched",
-   "record": "p3-4",
+   "record": "p3-3",
    "iou": 0.822,
    "confidence": "sure",
    "kind_agrees": true
@@ -817,7 +817,7 @@
     690.7
    ],
    "match": "matched",
-   "record": "p3-5",
+   "record": "p3-4",
    "iou": 0.815,
    "confidence": "sure",
    "kind_agrees": true
@@ -835,7 +835,7 @@
     747.0
    ],
    "match": "matched",
-   "record": "p3-6",
+   "record": "p3-5",
    "iou": 0.735,
    "confidence": "sure",
    "kind_agrees": true
@@ -853,7 +853,7 @@
     803.2
    ],
    "match": "matched",
-   "record": "p3-7",
+   "record": "p3-6",
    "iou": 0.705,
    "confidence": "sure",
    "kind_agrees": true
@@ -871,7 +871,7 @@
     859.5
    ],
    "match": "matched",
-   "record": "p3-8",
+   "record": "p3-7",
    "iou": 0.683,
    "confidence": "sure",
    "kind_agrees": true
@@ -889,7 +889,7 @@
     915.7
    ],
    "match": "matched",
-   "record": "p3-9",
+   "record": "p3-8",
    "iou": 0.85,
    "confidence": "sure",
    "kind_agrees": true
@@ -907,7 +907,7 @@
     972.0
    ],
    "match": "matched",
-   "record": "p3-11",
+   "record": "p3-10",
    "iou": 0.727,
    "confidence": "sure",
    "kind_agrees": true
@@ -925,7 +925,7 @@
     1028.2
    ],
    "match": "matched",
-   "record": "p3-12",
+   "record": "p3-11",
    "iou": 0.705,
    "confidence": "sure",
    "kind_agrees": true
@@ -943,7 +943,7 @@
     1084.5
    ],
    "match": "matched",
-   "record": "p3-13",
+   "record": "p3-12",
    "iou": 0.683,
    "confidence": "sure",
    "kind_agrees": true
@@ -961,7 +961,7 @@
     1140.7
    ],
    "match": "matched",
-   "record": "p3-14",
+   "record": "p3-13",
    "iou": 0.85,
    "confidence": "sure",
    "kind_agrees": true
@@ -979,7 +979,7 @@
     1197.0
    ],
    "match": "matched",
-   "record": "p3-16",
+   "record": "p3-15",
    "iou": 0.714,
    "confidence": "sure",
    "kind_agrees": true
@@ -997,7 +997,7 @@
     1303.3
    ],
    "match": "matched",
-   "record": "p3-18",
+   "record": "p3-17",
    "iou": 0.949,
    "confidence": "sure",
    "kind_agrees": true
@@ -1015,7 +1015,7 @@
     1409.5
    ],
    "match": "matched",
-   "record": "p3-31",
+   "record": "p3-24",
    "iou": 0.73,
    "confidence": "sure",
    "kind_agrees": true
@@ -1033,7 +1033,7 @@
     1465.7
    ],
    "match": "matched",
-   "record": "p3-32",
+   "record": "p3-25",
    "iou": 0.84,
    "confidence": "sure",
    "kind_agrees": true
@@ -1051,7 +1051,7 @@
     1522.0
    ],
    "match": "matched",
-   "record": "p3-34",
+   "record": "p3-27",
    "iou": 0.726,
    "confidence": "sure",
    "kind_agrees": true
@@ -1069,7 +1069,7 @@
     1578.2
    ],
    "match": "matched",
-   "record": "p3-35",
+   "record": "p3-28",
    "iou": 0.704,
    "confidence": "sure",
    "kind_agrees": true
@@ -1087,7 +1087,7 @@
     1634.5
    ],
    "match": "matched",
-   "record": "p3-36",
+   "record": "p3-29",
    "iou": 0.678,
    "confidence": "sure",
    "kind_agrees": true
@@ -1105,7 +1105,7 @@
     1690.7
    ],
    "match": "matched",
-   "record": "p3-37",
+   "record": "p3-30",
    "iou": 0.879,
    "confidence": "sure",
    "kind_agrees": true
@@ -1123,7 +1123,7 @@
     1690.7
    ],
    "match": "matched",
-   "record": "p3-38",
+   "record": "p3-31",
    "iou": 0.749,
    "confidence": "sure",
    "kind_agrees": true
@@ -1141,7 +1141,7 @@
     1747.0
    ],
    "match": "matched",
-   "record": "p3-39",
+   "record": "p3-32",
    "iou": 0.733,
    "confidence": "sure",
    "kind_agrees": true
@@ -1159,7 +1159,7 @@
     1854.3
    ],
    "match": "matched",
-   "record": "p3-48",
+   "record": "p3-35",
    "iou": 0.928,
    "confidence": "sure",
    "kind_agrees": true
@@ -1177,8 +1177,8 @@
     1855.2
    ],
    "match": "unmatched",
-   "nearest_record": "p3-52",
-   "iou": 0.331
+   "nearest_record": "p3-38",
+   "iou": 0.445
   },
   {
    "control_index": 66,
@@ -1193,7 +1193,7 @@
     1913.6
    ],
    "match": "matched",
-   "record": "p3-54",
+   "record": "p3-39",
    "iou": 0.743,
    "confidence": "sure",
    "kind_agrees": true
@@ -1211,7 +1211,7 @@
     1969.9
    ],
    "match": "matched",
-   "record": "p3-55",
+   "record": "p3-40",
    "iou": 0.713,
    "confidence": "sure",
    "kind_agrees": true
@@ -1229,8 +1229,8 @@
     2026.1
    ],
    "match": "matched",
-   "record": "p3-56",
-   "iou": 0.694,
+   "record": "p3-41",
+   "iou": 0.691,
    "confidence": "sure",
    "kind_agrees": true
   },
@@ -1246,9 +1246,11 @@
     1912.5,
     2084.6
    ],
-   "match": "unmatched",
-   "nearest_record": "p3-0",
-   "iou": 0.0
+   "match": "matched",
+   "record": "p3-43",
+   "iou": 0.905,
+   "confidence": "sure",
+   "kind_agrees": true
   },
   {
    "control_index": 70,
@@ -1263,8 +1265,8 @@
     2082.4
    ],
    "match": "matched",
-   "record": "p3-57",
-   "iou": 0.731,
+   "record": "p3-44",
+   "iou": 0.742,
    "confidence": "sure",
    "kind_agrees": true
   },
@@ -1281,8 +1283,8 @@
     2138.6
    ],
    "match": "matched",
-   "record": "p3-58",
-   "iou": 0.74,
+   "record": "p3-45",
+   "iou": 0.733,
    "confidence": "sure",
    "kind_agrees": true
   },
@@ -1298,9 +1300,11 @@
     2375.0,
     2194.9
    ],
-   "match": "unmatched",
-   "nearest_record": "p3-59",
-   "iou": 0.248
+   "match": "matched",
+   "record": "p3-46",
+   "iou": 0.71,
+   "confidence": "sure",
+   "kind_agrees": true
   },
   {
    "control_index": 73,
@@ -1315,7 +1319,7 @@
     2307.4
    ],
    "match": "matched",
-   "record": "p3-60",
+   "record": "p3-47",
    "iou": 0.86,
    "confidence": "sure",
    "kind_agrees": true
@@ -1333,7 +1337,7 @@
     2307.4
    ],
    "match": "matched",
-   "record": "p3-61",
+   "record": "p3-48",
    "iou": 0.861,
    "confidence": "sure",
    "kind_agrees": true
@@ -1351,7 +1355,7 @@
     2363.6
    ],
    "match": "matched",
-   "record": "p3-62",
+   "record": "p3-49",
    "iou": 0.814,
    "confidence": "sure",
    "kind_agrees": true
@@ -1369,7 +1373,7 @@
     2363.6
    ],
    "match": "matched",
-   "record": "p3-63",
+   "record": "p3-50",
    "iou": 0.694,
    "confidence": "sure",
    "kind_agrees": true
@@ -1387,7 +1391,7 @@
     2419.9
    ],
    "match": "matched",
-   "record": "p3-64",
+   "record": "p3-51",
    "iou": 0.842,
    "confidence": "sure",
    "kind_agrees": true
@@ -1405,7 +1409,7 @@
     2419.9
    ],
    "match": "matched",
-   "record": "p3-65",
+   "record": "p3-52",
    "iou": 0.718,
    "confidence": "sure",
    "kind_agrees": true
@@ -1423,7 +1427,7 @@
     2476.1
    ],
    "match": "matched",
-   "record": "p3-66",
+   "record": "p3-53",
    "iou": 0.836,
    "confidence": "sure",
    "kind_agrees": true
@@ -1441,7 +1445,7 @@
     2476.1
    ],
    "match": "matched",
-   "record": "p3-67",
+   "record": "p3-54",
    "iou": 0.713,
    "confidence": "sure",
    "kind_agrees": true
@@ -1459,7 +1463,7 @@
     2532.4
    ],
    "match": "matched",
-   "record": "p3-68",
+   "record": "p3-55",
    "iou": 0.909,
    "confidence": "sure",
    "kind_agrees": true
@@ -1477,7 +1481,7 @@
     2532.4
    ],
    "match": "matched",
-   "record": "p3-69",
+   "record": "p3-56",
    "iou": 0.775,
    "confidence": "sure",
    "kind_agrees": true
@@ -1494,9 +1498,11 @@
     1925.0,
     2588.6
    ],
-   "match": "unmatched",
-   "nearest_record": "p3-70",
-   "iou": 0.247
+   "match": "matched",
+   "record": "p3-57",
+   "iou": 0.697,
+   "confidence": "review",
+   "kind_agrees": true
   },
   {
    "control_index": 84,
@@ -1511,7 +1517,7 @@
     2588.6
    ],
    "match": "matched",
-   "record": "p3-71",
+   "record": "p3-58",
    "iou": 0.785,
    "confidence": "sure",
    "kind_agrees": true
@@ -1529,7 +1535,7 @@
     2644.9
    ],
    "match": "matched",
-   "record": "p3-72",
+   "record": "p3-59",
    "iou": 0.711,
    "confidence": "sure",
    "kind_agrees": true
@@ -1547,8 +1553,8 @@
     2701.1
    ],
    "match": "matched",
-   "record": "p3-25",
-   "iou": 0.899,
+   "record": "p3-60",
+   "iou": 0.892,
    "confidence": "sure",
    "kind_agrees": true
   },
@@ -1565,8 +1571,8 @@
     2757.4
    ],
    "match": "matched",
-   "record": "p3-26",
-   "iou": 0.71,
+   "record": "p3-63",
+   "iou": 0.706,
    "confidence": "sure",
    "kind_agrees": true
   },
@@ -1582,9 +1588,11 @@
     1925.0,
     2813.6
    ],
-   "match": "unmatched",
-   "nearest_record": "p3-0",
-   "iou": 0.0
+   "match": "matched",
+   "record": "p3-66",
+   "iou": 0.691,
+   "confidence": "sure",
+   "kind_agrees": true
   },
   {
    "control_index": 89,
@@ -1599,8 +1607,8 @@
     2869.9
    ],
    "match": "matched",
-   "record": "p3-27",
-   "iou": 0.722,
+   "record": "p3-69",
+   "iou": 0.753,
    "confidence": "sure",
    "kind_agrees": true
   },
@@ -1617,8 +1625,8 @@
     2869.9
    ],
    "match": "matched",
-   "record": "p3-28",
-   "iou": 0.517,
+   "record": "p3-71",
+   "iou": 0.756,
    "confidence": "sure",
    "kind_agrees": true
   },
@@ -1635,8 +1643,8 @@
     2926.1
    ],
    "match": "matched",
-   "record": "p3-30",
-   "iou": 0.722,
+   "record": "p3-72",
+   "iou": 0.724,
    "confidence": "sure",
    "kind_agrees": true
   },
@@ -1758,7 +1766,7 @@
     690.7
    ],
    "match": "matched",
-   "record": "p4-25",
+   "record": "p4-30",
    "iou": 0.854,
    "confidence": "sure",
    "kind_agrees": true
@@ -1776,7 +1784,7 @@
     747.0
    ],
    "match": "matched",
-   "record": "p4-27",
+   "record": "p4-32",
    "iou": 0.735,
    "confidence": "sure",
    "kind_agrees": true
@@ -1794,7 +1802,7 @@
     803.2
    ],
    "match": "matched",
-   "record": "p4-28",
+   "record": "p4-33",
    "iou": 0.705,
    "confidence": "sure",
    "kind_agrees": true
@@ -1812,7 +1820,7 @@
     859.5
    ],
    "match": "matched",
-   "record": "p4-29",
+   "record": "p4-34",
    "iou": 0.705,
    "confidence": "sure",
    "kind_agrees": true
@@ -1830,7 +1838,7 @@
     915.7
    ],
    "match": "matched",
-   "record": "p4-30",
+   "record": "p4-35",
    "iou": 0.71,
    "confidence": "sure",
    "kind_agrees": true
@@ -1848,7 +1856,7 @@
     972.0
    ],
    "match": "matched",
-   "record": "p4-31",
+   "record": "p4-36",
    "iou": 0.753,
    "confidence": "sure",
    "kind_agrees": true
@@ -1901,9 +1909,11 @@
     1925.0,
     1138.7
    ],
-   "match": "unmatched",
-   "nearest_record": "p4-0",
-   "iou": 0.0
+   "match": "matched",
+   "record": "p4-10",
+   "iou": 0.807,
+   "confidence": "likely",
+   "kind_agrees": true
   },
   {
    "control_index": 107,
@@ -1918,7 +1928,7 @@
     1244.9
    ],
    "match": "matched",
-   "record": "p4-11",
+   "record": "p4-12",
    "iou": 0.89,
    "confidence": "sure",
    "kind_agrees": true
@@ -1935,9 +1945,11 @@
     1925.0,
     1244.9
    ],
-   "match": "unmatched",
-   "nearest_record": "p4-0",
-   "iou": 0.0
+   "match": "matched",
+   "record": "p4-13",
+   "iou": 0.834,
+   "confidence": "likely",
+   "kind_agrees": true
   },
   {
    "control_index": 109,
@@ -1951,9 +1963,11 @@
     1925.0,
     1351.2
    ],
-   "match": "unmatched",
-   "nearest_record": "p4-0",
-   "iou": 0.0
+   "match": "matched",
+   "record": "p4-14",
+   "iou": 0.836,
+   "confidence": "likely",
+   "kind_agrees": true
   },
   {
    "control_index": 110,
@@ -1967,9 +1981,11 @@
     1925.0,
     1457.4
    ],
-   "match": "unmatched",
-   "nearest_record": "p4-0",
-   "iou": 0.0
+   "match": "matched",
+   "record": "p4-19",
+   "iou": 0.836,
+   "confidence": "likely",
+   "kind_agrees": true
   },
   {
    "control_index": 111,
@@ -1983,9 +1999,11 @@
     1925.0,
     1613.7
    ],
-   "match": "unmatched",
-   "nearest_record": "p4-0",
-   "iou": 0.0
+   "match": "matched",
+   "record": "p4-20",
+   "iou": 0.838,
+   "confidence": "likely",
+   "kind_agrees": true
   },
   {
    "control_index": 112,
@@ -2000,7 +2018,7 @@
     1669.9
    ],
    "match": "matched",
-   "record": "p4-18",
+   "record": "p4-21",
    "iou": 0.547,
    "confidence": "likely",
    "kind_agrees": true
@@ -2018,7 +2036,7 @@
     1726.1
    ],
    "match": "matched",
-   "record": "p4-19",
+   "record": "p4-22",
    "iou": 0.547,
    "confidence": "likely",
    "kind_agrees": true
@@ -2036,7 +2054,7 @@
     1782.4
    ],
    "match": "matched",
-   "record": "p4-20",
+   "record": "p4-23",
    "iou": 0.547,
    "confidence": "likely",
    "kind_agrees": true
@@ -2053,9 +2071,11 @@
     1462.5,
     1840.8
    ],
-   "match": "unmatched",
-   "nearest_record": "p4-0",
-   "iou": 0.0
+   "match": "matched",
+   "record": "p4-24",
+   "iou": 0.988,
+   "confidence": "likely",
+   "kind_agrees": true
   },
   {
    "control_index": 116,
@@ -2069,9 +2089,11 @@
     1925.0,
     1838.6
    ],
-   "match": "unmatched",
-   "nearest_record": "p4-0",
-   "iou": 0.0
+   "match": "matched",
+   "record": "p4-25",
+   "iou": 0.824,
+   "confidence": "likely",
+   "kind_agrees": true
   },
   {
    "control_index": 117,
@@ -2086,7 +2108,7 @@
     1894.9
    ],
    "match": "matched",
-   "record": "p4-21",
+   "record": "p4-26",
    "iou": 0.722,
    "confidence": "sure",
    "kind_agrees": true
@@ -2104,7 +2126,7 @@
     1894.9
    ],
    "match": "matched",
-   "record": "p4-23",
+   "record": "p4-28",
    "iou": 0.78,
    "confidence": "sure",
    "kind_agrees": true
@@ -2122,7 +2144,7 @@
     1951.1
    ],
    "match": "matched",
-   "record": "p4-24",
+   "record": "p4-29",
    "iou": 0.722,
    "confidence": "sure",
    "kind_agrees": true
@@ -2140,7 +2162,7 @@
     2382.4
    ],
    "match": "matched",
-   "record": "p4-34",
+   "record": "p4-37",
    "iou": 0.612,
    "confidence": "likely",
    "kind_agrees": true
@@ -2157,9 +2179,11 @@
     2375.0,
     2538.7
    ],
-   "match": "unmatched",
-   "nearest_record": "p4-0",
-   "iou": 0.0
+   "match": "matched",
+   "record": "p4-38",
+   "iou": 0.838,
+   "confidence": "likely",
+   "kind_agrees": true
   },
   {
    "control_index": 122,
@@ -2189,7 +2213,7 @@
     259.5
    ],
    "match": "matched",
-   "record": "p5-1",
+   "record": "p5-0",
    "iou": 0.895,
    "confidence": "sure",
    "kind_agrees": true
@@ -2207,7 +2231,7 @@
     315.7
    ],
    "match": "matched",
-   "record": "p5-2",
+   "record": "p5-1",
    "iou": 0.884,
    "confidence": "sure",
    "kind_agrees": true
@@ -2224,9 +2248,11 @@
     1925.0,
     422.0
    ],
-   "match": "unmatched",
-   "nearest_record": "p5-0",
-   "iou": 0.0
+   "match": "matched",
+   "record": "p5-3",
+   "iou": 0.836,
+   "confidence": "likely",
+   "kind_agrees": true
   },
   {
    "control_index": 126,
@@ -2240,9 +2266,11 @@
     1925.0,
     528.4
    ],
-   "match": "unmatched",
-   "nearest_record": "p5-0",
-   "iou": 0.0
+   "match": "matched",
+   "record": "p5-8",
+   "iou": 0.836,
+   "confidence": "likely",
+   "kind_agrees": true
   },
   {
    "control_index": 127,
@@ -2256,9 +2284,11 @@
     1925.0,
     584.6
    ],
-   "match": "unmatched",
-   "nearest_record": "p5-0",
-   "iou": 0.0
+   "match": "matched",
+   "record": "p5-4",
+   "iou": 0.806,
+   "confidence": "likely",
+   "kind_agrees": true
   },
   {
    "control_index": 128,
@@ -2273,7 +2303,7 @@
     640.8
    ],
    "match": "matched",
-   "record": "p5-7",
+   "record": "p5-5",
    "iou": 0.547,
    "confidence": "likely",
    "kind_agrees": true
@@ -2291,7 +2321,7 @@
     697.1
    ],
    "match": "matched",
-   "record": "p5-8",
+   "record": "p5-6",
    "iou": 0.547,
    "confidence": "likely",
    "kind_agrees": true
@@ -2308,9 +2338,11 @@
     1925.0,
     803.4
    ],
-   "match": "unmatched",
-   "nearest_record": "p5-0",
-   "iou": 0.0
+   "match": "matched",
+   "record": "p5-10",
+   "iou": 0.836,
+   "confidence": "likely",
+   "kind_agrees": true
   },
   {
    "control_index": 131,
@@ -2324,9 +2356,11 @@
     1925.0,
     859.6
    ],
-   "match": "unmatched",
-   "nearest_record": "p5-0",
-   "iou": 0.0
+   "match": "matched",
+   "record": "p5-11",
+   "iou": 0.806,
+   "confidence": "likely",
+   "kind_agrees": true
   },
   {
    "control_index": 132,
@@ -2341,7 +2375,7 @@
     915.9
    ],
    "match": "matched",
-   "record": "p5-10",
+   "record": "p5-12",
    "iou": 0.547,
    "confidence": "likely",
    "kind_agrees": true
@@ -2358,9 +2392,11 @@
     1462.5,
     974.3
    ],
-   "match": "unmatched",
-   "nearest_record": "p5-0",
-   "iou": 0.0
+   "match": "matched",
+   "record": "p5-13",
+   "iou": 0.992,
+   "confidence": "likely",
+   "kind_agrees": true
   },
   {
    "control_index": 134,
@@ -2375,7 +2411,7 @@
     972.1
    ],
    "match": "matched",
-   "record": "p5-11",
+   "record": "p5-14",
    "iou": 0.555,
    "confidence": "likely",
    "kind_agrees": true
@@ -2393,7 +2429,7 @@
     1028.4
    ],
    "match": "matched",
-   "record": "p5-12",
+   "record": "p5-15",
    "iou": 0.722,
    "confidence": "sure",
    "kind_agrees": true
@@ -2411,7 +2447,7 @@
     1028.4
    ],
    "match": "matched",
-   "record": "p5-14",
+   "record": "p5-17",
    "iou": 0.797,
    "confidence": "sure",
    "kind_agrees": true
@@ -2428,9 +2464,11 @@
     2375.0,
     1086.5
    ],
-   "match": "unmatched",
-   "nearest_record": "p5-0",
-   "iou": 0.0
+   "match": "matched",
+   "record": "p5-18",
+   "iou": 0.804,
+   "confidence": "likely",
+   "kind_agrees": true
   },
   {
    "control_index": 138,
@@ -2445,8 +2483,8 @@
     1586.5
    ],
    "match": "matched",
-   "record": "p5-15",
-   "iou": 0.929,
+   "record": "p5-19",
+   "iou": 0.897,
    "confidence": "sure",
    "kind_agrees": true
   },
@@ -2462,9 +2500,11 @@
     925.0,
     1642.8
    ],
-   "match": "unmatched",
-   "nearest_record": "p5-0",
-   "iou": 0.0
+   "match": "matched",
+   "record": "p5-24",
+   "iou": 0.613,
+   "confidence": "likely",
+   "kind_agrees": true
   },
   {
    "control_index": 140,
@@ -2479,9 +2519,9 @@
     1699.0
    ],
    "match": "matched",
-   "record": "p5-29",
-   "iou": 0.714,
-   "confidence": "sure",
+   "record": "p5-25",
+   "iou": 0.72,
+   "confidence": "likely",
    "kind_agrees": true
   },
   {
@@ -2513,9 +2553,9 @@
     1811.5
    ],
    "match": "matched",
-   "record": "p5-40",
-   "iou": 0.708,
-   "confidence": "sure",
+   "record": "p5-30",
+   "iou": 0.734,
+   "confidence": "likely",
    "kind_agrees": true
   },
   {
@@ -2530,9 +2570,11 @@
     925.0,
     1867.8
    ],
-   "match": "unmatched",
-   "nearest_record": "p5-0",
-   "iou": 0.0
+   "match": "matched",
+   "record": "p5-31",
+   "iou": 0.613,
+   "confidence": "likely",
+   "kind_agrees": true
   },
   {
    "control_index": 144,
@@ -2563,8 +2605,8 @@
     1586.5
    ],
    "match": "matched",
-   "record": "p5-17",
-   "iou": 0.927,
+   "record": "p5-20",
+   "iou": 0.897,
    "confidence": "sure",
    "kind_agrees": true
   },
@@ -2581,8 +2623,8 @@
     1642.8
    ],
    "match": "unmatched",
-   "nearest_record": "p5-25",
-   "iou": 0.226
+   "nearest_record": "p5-0",
+   "iou": 0.0
   },
   {
    "control_index": 147,
@@ -2597,9 +2639,9 @@
     1699.0
    ],
    "match": "matched",
-   "record": "p5-31",
-   "iou": 0.713,
-   "confidence": "sure",
+   "record": "p5-26",
+   "iou": 0.722,
+   "confidence": "likely",
    "kind_agrees": true
   },
   {
@@ -2630,11 +2672,9 @@
     1287.5,
     1811.5
    ],
-   "match": "matched",
-   "record": "p5-41",
-   "iou": 0.659,
-   "confidence": "sure",
-   "kind_agrees": true
+   "match": "unmatched",
+   "nearest_record": "p5-0",
+   "iou": 0.0
   },
   {
    "control_index": 150,
@@ -2664,9 +2704,11 @@
     1287.5,
     1974.0
    ],
-   "match": "unmatched",
-   "nearest_record": "p5-0",
-   "iou": 0.0
+   "match": "matched",
+   "record": "p5-32",
+   "iou": 0.673,
+   "confidence": "sure",
+   "kind_agrees": true
   },
   {
    "control_index": 152,
@@ -2681,8 +2723,8 @@
     1586.5
    ],
    "match": "matched",
-   "record": "p5-19",
-   "iou": 0.929,
+   "record": "p5-21",
+   "iou": 0.897,
    "confidence": "sure",
    "kind_agrees": true
   },
@@ -2699,8 +2741,8 @@
     1642.8
    ],
    "match": "unmatched",
-   "nearest_record": "p5-26",
-   "iou": 0.226
+   "nearest_record": "p5-0",
+   "iou": 0.0
   },
   {
    "control_index": 154,
@@ -2715,9 +2757,9 @@
     1699.0
    ],
    "match": "matched",
-   "record": "p5-33",
-   "iou": 0.714,
-   "confidence": "sure",
+   "record": "p5-27",
+   "iou": 0.72,
+   "confidence": "likely",
    "kind_agrees": true
   },
   {
@@ -2748,11 +2790,9 @@
     1650.0,
     1811.5
    ],
-   "match": "matched",
-   "record": "p5-43",
-   "iou": 0.66,
-   "confidence": "sure",
-   "kind_agrees": true
+   "match": "unmatched",
+   "nearest_record": "p5-0",
+   "iou": 0.0
   },
   {
    "control_index": 157,
@@ -2782,9 +2822,11 @@
     1650.0,
     1974.0
    ],
-   "match": "unmatched",
-   "nearest_record": "p5-0",
-   "iou": 0.0
+   "match": "matched",
+   "record": "p5-33",
+   "iou": 0.673,
+   "confidence": "sure",
+   "kind_agrees": true
   },
   {
    "control_index": 159,
@@ -2799,8 +2841,8 @@
     1586.5
    ],
    "match": "matched",
-   "record": "p5-21",
-   "iou": 0.927,
+   "record": "p5-22",
+   "iou": 0.897,
    "confidence": "sure",
    "kind_agrees": true
   },
@@ -2817,8 +2859,8 @@
     1642.8
    ],
    "match": "unmatched",
-   "nearest_record": "p5-27",
-   "iou": 0.226
+   "nearest_record": "p5-0",
+   "iou": 0.0
   },
   {
    "control_index": 161,
@@ -2833,9 +2875,9 @@
     1699.0
    ],
    "match": "matched",
-   "record": "p5-35",
-   "iou": 0.713,
-   "confidence": "sure",
+   "record": "p5-28",
+   "iou": 0.722,
+   "confidence": "likely",
    "kind_agrees": true
   },
   {
@@ -2866,11 +2908,9 @@
     2012.5,
     1811.5
    ],
-   "match": "matched",
-   "record": "p5-45",
-   "iou": 0.659,
-   "confidence": "sure",
-   "kind_agrees": true
+   "match": "unmatched",
+   "nearest_record": "p5-0",
+   "iou": 0.0
   },
   {
    "control_index": 164,
@@ -2900,9 +2940,11 @@
     2012.5,
     1974.0
    ],
-   "match": "unmatched",
-   "nearest_record": "p5-0",
-   "iou": 0.0
+   "match": "matched",
+   "record": "p5-34",
+   "iou": 0.673,
+   "confidence": "sure",
+   "kind_agrees": true
   },
   {
    "control_index": 166,
@@ -2918,7 +2960,7 @@
    ],
    "match": "matched",
    "record": "p5-23",
-   "iou": 0.929,
+   "iou": 0.897,
    "confidence": "sure",
    "kind_agrees": true
   },
@@ -2935,8 +2977,8 @@
     1642.8
    ],
    "match": "unmatched",
-   "nearest_record": "p5-28",
-   "iou": 0.248
+   "nearest_record": "p5-0",
+   "iou": 0.0
   },
   {
    "control_index": 168,
@@ -2951,9 +2993,9 @@
     1699.0
    ],
    "match": "matched",
-   "record": "p5-37",
-   "iou": 0.714,
-   "confidence": "sure",
+   "record": "p5-29",
+   "iou": 0.72,
+   "confidence": "likely",
    "kind_agrees": true
   },
   {
@@ -2984,11 +3026,9 @@
     2375.0,
     1811.5
    ],
-   "match": "matched",
-   "record": "p5-47",
-   "iou": 0.66,
-   "confidence": "sure",
-   "kind_agrees": true
+   "match": "unmatched",
+   "nearest_record": "p5-0",
+   "iou": 0.0
   },
   {
    "control_index": 171,
@@ -3003,8 +3043,8 @@
     1867.8
    ],
    "match": "unmatched",
-   "nearest_record": "p5-49",
-   "iou": 0.159
+   "nearest_record": "p5-0",
+   "iou": 0.0
   },
   {
    "control_index": 172,
@@ -3018,9 +3058,11 @@
     2375.0,
     1974.0
    ],
-   "match": "unmatched",
-   "nearest_record": "p5-49",
-   "iou": 0.219
+   "match": "matched",
+   "record": "p5-35",
+   "iou": 0.673,
+   "confidence": "sure",
+   "kind_agrees": true
   },
   {
    "control_index": 173,
@@ -3035,7 +3077,7 @@
     2367.8
    ],
    "match": "matched",
-   "record": "p5-51",
+   "record": "p5-36",
    "iou": 0.939,
    "confidence": "sure",
    "kind_agrees": true
@@ -3053,7 +3095,7 @@
     2424.0
    ],
    "match": "matched",
-   "record": "p5-52",
+   "record": "p5-37",
    "iou": 0.547,
    "confidence": "likely",
    "kind_agrees": true
@@ -3071,7 +3113,7 @@
     2480.3
    ],
    "match": "matched",
-   "record": "p5-54",
+   "record": "p5-39",
    "iou": 0.547,
    "confidence": "likely",
    "kind_agrees": true
@@ -3088,9 +3130,11 @@
     2375.0,
     2536.5
    ],
-   "match": "unmatched",
-   "nearest_record": "p5-0",
-   "iou": 0.0
+   "match": "matched",
+   "record": "p5-41",
+   "iou": 0.82,
+   "confidence": "likely",
+   "kind_agrees": true
   },
   {
    "control_index": 177,
@@ -3104,9 +3148,11 @@
     2375.0,
     2642.8
    ],
-   "match": "unmatched",
-   "nearest_record": "p5-0",
-   "iou": 0.0
+   "match": "matched",
+   "record": "p5-42",
+   "iou": 0.595,
+   "confidence": "sure",
+   "kind_agrees": true
   },
   {
    "control_index": 178,
@@ -3121,7 +3167,7 @@
     2699.0
    ],
    "match": "matched",
-   "record": "p5-57",
+   "record": "p5-44",
    "iou": 0.547,
    "confidence": "likely",
    "kind_agrees": true
@@ -3154,9 +3200,11 @@
     2375.0,
     2805.3
    ],
-   "match": "unmatched",
-   "nearest_record": "p5-0",
-   "iou": 0.0
+   "match": "matched",
+   "record": "p5-45",
+   "iou": 0.6,
+   "confidence": "sure",
+   "kind_agrees": true
   },
   {
    "control_index": 181,
@@ -3171,7 +3219,7 @@
     2861.5
    ],
    "match": "matched",
-   "record": "p5-59",
+   "record": "p5-46",
    "iou": 0.745,
    "confidence": "sure",
    "kind_agrees": true
@@ -3221,9 +3269,11 @@
     1925.0,
     353.2
    ],
-   "match": "unmatched",
-   "nearest_record": "p6-0",
-   "iou": 0.0
+   "match": "matched",
+   "record": "p6-1",
+   "iou": 0.958,
+   "confidence": "likely",
+   "kind_agrees": true
   },
   {
    "control_index": 185,
@@ -3238,7 +3288,7 @@
     409.5
    ],
    "match": "matched",
-   "record": "p6-1",
+   "record": "p6-2",
    "iou": 0.547,
    "confidence": "likely",
    "kind_agrees": true
@@ -3255,9 +3305,11 @@
     1925.0,
     515.8
    ],
-   "match": "unmatched",
-   "nearest_record": "p6-3",
-   "iou": 0.331
+   "match": "matched",
+   "record": "p6-4",
+   "iou": 0.832,
+   "confidence": "likely",
+   "kind_agrees": true
   },
   {
    "control_index": 187,
@@ -3325,9 +3377,11 @@
     1925.0,
     790.8
    ],
-   "match": "unmatched",
-   "nearest_record": "p6-9",
-   "iou": 0.331
+   "match": "matched",
+   "record": "p6-8",
+   "iou": 0.659,
+   "confidence": "sure",
+   "kind_agrees": true
   },
   {
    "control_index": 191,
@@ -3342,7 +3396,7 @@
     847.0
    ],
    "match": "matched",
-   "record": "p6-11",
+   "record": "p6-10",
    "iou": 0.547,
    "confidence": "likely",
    "kind_agrees": true
@@ -3360,7 +3414,7 @@
     903.3
    ],
    "match": "matched",
-   "record": "p6-15",
+   "record": "p6-14",
    "iou": 0.547,
    "confidence": "likely",
    "kind_agrees": true
@@ -3378,7 +3432,7 @@
     959.5
    ],
    "match": "matched",
-   "record": "p6-16",
+   "record": "p6-15",
    "iou": 0.547,
    "confidence": "likely",
    "kind_agrees": true
@@ -3395,9 +3449,11 @@
     1925.0,
     1016.7
    ],
-   "match": "unmatched",
-   "nearest_record": "p6-17",
-   "iou": 0.001
+   "match": "matched",
+   "record": "p6-16",
+   "iou": 0.81,
+   "confidence": "likely",
+   "kind_agrees": true
   },
   {
    "control_index": 195,
@@ -3413,7 +3469,7 @@
    ],
    "match": "matched",
    "record": "p6-17",
-   "iou": 0.514,
+   "iou": 0.537,
    "confidence": "sure",
    "kind_agrees": true
   },
@@ -3430,7 +3486,7 @@
     1073.0
    ],
    "match": "matched",
-   "record": "p6-19",
+   "record": "p6-18",
    "iou": 0.555,
    "confidence": "likely",
    "kind_agrees": true
@@ -3448,8 +3504,8 @@
     1129.2
    ],
    "match": "matched",
-   "record": "p6-20",
-   "iou": 0.75,
+   "record": "p6-19",
+   "iou": 0.72,
    "confidence": "sure",
    "kind_agrees": true
   },
@@ -3465,9 +3521,11 @@
     2375.0,
     1235.5
    ],
-   "match": "unmatched",
-   "nearest_record": "p6-0",
-   "iou": 0.0
+   "match": "matched",
+   "record": "p6-21",
+   "iou": 0.836,
+   "confidence": "likely",
+   "kind_agrees": true
   },
   {
    "control_index": 199,
@@ -3482,7 +3540,7 @@
     1291.7
    ],
    "match": "matched",
-   "record": "p6-23",
+   "record": "p6-22",
    "iou": 0.555,
    "confidence": "likely",
    "kind_agrees": true
@@ -3500,8 +3558,8 @@
     1348.0
    ],
    "match": "matched",
-   "record": "p6-25",
-   "iou": 0.75,
+   "record": "p6-24",
+   "iou": 0.724,
    "confidence": "sure",
    "kind_agrees": true
   },
@@ -3518,7 +3576,7 @@
     1404.2
    ],
    "match": "matched",
-   "record": "p6-27",
+   "record": "p6-25",
    "iou": 0.547,
    "confidence": "likely",
    "kind_agrees": true
@@ -3536,7 +3594,7 @@
     1460.5
    ],
    "match": "matched",
-   "record": "p6-28",
+   "record": "p6-26",
    "iou": 0.547,
    "confidence": "likely",
    "kind_agrees": true
@@ -3554,7 +3612,7 @@
     1516.7
    ],
    "match": "matched",
-   "record": "p6-29",
+   "record": "p6-27",
    "iou": 0.547,
    "confidence": "likely",
    "kind_agrees": true
@@ -3572,7 +3630,7 @@
     1573.0
    ],
    "match": "matched",
-   "record": "p6-30",
+   "record": "p6-28",
    "iou": 0.555,
    "confidence": "likely",
    "kind_agrees": true
@@ -3590,8 +3648,8 @@
     1629.2
    ],
    "match": "matched",
-   "record": "p6-31",
-   "iou": 0.75,
+   "record": "p6-29",
+   "iou": 0.72,
    "confidence": "sure",
    "kind_agrees": true
   },
@@ -3608,7 +3666,7 @@
     1735.5
    ],
    "match": "matched",
-   "record": "p6-34",
+   "record": "p6-31",
    "iou": 0.952,
    "confidence": "sure",
    "kind_agrees": true
@@ -3625,9 +3683,11 @@
     925.0,
     1791.7
    ],
-   "match": "unmatched",
-   "nearest_record": "p6-35",
-   "iou": 0.203
+   "match": "matched",
+   "record": "p6-32",
+   "iou": 0.923,
+   "confidence": "sure",
+   "kind_agrees": true
   },
   {
    "control_index": 208,
@@ -3642,7 +3702,7 @@
     1791.7
    ],
    "match": "matched",
-   "record": "p6-36",
+   "record": "p6-33",
    "iou": 0.878,
    "confidence": "sure",
    "kind_agrees": true
@@ -3660,7 +3720,7 @@
     1848.0
    ],
    "match": "matched",
-   "record": "p6-37",
+   "record": "p6-34",
    "iou": 0.782,
    "confidence": "sure",
    "kind_agrees": true
@@ -3678,8 +3738,8 @@
     1904.2
    ],
    "match": "matched",
-   "record": "p6-38",
-   "iou": 0.75,
+   "record": "p6-35",
+   "iou": 0.72,
    "confidence": "sure",
    "kind_agrees": true
   },
@@ -3695,9 +3755,11 @@
     1925.0,
     2010.5
    ],
-   "match": "unmatched",
-   "nearest_record": "p6-0",
-   "iou": 0.0
+   "match": "matched",
+   "record": "p6-37",
+   "iou": 0.844,
+   "confidence": "likely",
+   "kind_agrees": true
   },
   {
    "control_index": 212,
@@ -3712,7 +3774,7 @@
     2066.7
    ],
    "match": "matched",
-   "record": "p6-41",
+   "record": "p6-38",
    "iou": 0.722,
    "confidence": "sure",
    "kind_agrees": true
@@ -3730,8 +3792,8 @@
     2066.7
    ],
    "match": "matched",
-   "record": "p6-42",
-   "iou": 0.514,
+   "record": "p6-39",
+   "iou": 0.537,
    "confidence": "sure",
    "kind_agrees": true
   },
@@ -3748,7 +3810,7 @@
     2123.0
    ],
    "match": "matched",
-   "record": "p6-44",
+   "record": "p6-40",
    "iou": 0.722,
    "confidence": "sure",
    "kind_agrees": true
@@ -3782,7 +3844,7 @@
     2235.5
    ],
    "match": "matched",
-   "record": "p6-47",
+   "record": "p6-43",
    "iou": 0.722,
    "confidence": "sure",
    "kind_agrees": true
@@ -3800,7 +3862,7 @@
     2291.7
    ],
    "match": "matched",
-   "record": "p6-49",
+   "record": "p6-45",
    "iou": 0.71,
    "confidence": "sure",
    "kind_agrees": true
@@ -3834,7 +3896,7 @@
     2404.2
    ],
    "match": "matched",
-   "record": "p6-50",
+   "record": "p6-46",
    "iou": 0.722,
    "confidence": "sure",
    "kind_agrees": true
@@ -3867,7 +3929,7 @@
     247.0
    ],
    "match": "matched",
-   "record": "p7-47",
+   "record": "p7-43",
    "iou": 0.922,
    "confidence": "sure",
    "kind_agrees": true
@@ -3885,7 +3947,7 @@
     303.3
    ],
    "match": "matched",
-   "record": "p7-48",
+   "record": "p7-44",
    "iou": 0.686,
    "confidence": "sure",
    "kind_agrees": true
@@ -3903,7 +3965,7 @@
     359.5
    ],
    "match": "matched",
-   "record": "p7-49",
+   "record": "p7-45",
    "iou": 0.69,
    "confidence": "sure",
    "kind_agrees": true
@@ -3921,7 +3983,7 @@
     415.8
    ],
    "match": "matched",
-   "record": "p7-50",
+   "record": "p7-46",
    "iou": 0.886,
    "confidence": "sure",
    "kind_agrees": true
@@ -3939,7 +4001,7 @@
     472.0
    ],
    "match": "matched",
-   "record": "p7-53",
+   "record": "p7-49",
    "iou": 0.69,
    "confidence": "sure",
    "kind_agrees": true
@@ -3957,7 +4019,7 @@
     528.3
    ],
    "match": "matched",
-   "record": "p7-56",
+   "record": "p7-52",
    "iou": 0.736,
    "confidence": "sure",
    "kind_agrees": true
@@ -4046,7 +4108,7 @@
    ],
    "match": "matched",
    "record": "p7-5",
-   "iou": 0.745,
+   "iou": 0.724,
    "confidence": "sure",
    "kind_agrees": true
   },
@@ -4063,7 +4125,7 @@
     809.5
    ],
    "match": "matched",
-   "record": "p7-7",
+   "record": "p7-6",
    "iou": 0.555,
    "confidence": "likely",
    "kind_agrees": true
@@ -4081,8 +4143,8 @@
     865.8
    ],
    "match": "matched",
-   "record": "p7-8",
-   "iou": 0.745,
+   "record": "p7-7",
+   "iou": 0.718,
    "confidence": "sure",
    "kind_agrees": true
   },
@@ -4099,7 +4161,7 @@
     922.0
    ],
    "match": "matched",
-   "record": "p7-10",
+   "record": "p7-8",
    "iou": 0.748,
    "confidence": "sure",
    "kind_agrees": true
@@ -4117,8 +4179,8 @@
     978.3
    ],
    "match": "matched",
-   "record": "p7-11",
-   "iou": 0.745,
+   "record": "p7-9",
+   "iou": 0.72,
    "confidence": "sure",
    "kind_agrees": true
   },
@@ -4135,9 +4197,9 @@
     1034.5
    ],
    "match": "matched",
-   "record": "p7-14",
-   "iou": 0.748,
-   "confidence": "sure",
+   "record": "p7-11",
+   "iou": 0.837,
+   "confidence": "likely",
    "kind_agrees": true
   },
   {
@@ -4153,7 +4215,7 @@
     1090.8
    ],
    "match": "matched",
-   "record": "p7-15",
+   "record": "p7-12",
    "iou": 0.555,
    "confidence": "likely",
    "kind_agrees": true
@@ -4170,9 +4232,11 @@
     1025.0,
     1247.0
    ],
-   "match": "unmatched",
-   "nearest_record": "p7-17",
-   "iou": 0.204
+   "match": "matched",
+   "record": "p7-13",
+   "iou": 0.703,
+   "confidence": "likely",
+   "kind_agrees": true
   },
   {
    "control_index": 239,
@@ -4187,7 +4251,7 @@
     1247.0
    ],
    "match": "matched",
-   "record": "p7-18",
+   "record": "p7-14",
    "iou": 0.743,
    "confidence": "likely",
    "kind_agrees": true
@@ -4205,7 +4269,7 @@
     1303.2
    ],
    "match": "matched",
-   "record": "p7-19",
+   "record": "p7-15",
    "iou": 0.547,
    "confidence": "likely",
    "kind_agrees": true
@@ -4222,9 +4286,11 @@
     1025.0,
     1459.5
    ],
-   "match": "unmatched",
-   "nearest_record": "p7-21",
-   "iou": 0.208
+   "match": "matched",
+   "record": "p7-16",
+   "iou": 0.728,
+   "confidence": "likely",
+   "kind_agrees": true
   },
   {
    "control_index": 242,
@@ -4238,9 +4304,11 @@
     1925.0,
     1459.5
    ],
-   "match": "unmatched",
-   "nearest_record": "p7-0",
-   "iou": 0.0
+   "match": "matched",
+   "record": "p7-17",
+   "iou": 0.848,
+   "confidence": "likely",
+   "kind_agrees": true
   },
   {
    "control_index": 243,
@@ -4255,7 +4323,7 @@
     1515.7
    ],
    "match": "matched",
-   "record": "p7-22",
+   "record": "p7-18",
    "iou": 0.722,
    "confidence": "sure",
    "kind_agrees": true
@@ -4273,7 +4341,7 @@
     1515.7
    ],
    "match": "matched",
-   "record": "p7-24",
+   "record": "p7-20",
    "iou": 0.775,
    "confidence": "sure",
    "kind_agrees": true
@@ -4291,7 +4359,7 @@
     1572.0
    ],
    "match": "matched",
-   "record": "p7-26",
+   "record": "p7-22",
    "iou": 0.722,
    "confidence": "sure",
    "kind_agrees": true
@@ -4309,7 +4377,7 @@
     1628.2
    ],
    "match": "matched",
-   "record": "p7-28",
+   "record": "p7-24",
    "iou": 0.71,
    "confidence": "sure",
    "kind_agrees": true
@@ -4327,7 +4395,7 @@
     1684.5
    ],
    "match": "matched",
-   "record": "p7-30",
+   "record": "p7-26",
    "iou": 0.722,
    "confidence": "sure",
    "kind_agrees": true
@@ -4345,7 +4413,7 @@
     1740.7
    ],
    "match": "matched",
-   "record": "p7-31",
+   "record": "p7-27",
    "iou": 0.722,
    "confidence": "sure",
    "kind_agrees": true
@@ -4363,7 +4431,7 @@
     1922.0
    ],
    "match": "matched",
-   "record": "p7-38",
+   "record": "p7-34",
    "iou": 0.889,
    "confidence": "sure",
    "kind_agrees": true
@@ -4380,9 +4448,11 @@
     2375.0,
     2028.2
    ],
-   "match": "unmatched",
-   "nearest_record": "p7-0",
-   "iou": 0.0
+   "match": "matched",
+   "record": "p7-36",
+   "iou": 0.836,
+   "confidence": "likely",
+   "kind_agrees": true
   },
   {
    "control_index": 251,
@@ -4396,9 +4466,11 @@
     2375.0,
     2134.5
    ],
-   "match": "unmatched",
-   "nearest_record": "p7-0",
-   "iou": 0.0
+   "match": "matched",
+   "record": "p7-39",
+   "iou": 0.836,
+   "confidence": "likely",
+   "kind_agrees": true
   },
   {
    "control_index": 252,
@@ -4413,7 +4485,7 @@
     2190.7
    ],
    "match": "matched",
-   "record": "p7-42",
+   "record": "p7-37",
    "iou": 0.547,
    "confidence": "likely",
    "kind_agrees": true
@@ -4430,9 +4502,11 @@
     2375.0,
     2297.0
    ],
-   "match": "unmatched",
-   "nearest_record": "p7-44",
-   "iou": 0.329
+   "match": "matched",
+   "record": "p7-41",
+   "iou": 0.844,
+   "confidence": "likely",
+   "kind_agrees": true
   },
   {
    "control_index": 254,
@@ -4447,7 +4521,7 @@
     2353.2
    ],
    "match": "matched",
-   "record": "p7-46",
+   "record": "p7-42",
    "iou": 0.555,
    "confidence": "likely",
    "kind_agrees": true
@@ -4480,7 +4554,7 @@
     259.5
    ],
    "match": "matched",
-   "record": "p8-1",
+   "record": "p8-0",
    "iou": 0.895,
    "confidence": "sure",
    "kind_agrees": true
@@ -4498,7 +4572,7 @@
     315.7
    ],
    "match": "matched",
-   "record": "p8-2",
+   "record": "p8-1",
    "iou": 0.702,
    "confidence": "likely",
    "kind_agrees": true
@@ -4516,7 +4590,7 @@
     372.0
    ],
    "match": "matched",
-   "record": "p8-3",
+   "record": "p8-2",
    "iou": 0.547,
    "confidence": "likely",
    "kind_agrees": true
@@ -4534,7 +4608,7 @@
     428.2
    ],
    "match": "matched",
-   "record": "p8-4",
+   "record": "p8-3",
    "iou": 0.547,
    "confidence": "likely",
    "kind_agrees": true
@@ -4552,7 +4626,7 @@
     484.5
    ],
    "match": "matched",
-   "record": "p8-5",
+   "record": "p8-4",
    "iou": 0.547,
    "confidence": "likely",
    "kind_agrees": true
@@ -4586,7 +4660,7 @@
     597.0
    ],
    "match": "matched",
-   "record": "p8-6",
+   "record": "p8-5",
    "iou": 0.547,
    "confidence": "likely",
    "kind_agrees": true
@@ -4604,7 +4678,7 @@
     653.2
    ],
    "match": "matched",
-   "record": "p8-7",
+   "record": "p8-6",
    "iou": 0.547,
    "confidence": "likely",
    "kind_agrees": true
@@ -4622,7 +4696,7 @@
     759.5
    ],
    "match": "unmatched",
-   "nearest_record": "p8-9",
+   "nearest_record": "p8-8",
    "iou": 0.33
   },
   {
@@ -4638,7 +4712,7 @@
     815.8
    ],
    "match": "matched",
-   "record": "p8-11",
+   "record": "p8-10",
    "iou": 0.547,
    "confidence": "likely",
    "kind_agrees": true
@@ -4656,7 +4730,7 @@
     872.0
    ],
    "match": "matched",
-   "record": "p8-12",
+   "record": "p8-11",
    "iou": 0.547,
    "confidence": "likely",
    "kind_agrees": true
@@ -4674,7 +4748,7 @@
     928.3
    ],
    "match": "matched",
-   "record": "p8-13",
+   "record": "p8-12",
    "iou": 0.547,
    "confidence": "likely",
    "kind_agrees": true
@@ -4692,7 +4766,7 @@
     1034.5
    ],
    "match": "matched",
-   "record": "p8-15",
+   "record": "p8-14",
    "iou": 0.912,
    "confidence": "sure",
    "kind_agrees": true
@@ -4709,9 +4783,11 @@
     1925.0,
     1034.5
    ],
-   "match": "unmatched",
-   "nearest_record": "p8-0",
-   "iou": 0.0
+   "match": "matched",
+   "record": "p8-15",
+   "iou": 0.836,
+   "confidence": "likely",
+   "kind_agrees": true
   },
   {
    "control_index": 270,
@@ -4815,9 +4891,11 @@
     2375.0,
     1315.7
    ],
-   "match": "unmatched",
-   "nearest_record": "p8-0",
-   "iou": 0.0
+   "match": "matched",
+   "record": "p8-21",
+   "iou": 0.827,
+   "confidence": "likely",
+   "kind_agrees": true
   },
   {
    "control_index": 276,
@@ -4832,7 +4910,7 @@
     1472.0
    ],
    "match": "unmatched",
-   "nearest_record": "p8-25",
+   "nearest_record": "p8-26",
    "iou": 0.461
   },
   {
@@ -4848,7 +4926,7 @@
     1578.2
    ],
    "match": "matched",
-   "record": "p8-21",
+   "record": "p8-22",
    "iou": 0.715,
    "confidence": "likely",
    "kind_agrees": true
@@ -4866,7 +4944,7 @@
     1578.2
    ],
    "match": "matched",
-   "record": "p8-26",
+   "record": "p8-27",
    "iou": 0.713,
    "confidence": "likely",
    "kind_agrees": true
@@ -4884,7 +4962,7 @@
     2115.7
    ],
    "match": "matched",
-   "record": "p8-23",
+   "record": "p8-24",
    "iou": 0.633,
    "confidence": "review",
    "kind_agrees": true
@@ -4902,7 +4980,7 @@
     2178.3
    ],
    "match": "matched",
-   "record": "p8-24",
+   "record": "p8-25",
    "iou": 0.626,
    "confidence": "sure",
    "kind_agrees": true
@@ -4920,7 +4998,7 @@
     1952.1
    ],
    "match": "matched",
-   "record": "p8-29",
+   "record": "p8-30",
    "iou": 0.897,
    "confidence": "sure",
    "kind_agrees": true
@@ -4938,7 +5016,7 @@
     1952.1
    ],
    "match": "matched",
-   "record": "p8-30",
+   "record": "p8-31",
    "iou": 0.897,
    "confidence": "sure",
    "kind_agrees": true
@@ -4956,7 +5034,7 @@
     2028.2
    ],
    "match": "matched",
-   "record": "p8-31",
+   "record": "p8-32",
    "iou": 0.937,
    "confidence": "sure",
    "kind_agrees": true
@@ -4974,7 +5052,7 @@
     2115.7
    ],
    "match": "matched",
-   "record": "p8-27",
+   "record": "p8-28",
    "iou": 0.631,
    "confidence": "review",
    "kind_agrees": true
@@ -4992,7 +5070,7 @@
     2178.3
    ],
    "match": "matched",
-   "record": "p8-28",
+   "record": "p8-29",
    "iou": 0.633,
    "confidence": "review",
    "kind_agrees": true
@@ -5420,31 +5498,7 @@
    "confidence": "review"
   },
   {
-   "record": "p2-8",
-   "page": 2,
-   "box": [
-    1924,
-    1818.6,
-    2039,
-    1893
-   ],
-   "kind": "text",
-   "confidence": "review"
-  },
-  {
-   "record": "p3-0",
-   "page": 3,
-   "box": [
-    1924,
-    433,
-    2040,
-    474
-   ],
-   "kind": "text",
-   "confidence": "review"
-  },
-  {
-   "record": "p3-3",
+   "record": "p3-2",
    "page": 3,
    "box": [
     1925.0,
@@ -5456,7 +5510,7 @@
    "confidence": "review"
   },
   {
-   "record": "p3-10",
+   "record": "p3-9",
    "page": 3,
    "box": [
     1925.0,
@@ -5468,7 +5522,7 @@
    "confidence": "review"
   },
   {
-   "record": "p3-15",
+   "record": "p3-14",
    "page": 3,
    "box": [
     1925.0,
@@ -5480,7 +5534,7 @@
    "confidence": "review"
   },
   {
-   "record": "p3-17",
+   "record": "p3-16",
    "page": 3,
    "box": [
     99.0,
@@ -5492,7 +5546,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p3-19",
+   "record": "p3-18",
    "page": 3,
    "box": [
     1925.0,
@@ -5504,7 +5558,7 @@
    "confidence": "review"
   },
   {
-   "record": "p3-20",
+   "record": "p3-19",
    "page": 3,
    "box": [
     99.0,
@@ -5516,7 +5570,7 @@
    "confidence": "review"
   },
   {
-   "record": "p3-21",
+   "record": "p3-20",
    "page": 3,
    "box": [
     1924,
@@ -5528,13 +5582,25 @@
    "confidence": "sure"
   },
   {
+   "record": "p3-21",
+   "page": 3,
+   "box": [
+    1024,
+    1751,
+    1140,
+    1806
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
    "record": "p3-22",
    "page": 3,
    "box": [
-    1474,
-    2199,
-    1590,
-    2259
+    1924,
+    1751,
+    2038,
+    1806
    ],
    "kind": "text",
    "confidence": "sure"
@@ -5543,40 +5609,16 @@
    "record": "p3-23",
    "page": 3,
    "box": [
-    2401,
-    2199,
-    2445,
-    2259
-   ],
-   "kind": "tick",
-   "confidence": "likely"
-  },
-  {
-   "record": "p3-24",
-   "page": 3,
-   "box": [
     1474,
-    2593,
+    2199,
     1590,
-    2653
+    2259
    ],
    "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p3-29",
-   "page": 3,
-   "box": [
-    2300,
-    2825,
-    2373,
-    2872
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p3-33",
+   "record": "p3-26",
    "page": 3,
    "box": [
     1925.0,
@@ -5588,94 +5630,22 @@
    "confidence": "review"
   },
   {
-   "record": "p3-40",
+   "record": "p3-33",
    "page": 3,
    "box": [
     99.0,
-    1750.0,
-    1136.2,
-    1807.0
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p3-41",
-   "page": 3,
-   "box": [
-    1136.2,
-    1750.0,
-    1475.0,
-    1807.0
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p3-42",
-   "page": 3,
-   "box": [
-    1475.0,
-    1750.0,
-    1586.5,
-    1807.0
-   ],
-   "kind": "text",
-   "confidence": "review"
-  },
-  {
-   "record": "p3-43",
-   "page": 3,
-   "box": [
-    1586.5,
-    1750.0,
-    1924.9,
-    1807.0
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p3-44",
-   "page": 3,
-   "box": [
-    1924.9,
-    1750.0,
-    2036.3,
-    1807.0
-   ],
-   "kind": "text",
-   "confidence": "review"
-  },
-  {
-   "record": "p3-45",
-   "page": 3,
-   "box": [
-    2036.3,
-    1750.0,
-    2300.0,
-    1807.0
-   ],
-   "kind": "text",
-   "confidence": "review"
-  },
-  {
-   "record": "p3-46",
-   "page": 3,
-   "box": [
-    2300.0,
-    1750.0,
-    2375.0,
+    1807.0,
+    550.0,
     1857.5
    ],
    "kind": "text",
    "confidence": "review"
   },
   {
-   "record": "p3-47",
+   "record": "p3-34",
    "page": 3,
    "box": [
-    99.0,
+    550.0,
     1807.0,
     1025.0,
     1857.5
@@ -5684,73 +5654,121 @@
    "confidence": "review"
   },
   {
-   "record": "p3-49",
+   "record": "p3-36",
    "page": 3,
    "box": [
     1475.0,
     1807.0,
-    1586.5,
+    1925.0,
     1857.5
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p3-37",
+   "page": 3,
+   "box": [
+    1925.0,
+    1807.0,
+    2036.5,
+    1857.5
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p3-38",
+   "page": 3,
+   "box": [
+    2036.5,
+    1807.0,
+    2375.0,
+    1857.5
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p3-42",
+   "page": 3,
+   "box": [
+    99.0,
+    2033.8,
+    550.0,
+    2087.6
    ],
    "kind": "text",
    "confidence": "review"
   },
   {
-   "record": "p3-50",
+   "record": "p3-61",
    "page": 3,
    "box": [
-    1586.5,
-    1807.0,
-    1924.9,
-    1857.5
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p3-51",
-   "page": 3,
-   "box": [
-    1924.9,
-    1807.0,
-    2036.3,
-    1857.5
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p3-52",
-   "page": 3,
-   "box": [
-    2036.3,
-    1807.0,
-    2300.0,
-    1857.5
+    1925.0,
+    2654.2,
+    2037.0,
+    2706.6
    ],
    "kind": "text",
    "confidence": "review"
   },
   {
-   "record": "p3-53",
+   "record": "p3-62",
    "page": 3,
    "box": [
-    2036.3,
-    1857.5,
+    2037.0,
+    2654.2,
     2375.0,
-    1920.0
+    2706.6
    ],
    "kind": "text",
    "confidence": "sure"
   },
   {
-   "record": "p3-59",
+   "record": "p3-64",
    "page": 3,
    "box": [
-    2300.0,
-    2142.0,
+    1925.0,
+    2706.6,
+    2037.0,
+    2763.1
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p3-65",
+   "page": 3,
+   "box": [
+    2037.0,
+    2706.6,
     2375.0,
-    2198.0
+    2763.1
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p3-67",
+   "page": 3,
+   "box": [
+    1925.0,
+    2763.1,
+    2037.0,
+    2820.9
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p3-68",
+   "page": 3,
+   "box": [
+    2037.0,
+    2763.1,
+    2375.0,
+    2820.9
    ],
    "kind": "text",
    "confidence": "sure"
@@ -5759,10 +5777,10 @@
    "record": "p3-70",
    "page": 3,
    "box": [
-    1850.0,
-    2535.0,
     1925.0,
-    2592.0
+    2820.9,
+    2037.0,
+    2873.9
    ],
    "kind": "text",
    "confidence": "review"
@@ -5804,7 +5822,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p4-10",
+   "record": "p4-11",
    "page": 4,
    "box": [
     1474,
@@ -5816,55 +5834,43 @@
    "confidence": "sure"
   },
   {
-   "record": "p4-12",
+   "record": "p4-15",
    "page": 4,
    "box": [
     584,
     1249,
-    677,
-    1303
+    950,
+    1353
    ],
    "kind": "text",
    "confidence": "review"
   },
   {
-   "record": "p4-13",
+   "record": "p4-16",
    "page": 4,
    "box": [
-    687,
+    950,
     1249,
-    1023,
-    1303
+    1925,
+    1353
    ],
    "kind": "text",
-   "confidence": "sure"
+   "confidence": "review"
   },
   {
-   "record": "p4-14",
-   "page": 4,
-   "box": [
-    1093,
-    1249,
-    1588,
-    1303
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p4-15",
+   "record": "p4-17",
    "page": 4,
    "box": [
     1951,
     1249,
     1995,
-    1303
+    1353
    ],
-   "kind": "tick",
-   "confidence": "likely"
+   "kind": "text",
+   "confidence": "review"
   },
   {
-   "record": "p4-16",
+   "record": "p4-18",
    "page": 4,
    "box": [
     1474,
@@ -5876,19 +5882,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p4-17",
-   "page": 4,
-   "box": [
-    1474,
-    1491.6,
-    1588,
-    1566
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p4-22",
+   "record": "p4-27",
    "page": 4,
    "box": [
     1924,
@@ -5900,7 +5894,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p4-26",
+   "record": "p4-31",
    "page": 4,
    "box": [
     1475.0,
@@ -5912,55 +5906,7 @@
    "confidence": "review"
   },
   {
-   "record": "p4-32",
-   "page": 4,
-   "box": [
-    1924,
-    2259.6,
-    2038,
-    2334
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p4-33",
-   "page": 4,
-   "box": [
-    2390,
-    2259.6,
-    2445,
-    2334
-   ],
-   "kind": "text",
-   "confidence": "review"
-  },
-  {
-   "record": "p4-35",
-   "page": 4,
-   "box": [
-    1924,
-    2416.6,
-    2038,
-    2491
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p5-0",
-   "page": 5,
-   "box": [
-    1474,
-    193.6,
-    1590,
-    268
-   ],
-   "kind": "text",
-   "confidence": "review"
-  },
-  {
-   "record": "p5-3",
+   "record": "p5-2",
    "page": 5,
    "box": [
     1474,
@@ -5972,19 +5918,7 @@
    "confidence": "review"
   },
   {
-   "record": "p5-4",
-   "page": 5,
-   "box": [
-    1951,
-    320,
-    1995,
-    373
-   ],
-   "kind": "tick",
-   "confidence": "likely"
-  },
-  {
-   "record": "p5-5",
+   "record": "p5-7",
    "page": 5,
    "box": [
     1474,
@@ -5993,19 +5927,7 @@
     480
    ],
    "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p5-6",
-   "page": 5,
-   "box": [
-    1951,
-    426,
-    1995,
-    480
-   ],
-   "kind": "tick",
-   "confidence": "likely"
+   "confidence": "review"
   },
   {
    "record": "p5-9",
@@ -6020,7 +5942,7 @@
    "confidence": "review"
   },
   {
-   "record": "p5-13",
+   "record": "p5-16",
    "page": 5,
    "box": [
     1924,
@@ -6032,259 +5954,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p5-16",
-   "page": 5,
-   "box": [
-    925.1,
-    1540.0,
-    949.8,
-    1589.5
-   ],
-   "kind": "text",
-   "confidence": "review"
-  },
-  {
-   "record": "p5-18",
-   "page": 5,
-   "box": [
-    1288.1,
-    1540.0,
-    1312.2,
-    1589.5
-   ],
-   "kind": "text",
-   "confidence": "review"
-  },
-  {
-   "record": "p5-20",
-   "page": 5,
-   "box": [
-    1650.2,
-    1540.0,
-    1674.8,
-    1589.5
-   ],
-   "kind": "text",
-   "confidence": "review"
-  },
-  {
-   "record": "p5-22",
-   "page": 5,
-   "box": [
-    2013.1,
-    1540.0,
-    2037.2,
-    1589.5
-   ],
-   "kind": "text",
-   "confidence": "review"
-  },
-  {
-   "record": "p5-24",
-   "page": 5,
-   "box": [
-    925.1,
-    1589.5,
-    949.8,
-    1646.0
-   ],
-   "kind": "text",
-   "confidence": "review"
-  },
-  {
-   "record": "p5-25",
-   "page": 5,
-   "box": [
-    1212.5,
-    1589.5,
-    1312.2,
-    1646.0
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p5-26",
-   "page": 5,
-   "box": [
-    1575.0,
-    1589.5,
-    1674.8,
-    1646.0
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p5-27",
-   "page": 5,
-   "box": [
-    1937.5,
-    1589.5,
-    2037.2,
-    1646.0
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p5-28",
-   "page": 5,
-   "box": [
-    2300.0,
-    1589.5,
-    2375.2,
-    1646.0
-   ],
-   "kind": "text",
-   "confidence": "review"
-  },
-  {
-   "record": "p5-30",
-   "page": 5,
-   "box": [
-    925.1,
-    1646.0,
-    949.8,
-    1702.0
-   ],
-   "kind": "text",
-   "confidence": "review"
-  },
-  {
-   "record": "p5-32",
-   "page": 5,
-   "box": [
-    1288.1,
-    1646.0,
-    1312.2,
-    1702.0
-   ],
-   "kind": "text",
-   "confidence": "review"
-  },
-  {
-   "record": "p5-34",
-   "page": 5,
-   "box": [
-    1650.2,
-    1646.0,
-    1674.8,
-    1702.0
-   ],
-   "kind": "text",
-   "confidence": "review"
-  },
-  {
-   "record": "p5-36",
-   "page": 5,
-   "box": [
-    2013.1,
-    1646.0,
-    2037.2,
-    1702.0
-   ],
-   "kind": "text",
-   "confidence": "review"
-  },
-  {
    "record": "p5-38",
-   "page": 5,
-   "box": [
-    99.0,
-    1702.0,
-    587.2,
-    1758.0
-   ],
-   "kind": "text",
-   "confidence": "review"
-  },
-  {
-   "record": "p5-39",
-   "page": 5,
-   "box": [
-    99.0,
-    1758.0,
-    587.2,
-    1814.5
-   ],
-   "kind": "text",
-   "confidence": "review"
-  },
-  {
-   "record": "p5-42",
-   "page": 5,
-   "box": [
-    949.7,
-    1758.0,
-    1212.5,
-    1814.5
-   ],
-   "kind": "text",
-   "confidence": "review"
-  },
-  {
-   "record": "p5-44",
-   "page": 5,
-   "box": [
-    1312.2,
-    1758.0,
-    1575.0,
-    1814.5
-   ],
-   "kind": "text",
-   "confidence": "review"
-  },
-  {
-   "record": "p5-46",
-   "page": 5,
-   "box": [
-    1674.7,
-    1758.0,
-    1937.5,
-    1814.5
-   ],
-   "kind": "text",
-   "confidence": "review"
-  },
-  {
-   "record": "p5-48",
-   "page": 5,
-   "box": [
-    2037.2,
-    1758.0,
-    2300.0,
-    1814.5
-   ],
-   "kind": "text",
-   "confidence": "review"
-  },
-  {
-   "record": "p5-49",
-   "page": 5,
-   "box": [
-    2300.0,
-    1814.5,
-    2375.2,
-    1977.0
-   ],
-   "kind": "text",
-   "confidence": "review"
-  },
-  {
-   "record": "p5-50",
-   "page": 5,
-   "box": [
-    1924,
-    2245.6,
-    2038,
-    2320
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p5-53",
    "page": 5,
    "box": [
     1589,
@@ -6296,118 +5966,58 @@
    "confidence": "review"
   },
   {
-   "record": "p5-55",
+   "record": "p5-40",
    "page": 5,
    "box": [
-    1924,
-    2541,
-    2038,
-    2595
+    1589,
+    2490,
+    1910,
+    2538
    ],
    "kind": "text",
    "confidence": "review"
   },
   {
-   "record": "p5-56",
+   "record": "p5-43",
    "page": 5,
    "box": [
     2401,
     2541,
     2438,
-    2595
+    2645
    ],
    "kind": "text",
    "confidence": "review"
-  },
-  {
-   "record": "p5-58",
-   "page": 5,
-   "box": [
-    1924,
-    2703,
-    2038,
-    2757
-   ],
-   "kind": "text",
-   "confidence": "review"
-  },
-  {
-   "record": "p6-2",
-   "page": 6,
-   "box": [
-    1474,
-    414,
-    1588,
-    468
-   ],
-   "kind": "text",
-   "confidence": "sure"
   },
   {
    "record": "p6-3",
    "page": 6,
    "box": [
-    1587,
+    1474,
     414,
-    1850,
+    1588,
     468
    ],
    "kind": "text",
    "confidence": "review"
-  },
-  {
-   "record": "p6-4",
-   "page": 6,
-   "box": [
-    1933,
-    414,
-    1995,
-    468
-   ],
-   "kind": "tick",
-   "confidence": "likely"
-  },
-  {
-   "record": "p6-8",
-   "page": 6,
-   "box": [
-    1474,
-    689,
-    1588,
-    743
-   ],
-   "kind": "text",
-   "confidence": "sure"
   },
   {
    "record": "p6-9",
    "page": 6,
    "box": [
-    1587,
+    99,
     689,
-    1850,
-    743
+    1577,
+    793
    ],
    "kind": "text",
    "confidence": "review"
   },
   {
-   "record": "p6-10",
+   "record": "p6-11",
    "page": 6,
    "box": [
-    1933,
-    689,
-    1995,
-    743
-   ],
-   "kind": "tick",
-   "confidence": "likely"
-  },
-  {
-   "record": "p6-12",
-   "page": 6,
-   "box": [
-    1484,
+    99,
     794,
     1577,
     850
@@ -6416,7 +6026,7 @@
    "confidence": "review"
   },
   {
-   "record": "p6-13",
+   "record": "p6-12",
    "page": 6,
    "box": [
     1587,
@@ -6428,7 +6038,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p6-14",
+   "record": "p6-13",
    "page": 6,
    "box": [
     1933,
@@ -6440,31 +6050,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p6-18",
-   "page": 6,
-   "box": [
-    2300,
-    972,
-    2373,
-    1020
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p6-21",
-   "page": 6,
-   "box": [
-    2300,
-    1077,
-    2373,
-    1132
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p6-22",
+   "record": "p6-20",
    "page": 6,
    "box": [
     1924,
@@ -6476,7 +6062,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p6-24",
+   "record": "p6-23",
    "page": 6,
    "box": [
     1924,
@@ -6488,31 +6074,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p6-26",
-   "page": 6,
-   "box": [
-    2300,
-    1296,
-    2373,
-    1351
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p6-32",
-   "page": 6,
-   "box": [
-    2300,
-    1577,
-    2373,
-    1632
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p6-33",
+   "record": "p6-30",
    "page": 6,
    "box": [
     1474,
@@ -6524,31 +6086,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p6-35",
-   "page": 6,
-   "box": [
-    850,
-    1747,
-    923,
-    1795
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p6-39",
-   "page": 6,
-   "box": [
-    1850,
-    1852,
-    1923,
-    1907
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p6-40",
+   "record": "p6-36",
    "page": 6,
    "box": [
     1474,
@@ -6560,19 +6098,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p6-43",
-   "page": 6,
-   "box": [
-    2300,
-    2022,
-    2373,
-    2069
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p6-45",
+   "record": "p6-41",
    "page": 6,
    "box": [
     1924,
@@ -6584,7 +6110,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p6-46",
+   "record": "p6-42",
    "page": 6,
    "box": [
     1129,
@@ -6596,7 +6122,7 @@
    "confidence": "review"
   },
   {
-   "record": "p6-48",
+   "record": "p6-44",
    "page": 6,
    "box": [
     1129,
@@ -6632,43 +6158,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p7-6",
-   "page": 7,
-   "box": [
-    2300,
-    701,
-    2373,
-    756
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p7-9",
-   "page": 7,
-   "box": [
-    2300,
-    814,
-    2373,
-    869
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p7-12",
-   "page": 7,
-   "box": [
-    2300,
-    926,
-    2373,
-    981
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p7-13",
+   "record": "p7-10",
    "page": 7,
    "box": [
     1924,
@@ -6680,55 +6170,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p7-16",
-   "page": 7,
-   "box": [
-    1474,
-    1124.6,
-    1588,
-    1199
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p7-17",
-   "page": 7,
-   "box": [
-    950,
-    1202,
-    1023,
-    1250
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p7-20",
-   "page": 7,
-   "box": [
-    1474,
-    1336.6,
-    1588,
-    1411
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p7-21",
-   "page": 7,
-   "box": [
-    950,
-    1414,
-    1023,
-    1461
-   ],
-   "kind": "text",
-   "confidence": "likely"
-  },
-  {
-   "record": "p7-23",
+   "record": "p7-19",
    "page": 7,
    "box": [
     1924,
@@ -6740,7 +6182,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p7-25",
+   "record": "p7-21",
    "page": 7,
    "box": [
     1628,
@@ -6752,7 +6194,7 @@
    "confidence": "review"
   },
   {
-   "record": "p7-27",
+   "record": "p7-23",
    "page": 7,
    "box": [
     1628,
@@ -6764,7 +6206,7 @@
    "confidence": "review"
   },
   {
-   "record": "p7-29",
+   "record": "p7-25",
    "page": 7,
    "box": [
     1628,
@@ -6776,7 +6218,7 @@
    "confidence": "review"
   },
   {
-   "record": "p7-32",
+   "record": "p7-28",
    "page": 7,
    "box": [
     1628,
@@ -6788,7 +6230,7 @@
    "confidence": "review"
   },
   {
-   "record": "p7-33",
+   "record": "p7-29",
    "page": 7,
    "box": [
     1934,
@@ -6800,7 +6242,7 @@
    "confidence": "review"
   },
   {
-   "record": "p7-34",
+   "record": "p7-30",
    "page": 7,
    "box": [
     2037,
@@ -6812,7 +6254,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p7-35",
+   "record": "p7-31",
    "page": 7,
    "box": [
     2385,
@@ -6824,7 +6266,7 @@
    "confidence": "review"
   },
   {
-   "record": "p7-36",
+   "record": "p7-32",
    "page": 7,
    "box": [
     1628,
@@ -6836,7 +6278,7 @@
    "confidence": "review"
   },
   {
-   "record": "p7-37",
+   "record": "p7-33",
    "page": 7,
    "box": [
     1934,
@@ -6848,7 +6290,7 @@
    "confidence": "review"
   },
   {
-   "record": "p7-39",
+   "record": "p7-35",
    "page": 7,
    "box": [
     1924,
@@ -6860,7 +6302,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p7-40",
+   "record": "p7-38",
    "page": 7,
    "box": [
     1924,
@@ -6872,49 +6314,49 @@
    "confidence": "sure"
   },
   {
-   "record": "p7-41",
+   "record": "p7-40",
    "page": 7,
    "box": [
-    1646,
-    2138,
-    1911,
-    2194
-   ],
-   "kind": "text",
-   "confidence": "review"
-  },
-  {
-   "record": "p7-43",
-   "page": 7,
-   "box": [
-    1646,
+    1924,
     2195,
     2038,
     2249
    ],
    "kind": "text",
-   "confidence": "sure"
+   "confidence": "review"
   },
   {
-   "record": "p7-44",
+   "record": "p7-47",
    "page": 7,
    "box": [
-    2037,
-    2195,
-    2300,
-    2249
+    1925.0,
+    367.0,
+    2036.9,
+    420.0
    ],
    "kind": "text",
    "confidence": "review"
   },
   {
-   "record": "p7-45",
+   "record": "p7-48",
    "page": 7,
    "box": [
-    2385,
-    2195,
-    2468,
-    2249
+    2036.9,
+    367.0,
+    2375.1,
+    420.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p7-50",
+   "page": 7,
+   "box": [
+    1925.0,
+    420.0,
+    2036.9,
+    478.0
    ],
    "kind": "text",
    "confidence": "review"
@@ -6923,66 +6365,30 @@
    "record": "p7-51",
    "page": 7,
    "box": [
-    1925.0,
-    367.0,
     2036.9,
-    420.0
-   ],
-   "kind": "text",
-   "confidence": "review"
-  },
-  {
-   "record": "p7-52",
-   "page": 7,
-   "box": [
-    2036.9,
-    367.0,
+    420.0,
     2375.1,
-    420.0
+    478.0
    ],
    "kind": "text",
    "confidence": "sure"
+  },
+  {
+   "record": "p7-53",
+   "page": 7,
+   "box": [
+    1925.0,
+    478.0,
+    2036.9,
+    532.2
+   ],
+   "kind": "text",
+   "confidence": "review"
   },
   {
    "record": "p7-54",
    "page": 7,
    "box": [
-    1925.0,
-    420.0,
-    2036.9,
-    478.0
-   ],
-   "kind": "text",
-   "confidence": "review"
-  },
-  {
-   "record": "p7-55",
-   "page": 7,
-   "box": [
-    2036.9,
-    420.0,
-    2375.1,
-    478.0
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p7-57",
-   "page": 7,
-   "box": [
-    1925.0,
-    478.0,
-    2036.9,
-    532.2
-   ],
-   "kind": "text",
-   "confidence": "review"
-  },
-  {
-   "record": "p7-58",
-   "page": 7,
-   "box": [
     2036.9,
     478.0,
     2375.1,
@@ -6992,19 +6398,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p8-0",
-   "page": 8,
-   "box": [
-    1474,
-    193.6,
-    1590,
-    268
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p8-8",
+   "record": "p8-7",
    "page": 8,
    "box": [
     1474,
@@ -7016,7 +6410,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p8-9",
+   "record": "p8-8",
    "page": 8,
    "box": [
     1587,
@@ -7028,7 +6422,7 @@
    "confidence": "review"
   },
   {
-   "record": "p8-10",
+   "record": "p8-9",
    "page": 8,
    "box": [
     1936,
@@ -7040,7 +6434,7 @@
    "confidence": "review"
   },
   {
-   "record": "p8-14",
+   "record": "p8-13",
    "page": 8,
    "box": [
     1474,
@@ -7052,7 +6446,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p8-22",
+   "record": "p8-23",
    "page": 8,
    "box": [
     352,
@@ -7064,7 +6458,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p8-25",
+   "record": "p8-26",
    "page": 8,
    "box": [
     2035,
@@ -7076,7 +6470,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p8-32",
+   "record": "p8-33",
    "page": 8,
    "box": [
     588,
@@ -7088,7 +6482,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p8-33",
+   "record": "p8-34",
    "page": 8,
    "box": [
     813,
@@ -7100,25 +6494,13 @@
    "confidence": "likely"
   },
   {
-   "record": "p8-34",
+   "record": "p8-35",
    "page": 8,
    "box": [
     911,
     3014,
     1051,
     3074
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p8-35",
-   "page": 8,
-   "box": [
-    911,
-    3076,
-    1051,
-    3136
    ],
    "kind": "text",
    "confidence": "sure"
@@ -7127,10 +6509,10 @@
    "record": "p8-36",
    "page": 8,
    "box": [
-    1061,
-    3014,
-    1364,
-    3074
+    911,
+    3076,
+    1051,
+    3136
    ],
    "kind": "text",
    "confidence": "sure"
@@ -7140,6 +6522,18 @@
    "page": 8,
    "box": [
     1061,
+    3014,
+    1364,
+    3074
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p8-38",
+   "page": 8,
+   "box": [
+    1061,
     3076,
     1364,
     3136
@@ -7148,7 +6542,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p8-38",
+   "record": "p8-39",
    "page": 8,
    "box": [
     1436,
@@ -7160,7 +6554,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p8-39",
+   "record": "p8-40",
    "page": 8,
    "box": [
     1586,
@@ -7172,7 +6566,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p8-40",
+   "record": "p8-41",
    "page": 8,
    "box": [
     2111,
@@ -7184,7 +6578,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p8-41",
+   "record": "p8-42",
    "page": 8,
    "box": [
     1436,
@@ -7196,7 +6590,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p8-42",
+   "record": "p8-43",
    "page": 8,
    "box": [
     1586,
@@ -7208,7 +6602,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p8-43",
+   "record": "p8-44",
    "page": 8,
    "box": [
     1964,
@@ -7220,7 +6614,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p8-44",
+   "record": "p8-45",
    "page": 8,
    "box": [
     2114,
@@ -7232,7 +6626,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p8-45",
+   "record": "p8-46",
    "page": 8,
    "box": [
     2339,
@@ -7244,7 +6638,7 @@
    "confidence": "likely"
   },
   {
-   "record": "p8-46",
+   "record": "p8-47",
    "page": 8,
    "box": [
     2110,

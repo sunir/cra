@@ -225,6 +225,27 @@
    "id": "p4-10",
    "page": 4,
    "box": [
+    1588,
+    1092,
+    1925,
+    1141
+   ],
+   "kind": "text",
+   "label": "Moving expenses (complete Form T1-M) 21900",
+   "line_number": "21900",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p4-11",
+   "page": 4,
+   "box": [
     1474,
     1143,
     1588,
@@ -243,7 +264,7 @@
    "tick_label": null
   },
   {
-   "id": "p4-11",
+   "id": "p4-12",
    "page": 4,
    "box": [
     687,
@@ -262,20 +283,72 @@
    "section": null,
    "table": {
     "row": 0,
-    "column": 2,
+    "column": 1,
     "row_label": "Total",
-    "column_header": null
+    "column_header": "21999"
    },
    "tick_label": null
   },
   {
-   "id": "p4-12",
+   "id": "p4-13",
+   "page": 4,
+   "box": [
+    1588,
+    1148,
+    1925,
+    1247
+   ],
+   "kind": "text",
+   "label": "Allowable deduction 22000",
+   "line_number": "22000",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "Total",
+    "column_header": "Allowable deduction 22000"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-14",
+   "page": 4,
+   "box": [
+    1588,
+    1254,
+    1925,
+    1353
+   ],
+   "kind": "text",
+   "label": "Carrying charges, interest expenses and other expenses",
+   "line_number": "22100",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Total"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-15",
    "page": 4,
    "box": [
     584,
     1249,
-    677,
-    1303
+    950,
+    1353
    ],
    "kind": "text",
    "label": "Carrying charges, interest",
@@ -295,85 +368,59 @@
    "tick_label": null
   },
   {
-   "id": "p4-13",
+   "id": "p4-16",
    "page": 4,
    "box": [
-    687,
+    950,
     1249,
-    1023,
-    1303
+    1925,
+    1353
    ],
    "kind": "text",
-   "label": "Carrying charges, interest",
-   "line_number": "21999",
-   "line_number_from": "list heading",
+   "label": "Carrying charges, interest expenses and other",
+   "line_number": "22000",
+   "line_number_from": "column header",
    "letter": null,
-   "decimal_divider": 950,
+   "decimal_divider": null,
    "comb": [],
-   "confidence": "sure",
+   "confidence": "review",
    "section": null,
    "table": {
     "row": 1,
     "column": 2,
     "row_label": "Carrying charges, interest and other expenses expenses",
-    "column_header": null
+    "column_header": "Allowable deduction 22000"
    },
    "tick_label": null
   },
   {
-   "id": "p4-14",
-   "page": 4,
-   "box": [
-    1093,
-    1249,
-    1588,
-    1303
-   ],
-   "kind": "text",
-   "label": "Carrying charges, interest expenses and other expenses",
-   "line_number": "21999",
-   "line_number_from": "list heading",
-   "letter": null,
-   "decimal_divider": 1460,
-   "comb": [],
-   "confidence": "sure",
-   "section": null,
-   "table": {
-    "row": 1,
-    "column": 4,
-    "row_label": "Carrying charges, interest and other expenses expenses",
-    "column_header": "Allowable deduction"
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p4-15",
+   "id": "p4-17",
    "page": 4,
    "box": [
     1951,
     1249,
     1995,
-    1303
+    1353
    ],
-   "kind": "tick",
+   "kind": "text",
    "label": "Carrying charges, interest expenses and other expenses",
-   "line_number": "22000",
-   "line_number_from": "list heading",
+   "line_number": "22100",
+   "line_number_from": "same line, left",
    "letter": null,
    "decimal_divider": null,
    "comb": [],
-   "confidence": "likely",
+   "confidence": "review",
    "section": null,
    "table": {
     "row": 1,
-    "column": 6,
+    "column": 3,
     "row_label": "Carrying charges, interest and other expenses expenses",
     "column_header": "45"
    },
    "tick_label": null
   },
   {
-   "id": "p4-16",
+   "id": "p4-18",
    "page": 4,
    "box": [
     1474,
@@ -394,28 +441,49 @@
    "tick_label": null
   },
   {
-   "id": "p4-17",
+   "id": "p4-19",
    "page": 4,
    "box": [
-    1474,
-    1491.6,
     1588,
-    1566
+    1360,
+    1925,
+    1459
    ],
    "kind": "text",
-   "label": "on employment income (complete Schedule 8",
-   "line_number": "21999",
-   "line_number_from": "list heading",
+   "label": "Deduction for CPP or QPP contributions on self-employment income and",
+   "line_number": "22200",
+   "line_number_from": "same line, left",
    "letter": null,
    "decimal_divider": null,
    "comb": [],
-   "confidence": "sure",
+   "confidence": "likely",
    "section": null,
    "table": null,
    "tick_label": null
   },
   {
-   "id": "p4-18",
+   "id": "p4-20",
+   "page": 4,
+   "box": [
+    1588,
+    1467,
+    1925,
+    1616
+   ],
+   "kind": "text",
+   "label": "on employment income (complete Schedule 8",
+   "line_number": "22215",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p4-21",
    "page": 4,
    "box": [
     1587,
@@ -441,7 +509,7 @@
    "tick_label": null
   },
   {
-   "id": "p4-19",
+   "id": "p4-22",
    "page": 4,
    "box": [
     1587,
@@ -467,7 +535,7 @@
    "tick_label": null
   },
   {
-   "id": "p4-20",
+   "id": "p4-23",
    "page": 4,
    "box": [
     1587,
@@ -493,7 +561,59 @@
    "tick_label": null
   },
   {
-   "id": "p4-21",
+   "id": "p4-24",
+   "page": 4,
+   "box": [
+    613,
+    1792,
+    1463,
+    1841
+   ],
+   "kind": "text",
+   "label": "Other deductions (specify):",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 4,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Form RC381, whichever applies) or (maximum $1,074.00)"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-25",
+   "page": 4,
+   "box": [
+    1588,
+    1792,
+    1925,
+    1840
+   ],
+   "kind": "text",
+   "label": "Other deductions (specify): 23200",
+   "line_number": "23200",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 4,
+    "column": 2,
+    "row_label": "(specify): Other deductions",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-26",
    "page": 4,
    "box": [
     1587,
@@ -514,7 +634,7 @@
    "tick_label": null
   },
   {
-   "id": "p4-22",
+   "id": "p4-27",
    "page": 4,
    "box": [
     1924,
@@ -535,7 +655,7 @@
    "tick_label": null
   },
   {
-   "id": "p4-23",
+   "id": "p4-28",
    "page": 4,
    "box": [
     2038,
@@ -556,7 +676,7 @@
    "tick_label": null
   },
   {
-   "id": "p4-24",
+   "id": "p4-29",
    "page": 4,
    "box": [
     2037,
@@ -577,7 +697,7 @@
    "tick_label": null
   },
   {
-   "id": "p4-25",
+   "id": "p4-30",
    "page": 4,
    "box": [
     1136.5,
@@ -603,7 +723,7 @@
    "tick_label": null
   },
   {
-   "id": "p4-26",
+   "id": "p4-31",
    "page": 4,
    "box": [
     1475.0,
@@ -629,7 +749,7 @@
    "tick_label": null
   },
   {
-   "id": "p4-27",
+   "id": "p4-32",
    "page": 4,
    "box": [
     1586.5,
@@ -655,7 +775,7 @@
    "tick_label": null
   },
   {
-   "id": "p4-28",
+   "id": "p4-33",
    "page": 4,
    "box": [
     1586.5,
@@ -681,7 +801,7 @@
    "tick_label": null
   },
   {
-   "id": "p4-29",
+   "id": "p4-34",
    "page": 4,
    "box": [
     1586.5,
@@ -707,7 +827,7 @@
    "tick_label": null
   },
   {
-   "id": "p4-30",
+   "id": "p4-35",
    "page": 4,
    "box": [
     1586.5,
@@ -733,7 +853,7 @@
    "tick_label": null
   },
   {
-   "id": "p4-31",
+   "id": "p4-36",
    "page": 4,
    "box": [
     1586.5,
@@ -759,59 +879,7 @@
    "tick_label": null
   },
   {
-   "id": "p4-32",
-   "page": 4,
-   "box": [
-    1924,
-    2259.6,
-    2038,
-    2334
-   ],
-   "kind": "text",
-   "label": "line 14600 and the amount on line 23400 is more than $93,454",
-   "line_number": "23300",
-   "line_number_from": "list heading",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": null,
-   "table": {
-    "row": 0,
-    "column": 1,
-    "row_label": "line 14600 and the amount on line 23400 is more than $93,454",
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p4-33",
-   "page": 4,
-   "box": [
-    2390,
-    2259.6,
-    2445,
-    2334
-   ],
-   "kind": "text",
-   "label": "line 14600 and the amount on line 23400 is more than $93,454",
-   "line_number": "23400",
-   "line_number_from": "list heading",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "review",
-   "section": null,
-   "table": {
-    "row": 0,
-    "column": 2,
-    "row_label": "line 14600 and the amount on line 23400 is more than $93,454",
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p4-34",
+   "id": "p4-37",
    "page": 4,
    "box": [
     2037,
@@ -828,38 +896,28 @@
    "comb": [],
    "confidence": "likely",
    "section": null,
-   "table": {
-    "row": 1,
-    "column": 1,
-    "row_label": "If \"O\" line 23500. not, enter on",
-    "column_header": null
-   },
+   "table": null,
    "tick_label": null
   },
   {
-   "id": "p4-35",
+   "id": "p4-38",
    "page": 4,
    "box": [
-    1924,
-    2416.6,
     2038,
-    2491
+    2392,
+    2375,
+    2541
    ],
    "kind": "text",
-   "label": "If negative, you may have a non-capital loss (see Form T1A) and the negative amount",
-   "line_number": "23300",
-   "line_number_from": "list heading",
+   "label": "is If negative, to be used you for may certain have calculations a non-capital (go loss to canada.ca/line-23600) (see Form T1A) and the negative amount Net income 23600",
+   "line_number": "23600",
+   "line_number_from": "same line, left",
    "letter": null,
    "decimal_divider": null,
    "comb": [],
-   "confidence": "sure",
+   "confidence": "likely",
    "section": null,
-   "table": {
-    "row": 0,
-    "column": 0,
-    "row_label": null,
-    "column_header": "If negative, have non-capital loss (see Form T1A) and the negative amount you may a is to be used for certain calculations (go to canada.ca/line-23600) Net income 23600"
-   },
+   "table": null,
    "tick_label": null
   }
  ]

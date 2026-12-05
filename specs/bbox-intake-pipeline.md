@@ -48,8 +48,8 @@ them; bbox cannot see invisible controls.
 ## Current evidence
 
 The current handoffs are English T2 2026, T2 Schedule 1 2025, T1 General
-5000-R 2025, and print-only T2203 2025. All four use bbox revision `e6c389f`
-and the same OCR build (`1.0.0+92d1a3c`) on every page. Field regions, full page trees,
+5000-R 2025, and print-only T2203 2025. All four use bbox revision `fc80f84` and the same OCR build
+(`bb98715`) on every page. Field regions, full page trees,
 PDF widget matches, and provenance are tracked under `data/layout/bbox/`.
 
 | Form edition | bbox split | Regions (sure / total) | Fillable native controls | Matched controls | Sure-tier linked regions | Matches with correct kind |
@@ -61,10 +61,9 @@ PDF widget matches, and provenance are tracked under `data/layout/bbox/`.
 T2 and Schedule 1 are tuning data; they do not count as blind validation. The
 initial T1 handoff was in none of bbox's development or held-out splits when it
 was first scored: 186 of 278 fillable controls matched and 137 of 205 `sure`
-regions matched. bbox then examined a blank T1 and tuned the detector. The current
-package has 395 regions (210 sure, 109 likely, 76 review) and matches 207 of 278
-controls; 146 of 210 sure regions link. This improved from 198/278 on the prior
-package. Treat the current score as a tuned
+regions matched. bbox then examined a blank T1 and tuned the detector. The current package has 377 regions (193 sure, 128 likely, 56 review) and
+matches 246 of 278 controls; 146 of 193 sure regions link. This improved from
+207/278 on the prior package after bbox and OCR fixes. Treat the current score as a tuned
 diagnostic, not a blind result or general performance estimate. Package history
 and the independent original blind score are recorded in the evidence JSON.
 
@@ -75,7 +74,7 @@ differ by one from bbox's whole-form assignment because the two scoring passes
 make different assignments around overlapping regions.
 
 T2203 has no native widget fields to score. The current frozen-OCR package has
-3,104 candidates across 106 pages, with no degenerate records. The package is
+2,949 candidates across 106 pages, with no rejected geometry. The package is
 unseen by bbox tuning, but has no native controls for an accuracy comparison.
 
 The experiment details, native PDF hashes, independent scores and reported
