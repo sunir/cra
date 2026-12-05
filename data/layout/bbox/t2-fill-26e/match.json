@@ -8,11 +8,11 @@
   "records": 442,
   "records_with_no_control": 108,
   "records_by_confidence": {
-   "sure": 396,
+   "sure": 383,
    "likely": 0,
-   "review": 46
+   "review": 59
   },
-  "sure_records_with_a_control": 334
+  "sure_records_with_a_control": 333
  },
  "controls": [
   {
@@ -2167,7 +2167,7 @@
    "match": "matched",
    "record": "p3-8",
    "iou": 0.559,
-   "confidence": "sure",
+   "confidence": "review",
    "kind_agrees": false
   },
   {
@@ -6633,7 +6633,7 @@
     1601
    ],
    "kind": "text",
-   "confidence": "sure"
+   "confidence": "review"
   },
   {
    "record": "p1-63",
@@ -6741,7 +6741,7 @@
     586
    ],
    "kind": "text",
-   "confidence": "sure"
+   "confidence": "review"
   },
   {
    "record": "p2-7",
@@ -6753,7 +6753,7 @@
     686
    ],
    "kind": "text",
-   "confidence": "sure"
+   "confidence": "review"
   },
   {
    "record": "p2-13",
@@ -6765,7 +6765,7 @@
     986
    ],
    "kind": "text",
-   "confidence": "sure"
+   "confidence": "review"
   },
   {
    "record": "p2-16",
@@ -6777,7 +6777,7 @@
     1124
    ],
    "kind": "text",
-   "confidence": "sure"
+   "confidence": "review"
   },
   {
    "record": "p2-19",
@@ -6789,7 +6789,7 @@
     1274
    ],
    "kind": "text",
-   "confidence": "sure"
+   "confidence": "review"
   },
   {
    "record": "p2-21",
@@ -6825,7 +6825,7 @@
     1674
    ],
    "kind": "text",
-   "confidence": "sure"
+   "confidence": "review"
   },
   {
    "record": "p2-46",
@@ -6849,7 +6849,7 @@
     2899
    ],
    "kind": "text",
-   "confidence": "sure"
+   "confidence": "review"
   },
   {
    "record": "p3-0",
@@ -6873,7 +6873,7 @@
     236
    ],
    "kind": "text",
-   "confidence": "sure"
+   "confidence": "review"
   },
   {
    "record": "p3-12",
@@ -6885,7 +6885,7 @@
     761
    ],
    "kind": "text",
-   "confidence": "sure"
+   "confidence": "review"
   },
   {
    "record": "p3-14",
@@ -6897,7 +6897,7 @@
     849
    ],
    "kind": "text",
-   "confidence": "sure"
+   "confidence": "review"
   },
   {
    "record": "p3-21",
@@ -7845,7 +7845,7 @@
     3049
    ],
    "kind": "text",
-   "confidence": "sure"
+   "confidence": "review"
   }
  ]
 }

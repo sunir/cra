@@ -8,11 +8,11 @@
   "records": 27,
   "records_with_no_control": 6,
   "records_by_confidence": {
-   "sure": 22,
+   "sure": 21,
    "likely": 0,
-   "review": 5
+   "review": 6
   },
-  "sure_records_with_a_control": 21
+  "sure_records_with_a_control": 20
  },
  "controls": [
   {
@@ -324,7 +324,7 @@
    "match": "matched",
    "record": "p4-1",
    "iou": 0.93,
-   "confidence": "sure",
+   "confidence": "review",
    "kind_agrees": true
   },
   {
