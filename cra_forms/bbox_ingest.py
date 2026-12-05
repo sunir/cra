@@ -74,6 +74,14 @@ def _normalize_report(
             divider = field.get("decimal_divider")
             if divider is not None and (not isinstance(divider, (int, float)) or not math.isfinite(divider)):
                 raise ValueError("bbox decimal_divider must be a finite number or null")
+            comb = field.get("comb", [])
+            if (not isinstance(comb, list)
+                    or any(not isinstance(value, (int, float)) or not math.isfinite(value) for value in comb)):
+                raise ValueError("bbox comb dividers must be a list of finite numbers")
+            if any(right <= left for left, right in zip(comb, comb[1:])):
+                raise ValueError("bbox comb dividers must be strictly increasing")
+            if any(value < float(box[0]) or value > float(box[2]) for value in comb):
+                raise ValueError("bbox comb dividers must lie within the field's horizontal box")
             record = {
                 "candidate_id": f"bbox:p{page_no:03d}:f{field_index + 1:04d}",
                 "bbox_record_id": field.get("id"),
@@ -94,6 +102,8 @@ def _normalize_report(
                 "native_controls": (native_matches or {}).get(field.get("id"), []),
                 "decimal_divider_px": divider,
                 "decimal_divider_pdf_points": round(float(divider) * scale, 3) if divider is not None else None,
+                "comb_dividers_px": comb,
+                "comb_dividers_pdf_points": [round(float(value) * scale, 3) for value in comb],
                 "bbox_dpi": float(dpi),
                 "page_number": page_no,
                 "status": "review_required",

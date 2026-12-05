@@ -37,6 +37,9 @@ The SQLite records are deliberately separate from approved semantic fields:
 - `bbox_page_layouts` stores each full layout tree and its coordinate space.
 - `static_layout_candidates` stores the flattened candidate regions, labels,
   section/table/tick context, confidence and matched native widget details.
+  Candidate JSON also preserves bbox record IDs, line-number provenance, decimal
+  dividers, and character-comb divider positions in source pixels and PDF points.
+  Comb geometry remains review evidence; it does not map a PDF internal data node.
 
 All records have `review_required` status and `writable = 0`. The detector's
 `sure` tier is a higher-confidence geometry candidate; it does not mean a tax
