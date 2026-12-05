@@ -4,7 +4,7 @@
   "experiment": {
     "project": "P6",
     "hypothesis": "bbox field records and page trees can be imported and matched to CRA-native PDF controls with code-only geometry, without an LLM",
-    "result": "The CRA importer loaded four final full-form OCR handoffs plus a checkbox-heavy T1 Schedule 6 sample. T2 and Schedule 1 development handoffs matched 334/346 and 143/145 fillable controls. Current T1 General package (bbox 29e3d54, tuned after blank-form review) matches 258/278 controls; its original 186/278 result was a genuine first blind read while on bbox held-out check, and all later T1 General results are tuned. T1 Schedule 6 development sample matched 65/82 controls (all 12 checkboxes and 53/62 text controls); T2203 imported 2,948 regions across 106 pages. A 40-form dev-half batch was also imported (bbox e98e731, OCR 060c0d4): 6,472 handoff records across 153 pages; all 6,472 valid candidates were stored with zero rejections after bbox removed the T4 page-edge slivers. Thirty-six source PDFs had catalog artifact rows; four exact-hash PDFs were accepted directly and their bbox-reported widget links remain unverified. The four uncatalogued sources were joined to the bilingual form index by filename/form identity where available: T5008, T5SUM, T4 2026, and local T2202 2025. Their layout candidates now appear in the all-form ledger; only the T2202 source URL remains unresolved against the pinned index snapshot. The two focused packages (T1 General and T2203) were also refreshed at e98e731 without rereading OCR pages; their counts and scores are unchanged."
+    "result": "The CRA importer loaded four final full-form OCR handoffs plus a checkbox-heavy T1 Schedule 6 sample. T2 and Schedule 1 development handoffs matched 334/346 and 143/145 fillable controls. Current T1 General package (bbox 29e3d54, tuned after blank-form review) matches 258/278 controls; its original 186/278 result was a genuine first blind read while on bbox held-out check, and all later T1 General results are tuned. T1 Schedule 6 development sample matched 65/82 controls (all 12 checkboxes and 53/62 text controls); T2203 imported 2,948 regions across 106 pages. A 40-form dev-half batch was also imported (bbox e98e731, OCR 060c0d4): 6,472 handoff records across 153 pages; all 6,472 valid candidates were stored with zero rejections after bbox removed the T4 page-edge slivers. Thirty-six source PDFs had catalog artifact rows; four exact-hash PDFs were accepted directly and their bbox-reported widget links remain unverified. The four uncatalogued sources were joined to the bilingual form index by filename/form identity where available: T5008, T5SUM, T4 2026, and local T2202 2025. Their layout candidates now appear in the all-form ledger; only the T2202 source URL remains unresolved against the pinned index snapshot. The two focused packages (T1 General and T2203) were also refreshed at e98e731 without rereading OCR pages; their counts and scores are unchanged. Separately, bbox reports a one-time aggregate score on 44 sealed check forms (excluding breached T1 General): review-or-better text-field recall improved from 3,801/4,791 (79.3%) to 3,934/4,791 (82.1%); sure-tier recall from 3,497/4,791 (73.0%) to 3,531/4,791 (73.7%), with 91% sure precision; non-field records fell 1,729 to 1,474; tick matches remained 469/476."
   },
   "method": {
     "geometry": "same-page maximum one-to-one bipartite matching",
@@ -507,5 +507,44 @@
     "valid_imported_candidate_count": 6472,
     "rejected_candidate_count": 0,
     "rejection_note": "bbox now drops zero-area edge slivers before handoff; the two T4 packages import without rejection."
+  },
+  "held_out_check_aggregate": {
+    "source": "bbox report, inbox message %46 (bbox@lizzy)",
+    "validation_split": "check; 44 sealed forms; package-level data not shared with CRA",
+    "bbox_versions_compared": [
+      "7561055 (morning baseline)",
+      "e98e731 (current)"
+    ],
+    "scored_once_before_review": true,
+    "excluded_forms": [
+      "T1 General 5000-R; excluded because its check split was breached by the earlier first blind score and subsequent tuning"
+    ],
+    "text_fields": {
+      "review_or_better": {
+        "baseline_found": 3801,
+        "total": 4791,
+        "baseline_recall_pct": 79.3,
+        "current_found": 3934,
+        "current_recall_pct": 82.1
+      },
+      "sure": {
+        "baseline_found": 3497,
+        "total": 4791,
+        "baseline_recall_pct": 73.0,
+        "current_found": 3531,
+        "current_recall_pct": 73.7
+      },
+      "sure_precision_pct_reported": 91
+    },
+    "non_field_records": {
+      "baseline": 1729,
+      "current": 1474
+    },
+    "ticks": {
+      "matched_both_versions": 469,
+      "total": 476,
+      "recall_pct": 98.5
+    },
+    "provenance_note": "Aggregate values are reported by bbox; CRA cannot independently reproduce per-form scores because the check packages remain sealed. This measures geometry against native PDF fields, not semantic correctness, OCR text accuracy, or tax-rule validity."
   }
 }

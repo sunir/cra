@@ -98,6 +98,19 @@ validation. The per-form SHA, source metadata, split and counts are recorded in
 ledger joins manifest entries by form ID, language, and PDF hash, so uncatalogued
 source PDFs appear without double-counting catalogued editions.
 
+### Sealed held-out check aggregate
+
+bbox reports a one-time score on **44 sealed check forms** (T1 General excluded
+because its check split was breached by the original blind read and later tuning).
+Comparing bbox `7561055` with `e98e731`, review-or-better text-field detection
+rose from **3,801/4,791 (79.3%)** to **3,934/4,791 (82.1%)**. Sure-tier text
+field detection rose from **3,497/4,791 (73.0%)** to **3,531/4,791 (73.7%)**;
+reported sure precision stayed at **91%**. Records on no PDF field fell from
+1,729 to 1,474. Tick matches were unchanged at **469/476**. The packages remain
+sealed, so CRA cannot independently inspect or reproduce per-form scores. These
+are geometry results, not semantic-field or tax-rule accuracy. The report and
+limitations are recorded in the evidence JSON.
+
 An independent CRA-side maximum one-to-one IoU scorer is also recorded in the
 evidence file. For T1 General, it matches 138/205 `sure` regions when scoring
 that tier alone, and 186/406 regions across all tiers. The tier-only count can
