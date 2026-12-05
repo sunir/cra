@@ -915,10 +915,10 @@
    "id": "p1-35",
    "page": 1,
    "box": [
-    1285.0,
-    886.0,
-    1358.0,
-    935.9
+    1285,
+    887,
+    1584,
+    935
    ],
    "kind": "text",
    "label": "1",
@@ -926,7 +926,15 @@
    "line_number_from": null,
    "letter": null,
    "decimal_divider": null,
-   "comb": [],
+   "comb": [
+    1321.0,
+    1358.0,
+    1396.0,
+    1433.5,
+    1471.0,
+    1510.0,
+    1546.0
+   ],
    "confidence": "sure",
    "section": null,
    "table": {
@@ -939,84 +947,6 @@
   },
   {
    "id": "p1-36",
-   "page": 1,
-   "box": [
-    1358.0,
-    886.0,
-    1433.5,
-    935.9
-   ],
-   "kind": "text",
-   "label": "1",
-   "line_number": null,
-   "line_number_from": null,
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": null,
-   "table": {
-    "row": 4,
-    "column": 6,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-37",
-   "page": 1,
-   "box": [
-    1433.5,
-    886.0,
-    1510.0,
-    935.9
-   ],
-   "kind": "text",
-   "label": "1",
-   "line_number": null,
-   "line_number_from": null,
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": null,
-   "table": {
-    "row": 4,
-    "column": 7,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-38",
-   "page": 1,
-   "box": [
-    1510.0,
-    886.0,
-    1583.5,
-    935.9
-   ],
-   "kind": "text",
-   "label": "1",
-   "line_number": null,
-   "line_number_from": null,
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": null,
-   "table": {
-    "row": 4,
-    "column": 8,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-39",
    "page": 1,
    "box": [
     1627.0,
@@ -1042,7 +972,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-40",
+   "id": "p1-37",
    "page": 1,
    "box": [
     1877.0,
@@ -1068,7 +998,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-41",
+   "id": "p1-38",
    "page": 1,
    "box": [
     2125.5,
@@ -1094,13 +1024,13 @@
    "tick_label": null
   },
   {
-   "id": "p1-42",
+   "id": "p1-39",
    "page": 1,
    "box": [
-    1285.0,
-    936.0,
-    1358.0,
-    986.5
+    1285,
+    937,
+    1584,
+    985
    ],
    "kind": "text",
    "label": "2",
@@ -1108,7 +1038,15 @@
    "line_number_from": null,
    "letter": null,
    "decimal_divider": null,
-   "comb": [],
+   "comb": [
+    1322.0,
+    1358.0,
+    1397.0,
+    1433.5,
+    1472.0,
+    1510.0,
+    1547.0
+   ],
    "confidence": "sure",
    "section": null,
    "table": {
@@ -1120,85 +1058,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-43",
-   "page": 1,
-   "box": [
-    1358.0,
-    936.0,
-    1433.5,
-    986.5
-   ],
-   "kind": "text",
-   "label": "2",
-   "line_number": null,
-   "line_number_from": null,
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": null,
-   "table": {
-    "row": 5,
-    "column": 6,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-44",
-   "page": 1,
-   "box": [
-    1433.5,
-    936.0,
-    1510.0,
-    986.5
-   ],
-   "kind": "text",
-   "label": "2",
-   "line_number": null,
-   "line_number_from": null,
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": null,
-   "table": {
-    "row": 5,
-    "column": 7,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-45",
-   "page": 1,
-   "box": [
-    1510.0,
-    936.0,
-    1583.5,
-    986.5
-   ],
-   "kind": "text",
-   "label": "2",
-   "line_number": null,
-   "line_number_from": null,
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": null,
-   "table": {
-    "row": 5,
-    "column": 8,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-46",
+   "id": "p1-40",
    "page": 1,
    "box": [
     1627.0,
@@ -1224,7 +1084,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-47",
+   "id": "p1-41",
    "page": 1,
    "box": [
     1877.0,
@@ -1250,7 +1110,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-48",
+   "id": "p1-42",
    "page": 1,
    "box": [
     2125.5,
@@ -1276,13 +1136,13 @@
    "tick_label": null
   },
   {
-   "id": "p1-49",
+   "id": "p1-43",
    "page": 1,
    "box": [
-    1285.0,
-    986.3,
-    1358.0,
-    1036.0
+    1285,
+    988,
+    1584,
+    1035
    ],
    "kind": "text",
    "label": "3",
@@ -1290,7 +1150,15 @@
    "line_number_from": null,
    "letter": null,
    "decimal_divider": null,
-   "comb": [],
+   "comb": [
+    1322.0,
+    1358.0,
+    1397.0,
+    1433.5,
+    1472.0,
+    1510.0,
+    1547.0
+   ],
    "confidence": "sure",
    "section": null,
    "table": {
@@ -1302,85 +1170,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-50",
-   "page": 1,
-   "box": [
-    1358.0,
-    986.3,
-    1433.5,
-    1036.0
-   ],
-   "kind": "text",
-   "label": "3",
-   "line_number": null,
-   "line_number_from": null,
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": null,
-   "table": {
-    "row": 7,
-    "column": 6,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-51",
-   "page": 1,
-   "box": [
-    1433.5,
-    986.3,
-    1510.0,
-    1036.0
-   ],
-   "kind": "text",
-   "label": "3",
-   "line_number": null,
-   "line_number_from": null,
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": null,
-   "table": {
-    "row": 7,
-    "column": 7,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-52",
-   "page": 1,
-   "box": [
-    1510.0,
-    986.3,
-    1583.5,
-    1036.0
-   ],
-   "kind": "text",
-   "label": "3",
-   "line_number": null,
-   "line_number_from": null,
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": null,
-   "table": {
-    "row": 7,
-    "column": 8,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-53",
+   "id": "p1-44",
    "page": 1,
    "box": [
     1627.0,
@@ -1406,7 +1196,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-54",
+   "id": "p1-45",
    "page": 1,
    "box": [
     1877.0,
@@ -1432,7 +1222,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-55",
+   "id": "p1-46",
    "page": 1,
    "box": [
     2125.5,
@@ -1458,13 +1248,13 @@
    "tick_label": null
   },
   {
-   "id": "p1-56",
+   "id": "p1-47",
    "page": 1,
    "box": [
-    1285.0,
-    1036.0,
-    1358.0,
-    1085.0
+    1285,
+    1036,
+    1627,
+    1084
    ],
    "kind": "text",
    "label": "4",
@@ -1472,7 +1262,16 @@
    "line_number_from": null,
    "letter": null,
    "decimal_divider": null,
-   "comb": [],
+   "comb": [
+    1321.5,
+    1358.0,
+    1396.5,
+    1433.5,
+    1471.5,
+    1510.0,
+    1546.5,
+    1583.5
+   ],
    "confidence": "sure",
    "section": null,
    "table": {
@@ -1484,85 +1283,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-57",
-   "page": 1,
-   "box": [
-    1358.0,
-    1036.0,
-    1433.5,
-    1085.0
-   ],
-   "kind": "text",
-   "label": "4",
-   "line_number": null,
-   "line_number_from": null,
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": null,
-   "table": {
-    "row": 8,
-    "column": 6,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-58",
-   "page": 1,
-   "box": [
-    1433.5,
-    1036.0,
-    1510.0,
-    1085.0
-   ],
-   "kind": "text",
-   "label": "4",
-   "line_number": null,
-   "line_number_from": null,
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": null,
-   "table": {
-    "row": 8,
-    "column": 7,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-59",
-   "page": 1,
-   "box": [
-    1510.0,
-    1036.0,
-    1580.2,
-    1085.0
-   ],
-   "kind": "text",
-   "label": "4",
-   "line_number": null,
-   "line_number_from": null,
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": null,
-   "table": {
-    "row": 8,
-    "column": 8,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-60",
+   "id": "p1-48",
    "page": 1,
    "box": [
     1627.0,
@@ -1588,7 +1309,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-61",
+   "id": "p1-49",
    "page": 1,
    "box": [
     1877.0,
@@ -1614,7 +1335,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-62",
+   "id": "p1-50",
    "page": 1,
    "box": [
     2125.5,
@@ -1640,7 +1361,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-63",
+   "id": "p1-51",
    "page": 1,
    "box": [
     1150.0,
@@ -1666,7 +1387,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-64",
+   "id": "p1-52",
    "page": 1,
    "box": [
     1162.0,
@@ -1692,7 +1413,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-65",
+   "id": "p1-53",
    "page": 1,
    "box": [
     1285.0,
@@ -1718,7 +1439,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-66",
+   "id": "p1-54",
    "page": 1,
    "box": [
     1358.0,
@@ -1744,7 +1465,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-67",
+   "id": "p1-55",
    "page": 1,
    "box": [
     1433.5,
@@ -1770,7 +1491,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-68",
+   "id": "p1-56",
    "page": 1,
    "box": [
     1510.0,
@@ -1796,7 +1517,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-69",
+   "id": "p1-57",
    "page": 1,
    "box": [
     1627.0,
@@ -1822,7 +1543,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-70",
+   "id": "p1-58",
    "page": 1,
    "box": [
     1877.0,
@@ -1848,7 +1569,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-71",
+   "id": "p1-59",
    "page": 1,
    "box": [
     2125.5,
@@ -1874,7 +1595,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-72",
+   "id": "p1-60",
    "page": 1,
    "box": [
     1262.5,
@@ -1900,7 +1621,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-73",
+   "id": "p1-61",
    "page": 1,
    "box": [
     1150.0,
@@ -1926,7 +1647,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-74",
+   "id": "p1-62",
    "page": 1,
    "box": [
     75.0,
@@ -1952,7 +1673,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-75",
+   "id": "p1-63",
    "page": 1,
    "box": [
     2123,
@@ -1978,7 +1699,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-76",
+   "id": "p1-64",
    "page": 1,
    "box": [
     2123,
@@ -2004,7 +1725,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-77",
+   "id": "p1-65",
    "page": 1,
    "box": [
     1263,
@@ -2030,7 +1751,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-78",
+   "id": "p1-66",
    "page": 1,
    "box": [
     1725,
@@ -2056,7 +1777,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-79",
+   "id": "p1-67",
    "page": 1,
    "box": [
     75,
@@ -2082,7 +1803,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-80",
+   "id": "p1-68",
    "page": 1,
    "box": [
     1263,
@@ -2108,7 +1829,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-81",
+   "id": "p1-69",
    "page": 1,
    "box": [
     1725,
@@ -2134,7 +1855,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-82",
+   "id": "p1-70",
    "page": 1,
    "box": [
     1583,
@@ -2155,7 +1876,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-83",
+   "id": "p1-71",
    "page": 1,
    "box": [
     1828,
@@ -2176,7 +1897,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-84",
+   "id": "p1-72",
    "page": 1,
    "box": [
     2078,
@@ -2197,7 +1918,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-85",
+   "id": "p1-73",
    "page": 1,
    "box": [
     75,
@@ -2223,7 +1944,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-86",
+   "id": "p1-74",
    "page": 1,
    "box": [
     75,
@@ -2249,13 +1970,13 @@
    "tick_label": null
   },
   {
-   "id": "p1-87",
+   "id": "p1-75",
    "page": 1,
    "box": [
     1285,
-    2473,
-    1358,
-    2523
+    2474,
+    1583,
+    2522
    ],
    "kind": "text",
    "label": "1",
@@ -2263,7 +1984,15 @@
    "line_number_from": null,
    "letter": null,
    "decimal_divider": null,
-   "comb": [],
+   "comb": [
+    1321.0,
+    1358.0,
+    1396.0,
+    1433.0,
+    1471.0,
+    1508.0,
+    1546.0
+   ],
    "confidence": "likely",
    "section": null,
    "table": {
@@ -2275,85 +2004,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-88",
-   "page": 1,
-   "box": [
-    1358,
-    2473,
-    1433,
-    2523
-   ],
-   "kind": "text",
-   "label": "1",
-   "line_number": null,
-   "line_number_from": null,
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "likely",
-   "section": null,
-   "table": {
-    "row": 0,
-    "column": 3,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-89",
-   "page": 1,
-   "box": [
-    1433,
-    2473,
-    1508,
-    2523
-   ],
-   "kind": "text",
-   "label": "1",
-   "line_number": null,
-   "line_number_from": null,
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "likely",
-   "section": null,
-   "table": {
-    "row": 0,
-    "column": 4,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-90",
-   "page": 1,
-   "box": [
-    1508,
-    2473,
-    1583,
-    2523
-   ],
-   "kind": "text",
-   "label": "1",
-   "line_number": null,
-   "line_number_from": null,
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "likely",
-   "section": null,
-   "table": {
-    "row": 0,
-    "column": 5,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-91",
+   "id": "p1-76",
    "page": 1,
    "box": [
     1627,
@@ -2379,7 +2030,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-92",
+   "id": "p1-77",
    "page": 1,
    "box": [
     1877,
@@ -2405,7 +2056,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-93",
+   "id": "p1-78",
    "page": 1,
    "box": [
     2126,
@@ -2431,7 +2082,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-94",
+   "id": "p1-79",
    "page": 1,
    "box": [
     75,
@@ -2457,13 +2108,13 @@
    "tick_label": null
   },
   {
-   "id": "p1-95",
+   "id": "p1-80",
    "page": 1,
    "box": [
     1285,
-    2523,
-    1358,
-    2574
+    2524,
+    1583,
+    2573
    ],
    "kind": "text",
    "label": "2",
@@ -2471,7 +2122,15 @@
    "line_number_from": null,
    "letter": null,
    "decimal_divider": null,
-   "comb": [],
+   "comb": [
+    1322.0,
+    1358.0,
+    1397.0,
+    1433.0,
+    1472.0,
+    1508.0,
+    1547.0
+   ],
    "confidence": "likely",
    "section": null,
    "table": {
@@ -2483,85 +2142,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-96",
-   "page": 1,
-   "box": [
-    1358,
-    2523,
-    1433,
-    2574
-   ],
-   "kind": "text",
-   "label": "2",
-   "line_number": null,
-   "line_number_from": null,
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "likely",
-   "section": null,
-   "table": {
-    "row": 1,
-    "column": 3,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-97",
-   "page": 1,
-   "box": [
-    1433,
-    2523,
-    1508,
-    2574
-   ],
-   "kind": "text",
-   "label": "2",
-   "line_number": null,
-   "line_number_from": null,
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "likely",
-   "section": null,
-   "table": {
-    "row": 1,
-    "column": 4,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-98",
-   "page": 1,
-   "box": [
-    1508,
-    2523,
-    1583,
-    2574
-   ],
-   "kind": "text",
-   "label": "2",
-   "line_number": null,
-   "line_number_from": null,
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "likely",
-   "section": null,
-   "table": {
-    "row": 1,
-    "column": 5,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-99",
+   "id": "p1-81",
    "page": 1,
    "box": [
     1627,
@@ -2587,7 +2168,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-100",
+   "id": "p1-82",
    "page": 1,
    "box": [
     1877,
@@ -2613,7 +2194,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-101",
+   "id": "p1-83",
    "page": 1,
    "box": [
     2126,
@@ -2639,7 +2220,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-102",
+   "id": "p1-84",
    "page": 1,
    "box": [
     1285,
@@ -2665,7 +2246,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-103",
+   "id": "p1-85",
    "page": 1,
    "box": [
     1358,
@@ -2691,7 +2272,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-104",
+   "id": "p1-86",
    "page": 1,
    "box": [
     1433,
@@ -2717,7 +2298,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-105",
+   "id": "p1-87",
    "page": 1,
    "box": [
     1508,
@@ -2743,7 +2324,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-106",
+   "id": "p1-88",
    "page": 1,
    "box": [
     1627,
@@ -2769,7 +2350,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-107",
+   "id": "p1-89",
    "page": 1,
    "box": [
     1877,
@@ -2795,7 +2376,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-108",
+   "id": "p1-90",
    "page": 1,
    "box": [
     2126,
@@ -2821,7 +2402,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-109",
+   "id": "p1-91",
    "page": 1,
    "box": [
     75,
@@ -2842,7 +2423,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-110",
+   "id": "p1-92",
    "page": 1,
    "box": [
     1627,
@@ -2863,7 +2444,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-111",
+   "id": "p1-93",
    "page": 1,
    "box": [
     1828,
@@ -2884,7 +2465,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-112",
+   "id": "p1-94",
    "page": 1,
    "box": [
     1877,
@@ -2905,7 +2486,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-113",
+   "id": "p1-95",
    "page": 1,
    "box": [
     2078,
@@ -2926,7 +2507,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-114",
+   "id": "p1-96",
    "page": 1,
    "box": [
     2126,
@@ -2947,7 +2528,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-115",
+   "id": "p1-97",
    "page": 1,
    "box": [
     74,
@@ -2968,12 +2549,12 @@
    "tick_label": null
   },
   {
-   "id": "p1-116",
+   "id": "p1-98",
    "page": 1,
    "box": [
-    583,
-    2999.2,
-    1151,
+    584,
+    3002,
+    1150,
     3052
    ],
    "kind": "text",
@@ -2982,14 +2563,23 @@
    "line_number_from": null,
    "letter": null,
    "decimal_divider": null,
-   "comb": [],
+   "comb": [
+    647.0,
+    710.0,
+    773.0,
+    836.0,
+    898.5,
+    961.0,
+    1024.0,
+    1087.0
+   ],
    "confidence": "review",
    "section": null,
    "table": null,
    "tick_label": null
   },
   {
-   "id": "p1-117",
+   "id": "p1-99",
    "page": 1,
    "box": [
     1160,

@@ -767,10 +767,10 @@
    "id": "p8-32",
    "page": 8,
    "box": [
-    2024.0,
-    1981.0,
-    2325.0,
-    2031.0
+    1962,
+    1982,
+    2325,
+    2030
    ],
    "kind": "text",
    "label": "EFILE number (if applicable): 48900",
@@ -778,7 +778,13 @@
    "line_number_from": "same line, left",
    "letter": null,
    "decimal_divider": null,
-   "comb": [],
+   "comb": [
+    2024.0,
+    2075.0,
+    2137.5,
+    2200.0,
+    2262.5
+   ],
    "confidence": "sure",
    "section": null,
    "table": {
@@ -1045,51 +1051,9 @@
    "id": "p8-45",
    "page": 8,
    "box": [
-    2114,
-    3089,
-    2336,
-    3136
-   ],
-   "kind": "text",
-   "label": "this area. 48700 488001",
-   "line_number": "48700",
-   "line_number_from": "same line, left",
-   "letter": null,
-   "decimal_divider": 2261,
-   "comb": [],
-   "confidence": "sure",
-   "section": null,
-   "table": null,
-   "tick_label": null
-  },
-  {
-   "id": "p8-46",
-   "page": 8,
-   "box": [
-    2339,
-    3089,
-    2411,
-    3136
-   ],
-   "kind": "text",
-   "label": "this area. 48700 488001",
-   "line_number": "48700",
-   "line_number_from": "same line, left",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "likely",
-   "section": null,
-   "table": null,
-   "tick_label": null
-  },
-  {
-   "id": "p8-47",
-   "page": 8,
-   "box": [
-    2110,
+    2112,
     3090,
-    2415,
+    2412,
     3135
    ],
    "kind": "text",
@@ -1098,7 +1062,15 @@
    "line_number_from": "same line, left",
    "letter": null,
    "decimal_divider": null,
-   "comb": [],
+   "comb": [
+    2150.0,
+    2187.5,
+    2225.0,
+    2262.5,
+    2300.0,
+    2337.5,
+    2375.0
+   ],
    "confidence": "sure",
    "section": null,
    "table": null,

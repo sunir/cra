@@ -5199,6 +5199,46 @@
                       "thickness": 2,
                       "source_index": 33
                     }
+                  ],
+                  "frames": [
+                    {
+                      "label": "comb",
+                      "x": 2125,
+                      "y": 961,
+                      "width": 250,
+                      "height": 50,
+                      "score": 1.0,
+                      "evidence": {
+                        "source": "ocr.seams",
+                        "method": "comb_ticks",
+                        "params": {
+                          "MARK_MIN_H": 10,
+                          "MARK_MAX_W": 8,
+                          "MARK_CAP": 100,
+                          "TICK_MAX_H": 36,
+                          "PITCH_MIN": 30,
+                          "PITCH_MAX": 100,
+                          "PITCH_TOL": 0.25,
+                          "RUN_TICKS": 2,
+                          "RUN_DIVIDERS": 4,
+                          "WALL_RUN": 0.8,
+                          "CEIL_SLACK": 4,
+                          "MAX_CHARS": 10
+                        }
+                      },
+                      "comb": {
+                        "characters": 4,
+                        "pitch": 62.5,
+                        "dividers": [
+                          2250.0
+                        ],
+                        "ticks": [
+                          2187.5,
+                          2312.5
+                        ]
+                      },
+                      "source_index": 14
+                    }
                   ]
                 }
               ]
@@ -16299,7 +16339,7 @@
           "room": 0.8
         }
       },
-      "source_index": 14
+      "source_index": 15
     },
     {
       "label": "bullet",
@@ -16335,7 +16375,7 @@
           "room": 0.8
         }
       },
-      "source_index": 15
+      "source_index": 16
     },
     {
       "label": "bullet",
@@ -16371,7 +16411,7 @@
           "room": 0.8
         }
       },
-      "source_index": 16
+      "source_index": 17
     },
     {
       "label": "bullet",
@@ -16407,7 +16447,7 @@
           "room": 0.8
         }
       },
-      "source_index": 17
+      "source_index": 18
     },
     {
       "label": "bullet",
@@ -16443,7 +16483,7 @@
           "room": 0.8
         }
       },
-      "source_index": 18
+      "source_index": 19
     },
     {
       "label": "bullet",
@@ -16479,7 +16519,7 @@
           "room": 0.8
         }
       },
-      "source_index": 19
+      "source_index": 20
     },
     {
       "label": "bullet",
@@ -16515,7 +16555,7 @@
           "room": 0.8
         }
       },
-      "source_index": 20
+      "source_index": 21
     },
     {
       "label": "bullet",
@@ -16551,7 +16591,7 @@
           "room": 0.8
         }
       },
-      "source_index": 21
+      "source_index": 22
     }
   ]
 }

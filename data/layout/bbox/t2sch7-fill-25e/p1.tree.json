@@ -3349,7 +3349,7 @@
               "room": 0.8
             }
           },
-          "source_index": 27
+          "source_index": 28
         }
       ]
     },
@@ -3817,7 +3817,7 @@
               "room": 0.8
             }
           },
-          "source_index": 28
+          "source_index": 29
         }
       ]
     },
@@ -4268,7 +4268,7 @@
                   "room": 0.8
                 }
               },
-              "source_index": 29
+              "source_index": 30
             }
           ]
         },
@@ -15551,38 +15551,44 @@
       "source_index": 4
     },
     {
-      "label": "bullet",
-      "shape": "dot",
-      "x": 90,
-      "y": 463,
-      "width": 9,
-      "height": 9,
+      "label": "comb",
+      "x": 2062,
+      "y": 374,
+      "width": 400,
+      "height": 50,
       "score": 1.0,
       "evidence": {
-        "source": "ocr.bullet_marks",
-        "method": "isolated_component_left_of_word",
+        "source": "ocr.seams",
+        "method": "comb_ticks",
         "params": {
-          "xheight": 0.55,
-          "text_height": 25.0,
-          "reach": 4.0,
-          "min_contrast": 45,
-          "mark": [
-            0.2,
-            1.6
-          ],
-          "aspect": 2.5,
-          "dash_long": [
-            0.35,
-            2.5
-          ],
-          "dash_thick": 0.25,
-          "band": [
-            0.25,
-            0.9
-          ],
-          "gap": 0.2,
-          "room": 0.8
+          "MARK_MIN_H": 10,
+          "MARK_MAX_W": 8,
+          "MARK_CAP": 100,
+          "TICK_MAX_H": 36,
+          "PITCH_MIN": 30,
+          "PITCH_MAX": 100,
+          "PITCH_TOL": 0.25,
+          "RUN_TICKS": 2,
+          "RUN_DIVIDERS": 4,
+          "WALL_RUN": 0.8,
+          "CEIL_SLACK": 4,
+          "MAX_CHARS": 10
         }
+      },
+      "comb": {
+        "characters": 8,
+        "pitch": 50.0,
+        "dividers": [
+          2262.5,
+          2362.5
+        ],
+        "ticks": [
+          2112.5,
+          2162.5,
+          2212.5,
+          2312.5,
+          2412.5
+        ]
       },
       "source_index": 25
     },
@@ -15590,7 +15596,7 @@
       "label": "bullet",
       "shape": "dot",
       "x": 90,
-      "y": 563,
+      "y": 463,
       "width": 9,
       "height": 9,
       "score": 1.0,
@@ -15626,7 +15632,7 @@
       "label": "bullet",
       "shape": "dot",
       "x": 90,
-      "y": 863,
+      "y": 563,
       "width": 9,
       "height": 9,
       "score": 1.0,
@@ -15656,13 +15662,13 @@
           "room": 0.8
         }
       },
-      "source_index": 30
+      "source_index": 27
     },
     {
       "label": "bullet",
       "shape": "dot",
       "x": 90,
-      "y": 925,
+      "y": 863,
       "width": 9,
       "height": 9,
       "score": 1.0,
@@ -15698,7 +15704,7 @@
       "label": "bullet",
       "shape": "dot",
       "x": 90,
-      "y": 1088,
+      "y": 925,
       "width": 9,
       "height": 9,
       "score": 1.0,
@@ -15734,7 +15740,7 @@
       "label": "bullet",
       "shape": "dot",
       "x": 90,
-      "y": 1150,
+      "y": 1088,
       "width": 9,
       "height": 9,
       "score": 1.0,
@@ -15765,6 +15771,42 @@
         }
       },
       "source_index": 33
+    },
+    {
+      "label": "bullet",
+      "shape": "dot",
+      "x": 90,
+      "y": 1150,
+      "width": 9,
+      "height": 9,
+      "score": 1.0,
+      "evidence": {
+        "source": "ocr.bullet_marks",
+        "method": "isolated_component_left_of_word",
+        "params": {
+          "xheight": 0.55,
+          "text_height": 25.0,
+          "reach": 4.0,
+          "min_contrast": 45,
+          "mark": [
+            0.2,
+            1.6
+          ],
+          "aspect": 2.5,
+          "dash_long": [
+            0.35,
+            2.5
+          ],
+          "dash_thick": 0.25,
+          "band": [
+            0.25,
+            0.9
+          ],
+          "gap": 0.2,
+          "room": 0.8
+        }
+      },
+      "source_index": 34
     }
   ]
 }

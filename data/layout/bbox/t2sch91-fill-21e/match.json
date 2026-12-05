@@ -2,17 +2,17 @@
  "counts": {
   "controls": 96,
   "buttons": 3,
-  "matched": 82,
-  "unmatched": 11,
-  "matched_kind_agrees": 82,
-  "records": 125,
-  "records_with_no_control": 43,
+  "matched": 92,
+  "unmatched": 1,
+  "matched_kind_agrees": 92,
+  "records": 110,
+  "records_with_no_control": 18,
   "records_by_confidence": {
-   "sure": 110,
+   "sure": 95,
    "likely": 2,
    "review": 13
   },
-  "sure_records_with_a_control": 82
+  "sure_records_with_a_control": 92
  },
  "controls": [
   {
@@ -775,9 +775,11 @@
     1920.8,
     2658.3
    ],
-   "match": "unmatched",
-   "nearest_record": "p1-46",
-   "iou": 0.45
+   "match": "matched",
+   "record": "p1-46",
+   "iou": 0.872,
+   "confidence": "sure",
+   "kind_agrees": true
   },
   {
    "control_index": 43,
@@ -791,9 +793,11 @@
     2420.8,
     2658.3
    ],
-   "match": "unmatched",
-   "nearest_record": "p1-49",
-   "iou": 0.242
+   "match": "matched",
+   "record": "p1-47",
+   "iou": 0.872,
+   "confidence": "sure",
+   "kind_agrees": true
   },
   {
    "control_index": 44,
@@ -808,7 +812,7 @@
     2708.3
    ],
    "match": "matched",
-   "record": "p1-51",
+   "record": "p1-48",
    "iou": 0.828,
    "confidence": "sure",
    "kind_agrees": true
@@ -825,9 +829,11 @@
     1920.8,
     2708.3
    ],
-   "match": "unmatched",
-   "nearest_record": "p1-52",
-   "iou": 0.242
+   "match": "matched",
+   "record": "p1-49",
+   "iou": 0.872,
+   "confidence": "sure",
+   "kind_agrees": true
   },
   {
    "control_index": 46,
@@ -841,9 +847,11 @@
     2420.8,
     2708.3
    ],
-   "match": "unmatched",
-   "nearest_record": "p1-54",
-   "iou": 0.45
+   "match": "matched",
+   "record": "p1-50",
+   "iou": 0.872,
+   "confidence": "sure",
+   "kind_agrees": true
   },
   {
    "control_index": 47,
@@ -858,7 +866,7 @@
     2758.3
    ],
    "match": "matched",
-   "record": "p1-57",
+   "record": "p1-51",
    "iou": 0.828,
    "confidence": "sure",
    "kind_agrees": true
@@ -875,9 +883,11 @@
     1920.8,
     2758.3
    ],
-   "match": "unmatched",
-   "nearest_record": "p1-58",
-   "iou": 0.242
+   "match": "matched",
+   "record": "p1-52",
+   "iou": 0.872,
+   "confidence": "sure",
+   "kind_agrees": true
   },
   {
    "control_index": 49,
@@ -891,9 +901,11 @@
     2420.8,
     2758.3
    ],
-   "match": "unmatched",
-   "nearest_record": "p1-60",
-   "iou": 0.242
+   "match": "matched",
+   "record": "p1-53",
+   "iou": 0.872,
+   "confidence": "sure",
+   "kind_agrees": true
   },
   {
    "control_index": 50,
@@ -908,7 +920,7 @@
     2808.3
    ],
    "match": "matched",
-   "record": "p1-62",
+   "record": "p1-54",
    "iou": 0.828,
    "confidence": "sure",
    "kind_agrees": true
@@ -925,9 +937,11 @@
     1920.8,
     2808.3
    ],
-   "match": "unmatched",
-   "nearest_record": "p1-63",
-   "iou": 0.45
+   "match": "matched",
+   "record": "p1-55",
+   "iou": 0.872,
+   "confidence": "sure",
+   "kind_agrees": true
   },
   {
    "control_index": 52,
@@ -941,9 +955,11 @@
     2420.8,
     2808.3
    ],
-   "match": "unmatched",
-   "nearest_record": "p1-66",
-   "iou": 0.242
+   "match": "matched",
+   "record": "p1-56",
+   "iou": 0.872,
+   "confidence": "sure",
+   "kind_agrees": true
   },
   {
    "control_index": 53,
@@ -958,7 +974,7 @@
     2858.3
    ],
    "match": "matched",
-   "record": "p1-68",
+   "record": "p1-57",
    "iou": 0.828,
    "confidence": "sure",
    "kind_agrees": true
@@ -975,9 +991,11 @@
     1920.8,
     2858.3
    ],
-   "match": "unmatched",
-   "nearest_record": "p1-69",
-   "iou": 0.45
+   "match": "matched",
+   "record": "p1-58",
+   "iou": 0.872,
+   "confidence": "sure",
+   "kind_agrees": true
   },
   {
    "control_index": 55,
@@ -991,9 +1009,11 @@
     2420.8,
     2858.3
    ],
-   "match": "unmatched",
-   "nearest_record": "p1-72",
-   "iou": 0.45
+   "match": "matched",
+   "record": "p1-59",
+   "iou": 0.872,
+   "confidence": "sure",
+   "kind_agrees": true
   },
   {
    "control_index": 56,
@@ -1799,307 +1819,7 @@
    "confidence": "sure"
   },
   {
-   "record": "p1-46",
-   "page": 1,
-   "box": [
-    1425.0,
-    2612.5,
-    1675.0,
-    2662.5
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p1-47",
-   "page": 1,
-   "box": [
-    1675.0,
-    2612.5,
-    1800.0,
-    2662.5
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p1-48",
-   "page": 1,
-   "box": [
-    1800.0,
-    2612.5,
-    1925.0,
-    2662.5
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p1-49",
-   "page": 1,
-   "box": [
-    2175.0,
-    2612.5,
-    2300.0,
-    2662.5
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p1-50",
-   "page": 1,
-   "box": [
-    2300.0,
-    2612.5,
-    2425.0,
-    2662.5
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p1-52",
-   "page": 1,
-   "box": [
-    1675.0,
-    2662.5,
-    1800.0,
-    2712.5
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p1-53",
-   "page": 1,
-   "box": [
-    1800.0,
-    2662.5,
-    1925.0,
-    2712.5
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p1-54",
-   "page": 1,
-   "box": [
-    1925.0,
-    2662.5,
-    2175.0,
-    2712.5
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p1-55",
-   "page": 1,
-   "box": [
-    2175.0,
-    2662.5,
-    2300.0,
-    2712.5
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p1-56",
-   "page": 1,
-   "box": [
-    2300.0,
-    2662.5,
-    2425.0,
-    2712.5
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p1-58",
-   "page": 1,
-   "box": [
-    1675.0,
-    2712.5,
-    1800.0,
-    2762.5
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p1-59",
-   "page": 1,
-   "box": [
-    1800.0,
-    2712.5,
-    1925.0,
-    2762.5
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
    "record": "p1-60",
-   "page": 1,
-   "box": [
-    2175.0,
-    2712.5,
-    2300.0,
-    2762.5
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p1-61",
-   "page": 1,
-   "box": [
-    2300.0,
-    2712.5,
-    2425.0,
-    2762.5
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p1-63",
-   "page": 1,
-   "box": [
-    1425.0,
-    2762.5,
-    1675.0,
-    2812.5
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p1-64",
-   "page": 1,
-   "box": [
-    1675.0,
-    2762.5,
-    1800.0,
-    2812.5
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p1-65",
-   "page": 1,
-   "box": [
-    1800.0,
-    2762.5,
-    1925.0,
-    2812.5
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p1-66",
-   "page": 1,
-   "box": [
-    2175.0,
-    2762.5,
-    2300.0,
-    2812.5
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p1-67",
-   "page": 1,
-   "box": [
-    2300.0,
-    2762.5,
-    2425.0,
-    2812.5
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p1-69",
-   "page": 1,
-   "box": [
-    1425.0,
-    2812.5,
-    1675.0,
-    2862.5
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p1-70",
-   "page": 1,
-   "box": [
-    1675.0,
-    2812.5,
-    1800.0,
-    2862.5
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p1-71",
-   "page": 1,
-   "box": [
-    1800.0,
-    2812.5,
-    1925.0,
-    2862.5
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p1-72",
-   "page": 1,
-   "box": [
-    1925.0,
-    2812.5,
-    2175.0,
-    2862.5
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p1-73",
-   "page": 1,
-   "box": [
-    2175.0,
-    2812.5,
-    2300.0,
-    2862.5
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p1-74",
-   "page": 1,
-   "box": [
-    2300.0,
-    2812.5,
-    2425.0,
-    2862.5
-   ],
-   "kind": "text",
-   "confidence": "sure"
-  },
-  {
-   "record": "p1-75",
    "page": 1,
    "box": [
     99,

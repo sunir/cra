@@ -1151,10 +1151,10 @@
    "id": "p1-46",
    "page": 1,
    "box": [
-    1425.0,
-    2612.5,
-    1675.0,
-    2662.5
+    1425,
+    2614,
+    1925,
+    2661
    ],
    "kind": "text",
    "label": "",
@@ -1162,7 +1162,15 @@
    "line_number_from": "column header",
    "letter": null,
    "decimal_divider": null,
-   "comb": [],
+   "comb": [
+    1487.5,
+    1550.0,
+    1612.5,
+    1675.0,
+    1737.5,
+    1800.0,
+    1862.5
+   ],
    "confidence": "sure",
    "section": "Part 1 Carrying treaty-protected business in Canada on -",
    "table": {
@@ -1177,62 +1185,10 @@
    "id": "p1-47",
    "page": 1,
    "box": [
-    1675.0,
-    2612.5,
-    1800.0,
-    2662.5
-   ],
-   "kind": "text",
-   "label": "",
-   "line_number": "158",
-   "line_number_from": "column header",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": "Part 1 Carrying treaty-protected business in Canada on -",
-   "table": {
-    "row": 1,
-    "column": 2,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-48",
-   "page": 1,
-   "box": [
-    1800.0,
-    2612.5,
-    1925.0,
-    2662.5
-   ],
-   "kind": "text",
-   "label": "",
-   "line_number": "158",
-   "line_number_from": "list heading",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": "Part 1 Carrying treaty-protected business in Canada on -",
-   "table": {
-    "row": 1,
-    "column": 3,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-49",
-   "page": 1,
-   "box": [
-    2175.0,
-    2612.5,
-    2300.0,
-    2662.5
+    1925,
+    2614,
+    2425,
+    2661
    ],
    "kind": "text",
    "label": "- -",
@@ -1240,7 +1196,15 @@
    "line_number_from": "column header",
    "letter": null,
    "decimal_divider": null,
-   "comb": [],
+   "comb": [
+    1987.5,
+    2050.0,
+    2112.5,
+    2175.0,
+    2237.5,
+    2300.0,
+    2362.5
+   ],
    "confidence": "sure",
    "section": "Part 1 Carrying treaty-protected business in Canada on -",
    "table": {
@@ -1252,33 +1216,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-50",
-   "page": 1,
-   "box": [
-    2300.0,
-    2612.5,
-    2425.0,
-    2662.5
-   ],
-   "kind": "text",
-   "label": "- -",
-   "line_number": "159",
-   "line_number_from": "list heading",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": "Part 1 Carrying treaty-protected business in Canada on -",
-   "table": {
-    "row": 1,
-    "column": 6,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-51",
+   "id": "p1-48",
    "page": 1,
    "box": [
     125.0,
@@ -1297,6 +1235,100 @@
    "section": "Part 1 Carrying treaty-protected business in Canada on -",
    "table": {
     "row": 2,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Corporation's name 155"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-49",
+   "page": 1,
+   "box": [
+    1425,
+    2664,
+    1925,
+    2711
+   ],
+   "kind": "text",
+   "label": "-",
+   "line_number": "158",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [
+    1487.5,
+    1550.0,
+    1612.5,
+    1675.0,
+    1737.5,
+    1800.0,
+    1862.5
+   ],
+   "confidence": "sure",
+   "section": "Part 1 Carrying treaty-protected business in Canada on -",
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-50",
+   "page": 1,
+   "box": [
+    1925,
+    2664,
+    2425,
+    2711
+   ],
+   "kind": "text",
+   "label": "-",
+   "line_number": "159",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [
+    1987.5,
+    2050.0,
+    2112.5,
+    2175.0,
+    2237.5,
+    2300.0,
+    2362.5
+   ],
+   "confidence": "sure",
+   "section": "Part 1 Carrying treaty-protected business in Canada on -",
+   "table": {
+    "row": 2,
+    "column": 4,
+    "row_label": null,
+    "column_header": "Contract/project completed (yyyy/mm/dd) 159"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-51",
+   "page": 1,
+   "box": [
+    125.0,
+    2712.5,
+    1425.0,
+    2762.5
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": "155",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 1 Carrying treaty-protected business in Canada on -",
+   "table": {
+    "row": 3,
     "column": 0,
     "row_label": null,
     "column_header": "Corporation's name 155"
@@ -1307,22 +1339,30 @@
    "id": "p1-52",
    "page": 1,
    "box": [
-    1675.0,
-    2662.5,
-    1800.0,
-    2712.5
+    1425,
+    2714,
+    1925,
+    2761
    ],
    "kind": "text",
-   "label": "-",
+   "label": "- -",
    "line_number": "158",
    "line_number_from": "column header",
    "letter": null,
    "decimal_divider": null,
-   "comb": [],
+   "comb": [
+    1487.5,
+    1550.0,
+    1612.5,
+    1675.0,
+    1737.5,
+    1800.0,
+    1862.5
+   ],
    "confidence": "sure",
    "section": "Part 1 Carrying treaty-protected business in Canada on -",
    "table": {
-    "row": 2,
+    "row": 3,
     "column": 2,
     "row_label": null,
     "column_header": null
@@ -1333,23 +1373,31 @@
    "id": "p1-53",
    "page": 1,
    "box": [
-    1800.0,
-    2662.5,
-    1925.0,
-    2712.5
+    1925,
+    2714,
+    2425,
+    2761
    ],
    "kind": "text",
-   "label": "-",
-   "line_number": "158",
-   "line_number_from": "list heading",
+   "label": "- - - - -",
+   "line_number": "159",
+   "line_number_from": "column header",
    "letter": null,
    "decimal_divider": null,
-   "comb": [],
+   "comb": [
+    1987.5,
+    2050.0,
+    2112.5,
+    2175.0,
+    2237.5,
+    2300.0,
+    2362.5
+   ],
    "confidence": "sure",
    "section": "Part 1 Carrying treaty-protected business in Canada on -",
    "table": {
-    "row": 2,
-    "column": 3,
+    "row": 3,
+    "column": 5,
     "row_label": null,
     "column_header": null
    },
@@ -1359,14 +1407,14 @@
    "id": "p1-54",
    "page": 1,
    "box": [
-    1925.0,
-    2662.5,
-    2175.0,
-    2712.5
+    125.0,
+    2762.5,
+    1425.0,
+    2812.5
    ],
    "kind": "text",
-   "label": "-",
-   "line_number": "159",
+   "label": "",
+   "line_number": "155",
    "line_number_from": "column header",
    "letter": null,
    "decimal_divider": null,
@@ -1374,10 +1422,10 @@
    "confidence": "sure",
    "section": "Part 1 Carrying treaty-protected business in Canada on -",
    "table": {
-    "row": 2,
-    "column": 4,
+    "row": 4,
+    "column": 0,
     "row_label": null,
-    "column_header": "Contract/project completed (yyyy/mm/dd) 159"
+    "column_header": "Corporation's name 155"
    },
    "tick_label": null
   },
@@ -1385,25 +1433,33 @@
    "id": "p1-55",
    "page": 1,
    "box": [
-    2175.0,
-    2662.5,
-    2300.0,
-    2712.5
+    1425,
+    2764,
+    1925,
+    2811
    ],
    "kind": "text",
-   "label": "-",
-   "line_number": "159",
+   "label": "",
+   "line_number": "158",
    "line_number_from": "column header",
    "letter": null,
    "decimal_divider": null,
-   "comb": [],
+   "comb": [
+    1487.5,
+    1550.0,
+    1612.5,
+    1675.0,
+    1737.5,
+    1800.0,
+    1862.5
+   ],
    "confidence": "sure",
    "section": "Part 1 Carrying treaty-protected business in Canada on -",
    "table": {
-    "row": 2,
-    "column": 5,
+    "row": 4,
+    "column": 1,
     "row_label": null,
-    "column_header": null
+    "column_header": "Contract/project started (yyyy/mm/dd) 158"
    },
    "tick_label": null
   },
@@ -1411,23 +1467,31 @@
    "id": "p1-56",
    "page": 1,
    "box": [
-    2300.0,
-    2662.5,
-    2425.0,
-    2712.5
+    1925,
+    2764,
+    2425,
+    2811
    ],
    "kind": "text",
-   "label": "-",
+   "label": "- -",
    "line_number": "159",
-   "line_number_from": "list heading",
+   "line_number_from": "column header",
    "letter": null,
    "decimal_divider": null,
-   "comb": [],
+   "comb": [
+    1987.5,
+    2050.0,
+    2112.5,
+    2175.0,
+    2237.5,
+    2300.0,
+    2362.5
+   ],
    "confidence": "sure",
    "section": "Part 1 Carrying treaty-protected business in Canada on -",
    "table": {
-    "row": 2,
-    "column": 6,
+    "row": 4,
+    "column": 5,
     "row_label": null,
     "column_header": null
    },
@@ -1438,9 +1502,9 @@
    "page": 1,
    "box": [
     125.0,
-    2712.5,
+    2812.5,
     1425.0,
-    2762.5
+    2862.5
    ],
    "kind": "text",
    "label": "",
@@ -1452,7 +1516,7 @@
    "confidence": "sure",
    "section": "Part 1 Carrying treaty-protected business in Canada on -",
    "table": {
-    "row": 3,
+    "row": 5,
     "column": 0,
     "row_label": null,
     "column_header": "Corporation's name 155"
@@ -1463,25 +1527,33 @@
    "id": "p1-58",
    "page": 1,
    "box": [
-    1675.0,
-    2712.5,
-    1800.0,
-    2762.5
+    1425,
+    2814,
+    1925,
+    2861
    ],
    "kind": "text",
-   "label": "- -",
+   "label": "",
    "line_number": "158",
    "line_number_from": "column header",
    "letter": null,
    "decimal_divider": null,
-   "comb": [],
+   "comb": [
+    1487.5,
+    1550.0,
+    1612.5,
+    1675.0,
+    1737.5,
+    1800.0,
+    1862.5
+   ],
    "confidence": "sure",
    "section": "Part 1 Carrying treaty-protected business in Canada on -",
    "table": {
-    "row": 3,
-    "column": 2,
+    "row": 5,
+    "column": 1,
     "row_label": null,
-    "column_header": null
+    "column_header": "Contract/project started (yyyy/mm/dd) 158"
    },
    "tick_label": null
   },
@@ -1489,356 +1561,26 @@
    "id": "p1-59",
    "page": 1,
    "box": [
-    1800.0,
-    2712.5,
-    1925.0,
-    2762.5
+    1925,
+    2814,
+    2425,
+    2861
    ],
    "kind": "text",
-   "label": "- -",
-   "line_number": "158",
-   "line_number_from": "list heading",
+   "label": "",
+   "line_number": "159",
+   "line_number_from": "column header",
    "letter": null,
    "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": "Part 1 Carrying treaty-protected business in Canada on -",
-   "table": {
-    "row": 3,
-    "column": 3,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-60",
-   "page": 1,
-   "box": [
+   "comb": [
+    1987.5,
+    2050.0,
+    2112.5,
     2175.0,
-    2712.5,
+    2237.5,
     2300.0,
-    2762.5
+    2362.5
    ],
-   "kind": "text",
-   "label": "- - - - -",
-   "line_number": "159",
-   "line_number_from": "column header",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": "Part 1 Carrying treaty-protected business in Canada on -",
-   "table": {
-    "row": 3,
-    "column": 5,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-61",
-   "page": 1,
-   "box": [
-    2300.0,
-    2712.5,
-    2425.0,
-    2762.5
-   ],
-   "kind": "text",
-   "label": "- - - - -",
-   "line_number": "159",
-   "line_number_from": "list heading",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": "Part 1 Carrying treaty-protected business in Canada on -",
-   "table": {
-    "row": 3,
-    "column": 6,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-62",
-   "page": 1,
-   "box": [
-    125.0,
-    2762.5,
-    1425.0,
-    2812.5
-   ],
-   "kind": "text",
-   "label": "",
-   "line_number": "155",
-   "line_number_from": "column header",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": "Part 1 Carrying treaty-protected business in Canada on -",
-   "table": {
-    "row": 4,
-    "column": 0,
-    "row_label": null,
-    "column_header": "Corporation's name 155"
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-63",
-   "page": 1,
-   "box": [
-    1425.0,
-    2762.5,
-    1675.0,
-    2812.5
-   ],
-   "kind": "text",
-   "label": "",
-   "line_number": "158",
-   "line_number_from": "column header",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": "Part 1 Carrying treaty-protected business in Canada on -",
-   "table": {
-    "row": 4,
-    "column": 1,
-    "row_label": null,
-    "column_header": "Contract/project started (yyyy/mm/dd) 158"
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-64",
-   "page": 1,
-   "box": [
-    1675.0,
-    2762.5,
-    1800.0,
-    2812.5
-   ],
-   "kind": "text",
-   "label": "",
-   "line_number": "158",
-   "line_number_from": "column header",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": "Part 1 Carrying treaty-protected business in Canada on -",
-   "table": {
-    "row": 4,
-    "column": 2,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-65",
-   "page": 1,
-   "box": [
-    1800.0,
-    2762.5,
-    1925.0,
-    2812.5
-   ],
-   "kind": "text",
-   "label": "",
-   "line_number": "158",
-   "line_number_from": "list heading",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": "Part 1 Carrying treaty-protected business in Canada on -",
-   "table": {
-    "row": 4,
-    "column": 3,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-66",
-   "page": 1,
-   "box": [
-    2175.0,
-    2762.5,
-    2300.0,
-    2812.5
-   ],
-   "kind": "text",
-   "label": "- -",
-   "line_number": "159",
-   "line_number_from": "column header",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": "Part 1 Carrying treaty-protected business in Canada on -",
-   "table": {
-    "row": 4,
-    "column": 5,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-67",
-   "page": 1,
-   "box": [
-    2300.0,
-    2762.5,
-    2425.0,
-    2812.5
-   ],
-   "kind": "text",
-   "label": "- -",
-   "line_number": "159",
-   "line_number_from": "list heading",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": "Part 1 Carrying treaty-protected business in Canada on -",
-   "table": {
-    "row": 4,
-    "column": 6,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-68",
-   "page": 1,
-   "box": [
-    125.0,
-    2812.5,
-    1425.0,
-    2862.5
-   ],
-   "kind": "text",
-   "label": "",
-   "line_number": "155",
-   "line_number_from": "column header",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": "Part 1 Carrying treaty-protected business in Canada on -",
-   "table": {
-    "row": 5,
-    "column": 0,
-    "row_label": null,
-    "column_header": "Corporation's name 155"
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-69",
-   "page": 1,
-   "box": [
-    1425.0,
-    2812.5,
-    1675.0,
-    2862.5
-   ],
-   "kind": "text",
-   "label": "",
-   "line_number": "158",
-   "line_number_from": "column header",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": "Part 1 Carrying treaty-protected business in Canada on -",
-   "table": {
-    "row": 5,
-    "column": 1,
-    "row_label": null,
-    "column_header": "Contract/project started (yyyy/mm/dd) 158"
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-70",
-   "page": 1,
-   "box": [
-    1675.0,
-    2812.5,
-    1800.0,
-    2862.5
-   ],
-   "kind": "text",
-   "label": "",
-   "line_number": "158",
-   "line_number_from": "column header",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": "Part 1 Carrying treaty-protected business in Canada on -",
-   "table": {
-    "row": 5,
-    "column": 2,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-71",
-   "page": 1,
-   "box": [
-    1800.0,
-    2812.5,
-    1925.0,
-    2862.5
-   ],
-   "kind": "text",
-   "label": "",
-   "line_number": "158",
-   "line_number_from": "list heading",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": "Part 1 Carrying treaty-protected business in Canada on -",
-   "table": {
-    "row": 5,
-    "column": 3,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-72",
-   "page": 1,
-   "box": [
-    1925.0,
-    2812.5,
-    2175.0,
-    2862.5
-   ],
-   "kind": "text",
-   "label": "",
-   "line_number": "159",
-   "line_number_from": "column header",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
    "confidence": "sure",
    "section": "Part 1 Carrying treaty-protected business in Canada on -",
    "table": {
@@ -1850,59 +1592,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-73",
-   "page": 1,
-   "box": [
-    2175.0,
-    2812.5,
-    2300.0,
-    2862.5
-   ],
-   "kind": "text",
-   "label": "",
-   "line_number": "159",
-   "line_number_from": "column header",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": "Part 1 Carrying treaty-protected business in Canada on -",
-   "table": {
-    "row": 5,
-    "column": 5,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-74",
-   "page": 1,
-   "box": [
-    2300.0,
-    2812.5,
-    2425.0,
-    2862.5
-   ],
-   "kind": "text",
-   "label": "",
-   "line_number": "159",
-   "line_number_from": "list heading",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": "Part 1 Carrying treaty-protected business in Canada on -",
-   "table": {
-    "row": 5,
-    "column": 6,
-    "row_label": null,
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-75",
+   "id": "p1-60",
    "page": 1,
    "box": [
     99,

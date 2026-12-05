@@ -18854,38 +18854,44 @@
       "source_index": 236
     },
     {
-      "label": "bullet",
-      "shape": "dot",
-      "x": 89,
-      "y": 475,
-      "width": 9,
-      "height": 9,
+      "label": "comb",
+      "x": 2075,
+      "y": 386,
+      "width": 400,
+      "height": 50,
       "score": 1.0,
       "evidence": {
-        "source": "ocr.bullet_marks",
-        "method": "isolated_component_left_of_word",
+        "source": "ocr.seams",
+        "method": "comb_ticks",
         "params": {
-          "xheight": 0.55,
-          "text_height": 25.0,
-          "reach": 4.0,
-          "min_contrast": 45,
-          "mark": [
-            0.2,
-            1.6
-          ],
-          "aspect": 2.5,
-          "dash_long": [
-            0.35,
-            2.5
-          ],
-          "dash_thick": 0.25,
-          "band": [
-            0.25,
-            0.9
-          ],
-          "gap": 0.2,
-          "room": 0.8
+          "MARK_MIN_H": 10,
+          "MARK_MAX_W": 8,
+          "MARK_CAP": 100,
+          "TICK_MAX_H": 36,
+          "PITCH_MIN": 30,
+          "PITCH_MAX": 100,
+          "PITCH_TOL": 0.25,
+          "RUN_TICKS": 2,
+          "RUN_DIVIDERS": 4,
+          "WALL_RUN": 0.8,
+          "CEIL_SLACK": 4,
+          "MAX_CHARS": 10
         }
+      },
+      "comb": {
+        "characters": 8,
+        "pitch": 50.0,
+        "dividers": [
+          2275.0,
+          2375.0
+        ],
+        "ticks": [
+          2125.0,
+          2175.0,
+          2225.0,
+          2325.0,
+          2425.0
+        ]
       },
       "source_index": 237
     },
@@ -18893,7 +18899,7 @@
       "label": "bullet",
       "shape": "dot",
       "x": 89,
-      "y": 525,
+      "y": 475,
       "width": 9,
       "height": 9,
       "score": 1.0,
@@ -18929,7 +18935,7 @@
       "label": "bullet",
       "shape": "dot",
       "x": 89,
-      "y": 575,
+      "y": 525,
       "width": 9,
       "height": 9,
       "score": 1.0,
@@ -18960,6 +18966,42 @@
         }
       },
       "source_index": 239
+    },
+    {
+      "label": "bullet",
+      "shape": "dot",
+      "x": 89,
+      "y": 575,
+      "width": 9,
+      "height": 9,
+      "score": 1.0,
+      "evidence": {
+        "source": "ocr.bullet_marks",
+        "method": "isolated_component_left_of_word",
+        "params": {
+          "xheight": 0.55,
+          "text_height": 25.0,
+          "reach": 4.0,
+          "min_contrast": 45,
+          "mark": [
+            0.2,
+            1.6
+          ],
+          "aspect": 2.5,
+          "dash_long": [
+            0.35,
+            2.5
+          ],
+          "dash_thick": 0.25,
+          "band": [
+            0.25,
+            0.9
+          ],
+          "gap": 0.2,
+          "room": 0.8
+        }
+      },
+      "source_index": 240
     }
   ]
 }

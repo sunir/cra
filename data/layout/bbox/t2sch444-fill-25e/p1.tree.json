@@ -2590,7 +2590,7 @@
               "room": 0.8
             }
           },
-          "source_index": 83
+          "source_index": 84
         }
       ]
     },
@@ -3126,7 +3126,7 @@
                   "room": 0.8
                 }
               },
-              "source_index": 84
+              "source_index": 85
             }
           ]
         },
@@ -3431,7 +3431,7 @@
               "room": 0.8
             }
           },
-          "source_index": 85
+          "source_index": 86
         }
       ]
     },
@@ -19667,6 +19667,48 @@
       "source_index": 69
     },
     {
+      "label": "comb",
+      "x": 1975,
+      "y": 386,
+      "width": 500,
+      "height": 50,
+      "score": 1.0,
+      "evidence": {
+        "source": "ocr.seams",
+        "method": "comb_ticks",
+        "params": {
+          "MARK_MIN_H": 10,
+          "MARK_MAX_W": 8,
+          "MARK_CAP": 100,
+          "TICK_MAX_H": 36,
+          "PITCH_MIN": 30,
+          "PITCH_MAX": 100,
+          "PITCH_TOL": 0.25,
+          "RUN_TICKS": 2,
+          "RUN_DIVIDERS": 4,
+          "WALL_RUN": 0.8,
+          "CEIL_SLACK": 4,
+          "MAX_CHARS": 10
+        }
+      },
+      "comb": {
+        "characters": 8,
+        "pitch": 62.5,
+        "dividers": [
+          2225.0,
+          2350.0
+        ],
+        "ticks": [
+          2037.5,
+          2100.0,
+          2162.5,
+          2287.5,
+          2412.5
+        ]
+      },
+      "source_index": 82
+    },
+    {
       "label": "bullet",
       "shape": "dot",
       "x": 83,
@@ -19700,7 +19742,7 @@
           "room": 0.8
         }
       },
-      "source_index": 82
+      "source_index": 83
     },
     {
       "label": "bullet",
@@ -19736,7 +19778,7 @@
           "room": 0.8
         }
       },
-      "source_index": 86
+      "source_index": 87
     },
     {
       "label": "bullet",
@@ -19772,7 +19814,7 @@
           "room": 0.8
         }
       },
-      "source_index": 87
+      "source_index": 88
     },
     {
       "label": "bullet",
@@ -19808,7 +19850,7 @@
           "room": 0.8
         }
       },
-      "source_index": 88
+      "source_index": 89
     },
     {
       "label": "bullet",
@@ -19844,7 +19886,7 @@
           "room": 0.8
         }
       },
-      "source_index": 89
+      "source_index": 90
     },
     {
       "label": "bullet",
@@ -19880,7 +19922,7 @@
           "room": 0.8
         }
       },
-      "source_index": 90
+      "source_index": 91
     }
   ]
 }

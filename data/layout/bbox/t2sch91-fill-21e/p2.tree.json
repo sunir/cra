@@ -2249,6 +2249,50 @@
                               ],
                               "content": [
                                 ""
+                              ],
+                              "frames": [
+                                {
+                                  "label": "comb",
+                                  "x": 1300,
+                                  "y": 724,
+                                  "width": 500,
+                                  "height": 50,
+                                  "score": 1.0,
+                                  "evidence": {
+                                    "source": "ocr.seams",
+                                    "method": "comb_ticks",
+                                    "params": {
+                                      "MARK_MIN_H": 10,
+                                      "MARK_MAX_W": 8,
+                                      "MARK_CAP": 100,
+                                      "TICK_MAX_H": 36,
+                                      "PITCH_MIN": 30,
+                                      "PITCH_MAX": 100,
+                                      "PITCH_TOL": 0.25,
+                                      "RUN_TICKS": 2,
+                                      "RUN_DIVIDERS": 4,
+                                      "WALL_RUN": 0.8,
+                                      "CEIL_SLACK": 4,
+                                      "MAX_CHARS": 10
+                                    }
+                                  },
+                                  "comb": {
+                                    "characters": 8,
+                                    "pitch": 62.5,
+                                    "dividers": [
+                                      1550.0,
+                                      1675.0
+                                    ],
+                                    "ticks": [
+                                      1362.5,
+                                      1425.0,
+                                      1487.5,
+                                      1612.5,
+                                      1737.5
+                                    ]
+                                  },
+                                  "source_index": 41
+                                }
                               ]
                             }
                           ]
@@ -2423,6 +2467,50 @@
                               ],
                               "thickness": 2,
                               "source_index": 60
+                            }
+                          ],
+                          "frames": [
+                            {
+                              "label": "comb",
+                              "x": 1925,
+                              "y": 724,
+                              "width": 500,
+                              "height": 50,
+                              "score": 1.0,
+                              "evidence": {
+                                "source": "ocr.seams",
+                                "method": "comb_ticks",
+                                "params": {
+                                  "MARK_MIN_H": 10,
+                                  "MARK_MAX_W": 8,
+                                  "MARK_CAP": 100,
+                                  "TICK_MAX_H": 36,
+                                  "PITCH_MIN": 30,
+                                  "PITCH_MAX": 100,
+                                  "PITCH_TOL": 0.25,
+                                  "RUN_TICKS": 2,
+                                  "RUN_DIVIDERS": 4,
+                                  "WALL_RUN": 0.8,
+                                  "CEIL_SLACK": 4,
+                                  "MAX_CHARS": 10
+                                }
+                              },
+                              "comb": {
+                                "characters": 8,
+                                "pitch": 62.5,
+                                "dividers": [
+                                  2175.0,
+                                  2300.0
+                                ],
+                                "ticks": [
+                                  1987.5,
+                                  2050.0,
+                                  2112.5,
+                                  2237.5,
+                                  2362.5
+                                ]
+                              },
+                              "source_index": 42
                             }
                           ]
                         }
@@ -5014,6 +5102,50 @@
                               ],
                               "content": [
                                 ""
+                              ],
+                              "frames": [
+                                {
+                                  "label": "comb",
+                                  "x": 1312,
+                                  "y": 1536,
+                                  "width": 500,
+                                  "height": 50,
+                                  "score": 1.0,
+                                  "evidence": {
+                                    "source": "ocr.seams",
+                                    "method": "comb_ticks",
+                                    "params": {
+                                      "MARK_MIN_H": 10,
+                                      "MARK_MAX_W": 8,
+                                      "MARK_CAP": 100,
+                                      "TICK_MAX_H": 36,
+                                      "PITCH_MIN": 30,
+                                      "PITCH_MAX": 100,
+                                      "PITCH_TOL": 0.25,
+                                      "RUN_TICKS": 2,
+                                      "RUN_DIVIDERS": 4,
+                                      "WALL_RUN": 0.8,
+                                      "CEIL_SLACK": 4,
+                                      "MAX_CHARS": 10
+                                    }
+                                  },
+                                  "comb": {
+                                    "characters": 8,
+                                    "pitch": 62.5,
+                                    "dividers": [
+                                      1562.5,
+                                      1687.5
+                                    ],
+                                    "ticks": [
+                                      1375.0,
+                                      1437.5,
+                                      1500.0,
+                                      1625.0,
+                                      1750.0
+                                    ]
+                                  },
+                                  "source_index": 43
+                                }
                               ]
                             }
                           ]
@@ -5188,6 +5320,50 @@
                               ],
                               "thickness": 2,
                               "source_index": 61
+                            }
+                          ],
+                          "frames": [
+                            {
+                              "label": "comb",
+                              "x": 1925,
+                              "y": 1536,
+                              "width": 500,
+                              "height": 50,
+                              "score": 1.0,
+                              "evidence": {
+                                "source": "ocr.seams",
+                                "method": "comb_ticks",
+                                "params": {
+                                  "MARK_MIN_H": 10,
+                                  "MARK_MAX_W": 8,
+                                  "MARK_CAP": 100,
+                                  "TICK_MAX_H": 36,
+                                  "PITCH_MIN": 30,
+                                  "PITCH_MAX": 100,
+                                  "PITCH_TOL": 0.25,
+                                  "RUN_TICKS": 2,
+                                  "RUN_DIVIDERS": 4,
+                                  "WALL_RUN": 0.8,
+                                  "CEIL_SLACK": 4,
+                                  "MAX_CHARS": 10
+                                }
+                              },
+                              "comb": {
+                                "characters": 8,
+                                "pitch": 62.5,
+                                "dividers": [
+                                  2175.0,
+                                  2300.0
+                                ],
+                                "ticks": [
+                                  1987.5,
+                                  2050.0,
+                                  2112.5,
+                                  2237.5,
+                                  2362.5
+                                ]
+                              },
+                              "source_index": 44
                             }
                           ]
                         }

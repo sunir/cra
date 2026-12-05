@@ -15452,6 +15452,46 @@
                     "inside_median": 255
                   },
                   "source_index": 45
+                },
+                {
+                  "label": "comb",
+                  "x": 1962,
+                  "y": 1982,
+                  "width": 363,
+                  "height": 48,
+                  "score": 0.816,
+                  "evidence": {
+                    "source": "ocr.seams",
+                    "method": "comb_ticks",
+                    "params": {
+                      "MARK_MIN_H": 10,
+                      "MARK_MAX_W": 8,
+                      "MARK_CAP": 100,
+                      "TICK_MAX_H": 36,
+                      "PITCH_MIN": 30,
+                      "PITCH_MAX": 100,
+                      "PITCH_TOL": 0.25,
+                      "RUN_TICKS": 2,
+                      "RUN_DIVIDERS": 4,
+                      "WALL_RUN": 0.8,
+                      "CEIL_SLACK": 4,
+                      "MAX_CHARS": 10
+                    }
+                  },
+                  "comb": {
+                    "characters": 6,
+                    "pitch": 62.5,
+                    "dividers": [
+                      2024.0
+                    ],
+                    "ticks": [
+                      2075.0,
+                      2137.5,
+                      2200.0,
+                      2262.5
+                    ]
+                  },
+                  "source_index": 80
                 }
               ]
             },
@@ -19901,6 +19941,50 @@
               "thickness": 2,
               "source_index": 152
             }
+          ],
+          "frames": [
+            {
+              "label": "comb",
+              "x": 2112,
+              "y": 3090,
+              "width": 300,
+              "height": 45,
+              "score": 1.0,
+              "evidence": {
+                "source": "ocr.seams",
+                "method": "comb_ticks",
+                "params": {
+                  "MARK_MIN_H": 10,
+                  "MARK_MAX_W": 8,
+                  "MARK_CAP": 100,
+                  "TICK_MAX_H": 36,
+                  "PITCH_MIN": 30,
+                  "PITCH_MAX": 100,
+                  "PITCH_TOL": 0.25,
+                  "RUN_TICKS": 2,
+                  "RUN_DIVIDERS": 4,
+                  "WALL_RUN": 0.8,
+                  "CEIL_SLACK": 4,
+                  "MAX_CHARS": 10
+                }
+              },
+              "comb": {
+                "characters": 8,
+                "pitch": 37.5,
+                "dividers": [
+                  2262.5,
+                  2337.5
+                ],
+                "ticks": [
+                  2150.0,
+                  2187.5,
+                  2225.0,
+                  2300.0,
+                  2375.0
+                ]
+              },
+              "source_index": 81
+            }
           ]
         }
       ],
@@ -21102,7 +21186,7 @@
           "room": 0.8
         }
       },
-      "source_index": 80
+      "source_index": 82
     },
     {
       "label": "bullet",
@@ -21138,7 +21222,7 @@
           "room": 0.8
         }
       },
-      "source_index": 81
+      "source_index": 83
     },
     {
       "label": "bullet",
@@ -21174,7 +21258,7 @@
           "room": 0.8
         }
       },
-      "source_index": 82
+      "source_index": 84
     },
     {
       "label": "bullet",
@@ -21210,7 +21294,7 @@
           "room": 0.8
         }
       },
-      "source_index": 83
+      "source_index": 85
     },
     {
       "label": "bullet",
@@ -21246,7 +21330,7 @@
           "room": 0.8
         }
       },
-      "source_index": 84
+      "source_index": 86
     },
     {
       "label": "bullet",
@@ -21282,7 +21366,7 @@
           "room": 0.8
         }
       },
-      "source_index": 85
+      "source_index": 87
     },
     {
       "label": "bullet",
@@ -21318,7 +21402,7 @@
           "room": 0.8
         }
       },
-      "source_index": 86
+      "source_index": 88
     }
   ]
 }

@@ -68,31 +68,10 @@
    "id": "p1-3",
    "page": 1,
    "box": [
-    1314,
-    840,
-    1502,
-    886
-   ],
-   "kind": "text",
-   "label": "Mailing address (apartment number, street)",
-   "line_number": null,
-   "line_number_from": null,
-   "letter": null,
-   "decimal_divider": 1439,
-   "comb": [],
-   "confidence": "sure",
-   "section": null,
-   "table": null,
-   "tick_label": null
-  },
-  {
-   "id": "p1-4",
-   "page": 1,
-   "box": [
-    1502,
-    840,
-    1878,
-    886
+    1315,
+    841,
+    1876,
+    885
    ],
    "kind": "text",
    "label": "Mailing address (apartment number, street)",
@@ -101,11 +80,14 @@
    "letter": null,
    "decimal_divider": null,
    "comb": [
-    1564,
-    1627,
-    1689,
-    1752,
-    1814
+    1377.0,
+    1439.0,
+    1502.0,
+    1564.0,
+    1627.0,
+    1689.0,
+    1752.0,
+    1814.0
    ],
    "confidence": "sure",
    "section": null,
@@ -113,7 +95,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-5",
+   "id": "p1-4",
    "page": 1,
    "box": [
     1974,
@@ -134,7 +116,7 @@
    "tick_label": "Living common-law"
   },
   {
-   "id": "p1-6",
+   "id": "p1-5",
    "page": 1,
    "box": [
     1974,
@@ -155,7 +137,7 @@
    "tick_label": "Widowed"
   },
   {
-   "id": "p1-7",
+   "id": "p1-6",
    "page": 1,
    "box": [
     124,
@@ -176,13 +158,13 @@
    "tick_label": null
   },
   {
-   "id": "p1-8",
+   "id": "p1-7",
    "page": 1,
    "box": [
-    1390,
-    1043,
-    1784,
-    1097
+    1387,
+    1046,
+    1787,
+    1096
    ],
    "kind": "text",
    "label": "",
@@ -191,9 +173,13 @@
    "letter": null,
    "decimal_divider": null,
    "comb": [
-    1587,
-    1687,
-    1688
+    1437.0,
+    1487.0,
+    1537.0,
+    1587.0,
+    1637.0,
+    1687.0,
+    1737.0
    ],
    "confidence": "likely",
    "section": null,
@@ -201,7 +187,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-9",
+   "id": "p1-8",
    "page": 1,
    "box": [
     1974,
@@ -222,7 +208,7 @@
    "tick_label": "Divorced"
   },
   {
-   "id": "p1-10",
+   "id": "p1-9",
    "page": 1,
    "box": [
     1974,
@@ -243,7 +229,7 @@
    "tick_label": "Separated"
   },
   {
-   "id": "p1-11",
+   "id": "p1-10",
    "page": 1,
    "box": [
     126,
@@ -264,7 +250,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-12",
+   "id": "p1-11",
    "page": 1,
    "box": [
     701,
@@ -285,7 +271,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-13",
+   "id": "p1-12",
    "page": 1,
    "box": [
     1974,
@@ -306,7 +292,7 @@
    "tick_label": "Single"
   },
   {
-   "id": "p1-14",
+   "id": "p1-13",
    "page": 1,
    "box": [
     124,
@@ -327,7 +313,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-15",
+   "id": "p1-14",
    "page": 1,
    "box": [
     701,
@@ -348,7 +334,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-16",
+   "id": "p1-15",
    "page": 1,
    "box": [
     126,
@@ -369,13 +355,13 @@
    "tick_label": null
   },
   {
-   "id": "p1-17",
+   "id": "p1-16",
    "page": 1,
    "box": [
-    976,
-    1190,
-    1274,
-    1237
+    975,
+    1191,
+    1275,
+    1236
    ],
    "kind": "text",
    "label": "",
@@ -384,11 +370,11 @@
    "letter": null,
    "decimal_divider": null,
    "comb": [
-    1025,
-    1075,
-    1125,
-    1175,
-    1225
+    1025.0,
+    1075.0,
+    1125.0,
+    1175.0,
+    1225.0
    ],
    "confidence": "sure",
    "section": null,
@@ -396,13 +382,13 @@
    "tick_label": null
   },
   {
-   "id": "p1-18",
+   "id": "p1-17",
    "page": 1,
    "box": [
-    1388,
-    1362,
-    1784,
-    1412
+    1387,
+    1361,
+    1787,
+    1411
    ],
    "kind": "text",
    "label": "By providing email address, will stop receiving",
@@ -411,9 +397,13 @@
    "letter": null,
    "decimal_divider": null,
    "comb": [
-    1587,
-    1687,
-    1688
+    1437.0,
+    1487.0,
+    1537.0,
+    1587.0,
+    1637.0,
+    1687.0,
+    1737.0
    ],
    "confidence": "likely",
    "section": null,
@@ -426,13 +416,13 @@
    "tick_label": null
   },
   {
-   "id": "p1-19",
+   "id": "p1-18",
    "page": 1,
    "box": [
     2052,
-    1378,
-    2286,
-    1428
+    1377,
+    2289,
+    1427
    ],
    "kind": "text",
    "label": "By providing your email address, you will stop receiving",
@@ -441,7 +431,9 @@
    "letter": null,
    "decimal_divider": null,
    "comb": [
-    2177
+    2114.0,
+    2177.0,
+    2227.0
    ],
    "confidence": "likely",
    "section": null,
@@ -454,7 +446,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-20",
+   "id": "p1-19",
    "page": 1,
    "box": [
     2134,
@@ -480,7 +472,7 @@
    "tick_label": "English"
   },
   {
-   "id": "p1-21",
+   "id": "p1-20",
    "page": 1,
    "box": [
     2134,
@@ -506,13 +498,13 @@
    "tick_label": "Fran\u00e7ais"
   },
   {
-   "id": "p1-22",
+   "id": "p1-21",
    "page": 1,
    "box": [
     2137,
-    1884,
-    2371,
-    1934
+    1883,
+    2374,
+    1933
    ],
    "kind": "text",
    "label": "Your current province or territory of residence if it is different enter your date of entry:",
@@ -521,7 +513,9 @@
    "letter": null,
    "decimal_divider": null,
    "comb": [
-    2262
+    2199.5,
+    2262.0,
+    2312.0
    ],
    "confidence": "likely",
    "section": null,
@@ -534,7 +528,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-23",
+   "id": "p1-22",
    "page": 1,
    "box": [
     125,
@@ -560,7 +554,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-24",
+   "id": "p1-23",
    "page": 1,
    "box": [
     2052,
@@ -586,7 +580,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-25",
+   "id": "p1-24",
    "page": 1,
    "box": [
     125,
@@ -612,13 +606,13 @@
    "tick_label": null
   },
   {
-   "id": "p1-26",
+   "id": "p1-25",
    "page": 1,
    "box": [
     2137,
-    2155,
-    2371,
-    2205
+    2154,
+    2374,
+    2204
    ],
    "kind": "text",
    "label": "you self-employed date of departure:",
@@ -627,7 +621,9 @@
    "letter": null,
    "decimal_divider": null,
    "comb": [
-    2262
+    2199.5,
+    2262.0,
+    2312.0
    ],
    "confidence": "likely",
    "section": null,
@@ -640,7 +636,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-27",
+   "id": "p1-26",
    "page": 1,
    "box": [
     126,
@@ -661,34 +657,13 @@
    "tick_label": null
   },
   {
-   "id": "p1-28",
+   "id": "p1-27",
    "page": 1,
    "box": [
     712,
-    2431,
-    1087,
-    2479
-   ],
-   "kind": "text",
-   "label": "",
-   "line_number": null,
-   "line_number_from": null,
-   "letter": null,
-   "decimal_divider": 1024,
-   "comb": [],
-   "confidence": "sure",
-   "section": null,
-   "table": null,
-   "tick_label": null
-  },
-  {
-   "id": "p1-29",
-   "page": 1,
-   "box": [
-    1087,
-    2431,
+    2432,
     1274,
-    2479
+    2478
    ],
    "kind": "text",
    "label": "",
@@ -697,8 +672,14 @@
    "letter": null,
    "decimal_divider": null,
    "comb": [
-    1150,
-    1212
+    774.5,
+    837.0,
+    899.5,
+    962.0,
+    1024.0,
+    1087.0,
+    1149.5,
+    1212.0
    ],
    "confidence": "sure",
    "section": null,
@@ -706,7 +687,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-30",
+   "id": "p1-28",
    "page": 1,
    "box": [
     2095,
@@ -727,7 +708,7 @@
    "tick_label": "1"
   },
   {
-   "id": "p1-31",
+   "id": "p1-29",
    "page": 1,
    "box": [
     2038.0,
@@ -753,7 +734,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-32",
+   "id": "p1-30",
    "page": 1,
    "box": [
     2038.0,
@@ -779,7 +760,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-33",
+   "id": "p1-31",
    "page": 1,
    "box": [
     2038.0,
@@ -805,7 +786,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-34",
+   "id": "p1-32",
    "page": 1,
    "box": [
     1324,
@@ -826,7 +807,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-35",
+   "id": "p1-33",
    "page": 1,
    "box": [
     1700,
@@ -847,7 +828,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-36",
+   "id": "p1-34",
    "page": 1,
    "box": [
     1850,
@@ -868,7 +849,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-37",
+   "id": "p1-35",
    "page": 1,
    "box": [
     2000,
@@ -889,7 +870,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-38",
+   "id": "p1-36",
    "page": 1,
    "box": [
     2150,
@@ -910,7 +891,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-39",
+   "id": "p1-37",
    "page": 1,
    "box": [
     2300,
@@ -931,7 +912,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-40",
+   "id": "p1-38",
    "page": 1,
    "box": [
     500,
@@ -957,7 +938,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-41",
+   "id": "p1-39",
    "page": 1,
    "box": [
     638,
@@ -983,7 +964,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-42",
+   "id": "p1-40",
    "page": 1,
    "box": [
     775,
@@ -1009,7 +990,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-43",
+   "id": "p1-41",
    "page": 1,
    "box": [
     913,
@@ -1035,7 +1016,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-44",
+   "id": "p1-42",
    "page": 1,
    "box": [
     1200,
@@ -1061,7 +1042,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-45",
+   "id": "p1-43",
    "page": 1,
    "box": [
     1513,
@@ -1087,7 +1068,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-46",
+   "id": "p1-44",
    "page": 1,
    "box": [
     1825,
@@ -1113,7 +1094,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-47",
+   "id": "p1-45",
    "page": 1,
    "box": [
     2138,
@@ -1139,7 +1120,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-48",
+   "id": "p1-46",
    "page": 1,
    "box": [
     365,
@@ -1165,7 +1146,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-49",
+   "id": "p1-47",
    "page": 1,
    "box": [
     500,
@@ -1191,7 +1172,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-50",
+   "id": "p1-48",
    "page": 1,
    "box": [
     638,
@@ -1217,7 +1198,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-51",
+   "id": "p1-49",
    "page": 1,
    "box": [
     775,
@@ -1243,7 +1224,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-52",
+   "id": "p1-50",
    "page": 1,
    "box": [
     913,
@@ -1269,7 +1250,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-53",
+   "id": "p1-51",
    "page": 1,
    "box": [
     1065,
@@ -1295,7 +1276,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-54",
+   "id": "p1-52",
    "page": 1,
    "box": [
     1200,
@@ -1321,7 +1302,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-55",
+   "id": "p1-53",
    "page": 1,
    "box": [
     1513,
@@ -1347,7 +1328,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-56",
+   "id": "p1-54",
    "page": 1,
    "box": [
     1825,
@@ -1373,7 +1354,7 @@
    "tick_label": null
   },
   {
-   "id": "p1-57",
+   "id": "p1-55",
    "page": 1,
    "box": [
     2138,

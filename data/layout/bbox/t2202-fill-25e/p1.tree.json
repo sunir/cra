@@ -3380,6 +3380,45 @@
                           "thickness": 2,
                           "source_index": 162
                         }
+                      ],
+                      "frames": [
+                        {
+                          "label": "comb",
+                          "x": 2275,
+                          "y": 572,
+                          "width": 200,
+                          "height": 50,
+                          "score": 1.0,
+                          "evidence": {
+                            "source": "ocr.seams",
+                            "method": "comb_ticks",
+                            "params": {
+                              "MARK_MIN_H": 10,
+                              "MARK_MAX_W": 8,
+                              "MARK_CAP": 100,
+                              "TICK_MAX_H": 36,
+                              "PITCH_MIN": 30,
+                              "PITCH_MAX": 100,
+                              "PITCH_TOL": 0.25,
+                              "RUN_TICKS": 2,
+                              "RUN_DIVIDERS": 4,
+                              "WALL_RUN": 0.8,
+                              "CEIL_SLACK": 4,
+                              "MAX_CHARS": 10
+                            }
+                          },
+                          "comb": {
+                            "characters": 4,
+                            "pitch": 50.0,
+                            "dividers": [],
+                            "ticks": [
+                              2325.0,
+                              2375.0,
+                              2425.0
+                            ]
+                          },
+                          "source_index": 146
+                        }
                       ]
                     }
                   ],
@@ -16508,6 +16547,50 @@
                       ],
                       "content": [
                         ""
+                      ],
+                      "frames": [
+                        {
+                          "label": "comb",
+                          "x": 1725,
+                          "y": 2159,
+                          "width": 450,
+                          "height": 50,
+                          "score": 1.0,
+                          "evidence": {
+                            "source": "ocr.seams",
+                            "method": "comb_ticks",
+                            "params": {
+                              "MARK_MIN_H": 10,
+                              "MARK_MAX_W": 8,
+                              "MARK_CAP": 100,
+                              "TICK_MAX_H": 36,
+                              "PITCH_MIN": 30,
+                              "PITCH_MAX": 100,
+                              "PITCH_TOL": 0.25,
+                              "RUN_TICKS": 2,
+                              "RUN_DIVIDERS": 4,
+                              "WALL_RUN": 0.8,
+                              "CEIL_SLACK": 4,
+                              "MAX_CHARS": 10
+                            }
+                          },
+                          "comb": {
+                            "characters": 9,
+                            "pitch": 50.0,
+                            "dividers": [],
+                            "ticks": [
+                              1775.0,
+                              1825.0,
+                              1875.0,
+                              1925.0,
+                              1975.0,
+                              2025.0,
+                              2075.0,
+                              2125.0
+                            ]
+                          },
+                          "source_index": 152
+                        }
                       ]
                     }
                   ]
@@ -21138,6 +21221,50 @@
                     }
                   ]
                 }
+              ],
+              "frames": [
+                {
+                  "label": "comb",
+                  "x": 1285,
+                  "y": 2474,
+                  "width": 298,
+                  "height": 48,
+                  "score": 0.973,
+                  "evidence": {
+                    "source": "ocr.seams",
+                    "method": "comb_ticks",
+                    "params": {
+                      "MARK_MIN_H": 10,
+                      "MARK_MAX_W": 8,
+                      "MARK_CAP": 100,
+                      "TICK_MAX_H": 36,
+                      "PITCH_MIN": 30,
+                      "PITCH_MAX": 100,
+                      "PITCH_TOL": 0.25,
+                      "RUN_TICKS": 2,
+                      "RUN_DIVIDERS": 4,
+                      "WALL_RUN": 0.8,
+                      "CEIL_SLACK": 4,
+                      "MAX_CHARS": 10
+                    }
+                  },
+                  "comb": {
+                    "characters": 8,
+                    "pitch": 37.0,
+                    "dividers": [
+                      1358.0,
+                      1433.0,
+                      1508.0
+                    ],
+                    "ticks": [
+                      1321.0,
+                      1396.0,
+                      1471.0,
+                      1546.0
+                    ]
+                  },
+                  "source_index": 155
+                }
               ]
             },
             {
@@ -21656,6 +21783,50 @@
                       "source_index": 90
                     }
                   ]
+                }
+              ],
+              "frames": [
+                {
+                  "label": "comb",
+                  "x": 1285,
+                  "y": 2524,
+                  "width": 298,
+                  "height": 49,
+                  "score": 0.932,
+                  "evidence": {
+                    "source": "ocr.seams",
+                    "method": "comb_ticks",
+                    "params": {
+                      "MARK_MIN_H": 10,
+                      "MARK_MAX_W": 8,
+                      "MARK_CAP": 100,
+                      "TICK_MAX_H": 36,
+                      "PITCH_MIN": 30,
+                      "PITCH_MAX": 100,
+                      "PITCH_TOL": 0.25,
+                      "RUN_TICKS": 2,
+                      "RUN_DIVIDERS": 4,
+                      "WALL_RUN": 0.8,
+                      "CEIL_SLACK": 4,
+                      "MAX_CHARS": 10
+                    }
+                  },
+                  "comb": {
+                    "characters": 8,
+                    "pitch": 36.5,
+                    "dividers": [
+                      1358.0,
+                      1433.0,
+                      1508.0
+                    ],
+                    "ticks": [
+                      1322.0,
+                      1397.0,
+                      1472.0,
+                      1547.0
+                    ]
+                  },
+                  "source_index": 156
                 }
               ]
             },
@@ -22700,6 +22871,93 @@
                       "source_index": 107
                     }
                   ]
+                }
+              ],
+              "frames": [
+                {
+                  "label": "comb",
+                  "x": 1285,
+                  "y": 2575,
+                  "width": 298,
+                  "height": 48,
+                  "score": 0.932,
+                  "evidence": {
+                    "source": "ocr.seams",
+                    "method": "comb_ticks",
+                    "params": {
+                      "MARK_MIN_H": 10,
+                      "MARK_MAX_W": 8,
+                      "MARK_CAP": 100,
+                      "TICK_MAX_H": 36,
+                      "PITCH_MIN": 30,
+                      "PITCH_MAX": 100,
+                      "PITCH_TOL": 0.25,
+                      "RUN_TICKS": 2,
+                      "RUN_DIVIDERS": 4,
+                      "WALL_RUN": 0.8,
+                      "CEIL_SLACK": 4,
+                      "MAX_CHARS": 10
+                    }
+                  },
+                  "comb": {
+                    "characters": 8,
+                    "pitch": 36.5,
+                    "dividers": [
+                      1358.0,
+                      1433.0,
+                      1508.0
+                    ],
+                    "ticks": [
+                      1322.0,
+                      1397.0,
+                      1472.0,
+                      1547.0
+                    ]
+                  },
+                  "source_index": 157
+                },
+                {
+                  "label": "comb",
+                  "x": 1285,
+                  "y": 2623,
+                  "width": 342,
+                  "height": 48,
+                  "score": 0.795,
+                  "evidence": {
+                    "source": "ocr.seams",
+                    "method": "comb_ticks",
+                    "params": {
+                      "MARK_MIN_H": 10,
+                      "MARK_MAX_W": 8,
+                      "MARK_CAP": 100,
+                      "TICK_MAX_H": 36,
+                      "PITCH_MIN": 30,
+                      "PITCH_MAX": 100,
+                      "PITCH_TOL": 0.25,
+                      "RUN_TICKS": 2,
+                      "RUN_DIVIDERS": 4,
+                      "WALL_RUN": 0.8,
+                      "CEIL_SLACK": 4,
+                      "MAX_CHARS": 10
+                    }
+                  },
+                  "comb": {
+                    "characters": 9,
+                    "pitch": 36.5,
+                    "dividers": [
+                      1358.0,
+                      1433.0,
+                      1508.0,
+                      1583.0
+                    ],
+                    "ticks": [
+                      1321.5,
+                      1396.5,
+                      1471.5,
+                      1546.5
+                    ]
+                  },
+                  "source_index": 158
                 }
               ]
             }
@@ -24831,6 +25089,50 @@
                           ],
                           "thickness": 2,
                           "source_index": 92
+                        }
+                      ],
+                      "frames": [
+                        {
+                          "label": "comb",
+                          "x": 584,
+                          "y": 3002,
+                          "width": 566,
+                          "height": 50,
+                          "score": 0.992,
+                          "evidence": {
+                            "source": "ocr.seams",
+                            "method": "comb_boxes",
+                            "params": {
+                              "MARK_MIN_H": 10,
+                              "MARK_MAX_W": 8,
+                              "MARK_CAP": 100,
+                              "TICK_MAX_H": 36,
+                              "PITCH_MIN": 30,
+                              "PITCH_MAX": 100,
+                              "PITCH_TOL": 0.25,
+                              "RUN_TICKS": 2,
+                              "RUN_DIVIDERS": 4,
+                              "WALL_RUN": 0.8,
+                              "CEIL_SLACK": 4,
+                              "MAX_CHARS": 10
+                            }
+                          },
+                          "comb": {
+                            "characters": 9,
+                            "pitch": 63.0,
+                            "dividers": [
+                              647.0,
+                              710.0,
+                              773.0,
+                              836.0,
+                              898.5,
+                              961.0,
+                              1024.0,
+                              1087.0
+                            ],
+                            "ticks": []
+                          },
+                          "source_index": 159
                         }
                       ]
                     }
@@ -28996,6 +29298,366 @@
         "inside_median": 255
       },
       "source_index": 57
+    },
+    {
+      "label": "comb",
+      "x": 1725,
+      "y": 572,
+      "width": 450,
+      "height": 50,
+      "score": 1.0,
+      "evidence": {
+        "source": "ocr.seams",
+        "method": "comb_ticks",
+        "params": {
+          "MARK_MIN_H": 10,
+          "MARK_MAX_W": 8,
+          "MARK_CAP": 100,
+          "TICK_MAX_H": 36,
+          "PITCH_MIN": 30,
+          "PITCH_MAX": 100,
+          "PITCH_TOL": 0.25,
+          "RUN_TICKS": 2,
+          "RUN_DIVIDERS": 4,
+          "WALL_RUN": 0.8,
+          "CEIL_SLACK": 4,
+          "MAX_CHARS": 10
+        }
+      },
+      "comb": {
+        "characters": 9,
+        "pitch": 50.0,
+        "dividers": [],
+        "ticks": [
+          1775.0,
+          1825.0,
+          1875.0,
+          1925.0,
+          1975.0,
+          2025.0,
+          2075.0,
+          2125.0
+        ]
+      },
+      "source_index": 144
+    },
+    {
+      "label": "comb",
+      "x": 2175,
+      "y": 572,
+      "width": 100,
+      "height": 50,
+      "score": 1.0,
+      "evidence": {
+        "source": "ocr.seams",
+        "method": "comb_ticks",
+        "params": {
+          "MARK_MIN_H": 10,
+          "MARK_MAX_W": 8,
+          "MARK_CAP": 100,
+          "TICK_MAX_H": 36,
+          "PITCH_MIN": 30,
+          "PITCH_MAX": 100,
+          "PITCH_TOL": 0.25,
+          "RUN_TICKS": 2,
+          "RUN_DIVIDERS": 4,
+          "WALL_RUN": 0.8,
+          "CEIL_SLACK": 4,
+          "MAX_CHARS": 10
+        }
+      },
+      "comb": {
+        "characters": 2,
+        "pitch": 50.0,
+        "dividers": [],
+        "ticks": [
+          2225.0
+        ]
+      },
+      "source_index": 145
+    },
+    {
+      "label": "comb",
+      "x": 1285,
+      "y": 887,
+      "width": 299,
+      "height": 48,
+      "score": 0.96,
+      "evidence": {
+        "source": "ocr.seams",
+        "method": "comb_ticks",
+        "params": {
+          "MARK_MIN_H": 10,
+          "MARK_MAX_W": 8,
+          "MARK_CAP": 100,
+          "TICK_MAX_H": 36,
+          "PITCH_MIN": 30,
+          "PITCH_MAX": 100,
+          "PITCH_TOL": 0.25,
+          "RUN_TICKS": 2,
+          "RUN_DIVIDERS": 4,
+          "WALL_RUN": 0.8,
+          "CEIL_SLACK": 4,
+          "MAX_CHARS": 10
+        }
+      },
+      "comb": {
+        "characters": 8,
+        "pitch": 37.5,
+        "dividers": [
+          1358.0,
+          1433.5,
+          1510.0
+        ],
+        "ticks": [
+          1321.0,
+          1396.0,
+          1471.0,
+          1546.0
+        ]
+      },
+      "source_index": 147
+    },
+    {
+      "label": "comb",
+      "x": 1285,
+      "y": 937,
+      "width": 299,
+      "height": 48,
+      "score": 0.946,
+      "evidence": {
+        "source": "ocr.seams",
+        "method": "comb_ticks",
+        "params": {
+          "MARK_MIN_H": 10,
+          "MARK_MAX_W": 8,
+          "MARK_CAP": 100,
+          "TICK_MAX_H": 36,
+          "PITCH_MIN": 30,
+          "PITCH_MAX": 100,
+          "PITCH_TOL": 0.25,
+          "RUN_TICKS": 2,
+          "RUN_DIVIDERS": 4,
+          "WALL_RUN": 0.8,
+          "CEIL_SLACK": 4,
+          "MAX_CHARS": 10
+        }
+      },
+      "comb": {
+        "characters": 8,
+        "pitch": 37.0,
+        "dividers": [
+          1358.0,
+          1433.5,
+          1510.0
+        ],
+        "ticks": [
+          1322.0,
+          1397.0,
+          1472.0,
+          1547.0
+        ]
+      },
+      "source_index": 148
+    },
+    {
+      "label": "comb",
+      "x": 1285,
+      "y": 988,
+      "width": 299,
+      "height": 47,
+      "score": 0.946,
+      "evidence": {
+        "source": "ocr.seams",
+        "method": "comb_ticks",
+        "params": {
+          "MARK_MIN_H": 10,
+          "MARK_MAX_W": 8,
+          "MARK_CAP": 100,
+          "TICK_MAX_H": 36,
+          "PITCH_MIN": 30,
+          "PITCH_MAX": 100,
+          "PITCH_TOL": 0.25,
+          "RUN_TICKS": 2,
+          "RUN_DIVIDERS": 4,
+          "WALL_RUN": 0.8,
+          "CEIL_SLACK": 4,
+          "MAX_CHARS": 10
+        }
+      },
+      "comb": {
+        "characters": 8,
+        "pitch": 37.0,
+        "dividers": [
+          1358.0,
+          1433.5,
+          1510.0
+        ],
+        "ticks": [
+          1322.0,
+          1397.0,
+          1472.0,
+          1547.0
+        ]
+      },
+      "source_index": 149
+    },
+    {
+      "label": "comb",
+      "x": 1285,
+      "y": 1036,
+      "width": 342,
+      "height": 48,
+      "score": 0.824,
+      "evidence": {
+        "source": "ocr.seams",
+        "method": "comb_ticks",
+        "params": {
+          "MARK_MIN_H": 10,
+          "MARK_MAX_W": 8,
+          "MARK_CAP": 100,
+          "TICK_MAX_H": 36,
+          "PITCH_MIN": 30,
+          "PITCH_MAX": 100,
+          "PITCH_TOL": 0.25,
+          "RUN_TICKS": 2,
+          "RUN_DIVIDERS": 4,
+          "WALL_RUN": 0.8,
+          "CEIL_SLACK": 4,
+          "MAX_CHARS": 10
+        }
+      },
+      "comb": {
+        "characters": 9,
+        "pitch": 37.0,
+        "dividers": [
+          1358.0,
+          1433.5,
+          1510.0,
+          1583.5
+        ],
+        "ticks": [
+          1321.5,
+          1396.5,
+          1471.5,
+          1546.5
+        ]
+      },
+      "source_index": 150
+    },
+    {
+      "label": "comb",
+      "x": 584,
+      "y": 1415,
+      "width": 566,
+      "height": 49,
+      "score": 0.992,
+      "evidence": {
+        "source": "ocr.seams",
+        "method": "comb_boxes",
+        "params": {
+          "MARK_MIN_H": 10,
+          "MARK_MAX_W": 8,
+          "MARK_CAP": 100,
+          "TICK_MAX_H": 36,
+          "PITCH_MIN": 30,
+          "PITCH_MAX": 100,
+          "PITCH_TOL": 0.25,
+          "RUN_TICKS": 2,
+          "RUN_DIVIDERS": 4,
+          "WALL_RUN": 0.8,
+          "CEIL_SLACK": 4,
+          "MAX_CHARS": 10
+        }
+      },
+      "comb": {
+        "characters": 9,
+        "pitch": 63.0,
+        "dividers": [
+          647.0,
+          710.0,
+          773.0,
+          836.0,
+          898.5,
+          961.0,
+          1024.0,
+          1087.0
+        ],
+        "ticks": []
+      },
+      "source_index": 151
+    },
+    {
+      "label": "comb",
+      "x": 2175,
+      "y": 2159,
+      "width": 100,
+      "height": 50,
+      "score": 1.0,
+      "evidence": {
+        "source": "ocr.seams",
+        "method": "comb_ticks",
+        "params": {
+          "MARK_MIN_H": 10,
+          "MARK_MAX_W": 8,
+          "MARK_CAP": 100,
+          "TICK_MAX_H": 36,
+          "PITCH_MIN": 30,
+          "PITCH_MAX": 100,
+          "PITCH_TOL": 0.25,
+          "RUN_TICKS": 2,
+          "RUN_DIVIDERS": 4,
+          "WALL_RUN": 0.8,
+          "CEIL_SLACK": 4,
+          "MAX_CHARS": 10
+        }
+      },
+      "comb": {
+        "characters": 2,
+        "pitch": 50.0,
+        "dividers": [],
+        "ticks": [
+          2225.0
+        ]
+      },
+      "source_index": 153
+    },
+    {
+      "label": "comb",
+      "x": 2275,
+      "y": 2159,
+      "width": 200,
+      "height": 50,
+      "score": 1.0,
+      "evidence": {
+        "source": "ocr.seams",
+        "method": "comb_ticks",
+        "params": {
+          "MARK_MIN_H": 10,
+          "MARK_MAX_W": 8,
+          "MARK_CAP": 100,
+          "TICK_MAX_H": 36,
+          "PITCH_MIN": 30,
+          "PITCH_MAX": 100,
+          "PITCH_TOL": 0.25,
+          "RUN_TICKS": 2,
+          "RUN_DIVIDERS": 4,
+          "WALL_RUN": 0.8,
+          "CEIL_SLACK": 4,
+          "MAX_CHARS": 10
+        }
+      },
+      "comb": {
+        "characters": 4,
+        "pitch": 50.0,
+        "dividers": [],
+        "ticks": [
+          2325.0,
+          2375.0,
+          2425.0
+        ]
+      },
+      "source_index": 154
     }
   ]
 }

@@ -56,7 +56,7 @@ them; bbox cannot see invisible controls.
 The focused evidence table below shows five representative handoffs: English T2
 2026, T2 Schedule 1 2025, T1 General 5000-R 2025, print-only T2203 2025, and
 checkbox-heavy T1 Schedule 6 2025. The separate 40-form development batch also
-uses bbox revision `4e99411` and OCR build `61eb97d` on every page. Field regions,
+uses bbox revision `e6da6b7` and OCR build `f73ebff` on every page. Field regions,
 full page trees, PDF widget matches, and provenance are tracked under
 `data/layout/bbox/`.
 
@@ -66,12 +66,15 @@ full page trees, PDF widget matches, and provenance are tracked under
 | T2 Schedule 1 2025 | dev/tuned | 147 / 160 | 145 | 143 (98.6%) | 143 / 147 (97.3%) | 143 / 143 |
 | T1 General 5000-R 2025, original blind handoff | held-out check at first score; now retired | 205 / 406 | 278 | 186 (66.9%) | 137 / 205 (66.8%) | 186 / 186 |
 | T1 Schedule 6 5000-S6 2025 | dev/tuned | 62 / 104 | 74 text + 8 checkbox | 65 (all 12 checkboxes; 53/62 text) | 56 / 62 (90.3%) | 65 / 65 |
+| T2 Schedule 91 2021 | dev/tuned | 95 / 110 | 93 | 92 (98.9%) | 92 / 95 (96.8%) | 92 / 92 |
 
 T2, Schedule 1, and T1 Schedule 6 are development data; they do not count as
 blind validation. Correction: T1 General was in bbox's held-out check split at
 its first score: 186 of 278 fillable controls matched and 137 of 205 `sure`
-regions matched. bbox retired it from held-out use after that score. bbox then examined a blank T1 and tuned the detector. The current package has 392 regions (147 sure, 145 likely, 100 review) and
-matches 258 of 278 controls; 129 of 147 sure regions link. All previously
+regions matched. bbox retired it from held-out use after that score. bbox then examined a blank T1 and tuned the detector. The current package has 388 regions (144 sure, 144 likely, 100 review) and
+matches 258 of 278 controls; 129 of 144 sure regions link. Comb runs such as
+SIN/date cells are now grouped into one text record with internal character
+boundaries, so run capacity can be compared with a PDF field MaxLen. All previously
 prioritized T1 fields now match. The Schedule 6 sample matched every checkbox
 and 53 of 62 text controls. The remaining misses are mostly printed tax
 chart constants and the province dropdown; day-cell geometry still needs OCR review. Treat the current score as a tuned
@@ -81,9 +84,10 @@ and the independent original blind score are recorded in the evidence JSON.
 ### Forty-form development batch
 
 bbox supplied a reproducible development batch covering 40 forms. CRA imported
-all **6,472 handoff records and 153 page trees**; bbox removed three zero-width
+all **6,439 handoff records and 153 page trees**; bbox removed three zero-width
 T4 page-edge slivers before delivery, so there were no rejected records. The current
-confidence totals are 4,748 sure, 572 likely, and 1,152 review. The batch reports 4,685 of
+confidence totals are 4,721 sure, 566 likely, and 1,152 review. Comb-run merging
+reduced the previous batch count from 6,472 without changing the page count. The batch reports 4,685 of
 5,187 fillable controls matched; 36 PDFs had exact catalog artifact/widget
 records, allowing CRA to verify 4,487 matches. Four PDFs had no catalog artifact
 rows, and their original bbox manifest lacked form identity. Their exact hashes
@@ -109,12 +113,13 @@ recalibration, sure-tier text field detection rose from **3,497/4,791 (73.0%)**
 to **3,531/4,791 (73.7%)**. Across that geometry update, records on no PDF
 field fell from 1,729 to 1,474. Confidence-only revisions on the earlier OCR build raised reported sure precision
 from **91.5%** to **93.8%**, then **95.5%**; the latter moved 81 non-field records
-and 71 real fields from sure to review. bbox has now rebuilt the 42 handoffs with
-OCR `61eb97d` and bbox `4e99411`. On the same 44 sealed check forms, bbox reports
-**94.2% to 94.9%** sure precision for this new OCR/confidence revision, with 28
-non-field records still sure and no real field lost; review-or-better is unchanged.
-Because OCR changed, this result is not directly comparable to the earlier build’s
-95.5%. The packages remain sealed, so CRA cannot independently inspect or
+and 71 real fields from sure to review. bbox then rebuilt all 42 handoffs with OCR `61eb97d` / bbox `4e99411`, reporting
+94.2% to 94.9% sure precision. The latest rebuild uses OCR `f73ebff` / bbox
+`e6da6b7` and adds comb-run detection. On the same 44 sealed check forms, bbox
+reports sure precision rising from **94.9% to 95.6%**, 66 fewer junk records (28
+remain sure), and no real field lost. Review-or-better detections increased from
+**4,024 to 4,038 of 4,791**. Because OCR and record grouping changed, this result
+is not directly comparable to earlier builds. The packages remain sealed, so CRA cannot independently inspect or
 reproduce per-form scores. These are geometry results, not semantic-field or
 tax-rule accuracy. The report and limitations are recorded in the evidence JSON.
 
