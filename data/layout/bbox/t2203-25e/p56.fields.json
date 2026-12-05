@@ -1,0 +1,1057 @@
+{
+ "page": 56,
+ "fields": [
+  {
+   "id": "p56-0",
+   "page": 56,
+   "box": [
+    2036,
+    393.8,
+    2377,
+    461
+   ],
+   "kind": "text",
+   "label": "Enter your taxable income from line 26000 of your return.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p56-1",
+   "page": 56,
+   "box": [
+    1136,
+    668.8,
+    1477,
+    736
+   ],
+   "kind": "text",
+   "label": "Amount from line 1",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Line 1 is"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p56-2",
+   "page": 56,
+   "box": [
+    1586,
+    668.8,
+    1927,
+    736
+   ],
+   "kind": "text",
+   "label": "Amount from line 1",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Amount from line 1",
+    "column_header": "$47,000 but not"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p56-3",
+   "page": 56,
+   "box": [
+    2036,
+    668.8,
+    2377,
+    736
+   ],
+   "kind": "text",
+   "label": "Amount from line 1",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "Amount from line 1",
+    "column_header": "Line 1 is more"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p56-4",
+   "page": 56,
+   "box": [
+    1136,
+    790,
+    1477,
+    836
+   ],
+   "kind": "text",
+   "label": "Line 2 minus line 3 (cannot be negative)",
+   "line_number": "000",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 4,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Line 1 is"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p56-5",
+   "page": 56,
+   "box": [
+    1586,
+    790,
+    1927,
+    836
+   ],
+   "kind": "text",
+   "label": "Line 2 minus line 3 (cannot be negative)",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 4,
+    "column": 1,
+    "row_label": "(cannot negative) Line 2 minus line 3 be",
+    "column_header": "$47,000 but not"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p56-6",
+   "page": 56,
+   "box": [
+    2036,
+    790,
+    2377,
+    836
+   ],
+   "kind": "text",
+   "label": "Line 2 minus line 3 (cannot be negative)",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 4,
+    "column": 2,
+    "row_label": "(cannot negative) Line 2 minus line 3 be",
+    "column_header": "Line 1 is more"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p56-7",
+   "page": 56,
+   "box": [
+    1586,
+    890,
+    1927,
+    936
+   ],
+   "kind": "text",
+   "label": "Line 4 multiplied by the percentage from line 5",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 6,
+    "column": 1,
+    "row_label": "Line 4 multiplied by the percentage from line 5",
+    "column_header": "$47,000 but not"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p56-8",
+   "page": 56,
+   "box": [
+    2036,
+    890,
+    2377,
+    936
+   ],
+   "kind": "text",
+   "label": "Line 4 multiplied by the percentage from line 5",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 6,
+    "column": 2,
+    "row_label": "Line 4 multiplied by the percentage from line 5",
+    "column_header": "Line 1 is more"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p56-9",
+   "page": 56,
+   "box": [
+    2039,
+    989,
+    2374,
+    1086
+   ],
+   "kind": "text",
+   "label": "Line 6 plus line 7",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p56-10",
+   "page": 56,
+   "box": [
+    2036,
+    1106.8,
+    2377,
+    1174
+   ],
+   "kind": "text",
+   "label": "Manitoba tax on taxable income from line 8",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Manitoba tax taxable income from line 8 on",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p56-11",
+   "page": 56,
+   "box": [
+    2036,
+    1176,
+    2377,
+    1223
+   ],
+   "kind": "text",
+   "label": "Manitoba unallocated tax on split income (complete Form T1206)",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Manitoba unallocated tax split income (complete Form T1206) on",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p56-12",
+   "page": 56,
+   "box": [
+    2036,
+    1227,
+    2377,
+    1274
+   ],
+   "kind": "text",
+   "label": "Line 9 plus line 10",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 3,
+    "column": 1,
+    "row_label": "Line 9 plus line 10",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p56-13",
+   "page": 56,
+   "box": [
+    1586,
+    1306.8,
+    1927,
+    1374
+   ],
+   "kind": "text",
+   "label": "in the MB column in Part 3 of your Form T2203",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": "in the MB column in Part 3 of Form T2203 your"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p56-14",
+   "page": 56,
+   "box": [
+    1953,
+    1385,
+    1989,
+    1420
+   ],
+   "kind": "tick",
+   "label": "Residents of Manitoba only:",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Residents of Manitoba only:",
+    "column_header": "12"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p56-15",
+   "page": 56,
+   "box": [
+    1586,
+    1406.8,
+    1927,
+    1474
+   ],
+   "kind": "text",
+   "label": "Manitoba dividend tax credit (use Worksheet MB428MJ)",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 0,
+    "row_label": null,
+    "column_header": "in the MB column in Part 3 of Form T2203 your"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p56-16",
+   "page": 56,
+   "box": [
+    924,
+    1506.8,
+    1265,
+    1574
+   ],
+   "kind": "text",
+   "label": "Amount from line 40427 of your return",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p56-17",
+   "page": 56,
+   "box": [
+    1586,
+    1505.8,
+    1927,
+    1573
+   ],
+   "kind": "text",
+   "label": "X 50%",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p56-18",
+   "page": 56,
+   "box": [
+    1586,
+    1577,
+    1927,
+    1624
+   ],
+   "kind": "text",
+   "label": "Add lines 12 to 14.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p56-19",
+   "page": 56,
+   "box": [
+    2036,
+    1555.8,
+    2377,
+    1623
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p56-20",
+   "page": 56,
+   "box": [
+    1752,
+    1627,
+    1867,
+    1674
+   ],
+   "kind": "text",
+   "label": "Line 11 minus line 15 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Line 11 minus line 15 (if negative, \"0\") enter",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p56-21",
+   "page": 56,
+   "box": [
+    2036,
+    1627,
+    2377,
+    1674
+   ],
+   "kind": "text",
+   "label": "Line 11 minus line 15 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "Line 11 minus line 15 (if negative, \"0\") enter",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p56-22",
+   "page": 56,
+   "box": [
+    2401,
+    1685,
+    2440,
+    1720
+   ],
+   "kind": "tick",
+   "label": "Manitoba additional tax for minimum tax purposes:",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 3,
+    "row_label": "Manitoba additional tax for minimum tax purposes:",
+    "column_header": "16"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p56-23",
+   "page": 56,
+   "box": [
+    1374,
+    1706.8,
+    1715,
+    1774
+   ],
+   "kind": "text",
+   "label": "Form T691: line 1 minus line 2 of Part 7",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Line 11 minus line 15 (if negative, \"0\") enter"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p56-24",
+   "page": 56,
+   "box": [
+    2036,
+    1705.8,
+    2377,
+    1773
+   ],
+   "kind": "text",
+   "label": "Form T691: line 1 minus line 2 of Part 7 X 50%",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "Form T691: line 1 minus line 2 of Part 7",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p56-25",
+   "page": 56,
+   "box": [
+    1752,
+    1777,
+    1867,
+    1824
+   ],
+   "kind": "text",
+   "label": "Line 16 plus line 17",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 3,
+    "column": 1,
+    "row_label": "Line 16 plus line 17",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p56-26",
+   "page": 56,
+   "box": [
+    2036,
+    1777,
+    2377,
+    1824
+   ],
+   "kind": "text",
+   "label": "Line 16 plus line 17",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 3,
+    "column": 2,
+    "row_label": "Line 16 plus line 17",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p56-27",
+   "page": 56,
+   "box": [
+    1752,
+    1877,
+    1867,
+    1924
+   ],
+   "kind": "text",
+   "label": "Line 18 multiplied by the percentage from line 19",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 5,
+    "column": 1,
+    "row_label": "Line 18 multiplied by the percentage from line 19",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p56-28",
+   "page": 56,
+   "box": [
+    2036,
+    1877,
+    2377,
+    1924
+   ],
+   "kind": "text",
+   "label": "Line 18 multiplied by the percentage from line 19",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 5,
+    "column": 2,
+    "row_label": "Line 18 multiplied by the percentage from line 19",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p56-29",
+   "page": 56,
+   "box": [
+    1137.5,
+    887.5,
+    1475.0,
+    937.5
+   ],
+   "kind": "text",
+   "label": "Line 4 multiplied by the percentage from line 5",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1400.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p56-30",
+   "page": 56,
+   "box": [
+    1137.5,
+    937.5,
+    1400.0,
+    987.5
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p56-31",
+   "page": 56,
+   "box": [
+    1137.5,
+    987.5,
+    1475.0,
+    1087.5
+   ],
+   "kind": "text",
+   "label": "Manitoba Line 6 plus tax line on 7 taxable income",
+   "line_number": "000",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": 1400.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p56-32",
+   "page": 56,
+   "box": [
+    1587.5,
+    887.5,
+    1925.0,
+    937.5
+   ],
+   "kind": "text",
+   "label": "Line 4 multiplied by the percentage from line 5",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": 1850.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p56-33",
+   "page": 56,
+   "box": [
+    1850.0,
+    937.5,
+    1925.0,
+    987.5
+   ],
+   "kind": "text",
+   "label": "5,076,00",
+   "line_number": "000",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "5,076,00",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p56-34",
+   "page": 56,
+   "box": [
+    1587.5,
+    987.5,
+    1925.0,
+    1087.5
+   ],
+   "kind": "text",
+   "label": "Manitoba Line 6 plus tax line on 7 taxable income",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": 1850.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p56-35",
+   "page": 56,
+   "box": [
+    899,
+    2181.8,
+    1240,
+    2249
+   ],
+   "kind": "text",
+   "label": "the MB column in Part 3 of your Form T2203",
+   "line_number": "58360",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Adjustments for residents of Manitoba",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p56-36",
+   "page": 56,
+   "box": [
+    1586,
+    2181.8,
+    1927,
+    2249
+   ],
+   "kind": "text",
+   "label": "the MB column in Part 3 of your Form T2203 X 10.8% =",
+   "line_number": "58360",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Adjustments for residents of Manitoba",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p56-37",
+   "page": 56,
+   "box": [
+    1148,
+    2363,
+    1175,
+    2400
+   ],
+   "kind": "tick",
+   "label": "Percentage of income not allocated to MB:",
+   "line_number": "58360",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": "Adjustments for residents of Manitoba",
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Percentage of income not allocated to MB:",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p56-38",
+   "page": 56,
+   "box": [
+    1384,
+    2480.8,
+    1539,
+    2549
+   ],
+   "kind": "text",
+   "label": "Line 23 multiplied by the percentage from line 26",
+   "line_number": "58360",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Adjustments for residents of Manitoba",
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Line 23 multiplied by the percentage from line 26",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p56-39",
+   "page": 56,
+   "box": [
+    1586,
+    2502,
+    1927,
+    2549
+   ],
+   "kind": "text",
+   "label": "Line 23 multiplied by the percentage from line 26",
+   "line_number": "58360",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Adjustments for residents of Manitoba",
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "Line 23 multiplied by the percentage from line 26",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p56-40",
+   "page": 56,
+   "box": [
+    2036,
+    2480.8,
+    2377,
+    2548
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": "58360",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Adjustments for residents of Manitoba",
+   "table": {
+    "row": 0,
+    "column": 3,
+    "row_label": "Line 23 multiplied by the percentage from line 26",
+    "column_header": "\u2014"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p56-41",
+   "page": 56,
+   "box": [
+    2036,
+    2552,
+    2377,
+    2599
+   ],
+   "kind": "text",
+   "label": "Line 20 minus line 27 (if negative, enter \"O\") Adjusted Manitoba income tax",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Adjustments for residents of Manitoba",
+   "table": {
+    "row": 1,
+    "column": 3,
+    "row_label": "Line 20 minus line 27 (if negative, enter \"O\")",
+    "column_header": "\u2014"
+   },
+   "tick_label": null
+  }
+ ]
+}

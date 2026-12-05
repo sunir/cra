@@ -1,0 +1,832 @@
+{
+ "page": 24,
+ "fields": [
+  {
+   "id": "p24-0",
+   "page": 24,
+   "box": [
+    1589,
+    143.8,
+    1926,
+    211
+   ],
+   "kind": "text",
+   "label": "Amount from line 28 from the",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p24-1",
+   "page": 24,
+   "box": [
+    2036,
+    143.8,
+    2377,
+    211
+   ],
+   "kind": "text",
+   "label": "Amount from line 28 from the",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p24-2",
+   "page": 24,
+   "box": [
+    1589,
+    214,
+    1927,
+    261
+   ],
+   "kind": "text",
+   "label": "Claim $350 63370",
+   "line_number": "63370",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Basic reduction",
+    "column_header": "63370 Claim $350"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p24-3",
+   "page": 24,
+   "box": [
+    1589,
+    264,
+    1927,
+    311
+   ],
+   "kind": "text",
+   "label": "Claim $250 63380",
+   "line_number": "63380",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Age reduction for self (if born in 1960 earlier) you were or",
+    "column_header": "63370 Claim $350"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p24-4",
+   "page": 24,
+   "box": [
+    1951,
+    329,
+    1990,
+    364
+   ],
+   "kind": "tick",
+   "label": "Reduction for spouse or common-law partner",
+   "line_number": "63380",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "Reduction for common-law partner spouse or",
+    "column_header": "37"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p24-5",
+   "page": 24,
+   "box": [
+    1951,
+    429,
+    1990,
+    464
+   ],
+   "kind": "tick",
+   "label": "Age reduction for spouse or common-law partner",
+   "line_number": "63390",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 4,
+    "column": 2,
+    "row_label": "Age reduction for spouse or common-law partner",
+    "column_header": "37"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p24-6",
+   "page": 24,
+   "box": [
+    1589,
+    443.8,
+    1927,
+    511
+   ],
+   "kind": "text",
+   "label": "Claim $250 63400",
+   "line_number": "63400",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 5,
+    "column": 1,
+    "row_label": "(if they born in 1960 earlier) were or",
+    "column_header": "63370 Claim $350"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p24-7",
+   "page": 24,
+   "box": [
+    1139,
+    681.8,
+    1264,
+    749
+   ],
+   "kind": "text",
+   "label": "(do not include a child claimed on line 63410) 60999",
+   "line_number": "60999",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p24-8",
+   "page": 24,
+   "box": [
+    1586,
+    680.8,
+    1927,
+    748
+   ],
+   "kind": "text",
+   "label": "X $300",
+   "line_number": "60999",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p24-9",
+   "page": 24,
+   "box": [
+    1586,
+    752,
+    1927,
+    799
+   ],
+   "kind": "text",
+   "label": "Add lines 37 to 42.",
+   "line_number": "63410",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p24-10",
+   "page": 24,
+   "box": [
+    1136,
+    831.8,
+    1477,
+    899
+   ],
+   "kind": "text",
+   "label": "Amount from line 35 of the previous page",
+   "line_number": "60999",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p24-11",
+   "page": 24,
+   "box": [
+    1136,
+    952,
+    1477,
+    999
+   ],
+   "kind": "text",
+   "label": "Line 44 minus line 45 (if negative, enter \"0\")",
+   "line_number": "60999",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p24-12",
+   "page": 24,
+   "box": [
+    1136,
+    1052,
+    1477,
+    1099
+   ],
+   "kind": "text",
+   "label": "Line 46 multiplied by the percentage from line 47",
+   "line_number": "60999",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p24-13",
+   "page": 24,
+   "box": [
+    1586,
+    1030.8,
+    1927,
+    1098
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": "63410",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p24-14",
+   "page": 24,
+   "box": [
+    1586,
+    1102,
+    1927,
+    1149
+   ],
+   "kind": "text",
+   "label": "Line 43 minus line 48 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Line 43 minus line 48 (if negative, enter \"0\")"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p24-15",
+   "page": 24,
+   "box": [
+    1586,
+    1168.8,
+    1927,
+    1236
+   ],
+   "kind": "text",
+   "label": "Enter whichever applies: amount from line 29 or line 49",
+   "line_number": "60999",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Line 43 minus line 48 (if negative, enter \"0\")"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p24-16",
+   "page": 24,
+   "box": [
+    1586,
+    1318.8,
+    1927,
+    1386
+   ],
+   "kind": "text",
+   "label": "low-income tax reduction",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p24-17",
+   "page": 24,
+   "box": [
+    2036,
+    1317.8,
+    2377,
+    1385
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p24-18",
+   "page": 24,
+   "box": [
+    2035,
+    1390,
+    2377,
+    1436
+   ],
+   "kind": "text",
+   "label": "Line 36 minus line 52 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p24-19",
+   "page": 24,
+   "box": [
+    2036,
+    1467.8,
+    2377,
+    1535
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p24-20",
+   "page": 24,
+   "box": [
+    1589,
+    1539,
+    1926,
+    1586
+   ],
+   "kind": "text",
+   "label": "Line 53 minus line 54 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p24-21",
+   "page": 24,
+   "box": [
+    2036,
+    1540,
+    2377,
+    1586
+   ],
+   "kind": "text",
+   "label": "Line 53 minus line 54 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p24-22",
+   "page": 24,
+   "box": [
+    1589,
+    1589,
+    1927,
+    1636
+   ],
+   "kind": "text",
+   "label": "Prince Edward Island political contributions made in 2025 63420",
+   "line_number": "63420",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p24-23",
+   "page": 24,
+   "box": [
+    2036,
+    1617.8,
+    2377,
+    1685
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": "63420",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p24-24",
+   "page": 24,
+   "box": [
+    2035,
+    1690,
+    2377,
+    1736
+   ],
+   "kind": "text",
+   "label": "Line 55 minus line 57 (if negative, enter \"0\")",
+   "line_number": "63420",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p24-25",
+   "page": 24,
+   "box": [
+    1589,
+    1768.8,
+    1927,
+    1836
+   ],
+   "kind": "text",
+   "label": "Equity tax credit from Certificate PE-ETC 63500",
+   "line_number": "63500",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p24-26",
+   "page": 24,
+   "box": [
+    1586,
+    1867.8,
+    1927,
+    1935
+   ],
+   "kind": "text",
+   "label": "your most recent notice of assessment or reassessment",
+   "line_number": "63500",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p24-27",
+   "page": 24,
+   "box": [
+    1586,
+    1940,
+    1927,
+    1986
+   ],
+   "kind": "text",
+   "label": "(maximum $7,000)",
+   "line_number": "63500",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p24-28",
+   "page": 24,
+   "box": [
+    2035,
+    1917.8,
+    2377,
+    1985
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": "63500",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p24-29",
+   "page": 24,
+   "box": [
+    2039,
+    1989,
+    2374,
+    2086
+   ],
+   "kind": "text",
+   "label": "Line 58 minus line 61 (if negative, enter \"0\")",
+   "line_number": "63500",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p24-30",
+   "page": 24,
+   "box": [
+    2035,
+    2092.8,
+    2377,
+    2160
+   ],
+   "kind": "text",
+   "label": "Residents of Prince Edward Island only:",
+   "line_number": "63500",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p24-31",
+   "page": 24,
+   "box": [
+    2300,
+    2164,
+    2374,
+    2261
+   ],
+   "kind": "text",
+   "label": "Prince Edward Island volunteer firefighter and volunteer search and rescue personnel tax credit",
+   "line_number": "63510",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Prince Edward Island volunteer firefighter and volunteer search and personnel credit rescue tax",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p24-32",
+   "page": 24,
+   "box": [
+    2405,
+    2164,
+    2444,
+    2261
+   ],
+   "kind": "text",
+   "label": "Prince Edward Island volunteer firefighter and volunteer search and rescue personnel tax credit",
+   "line_number": "63510",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "Prince Edward Island volunteer firefighter and volunteer search and personnel credit rescue tax",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p24-33",
+   "page": 24,
+   "box": [
+    2035,
+    2192.8,
+    2377,
+    2260
+   ],
+   "kind": "text",
+   "label": "Claim $1,000 63510",
+   "line_number": "63510",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Enter this amount on line 47900 of your return.",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p24-34",
+   "page": 24,
+   "box": [
+    2036,
+    2368.8,
+    2377,
+    2436
+   ],
+   "kind": "text",
+   "label": "Amount from line 49 above",
+   "line_number": "63510",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p24-35",
+   "page": 24,
+   "box": [
+    2035,
+    2439,
+    2377,
+    2485
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": "63510",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p24-36",
+   "page": 24,
+   "box": [
+    2039,
+    2489,
+    2374,
+    2536
+   ],
+   "kind": "text",
+   "label": "Line 64 minus line 65 (if negative, enter \"0\") Unused amount",
+   "line_number": "63510",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  }
+ ]
+}

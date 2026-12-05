@@ -1,0 +1,438 @@
+{
+ "page": 37,
+ "fields": [
+  {
+   "id": "p37-0",
+   "page": 37,
+   "box": [
+    2036,
+    243.8,
+    2377,
+    311
+   ],
+   "kind": "text",
+   "label": "Medical expenses from line 33099 of your return",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p37-1",
+   "page": 37,
+   "box": [
+    2035,
+    314,
+    2377,
+    360
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p37-2",
+   "page": 37,
+   "box": [
+    2039,
+    364,
+    2374,
+    461
+   ],
+   "kind": "text",
+   "label": "Line 1 minus line 2 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p37-3",
+   "page": 37,
+   "box": [
+    1211,
+    720,
+    1552,
+    786
+   ],
+   "kind": "text",
+   "label": "Medical expenses for other dependants",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Medical for other dependants expenses",
+    "column_header": "Dependant 1"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p37-4",
+   "page": 37,
+   "box": [
+    1624,
+    720,
+    1965,
+    786
+   ],
+   "kind": "text",
+   "label": "Medical expenses for other dependants",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 2,
+    "row_label": "Medical for other dependants expenses",
+    "column_header": "Dependant 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p37-5",
+   "page": 37,
+   "box": [
+    2036,
+    720,
+    2377,
+    786
+   ],
+   "kind": "text",
+   "label": "Medical expenses for other dependants",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 3,
+    "row_label": "Medical for other dependants expenses",
+    "column_header": "Dependant 3"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p37-6",
+   "page": 37,
+   "box": [
+    1211,
+    817.8,
+    1552,
+    885
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Enter whichever is less: $1,637 3% of the or dependant's net income from line 23600 of their return",
+    "column_header": "Dependant 1"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p37-7",
+   "page": 37,
+   "box": [
+    1624,
+    817.8,
+    1965,
+    885
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "Enter whichever is less: $1,637 3% of the or dependant's net income from line 23600 of their return",
+    "column_header": "Dependant 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p37-8",
+   "page": 37,
+   "box": [
+    2036,
+    817.8,
+    2377,
+    885
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 3,
+    "row_label": "Enter whichever is less: $1,637 3% of the or dependant's net income from line 23600 of their return",
+    "column_header": "Dependant 3"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p37-9",
+   "page": 37,
+   "box": [
+    1210,
+    890,
+    1552,
+    936
+   ],
+   "kind": "text",
+   "label": "Line 1 minus line 2 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 3,
+    "column": 1,
+    "row_label": "Line 1 minus line 2 (if negative, enter \"0\") Add the amounts from line 3 of columns 1, 2, and 3",
+    "column_header": "Dependant 1"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p37-10",
+   "page": 37,
+   "box": [
+    1623,
+    890,
+    1965,
+    936
+   ],
+   "kind": "text",
+   "label": "Line 1 minus line 2 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 3,
+    "column": 2,
+    "row_label": "Line 1 minus line 2 (if negative, enter \"0\") Add the amounts from line 3 of columns 1, 2, and 3",
+    "column_header": "Dependant 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p37-11",
+   "page": 37,
+   "box": [
+    2035,
+    890,
+    2377,
+    1049
+   ],
+   "kind": "text",
+   "label": "Add Line the 1 minus amounts line 2 from (if negative, line 3 of columns enter \"0\") 1, 2, and 3 (and others, if any).",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 3,
+    "column": 3,
+    "row_label": "Line 1 minus line 2 (if negative, enter \"0\") Add the amounts from line 3 of columns 1, 2, and 3",
+    "column_header": "Dependant 3"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p37-12",
+   "page": 37,
+   "box": [
+    1211,
+    1168.8,
+    1552,
+    1236
+   ],
+   "kind": "text",
+   "label": "Amount from line 12000 of your return",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": "A",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p37-13",
+   "page": 37,
+   "box": [
+    1211,
+    1239,
+    1552,
+    1285
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": "R",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p37-14",
+   "page": 37,
+   "box": [
+    2036,
+    1218.8,
+    2377,
+    1286
+   ],
+   "kind": "text",
+   "label": "1.5%",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p37-15",
+   "page": 37,
+   "box": [
+    1210,
+    1290,
+    1552,
+    1336
+   ],
+   "kind": "text",
+   "label": "Amount A minus amount B",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": "R",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p37-16",
+   "page": 37,
+   "box": [
+    2037.5,
+    1287.5,
+    2375.0,
+    1337.5
+   ],
+   "kind": "text",
+   "label": "Amount A minus amount B X 8.85%",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p37-17",
+   "page": 37,
+   "box": [
+    2037.5,
+    1337.5,
+    2375.0,
+    1437.5
+   ],
+   "kind": "text",
+   "label": "Enter Line 1 this plus amount line 2 on line 13 of Form NS428MJ in Part 4.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  }
+ ]
+}

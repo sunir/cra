@@ -1,0 +1,532 @@
+{
+ "page": 99,
+ "fields": [
+  {
+   "id": "p99-0",
+   "page": 99,
+   "box": [
+    2036,
+    256.8,
+    2377,
+    324
+   ],
+   "kind": "text",
+   "label": "Medical expenses from line 33099 of your return",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p99-1",
+   "page": 99,
+   "box": [
+    2035,
+    326,
+    2377,
+    373
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p99-2",
+   "page": 99,
+   "box": [
+    2039,
+    376,
+    2374,
+    461
+   ],
+   "kind": "text",
+   "label": "Enter this amount on line ME in the NT column in Part 3.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p99-3",
+   "page": 99,
+   "box": [
+    1211,
+    744,
+    1552,
+    811
+   ],
+   "kind": "text",
+   "label": "Medical expenses for other dependant",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58729 Allowable amount of medical for other dependants expenses = -",
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Medical for other dependant expenses",
+    "column_header": "Dependant 1"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p99-4",
+   "page": 99,
+   "box": [
+    1624,
+    744,
+    1965,
+    811
+   ],
+   "kind": "text",
+   "label": "Medical expenses for other dependant",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58729 Allowable amount of medical for other dependants expenses = -",
+   "table": {
+    "row": 1,
+    "column": 2,
+    "row_label": "Medical for other dependant expenses",
+    "column_header": "Dependant 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p99-5",
+   "page": 99,
+   "box": [
+    2036,
+    744,
+    2377,
+    811
+   ],
+   "kind": "text",
+   "label": "Medical expenses for other dependant",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58729 Allowable amount of medical for other dependants expenses = -",
+   "table": {
+    "row": 1,
+    "column": 3,
+    "row_label": "Medical for other dependant expenses",
+    "column_header": "Dependant 3"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p99-6",
+   "page": 99,
+   "box": [
+    1211,
+    842.8,
+    1552,
+    910
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58729 Allowable amount of medical for other dependants expenses = -",
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Enter whichever is less: $2,834 or 3% of the dependant's net income from line 23600 of their return.",
+    "column_header": "Dependant 1"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p99-7",
+   "page": 99,
+   "box": [
+    1624,
+    842.8,
+    1965,
+    910
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58729 Allowable amount of medical for other dependants expenses = -",
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "Enter whichever is less: $2,834 or 3% of the dependant's net income from line 23600 of their return.",
+    "column_header": "Dependant 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p99-8",
+   "page": 99,
+   "box": [
+    2036,
+    842.8,
+    2377,
+    910
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58729 Allowable amount of medical for other dependants expenses = -",
+   "table": {
+    "row": 2,
+    "column": 3,
+    "row_label": "Enter whichever is less: $2,834 or 3% of the dependant's net income from line 23600 of their return.",
+    "column_header": "Dependant 3"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p99-9",
+   "page": 99,
+   "box": [
+    1210,
+    943.8,
+    1552,
+    1011
+   ],
+   "kind": "text",
+   "label": "(maximum $5,000 per dependant)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58729 Allowable amount of medical for other dependants expenses = -",
+   "table": {
+    "row": 4,
+    "column": 1,
+    "row_label": "(maximum $5,000 dependant) per",
+    "column_header": "Dependant 1"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p99-10",
+   "page": 99,
+   "box": [
+    1623,
+    943.8,
+    1965,
+    1011
+   ],
+   "kind": "text",
+   "label": "(maximum $5,000 per dependant)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58729 Allowable amount of medical for other dependants expenses = -",
+   "table": {
+    "row": 4,
+    "column": 2,
+    "row_label": "(maximum $5,000 dependant) per",
+    "column_header": "Dependant 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p99-11",
+   "page": 99,
+   "box": [
+    2035,
+    942.8,
+    2377,
+    1010
+   ],
+   "kind": "text",
+   "label": "(maximum $5,000 per dependant)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58729 Allowable amount of medical for other dependants expenses = -",
+   "table": {
+    "row": 4,
+    "column": 3,
+    "row_label": "(maximum $5,000 dependant) per",
+    "column_header": "Dependant 3"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p99-12",
+   "page": 99,
+   "box": [
+    1623,
+    1014,
+    1965,
+    1099
+   ],
+   "kind": "text",
+   "label": "Add Enter the this amounts amount from on line line 58729 3 of columns in the NT 1, column 2, and 3 in (and Part others, 3. if any).",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Line 58729 Allowable amount of medical for other dependants expenses = -",
+   "table": {
+    "row": 5,
+    "column": 2,
+    "row_label": "Add the amounts from line 3 of columns 1, 2, and Enter this amount line 58729 in the NT column on",
+    "column_header": "Dependant 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p99-13",
+   "page": 99,
+   "box": [
+    2039,
+    1014,
+    2374,
+    1099
+   ],
+   "kind": "text",
+   "label": "Add Enter the this amounts amount from on line line 58729 3 of columns in the NT 1, column 2, and 3 in (and Part others, 3. if any).",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": "Line 58729 Allowable amount of medical for other dependants expenses = -",
+   "table": {
+    "row": 5,
+    "column": 3,
+    "row_label": "Add the amounts from line 3 of columns 1, 2, and Enter this amount line 58729 in the NT column on",
+    "column_header": "Dependant 3"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p99-14",
+   "page": 99,
+   "box": [
+    1211,
+    1268.8,
+    1552,
+    1336
+   ],
+   "kind": "text",
+   "label": "Amount from line 12000 of your return",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": "A",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 13 Northwest Territories dividend tax credit I",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p99-15",
+   "page": 99,
+   "box": [
+    1211,
+    1339,
+    1552,
+    1385
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": "B",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 13 Northwest Territories dividend tax credit I",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p99-16",
+   "page": 99,
+   "box": [
+    2036,
+    1318.8,
+    2377,
+    1386
+   ],
+   "kind": "text",
+   "label": "6%",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 13 Northwest Territories dividend tax credit I",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p99-17",
+   "page": 99,
+   "box": [
+    1210,
+    1390,
+    1552,
+    1436
+   ],
+   "kind": "text",
+   "label": "Amount A minus amount B",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": "B",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 13 Northwest Territories dividend tax credit I",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p99-18",
+   "page": 99,
+   "box": [
+    2037.5,
+    1387.5,
+    2375.0,
+    1437.5
+   ],
+   "kind": "text",
+   "label": "Amount A minus amount B - X 11.5%",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 13 Northwest Territories dividend tax credit I",
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p99-19",
+   "page": 99,
+   "box": [
+    2037.5,
+    1437.5,
+    2375.0,
+    1525.0
+   ],
+   "kind": "text",
+   "label": "Enter Line 1 this plus amount line 2 on line 13 of Form NT428MJ in Part 4.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 13 Northwest Territories dividend tax credit I",
+   "table": {
+    "row": 1,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p99-20",
+   "page": 99,
+   "box": [
+    2036,
+    1906.8,
+    2377,
+    1974
+   ],
+   "kind": "text",
+   "label": "Enter your total political contributions from line 62550 of Form NT428MJ in Part 4.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 32 Northwest Territories political contribution tax credit - -",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p99-21",
+   "page": 99,
+   "box": [
+    2039,
+    2226,
+    2374,
+    2311
+   ],
+   "kind": "text",
+   "label": "Enter this amount on line 32 of Form NT428MJ in Part 4. (maximum $500)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 32 Northwest Territories political contribution tax credit - -",
+   "table": null,
+   "tick_label": null
+  }
+ ]
+}

@@ -1,0 +1,688 @@
+{
+ "page": 45,
+ "fields": [
+  {
+   "id": "p45-0",
+   "page": 45,
+   "box": [
+    2036,
+    256.8,
+    2377,
+    324
+   ],
+   "kind": "text",
+   "label": "Medical expenses from line 33099 of your return",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p45-1",
+   "page": 45,
+   "box": [
+    2035,
+    326,
+    2377,
+    373
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p45-2",
+   "page": 45,
+   "box": [
+    2039,
+    376,
+    2374,
+    474
+   ],
+   "kind": "text",
+   "label": "Line 1 minus line 2 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p45-3",
+   "page": 45,
+   "box": [
+    1211,
+    756.8,
+    1552,
+    824
+   ],
+   "kind": "text",
+   "label": "Medical expenses for other dependant",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line Allowable of medical for other dependants 58729 amount expenses I",
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Medical for other dependant expenses",
+    "column_header": "Dependant 1"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p45-4",
+   "page": 45,
+   "box": [
+    1624,
+    757,
+    1965,
+    824
+   ],
+   "kind": "text",
+   "label": "Medical expenses for other dependant",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line Allowable of medical for other dependants 58729 amount expenses I",
+   "table": {
+    "row": 1,
+    "column": 2,
+    "row_label": "Medical for other dependant expenses",
+    "column_header": "Dependant 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p45-5",
+   "page": 45,
+   "box": [
+    2036,
+    756.8,
+    2377,
+    824
+   ],
+   "kind": "text",
+   "label": "Medical expenses for other dependant",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line Allowable of medical for other dependants 58729 amount expenses I",
+   "table": {
+    "row": 1,
+    "column": 3,
+    "row_label": "Medical for other dependant expenses",
+    "column_header": "Dependant 3"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p45-6",
+   "page": 45,
+   "box": [
+    1211,
+    855.8,
+    1552,
+    923
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line Allowable of medical for other dependants 58729 amount expenses I",
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Enter whichever is less: $2,798 3% of the or dependant's income from line 23600 of their net return.",
+    "column_header": "Dependant 1"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p45-7",
+   "page": 45,
+   "box": [
+    1624,
+    855.8,
+    1965,
+    923
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line Allowable of medical for other dependants 58729 amount expenses I",
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "Enter whichever is less: $2,798 3% of the or dependant's income from line 23600 of their net return.",
+    "column_header": "Dependant 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p45-8",
+   "page": 45,
+   "box": [
+    2036,
+    855.8,
+    2377,
+    923
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line Allowable of medical for other dependants 58729 amount expenses I",
+   "table": {
+    "row": 2,
+    "column": 3,
+    "row_label": "Enter whichever is less: $2,798 3% of the or dependant's income from line 23600 of their net return.",
+    "column_header": "Dependant 3"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p45-9",
+   "page": 45,
+   "box": [
+    1210,
+    927,
+    1552,
+    974
+   ],
+   "kind": "text",
+   "label": "Line 1 minus line 2 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line Allowable of medical for other dependants 58729 amount expenses I",
+   "table": {
+    "row": 3,
+    "column": 1,
+    "row_label": "Line 1 minus line 2 (if negative, enter \"0\") Add the amounts from line 3 of columns 1, 2, and 3",
+    "column_header": "Dependant 1"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p45-10",
+   "page": 45,
+   "box": [
+    1623,
+    927,
+    1965,
+    974
+   ],
+   "kind": "text",
+   "label": "Line 1 minus line 2 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line Allowable of medical for other dependants 58729 amount expenses I",
+   "table": {
+    "row": 3,
+    "column": 2,
+    "row_label": "Line 1 minus line 2 (if negative, enter \"0\") Add the amounts from line 3 of columns 1, 2, and 3",
+    "column_header": "Dependant 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p45-11",
+   "page": 45,
+   "box": [
+    2035,
+    927,
+    2377,
+    1074
+   ],
+   "kind": "text",
+   "label": "Add Line the 1 minus amounts line 2 from (if negative, line 3 of columns enter \"0\") 1, 2, and 3 (and others, if any).",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line Allowable of medical for other dependants 58729 amount expenses I",
+   "table": {
+    "row": 3,
+    "column": 3,
+    "row_label": "Line 1 minus line 2 (if negative, enter \"0\") Add the amounts from line 3 of columns 1, 2, and 3",
+    "column_header": "Dependant 3"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p45-12",
+   "page": 45,
+   "box": [
+    1211,
+    1218.8,
+    1552,
+    1286
+   ],
+   "kind": "text",
+   "label": "Amount from line 12000 of your return",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": "A",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 13 New Brunswick dividend tax credit -",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p45-13",
+   "page": 45,
+   "box": [
+    1211,
+    1289,
+    1552,
+    1335
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": "B",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 13 New Brunswick dividend tax credit -",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p45-14",
+   "page": 45,
+   "box": [
+    2036,
+    1268.8,
+    2377,
+    1336
+   ],
+   "kind": "text",
+   "label": "2.75%",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 13 New Brunswick dividend tax credit -",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p45-15",
+   "page": 45,
+   "box": [
+    1210,
+    1340,
+    1552,
+    1386
+   ],
+   "kind": "text",
+   "label": "Amount A minus amount B",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": "B",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 13 New Brunswick dividend tax credit -",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p45-16",
+   "page": 45,
+   "box": [
+    2037.5,
+    1337.5,
+    2375.0,
+    1387.5
+   ],
+   "kind": "text",
+   "label": "Amount A minus amount B - X 14%",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 13 New Brunswick dividend tax credit -",
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p45-17",
+   "page": 45,
+   "box": [
+    2037.5,
+    1387.5,
+    2375.0,
+    1487.5
+   ],
+   "kind": "text",
+   "label": "Enter Line 1 this plus amount line 2 on line 13 of Form NB428MJ in Part 4.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 13 New Brunswick dividend tax credit -",
+   "table": {
+    "row": 1,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p45-18",
+   "page": 45,
+   "box": [
+    1626,
+    2251,
+    1961,
+    2349
+   ],
+   "kind": "text",
+   "label": "Line 5 plus line 6",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": 1887,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 57 New Brunswick political contribution tax credit =",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p45-19",
+   "page": 45,
+   "box": [
+    2039,
+    2251,
+    2374,
+    2349
+   ],
+   "kind": "text",
+   "label": "Line 5 plus line 6",
+   "line_number": "15000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 57 New Brunswick political contribution tax credit =",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p45-20",
+   "page": 45,
+   "box": [
+    1475.0,
+    1899.0,
+    1887.5,
+    2000.0
+   ],
+   "kind": "text",
+   "label": "from Enter line your 61550 total political of Form contributions NB428MJ in Part 4.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Line 57 New Brunswick political contribution tax credit =",
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Enter total political contributions your from line 61550 of Form NB428MJ in Part 4.",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p45-21",
+   "page": 45,
+   "box": [
+    1887.5,
+    1899.0,
+    2377.0,
+    2000.0
+   ],
+   "kind": "text",
+   "label": "from Enter line your 61550 total political of Form contributions NB428MJ in Part 4.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 57 New Brunswick political contribution tax credit =",
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "Enter total political contributions your from line 61550 of Form NB428MJ in Part 4.",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p45-22",
+   "page": 45,
+   "box": [
+    2300.0,
+    2000.0,
+    2377.0,
+    2050.0
+   ],
+   "kind": "text",
+   "label": "\u2014 000 \u2014 20000 \u2014 550/00",
+   "line_number": "20000",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Line 57 New Brunswick political contribution tax credit =",
+   "table": {
+    "row": 1,
+    "column": 3,
+    "row_label": "\u2014",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p45-23",
+   "page": 45,
+   "box": [
+    1475.0,
+    2050.0,
+    1887.5,
+    2100.0
+   ],
+   "kind": "text",
+   "label": "Line 1 minus line 2 (cannot be negative)",
+   "line_number": "000",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Line 57 New Brunswick political contribution tax credit =",
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "(cannot negative) Line 1 minus line 2 be",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p45-24",
+   "page": 45,
+   "box": [
+    1887.5,
+    2050.0,
+    2377.0,
+    2100.0
+   ],
+   "kind": "text",
+   "label": "Line 1 minus line 2 (cannot be negative)",
+   "line_number": "20000",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 57 New Brunswick political contribution tax credit =",
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "(cannot negative) Line 1 minus line 2 be",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p45-25",
+   "page": 45,
+   "box": [
+    1212.5,
+    2150.0,
+    1550.0,
+    2200.0
+   ],
+   "kind": "text",
+   "label": "Line 3 multiplied by the percentage from line 4",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1475.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 57 New Brunswick political contribution tax credit =",
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p45-26",
+   "page": 45,
+   "box": [
+    1212.5,
+    2200.0,
+    1550.0,
+    2250.0
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1475.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 57 New Brunswick political contribution tax credit =",
+   "table": {
+    "row": 1,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p45-27",
+   "page": 45,
+   "box": [
+    1212.5,
+    2250.0,
+    1550.0,
+    2350.0
+   ],
+   "kind": "text",
+   "label": "Enter Line 5 this plus amount line 6 on line 57 of Form NB428MJ in Part 4.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1475.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 57 New Brunswick political contribution tax credit =",
+   "table": {
+    "row": 2,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  }
+ ]
+}

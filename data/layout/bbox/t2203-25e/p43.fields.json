@@ -1,0 +1,500 @@
+{
+ "page": 43,
+ "fields": [
+  {
+   "id": "p43-0",
+   "page": 43,
+   "box": [
+    1624,
+    839,
+    1964,
+    886
+   ],
+   "kind": "text",
+   "label": "Amount from line 23600 of your return",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p43-1",
+   "page": 43,
+   "box": [
+    2035,
+    1017.8,
+    2377,
+    1085
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p43-2",
+   "page": 43,
+   "box": [
+    2039,
+    1089,
+    2374,
+    1186
+   ],
+   "kind": "text",
+   "label": "Line 1 minus line 6 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p43-3",
+   "page": 43,
+   "box": [
+    2035,
+    1401,
+    2377,
+    1448
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58120 Spouse common-law partner amount or - -",
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Your spouse's common-law partner's net income from line 23600 of their return or",
+    "column_header": "11,55000"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p43-4",
+   "page": 43,
+   "box": [
+    2039,
+    1451,
+    2374,
+    1549
+   ],
+   "kind": "text",
+   "label": "Line 1 minus line 2 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58120 Spouse common-law partner amount or - -",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p43-5",
+   "page": 43,
+   "box": [
+    2035,
+    1764,
+    2377,
+    1810
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58160 Amount for eligible dependant an - I",
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Your eligible dependant's net income from line 23600 of their return",
+    "column_header": "11,550/00"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p43-6",
+   "page": 43,
+   "box": [
+    2039,
+    1814,
+    2374,
+    1911
+   ],
+   "kind": "text",
+   "label": "Line 1 minus line 2 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58160 Amount for eligible dependant an - I",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p43-7",
+   "page": 43,
+   "box": [
+    1211,
+    2264,
+    1552,
+    2310
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58200 Amount for infirm dependants 18 older age or - I",
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Dependant's net income from line 23600 of their return",
+    "column_header": "Dependant 1"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p43-8",
+   "page": 43,
+   "box": [
+    1624,
+    2264,
+    1965,
+    2310
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58200 Amount for infirm dependants 18 older age or - I",
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "Dependant's net income from line 23600 of their return",
+    "column_header": "Dependant 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p43-9",
+   "page": 43,
+   "box": [
+    2036,
+    2264,
+    2377,
+    2310
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58200 Amount for infirm dependants 18 older age or - I",
+   "table": {
+    "row": 2,
+    "column": 3,
+    "row_label": "Dependant's net income from line 23600 of their return",
+    "column_header": "Dependant 3"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p43-10",
+   "page": 43,
+   "box": [
+    1210,
+    2343.8,
+    1552,
+    2411
+   ],
+   "kind": "text",
+   "label": "(maximum $5,839 per dependant)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58200 Amount for infirm dependants 18 older age or - I",
+   "table": {
+    "row": 4,
+    "column": 1,
+    "row_label": "(maximum $5,839 dependant) per",
+    "column_header": "Dependant 1"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p43-11",
+   "page": 43,
+   "box": [
+    1623,
+    2343.8,
+    1965,
+    2411
+   ],
+   "kind": "text",
+   "label": "(maximum $5,839 per dependant)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58200 Amount for infirm dependants 18 older age or - I",
+   "table": {
+    "row": 4,
+    "column": 2,
+    "row_label": "(maximum $5,839 dependant) per",
+    "column_header": "Dependant 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p43-12",
+   "page": 43,
+   "box": [
+    2035,
+    2343.8,
+    2377,
+    2411
+   ],
+   "kind": "text",
+   "label": "(maximum $5,839 per dependant)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58200 Amount for infirm dependants 18 older age or - I",
+   "table": {
+    "row": 4,
+    "column": 3,
+    "row_label": "(maximum $5,839 dependant) per",
+    "column_header": "Dependant 3"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p43-13",
+   "page": 43,
+   "box": [
+    1211,
+    2442.8,
+    1552,
+    2510
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58200 Amount for infirm dependants 18 older age or - I",
+   "table": {
+    "row": 5,
+    "column": 1,
+    "row_label": "Amount claimed for this dependant line 58160 on in the NB column in Part 3, if any",
+    "column_header": "Dependant 1"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p43-14",
+   "page": 43,
+   "box": [
+    1624,
+    2442.8,
+    1965,
+    2510
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58200 Amount for infirm dependants 18 older age or - I",
+   "table": {
+    "row": 5,
+    "column": 2,
+    "row_label": "Amount claimed for this dependant line 58160 on in the NB column in Part 3, if any",
+    "column_header": "Dependant 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p43-15",
+   "page": 43,
+   "box": [
+    2036,
+    2442.8,
+    2377,
+    2510
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58200 Amount for infirm dependants 18 older age or - I",
+   "table": {
+    "row": 5,
+    "column": 3,
+    "row_label": "Amount claimed for this dependant line 58160 on in the NB column in Part 3, if any",
+    "column_header": "Dependant 3"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p43-16",
+   "page": 43,
+   "box": [
+    2401,
+    2442.8,
+    2419,
+    2510
+   ],
+   "kind": "text",
+   "label": "Amount in the NB claimed column for in this Part dependant 3, if any on line 58160 \u2014 \u2014 \u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Line 58200 Amount for infirm dependants 18 older age or - I",
+   "table": {
+    "row": 5,
+    "column": 4,
+    "row_label": "Amount claimed for this dependant line 58160 on in the NB column in Part 3, if any",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p43-17",
+   "page": 43,
+   "box": [
+    1210,
+    2543.8,
+    1552,
+    2611
+   ],
+   "kind": "text",
+   "label": "line 3 minus line 4 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58200 Amount for infirm dependants 18 older age or - I",
+   "table": {
+    "row": 7,
+    "column": 1,
+    "row_label": "(if \"0\") line 3 minus line 4 negative, enter Add the amounts from line 5 of columns 1, 2, and 3",
+    "column_header": "Dependant 1"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p43-18",
+   "page": 43,
+   "box": [
+    1623,
+    2543.8,
+    1965,
+    2611
+   ],
+   "kind": "text",
+   "label": "line 3 minus line 4 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58200 Amount for infirm dependants 18 older age or - I",
+   "table": {
+    "row": 7,
+    "column": 2,
+    "row_label": "(if \"0\") line 3 minus line 4 negative, enter Add the amounts from line 5 of columns 1, 2, and 3",
+    "column_header": "Dependant 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p43-19",
+   "page": 43,
+   "box": [
+    2035,
+    2542.8,
+    2377,
+    2711
+   ],
+   "kind": "text",
+   "label": "Add line 3 the minus amounts line 4 from (if negative, line 5 of enter columns \"0\") 1, 2, and 3 (and others, if any).",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58200 Amount for infirm dependants 18 older age or - I",
+   "table": {
+    "row": 7,
+    "column": 3,
+    "row_label": "(if \"0\") line 3 minus line 4 negative, enter Add the amounts from line 5 of columns 1, 2, and 3",
+    "column_header": "Dependant 3"
+   },
+   "tick_label": null
+  }
+ ]
+}

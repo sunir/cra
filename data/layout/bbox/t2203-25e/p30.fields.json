@@ -1,0 +1,1001 @@
+{
+ "page": 30,
+ "fields": [
+  {
+   "id": "p30-0",
+   "page": 30,
+   "box": [
+    2036,
+    393.8,
+    2377,
+    461
+   ],
+   "kind": "text",
+   "label": "Enter your taxable income from line 26000 of your return.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p30-1",
+   "page": 30,
+   "box": [
+    586,
+    890,
+    927,
+    936
+   ],
+   "kind": "text",
+   "label": "percentage from line 5",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p30-2",
+   "page": 30,
+   "box": [
+    589,
+    989,
+    924,
+    1074
+   ],
+   "kind": "text",
+   "label": "on taxable income",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 850,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p30-3",
+   "page": 30,
+   "box": [
+    951,
+    989,
+    1286,
+    1074
+   ],
+   "kind": "text",
+   "label": "on taxable income",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": 1212,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p30-4",
+   "page": 30,
+   "box": [
+    1314,
+    989,
+    1649,
+    1074
+   ],
+   "kind": "text",
+   "label": "on taxable income",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": 1575,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p30-5",
+   "page": 30,
+   "box": [
+    1676,
+    989,
+    2011,
+    1074
+   ],
+   "kind": "text",
+   "label": "on taxable income",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": 1937,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p30-6",
+   "page": 30,
+   "box": [
+    2039,
+    989,
+    2374,
+    1074
+   ],
+   "kind": "text",
+   "label": "on taxable income",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p30-7",
+   "page": 30,
+   "box": [
+    2036,
+    1093.8,
+    2377,
+    1161
+   ],
+   "kind": "text",
+   "label": "Nova Scotia tax on taxable income from line 8",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Nova Scotia tax taxable income from line 8 on",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p30-8",
+   "page": 30,
+   "box": [
+    2036,
+    1164,
+    2377,
+    1210
+   ],
+   "kind": "text",
+   "label": "Nova Scotia unallocated tax on split income (complete Form T1206)",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Nova Scotia unallocated split income (complete Form T1206) tax on",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p30-9",
+   "page": 30,
+   "box": [
+    2036,
+    1215,
+    2377,
+    1261
+   ],
+   "kind": "text",
+   "label": "Line 9 plus line 10",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Line 9 plus line 10",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p30-10",
+   "page": 30,
+   "box": [
+    1264,
+    1293.8,
+    1286,
+    1361
+   ],
+   "kind": "text",
+   "label": "in Part 3 of your Form T2203",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "in Part 3 of Form T2203 your",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p30-11",
+   "page": 30,
+   "box": [
+    1586,
+    1293.8,
+    1927,
+    1361
+   ],
+   "kind": "text",
+   "label": "in Part 3 of your Form T2203",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "in Part 3 of Form T2203 your",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p30-12",
+   "page": 30,
+   "box": [
+    1953,
+    1378,
+    1990,
+    1414
+   ],
+   "kind": "tick",
+   "label": "Residents of Nova Scotia only:",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 3,
+    "row_label": "Residents of Nova Scotia only:",
+    "column_header": "12"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p30-13",
+   "page": 30,
+   "box": [
+    1264,
+    1393.8,
+    1286,
+    1461
+   ],
+   "kind": "text",
+   "label": "Nova Scotia dividend tax credit (use Worksheet NS428MJ)",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Nova Scotia dividend tax credit (use Worksheet NS428MJ)",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p30-14",
+   "page": 30,
+   "box": [
+    1586,
+    1393.8,
+    1927,
+    1461
+   ],
+   "kind": "text",
+   "label": "Nova Scotia dividend tax credit (use Worksheet NS428MJ)",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "Nova Scotia dividend tax credit (use Worksheet NS428MJ)",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p30-15",
+   "page": 30,
+   "box": [
+    1953,
+    1476,
+    1990,
+    1512
+   ],
+   "kind": "tick",
+   "label": "Nova Scotia minimum tax carryover:",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 3,
+    "column": 3,
+    "row_label": "Scotia Nova minimum tax carryover:",
+    "column_header": "12"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p30-16",
+   "page": 30,
+   "box": [
+    886,
+    1493.8,
+    1227,
+    1561
+   ],
+   "kind": "text",
+   "label": "Amount from line 40427 of your return",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 4,
+    "column": 0,
+    "row_label": null,
+    "column_header": "in Part 3 of Form T2203 your"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p30-17",
+   "page": 30,
+   "box": [
+    1586,
+    1492.8,
+    1927,
+    1560
+   ],
+   "kind": "text",
+   "label": "57.5%",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 4,
+    "column": 2,
+    "row_label": "Amount from line 40427 of return your",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p30-18",
+   "page": 30,
+   "box": [
+    1586,
+    1565,
+    1927,
+    1611
+   ],
+   "kind": "text",
+   "label": "Add lines 12 to 14.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Add lines 12 14. to",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p30-19",
+   "page": 30,
+   "box": [
+    2036,
+    1542.8,
+    2377,
+    1610
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "Add lines 12 14. to",
+    "column_header": "\u2014"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p30-20",
+   "page": 30,
+   "box": [
+    1586,
+    1615,
+    1927,
+    1661
+   ],
+   "kind": "text",
+   "label": "Line 11 minus line 15 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Line 11 minus line 15 (if negative, enter \"0\")",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p30-21",
+   "page": 30,
+   "box": [
+    2036,
+    1615,
+    2377,
+    1661
+   ],
+   "kind": "text",
+   "label": "Line 11 minus line 15 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 2,
+    "row_label": "Line 11 minus line 15 (if negative, enter \"0\")",
+    "column_header": "\u2014"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p30-22",
+   "page": 30,
+   "box": [
+    1336,
+    1693.8,
+    1677,
+    1761
+   ],
+   "kind": "text",
+   "label": "Amount from line 14 of Part 7 of Form T691",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p30-23",
+   "page": 30,
+   "box": [
+    2036,
+    1692.8,
+    2377,
+    1760
+   ],
+   "kind": "text",
+   "label": "Amount from line 14 of Part 7 of Form T691 X 57.5%",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p30-24",
+   "page": 30,
+   "box": [
+    850.0,
+    686.0,
+    1212.5,
+    737.5
+   ],
+   "kind": "text",
+   "label": "Amount from line 1",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Amount from line 1",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p30-25",
+   "page": 30,
+   "box": [
+    1212.5,
+    686.0,
+    1575.0,
+    737.5
+   ],
+   "kind": "text",
+   "label": "Amount from line 1",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "Amount from line 1",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p30-26",
+   "page": 30,
+   "box": [
+    1575.0,
+    686.0,
+    1937.5,
+    737.5
+   ],
+   "kind": "text",
+   "label": "Amount from line 1",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 3,
+    "row_label": "Amount from line 1",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p30-27",
+   "page": 30,
+   "box": [
+    1937.5,
+    686.0,
+    2377.0,
+    737.5
+   ],
+   "kind": "text",
+   "label": "Amount from line 1",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 4,
+    "row_label": "Amount from line 1",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p30-28",
+   "page": 30,
+   "box": [
+    2300.0,
+    737.5,
+    2377.0,
+    787.5
+   ],
+   "kind": "text",
+   "label": "Line 2 minus line 3 000 \u2014 30,50700 \u2014 61,015,00 \u2014 95,88300 \u2014 154,650/00",
+   "line_number": "000",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 5,
+    "row_label": "Line 2 minus line 3",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p30-29",
+   "page": 30,
+   "box": [
+    850.0,
+    787.5,
+    1212.5,
+    837.5
+   ],
+   "kind": "text",
+   "label": "(cannot be negative)",
+   "line_number": "000",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "(cannot negative) be",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p30-30",
+   "page": 30,
+   "box": [
+    1212.5,
+    787.5,
+    1575.0,
+    837.5
+   ],
+   "kind": "text",
+   "label": "(cannot be negative)",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "(cannot negative) be",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p30-31",
+   "page": 30,
+   "box": [
+    1575.0,
+    787.5,
+    1937.5,
+    837.5
+   ],
+   "kind": "text",
+   "label": "(cannot be negative)",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 3,
+    "row_label": "(cannot negative) be",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p30-32",
+   "page": 30,
+   "box": [
+    1937.5,
+    787.5,
+    2377.0,
+    837.5
+   ],
+   "kind": "text",
+   "label": "(cannot be negative)",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 4,
+    "row_label": "(cannot negative) be",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p30-33",
+   "page": 30,
+   "box": [
+    886,
+    2106.8,
+    1227,
+    2174
+   ],
+   "kind": "text",
+   "label": "in the NS column in Part 3 of your Form T2203",
+   "line_number": "58360",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p30-34",
+   "page": 30,
+   "box": [
+    1586,
+    2106.8,
+    1927,
+    2174
+   ],
+   "kind": "text",
+   "label": "X 8.79% =",
+   "line_number": "58360",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p30-35",
+   "page": 30,
+   "box": [
+    1586,
+    2176,
+    1927,
+    2223
+   ],
+   "kind": "text",
+   "label": "Nova Scotia dividend tax credit from line 13 above",
+   "line_number": "58360",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Nova Scotia dividend tax credit from line 13 above"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p30-36",
+   "page": 30,
+   "box": [
+    1586,
+    2227,
+    1927,
+    2274
+   ],
+   "kind": "text",
+   "label": "Line 21 plus line 22",
+   "line_number": "58360",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Nova Scotia dividend tax credit from line 13 above"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p30-37",
+   "page": 30,
+   "box": [
+    1148,
+    2287,
+    1175,
+    2325
+   ],
+   "kind": "tick",
+   "label": "Percentage of income not allocated to NS:",
+   "line_number": "58360",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Percentage of not allocated to NS: income",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p30-38",
+   "page": 30,
+   "box": [
+    1586,
+    2427,
+    1927,
+    2474
+   ],
+   "kind": "text",
+   "label": "Line 23 multiplied by the percentage from line 26",
+   "line_number": "58360",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p30-39",
+   "page": 30,
+   "box": [
+    2036,
+    2405.8,
+    2377,
+    2473
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": "58360",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p30-40",
+   "page": 30,
+   "box": [
+    2036,
+    2477,
+    2377,
+    2524
+   ],
+   "kind": "text",
+   "label": "Line 20 minus line 27 (if negative, enter \"0\") Adjusted Nova Scotia income tax",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  }
+ ]
+}

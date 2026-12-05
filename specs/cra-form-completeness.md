@@ -31,7 +31,7 @@ Each count is a unique CRA index form ID with evidence for that stage in the ind
 | Raw PDF field candidates extracted | 1194 | 1195 | 1194 |
 | Raw field candidates with bbox | 1104 | 1106 | 1104 |
 | bbox field regions imported | 4 | 0 | 0 |
-| bbox page trees persisted | 3 | 0 | 0 |
+| bbox page trees persisted | 4 | 0 | 0 |
 | Localized description candidates | 1194 | 1195 | 1194 |
 | Written-rule text candidates | 1206 | 1198 | 1182 |
 | Normalized semantic fields persisted | 182 | 182 | 182 |
@@ -46,13 +46,6 @@ Each count is a unique CRA index form ID with evidence for that stage in the ind
 | Localized GIFI descriptions present | 2 | 2 | 2 |
 | Executable tax logic present | 0 | 0 | 0 |
 | Localized written-only rules persisted | 158 | 156 | 155 |
-
-The bbox rows count English source forms with imported regions (4) and stored
-page trees (3); there are no French bbox handoffs yet. The four imports include
-one T2203 mixed-OCR starter marked provisional in
-[`data/layout/bbox/manifest.json`](../data/layout/bbox/manifest.json). Per-form
-rows show the bbox and tree counts separately. Static geometry candidate totals
-can overlap across independent detectors and are not deduplicated by field.
 
 This snapshot has **89 form IDs** with verified read/fill scopes in both languages and **1 additional form ID** with partial static-PDF mappings in both languages. These are field-scope counts, not whole-form coverage; the T2203 static mapping is one of those partial scopes.
 

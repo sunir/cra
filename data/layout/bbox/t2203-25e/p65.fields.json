@@ -1,0 +1,730 @@
+{
+ "page": 65,
+ "fields": [
+  {
+   "id": "p65-0",
+   "page": 65,
+   "box": [
+    2036,
+    206.8,
+    2376,
+    274
+   ],
+   "kind": "text",
+   "label": "Medical expenses from line 33099 of your return",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p65-1",
+   "page": 65,
+   "box": [
+    2035,
+    276,
+    2377,
+    323
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p65-2",
+   "page": 65,
+   "box": [
+    2039,
+    326,
+    2374,
+    424
+   ],
+   "kind": "text",
+   "label": "Line 1 minus line 2 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p65-3",
+   "page": 65,
+   "box": [
+    1211,
+    668.8,
+    1552,
+    736
+   ],
+   "kind": "text",
+   "label": "Medical expenses for other dependant",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Medical for other dependant expenses",
+    "column_header": "Dependant 1"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p65-4",
+   "page": 65,
+   "box": [
+    1624,
+    668.8,
+    1965,
+    736
+   ],
+   "kind": "text",
+   "label": "Medical expenses for other dependant",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 2,
+    "row_label": "Medical for other dependant expenses",
+    "column_header": "Dependant 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p65-5",
+   "page": 65,
+   "box": [
+    2036,
+    668.8,
+    2377,
+    736
+   ],
+   "kind": "text",
+   "label": "Medical expenses for other dependant",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 3,
+    "row_label": "Medical for other dependant expenses",
+    "column_header": "Dependant 3"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p65-6",
+   "page": 65,
+   "box": [
+    1211,
+    767.8,
+    1552,
+    835
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Enter whichever is less: $1,728 3% of the or dependant's net income from line 23600 of their return",
+    "column_header": "Dependant 1"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p65-7",
+   "page": 65,
+   "box": [
+    1624,
+    767.8,
+    1965,
+    835
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "Enter whichever is less: $1,728 3% of the or dependant's net income from line 23600 of their return",
+    "column_header": "Dependant 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p65-8",
+   "page": 65,
+   "box": [
+    2036,
+    767.8,
+    2377,
+    835
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 3,
+    "row_label": "Enter whichever is less: $1,728 3% of the or dependant's net income from line 23600 of their return",
+    "column_header": "Dependant 3"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p65-9",
+   "page": 65,
+   "box": [
+    1210,
+    840,
+    1552,
+    886
+   ],
+   "kind": "text",
+   "label": "Line 1 minus line 2 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 3,
+    "column": 1,
+    "row_label": "Line 1 minus line 2 (if negative, enter \"0\") Add the from line for columns and amounts 3 1, 2, 3",
+    "column_header": "Dependant 1"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p65-10",
+   "page": 65,
+   "box": [
+    1623,
+    840,
+    1965,
+    886
+   ],
+   "kind": "text",
+   "label": "Line 1 minus line 2 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 3,
+    "column": 2,
+    "row_label": "Line 1 minus line 2 (if negative, enter \"0\") Add the from line for columns and amounts 3 1, 2, 3",
+    "column_header": "Dependant 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p65-11",
+   "page": 65,
+   "box": [
+    2035,
+    840,
+    2377,
+    999
+   ],
+   "kind": "text",
+   "label": "Add Line the 1 minus amounts line 2 from (if negative, line 3 for enter columns \"0\") 1, 2, and 3 (and others, if any).",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 3,
+    "column": 3,
+    "row_label": "Line 1 minus line 2 (if negative, enter \"0\") Add the from line for columns and amounts 3 1, 2, 3",
+    "column_header": "Dependant 3"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p65-12",
+   "page": 65,
+   "box": [
+    1211,
+    1118.8,
+    1552,
+    1186
+   ],
+   "kind": "text",
+   "label": "Amount from line 12000 of your return",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": "A",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p65-13",
+   "page": 65,
+   "box": [
+    1211,
+    1189,
+    1552,
+    1235
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": "B",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p65-14",
+   "page": 65,
+   "box": [
+    2036,
+    1168.8,
+    2377,
+    1236
+   ],
+   "kind": "text",
+   "label": "0.7835%",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p65-15",
+   "page": 65,
+   "box": [
+    1210,
+    1240,
+    1552,
+    1286
+   ],
+   "kind": "text",
+   "label": "Amount A minus amount B",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": "B",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p65-16",
+   "page": 65,
+   "box": [
+    2037.5,
+    1237.5,
+    2375.0,
+    1287.5
+   ],
+   "kind": "text",
+   "label": "Amount A minus amount B - 8%",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p65-17",
+   "page": 65,
+   "box": [
+    2037.5,
+    1287.5,
+    2375.0,
+    1387.5
+   ],
+   "kind": "text",
+   "label": "Enter Line 1 this plus amount line 2 on line 13 of Form MB428MJ in Part 4.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p65-18",
+   "page": 65,
+   "box": [
+    1623,
+    2040,
+    1965,
+    2086
+   ],
+   "kind": "text",
+   "label": "Line 3 multiplied by the percentage from line 4",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 31 Manitoba political contribution tax credit - -",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p65-19",
+   "page": 65,
+   "box": [
+    2035,
+    2040,
+    2377,
+    2086
+   ],
+   "kind": "text",
+   "label": "Line 3 multiplied by the percentage from line 4",
+   "line_number": "100",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 31 Manitoba political contribution tax credit - -",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p65-20",
+   "page": 65,
+   "box": [
+    1626,
+    2139,
+    1961,
+    2236
+   ],
+   "kind": "text",
+   "label": "Line 5 plus line 6",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": 1887,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 31 Manitoba political contribution tax credit - -",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p65-21",
+   "page": 65,
+   "box": [
+    2039,
+    2139,
+    2374,
+    2236
+   ],
+   "kind": "text",
+   "label": "Line 5 plus line 6",
+   "line_number": "100",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 31 Manitoba political contribution tax credit - -",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p65-22",
+   "page": 65,
+   "box": [
+    1475.0,
+    1786.0,
+    1887.5,
+    1887.5
+   ],
+   "kind": "text",
+   "label": "from Enter line your 61794 total political of Form contributions MB428MJ in Part 4.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Line 31 Manitoba political contribution tax credit - -",
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Enter your total political contributions from line 61794 of Form MB428MJ in Part 4.",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p65-23",
+   "page": 65,
+   "box": [
+    1887.5,
+    1786.0,
+    2377.0,
+    1887.5
+   ],
+   "kind": "text",
+   "label": "from Enter line your 61794 total political of Form contributions MB428MJ in Part 4.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 31 Manitoba political contribution tax credit - -",
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "Enter your total political contributions from line 61794 of Form MB428MJ in Part 4.",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p65-24",
+   "page": 65,
+   "box": [
+    2300.0,
+    1887.5,
+    2377.0,
+    1937.5
+   ],
+   "kind": "text",
+   "label": "\u2014 000 \u2014 400 100 \u2014 750,00",
+   "line_number": "100",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Line 31 Manitoba political contribution tax credit - -",
+   "table": {
+    "row": 1,
+    "column": 3,
+    "row_label": "\u2014",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p65-25",
+   "page": 65,
+   "box": [
+    1475.0,
+    1937.5,
+    1887.5,
+    1987.5
+   ],
+   "kind": "text",
+   "label": "Line 1 minus line 2 (cannot be negative)",
+   "line_number": "100",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Line 31 Manitoba political contribution tax credit - -",
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Line 1 minus line 2 (cannot be negative)",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p65-26",
+   "page": 65,
+   "box": [
+    1887.5,
+    1937.5,
+    2377.0,
+    1987.5
+   ],
+   "kind": "text",
+   "label": "Line 1 minus line 2 (cannot be negative)",
+   "line_number": "100",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 31 Manitoba political contribution tax credit - -",
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "Line 1 minus line 2 (cannot be negative)",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p65-27",
+   "page": 65,
+   "box": [
+    1212.5,
+    2037.5,
+    1550.0,
+    2087.5
+   ],
+   "kind": "text",
+   "label": "Line 3 multiplied by the percentage from line 4",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1475.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 31 Manitoba political contribution tax credit - -",
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p65-28",
+   "page": 65,
+   "box": [
+    1212.5,
+    2087.5,
+    1550.0,
+    2137.5
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1475.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 31 Manitoba political contribution tax credit - -",
+   "table": {
+    "row": 1,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p65-29",
+   "page": 65,
+   "box": [
+    1212.5,
+    2137.5,
+    1550.0,
+    2237.5
+   ],
+   "kind": "text",
+   "label": "Enter Line 5 this plus amount line 6 on line 31 of Form MB428MJ in Part 4.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1475.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 31 Manitoba political contribution tax credit - -",
+   "table": {
+    "row": 2,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  }
+ ]
+}

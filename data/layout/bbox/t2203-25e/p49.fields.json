@@ -1,0 +1,245 @@
+{
+ "page": 49,
+ "fields": [
+  {
+   "id": "p49-0",
+   "page": 49,
+   "box": [
+    2036,
+    543.8,
+    2376,
+    611
+   ],
+   "kind": "text",
+   "label": "Amount from line 10100 of your return",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Amount from line 10100 of your return"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p49-1",
+   "page": 49,
+   "box": [
+    2036,
+    614,
+    2376,
+    660
+   ],
+   "kind": "text",
+   "label": "Amount from line 10400 of your return",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Amount from line 10100 of your return"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p49-2",
+   "page": 49,
+   "box": [
+    2036,
+    665,
+    2376,
+    711
+   ],
+   "kind": "text",
+   "label": "Line 1 plus line 2",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Amount from line 10100 of your return"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p49-3",
+   "page": 49,
+   "box": [
+    2036,
+    765,
+    2376,
+    811
+   ],
+   "kind": "text",
+   "label": "(maximum $875)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Line 3 multiplied by the from line 4 percentage",
+    "column_header": "5.05%"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p49-4",
+   "page": 49,
+   "box": [
+    1475.0,
+    1212.5,
+    1887.5,
+    1262.5
+   ],
+   "kind": "text",
+   "label": "Add lines 6 to 8.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 3,
+    "column": 1,
+    "row_label": "Add lines 6 to 8.",
+    "column_header": "6"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p49-5",
+   "page": 49,
+   "box": [
+    1887.5,
+    1500.0,
+    1964.5,
+    1600.0
+   ],
+   "kind": "text",
+   "label": "(if Line negative, 9 minus enter line 12 \"0\") Your adjusted net income",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 3,
+    "column": 2,
+    "row_label": "Line 9 minus line 12 (if negative, enter \"0\") Your adjusted net income",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p49-6",
+   "page": 49,
+   "box": [
+    2036,
+    1968.8,
+    2376,
+    2036
+   ],
+   "kind": "text",
+   "label": "Amount from line 5 above (maximum $875)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p49-7",
+   "page": 49,
+   "box": [
+    1624,
+    2039,
+    1965,
+    2086
+   ],
+   "kind": "text",
+   "label": "Amount from line 13 above",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p49-8",
+   "page": 49,
+   "box": [
+    2035,
+    2217.8,
+    2377,
+    2285
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p49-9",
+   "page": 49,
+   "box": [
+    2039,
+    2289,
+    2374,
+    2386
+   ],
+   "kind": "text",
+   "label": "Line 14 minus line 19 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  }
+ ]
+}

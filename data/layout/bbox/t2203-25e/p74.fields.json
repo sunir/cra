@@ -1,0 +1,856 @@
+{
+ "page": 74,
+ "fields": [
+  {
+   "id": "p74-0",
+   "page": 74,
+   "box": [
+    2036,
+    393.8,
+    2377,
+    461
+   ],
+   "kind": "text",
+   "label": "Enter your taxable income from line 26000 of your return.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p74-1",
+   "page": 74,
+   "box": [
+    1236,
+    693.8,
+    1577,
+    761
+   ],
+   "kind": "text",
+   "label": "Amount from line 1",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p74-2",
+   "page": 74,
+   "box": [
+    1636,
+    693.8,
+    1977,
+    761
+   ],
+   "kind": "text",
+   "label": "Amount from line 1",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p74-3",
+   "page": 74,
+   "box": [
+    2036,
+    693.8,
+    2377,
+    761
+   ],
+   "kind": "text",
+   "label": "Amount from line 1",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p74-4",
+   "page": 74,
+   "box": [
+    1236,
+    815,
+    1577,
+    861
+   ],
+   "kind": "text",
+   "label": "Line 2 minus line 3 (cannot be negative)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p74-5",
+   "page": 74,
+   "box": [
+    1636,
+    815,
+    1977,
+    861
+   ],
+   "kind": "text",
+   "label": "Line 2 minus line 3 (cannot be negative)",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p74-6",
+   "page": 74,
+   "box": [
+    1636,
+    915,
+    1977,
+    961
+   ],
+   "kind": "text",
+   "label": "Line 4 multiplied by the percentage from line 5",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p74-7",
+   "page": 74,
+   "box": [
+    1639,
+    1014,
+    1974,
+    1111
+   ],
+   "kind": "text",
+   "label": "Line 6 plus line 7",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": 1900,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p74-8",
+   "page": 74,
+   "box": [
+    2039,
+    1014,
+    2374,
+    1111
+   ],
+   "kind": "text",
+   "label": "Line 6 plus line 7",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p74-9",
+   "page": 74,
+   "box": [
+    1236,
+    1343.8,
+    1577,
+    1411
+   ],
+   "kind": "text",
+   "label": "Amount from line 1",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p74-10",
+   "page": 74,
+   "box": [
+    1636,
+    1343.8,
+    1977,
+    1411
+   ],
+   "kind": "text",
+   "label": "Amount from line 1",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p74-11",
+   "page": 74,
+   "box": [
+    2036,
+    1343.8,
+    2377,
+    1411
+   ],
+   "kind": "text",
+   "label": "Amount from line 1",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p74-12",
+   "page": 74,
+   "box": [
+    1236,
+    1465,
+    1577,
+    1511
+   ],
+   "kind": "text",
+   "label": "Line 9 minus line 10 (cannot be negative)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p74-13",
+   "page": 74,
+   "box": [
+    1639,
+    1664,
+    1974,
+    1761
+   ],
+   "kind": "text",
+   "label": "Line 13 plus line 14",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": 1900,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p74-14",
+   "page": 74,
+   "box": [
+    2039,
+    1664,
+    2374,
+    1761
+   ],
+   "kind": "text",
+   "label": "Line 13 plus line 14",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p74-15",
+   "page": 74,
+   "box": [
+    2036,
+    1856.8,
+    2377,
+    1924
+   ],
+   "kind": "text",
+   "label": "Alberta tax on taxable income from line 8 or line 15",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Alberta taxable income from line line tax on 8 or 15",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p74-16",
+   "page": 74,
+   "box": [
+    2036,
+    1926,
+    2377,
+    1973
+   ],
+   "kind": "text",
+   "label": "Alberta unallocated tax on split income (complete Form T1206)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Alberta unallocated tax split income (complete Form T1206) on",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p74-17",
+   "page": 74,
+   "box": [
+    2036,
+    1977,
+    2377,
+    2024
+   ],
+   "kind": "text",
+   "label": "Line 16 plus line 17",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 3,
+    "column": 1,
+    "row_label": "Line 16 plus line 17",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p74-18",
+   "page": 74,
+   "box": [
+    1586,
+    2056.8,
+    1927,
+    2124
+   ],
+   "kind": "text",
+   "label": "of your Form T2203",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "of Form T2203 your",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p74-19",
+   "page": 74,
+   "box": [
+    1951,
+    2141,
+    1989,
+    2176
+   ],
+   "kind": "tick",
+   "label": "Residents of Alberta only:",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 2,
+    "row_label": "Residents of Alberta only:",
+    "column_header": "19"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p74-20",
+   "page": 74,
+   "box": [
+    1586,
+    2156.8,
+    1927,
+    2224
+   ],
+   "kind": "text",
+   "label": "Alberta dividend tax credit (use Worksheet AB428MJ)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Alberta dividend tax credit (use Worksheet AB428MJ)",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p74-21",
+   "page": 74,
+   "box": [
+    1951,
+    2239,
+    1989,
+    2274
+   ],
+   "kind": "tick",
+   "label": "Alberta minimum tax carryover:",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 3,
+    "column": 2,
+    "row_label": "Alberta minimum tax carryover:",
+    "column_header": "19"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p74-22",
+   "page": 74,
+   "box": [
+    849,
+    2256.8,
+    1190,
+    2324
+   ],
+   "kind": "text",
+   "label": "Amount from line 40427 of your return",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 4,
+    "column": 0,
+    "row_label": null,
+    "column_header": "of Form T2203 your"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p74-23",
+   "page": 74,
+   "box": [
+    1586,
+    2255.8,
+    1927,
+    2323
+   ],
+   "kind": "text",
+   "label": "35%",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 4,
+    "column": 1,
+    "row_label": "Amount from line 40427 of your return",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p74-24",
+   "page": 74,
+   "box": [
+    1586,
+    2327,
+    1927,
+    2374
+   ],
+   "kind": "text",
+   "label": "Add lines 19 to 21.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Add lines 19 to 21.",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p74-25",
+   "page": 74,
+   "box": [
+    2036,
+    2305.8,
+    2377,
+    2373
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "Add lines 19 to 21.",
+    "column_header": "\u2014"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p74-26",
+   "page": 74,
+   "box": [
+    1586,
+    2377,
+    1927,
+    2424
+   ],
+   "kind": "text",
+   "label": "Line 18 minus line 22 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Line 18 minus line 22 (if negative, enter \"0\")",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p74-27",
+   "page": 74,
+   "box": [
+    2036,
+    2377,
+    2377,
+    2424
+   ],
+   "kind": "text",
+   "label": "Line 18 minus line 22 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 2,
+    "row_label": "Line 18 minus line 22 (if negative, enter \"0\")",
+    "column_header": "\u2014"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p74-28",
+   "page": 74,
+   "box": [
+    1299,
+    2456.8,
+    1640,
+    2524
+   ],
+   "kind": "text",
+   "label": "Form T691: line 1 minus line 2 of Part 7",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p74-29",
+   "page": 74,
+   "box": [
+    2036,
+    2455.8,
+    2377,
+    2523
+   ],
+   "kind": "text",
+   "label": "Form T691: line 1 minus line 2 of Part 7 X 35%",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p74-30",
+   "page": 74,
+   "box": [
+    1237.5,
+    912.5,
+    1575.0,
+    962.5
+   ],
+   "kind": "text",
+   "label": "Line 4 multiplied by the percentage from line 5",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1500.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p74-31",
+   "page": 74,
+   "box": [
+    1237.5,
+    962.5,
+    1575.0,
+    1012.5
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1500.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p74-32",
+   "page": 74,
+   "box": [
+    1237.5,
+    1012.5,
+    1575.0,
+    1112.5
+   ],
+   "kind": "text",
+   "label": "Alberta Line 6 plus tax line on taxable 7 income",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1500.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p74-33",
+   "page": 74,
+   "box": [
+    1237.5,
+    1562.5,
+    1575.0,
+    1612.5
+   ],
+   "kind": "text",
+   "label": "Line 11 multiplied by the percentage from line 12",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1500.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 0,
+    "row_label": null,
+    "column_header": "X"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p74-34",
+   "page": 74,
+   "box": [
+    1500.0,
+    1612.5,
+    1575.0,
+    1662.5
+   ],
+   "kind": "text",
+   "label": "17,553.04",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "17,553.04",
+    "column_header": "13%"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p74-35",
+   "page": 74,
+   "box": [
+    1237.5,
+    1662.5,
+    1575.0,
+    1762.5
+   ],
+   "kind": "text",
+   "label": "Alberta Line 13 plus tax on line taxable 14 income",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1500.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 3,
+    "column": 0,
+    "row_label": null,
+    "column_header": "X"
+   },
+   "tick_label": null
+  }
+ ]
+}

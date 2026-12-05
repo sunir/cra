@@ -1,0 +1,1038 @@
+{
+ "page": 66,
+ "fields": [
+  {
+   "id": "p66-0",
+   "page": 66,
+   "box": [
+    2036,
+    393.8,
+    2377,
+    461
+   ],
+   "kind": "text",
+   "label": "Enter your taxable income from line 26000 of your return.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p66-1",
+   "page": 66,
+   "box": [
+    1136,
+    668.8,
+    1477,
+    736
+   ],
+   "kind": "text",
+   "label": "Amount from line 1",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Line 1 is"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p66-2",
+   "page": 66,
+   "box": [
+    1586,
+    668.8,
+    1927,
+    736
+   ],
+   "kind": "text",
+   "label": "Amount from line 1",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Amount from line 1",
+    "column_header": "$53,463 but not"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p66-3",
+   "page": 66,
+   "box": [
+    2036,
+    668.8,
+    2377,
+    736
+   ],
+   "kind": "text",
+   "label": "Amount from line 1",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "Amount from line 1",
+    "column_header": "Line 1 is more"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p66-4",
+   "page": 66,
+   "box": [
+    1136,
+    790,
+    1477,
+    836
+   ],
+   "kind": "text",
+   "label": "Line 2 minus line 3 (cannot be negative)",
+   "line_number": "000",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 4,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Line 1 is"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p66-5",
+   "page": 66,
+   "box": [
+    1586,
+    790,
+    1927,
+    836
+   ],
+   "kind": "text",
+   "label": "Line 2 minus line 3 (cannot be negative)",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 4,
+    "column": 1,
+    "row_label": "Line 2 minus line 3 (cannot be negative)",
+    "column_header": "$53,463 but not"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p66-6",
+   "page": 66,
+   "box": [
+    2036,
+    790,
+    2377,
+    836
+   ],
+   "kind": "text",
+   "label": "Line 2 minus line 3 (cannot be negative)",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 4,
+    "column": 2,
+    "row_label": "Line 2 minus line 3 (cannot be negative)",
+    "column_header": "Line 1 is more"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p66-7",
+   "page": 66,
+   "box": [
+    1586,
+    890,
+    1927,
+    936
+   ],
+   "kind": "text",
+   "label": "Line 4 multiplied by the percentage from line 5",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 6,
+    "column": 1,
+    "row_label": "Line multiplied by the from line 4 percentage 5",
+    "column_header": "$53,463 but not"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p66-8",
+   "page": 66,
+   "box": [
+    2036,
+    890,
+    2377,
+    936
+   ],
+   "kind": "text",
+   "label": "Line 4 multiplied by the percentage from line 5",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 6,
+    "column": 2,
+    "row_label": "Line multiplied by the from line 4 percentage 5",
+    "column_header": "Line 1 is more"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p66-9",
+   "page": 66,
+   "box": [
+    2039,
+    989,
+    2374,
+    1086
+   ],
+   "kind": "text",
+   "label": "Line 6 plus line 7",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p66-10",
+   "page": 66,
+   "box": [
+    2036,
+    1106.8,
+    2377,
+    1174
+   ],
+   "kind": "text",
+   "label": "Saskatchewan tax on taxable income from line 8",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Saskatchewan tax taxable income on"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p66-11",
+   "page": 66,
+   "box": [
+    2036,
+    1205.8,
+    2377,
+    1273
+   ],
+   "kind": "text",
+   "label": "61499 \u2014",
+   "line_number": "61499",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p66-12",
+   "page": 66,
+   "box": [
+    2036,
+    1277,
+    2377,
+    1324
+   ],
+   "kind": "text",
+   "label": "Line 9 minus line 10",
+   "line_number": "61499",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Line 9 minus line 10"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p66-13",
+   "page": 66,
+   "box": [
+    2036,
+    1326,
+    2377,
+    1373
+   ],
+   "kind": "text",
+   "label": "Saskatchewan unallocated tax on split income (complete Form T1206)",
+   "line_number": "61499",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Line 9 minus line 10"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p66-14",
+   "page": 66,
+   "box": [
+    2036,
+    1377,
+    2377,
+    1424
+   ],
+   "kind": "text",
+   "label": "Line 11 plus line 12",
+   "line_number": "61499",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Line 9 minus line 10"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p66-15",
+   "page": 66,
+   "box": [
+    1586,
+    1456.8,
+    1927,
+    1524
+   ],
+   "kind": "text",
+   "label": "in the SK column in Part 3 of your Form T2203",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": "in the SK column in Part 3 of your Form T2203"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p66-16",
+   "page": 66,
+   "box": [
+    1953,
+    1540,
+    1990,
+    1576
+   ],
+   "kind": "tick",
+   "label": "Residents of Saskatchewan only:",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Saskatchewan Residents of only:",
+    "column_header": "14"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p66-17",
+   "page": 66,
+   "box": [
+    1586,
+    1556.8,
+    1927,
+    1624
+   ],
+   "kind": "text",
+   "label": "Saskatchewan dividend tax credit (use Worksheet SK428MJ)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 0,
+    "row_label": null,
+    "column_header": "in the SK column in Part 3 of your Form T2203"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p66-18",
+   "page": 66,
+   "box": [
+    886,
+    1656.8,
+    1227,
+    1724
+   ],
+   "kind": "text",
+   "label": "Amount from line 40427 of your return",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p66-19",
+   "page": 66,
+   "box": [
+    1586,
+    1655.8,
+    1927,
+    1723
+   ],
+   "kind": "text",
+   "label": "X 50%",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p66-20",
+   "page": 66,
+   "box": [
+    1586,
+    1727,
+    1927,
+    1774
+   ],
+   "kind": "text",
+   "label": "Add lines 14 to 16.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p66-21",
+   "page": 66,
+   "box": [
+    2036,
+    1705.8,
+    2377,
+    1773
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": "61499",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p66-22",
+   "page": 66,
+   "box": [
+    2036,
+    1777,
+    2377,
+    1824
+   ],
+   "kind": "text",
+   "label": "Line 13 minus line 17 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p66-23",
+   "page": 66,
+   "box": [
+    1336,
+    1856.8,
+    1677,
+    1924
+   ],
+   "kind": "text",
+   "label": "Form T691: line 1 minus line 2 of Part 7",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p66-24",
+   "page": 66,
+   "box": [
+    2036,
+    1855.8,
+    2377,
+    1923
+   ],
+   "kind": "text",
+   "label": "X 50%",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p66-25",
+   "page": 66,
+   "box": [
+    2036,
+    1927,
+    2377,
+    1974
+   ],
+   "kind": "text",
+   "label": "Line 18 plus line 19",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p66-26",
+   "page": 66,
+   "box": [
+    2036,
+    2027,
+    2377,
+    2074
+   ],
+   "kind": "text",
+   "label": "Line 20 multiplied by the percentage from line 21",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p66-27",
+   "page": 66,
+   "box": [
+    886,
+    2281.8,
+    1227,
+    2349
+   ],
+   "kind": "text",
+   "label": "in Part 3 of your Form T2203",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p66-28",
+   "page": 66,
+   "box": [
+    1586,
+    2281.8,
+    1927,
+    2349
+   ],
+   "kind": "text",
+   "label": "X 10.5%",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p66-29",
+   "page": 66,
+   "box": [
+    1586,
+    2351,
+    1927,
+    2398
+   ],
+   "kind": "text",
+   "label": "Saskatchewan dividend tax credit from line 15 above",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Saskatchewan dividend tax credit from line 15 above"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p66-30",
+   "page": 66,
+   "box": [
+    1586,
+    2402,
+    1927,
+    2449
+   ],
+   "kind": "text",
+   "label": "Line 23 plus line 24",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Saskatchewan dividend tax credit from line 15 above"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p66-31",
+   "page": 66,
+   "box": [
+    1148,
+    2459,
+    1175,
+    2500
+   ],
+   "kind": "text",
+   "label": "Percentage of income not allocated to SK:",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Percentage of income not allocated to SK:",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p66-32",
+   "page": 66,
+   "box": [
+    1586,
+    2602,
+    1927,
+    2649
+   ],
+   "kind": "text",
+   "label": "Line 25 multiplied by the percentage from line 28",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p66-33",
+   "page": 66,
+   "box": [
+    2036,
+    2580.8,
+    2377,
+    2648
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p66-34",
+   "page": 66,
+   "box": [
+    2036,
+    2652,
+    2377,
+    2699
+   ],
+   "kind": "text",
+   "label": "Adjusted Saskatchewan income tax",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Line 22 minus line 29 (if negative, enter \"0\")",
+    "column_header": "Adjusted Saskatchewan income tax"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p66-35",
+   "page": 66,
+   "box": [
+    2036,
+    2701,
+    2377,
+    2748
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Provincial foreign credit (complete Form T2036) tax",
+    "column_header": "Adjusted Saskatchewan income tax"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p66-36",
+   "page": 66,
+   "box": [
+    2036,
+    2752,
+    2377,
+    2799
+   ],
+   "kind": "text",
+   "label": "Line 30 minus line 31 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p66-37",
+   "page": 66,
+   "box": [
+    1137.5,
+    887.5,
+    1475.0,
+    937.5
+   ],
+   "kind": "text",
+   "label": "Line 4 multiplied by the percentage from line 5",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1400.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p66-38",
+   "page": 66,
+   "box": [
+    1137.5,
+    937.5,
+    1400.0,
+    987.5
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p66-39",
+   "page": 66,
+   "box": [
+    1137.5,
+    987.5,
+    1475.0,
+    1087.5
+   ],
+   "kind": "text",
+   "label": "Saskatchewan Line 6 plus line 7 tax on taxable income",
+   "line_number": "000",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": 1400.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p66-40",
+   "page": 66,
+   "box": [
+    1587.5,
+    887.5,
+    1925.0,
+    937.5
+   ],
+   "kind": "text",
+   "label": "Line 4 multiplied by the percentage from line 5",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": 1850.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p66-41",
+   "page": 66,
+   "box": [
+    1850.0,
+    937.5,
+    1925.0,
+    987.5
+   ],
+   "kind": "text",
+   "label": "5,61362",
+   "line_number": "000",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "5,61362",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p66-42",
+   "page": 66,
+   "box": [
+    1587.5,
+    987.5,
+    1925.0,
+    1087.5
+   ],
+   "kind": "text",
+   "label": "Saskatchewan Line 6 plus line 7 tax on taxable income",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": 1850.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  }
+ ]
+}

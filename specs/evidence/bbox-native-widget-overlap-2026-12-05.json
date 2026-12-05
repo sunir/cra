@@ -4,7 +4,7 @@
   "experiment": {
     "project": "P6",
     "hypothesis": "bbox field records and page trees can be imported and matched to CRA-native PDF controls with code-only geometry, without an LLM",
-    "result": "On unseen T1 General 5000-R, bbox matched 186/278 fillable controls and linked 137/205 sure-tier regions; T2 and Schedule 1 development results were 334/346 and 143/145."
+    "result": "The code-only importer loaded all four final frozen-OCR packages. T2 and Schedule 1 development packages matched 334/346 and 143/145 fillable controls. Final T1 package matched 190/278 controls (139/211 sure regions linked) after bbox tuning on a blank form; the earlier frozen blind score remains 186/278 before tuning. Print-only T2203 imported 3,111 valid regions from 3,114 records across 106 pages, with 3 rejected degenerate boxes."
   },
   "method": {
     "geometry": "same-page maximum one-to-one bipartite matching",
@@ -19,16 +19,16 @@
       "source_pdf": "data/sources/t2/t2-fill-26e.pdf",
       "source_sha256": "0b242d7ea6f05b532dcb6718d8a7946981b212aa598b679064171a02ba94aaa1",
       "bbox_split": "dev",
-      "bbox_version": "7561055d33ef3f3e2f63d0d6a763e314c0b0aec4 2026-12-05 00:52:32 -0500",
+      "bbox_version": "5b5205e7e5dc496926749935c4d0ce95e04a3e83 2026-12-05 02:54:37 -0500",
       "ocr_version": "1.0.0+92d1a3c",
       "ocr_mixed": false,
       "page_count": 9,
       "imported_candidate_count": 442,
       "imported_page_tree_count": 9,
       "confidence_counts": {
+        "sure": 397,
         "likely": 0,
-        "review": 45,
-        "sure": 397
+        "review": 45
       },
       "rejected_candidate_count": 0,
       "bbox_handoff_match_counts": {
@@ -47,19 +47,19 @@
         "sure_records_with_a_control": 334
       },
       "native_match_counts": {
-        "buttons": 22,
         "controls": 368,
+        "buttons": 22,
         "matched": 334,
+        "unmatched": 12,
         "matched_kind_agrees": 330,
         "records": 442,
-        "records_by_confidence": {
-          "likely": 0,
-          "review": 45,
-          "sure": 397
-        },
         "records_with_no_control": 108,
-        "sure_records_with_a_control": 334,
-        "unmatched": 12
+        "records_by_confidence": {
+          "sure": 397,
+          "likely": 0,
+          "review": 45
+        },
+        "sure_records_with_a_control": 334
       },
       "geometry_score": {
         "schema": "cra.bbox-widget-score/1",
@@ -103,23 +103,24 @@
         }
       },
       "review_status": "review_required",
-      "writable": false
+      "writable": false,
+      "bbox_split_meaning": "bbox used this form to tune; not a blind result"
     },
     {
       "form": "t2sch1-fill-25e",
       "source_pdf": "data/sources/t2-schedules/t2sch1-fill-25e.pdf",
       "source_sha256": "d439f64ad3477ed2f6bead8a67f2401942bd881fb3b224222f5a9d93de010514",
       "bbox_split": "dev",
-      "bbox_version": "7561055d33ef3f3e2f63d0d6a763e314c0b0aec4 2026-12-05 00:52:32 -0500",
+      "bbox_version": "5b5205e7e5dc496926749935c4d0ce95e04a3e83 2026-12-05 02:54:37 -0500",
       "ocr_version": "1.0.0+92d1a3c",
       "ocr_mixed": false,
       "page_count": 4,
       "imported_candidate_count": 160,
       "imported_page_tree_count": 4,
       "confidence_counts": {
+        "sure": 148,
         "likely": 0,
-        "review": 12,
-        "sure": 148
+        "review": 12
       },
       "rejected_candidate_count": 0,
       "bbox_handoff_match_counts": {
@@ -138,19 +139,19 @@
         "sure_records_with_a_control": 143
       },
       "native_match_counts": {
-        "buttons": 4,
         "controls": 149,
+        "buttons": 4,
         "matched": 143,
+        "unmatched": 2,
         "matched_kind_agrees": 143,
         "records": 160,
-        "records_by_confidence": {
-          "likely": 0,
-          "review": 12,
-          "sure": 148
-        },
         "records_with_no_control": 17,
-        "sure_records_with_a_control": 143,
-        "unmatched": 2
+        "records_by_confidence": {
+          "sure": 148,
+          "likely": 0,
+          "review": 12
+        },
+        "sure_records_with_a_control": 143
       },
       "geometry_score": {
         "schema": "cra.bbox-widget-score/1",
@@ -194,54 +195,55 @@
         }
       },
       "review_status": "review_required",
-      "writable": false
+      "writable": false,
+      "bbox_split_meaning": "bbox used this form to tune; not a blind result"
     },
     {
       "form": "5000-r-fill-25e",
       "source_pdf": "data/sources/t1-national/5000-r-fill-25e.pdf",
       "source_sha256": "7ae0da92bce93773648c3ff52da87e2d37b4aab467503cf9d99ef0034239c591",
-      "bbox_split": "unseen (not in bbox split; reported blind)",
-      "bbox_version": "7561055d33ef3f3e2f63d0d6a763e314c0b0aec4 2026-12-05 00:52:32 -0500",
+      "bbox_split": "tuned-after-blank",
+      "bbox_version": "5b5205e7e5dc496926749935c4d0ce95e04a3e83 2026-12-05 02:54:37 -0500",
       "ocr_version": "1.0.0+92d1a3c",
       "ocr_mixed": false,
       "page_count": 8,
-      "imported_candidate_count": 406,
+      "imported_candidate_count": 397,
       "imported_page_tree_count": 8,
       "confidence_counts": {
-        "likely": 110,
-        "review": 91,
-        "sure": 205
+        "sure": 211,
+        "likely": 112,
+        "review": 74
       },
       "rejected_candidate_count": 0,
       "bbox_handoff_match_counts": {
         "controls": 286,
         "buttons": 8,
-        "matched": 186,
-        "unmatched": 92,
-        "matched_kind_agrees": 186,
-        "records": 406,
-        "records_with_no_control": 220,
+        "matched": 190,
+        "unmatched": 88,
+        "matched_kind_agrees": 190,
+        "records": 397,
+        "records_with_no_control": 207,
         "records_by_confidence": {
-          "sure": 205,
-          "likely": 110,
-          "review": 91
+          "sure": 211,
+          "likely": 112,
+          "review": 74
         },
-        "sure_records_with_a_control": 137
+        "sure_records_with_a_control": 139
       },
       "native_match_counts": {
-        "buttons": 8,
         "controls": 286,
-        "matched": 186,
-        "matched_kind_agrees": 186,
-        "records": 406,
+        "buttons": 8,
+        "matched": 190,
+        "unmatched": 88,
+        "matched_kind_agrees": 190,
+        "records": 397,
+        "records_with_no_control": 207,
         "records_by_confidence": {
-          "likely": 110,
-          "review": 91,
-          "sure": 205
+          "sure": 211,
+          "likely": 112,
+          "review": 74
         },
-        "records_with_no_control": 220,
-        "sure_records_with_a_control": 137,
-        "unmatched": 92
+        "sure_records_with_a_control": 139
       },
       "geometry_score": {
         "schema": "cra.bbox-widget-score/1",
@@ -285,26 +287,48 @@
         }
       },
       "review_status": "review_required",
-      "writable": false
+      "writable": false,
+      "bbox_split_meaning": "first read blind (2026-12-05, bbox 7561055); bbox tuned on it since",
+      "geometry_score_note": "The 186/278 score is the earlier blind handoff. This final package was tuned after examining a blank T1 and is diagnostic, not blind."
     },
     {
       "form": "t2203-25e",
       "source_pdf": "data/sources/t1-t2203/t2203-25e.pdf",
       "source_sha256": "a78d849d0dfe286e7b9750acf8bfccc494c9e59ae3e1d9415c64e379c8d7c48d",
-      "imported_candidate_count": 3117,
-      "imported_page_tree_count": 0,
+      "imported_candidate_count": 3114,
+      "imported_page_tree_count": 106,
       "confidence_counts": {
+        "sure": 2296,
         "likely": 453,
-        "review": 373,
-        "sure": 2291
+        "review": 365
       },
-      "rejected_candidate_count": 3,
+      "rejected_candidate_count": 0,
       "native_match_counts": null,
       "geometry_score": null,
       "review_status": "review_required",
       "writable": false,
       "status": "superseded_provisional_mixed_ocr_replacement_pending",
-      "ocr_mixed": true
+      "ocr_mixed": false,
+      "bbox_version": "5b5205e7e5dc496926749935c4d0ce95e04a3e83 2026-12-05 02:54:37 -0500",
+      "ocr_version": "1.0.0+92d1a3c",
+      "bbox_split": "unseen",
+      "bbox_split_meaning": "in no bbox split; bbox never tuned on it",
+      "page_count": 106,
+      "bbox_handoff_match_counts": {
+        "controls": 0,
+        "buttons": 0,
+        "matched": 0,
+        "unmatched": 0,
+        "matched_kind_agrees": 0,
+        "records": 3114,
+        "records_with_no_control": 3114,
+        "records_by_confidence": {
+          "sure": 2296,
+          "likely": 453,
+          "review": 365
+        },
+        "sure_records_with_a_control": 0
+      }
     }
   ],
   "limitations": [

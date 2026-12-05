@@ -1,0 +1,454 @@
+{
+ "page": 73,
+ "fields": [
+  {
+   "id": "p73-0",
+   "page": 73,
+   "box": [
+    2036,
+    268.8,
+    2376,
+    336
+   ],
+   "kind": "text",
+   "label": "Medical expenses from line 33099 of your return",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p73-1",
+   "page": 73,
+   "box": [
+    2035,
+    339,
+    2377,
+    385
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p73-2",
+   "page": 73,
+   "box": [
+    2039,
+    389,
+    2374,
+    474
+   ],
+   "kind": "text",
+   "label": "Enter this amount on line ME in the SK column in Part 3.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p73-3",
+   "page": 73,
+   "box": [
+    1211,
+    618.8,
+    1552,
+    686
+   ],
+   "kind": "text",
+   "label": "Amount from line 12000 of your return",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": "A",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 15 Saskatchewan dividend tax credit I",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p73-4",
+   "page": 73,
+   "box": [
+    1211,
+    689,
+    1552,
+    735
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": "B",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 15 Saskatchewan dividend tax credit I",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p73-5",
+   "page": 73,
+   "box": [
+    2036,
+    668.8,
+    2377,
+    736
+   ],
+   "kind": "text",
+   "label": "2.519%",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 15 Saskatchewan dividend tax credit I",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p73-6",
+   "page": 73,
+   "box": [
+    1210,
+    740,
+    1552,
+    786
+   ],
+   "kind": "text",
+   "label": "Amount A minus amount B",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": "B",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 15 Saskatchewan dividend tax credit I",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p73-7",
+   "page": 73,
+   "box": [
+    2037.5,
+    737.5,
+    2375.0,
+    787.5
+   ],
+   "kind": "text",
+   "label": "Amount A minus amount B X 11%",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 15 Saskatchewan dividend tax credit I",
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p73-8",
+   "page": 73,
+   "box": [
+    2037.5,
+    787.5,
+    2375.0,
+    875.0
+   ],
+   "kind": "text",
+   "label": "Enter Line 1 this plus amount line from line 3 on line 15 of Form SK428MJ in Part 4.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 15 Saskatchewan dividend tax credit I",
+   "table": {
+    "row": 1,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p73-9",
+   "page": 73,
+   "box": [
+    1626,
+    1626,
+    1961,
+    1724
+   ],
+   "kind": "text",
+   "label": "Line 5 plus line 6",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": 1887,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 35 Saskatchewan political contribution tax credit I",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p73-10",
+   "page": 73,
+   "box": [
+    2039,
+    1626,
+    2374,
+    1724
+   ],
+   "kind": "text",
+   "label": "Line 5 plus line 6",
+   "line_number": "30000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 35 Saskatchewan political contribution tax credit I",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p73-11",
+   "page": 73,
+   "box": [
+    1475.0,
+    1274.0,
+    1887.5,
+    1375.0
+   ],
+   "kind": "text",
+   "label": "from Enter line your 63554 total political of Form contributions SK428MJ in Part 4.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Line 35 Saskatchewan political contribution tax credit I",
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Enter total political contributions your from line 63554 of Form SK428MJ in Part 4.",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p73-12",
+   "page": 73,
+   "box": [
+    1887.5,
+    1274.0,
+    2377.0,
+    1375.0
+   ],
+   "kind": "text",
+   "label": "from Enter line your 63554 total political of Form contributions SK428MJ in Part 4.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 35 Saskatchewan political contribution tax credit I",
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "Enter total political contributions your from line 63554 of Form SK428MJ in Part 4.",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p73-13",
+   "page": 73,
+   "box": [
+    2300.0,
+    1375.0,
+    2377.0,
+    1425.0
+   ],
+   "kind": "text",
+   "label": "\u2014 000 \u2014 40000 \u2014 75000",
+   "line_number": "75000",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Line 35 Saskatchewan political contribution tax credit I",
+   "table": {
+    "row": 1,
+    "column": 3,
+    "row_label": "\u2014",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p73-14",
+   "page": 73,
+   "box": [
+    1475.0,
+    1425.0,
+    1887.5,
+    1475.0
+   ],
+   "kind": "text",
+   "label": "Line 1 minus line 2 (cannot be negative)",
+   "line_number": "000",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Line 35 Saskatchewan political contribution tax credit I",
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Line 1 minus line 2 (cannot be negative)",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p73-15",
+   "page": 73,
+   "box": [
+    1887.5,
+    1425.0,
+    2377.0,
+    1475.0
+   ],
+   "kind": "text",
+   "label": "Line 1 minus line 2 (cannot be negative)",
+   "line_number": "75000",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 35 Saskatchewan political contribution tax credit I",
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "Line 1 minus line 2 (cannot be negative)",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p73-16",
+   "page": 73,
+   "box": [
+    1212.5,
+    1525.0,
+    1550.0,
+    1575.0
+   ],
+   "kind": "text",
+   "label": "Line 3 multiplied by the percentage from line 4",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1475.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 35 Saskatchewan political contribution tax credit I",
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p73-17",
+   "page": 73,
+   "box": [
+    1212.5,
+    1575.0,
+    1550.0,
+    1625.0
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1475.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 35 Saskatchewan political contribution tax credit I",
+   "table": {
+    "row": 1,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p73-18",
+   "page": 73,
+   "box": [
+    1212.5,
+    1625.0,
+    1550.0,
+    1725.0
+   ],
+   "kind": "text",
+   "label": "Enter Line 5 this plus amount line 6 on line 35 of Form SK428MJ in Part 4.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1475.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 35 Saskatchewan political contribution tax credit I",
+   "table": {
+    "row": 2,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  }
+ ]
+}

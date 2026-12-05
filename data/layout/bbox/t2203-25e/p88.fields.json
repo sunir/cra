@@ -1,0 +1,750 @@
+{
+ "page": 88,
+ "fields": [
+  {
+   "id": "p88-0",
+   "page": 88,
+   "box": [
+    2036,
+    218.8,
+    2376,
+    286
+   ],
+   "kind": "text",
+   "label": "Enter the amount from line 12 of your federal Schedule 9.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Enter the amount from line 12 of federal Schedule 9. your",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p88-1",
+   "page": 88,
+   "box": [
+    2036,
+    289,
+    2376,
+    335
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Enter whichever is less: amount from line 1 $200. or",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p88-2",
+   "page": 88,
+   "box": [
+    2036,
+    340,
+    2376,
+    386
+   ],
+   "kind": "text",
+   "label": "Line 1 minus line 2",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Line minus line 1 2",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p88-3",
+   "page": 88,
+   "box": [
+    1211,
+    406.8,
+    1551,
+    474
+   ],
+   "kind": "text",
+   "label": "Enter your taxable income from line 26000 of your return.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p88-4",
+   "page": 88,
+   "box": [
+    1211,
+    527,
+    1551,
+    574
+   ],
+   "kind": "text",
+   "label": "Line 4 minus line 5 (if negative enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Line 4 minus line 5 (if negative enter \"0\")",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p88-5",
+   "page": 88,
+   "box": [
+    1211,
+    581.8,
+    1551,
+    649
+   ],
+   "kind": "text",
+   "label": "Enter the amount from line 3.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": "A",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Enter the amount from line 3.",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p88-6",
+   "page": 88,
+   "box": [
+    1211,
+    651,
+    1551,
+    698
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": "B",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Enter whichever is less: amount from line 3 line 6. or",
+    "column_header": "\u2014"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p88-7",
+   "page": 88,
+   "box": [
+    2036,
+    631.8,
+    2376,
+    699
+   ],
+   "kind": "text",
+   "label": "20.5%",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 4,
+    "row_label": "Enter whichever is less: amount from line 3 line 6. or",
+    "column_header": "20.5%"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p88-8",
+   "page": 88,
+   "box": [
+    1211,
+    702,
+    1551,
+    749
+   ],
+   "kind": "text",
+   "label": "Amount A minus amount B",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": "B",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Amount A minus amount B",
+    "column_header": "\u2014"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p88-9",
+   "page": 88,
+   "box": [
+    1578,
+    702,
+    1599,
+    749
+   ],
+   "kind": "text",
+   "label": "Amount A minus amount B",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": "B",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 2,
+    "row_label": "Amount A minus amount B",
+    "column_header": "B"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p88-10",
+   "page": 88,
+   "box": [
+    1211,
+    751,
+    1551,
+    799
+   ],
+   "kind": "text",
+   "label": "Enter the amount from line 2.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p88-11",
+   "page": 88,
+   "box": [
+    2037.5,
+    700.0,
+    2375.0,
+    750.0
+   ],
+   "kind": "text",
+   "label": "Amount A minus amount B X X 16.8%",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p88-12",
+   "page": 88,
+   "box": [
+    2037.5,
+    750.0,
+    2375.0,
+    800.0
+   ],
+   "kind": "text",
+   "label": "Enter the amount from line 2. 5.06%",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p88-13",
+   "page": 88,
+   "box": [
+    2037.5,
+    800.0,
+    2375.0,
+    900.0
+   ],
+   "kind": "text",
+   "label": "Add Enter lines this 7 amount to 9. on line 58969 in the BC column in Part 3. Donations and gifts",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p88-14",
+   "page": 88,
+   "box": [
+    1211,
+    1043.8,
+    1552,
+    1111
+   ],
+   "kind": "text",
+   "label": "Amount from line 12000 of your return",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": "A",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p88-15",
+   "page": 88,
+   "box": [
+    1211,
+    1114,
+    1552,
+    1160
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": "B",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p88-16",
+   "page": 88,
+   "box": [
+    2036,
+    1093.8,
+    2377,
+    1161
+   ],
+   "kind": "text",
+   "label": "1.96%",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p88-17",
+   "page": 88,
+   "box": [
+    1210,
+    1165,
+    1552,
+    1211
+   ],
+   "kind": "text",
+   "label": "Amount A minus amount B",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": "B",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Amount A minus B amount"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p88-18",
+   "page": 88,
+   "box": [
+    2037.5,
+    1162.5,
+    2375.0,
+    1212.5
+   ],
+   "kind": "text",
+   "label": "Amount A minus amount B 12%",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p88-19",
+   "page": 88,
+   "box": [
+    2037.5,
+    1212.5,
+    2375.0,
+    1312.5
+   ],
+   "kind": "text",
+   "label": "Enter Line 1 this plus amount line 2 on line 20 of Form BC428MJ in Part 4.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p88-20",
+   "page": 88,
+   "box": [
+    1626,
+    2064,
+    1961,
+    2161
+   ],
+   "kind": "text",
+   "label": "Line 5 plus line 6",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1887,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 52 British Columbia political contribution tax credit I",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p88-21",
+   "page": 88,
+   "box": [
+    2039,
+    2064,
+    2374,
+    2161
+   ],
+   "kind": "text",
+   "label": "Line 5 plus line 6",
+   "line_number": "10000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 52 British Columbia political contribution tax credit I",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p88-22",
+   "page": 88,
+   "box": [
+    1475.0,
+    1711.0,
+    1887.5,
+    1812.5
+   ],
+   "kind": "text",
+   "label": "Enter Form your BC428MJ total political in Part 4. contributions from line 60400 of",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Line 52 British Columbia political contribution tax credit I",
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Enter total political contributions from line 60400 of your Form BC428MJ in Part 4.",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p88-23",
+   "page": 88,
+   "box": [
+    1887.5,
+    1711.0,
+    2377.0,
+    1812.5
+   ],
+   "kind": "text",
+   "label": "Enter Form your BC428MJ total political in Part 4. contributions from line 60400 of",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 52 British Columbia political contribution tax credit I",
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "Enter total political contributions from line 60400 of your Form BC428MJ in Part 4.",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p88-24",
+   "page": 88,
+   "box": [
+    2300.0,
+    1812.5,
+    2377.0,
+    1862.5
+   ],
+   "kind": "text",
+   "label": "\u2014 0.00 \u2014 10000 \u2014 550/00",
+   "line_number": "10000",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Line 52 British Columbia political contribution tax credit I",
+   "table": {
+    "row": 1,
+    "column": 3,
+    "row_label": "\u2014",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p88-25",
+   "page": 88,
+   "box": [
+    1475.0,
+    1862.5,
+    1887.5,
+    1912.5
+   ],
+   "kind": "text",
+   "label": "Line 1 minus line 2 (cannot be negative)",
+   "line_number": "10000",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Line 52 British Columbia political contribution tax credit I",
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Line 1 minus line 2 (cannot be negative)",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p88-26",
+   "page": 88,
+   "box": [
+    1887.5,
+    1862.5,
+    2377.0,
+    1912.5
+   ],
+   "kind": "text",
+   "label": "Line 1 minus line 2 (cannot be negative)",
+   "line_number": "10000",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 52 British Columbia political contribution tax credit I",
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "Line 1 minus line 2 (cannot be negative)",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p88-27",
+   "page": 88,
+   "box": [
+    1212.5,
+    1962.5,
+    1550.0,
+    2012.5
+   ],
+   "kind": "text",
+   "label": "Line 3 multiplied by the percentage from line 4",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1475.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 52 British Columbia political contribution tax credit I",
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p88-28",
+   "page": 88,
+   "box": [
+    1212.5,
+    2012.5,
+    1550.0,
+    2062.5
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1475.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 52 British Columbia political contribution tax credit I",
+   "table": {
+    "row": 1,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p88-29",
+   "page": 88,
+   "box": [
+    1212.5,
+    2062.5,
+    1550.0,
+    2162.5
+   ],
+   "kind": "text",
+   "label": "Enter Line 5 this plus amount line 6 on line 52 of Form BC428MJ in Part 4.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1475.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 52 British Columbia political contribution tax credit I",
+   "table": {
+    "row": 2,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  }
+ ]
+}

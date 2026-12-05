@@ -1,0 +1,776 @@
+{
+ "page": 29,
+ "fields": [
+  {
+   "id": "p29-0",
+   "page": 29,
+   "box": [
+    2036,
+    243.8,
+    2376,
+    311
+   ],
+   "kind": "text",
+   "label": "Medical expenses from line 33099 of your return",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p29-1",
+   "page": 29,
+   "box": [
+    2035,
+    314,
+    2377,
+    360
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p29-2",
+   "page": 29,
+   "box": [
+    2039,
+    364,
+    2374,
+    461
+   ],
+   "kind": "text",
+   "label": "Enter Line 1 this minus amount line 2 on (if line negative, ME in enter the PE \"0\") column in Part 3.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p29-3",
+   "page": 29,
+   "box": [
+    1211,
+    732,
+    1552,
+    799
+   ],
+   "kind": "text",
+   "label": "Medical expenses for other dependant",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line Allowable of medical for other dependants 58729 amount expenses - -",
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Medical for other dependant expenses",
+    "column_header": "Dependant 1"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p29-4",
+   "page": 29,
+   "box": [
+    1624,
+    732,
+    1965,
+    799
+   ],
+   "kind": "text",
+   "label": "Medical expenses for other dependant",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line Allowable of medical for other dependants 58729 amount expenses - -",
+   "table": {
+    "row": 1,
+    "column": 2,
+    "row_label": "Medical for other dependant expenses",
+    "column_header": "Dependant 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p29-5",
+   "page": 29,
+   "box": [
+    2036,
+    732,
+    2377,
+    799
+   ],
+   "kind": "text",
+   "label": "Medical expenses for other dependant",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line Allowable of medical for other dependants 58729 amount expenses - -",
+   "table": {
+    "row": 1,
+    "column": 3,
+    "row_label": "Medical for other dependant expenses",
+    "column_header": "Dependant 3"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p29-6",
+   "page": 29,
+   "box": [
+    1211,
+    830.8,
+    1552,
+    898
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line Allowable of medical for other dependants 58729 amount expenses - -",
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Enter whichever is less: $1,678 3% of the or dependant's income from line 23600 of their net return",
+    "column_header": "Dependant 1"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p29-7",
+   "page": 29,
+   "box": [
+    1624,
+    830.8,
+    1965,
+    898
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line Allowable of medical for other dependants 58729 amount expenses - -",
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "Enter whichever is less: $1,678 3% of the or dependant's income from line 23600 of their net return",
+    "column_header": "Dependant 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p29-8",
+   "page": 29,
+   "box": [
+    2036,
+    830.8,
+    2377,
+    898
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line Allowable of medical for other dependants 58729 amount expenses - -",
+   "table": {
+    "row": 2,
+    "column": 3,
+    "row_label": "Enter whichever is less: $1,678 3% of the or dependant's income from line 23600 of their net return",
+    "column_header": "Dependant 3"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p29-9",
+   "page": 29,
+   "box": [
+    1210,
+    902,
+    1552,
+    949
+   ],
+   "kind": "text",
+   "label": "Line 1 minus line 2 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line Allowable of medical for other dependants 58729 amount expenses - -",
+   "table": {
+    "row": 3,
+    "column": 1,
+    "row_label": "Line 1 minus line 2 (if negative, enter \"0\") Add the amounts from line 3 of columns 1, 2, and 3",
+    "column_header": "Dependant 1"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p29-10",
+   "page": 29,
+   "box": [
+    1623,
+    902,
+    1965,
+    949
+   ],
+   "kind": "text",
+   "label": "Line 1 minus line 2 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line Allowable of medical for other dependants 58729 amount expenses - -",
+   "table": {
+    "row": 3,
+    "column": 2,
+    "row_label": "Line 1 minus line 2 (if negative, enter \"0\") Add the amounts from line 3 of columns 1, 2, and 3",
+    "column_header": "Dependant 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p29-11",
+   "page": 29,
+   "box": [
+    2035,
+    902,
+    2377,
+    1049
+   ],
+   "kind": "text",
+   "label": "Add Line the 1 minus amounts line 2 from (if negative, line 3 of columns enter \"0\") 1, 2, and 3 (and others, if any).",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line Allowable of medical for other dependants 58729 amount expenses - -",
+   "table": {
+    "row": 3,
+    "column": 3,
+    "row_label": "Line 1 minus line 2 (if negative, enter \"0\") Add the amounts from line 3 of columns 1, 2, and 3",
+    "column_header": "Dependant 3"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p29-12",
+   "page": 29,
+   "box": [
+    1211,
+    1181.8,
+    1552,
+    1249
+   ],
+   "kind": "text",
+   "label": "Amount from line 12000 of your return",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": "A",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line Allowable of medical for other dependants 58729 amount expenses - -",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p29-13",
+   "page": 29,
+   "box": [
+    1211,
+    1251,
+    1552,
+    1298
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": "B",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line Allowable of medical for other dependants 58729 amount expenses - -",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p29-14",
+   "page": 29,
+   "box": [
+    2036,
+    1231.8,
+    2377,
+    1299
+   ],
+   "kind": "text",
+   "label": "1.30%",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line Allowable of medical for other dependants 58729 amount expenses - -",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p29-15",
+   "page": 29,
+   "box": [
+    1210,
+    1302,
+    1552,
+    1349
+   ],
+   "kind": "text",
+   "label": "Amount A minus amount B",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": "C",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line Allowable of medical for other dependants 58729 amount expenses - -",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p29-16",
+   "page": 29,
+   "box": [
+    2037.5,
+    1300.0,
+    2375.0,
+    1350.0
+   ],
+   "kind": "text",
+   "label": "Amount A minus amount B C X 10.5%",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line Allowable of medical for other dependants 58729 amount expenses - -",
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p29-17",
+   "page": 29,
+   "box": [
+    2037.5,
+    1350.0,
+    2375.0,
+    1450.0
+   ],
+   "kind": "text",
+   "label": "Enter Line 1 this plus amount line 2 on line 13 of Form PE428MJ in Part 4.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line Allowable of medical for other dependants 58729 amount expenses - -",
+   "table": {
+    "row": 1,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p29-18",
+   "page": 29,
+   "box": [
+    1450,
+    2090,
+    1520,
+    2136
+   ],
+   "kind": "text",
+   "label": "Line 3 multiplied by the percentage from line 4",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Line 57 Prince Edward Island political contribution tax credit -",
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Line 3 multiplied by the percentage from line 4",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p29-19",
+   "page": 29,
+   "box": [
+    1623,
+    2090,
+    1965,
+    2136
+   ],
+   "kind": "text",
+   "label": "Line 3 multiplied by the percentage from line 4",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 57 Prince Edward Island political contribution tax credit -",
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "Line 3 multiplied by the percentage from line 4",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p29-20",
+   "page": 29,
+   "box": [
+    2035,
+    2090,
+    2377,
+    2136
+   ],
+   "kind": "text",
+   "label": "Line 3 multiplied by the percentage from line 4",
+   "line_number": "10000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 57 Prince Edward Island political contribution tax credit -",
+   "table": {
+    "row": 0,
+    "column": 3,
+    "row_label": "Line 3 multiplied by the percentage from line 4",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p29-21",
+   "page": 29,
+   "box": [
+    1626,
+    2189,
+    1961,
+    2286
+   ],
+   "kind": "text",
+   "label": "Line Enter 5 this plus amount line 6 on line 57 of Form PE428MJ in Part 4.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1887,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 57 Prince Edward Island political contribution tax credit -",
+   "table": {
+    "row": 1,
+    "column": 2,
+    "row_label": "Line 5 plus line 6 Enter this amount line 57 of Form PE428MJ in on",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p29-22",
+   "page": 29,
+   "box": [
+    2039,
+    2189,
+    2374,
+    2286
+   ],
+   "kind": "text",
+   "label": "Line Enter 5 this plus amount line 6 on line 57 of Form PE428MJ in Part 4.",
+   "line_number": "10000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 57 Prince Edward Island political contribution tax credit -",
+   "table": {
+    "row": 1,
+    "column": 3,
+    "row_label": "Line 5 plus line 6 Enter this amount line 57 of Form PE428MJ in on",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p29-23",
+   "page": 29,
+   "box": [
+    1475.0,
+    1849.0,
+    1887.5,
+    1937.5
+   ],
+   "kind": "text",
+   "label": "of Enter Form your PE428MJ total political in Part contributions 4. from line 63420",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Line 57 Prince Edward Island political contribution tax credit -",
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Enter total political contributions from line 63420 your of Form PE428MJ in Part 4.",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p29-24",
+   "page": 29,
+   "box": [
+    1887.5,
+    1849.0,
+    2377.0,
+    1937.5
+   ],
+   "kind": "text",
+   "label": "of Enter Form your PE428MJ total political in Part contributions 4. from line 63420",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 57 Prince Edward Island political contribution tax credit -",
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "Enter total political contributions from line 63420 your of Form PE428MJ in Part 4.",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p29-25",
+   "page": 29,
+   "box": [
+    2300.0,
+    1937.5,
+    2377.0,
+    1987.5
+   ],
+   "kind": "text",
+   "label": "\u2014 0,00 \u2014 10000 \u2014 55000",
+   "line_number": "55000",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Line 57 Prince Edward Island political contribution tax credit -",
+   "table": {
+    "row": 1,
+    "column": 3,
+    "row_label": "\u2014",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p29-26",
+   "page": 29,
+   "box": [
+    1475.0,
+    1987.5,
+    1887.5,
+    2037.5
+   ],
+   "kind": "text",
+   "label": "Line 1 minus line 2 (cannot be negative)",
+   "line_number": "10000",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Line 57 Prince Edward Island political contribution tax credit -",
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "(cannot negative) Line 1 minus line 2 be",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p29-27",
+   "page": 29,
+   "box": [
+    1887.5,
+    1987.5,
+    2377.0,
+    2037.5
+   ],
+   "kind": "text",
+   "label": "Line 1 minus line 2 (cannot be negative)",
+   "line_number": "55000",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 57 Prince Edward Island political contribution tax credit -",
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "(cannot negative) Line 1 minus line 2 be",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p29-28",
+   "page": 29,
+   "box": [
+    1212.5,
+    2087.5,
+    1550.0,
+    2137.5
+   ],
+   "kind": "text",
+   "label": "Line 3 multiplied by the percentage from line 4",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1475.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 57 Prince Edward Island political contribution tax credit -",
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p29-29",
+   "page": 29,
+   "box": [
+    1212.5,
+    2137.5,
+    1550.0,
+    2187.5
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1475.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 57 Prince Edward Island political contribution tax credit -",
+   "table": {
+    "row": 1,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p29-30",
+   "page": 29,
+   "box": [
+    1212.5,
+    2187.5,
+    1550.0,
+    2287.5
+   ],
+   "kind": "text",
+   "label": "Line Enter 5 this plus amount line 6 on line 57 of Form PE428MJ in Part 4.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1475.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 57 Prince Edward Island political contribution tax credit -",
+   "table": {
+    "row": 2,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  }
+ ]
+}

@@ -1,0 +1,542 @@
+{
+ "page": 93,
+ "fields": [
+  {
+   "id": "p93-0",
+   "page": 93,
+   "box": [
+    2036,
+    618.8,
+    2376,
+    686
+   ],
+   "kind": "text",
+   "label": "Medical expenses from line 33099 of your return",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p93-1",
+   "page": 93,
+   "box": [
+    2035,
+    689,
+    2377,
+    735
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p93-2",
+   "page": 93,
+   "box": [
+    2039,
+    739,
+    2374,
+    836
+   ],
+   "kind": "text",
+   "label": "Line 1 minus line 2 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p93-3",
+   "page": 93,
+   "box": [
+    1211,
+    956.8,
+    1552,
+    1024
+   ],
+   "kind": "text",
+   "label": "Amount from line 12000 of your return",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": "A",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 13 Yukon dividend tax credit I-",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p93-4",
+   "page": 93,
+   "box": [
+    1211,
+    1026,
+    1552,
+    1073
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": "B",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 13 Yukon dividend tax credit I-",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p93-5",
+   "page": 93,
+   "box": [
+    2036,
+    1006.8,
+    2377,
+    1074
+   ],
+   "kind": "text",
+   "label": "0.67%",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 13 Yukon dividend tax credit I-",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p93-6",
+   "page": 93,
+   "box": [
+    1210,
+    1077,
+    1552,
+    1124
+   ],
+   "kind": "text",
+   "label": "Amount A minus amount B",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": "B",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 13 Yukon dividend tax credit I-",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p93-7",
+   "page": 93,
+   "box": [
+    2037.5,
+    1075.0,
+    2375.0,
+    1125.0
+   ],
+   "kind": "text",
+   "label": "Amount A minus amount B X 12.02%",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 13 Yukon dividend tax credit I-",
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p93-8",
+   "page": 93,
+   "box": [
+    2037.5,
+    1125.0,
+    2375.0,
+    1225.0
+   ],
+   "kind": "text",
+   "label": "Enter Line 1 this plus amount line 2 on line 13 of Form YT428MJ in Part 4.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 13 Yukon dividend tax credit I-",
+   "table": {
+    "row": 1,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p93-9",
+   "page": 93,
+   "box": [
+    1450,
+    1877,
+    1520,
+    1924
+   ],
+   "kind": "text",
+   "label": "Line 3 multiplied by the percentage from line 4",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Line 47 Yukon political contribution tax credit I",
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Line multiplied by the from line 3 percentage 4",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p93-10",
+   "page": 93,
+   "box": [
+    1623,
+    1877,
+    1965,
+    1924
+   ],
+   "kind": "text",
+   "label": "Line 3 multiplied by the percentage from line 4",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 47 Yukon political contribution tax credit I",
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "Line multiplied by the from line 3 percentage 4",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p93-11",
+   "page": 93,
+   "box": [
+    2035,
+    1877,
+    2377,
+    1924
+   ],
+   "kind": "text",
+   "label": "Line 3 multiplied by the percentage from line 4",
+   "line_number": "40000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 47 Yukon political contribution tax credit I",
+   "table": {
+    "row": 0,
+    "column": 3,
+    "row_label": "Line multiplied by the from line 3 percentage 4",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p93-12",
+   "page": 93,
+   "box": [
+    1626,
+    1976,
+    1961,
+    2074
+   ],
+   "kind": "text",
+   "label": "Line Enter 5 this plus amount line 6 on line 47 of Form YT428MJ in Part 4.",
+   "line_number": "30000",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": 1887,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 47 Yukon political contribution tax credit I",
+   "table": {
+    "row": 1,
+    "column": 2,
+    "row_label": "Line 5 plus line 6 Enter this amount line 47 of Form YT428MJ in on",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p93-13",
+   "page": 93,
+   "box": [
+    2039,
+    1976,
+    2374,
+    2074
+   ],
+   "kind": "text",
+   "label": "Line Enter 5 this plus amount line 6 on line 47 of Form YT428MJ in Part 4.",
+   "line_number": "47500",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 47 Yukon political contribution tax credit I",
+   "table": {
+    "row": 1,
+    "column": 3,
+    "row_label": "Line 5 plus line 6 Enter this amount line 47 of Form YT428MJ in on",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p93-14",
+   "page": 93,
+   "box": [
+    1475.0,
+    1624.0,
+    1887.5,
+    1725.0
+   ],
+   "kind": "text",
+   "label": "from Enter line your 63850 total political of Form contributions YT428MJ in Part 4.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Line 47 Yukon political contribution tax credit I",
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Enter total political contributions your from line 63850 of Form YT428MJ in Part 4.",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p93-15",
+   "page": 93,
+   "box": [
+    1887.5,
+    1624.0,
+    2377.0,
+    1725.0
+   ],
+   "kind": "text",
+   "label": "from Enter line your 63850 total political of Form contributions YT428MJ in Part 4.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 47 Yukon political contribution tax credit I",
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "Enter total political contributions your from line 63850 of Form YT428MJ in Part 4.",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p93-16",
+   "page": 93,
+   "box": [
+    2300.0,
+    1725.0,
+    2377.0,
+    1775.0
+   ],
+   "kind": "text",
+   "label": "\u2014 000 \u2014 40000 \u2014 75000",
+   "line_number": "75000",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Line 47 Yukon political contribution tax credit I",
+   "table": {
+    "row": 1,
+    "column": 3,
+    "row_label": "\u2014",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p93-17",
+   "page": 93,
+   "box": [
+    1475.0,
+    1775.0,
+    1887.5,
+    1825.0
+   ],
+   "kind": "text",
+   "label": "Line 1 minus line 2 (cannot be negative)",
+   "line_number": "000",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Line 47 Yukon political contribution tax credit I",
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Line 1 minus line 2 (cannot be negative)",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p93-18",
+   "page": 93,
+   "box": [
+    1887.5,
+    1775.0,
+    2377.0,
+    1825.0
+   ],
+   "kind": "text",
+   "label": "Line 1 minus line 2 (cannot be negative)",
+   "line_number": "75000",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 47 Yukon political contribution tax credit I",
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "Line 1 minus line 2 (cannot be negative)",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p93-19",
+   "page": 93,
+   "box": [
+    1212.5,
+    1875.0,
+    1550.0,
+    1925.0
+   ],
+   "kind": "text",
+   "label": "Line 3 multiplied by the percentage from line 4",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1475.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 47 Yukon political contribution tax credit I",
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p93-20",
+   "page": 93,
+   "box": [
+    1212.5,
+    1925.0,
+    1550.0,
+    1975.0
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1475.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 47 Yukon political contribution tax credit I",
+   "table": {
+    "row": 1,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p93-21",
+   "page": 93,
+   "box": [
+    1212.5,
+    1975.0,
+    1550.0,
+    2075.0
+   ],
+   "kind": "text",
+   "label": "Line Enter 5 this plus amount line 6 on line 47 of Form YT428MJ in Part 4.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1475.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 47 Yukon political contribution tax credit I",
+   "table": {
+    "row": 2,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  }
+ ]
+}

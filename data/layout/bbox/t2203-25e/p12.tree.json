@@ -1,0 +1,4721 @@
+{
+  "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 148,
+    "height": 37
+  },
+  "source_bounds": {
+    "left": 101,
+    "top": 124,
+    "right": 2447,
+    "bottom": 3219
+  },
+  "is_leaf": false,
+  "split_direction": "horizontal",
+  "node_id": "n0",
+  "children": [
+    {
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 105,
+        "height": 3
+      },
+      "source_bounds": {
+        "left": 102,
+        "top": 124,
+        "right": 1838,
+        "bottom": 160
+      },
+      "is_leaf": true,
+      "split_direction": null,
+      "node_id": "n1",
+      "textboxes": [
+        {
+          "text": "(1)",
+          "bbox": {
+            "left": 102,
+            "top": 126,
+            "right": 134,
+            "bottom": 153
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 1,
+            "word_number": 1,
+            "engine_confidence": 98.67,
+            "source_index": 0,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "Complete",
+          "bbox": {
+            "left": 163,
+            "top": 124,
+            "right": 321,
+            "bottom": 160
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 1,
+            "word_number": 2,
+            "engine_confidence": 95.33,
+            "source_index": 1,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "the",
+          "bbox": {
+            "left": 333,
+            "top": 125,
+            "right": 383,
+            "bottom": 153
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 1,
+            "word_number": 3,
+            "engine_confidence": 99.96,
+            "source_index": 2,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "chart",
+          "bbox": {
+            "left": 396,
+            "top": 125,
+            "right": 478,
+            "bottom": 153
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 1,
+            "word_number": 4,
+            "engine_confidence": 99.62,
+            "source_index": 3,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "\"Details",
+          "bbox": {
+            "left": 490,
+            "top": 125,
+            "right": 616,
+            "bottom": 153
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 1,
+            "word_number": 5,
+            "engine_confidence": 98.11,
+            "source_index": 4,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "of",
+          "bbox": {
+            "left": 629,
+            "top": 125,
+            "right": 658,
+            "bottom": 153
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 1,
+            "word_number": 6,
+            "engine_confidence": 93.18,
+            "source_index": 5,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "amount",
+          "bbox": {
+            "left": 670,
+            "top": 127,
+            "right": 794,
+            "bottom": 153
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 1,
+            "word_number": 7,
+            "engine_confidence": 90.36,
+            "source_index": 6,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "for",
+          "bbox": {
+            "left": 805,
+            "top": 125,
+            "right": 848,
+            "bottom": 153
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 1,
+            "word_number": 8,
+            "engine_confidence": 98.21,
+            "source_index": 7,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "young",
+          "bbox": {
+            "left": 859,
+            "top": 132,
+            "right": 959,
+            "bottom": 160
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 1,
+            "word_number": 9,
+            "engine_confidence": 98.84,
+            "source_index": 8,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "children\"",
+          "bbox": {
+            "left": 974,
+            "top": 125,
+            "right": 1114,
+            "bottom": 153
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 1,
+            "word_number": 10,
+            "engine_confidence": 93.44,
+            "source_index": 9,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "for",
+          "bbox": {
+            "left": 1127,
+            "top": 125,
+            "right": 1170,
+            "bottom": 153
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 1,
+            "word_number": 11,
+            "engine_confidence": 99.76,
+            "source_index": 10,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "line",
+          "bbox": {
+            "left": 1183,
+            "top": 125,
+            "right": 1237,
+            "bottom": 153
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 1,
+            "word_number": 12,
+            "engine_confidence": 99.94,
+            "source_index": 11,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "58230",
+          "bbox": {
+            "left": 1251,
+            "top": 126,
+            "right": 1352,
+            "bottom": 153
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 1,
+            "word_number": 13,
+            "engine_confidence": 96.83,
+            "source_index": 12,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "on",
+          "bbox": {
+            "left": 1365,
+            "top": 132,
+            "right": 1404,
+            "bottom": 153
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 1,
+            "word_number": 14,
+            "engine_confidence": 99.96,
+            "source_index": 13,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "Form",
+          "bbox": {
+            "left": 1419,
+            "top": 125,
+            "right": 1502,
+            "bottom": 153
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 1,
+            "word_number": 15,
+            "engine_confidence": 99.43,
+            "source_index": 14,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "NU428MJ",
+          "bbox": {
+            "left": 1517,
+            "top": 125,
+            "right": 1678,
+            "bottom": 153
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 1,
+            "word_number": 16,
+            "engine_confidence": 90.35,
+            "source_index": 15,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "in",
+          "bbox": {
+            "left": 1693,
+            "top": 125,
+            "right": 1719,
+            "bottom": 152
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 1,
+            "word_number": 17,
+            "engine_confidence": 99.98,
+            "source_index": 16,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "Part",
+          "bbox": {
+            "left": 1734,
+            "top": 125,
+            "right": 1799,
+            "bottom": 153
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 1,
+            "word_number": 18,
+            "engine_confidence": 99.82,
+            "source_index": 17,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "4.",
+          "bbox": {
+            "left": 1811,
+            "top": 126,
+            "right": 1838,
+            "bottom": 152
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 1,
+            "word_number": 19,
+            "engine_confidence": 99.96,
+            "source_index": 18,
+            "source_format": "ocr"
+          }
+        }
+      ],
+      "content": [
+        "(1) Complete the chart \"Details of amount for young children\" for line 58230 on Form NU428MJ in Part 4."
+      ],
+      "rules": [
+        {
+          "kind": "gap",
+          "orientation": "h",
+          "x": 0,
+          "y": 0,
+          "width": 2550,
+          "height": 123,
+          "score": 1.0,
+          "evidence": {
+            "source": "ocr.seams",
+            "method": "ink_gap",
+            "params": {
+              "min_gap": 6
+            }
+          },
+          "source_index": 0
+        }
+      ]
+    },
+    {
+      "bounds": {
+        "x": 0,
+        "y": 3,
+        "width": 143,
+        "height": 3
+      },
+      "source_bounds": {
+        "left": 102,
+        "top": 199,
+        "right": 2382,
+        "bottom": 235
+      },
+      "is_leaf": true,
+      "split_direction": null,
+      "node_id": "n2",
+      "textboxes": [
+        {
+          "text": "(2)",
+          "bbox": {
+            "left": 102,
+            "top": 201,
+            "right": 134,
+            "bottom": 228
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 2,
+            "word_number": 1,
+            "engine_confidence": 93.67,
+            "source_index": 19,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "You",
+          "bbox": {
+            "left": 163,
+            "top": 200,
+            "right": 226,
+            "bottom": 228
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 2,
+            "word_number": 2,
+            "engine_confidence": 94.76,
+            "source_index": 20,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "can",
+          "bbox": {
+            "left": 240,
+            "top": 207,
+            "right": 298,
+            "bottom": 228
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 2,
+            "word_number": 3,
+            "engine_confidence": 99.98,
+            "source_index": 21,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "claim",
+          "bbox": {
+            "left": 311,
+            "top": 200,
+            "right": 395,
+            "bottom": 228
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 2,
+            "word_number": 4,
+            "engine_confidence": 81.75,
+            "source_index": 22,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "up",
+          "bbox": {
+            "left": 410,
+            "top": 207,
+            "right": 449,
+            "bottom": 235
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 2,
+            "word_number": 5,
+            "engine_confidence": 99.96,
+            "source_index": 23,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "to",
+          "bbox": {
+            "left": 460,
+            "top": 202,
+            "right": 490,
+            "bottom": 228
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 2,
+            "word_number": 6,
+            "engine_confidence": 99.63,
+            "source_index": 24,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "$500",
+          "bbox": {
+            "left": 503,
+            "top": 200,
+            "right": 583,
+            "bottom": 228
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 2,
+            "word_number": 7,
+            "engine_confidence": 99.83,
+            "source_index": 25,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "per",
+          "bbox": {
+            "left": 598,
+            "top": 207,
+            "right": 649,
+            "bottom": 235
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 2,
+            "word_number": 8,
+            "engine_confidence": 99.98,
+            "source_index": 26,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "child",
+          "bbox": {
+            "left": 661,
+            "top": 200,
+            "right": 735,
+            "bottom": 228
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 2,
+            "word_number": 9,
+            "engine_confidence": 98.43,
+            "source_index": 27,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "for",
+          "bbox": {
+            "left": 748,
+            "top": 200,
+            "right": 791,
+            "bottom": 228
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 2,
+            "word_number": 10,
+            "engine_confidence": 99.53,
+            "source_index": 28,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "fees",
+          "bbox": {
+            "left": 802,
+            "top": 200,
+            "right": 872,
+            "bottom": 228
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 2,
+            "word_number": 11,
+            "engine_confidence": 99.9,
+            "source_index": 29,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "paid",
+          "bbox": {
+            "left": 885,
+            "top": 200,
+            "right": 952,
+            "bottom": 235
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 2,
+            "word_number": 12,
+            "engine_confidence": 99.99,
+            "source_index": 30,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "in",
+          "bbox": {
+            "left": 967,
+            "top": 200,
+            "right": 992,
+            "bottom": 227
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 2,
+            "word_number": 13,
+            "engine_confidence": 96.39,
+            "source_index": 31,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "2025",
+          "bbox": {
+            "left": 1005,
+            "top": 201,
+            "right": 1086,
+            "bottom": 228
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 2,
+            "word_number": 14,
+            "engine_confidence": 96.16,
+            "source_index": 32,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "relating",
+          "bbox": {
+            "left": 1100,
+            "top": 200,
+            "right": 1219,
+            "bottom": 235
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 2,
+            "word_number": 15,
+            "engine_confidence": 90.89,
+            "source_index": 33,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "to",
+          "bbox": {
+            "left": 1231,
+            "top": 202,
+            "right": 1262,
+            "bottom": 228
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 2,
+            "word_number": 16,
+            "engine_confidence": 98.11,
+            "source_index": 34,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "the",
+          "bbox": {
+            "left": 1273,
+            "top": 200,
+            "right": 1323,
+            "bottom": 228
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 2,
+            "word_number": 17,
+            "engine_confidence": 99.8,
+            "source_index": 35,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "cost",
+          "bbox": {
+            "left": 1337,
+            "top": 202,
+            "right": 1404,
+            "bottom": 228
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 2,
+            "word_number": 18,
+            "engine_confidence": 99.99,
+            "source_index": 36,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "of",
+          "bbox": {
+            "left": 1416,
+            "top": 200,
+            "right": 1446,
+            "bottom": 228
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 2,
+            "word_number": 19,
+            "engine_confidence": 95.34,
+            "source_index": 37,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "registration",
+          "bbox": {
+            "left": 1458,
+            "top": 200,
+            "right": 1640,
+            "bottom": 235
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 2,
+            "word_number": 20,
+            "engine_confidence": 59.46,
+            "source_index": 38,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "or",
+          "bbox": {
+            "left": 1653,
+            "top": 207,
+            "right": 1685,
+            "bottom": 228
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 2,
+            "word_number": 21,
+            "engine_confidence": 99.89,
+            "source_index": 39,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "membership",
+          "bbox": {
+            "left": 1698,
+            "top": 200,
+            "right": 1902,
+            "bottom": 235
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 2,
+            "word_number": 22,
+            "engine_confidence": 81.89,
+            "source_index": 40,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "for",
+          "bbox": {
+            "left": 1913,
+            "top": 200,
+            "right": 1956,
+            "bottom": 228
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 2,
+            "word_number": 23,
+            "engine_confidence": 99.74,
+            "source_index": 41,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "your",
+          "bbox": {
+            "left": 1967,
+            "top": 207,
+            "right": 2039,
+            "bottom": 235
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 2,
+            "word_number": 24,
+            "engine_confidence": 85.54,
+            "source_index": 42,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "(or",
+          "bbox": {
+            "left": 2052,
+            "top": 199,
+            "right": 2096,
+            "bottom": 235
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 2,
+            "word_number": 25,
+            "engine_confidence": 100.0,
+            "source_index": 43,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "your",
+          "bbox": {
+            "left": 2107,
+            "top": 207,
+            "right": 2179,
+            "bottom": 235
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 2,
+            "word_number": 26,
+            "engine_confidence": 51.49,
+            "source_index": 44,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "spouse's",
+          "bbox": {
+            "left": 2191,
+            "top": 200,
+            "right": 2338,
+            "bottom": 235
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 2,
+            "word_number": 27,
+            "engine_confidence": 96.76,
+            "source_index": 45,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "or",
+          "bbox": {
+            "left": 2350,
+            "top": 207,
+            "right": 2382,
+            "bottom": 228
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 2,
+            "word_number": 28,
+            "engine_confidence": 99.92,
+            "source_index": 46,
+            "source_format": "ocr"
+          }
+        }
+      ],
+      "content": [
+        "(2) You can claim up to $500 per child for fees paid in 2025 relating to the cost of registration or membership for your (or your spouse's or"
+      ]
+    },
+    {
+      "bounds": {
+        "x": 0,
+        "y": 6,
+        "width": 148,
+        "height": 19
+      },
+      "source_bounds": {
+        "left": 162,
+        "top": 240,
+        "right": 2447,
+        "bottom": 576
+      },
+      "is_leaf": false,
+      "split_direction": "horizontal",
+      "node_id": "n3",
+      "children": [
+        {
+          "bounds": {
+            "x": 0,
+            "y": 6,
+            "width": 117,
+            "height": 3
+          },
+          "source_bounds": {
+            "left": 163,
+            "top": 240,
+            "right": 1997,
+            "bottom": 276
+          },
+          "is_leaf": true,
+          "split_direction": null,
+          "node_id": "n4",
+          "textboxes": [
+            {
+              "text": "common-law",
+              "bbox": {
+                "left": 163,
+                "top": 241,
+                "right": 373,
+                "bottom": 269
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 3,
+                "word_number": 1,
+                "engine_confidence": 98.59,
+                "source_index": 47,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "partner's)",
+              "bbox": {
+                "left": 387,
+                "top": 240,
+                "right": 541,
+                "bottom": 276
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 3,
+                "word_number": 2,
+                "engine_confidence": 67.5,
+                "source_index": 48,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "child",
+              "bbox": {
+                "left": 555,
+                "top": 241,
+                "right": 630,
+                "bottom": 269
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 3,
+                "word_number": 3,
+                "engine_confidence": 99.75,
+                "source_index": 49,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "in",
+              "bbox": {
+                "left": 644,
+                "top": 241,
+                "right": 669,
+                "bottom": 268
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 3,
+                "word_number": 4,
+                "engine_confidence": 98.54,
+                "source_index": 50,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "a",
+              "bbox": {
+                "left": 682,
+                "top": 248,
+                "right": 701,
+                "bottom": 269
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 3,
+                "word_number": 5,
+                "engine_confidence": 100.0,
+                "source_index": 51,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "prescribed",
+              "bbox": {
+                "left": 715,
+                "top": 241,
+                "right": 886,
+                "bottom": 276
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 3,
+                "word_number": 6,
+                "engine_confidence": 77.77,
+                "source_index": 52,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "program",
+              "bbox": {
+                "left": 900,
+                "top": 248,
+                "right": 1036,
+                "bottom": 276
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 3,
+                "word_number": 7,
+                "engine_confidence": 99.72,
+                "source_index": 53,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "of",
+              "bbox": {
+                "left": 1049,
+                "top": 241,
+                "right": 1079,
+                "bottom": 269
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 3,
+                "word_number": 8,
+                "engine_confidence": 69.08,
+                "source_index": 54,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "artistic,",
+              "bbox": {
+                "left": 1091,
+                "top": 241,
+                "right": 1205,
+                "bottom": 274
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 3,
+                "word_number": 9,
+                "engine_confidence": 99.26,
+                "source_index": 55,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "cultural,",
+              "bbox": {
+                "left": 1220,
+                "top": 241,
+                "right": 1347,
+                "bottom": 274
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 3,
+                "word_number": 10,
+                "engine_confidence": 65.88,
+                "source_index": 56,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "recreational,",
+              "bbox": {
+                "left": 1363,
+                "top": 241,
+                "right": 1554,
+                "bottom": 269
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 3,
+                "word_number": 11,
+                "engine_confidence": 98.31,
+                "source_index": 57,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "or",
+              "bbox": {
+                "left": 1579,
+                "top": 248,
+                "right": 1610,
+                "bottom": 269
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 3,
+                "word_number": 12,
+                "engine_confidence": 99.9,
+                "source_index": 58,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "developmental",
+              "bbox": {
+                "left": 1622,
+                "top": 241,
+                "right": 1863,
+                "bottom": 276
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 3,
+                "word_number": 13,
+                "engine_confidence": 64.81,
+                "source_index": 59,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "activity.",
+              "bbox": {
+                "left": 1877,
+                "top": 241,
+                "right": 1997,
+                "bottom": 276
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 3,
+                "word_number": 14,
+                "engine_confidence": 91.03,
+                "source_index": 60,
+                "source_format": "ocr"
+              }
+            }
+          ],
+          "content": [
+            "common-law partner's) child in a prescribed program of artistic, cultural, recreational, or developmental activity."
+          ]
+        },
+        {
+          "bounds": {
+            "x": 0,
+            "y": 9,
+            "width": 133,
+            "height": 3
+          },
+          "source_bounds": {
+            "left": 162,
+            "top": 299,
+            "right": 2265,
+            "bottom": 335
+          },
+          "is_leaf": true,
+          "split_direction": null,
+          "node_id": "n5",
+          "textboxes": [
+            {
+              "text": "The",
+              "bbox": {
+                "left": 162,
+                "top": 300,
+                "right": 225,
+                "bottom": 328
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 4,
+                "word_number": 1,
+                "engine_confidence": 95.9,
+                "source_index": 61,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "child",
+              "bbox": {
+                "left": 238,
+                "top": 300,
+                "right": 312,
+                "bottom": 328
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 4,
+                "word_number": 2,
+                "engine_confidence": 98.53,
+                "source_index": 62,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "must",
+              "bbox": {
+                "left": 327,
+                "top": 302,
+                "right": 405,
+                "bottom": 328
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 4,
+                "word_number": 3,
+                "engine_confidence": 77.22,
+                "source_index": 63,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "have",
+              "bbox": {
+                "left": 418,
+                "top": 300,
+                "right": 496,
+                "bottom": 328
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 4,
+                "word_number": 4,
+                "engine_confidence": 98.76,
+                "source_index": 64,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "been",
+              "bbox": {
+                "left": 510,
+                "top": 300,
+                "right": 590,
+                "bottom": 328
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 4,
+                "word_number": 5,
+                "engine_confidence": 99.59,
+                "source_index": 65,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "under",
+              "bbox": {
+                "left": 604,
+                "top": 300,
+                "right": 697,
+                "bottom": 328
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 4,
+                "word_number": 6,
+                "engine_confidence": 82.8,
+                "source_index": 66,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "16",
+              "bbox": {
+                "left": 711,
+                "top": 300,
+                "right": 749,
+                "bottom": 328
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 4,
+                "word_number": 7,
+                "engine_confidence": 89.82,
+                "source_index": 67,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "years",
+              "bbox": {
+                "left": 760,
+                "top": 307,
+                "right": 851,
+                "bottom": 335
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 4,
+                "word_number": 8,
+                "engine_confidence": 99.61,
+                "source_index": 68,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "of",
+              "bbox": {
+                "left": 863,
+                "top": 300,
+                "right": 893,
+                "bottom": 328
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 4,
+                "word_number": 9,
+                "engine_confidence": 57.44,
+                "source_index": 69,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "age",
+              "bbox": {
+                "left": 905,
+                "top": 307,
+                "right": 965,
+                "bottom": 335
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 4,
+                "word_number": 10,
+                "engine_confidence": 99.43,
+                "source_index": 70,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "(or",
+              "bbox": {
+                "left": 979,
+                "top": 299,
+                "right": 1022,
+                "bottom": 335
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 4,
+                "word_number": 11,
+                "engine_confidence": 100.0,
+                "source_index": 71,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "under",
+              "bbox": {
+                "left": 1035,
+                "top": 300,
+                "right": 1129,
+                "bottom": 328
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 4,
+                "word_number": 12,
+                "engine_confidence": 99.71,
+                "source_index": 72,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "18",
+              "bbox": {
+                "left": 1143,
+                "top": 301,
+                "right": 1179,
+                "bottom": 328
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 4,
+                "word_number": 13,
+                "engine_confidence": 65.66,
+                "source_index": 73,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "years",
+              "bbox": {
+                "left": 1192,
+                "top": 307,
+                "right": 1283,
+                "bottom": 335
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 4,
+                "word_number": 14,
+                "engine_confidence": 99.53,
+                "source_index": 74,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "of",
+              "bbox": {
+                "left": 1295,
+                "top": 300,
+                "right": 1325,
+                "bottom": 328
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 4,
+                "word_number": 15,
+                "engine_confidence": 57.44,
+                "source_index": 75,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "age",
+              "bbox": {
+                "left": 1337,
+                "top": 307,
+                "right": 1396,
+                "bottom": 335
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 4,
+                "word_number": 16,
+                "engine_confidence": 99.6,
+                "source_index": 76,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "if",
+              "bbox": {
+                "left": 1411,
+                "top": 300,
+                "right": 1427,
+                "bottom": 327
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 4,
+                "word_number": 17,
+                "engine_confidence": 99.74,
+                "source_index": 77,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "eligible",
+              "bbox": {
+                "left": 1439,
+                "top": 300,
+                "right": 1553,
+                "bottom": 335
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 4,
+                "word_number": 18,
+                "engine_confidence": 62.36,
+                "source_index": 78,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "for",
+              "bbox": {
+                "left": 1565,
+                "top": 300,
+                "right": 1608,
+                "bottom": 328
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 4,
+                "word_number": 19,
+                "engine_confidence": 99.68,
+                "source_index": 79,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "the",
+              "bbox": {
+                "left": 1619,
+                "top": 300,
+                "right": 1669,
+                "bottom": 328
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 4,
+                "word_number": 20,
+                "engine_confidence": 99.98,
+                "source_index": 80,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "disability",
+              "bbox": {
+                "left": 1683,
+                "top": 300,
+                "right": 1825,
+                "bottom": 335
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 4,
+                "word_number": 21,
+                "engine_confidence": 98.53,
+                "source_index": 81,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "tax",
+              "bbox": {
+                "left": 1836,
+                "top": 302,
+                "right": 1885,
+                "bottom": 328
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 4,
+                "word_number": 22,
+                "engine_confidence": 89.64,
+                "source_index": 82,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "credit",
+              "bbox": {
+                "left": 1897,
+                "top": 307,
+                "right": 1987,
+                "bottom": 328
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 4,
+                "word_number": 23,
+                "engine_confidence": 85.19,
+                "source_index": 83,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "on",
+              "bbox": {
+                "left": 1999,
+                "top": 307,
+                "right": 2038,
+                "bottom": 328
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 4,
+                "word_number": 24,
+                "engine_confidence": 99.97,
+                "source_index": 84,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "line",
+              "bbox": {
+                "left": 2052,
+                "top": 300,
+                "right": 2107,
+                "bottom": 328
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 4,
+                "word_number": 25,
+                "engine_confidence": 62.9,
+                "source_index": 85,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "58440",
+              "bbox": {
+                "left": 2120,
+                "top": 301,
+                "right": 2222,
+                "bottom": 328
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 4,
+                "word_number": 26,
+                "engine_confidence": 99.9,
+                "source_index": 86,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "of",
+              "bbox": {
+                "left": 2235,
+                "top": 300,
+                "right": 2265,
+                "bottom": 328
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 4,
+                "word_number": 27,
+                "engine_confidence": 93.35,
+                "source_index": 87,
+                "source_format": "ocr"
+              }
+            }
+          ],
+          "content": [
+            "The child must have been under 16 years of age (or under 18 years of age if eligible for the disability tax credit on line 58440 of"
+          ]
+        },
+        {
+          "bounds": {
+            "x": 0,
+            "y": 12,
+            "width": 83,
+            "height": 3
+          },
+          "source_bounds": {
+            "left": 165,
+            "top": 340,
+            "right": 1501,
+            "bottom": 376
+          },
+          "is_leaf": true,
+          "split_direction": null,
+          "node_id": "n6",
+          "textboxes": [
+            {
+              "text": "Form",
+              "bbox": {
+                "left": 165,
+                "top": 341,
+                "right": 247,
+                "bottom": 369
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 5,
+                "word_number": 1,
+                "engine_confidence": 99.34,
+                "source_index": 88,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "YT428)",
+              "bbox": {
+                "left": 261,
+                "top": 340,
+                "right": 380,
+                "bottom": 375
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 5,
+                "word_number": 2,
+                "engine_confidence": 99.24,
+                "source_index": 89,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "at",
+              "bbox": {
+                "left": 394,
+                "top": 343,
+                "right": 424,
+                "bottom": 369
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 5,
+                "word_number": 3,
+                "engine_confidence": 98.61,
+                "source_index": 90,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "the",
+              "bbox": {
+                "left": 435,
+                "top": 341,
+                "right": 485,
+                "bottom": 369
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 5,
+                "word_number": 4,
+                "engine_confidence": 98.94,
+                "source_index": 91,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "beginning",
+              "bbox": {
+                "left": 500,
+                "top": 341,
+                "right": 658,
+                "bottom": 376
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 5,
+                "word_number": 5,
+                "engine_confidence": 61.83,
+                "source_index": 92,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "of",
+              "bbox": {
+                "left": 672,
+                "top": 341,
+                "right": 701,
+                "bottom": 369
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 5,
+                "word_number": 6,
+                "engine_confidence": 89.31,
+                "source_index": 93,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "the",
+              "bbox": {
+                "left": 712,
+                "top": 341,
+                "right": 763,
+                "bottom": 369
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 5,
+                "word_number": 7,
+                "engine_confidence": 99.89,
+                "source_index": 94,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "year",
+              "bbox": {
+                "left": 775,
+                "top": 348,
+                "right": 847,
+                "bottom": 376
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 5,
+                "word_number": 8,
+                "engine_confidence": 96.39,
+                "source_index": 95,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "that",
+              "bbox": {
+                "left": 858,
+                "top": 341,
+                "right": 920,
+                "bottom": 369
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 5,
+                "word_number": 9,
+                "engine_confidence": 99.97,
+                "source_index": 96,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "the",
+              "bbox": {
+                "left": 931,
+                "top": 341,
+                "right": 981,
+                "bottom": 369
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 5,
+                "word_number": 10,
+                "engine_confidence": 99.95,
+                "source_index": 97,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "eligible",
+              "bbox": {
+                "left": 995,
+                "top": 341,
+                "right": 1109,
+                "bottom": 376
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 5,
+                "word_number": 11,
+                "engine_confidence": 83.01,
+                "source_index": 98,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "arts",
+              "bbox": {
+                "left": 1122,
+                "top": 343,
+                "right": 1183,
+                "bottom": 369
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 5,
+                "word_number": 12,
+                "engine_confidence": 74.87,
+                "source_index": 99,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "expense",
+              "bbox": {
+                "left": 1195,
+                "top": 348,
+                "right": 1334,
+                "bottom": 375
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 5,
+                "word_number": 13,
+                "engine_confidence": 97.06,
+                "source_index": 100,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "was",
+              "bbox": {
+                "left": 1346,
+                "top": 348,
+                "right": 1412,
+                "bottom": 369
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 5,
+                "word_number": 14,
+                "engine_confidence": 99.97,
+                "source_index": 101,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "paid.",
+              "bbox": {
+                "left": 1425,
+                "top": 341,
+                "right": 1501,
+                "bottom": 376
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 5,
+                "word_number": 15,
+                "engine_confidence": 99.41,
+                "source_index": 102,
+                "source_format": "ocr"
+              }
+            }
+          ],
+          "content": [
+            "Form YT428) at the beginning of the year that the eligible arts expense was paid."
+          ]
+        },
+        {
+          "bounds": {
+            "x": 0,
+            "y": 15,
+            "width": 134,
+            "height": 3
+          },
+          "source_bounds": {
+            "left": 163,
+            "top": 400,
+            "right": 2388,
+            "bottom": 435
+          },
+          "is_leaf": true,
+          "split_direction": null,
+          "node_id": "n7",
+          "textboxes": [
+            {
+              "text": "You",
+              "bbox": {
+                "left": 163,
+                "top": 400,
+                "right": 226,
+                "bottom": 428
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 6,
+                "word_number": 1,
+                "engine_confidence": 69.16,
+                "source_index": 103,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "can",
+              "bbox": {
+                "left": 240,
+                "top": 407,
+                "right": 298,
+                "bottom": 428
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 6,
+                "word_number": 2,
+                "engine_confidence": 99.87,
+                "source_index": 104,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "claim",
+              "bbox": {
+                "left": 311,
+                "top": 400,
+                "right": 395,
+                "bottom": 428
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 6,
+                "word_number": 3,
+                "engine_confidence": 77.17,
+                "source_index": 105,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "this",
+              "bbox": {
+                "left": 408,
+                "top": 400,
+                "right": 466,
+                "bottom": 428
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 6,
+                "word_number": 4,
+                "engine_confidence": 99.91,
+                "source_index": 106,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "amount",
+              "bbox": {
+                "left": 478,
+                "top": 402,
+                "right": 601,
+                "bottom": 428
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 6,
+                "word_number": 5,
+                "engine_confidence": 73.0,
+                "source_index": 107,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "if",
+              "bbox": {
+                "left": 614,
+                "top": 400,
+                "right": 631,
+                "bottom": 427
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 6,
+                "word_number": 6,
+                "engine_confidence": 99.91,
+                "source_index": 108,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "another",
+              "bbox": {
+                "left": 642,
+                "top": 400,
+                "right": 768,
+                "bottom": 428
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 6,
+                "word_number": 7,
+                "engine_confidence": 95.33,
+                "source_index": 109,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "person",
+              "bbox": {
+                "left": 781,
+                "top": 407,
+                "right": 892,
+                "bottom": 435
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 6,
+                "word_number": 8,
+                "engine_confidence": 98.54,
+                "source_index": 110,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "has",
+              "bbox": {
+                "left": 906,
+                "top": 400,
+                "right": 964,
+                "bottom": 428
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 6,
+                "word_number": 9,
+                "engine_confidence": 93.52,
+                "source_index": 111,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "not",
+              "bbox": {
+                "left": 977,
+                "top": 402,
+                "right": 1027,
+                "bottom": 428
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 6,
+                "word_number": 10,
+                "engine_confidence": 99.82,
+                "source_index": 112,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "already",
+              "bbox": {
+                "left": 1038,
+                "top": 400,
+                "right": 1160,
+                "bottom": 435
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 6,
+                "word_number": 11,
+                "engine_confidence": 99.54,
+                "source_index": 113,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "claimed",
+              "bbox": {
+                "left": 1172,
+                "top": 400,
+                "right": 1298,
+                "bottom": 428
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 6,
+                "word_number": 12,
+                "engine_confidence": 65.7,
+                "source_index": 114,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "the",
+              "bbox": {
+                "left": 1310,
+                "top": 400,
+                "right": 1361,
+                "bottom": 428
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 6,
+                "word_number": 13,
+                "engine_confidence": 99.75,
+                "source_index": 115,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "same",
+              "bbox": {
+                "left": 1374,
+                "top": 407,
+                "right": 1463,
+                "bottom": 428
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 6,
+                "word_number": 14,
+                "engine_confidence": 94.63,
+                "source_index": 116,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "fees,",
+              "bbox": {
+                "left": 1475,
+                "top": 400,
+                "right": 1553,
+                "bottom": 433
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 6,
+                "word_number": 15,
+                "engine_confidence": 99.96,
+                "source_index": 117,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "and",
+              "bbox": {
+                "left": 1568,
+                "top": 400,
+                "right": 1628,
+                "bottom": 428
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 6,
+                "word_number": 16,
+                "engine_confidence": 91.08,
+                "source_index": 118,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "the",
+              "bbox": {
+                "left": 1640,
+                "top": 400,
+                "right": 1690,
+                "bottom": 428
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 6,
+                "word_number": 17,
+                "engine_confidence": 99.98,
+                "source_index": 119,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "total",
+              "bbox": {
+                "left": 1702,
+                "top": 400,
+                "right": 1771,
+                "bottom": 428
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 6,
+                "word_number": 18,
+                "engine_confidence": 99.36,
+                "source_index": 120,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "amount",
+              "bbox": {
+                "left": 1785,
+                "top": 402,
+                "right": 1908,
+                "bottom": 428
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 6,
+                "word_number": 19,
+                "engine_confidence": 96.41,
+                "source_index": 121,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "claimed",
+              "bbox": {
+                "left": 1920,
+                "top": 400,
+                "right": 2046,
+                "bottom": 428
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 6,
+                "word_number": 20,
+                "engine_confidence": 80.62,
+                "source_index": 122,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "is",
+              "bbox": {
+                "left": 2061,
+                "top": 400,
+                "right": 2085,
+                "bottom": 428
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 6,
+                "word_number": 21,
+                "engine_confidence": 99.67,
+                "source_index": 123,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "not",
+              "bbox": {
+                "left": 2098,
+                "top": 402,
+                "right": 2148,
+                "bottom": 428
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 6,
+                "word_number": 22,
+                "engine_confidence": 99.9,
+                "source_index": 124,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "more",
+              "bbox": {
+                "left": 2161,
+                "top": 407,
+                "right": 2242,
+                "bottom": 428
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 6,
+                "word_number": 23,
+                "engine_confidence": 53.92,
+                "source_index": 125,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "than",
+              "bbox": {
+                "left": 2255,
+                "top": 400,
+                "right": 2326,
+                "bottom": 428
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 6,
+                "word_number": 24,
+                "engine_confidence": 99.98,
+                "source_index": 126,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "the",
+              "bbox": {
+                "left": 2338,
+                "top": 400,
+                "right": 2388,
+                "bottom": 428
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 6,
+                "word_number": 25,
+                "engine_confidence": 99.78,
+                "source_index": 127,
+                "source_format": "ocr"
+              }
+            }
+          ],
+          "content": [
+            "You can claim this amount if another person has not already claimed the same fees, and the total amount claimed is not more than the"
+          ]
+        },
+        {
+          "bounds": {
+            "x": 0,
+            "y": 18,
+            "width": 68,
+            "height": 3
+          },
+          "source_bounds": {
+            "left": 164,
+            "top": 441,
+            "right": 1311,
+            "bottom": 476
+          },
+          "is_leaf": true,
+          "split_direction": null,
+          "node_id": "n8",
+          "textboxes": [
+            {
+              "text": "maximum",
+              "bbox": {
+                "left": 164,
+                "top": 441,
+                "right": 322,
+                "bottom": 469
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 7,
+                "word_number": 1,
+                "engine_confidence": 79.61,
+                "source_index": 128,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "allowable",
+              "bbox": {
+                "left": 337,
+                "top": 441,
+                "right": 489,
+                "bottom": 469
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 7,
+                "word_number": 2,
+                "engine_confidence": 76.7,
+                "source_index": 129,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "amount",
+              "bbox": {
+                "left": 503,
+                "top": 443,
+                "right": 626,
+                "bottom": 469
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 7,
+                "word_number": 3,
+                "engine_confidence": 53.56,
+                "source_index": 130,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "if",
+              "bbox": {
+                "left": 639,
+                "top": 441,
+                "right": 655,
+                "bottom": 468
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 7,
+                "word_number": 4,
+                "engine_confidence": 99.79,
+                "source_index": 131,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "only",
+              "bbox": {
+                "left": 667,
+                "top": 441,
+                "right": 734,
+                "bottom": 476
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 7,
+                "word_number": 5,
+                "engine_confidence": 56.44,
+                "source_index": 132,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "one",
+              "bbox": {
+                "left": 747,
+                "top": 448,
+                "right": 806,
+                "bottom": 469
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 7,
+                "word_number": 6,
+                "engine_confidence": 99.92,
+                "source_index": 133,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "of",
+              "bbox": {
+                "left": 819,
+                "top": 441,
+                "right": 849,
+                "bottom": 469
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 7,
+                "word_number": 7,
+                "engine_confidence": 93.59,
+                "source_index": 134,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "you",
+              "bbox": {
+                "left": 860,
+                "top": 448,
+                "right": 918,
+                "bottom": 476
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 7,
+                "word_number": 8,
+                "engine_confidence": 96.74,
+                "source_index": 135,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "were",
+              "bbox": {
+                "left": 931,
+                "top": 448,
+                "right": 1010,
+                "bottom": 469
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 7,
+                "word_number": 9,
+                "engine_confidence": 99.88,
+                "source_index": 136,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "making",
+              "bbox": {
+                "left": 1025,
+                "top": 441,
+                "right": 1142,
+                "bottom": 476
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 7,
+                "word_number": 10,
+                "engine_confidence": 57.7,
+                "source_index": 137,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "the",
+              "bbox": {
+                "left": 1154,
+                "top": 441,
+                "right": 1204,
+                "bottom": 469
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 7,
+                "word_number": 11,
+                "engine_confidence": 99.7,
+                "source_index": 138,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "claim.",
+              "bbox": {
+                "left": 1218,
+                "top": 441,
+                "right": 1311,
+                "bottom": 469
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 7,
+                "word_number": 12,
+                "engine_confidence": 97.87,
+                "source_index": 139,
+                "source_format": "ocr"
+              }
+            }
+          ],
+          "content": [
+            "maximum allowable amount if only one of you were making the claim."
+          ]
+        },
+        {
+          "bounds": {
+            "x": 0,
+            "y": 21,
+            "width": 148,
+            "height": 4
+          },
+          "source_bounds": {
+            "left": 164,
+            "top": 498,
+            "right": 2447,
+            "bottom": 576
+          },
+          "is_leaf": true,
+          "split_direction": null,
+          "node_id": "n9",
+          "textboxes": [
+            {
+              "text": "If",
+              "bbox": {
+                "left": 165,
+                "top": 500,
+                "right": 182,
+                "bottom": 527
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 8,
+                "word_number": 1,
+                "engine_confidence": 99.73,
+                "source_index": 140,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "the",
+              "bbox": {
+                "left": 193,
+                "top": 500,
+                "right": 244,
+                "bottom": 528
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 8,
+                "word_number": 2,
+                "engine_confidence": 99.43,
+                "source_index": 141,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "child",
+              "bbox": {
+                "left": 257,
+                "top": 500,
+                "right": 331,
+                "bottom": 528
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 8,
+                "word_number": 3,
+                "engine_confidence": 98.85,
+                "source_index": 142,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "is",
+              "bbox": {
+                "left": 345,
+                "top": 500,
+                "right": 370,
+                "bottom": 528
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 8,
+                "word_number": 4,
+                "engine_confidence": 99.71,
+                "source_index": 143,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "eligible",
+              "bbox": {
+                "left": 382,
+                "top": 500,
+                "right": 496,
+                "bottom": 535
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 8,
+                "word_number": 5,
+                "engine_confidence": 92.22,
+                "source_index": 144,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "for",
+              "bbox": {
+                "left": 508,
+                "top": 500,
+                "right": 551,
+                "bottom": 528
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 8,
+                "word_number": 6,
+                "engine_confidence": 99.68,
+                "source_index": 145,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "the",
+              "bbox": {
+                "left": 562,
+                "top": 500,
+                "right": 612,
+                "bottom": 528
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 8,
+                "word_number": 7,
+                "engine_confidence": 99.95,
+                "source_index": 146,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "disability",
+              "bbox": {
+                "left": 626,
+                "top": 500,
+                "right": 768,
+                "bottom": 535
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 8,
+                "word_number": 8,
+                "engine_confidence": 99.86,
+                "source_index": 147,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "tax",
+              "bbox": {
+                "left": 779,
+                "top": 502,
+                "right": 828,
+                "bottom": 528
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 8,
+                "word_number": 9,
+                "engine_confidence": 53.85,
+                "source_index": 148,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "credit",
+              "bbox": {
+                "left": 840,
+                "top": 500,
+                "right": 931,
+                "bottom": 528
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 8,
+                "word_number": 10,
+                "engine_confidence": 94.85,
+                "source_index": 149,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "and",
+              "bbox": {
+                "left": 942,
+                "top": 500,
+                "right": 1002,
+                "bottom": 528
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 8,
+                "word_number": 11,
+                "engine_confidence": 89.55,
+                "source_index": 150,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "is",
+              "bbox": {
+                "left": 1016,
+                "top": 500,
+                "right": 1041,
+                "bottom": 528
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 8,
+                "word_number": 12,
+                "engine_confidence": 99.71,
+                "source_index": 151,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "under",
+              "bbox": {
+                "left": 1054,
+                "top": 500,
+                "right": 1147,
+                "bottom": 528
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 8,
+                "word_number": 13,
+                "engine_confidence": 99.84,
+                "source_index": 152,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "18",
+              "bbox": {
+                "left": 1161,
+                "top": 501,
+                "right": 1198,
+                "bottom": 528
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 8,
+                "word_number": 14,
+                "engine_confidence": 74.1,
+                "source_index": 153,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "years",
+              "bbox": {
+                "left": 1210,
+                "top": 507,
+                "right": 1301,
+                "bottom": 535
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 8,
+                "word_number": 15,
+                "engine_confidence": 99.7,
+                "source_index": 154,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "of",
+              "bbox": {
+                "left": 1314,
+                "top": 500,
+                "right": 1343,
+                "bottom": 528
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 8,
+                "word_number": 16,
+                "engine_confidence": 97.23,
+                "source_index": 155,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "age",
+              "bbox": {
+                "left": 1355,
+                "top": 507,
+                "right": 1415,
+                "bottom": 535
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 8,
+                "word_number": 17,
+                "engine_confidence": 99.09,
+                "source_index": 156,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "at",
+              "bbox": {
+                "left": 1428,
+                "top": 502,
+                "right": 1458,
+                "bottom": 528
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 8,
+                "word_number": 18,
+                "engine_confidence": 98.58,
+                "source_index": 157,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "the",
+              "bbox": {
+                "left": 1469,
+                "top": 500,
+                "right": 1519,
+                "bottom": 528
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 8,
+                "word_number": 19,
+                "engine_confidence": 99.98,
+                "source_index": 158,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "beginning",
+              "bbox": {
+                "left": 1533,
+                "top": 500,
+                "right": 1692,
+                "bottom": 535
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 8,
+                "word_number": 20,
+                "engine_confidence": 99.72,
+                "source_index": 159,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "of",
+              "bbox": {
+                "left": 1705,
+                "top": 500,
+                "right": 1735,
+                "bottom": 528
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 8,
+                "word_number": 21,
+                "engine_confidence": 98.74,
+                "source_index": 160,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "the",
+              "bbox": {
+                "left": 1746,
+                "top": 500,
+                "right": 1796,
+                "bottom": 528
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 8,
+                "word_number": 22,
+                "engine_confidence": 99.95,
+                "source_index": 161,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "year,",
+              "bbox": {
+                "left": 1809,
+                "top": 507,
+                "right": 1889,
+                "bottom": 535
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 8,
+                "word_number": 23,
+                "engine_confidence": 99.94,
+                "source_index": 162,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "you",
+              "bbox": {
+                "left": 1902,
+                "top": 507,
+                "right": 1960,
+                "bottom": 535
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 8,
+                "word_number": 24,
+                "engine_confidence": 53.97,
+                "source_index": 163,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "can",
+              "bbox": {
+                "left": 1974,
+                "top": 507,
+                "right": 2032,
+                "bottom": 528
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 8,
+                "word_number": 25,
+                "engine_confidence": 99.87,
+                "source_index": 164,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "claim",
+              "bbox": {
+                "left": 2045,
+                "top": 500,
+                "right": 2129,
+                "bottom": 528
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 8,
+                "word_number": 26,
+                "engine_confidence": 95.95,
+                "source_index": 165,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "an",
+              "bbox": {
+                "left": 2143,
+                "top": 507,
+                "right": 2182,
+                "bottom": 528
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 8,
+                "word_number": 27,
+                "engine_confidence": 99.86,
+                "source_index": 166,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "additional",
+              "bbox": {
+                "left": 2195,
+                "top": 500,
+                "right": 2351,
+                "bottom": 528
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 8,
+                "word_number": 28,
+                "engine_confidence": 94.02,
+                "source_index": 167,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "$500",
+              "bbox": {
+                "left": 2366,
+                "top": 498,
+                "right": 2447,
+                "bottom": 532
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 8,
+                "word_number": 29,
+                "engine_confidence": 99.47,
+                "source_index": 168,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "if",
+              "bbox": {
+                "left": 164,
+                "top": 541,
+                "right": 180,
+                "bottom": 568
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 9,
+                "word_number": 1,
+                "engine_confidence": 96.85,
+                "source_index": 169,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "a",
+              "bbox": {
+                "left": 192,
+                "top": 548,
+                "right": 211,
+                "bottom": 569
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 9,
+                "word_number": 2,
+                "engine_confidence": 100.0,
+                "source_index": 170,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "minimum",
+              "bbox": {
+                "left": 224,
+                "top": 541,
+                "right": 372,
+                "bottom": 569
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 9,
+                "word_number": 3,
+                "engine_confidence": 66.15,
+                "source_index": 171,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "of",
+              "bbox": {
+                "left": 386,
+                "top": 541,
+                "right": 416,
+                "bottom": 569
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 9,
+                "word_number": 4,
+                "engine_confidence": 91.52,
+                "source_index": 172,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "$100",
+              "bbox": {
+                "left": 428,
+                "top": 539,
+                "right": 508,
+                "bottom": 572
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 9,
+                "word_number": 5,
+                "engine_confidence": 97.77,
+                "source_index": 173,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "is",
+              "bbox": {
+                "left": 522,
+                "top": 541,
+                "right": 547,
+                "bottom": 569
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 9,
+                "word_number": 6,
+                "engine_confidence": 99.7,
+                "source_index": 174,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "paid",
+              "bbox": {
+                "left": 560,
+                "top": 541,
+                "right": 627,
+                "bottom": 576
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 9,
+                "word_number": 7,
+                "engine_confidence": 99.87,
+                "source_index": 175,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "for",
+              "bbox": {
+                "left": 639,
+                "top": 541,
+                "right": 683,
+                "bottom": 569
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 9,
+                "word_number": 8,
+                "engine_confidence": 98.51,
+                "source_index": 176,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "registration",
+              "bbox": {
+                "left": 695,
+                "top": 541,
+                "right": 877,
+                "bottom": 576
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 9,
+                "word_number": 9,
+                "engine_confidence": 85.58,
+                "source_index": 177,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "or",
+              "bbox": {
+                "left": 890,
+                "top": 548,
+                "right": 922,
+                "bottom": 569
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 9,
+                "word_number": 10,
+                "engine_confidence": 99.93,
+                "source_index": 178,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "membership",
+              "bbox": {
+                "left": 935,
+                "top": 541,
+                "right": 1138,
+                "bottom": 575
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 9,
+                "word_number": 11,
+                "engine_confidence": 87.68,
+                "source_index": 179,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "fees",
+              "bbox": {
+                "left": 1150,
+                "top": 541,
+                "right": 1220,
+                "bottom": 569
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 9,
+                "word_number": 12,
+                "engine_confidence": 99.65,
+                "source_index": 180,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "for",
+              "bbox": {
+                "left": 1231,
+                "top": 541,
+                "right": 1274,
+                "bottom": 569
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 9,
+                "word_number": 13,
+                "engine_confidence": 97.18,
+                "source_index": 181,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "a",
+              "bbox": {
+                "left": 1286,
+                "top": 548,
+                "right": 1305,
+                "bottom": 569
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 9,
+                "word_number": 14,
+                "engine_confidence": 100.0,
+                "source_index": 182,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "prescribed",
+              "bbox": {
+                "left": 1319,
+                "top": 541,
+                "right": 1490,
+                "bottom": 576
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 9,
+                "word_number": 15,
+                "engine_confidence": 83.63,
+                "source_index": 183,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "program",
+              "bbox": {
+                "left": 1504,
+                "top": 548,
+                "right": 1639,
+                "bottom": 576
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 9,
+                "word_number": 16,
+                "engine_confidence": 93.44,
+                "source_index": 184,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "in",
+              "bbox": {
+                "left": 1654,
+                "top": 541,
+                "right": 1679,
+                "bottom": 568
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 9,
+                "word_number": 17,
+                "engine_confidence": 99.98,
+                "source_index": 185,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "an",
+              "bbox": {
+                "left": 1693,
+                "top": 548,
+                "right": 1732,
+                "bottom": 569
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 9,
+                "word_number": 18,
+                "engine_confidence": 99.91,
+                "source_index": 186,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "artistic",
+              "bbox": {
+                "left": 1745,
+                "top": 541,
+                "right": 1851,
+                "bottom": 569
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 9,
+                "word_number": 19,
+                "engine_confidence": 82.62,
+                "source_index": 187,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "activity.",
+              "bbox": {
+                "left": 1864,
+                "top": 541,
+                "right": 1984,
+                "bottom": 576
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 9,
+                "word_number": 20,
+                "engine_confidence": 97.54,
+                "source_index": 188,
+                "source_format": "ocr"
+              }
+            }
+          ],
+          "content": [
+            "If the child is eligible for the disability tax credit and is under 18 years of age at the beginning of the year, you can claim an additional $500",
+            "if a minimum of $100 is paid for registration or membership fees for a prescribed program in an artistic activity."
+          ],
+          "rules": [
+            {
+              "kind": "gap",
+              "orientation": "v",
+              "x": 2434,
+              "y": 0,
+              "width": 8,
+              "height": 3300,
+              "score": 1.0,
+              "evidence": {
+                "source": "ocr.seams",
+                "method": "ink_gap",
+                "params": {
+                  "min_gap": 6
+                }
+              },
+              "source_index": 13
+            },
+            {
+              "kind": "gap",
+              "orientation": "v",
+              "x": 2446,
+              "y": 0,
+              "width": 104,
+              "height": 3300,
+              "score": 1.0,
+              "evidence": {
+                "source": "ocr.seams",
+                "method": "ink_gap",
+                "params": {
+                  "min_gap": 6
+                }
+              },
+              "source_index": 14
+            }
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "kind": "gap",
+          "orientation": "h",
+          "x": 0,
+          "y": 277,
+          "width": 2550,
+          "height": 21,
+          "score": 1.0,
+          "evidence": {
+            "source": "ocr.seams",
+            "method": "ink_gap",
+            "params": {
+              "min_gap": 6
+            }
+          },
+          "source_index": 2
+        },
+        {
+          "kind": "gap",
+          "orientation": "h",
+          "x": 0,
+          "y": 377,
+          "width": 2550,
+          "height": 21,
+          "score": 1.0,
+          "evidence": {
+            "source": "ocr.seams",
+            "method": "ink_gap",
+            "params": {
+              "min_gap": 6
+            }
+          },
+          "source_index": 3
+        },
+        {
+          "kind": "gap",
+          "orientation": "h",
+          "x": 0,
+          "y": 433,
+          "width": 2550,
+          "height": 6,
+          "score": 1.0,
+          "evidence": {
+            "source": "ocr.seams",
+            "method": "ink_gap",
+            "params": {
+              "min_gap": 6
+            }
+          },
+          "source_index": 4
+        },
+        {
+          "kind": "gap",
+          "orientation": "h",
+          "x": 0,
+          "y": 476,
+          "width": 2550,
+          "height": 22,
+          "score": 1.0,
+          "evidence": {
+            "source": "ocr.seams",
+            "method": "ink_gap",
+            "params": {
+              "min_gap": 6
+            }
+          },
+          "source_index": 5
+        }
+      ]
+    },
+    {
+      "bounds": {
+        "x": 0,
+        "y": 25,
+        "width": 140,
+        "height": 3
+      },
+      "source_bounds": {
+        "left": 102,
+        "top": 611,
+        "right": 2405,
+        "bottom": 647
+      },
+      "is_leaf": true,
+      "split_direction": null,
+      "node_id": "n10",
+      "textboxes": [
+        {
+          "text": "(3)",
+          "bbox": {
+            "left": 102,
+            "top": 613,
+            "right": 134,
+            "bottom": 640
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 10,
+            "word_number": 1,
+            "engine_confidence": 82.56,
+            "source_index": 189,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "If",
+          "bbox": {
+            "left": 165,
+            "top": 612,
+            "right": 182,
+            "bottom": 639
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 10,
+            "word_number": 2,
+            "engine_confidence": 99.55,
+            "source_index": 190,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "the",
+          "bbox": {
+            "left": 193,
+            "top": 612,
+            "right": 244,
+            "bottom": 640
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 10,
+            "word_number": 3,
+            "engine_confidence": 99.03,
+            "source_index": 191,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "student",
+          "bbox": {
+            "left": 257,
+            "top": 612,
+            "right": 378,
+            "bottom": 640
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 10,
+            "word_number": 4,
+            "engine_confidence": 99.82,
+            "source_index": 192,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "was",
+          "bbox": {
+            "left": 389,
+            "top": 619,
+            "right": 455,
+            "bottom": 640
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 10,
+            "word_number": 5,
+            "engine_confidence": 99.51,
+            "source_index": 193,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "not",
+          "bbox": {
+            "left": 468,
+            "top": 614,
+            "right": 522,
+            "bottom": 640
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 10,
+            "word_number": 6,
+            "engine_confidence": 99.93,
+            "source_index": 194,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "a",
+          "bbox": {
+            "left": 536,
+            "top": 619,
+            "right": 555,
+            "bottom": 640
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 10,
+            "word_number": 7,
+            "engine_confidence": 100.0,
+            "source_index": 195,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "resident",
+          "bbox": {
+            "left": 568,
+            "top": 612,
+            "right": 699,
+            "bottom": 640
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 10,
+            "word_number": 8,
+            "engine_confidence": 98.6,
+            "source_index": 196,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "of",
+          "bbox": {
+            "left": 711,
+            "top": 612,
+            "right": 741,
+            "bottom": 640
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 10,
+            "word_number": 9,
+            "engine_confidence": 90.26,
+            "source_index": 197,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "Yukon,",
+          "bbox": {
+            "left": 753,
+            "top": 612,
+            "right": 865,
+            "bottom": 645
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 10,
+            "word_number": 10,
+            "engine_confidence": 96.35,
+            "source_index": 198,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "the",
+          "bbox": {
+            "left": 879,
+            "top": 612,
+            "right": 929,
+            "bottom": 640
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 10,
+            "word_number": 11,
+            "engine_confidence": 99.94,
+            "source_index": 199,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "Northwest",
+          "bbox": {
+            "left": 945,
+            "top": 612,
+            "right": 1110,
+            "bottom": 640
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 10,
+            "word_number": 12,
+            "engine_confidence": 99.5,
+            "source_index": 200,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "Territories,",
+          "bbox": {
+            "left": 1121,
+            "top": 612,
+            "right": 1297,
+            "bottom": 645
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 10,
+            "word_number": 13,
+            "engine_confidence": 96.44,
+            "source_index": 201,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "or",
+          "bbox": {
+            "left": 1311,
+            "top": 619,
+            "right": 1343,
+            "bottom": 640
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 10,
+            "word_number": 14,
+            "engine_confidence": 99.95,
+            "source_index": 202,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "Nunavut",
+          "bbox": {
+            "left": 1357,
+            "top": 612,
+            "right": 1493,
+            "bottom": 640
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 10,
+            "word_number": 15,
+            "engine_confidence": 98.78,
+            "source_index": 203,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "at",
+          "bbox": {
+            "left": 1505,
+            "top": 614,
+            "right": 1535,
+            "bottom": 640
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 10,
+            "word_number": 16,
+            "engine_confidence": 99.81,
+            "source_index": 204,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "the",
+          "bbox": {
+            "left": 1546,
+            "top": 612,
+            "right": 1596,
+            "bottom": 640
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 10,
+            "word_number": 17,
+            "engine_confidence": 99.1,
+            "source_index": 205,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "end",
+          "bbox": {
+            "left": 1609,
+            "top": 612,
+            "right": 1669,
+            "bottom": 640
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 10,
+            "word_number": 18,
+            "engine_confidence": 99.91,
+            "source_index": 206,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "of",
+          "bbox": {
+            "left": 1682,
+            "top": 612,
+            "right": 1712,
+            "bottom": 640
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 10,
+            "word_number": 19,
+            "engine_confidence": 99.51,
+            "source_index": 207,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "the",
+          "bbox": {
+            "left": 1723,
+            "top": 612,
+            "right": 1773,
+            "bottom": 640
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 10,
+            "word_number": 20,
+            "engine_confidence": 99.78,
+            "source_index": 208,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "year,",
+          "bbox": {
+            "left": 1786,
+            "top": 619,
+            "right": 1866,
+            "bottom": 647
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 10,
+            "word_number": 21,
+            "engine_confidence": 99.86,
+            "source_index": 209,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "complete",
+          "bbox": {
+            "left": 1881,
+            "top": 612,
+            "right": 2030,
+            "bottom": 647
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 10,
+            "word_number": 22,
+            "engine_confidence": 97.65,
+            "source_index": 210,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "Schedule",
+          "bbox": {
+            "left": 2044,
+            "top": 611,
+            "right": 2197,
+            "bottom": 640
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 10,
+            "word_number": 23,
+            "engine_confidence": 99.09,
+            "source_index": 211,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "YT(S11)MJ,",
+          "bbox": {
+            "left": 2210,
+            "top": 611,
+            "right": 2405,
+            "bottom": 647
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 10,
+            "word_number": 24,
+            "engine_confidence": 97.26,
+            "source_index": 212,
+            "source_format": "ocr"
+          }
+        }
+      ],
+      "content": [
+        "(3) If the student was not a resident of Yukon, the Northwest Territories, or Nunavut at the end of the year, complete Schedule YT(S11)MJ,"
+      ]
+    },
+    {
+      "bounds": {
+        "x": 0,
+        "y": 28,
+        "width": 134,
+        "height": 6
+      },
+      "source_bounds": {
+        "left": 163,
+        "top": 653,
+        "right": 2419,
+        "bottom": 731
+      },
+      "is_leaf": false,
+      "split_direction": "horizontal",
+      "node_id": "n11",
+      "children": [
+        {
+          "bounds": {
+            "x": 0,
+            "y": 28,
+            "width": 134,
+            "height": 3
+          },
+          "source_bounds": {
+            "left": 165,
+            "top": 653,
+            "right": 2419,
+            "bottom": 689
+          },
+          "is_leaf": true,
+          "split_direction": null,
+          "node_id": "n12",
+          "textboxes": [
+            {
+              "text": "Schedule",
+              "bbox": {
+                "left": 165,
+                "top": 653,
+                "right": 316,
+                "bottom": 682
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 11,
+                "word_number": 1,
+                "engine_confidence": 99.31,
+                "source_index": 213,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "NT(S11)MJ,",
+              "bbox": {
+                "left": 332,
+                "top": 653,
+                "right": 527,
+                "bottom": 688
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 11,
+                "word_number": 2,
+                "engine_confidence": 92.44,
+                "source_index": 214,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "or",
+              "bbox": {
+                "left": 542,
+                "top": 661,
+                "right": 574,
+                "bottom": 682
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 11,
+                "word_number": 3,
+                "engine_confidence": 99.95,
+                "source_index": 215,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "Schedule",
+              "bbox": {
+                "left": 587,
+                "top": 653,
+                "right": 740,
+                "bottom": 682
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 11,
+                "word_number": 4,
+                "engine_confidence": 98.87,
+                "source_index": 216,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "NU(S11)MJ",
+              "bbox": {
+                "left": 755,
+                "top": 653,
+                "right": 945,
+                "bottom": 688
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 11,
+                "word_number": 5,
+                "engine_confidence": 98.63,
+                "source_index": 217,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "for",
+              "bbox": {
+                "left": 958,
+                "top": 654,
+                "right": 1001,
+                "bottom": 682
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 11,
+                "word_number": 6,
+                "engine_confidence": 98.21,
+                "source_index": 218,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "the",
+              "bbox": {
+                "left": 1012,
+                "top": 654,
+                "right": 1063,
+                "bottom": 682
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 11,
+                "word_number": 7,
+                "engine_confidence": 99.89,
+                "source_index": 219,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "student",
+              "bbox": {
+                "left": 1076,
+                "top": 654,
+                "right": 1197,
+                "bottom": 682
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 11,
+                "word_number": 8,
+                "engine_confidence": 97.46,
+                "source_index": 220,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "as",
+              "bbox": {
+                "left": 1209,
+                "top": 661,
+                "right": 1247,
+                "bottom": 682
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 11,
+                "word_number": 9,
+                "engine_confidence": 99.57,
+                "source_index": 221,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "if",
+              "bbox": {
+                "left": 1260,
+                "top": 654,
+                "right": 1277,
+                "bottom": 681
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 11,
+                "word_number": 10,
+                "engine_confidence": 99.79,
+                "source_index": 222,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "they",
+              "bbox": {
+                "left": 1287,
+                "top": 654,
+                "right": 1358,
+                "bottom": 689
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 11,
+                "word_number": 11,
+                "engine_confidence": 98.24,
+                "source_index": 223,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "were",
+              "bbox": {
+                "left": 1369,
+                "top": 661,
+                "right": 1448,
+                "bottom": 682
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 11,
+                "word_number": 12,
+                "engine_confidence": 99.49,
+                "source_index": 224,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "a",
+              "bbox": {
+                "left": 1461,
+                "top": 661,
+                "right": 1480,
+                "bottom": 682
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 11,
+                "word_number": 13,
+                "engine_confidence": 100.0,
+                "source_index": 225,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "resident",
+              "bbox": {
+                "left": 1494,
+                "top": 654,
+                "right": 1625,
+                "bottom": 682
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 11,
+                "word_number": 14,
+                "engine_confidence": 99.45,
+                "source_index": 226,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "of",
+              "bbox": {
+                "left": 1636,
+                "top": 654,
+                "right": 1666,
+                "bottom": 682
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 11,
+                "word_number": 15,
+                "engine_confidence": 70.56,
+                "source_index": 227,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "Yukon,",
+              "bbox": {
+                "left": 1678,
+                "top": 654,
+                "right": 1791,
+                "bottom": 687
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 11,
+                "word_number": 16,
+                "engine_confidence": 99.91,
+                "source_index": 228,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "the",
+              "bbox": {
+                "left": 1804,
+                "top": 654,
+                "right": 1855,
+                "bottom": 682
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 11,
+                "word_number": 17,
+                "engine_confidence": 99.73,
+                "source_index": 229,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "Northwest",
+              "bbox": {
+                "left": 1870,
+                "top": 654,
+                "right": 2035,
+                "bottom": 682
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 11,
+                "word_number": 18,
+                "engine_confidence": 95.85,
+                "source_index": 230,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "Territories,",
+              "bbox": {
+                "left": 2047,
+                "top": 654,
+                "right": 2222,
+                "bottom": 687
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 11,
+                "word_number": 19,
+                "engine_confidence": 74.0,
+                "source_index": 231,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "or",
+              "bbox": {
+                "left": 2237,
+                "top": 661,
+                "right": 2269,
+                "bottom": 682
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 11,
+                "word_number": 20,
+                "engine_confidence": 99.96,
+                "source_index": 232,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "Nunavut",
+              "bbox": {
+                "left": 2282,
+                "top": 654,
+                "right": 2419,
+                "bottom": 682
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 11,
+                "word_number": 21,
+                "engine_confidence": 99.86,
+                "source_index": 233,
+                "source_format": "ocr"
+              }
+            }
+          ],
+          "content": [
+            "Schedule NT(S11)MJ, or Schedule NU(S11)MJ for the student as if they were a resident of Yukon, the Northwest Territories, or Nunavut"
+          ]
+        },
+        {
+          "bounds": {
+            "x": 0,
+            "y": 31,
+            "width": 25,
+            "height": 3
+          },
+          "source_bounds": {
+            "left": 163,
+            "top": 696,
+            "right": 523,
+            "bottom": 731
+          },
+          "is_leaf": true,
+          "split_direction": null,
+          "node_id": "n13",
+          "textboxes": [
+            {
+              "text": "at",
+              "bbox": {
+                "left": 163,
+                "top": 698,
+                "right": 193,
+                "bottom": 724
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 12,
+                "word_number": 1,
+                "engine_confidence": 96.57,
+                "source_index": 234,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "the",
+              "bbox": {
+                "left": 204,
+                "top": 696,
+                "right": 254,
+                "bottom": 724
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 12,
+                "word_number": 2,
+                "engine_confidence": 99.96,
+                "source_index": 235,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "end",
+              "bbox": {
+                "left": 267,
+                "top": 696,
+                "right": 327,
+                "bottom": 724
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 12,
+                "word_number": 3,
+                "engine_confidence": 94.31,
+                "source_index": 236,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "of",
+              "bbox": {
+                "left": 340,
+                "top": 696,
+                "right": 370,
+                "bottom": 724
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 12,
+                "word_number": 4,
+                "engine_confidence": 61.96,
+                "source_index": 237,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "the",
+              "bbox": {
+                "left": 381,
+                "top": 696,
+                "right": 431,
+                "bottom": 724
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 12,
+                "word_number": 5,
+                "engine_confidence": 99.94,
+                "source_index": 238,
+                "source_format": "ocr"
+              }
+            },
+            {
+              "text": "year.",
+              "bbox": {
+                "left": 443,
+                "top": 703,
+                "right": 523,
+                "bottom": 731
+              },
+              "confidence": 1.0,
+              "metadata": {
+                "line_number": 12,
+                "word_number": 6,
+                "engine_confidence": 98.46,
+                "source_index": 239,
+                "source_format": "ocr"
+              }
+            }
+          ],
+          "content": [
+            "at the end of the year."
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "kind": "gap",
+          "orientation": "h",
+          "x": 0,
+          "y": 689,
+          "width": 2550,
+          "height": 7,
+          "score": 1.0,
+          "evidence": {
+            "source": "ocr.seams",
+            "method": "ink_gap",
+            "params": {
+              "min_gap": 6
+            }
+          },
+          "source_index": 8
+        }
+      ]
+    },
+    {
+      "bounds": {
+        "x": 0,
+        "y": 34,
+        "width": 16,
+        "height": 3
+      },
+      "source_bounds": {
+        "left": 101,
+        "top": 3191,
+        "right": 296,
+        "bottom": 3219
+      },
+      "is_leaf": true,
+      "split_direction": null,
+      "node_id": "n14",
+      "role": "page_footer",
+      "textboxes": [
+        {
+          "text": "9400-S4",
+          "bbox": {
+            "left": 101,
+            "top": 3191,
+            "right": 209,
+            "bottom": 3214
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 13,
+            "word_number": 1,
+            "engine_confidence": 98.71,
+            "source_index": 240,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "E",
+          "bbox": {
+            "left": 221,
+            "top": 3192,
+            "right": 236,
+            "bottom": 3213
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 13,
+            "word_number": 2,
+            "engine_confidence": 99.91,
+            "source_index": 241,
+            "source_format": "ocr"
+          }
+        },
+        {
+          "text": "(25)",
+          "bbox": {
+            "left": 248,
+            "top": 3192,
+            "right": 296,
+            "bottom": 3219
+          },
+          "confidence": 1.0,
+          "metadata": {
+            "line_number": 13,
+            "word_number": 3,
+            "engine_confidence": 93.64,
+            "source_index": 242,
+            "source_format": "ocr"
+          }
+        }
+      ],
+      "content": [
+        "9400-S4 E (25)"
+      ],
+      "rules": [
+        {
+          "kind": "gap",
+          "orientation": "h",
+          "x": 0,
+          "y": 3215,
+          "width": 2550,
+          "height": 85,
+          "score": 1.0,
+          "evidence": {
+            "source": "ocr.seams",
+            "method": "ink_gap",
+            "params": {
+              "min_gap": 6
+            }
+          },
+          "source_index": 10
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "kind": "gap",
+      "orientation": "h",
+      "x": 0,
+      "y": 160,
+      "width": 2550,
+      "height": 38,
+      "score": 1.0,
+      "evidence": {
+        "source": "ocr.seams",
+        "method": "ink_gap",
+        "params": {
+          "min_gap": 6
+        }
+      },
+      "source_index": 1
+    },
+    {
+      "kind": "gap",
+      "orientation": "h",
+      "x": 0,
+      "y": 577,
+      "width": 2550,
+      "height": 33,
+      "score": 1.0,
+      "evidence": {
+        "source": "ocr.seams",
+        "method": "ink_gap",
+        "params": {
+          "min_gap": 6
+        }
+      },
+      "source_index": 6
+    },
+    {
+      "kind": "gap",
+      "orientation": "h",
+      "x": 0,
+      "y": 646,
+      "width": 2550,
+      "height": 6,
+      "score": 1.0,
+      "evidence": {
+        "source": "ocr.seams",
+        "method": "ink_gap",
+        "params": {
+          "min_gap": 6
+        }
+      },
+      "source_index": 7
+    },
+    {
+      "kind": "gap",
+      "orientation": "h",
+      "x": 0,
+      "y": 726,
+      "width": 2550,
+      "height": 2465,
+      "score": 1.0,
+      "evidence": {
+        "source": "ocr.seams",
+        "method": "ink_gap",
+        "params": {
+          "min_gap": 6
+        }
+      },
+      "source_index": 9
+    },
+    {
+      "kind": "gap",
+      "orientation": "v",
+      "x": 0,
+      "y": 0,
+      "width": 101,
+      "height": 3300,
+      "score": 1.0,
+      "evidence": {
+        "source": "ocr.seams",
+        "method": "ink_gap",
+        "params": {
+          "min_gap": 6
+        }
+      },
+      "source_index": 11
+    },
+    {
+      "kind": "gap",
+      "orientation": "v",
+      "x": 136,
+      "y": 0,
+      "width": 25,
+      "height": 3300,
+      "score": 1.0,
+      "evidence": {
+        "source": "ocr.seams",
+        "method": "ink_gap",
+        "params": {
+          "min_gap": 6
+        }
+      },
+      "source_index": 12
+    }
+  ]
+}

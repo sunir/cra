@@ -1,0 +1,219 @@
+{
+ "page": 106,
+ "fields": [
+  {
+   "id": "p106-0",
+   "page": 106,
+   "box": [
+    2036,
+    243.8,
+    2377,
+    311
+   ],
+   "kind": "text",
+   "label": "Medical expenses from line 33099 of your return",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Medical from line 33099 of return expenses your",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p106-1",
+   "page": 106,
+   "box": [
+    2035,
+    314,
+    2377,
+    360
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Enter whichever is less: $2,834 3% of the amount line 23600 of return or on your",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p106-2",
+   "page": 106,
+   "box": [
+    2039,
+    364,
+    2374,
+    461
+   ],
+   "kind": "text",
+   "label": "Line 1 minus line 2 (if negative, enter \"O\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p106-3",
+   "page": 106,
+   "box": [
+    1211,
+    581.8,
+    1552,
+    649
+   ],
+   "kind": "text",
+   "label": "Amount from line 12000 of your return",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": "A",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 13 Nunavut dividend tax credit - -",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p106-4",
+   "page": 106,
+   "box": [
+    1211,
+    651,
+    1552,
+    698
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": "B",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 13 Nunavut dividend tax credit - -",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p106-5",
+   "page": 106,
+   "box": [
+    2036,
+    631.8,
+    2377,
+    699
+   ],
+   "kind": "text",
+   "label": "2.61%",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 13 Nunavut dividend tax credit - -",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p106-6",
+   "page": 106,
+   "box": [
+    1210,
+    702,
+    1552,
+    749
+   ],
+   "kind": "text",
+   "label": "Amount A minus amount B",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": "B",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 13 Nunavut dividend tax credit - -",
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Amount A minus B amount"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p106-7",
+   "page": 106,
+   "box": [
+    2037.5,
+    700.0,
+    2375.0,
+    750.0
+   ],
+   "kind": "text",
+   "label": "Amount A minus amount B 5.51%",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 13 Nunavut dividend tax credit - -",
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p106-8",
+   "page": 106,
+   "box": [
+    2037.5,
+    750.0,
+    2375.0,
+    850.0
+   ],
+   "kind": "text",
+   "label": "Enter Line 1 this plus amount line 2 on line 13 of Form NU428MJ in Part 4.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 13 Nunavut dividend tax credit - -",
+   "table": {
+    "row": 1,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  }
+ ]
+}

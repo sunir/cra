@@ -1,0 +1,370 @@
+{
+ "page": 75,
+ "fields": [
+  {
+   "id": "p75-0",
+   "page": 75,
+   "box": [
+    2036,
+    143.8,
+    2377,
+    211
+   ],
+   "kind": "text",
+   "label": "Amount from line 27 of the previous page",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p75-1",
+   "page": 75,
+   "box": [
+    849,
+    368.8,
+    1190,
+    436
+   ],
+   "kind": "text",
+   "label": "in the AB column in Part 3 of your Form T2203",
+   "line_number": "58360",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p75-2",
+   "page": 75,
+   "box": [
+    1586,
+    368.8,
+    1927,
+    436
+   ],
+   "kind": "text",
+   "label": "in the AB column in Part 3 of your Form T2203 X 8%",
+   "line_number": "58360",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p75-3",
+   "page": 75,
+   "box": [
+    1148,
+    546,
+    1175,
+    581
+   ],
+   "kind": "tick",
+   "label": "Percentage of income not allocated to AB:",
+   "line_number": "58360",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Percentage of income not allocated to AB:",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p75-4",
+   "page": 75,
+   "box": [
+    2036,
+    667.8,
+    2377,
+    735
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": "58360",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Line 31 multiplied by the percentage from line 34",
+    "column_header": "\u2014"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p75-5",
+   "page": 75,
+   "box": [
+    2036,
+    740,
+    2377,
+    786
+   ],
+   "kind": "text",
+   "label": "Adjusted Alberta income tax",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Line 28 minus line 35 (if negative, \"0\") enter",
+    "column_header": "\u2014"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p75-6",
+   "page": 75,
+   "box": [
+    2036,
+    789,
+    2377,
+    835
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "(complete T2036) Provincial foreign tax credit Form",
+    "column_header": "\u2014"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p75-7",
+   "page": 75,
+   "box": [
+    1589,
+    839,
+    2377,
+    886
+   ],
+   "kind": "text",
+   "label": "Line 36 minus line 37 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 3,
+    "column": 1,
+    "row_label": "Line 36 minus line 37 (if negative, enter \"0\")",
+    "column_header": "\u2014"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p75-8",
+   "page": 75,
+   "box": [
+    1589,
+    889,
+    1927,
+    936
+   ],
+   "kind": "text",
+   "label": "Alberta political contributions made in 2025 60030",
+   "line_number": "60030",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p75-9",
+   "page": 75,
+   "box": [
+    2036,
+    917.8,
+    2377,
+    985
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": "60030",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "Alberta political contributions credit (use Worksheet AB428MJ) tax",
+    "column_header": "\u2014"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p75-10",
+   "page": 75,
+   "box": [
+    1638,
+    990,
+    1922,
+    1036
+   ],
+   "kind": "text",
+   "label": "Line 38 minus line 40 (if negative, enter \"0\")",
+   "line_number": "60030",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Line minus line (if negative, \"0\") 38 40 enter",
+    "column_header": "(maximum $1,000)"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p75-11",
+   "page": 75,
+   "box": [
+    2039,
+    990,
+    2377,
+    1036
+   ],
+   "kind": "text",
+   "label": "Line 38 minus line 40 (if negative, enter \"0\")",
+   "line_number": "60030",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 2,
+    "row_label": "Line minus line (if negative, \"0\") 38 40 enter",
+    "column_header": "\u2014"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p75-12",
+   "page": 75,
+   "box": [
+    1638,
+    1039,
+    1922,
+    1085
+   ],
+   "kind": "text",
+   "label": "Alberta supplemental tax credit (use Worksheet AB428MJ)",
+   "line_number": "60030",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Alberta supplemental tax credit (use Worksheet AB428MJ)",
+    "column_header": "(maximum $1,000)"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p75-13",
+   "page": 75,
+   "box": [
+    2035,
+    1039,
+    2377,
+    1085
+   ],
+   "kind": "text",
+   "label": "61545 \u2014",
+   "line_number": "61545",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "Alberta supplemental tax credit (use Worksheet AB428MJ)",
+    "column_header": "\u2014"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p75-14",
+   "page": 75,
+   "box": [
+    2039,
+    1089,
+    2374,
+    1186
+   ],
+   "kind": "text",
+   "label": "Line 41 minus line 42 (if negative, enter \"O\")",
+   "line_number": "61545",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  }
+ ]
+}

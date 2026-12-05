@@ -1,0 +1,146 @@
+{
+ "page": 4,
+ "fields": [
+  {
+   "id": "p4-0",
+   "page": 4,
+   "box": [
+    2036,
+    318.8,
+    2376,
+    386
+   ],
+   "kind": "text",
+   "label": "Enter your basic federal tax from line 42900 of your return.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part Federal and refundable Quebec abatement 2 surtax - -",
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Enter basic federal from line of your tax 42900 your return."
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-1",
+   "page": 4,
+   "box": [
+    2036,
+    393.8,
+    2376,
+    461
+   ],
+   "kind": "text",
+   "label": "If you have to pay tax on split income, enter the amount from line 22 of your Form T1206. If not, enter \"O\".",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part Federal and refundable Quebec abatement 2 surtax - -",
+   "table": {
+    "row": 1,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Enter basic federal from line of your tax 42900 your return."
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-2",
+   "page": 4,
+   "box": [
+    2039,
+    964,
+    2374,
+    1061
+   ],
+   "kind": "text",
+   "label": "Federal surtax on income",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part Federal and refundable Quebec abatement 2 surtax - -",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p4-3",
+   "page": 4,
+   "box": [
+    2036,
+    1443.8,
+    2376,
+    1511
+   ],
+   "kind": "text",
+   "label": "(If you are subject to minimum tax, enter the amount from line 7 of Part 6 of your Form T691 instead.)",
+   "line_number": "127",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Refundable Quebec abatement",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p4-4",
+   "page": 4,
+   "box": [
+    2036,
+    1565,
+    2376,
+    1611
+   ],
+   "kind": "text",
+   "label": "Line 11 multiplied by the percentage from line 12",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Refundable Quebec abatement",
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Line 11 multiplied by the from line 12 percentage",
+    "column_header": "%"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-5",
+   "page": 4,
+   "box": [
+    2039,
+    1664,
+    2374,
+    1761
+   ],
+   "kind": "text",
+   "label": "Line 13 multiplied by the percentage from line 14",
+   "line_number": "127",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Refundable Quebec abatement",
+   "table": null,
+   "tick_label": null
+  }
+ ]
+}

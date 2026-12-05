@@ -1,0 +1,1008 @@
+{
+ "page": 94,
+ "fields": [
+  {
+   "id": "p94-0",
+   "page": 94,
+   "box": [
+    125,
+    112,
+    263,
+    189
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p94-1",
+   "page": 94,
+   "box": [
+    2036,
+    393.8,
+    2377,
+    461
+   ],
+   "kind": "text",
+   "label": "Enter your taxable income from line 26000 of your return.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p94-2",
+   "page": 94,
+   "box": [
+    1175.0,
+    699.0,
+    1550.0,
+    750.0
+   ],
+   "kind": "text",
+   "label": "Amount from line 1",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Amount from line 1",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p94-3",
+   "page": 94,
+   "box": [
+    1550.0,
+    699.0,
+    1925.0,
+    750.0
+   ],
+   "kind": "text",
+   "label": "Amount from line 1",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "Amount from line 1",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p94-4",
+   "page": 94,
+   "box": [
+    1925.0,
+    699.0,
+    2377.0,
+    750.0
+   ],
+   "kind": "text",
+   "label": "Amount from line 1",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 3,
+    "row_label": "Amount from line 1",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p94-5",
+   "page": 94,
+   "box": [
+    2300.0,
+    750.0,
+    2377.0,
+    800.0
+   ],
+   "kind": "text",
+   "label": "\u2014 000 \u2014 51,964,00 \u2014 103,93000 \u2014 168,967,00",
+   "line_number": "000",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 4,
+    "row_label": "\u2014",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p94-6",
+   "page": 94,
+   "box": [
+    1175.0,
+    800.0,
+    1550.0,
+    850.0
+   ],
+   "kind": "text",
+   "label": "Line 2 minus line 3 (cannot be negative)",
+   "line_number": "000",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Line 2 minus line 3 (cannot be negative)",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p94-7",
+   "page": 94,
+   "box": [
+    1550.0,
+    800.0,
+    1925.0,
+    850.0
+   ],
+   "kind": "text",
+   "label": "Line 2 minus line 3 (cannot be negative)",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "Line 2 minus line 3 (cannot be negative)",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p94-8",
+   "page": 94,
+   "box": [
+    1925.0,
+    800.0,
+    2377.0,
+    850.0
+   ],
+   "kind": "text",
+   "label": "Line 2 minus line 3 (cannot be negative)",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 3,
+    "row_label": "Line 2 minus line 3 (cannot be negative)",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p94-9",
+   "page": 94,
+   "box": [
+    912.5,
+    900.0,
+    1250.0,
+    950.0
+   ],
+   "kind": "text",
+   "label": "Line 4 multiplied by the percentage from line 5",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1175.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p94-10",
+   "page": 94,
+   "box": [
+    912.5,
+    950.0,
+    1250.0,
+    1000.0
+   ],
+   "kind": "text",
+   "label": "Line 6 plus line 7",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1175.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p94-11",
+   "page": 94,
+   "box": [
+    912.5,
+    1000.0,
+    1250.0,
+    1050.0
+   ],
+   "kind": "text",
+   "label": "Northwest Territories tax on taxable income",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1175.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p94-12",
+   "page": 94,
+   "box": [
+    1289,
+    1001,
+    1624,
+    1049
+   ],
+   "kind": "text",
+   "label": "Northwest Territories tax on taxable income",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": 1550,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p94-13",
+   "page": 94,
+   "box": [
+    1664,
+    1001,
+    1999,
+    1049
+   ],
+   "kind": "text",
+   "label": "Northwest Territories tax on taxable income",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": 1925,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p94-14",
+   "page": 94,
+   "box": [
+    2039,
+    1001,
+    2374,
+    1049
+   ],
+   "kind": "text",
+   "label": "Northwest Territories tax on taxable income",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p94-15",
+   "page": 94,
+   "box": [
+    1586,
+    1268.8,
+    1927,
+    1336
+   ],
+   "kind": "text",
+   "label": "in Part 3 of your Form T2203",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": "in Part 3 of Form T2203 your"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p94-16",
+   "page": 94,
+   "box": [
+    1953,
+    1354,
+    1989,
+    1389
+   ],
+   "kind": "tick",
+   "label": "Residents of Northwest Territories only:",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Residents of Northwest Territories only:",
+    "column_header": "12"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p94-17",
+   "page": 94,
+   "box": [
+    1586,
+    1368.8,
+    1927,
+    1436
+   ],
+   "kind": "text",
+   "label": "Northwest Territories dividend tax credit (use Worksheet NT428MJ)",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 0,
+    "row_label": null,
+    "column_header": "in Part 3 of Form T2203 your"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p94-18",
+   "page": 94,
+   "box": [
+    874,
+    1468.8,
+    1215,
+    1536
+   ],
+   "kind": "text",
+   "label": "Amount from line 40427 of your return",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p94-19",
+   "page": 94,
+   "box": [
+    1586,
+    1467.8,
+    1927,
+    1535
+   ],
+   "kind": "text",
+   "label": "45%",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p94-20",
+   "page": 94,
+   "box": [
+    1586,
+    1540,
+    1927,
+    1586
+   ],
+   "kind": "text",
+   "label": "Add lines 12 to 14.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p94-21",
+   "page": 94,
+   "box": [
+    1324,
+    1668.8,
+    1665,
+    1736
+   ],
+   "kind": "text",
+   "label": "Amount from line 14 of Part 7 of Form T691",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p94-22",
+   "page": 94,
+   "box": [
+    2036,
+    1068.8,
+    2377,
+    1136
+   ],
+   "kind": "text",
+   "label": "Northwest Territories tax on taxable income from line 8",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p94-23",
+   "page": 94,
+   "box": [
+    2036,
+    1139,
+    2377,
+    1185
+   ],
+   "kind": "text",
+   "label": "Northwest Territories unallocated tax on split income (complete Form T1206)",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p94-24",
+   "page": 94,
+   "box": [
+    2036,
+    1190,
+    2377,
+    1236
+   ],
+   "kind": "text",
+   "label": "Line 9 plus line 10",
+   "line_number": "000",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p94-25",
+   "page": 94,
+   "box": [
+    2036,
+    1517.8,
+    2377,
+    1585
+   ],
+   "kind": "text",
+   "label": "Add Amount lines 12 from to 14. line 40427 of your return X 45% 14 \u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p94-26",
+   "page": 94,
+   "box": [
+    2036,
+    1590,
+    2377,
+    1636
+   ],
+   "kind": "text",
+   "label": "Line 11 minus line 15 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p94-27",
+   "page": 94,
+   "box": [
+    2036,
+    1667.8,
+    2377,
+    1735
+   ],
+   "kind": "text",
+   "label": "Northwest Amount from Territories line 14 additional of Part 7 tax of Form for minimum T691 tax purposes: X 45%",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p94-28",
+   "page": 94,
+   "box": [
+    874,
+    2131.8,
+    1215,
+    2199
+   ],
+   "kind": "text",
+   "label": "in Part 3 of your Form T2203",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p94-29",
+   "page": 94,
+   "box": [
+    1586,
+    2131.8,
+    1927,
+    2199
+   ],
+   "kind": "text",
+   "label": "X 5.9%",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p94-30",
+   "page": 94,
+   "box": [
+    1586,
+    2201,
+    1927,
+    2248
+   ],
+   "kind": "text",
+   "label": "Northwest Territories dividend tax credit from line 13 above",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Northwest Territories dividend tax credit from line 13 above"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p94-31",
+   "page": 94,
+   "box": [
+    1586,
+    2252,
+    1927,
+    2299
+   ],
+   "kind": "text",
+   "label": "Line 21 plus line 22",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Northwest Territories dividend tax credit from line 13 above"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p94-32",
+   "page": 94,
+   "box": [
+    1148,
+    2313,
+    1175,
+    2350
+   ],
+   "kind": "tick",
+   "label": "Percentage of income not allocated to NT:",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Percentage of income allocated NT: not to",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p94-33",
+   "page": 94,
+   "box": [
+    1586,
+    2452,
+    1927,
+    2499
+   ],
+   "kind": "text",
+   "label": "Line 23 multiplied by the percentage from line 26",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p94-34",
+   "page": 94,
+   "box": [
+    2036,
+    2430.8,
+    2377,
+    2498
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p94-35",
+   "page": 94,
+   "box": [
+    2036,
+    2502,
+    2377,
+    2549
+   ],
+   "kind": "text",
+   "label": "Line 20 minus line 27 (if negative, enter \"0\") Adjusted Northwest Territories income tax",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "(if \"0\") Line 20 minus line 27 negative, enter",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p94-36",
+   "page": 94,
+   "box": [
+    1169,
+    2551,
+    1922,
+    2598
+   ],
+   "kind": "text",
+   "label": "Territorial foreign tax credit (complete Form T2036)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Territorial foreign tax credit (complete Form T2036)",
+    "column_header": "Adjusted Northwest Territories income tax"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p94-37",
+   "page": 94,
+   "box": [
+    2036,
+    2551,
+    2377,
+    2598
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 2,
+    "row_label": "Territorial foreign tax credit (complete Form T2036)",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p94-38",
+   "page": 94,
+   "box": [
+    1589,
+    2601,
+    1926,
+    2649
+   ],
+   "kind": "text",
+   "label": "Line 28 minus line 29 (if negative, enter \"O\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p94-39",
+   "page": 94,
+   "box": [
+    2036,
+    2602,
+    2377,
+    2649
+   ],
+   "kind": "text",
+   "label": "Line 28 minus line 29 (if negative, enter \"O\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p94-40",
+   "page": 94,
+   "box": [
+    1589,
+    2651,
+    1927,
+    2699
+   ],
+   "kind": "text",
+   "label": "Northwest Territories political contributions made in 2025 62550",
+   "line_number": "62550",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p94-41",
+   "page": 94,
+   "box": [
+    2035,
+    2680.8,
+    2377,
+    2748
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": "62550",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p94-42",
+   "page": 94,
+   "box": [
+    2039,
+    2751,
+    2374,
+    2849
+   ],
+   "kind": "text",
+   "label": "Line 30 minus 32 (if negative, enter \"0\")",
+   "line_number": "62550",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  }
+ ]
+}

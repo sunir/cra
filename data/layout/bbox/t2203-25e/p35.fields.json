@@ -1,0 +1,536 @@
+{
+ "page": 35,
+ "fields": [
+  {
+   "id": "p35-0",
+   "page": 35,
+   "box": [
+    1624,
+    889,
+    1964,
+    936
+   ],
+   "kind": "text",
+   "label": "Amount from line 23600 of your return",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58080 Age amount (if born in 1960 earlier) you were or - -",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p35-1",
+   "page": 35,
+   "box": [
+    1624,
+    990,
+    1964,
+    1036
+   ],
+   "kind": "text",
+   "label": "Line 2 minus line 3 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58080 Age amount (if born in 1960 earlier) you were or - -",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p35-2",
+   "page": 35,
+   "box": [
+    2300.0,
+    1047,
+    2377.0,
+    1087.5
+   ],
+   "kind": "text",
+   "label": "Applicable rate X 15% 5",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Line 58080 Age amount (if born in 1960 earlier) you were or - -",
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "Applicable rate X",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p35-3",
+   "page": 35,
+   "box": [
+    2300.0,
+    1087.5,
+    2377.0,
+    1137.5
+   ],
+   "kind": "text",
+   "label": "Line 4 multiplied by the percentage from line 5 \u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Line 58080 Age amount (if born in 1960 earlier) you were or - -",
+   "table": {
+    "row": 1,
+    "column": 2,
+    "row_label": "Line 4 multiplied by the percentage from line 5",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p35-4",
+   "page": 35,
+   "box": [
+    2300.0,
+    1137.5,
+    2377.0,
+    1237.5
+   ],
+   "kind": "text",
+   "label": "Line Enter 1 this minus amount line 6 on (if line negative, 58080 enter in the \"0\") NS column in Part 3.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Line 58080 Age amount (if born in 1960 earlier) you were or - -",
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "Line 1 minus line 6 (if negative, enter \"0\") NS Enter this amount on line 58080 in the column in Part 3.",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p35-5",
+   "page": 35,
+   "box": [
+    1624,
+    1455.8,
+    1965,
+    1523
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58120 Spouse common-law partner amount or - -",
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "$874 spouse's common-law partner's income from line 23600 of their or your or net return",
+    "column_header": "12,618/00"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p35-6",
+   "page": 35,
+   "box": [
+    1623,
+    1556.8,
+    1965,
+    1624
+   ],
+   "kind": "text",
+   "label": "Enter this amount on line 58120 in the NS column in Part 3. (maximum $11,744)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58120 Spouse common-law partner amount or - -",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p35-7",
+   "page": 35,
+   "box": [
+    1624,
+    1842.8,
+    1965,
+    1910
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58160 Amount for eligible dependant an - I",
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "$874 dependant's net from line 23600 of their return or your income",
+    "column_header": "12,618/00"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p35-8",
+   "page": 35,
+   "box": [
+    1623,
+    1943.8,
+    1965,
+    2011
+   ],
+   "kind": "text",
+   "label": "(maximum $11,744)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58160 Amount for eligible dependant an - I",
+   "table": {
+    "row": 4,
+    "column": 1,
+    "row_label": "Enter this line 58160 in the NS column in Part 3. amount on",
+    "column_header": "12,618/00"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p35-9",
+   "page": 35,
+   "box": [
+    1211,
+    2339,
+    1552,
+    2385
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58160 Amount for eligible dependant an - I",
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Dependant's income from line 23600 of their net return",
+    "column_header": "Dependant 1"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p35-10",
+   "page": 35,
+   "box": [
+    1624,
+    2339,
+    1965,
+    2385
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58160 Amount for eligible dependant an - I",
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "Dependant's income from line 23600 of their net return",
+    "column_header": "Dependant 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p35-11",
+   "page": 35,
+   "box": [
+    2036,
+    2339,
+    2377,
+    2385
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58160 Amount for eligible dependant an - I",
+   "table": {
+    "row": 2,
+    "column": 3,
+    "row_label": "Dependant's income from line 23600 of their net return",
+    "column_header": "Dependant 3"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p35-12",
+   "page": 35,
+   "box": [
+    1210,
+    2418.8,
+    1552,
+    2486
+   ],
+   "kind": "text",
+   "label": "(maximum $2,885 per dependant)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58160 Amount for eligible dependant an - I",
+   "table": {
+    "row": 4,
+    "column": 1,
+    "row_label": "(maximum $2,885 dependant) per",
+    "column_header": "Dependant 1"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p35-13",
+   "page": 35,
+   "box": [
+    1623,
+    2418.8,
+    1965,
+    2486
+   ],
+   "kind": "text",
+   "label": "(maximum $2,885 per dependant)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58160 Amount for eligible dependant an - I",
+   "table": {
+    "row": 4,
+    "column": 2,
+    "row_label": "(maximum $2,885 dependant) per",
+    "column_header": "Dependant 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p35-14",
+   "page": 35,
+   "box": [
+    2035,
+    2418.8,
+    2377,
+    2486
+   ],
+   "kind": "text",
+   "label": "(maximum $2,885 per dependant)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58160 Amount for eligible dependant an - I",
+   "table": {
+    "row": 4,
+    "column": 3,
+    "row_label": "(maximum $2,885 dependant) per",
+    "column_header": "Dependant 3"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p35-15",
+   "page": 35,
+   "box": [
+    1211,
+    2517.8,
+    1552,
+    2585
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58160 Amount for eligible dependant an - I",
+   "table": {
+    "row": 5,
+    "column": 1,
+    "row_label": "Amount claimed for this dependant line 58160 on in the NS column in Part 3, if any",
+    "column_header": "Dependant 1"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p35-16",
+   "page": 35,
+   "box": [
+    1624,
+    2517.8,
+    1965,
+    2585
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58160 Amount for eligible dependant an - I",
+   "table": {
+    "row": 5,
+    "column": 2,
+    "row_label": "Amount claimed for this dependant line 58160 on in the NS column in Part 3, if any",
+    "column_header": "Dependant 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p35-17",
+   "page": 35,
+   "box": [
+    2036,
+    2517.8,
+    2377,
+    2585
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58160 Amount for eligible dependant an - I",
+   "table": {
+    "row": 5,
+    "column": 3,
+    "row_label": "Amount claimed for this dependant line 58160 on in the NS column in Part 3, if any",
+    "column_header": "Dependant 3"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p35-18",
+   "page": 35,
+   "box": [
+    1210,
+    2618.8,
+    1552,
+    2686
+   ],
+   "kind": "text",
+   "label": "line 3 minus line 4 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58160 Amount for eligible dependant an - I",
+   "table": {
+    "row": 7,
+    "column": 1,
+    "row_label": "line 3 minus line 4 (if negative, enter \"0\") Add the amounts from line 5 of columns 1, 2, and 3",
+    "column_header": "Dependant 1"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p35-19",
+   "page": 35,
+   "box": [
+    1623,
+    2618.8,
+    1965,
+    2686
+   ],
+   "kind": "text",
+   "label": "line 3 minus line 4 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58160 Amount for eligible dependant an - I",
+   "table": {
+    "row": 7,
+    "column": 2,
+    "row_label": "line 3 minus line 4 (if negative, enter \"0\") Add the amounts from line 5 of columns 1, 2, and 3",
+    "column_header": "Dependant 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p35-20",
+   "page": 35,
+   "box": [
+    2035,
+    2618.8,
+    2377,
+    2799
+   ],
+   "kind": "text",
+   "label": "Add line 3 the minus amounts line 4 from (if negative, line 5 of enter columns \"0\") 1, 2, and 3 (and others, if any).",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58160 Amount for eligible dependant an - I",
+   "table": {
+    "row": 7,
+    "column": 3,
+    "row_label": "line 3 minus line 4 (if negative, enter \"0\") Add the amounts from line 5 of columns 1, 2, and 3",
+    "column_header": "Dependant 3"
+   },
+   "tick_label": null
+  }
+ ]
+}
