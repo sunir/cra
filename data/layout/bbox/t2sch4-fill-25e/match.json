@@ -1,0 +1,8261 @@
+{
+ "counts": {
+  "controls": 394,
+  "buttons": 24,
+  "matched": 338,
+  "unmatched": 32,
+  "matched_kind_agrees": 338,
+  "records": 445,
+  "records_with_no_control": 107,
+  "records_by_confidence": {
+   "sure": 391,
+   "likely": 0,
+   "review": 54
+  },
+  "sure_records_with_a_control": 338
+ },
+ "controls": [
+  {
+   "control_index": 0,
+   "field_name": "form1[0].#pageSet[0].Page1[0].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 1,
+   "box": [
+    2137.5,
+    12.5,
+    2475.0,
+    62.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 1,
+   "field_name": "form1[0].Page1[0].Corp_Nm[0]",
+   "field_type": "Text",
+   "tooltip": "Corporation's name",
+   "page": 1,
+   "box": [
+    79.2,
+    425.0,
+    1520.8,
+    470.8
+   ],
+   "match": "matched",
+   "record": "p1-0",
+   "iou": 0.542,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 2,
+   "field_name": "form1[0].Page1[0].BN[0]",
+   "field_type": "Text",
+   "tooltip": "Business number. 9 digits, 2 letters, and 4 digits.",
+   "page": 1,
+   "box": [
+    1529.2,
+    425.0,
+    2070.8,
+    470.8
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 3,
+   "field_name": "form1[0].Page1[0].DateYYYYMMDD_Comb_BordersAll[0].DateYYYYMMDD_Comb[0]",
+   "field_type": "Text",
+   "tooltip": "Tax year-end. Date. Year 4 digits. Month 2 digits. Day 2 digits.",
+   "page": 1,
+   "box": [
+    2079.2,
+    429.2,
+    2470.8,
+    475.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 4,
+   "field_name": "form1[0].Page1[0].Part1_Subform[0].inpt_1A[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 1A. Net income or loss for income tax purposes.",
+   "page": 1,
+   "box": [
+    2100.0,
+    1241.7,
+    2400.0,
+    1283.3
+   ],
+   "match": "matched",
+   "record": "p1-2",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 5,
+   "field_name": "form1[0].Page1[0].Part1_Subform[0].inpt_1B[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 1B. Restricted interest and financing expenses deducted in the year under paragraph 111(1)(a.1). Enter as a positive amount.",
+   "page": 1,
+   "box": [
+    1700.0,
+    1316.7,
+    2000.0,
+    1358.3
+   ],
+   "match": "matched",
+   "record": "p1-3",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 6,
+   "field_name": "form1[0].Page1[0].Part1_Subform[0].inpt_1C[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 1C. Net capital losses deducted in the year. Enter as a positive amount.",
+   "page": 1,
+   "box": [
+    1700.0,
+    1391.7,
+    2000.0,
+    1433.3
+   ],
+   "match": "matched",
+   "record": "p1-4",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 7,
+   "field_name": "form1[0].Page1[0].Part1_Subform[0].inpt_1D[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 1D. Taxable dividends deductible under section 112 or subsections 113(1) or 138(6).",
+   "page": 1,
+   "box": [
+    1700.0,
+    1466.7,
+    2000.0,
+    1508.3
+   ],
+   "match": "matched",
+   "record": "p1-5",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 8,
+   "field_name": "form1[0].Page1[0].Part1_Subform[0].inpt_1E[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 1E. Amount of Part VI.1 tax deductible under paragraph 110(1)(k).",
+   "page": 1,
+   "box": [
+    1700.0,
+    1541.7,
+    2000.0,
+    1583.3
+   ],
+   "match": "matched",
+   "record": "p1-6",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 9,
+   "field_name": "form1[0].Page1[0].Part1_Subform[0].inpt_1G[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 1F. Amount deductible as prospector's and grubstaker's shares. Paragraph 110(1)(d.2).",
+   "page": 1,
+   "box": [
+    1700.0,
+    1616.7,
+    2000.0,
+    1658.3
+   ],
+   "match": "matched",
+   "record": "p1-7",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 10,
+   "field_name": "form1[0].Page1[0].Part1_Subform[0].inpt_1H[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 1G. Employer deduction for non-qualified securities. Paragraph 110(1)(e).",
+   "page": 1,
+   "box": [
+    1700.0,
+    1691.7,
+    2000.0,
+    1733.3
+   ],
+   "match": "matched",
+   "record": "p1-8",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 11,
+   "field_name": "form1[0].Page1[0].Part1_Subform[0].inpt_1G[1]",
+   "field_type": "Text",
+   "tooltip": "Amount 1H. Subtotal. Total of amounts 1B to 1G. Instance 1.",
+   "page": 1,
+   "box": [
+    1700.0,
+    1766.7,
+    2000.0,
+    1808.3
+   ],
+   "match": "matched",
+   "record": "p1-9",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 12,
+   "field_name": "form1[0].Page1[0].Part1_Subform[0].inpt2_1G[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 1H. Instance 2.",
+   "page": 1,
+   "box": [
+    2100.0,
+    1766.7,
+    2400.0,
+    1808.3
+   ],
+   "match": "matched",
+   "record": "p1-11",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 13,
+   "field_name": "form1[0].Page1[0].Part1_Subform[0].inpt_1H[1]",
+   "field_type": "Text",
+   "tooltip": "Amount 1I. Subtotal. Amount 1A minus amount 1H; if positive, enter 0.",
+   "page": 1,
+   "box": [
+    2100.0,
+    1841.7,
+    2400.0,
+    1883.3
+   ],
+   "match": "matched",
+   "record": "p1-12",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 14,
+   "field_name": "form1[0].Page1[0].Part1_Subform[0].inpt_1I[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 1J. Section 110.5 or subparagraph 115(1)(a)(vii). Addition for foreign tax deductions.",
+   "page": 1,
+   "box": [
+    2100.0,
+    1916.7,
+    2400.0,
+    1958.3
+   ],
+   "match": "matched",
+   "record": "p1-13",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 15,
+   "field_name": "form1[0].Page1[0].Part1_Subform[0].inpt_1J[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 1K. Subtotal. Amount 1I minus amount 1J.",
+   "page": 1,
+   "box": [
+    2100.0,
+    1991.7,
+    2400.0,
+    2033.3
+   ],
+   "match": "matched",
+   "record": "p1-14",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 16,
+   "field_name": "form1[0].Page1[0].Part1_Subform[0].inpt_1K[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 1L. Current-year farm loss. The lesser of the net loss from farming or fishing included in income and the non-capital loss before deducting the farm loss.",
+   "page": 1,
+   "box": [
+    2100.0,
+    2091.7,
+    2400.0,
+    2133.3
+   ],
+   "match": "matched",
+   "record": "p1-16",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 17,
+   "field_name": "form1[0].Page1[0].Part1_Subform[0].inpt_1L[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 1M. Current-year non-capital loss. Amount 1K plus amount 1L, if positive, enter 0. If amount 1M is negative, enter it on line 110 as a positive amount.",
+   "page": 1,
+   "box": [
+    2100.0,
+    2166.7,
+    2400.0,
+    2208.3
+   ],
+   "match": "matched",
+   "record": "p1-17",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 18,
+   "field_name": "form1[0].Page1[0].Part1_Subform[0].inpt_1M[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 1N. Non-capital losses at the end of the previous tax year.",
+   "page": 1,
+   "box": [
+    1700.0,
+    2341.7,
+    2000.0,
+    2383.3
+   ],
+   "match": "matched",
+   "record": "p1-19",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 19,
+   "field_name": "form1[0].Page1[0].Part1_Subform[0].Note1[0]",
+   "field_type": "Button",
+   "tooltip": "Note1",
+   "page": 1,
+   "box": [
+    462.5,
+    2425.0,
+    612.5,
+    2475.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 20,
+   "field_name": "form1[0].Page1[0].Part1_Subform[0].inpt100[0]",
+   "field_type": "Text",
+   "tooltip": "Line 100. Non-capital loss expired.",
+   "page": 1,
+   "box": [
+    1700.0,
+    2416.7,
+    2000.0,
+    2458.3
+   ],
+   "match": "matched",
+   "record": "p1-21",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 21,
+   "field_name": "form1[0].Page1[0].Part1_Subform[0].inpt102[0]",
+   "field_type": "Text",
+   "tooltip": "Line 102. Non-capital losses at the beginning of the tax year. Amount 1N minus line 100. Instance 1.",
+   "page": 1,
+   "box": [
+    1700.0,
+    2491.7,
+    2000.0,
+    2533.3
+   ],
+   "match": "matched",
+   "record": "p1-23",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 22,
+   "field_name": "form1[0].Page1[0].Part1_Subform[0].inpt2_102[0]",
+   "field_type": "Text",
+   "tooltip": "Line 102. Instance 2.",
+   "page": 1,
+   "box": [
+    2100.0,
+    2491.7,
+    2400.0,
+    2533.3
+   ],
+   "match": "matched",
+   "record": "p1-25",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 23,
+   "field_name": "form1[0].Page1[0].Part1_Subform[0].Note2[0]",
+   "field_type": "Button",
+   "tooltip": "Note2",
+   "page": 1,
+   "box": [
+    1325.0,
+    2575.0,
+    1475.0,
+    2625.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 24,
+   "field_name": "form1[0].Page1[0].Part1_Subform[0].inpt105[0]",
+   "field_type": "Text",
+   "tooltip": "Line 105. Non-capital losses transferred on an amalgamation or on the wind-up of a subsidiary corporation.",
+   "page": 1,
+   "box": [
+    1700.0,
+    2616.7,
+    2000.0,
+    2658.3
+   ],
+   "match": "matched",
+   "record": "p1-26",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 25,
+   "field_name": "form1[0].Page1[0].Part1_Subform[0].inpt110[0]",
+   "field_type": "Text",
+   "tooltip": "Line 110. Current-year non-capital loss. From amount 1M.",
+   "page": 1,
+   "box": [
+    1700.0,
+    2679.2,
+    2000.0,
+    2720.8
+   ],
+   "match": "matched",
+   "record": "p1-28",
+   "iou": 0.701,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 26,
+   "field_name": "form1[0].Page1[0].Part1_Subform[0].inpt_1O[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 1O. Subtotal. Line 105 plus line 110. Instance 1.",
+   "page": 1,
+   "box": [
+    1700.0,
+    2754.2,
+    2000.0,
+    2795.8
+   ],
+   "match": "matched",
+   "record": "p1-30",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 27,
+   "field_name": "form1[0].Page1[0].Part1_Subform[0].inpt2_1o[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 1O. Instance 2.",
+   "page": 1,
+   "box": [
+    2100.0,
+    2754.2,
+    2400.0,
+    2795.8
+   ],
+   "match": "matched",
+   "record": "p1-32",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 28,
+   "field_name": "form1[0].Page1[0].Part1_Subform[0].inpt_1P[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 1P. Subtotal. Line 102 plus amount 1O.",
+   "page": 1,
+   "box": [
+    2100.0,
+    2829.2,
+    2400.0,
+    2870.8
+   ],
+   "match": "matched",
+   "record": "p1-33",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 29,
+   "field_name": "form1[0].#pageSet[0].Page1[1].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 2,
+   "box": [
+    2137.5,
+    12.5,
+    2475.0,
+    62.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 30,
+   "field_name": "form1[0].Page2[0].P1_ctnd[0].omt150[0]",
+   "field_type": "Text",
+   "tooltip": "Line 150. Other adjustments. Includes adjustments for an acquisition of control.",
+   "page": 2,
+   "box": [
+    1700.0,
+    216.7,
+    2000.0,
+    258.3
+   ],
+   "match": "matched",
+   "record": "p2-1",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 31,
+   "field_name": "form1[0].Page2[0].P1_ctnd[0].inpt140[0]",
+   "field_type": "Text",
+   "tooltip": "Line 140. Section 80. Adjustments for forgiven amounts.",
+   "page": 2,
+   "box": [
+    1700.0,
+    291.7,
+    2000.0,
+    333.3
+   ],
+   "match": "matched",
+   "record": "p2-2",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 32,
+   "field_name": "form1[0].Page2[0].P1_ctnd[0].inpt130[0]",
+   "field_type": "Text",
+   "tooltip": "Line 130. Non-capital losses of previous tax years applied in the current tax year. Enter the amount from line 130 on line 331 of the T2 return.",
+   "page": 2,
+   "box": [
+    1700.0,
+    366.7,
+    2000.0,
+    408.3
+   ],
+   "match": "matched",
+   "record": "p2-3",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 33,
+   "field_name": "form1[0].Page2[0].P1_ctnd[0].Note3[0]",
+   "field_type": "Button",
+   "tooltip": "Note3",
+   "page": 2,
+   "box": [
+    650.0,
+    512.5,
+    800.0,
+    562.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 34,
+   "field_name": "form1[0].Page2[0].P1_ctnd[0].inpt135[0]",
+   "field_type": "Text",
+   "tooltip": "Line 135. Current and previous years non-capital losses applied against current-year taxable dividends subject to Part IV tax.",
+   "page": 2,
+   "box": [
+    1700.0,
+    504.2,
+    2000.0,
+    545.8
+   ],
+   "match": "matched",
+   "record": "p2-4",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 35,
+   "field_name": "form1[0].Page2[0].P1_ctnd[0].inpt1_1Q[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 1Q. Subtotal. Total of lines 150, 140, 130 and 135. Instance 1.",
+   "page": 2,
+   "box": [
+    1700.0,
+    579.2,
+    2000.0,
+    620.8
+   ],
+   "match": "matched",
+   "record": "p2-5",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 36,
+   "field_name": "form1[0].Page2[0].P1_ctnd[0].inpt2_1Q[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 1Q. Instance 2.",
+   "page": 2,
+   "box": [
+    2100.0,
+    579.2,
+    2400.0,
+    620.8
+   ],
+   "match": "matched",
+   "record": "p2-7",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 37,
+   "field_name": "form1[0].Page2[0].P1_ctnd[0].inpt_1R[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 1R. Non-capital losses before any request for a carryback. Amount 1P minus amount 1Q.",
+   "page": 2,
+   "box": [
+    2100.0,
+    654.2,
+    2400.0,
+    695.8
+   ],
+   "match": "matched",
+   "record": "p2-8",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 38,
+   "field_name": "form1[0].Page2[0].P1_ctnd[0].Line_901[0]",
+   "field_type": "Text",
+   "tooltip": "Line 901. Request to carry back non-capital loss to the first previous tax year to reduce taxable income.",
+   "page": 2,
+   "box": [
+    1700.0,
+    766.7,
+    2000.0,
+    808.3
+   ],
+   "match": "matched",
+   "record": "p2-9",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 39,
+   "field_name": "form1[0].Page2[0].P1_ctnd[0].inpt902[0]",
+   "field_type": "Text",
+   "tooltip": "Line 902. Request to carry back non-capital loss to the second previous tax year to reduce taxable income.",
+   "page": 2,
+   "box": [
+    1700.0,
+    841.7,
+    2000.0,
+    883.3
+   ],
+   "match": "matched",
+   "record": "p2-10",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 40,
+   "field_name": "form1[0].Page2[0].P1_ctnd[0].inpt903[0]",
+   "field_type": "Text",
+   "tooltip": "Line 903. Request to carry back non-capital loss to the third previous tax year to reduce taxable income.",
+   "page": 2,
+   "box": [
+    1700.0,
+    916.7,
+    2000.0,
+    958.3
+   ],
+   "match": "matched",
+   "record": "p2-11",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 41,
+   "field_name": "form1[0].Page2[0].P1_ctnd[0].inpt911[0]",
+   "field_type": "Text",
+   "tooltip": "Line 911. Request to carry back non-capital loss to the first previous tax year to reduce taxable dividends subject to Part IV tax.",
+   "page": 2,
+   "box": [
+    1700.0,
+    991.7,
+    2000.0,
+    1033.3
+   ],
+   "match": "matched",
+   "record": "p2-12",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 42,
+   "field_name": "form1[0].Page2[0].P1_ctnd[0].inpt912[0]",
+   "field_type": "Text",
+   "tooltip": "Line 912. Request to carry back non-capital loss to the second previous tax year to reduce taxable dividends subject to Part IV tax.",
+   "page": 2,
+   "box": [
+    1700.0,
+    1066.7,
+    2000.0,
+    1108.3
+   ],
+   "match": "matched",
+   "record": "p2-13",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 43,
+   "field_name": "form1[0].Page2[0].P1_ctnd[0].inpt913[0]",
+   "field_type": "Text",
+   "tooltip": "Line 913. Request to carry back non-capital loss to the third previous tax year to reduce taxable dividends subject to Part IV tax.",
+   "page": 2,
+   "box": [
+    1700.0,
+    1141.7,
+    2000.0,
+    1183.3
+   ],
+   "match": "matched",
+   "record": "p2-14",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 44,
+   "field_name": "form1[0].Page2[0].P1_ctnd[0].inpt1_1S[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 1S. Total of requests to carry back non-capital losses to previous tax years. Total of lines 901 to 913. Instance 1.",
+   "page": 2,
+   "box": [
+    1700.0,
+    1216.7,
+    2000.0,
+    1258.3
+   ],
+   "match": "matched",
+   "record": "p2-15",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 45,
+   "field_name": "form1[0].Page2[0].P1_ctnd[0].inpt2_1S[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 1S. Instance 2.",
+   "page": 2,
+   "box": [
+    2087.5,
+    1216.7,
+    2387.5,
+    1258.3
+   ],
+   "match": "matched",
+   "record": "p2-17",
+   "iou": 0.687,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 46,
+   "field_name": "form1[0].Page2[0].P1_ctnd[0].inpt180[0]",
+   "field_type": "Text",
+   "tooltip": "Line 180. Closing balance of non-capital losses to be carried forward to future tax years. Amount 1R minus amount 1S.",
+   "page": 2,
+   "box": [
+    2087.5,
+    1291.7,
+    2387.5,
+    1333.3
+   ],
+   "match": "matched",
+   "record": "p2-18",
+   "iou": 0.687,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 47,
+   "field_name": "form1[0].Page2[0].P2[0].inpt200[0]",
+   "field_type": "Text",
+   "tooltip": "Line 200. Capital losses at the end of the previous tax year.",
+   "page": 2,
+   "box": [
+    1700.0,
+    1604.2,
+    2000.0,
+    1645.8
+   ],
+   "match": "matched",
+   "record": "p2-21",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 48,
+   "field_name": "form1[0].Page2[0].P2[0].inpt205[0]",
+   "field_type": "Text",
+   "tooltip": "Line 205. Capital losses transferred on an amalgamation or on the wind-up of a subsidiary corporation.",
+   "page": 2,
+   "box": [
+    1700.0,
+    1679.2,
+    2000.0,
+    1725.0
+   ],
+   "match": "matched",
+   "record": "p2-22",
+   "iou": 0.702,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 49,
+   "field_name": "form1[0].Page2[0].P2[0].inpt1_2A[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 2A. Subtotal. Line 200 plus line 205. Instance 1.",
+   "page": 2,
+   "box": [
+    1700.0,
+    1754.2,
+    2000.0,
+    1795.8
+   ],
+   "match": "matched",
+   "record": "p2-23",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 50,
+   "field_name": "form1[0].Page2[0].P2[0].inpt2_2A[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 2A. Instance 2.",
+   "page": 2,
+   "box": [
+    2100.0,
+    1754.2,
+    2400.0,
+    1795.8
+   ],
+   "match": "matched",
+   "record": "p2-25",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 51,
+   "field_name": "form1[0].Page2[0].P2[0].inpt250[0]",
+   "field_type": "Text",
+   "tooltip": "Line 250. Other adjustments. Includes adjustments for an acquisition of control.",
+   "page": 2,
+   "box": [
+    1700.0,
+    1879.2,
+    2000.0,
+    1920.8
+   ],
+   "match": "matched",
+   "record": "p2-26",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 52,
+   "field_name": "form1[0].Page2[0].P2[0].inpt240[0]",
+   "field_type": "Text",
+   "tooltip": "Line 240. Section 80. Adjustments for forgiven amounts.",
+   "page": 2,
+   "box": [
+    1700.0,
+    1954.2,
+    2000.0,
+    1995.8
+   ],
+   "match": "matched",
+   "record": "p2-27",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 53,
+   "field_name": "form1[0].Page2[0].P2[0].inpt2B[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 2B. Subtotal. Line 250 plus line 240. Instance 1.",
+   "page": 2,
+   "box": [
+    1700.0,
+    2029.2,
+    2000.0,
+    2070.8
+   ],
+   "match": "matched",
+   "record": "p2-28",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 54,
+   "field_name": "form1[0].Page2[0].P2[0].inpt2_2B[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 2B. Instance 2.",
+   "page": 2,
+   "box": [
+    2100.0,
+    2029.2,
+    2400.0,
+    2070.8
+   ],
+   "match": "matched",
+   "record": "p2-30",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 55,
+   "field_name": "form1[0].Page2[0].P2[0].Amount_2C[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 2C. Subtotal. Amount 2A minus amount 2B.",
+   "page": 2,
+   "box": [
+    2100.0,
+    2104.2,
+    2400.0,
+    2145.8
+   ],
+   "match": "matched",
+   "record": "p2-31",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 56,
+   "field_name": "form1[0].Page2[0].P2[0].inpt_210[0]",
+   "field_type": "Text",
+   "tooltip": "Line 210. Current-year capital loss, from the calculation on Schedule 6, Summary of Dispositions of Capital Property.",
+   "page": 2,
+   "box": [
+    2100.0,
+    2179.2,
+    2400.0,
+    2220.8
+   ],
+   "match": "matched",
+   "record": "p2-32",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 57,
+   "field_name": "form1[0].Page2[0].P2[0].Note4[0]",
+   "field_type": "Button",
+   "tooltip": "Note4",
+   "page": 2,
+   "box": [
+    900.0,
+    2262.5,
+    1050.0,
+    2312.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 58,
+   "field_name": "form1[0].Page2[0].P2[0].inp_2D[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 2D. Unused non-capital losses from the eleventh previous tax year.",
+   "page": 2,
+   "box": [
+    1700.0,
+    2254.2,
+    2000.0,
+    2295.8
+   ],
+   "match": "matched",
+   "record": "p2-33",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 59,
+   "field_name": "form1[0].Page2[0].P2[0].Note5[0]",
+   "field_type": "Button",
+   "tooltip": "Note5",
+   "page": 2,
+   "box": [
+    162.5,
+    2350.0,
+    312.5,
+    2400.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 60,
+   "field_name": "form1[0].Page2[0].P2[0].inpt_2E[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 2E. Allowable business investment losses that expired as non-capital losses at the end of the previous tax year.",
+   "page": 2,
+   "box": [
+    1700.0,
+    2341.7,
+    2000.0,
+    2383.3
+   ],
+   "match": "matched",
+   "record": "p2-34",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 61,
+   "field_name": "form1[0].Page2[0].P2[0].inpt_215[0]",
+   "field_type": "Text",
+   "tooltip": "Line 215. Enter amount 2D or 2E, whichever is less.",
+   "page": 2,
+   "box": [
+    1700.0,
+    2416.7,
+    2000.0,
+    2458.3
+   ],
+   "match": "matched",
+   "record": "p2-35",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 62,
+   "field_name": "form1[0].Page2[0].P2[0].inpt220[0]",
+   "field_type": "Text",
+   "tooltip": "Line 220. Allowable business investment losses expired as non-capital losses, line 215 multiplied by 2.",
+   "page": 2,
+   "box": [
+    2100.0,
+    2479.2,
+    2400.0,
+    2520.8
+   ],
+   "match": "matched",
+   "record": "p2-36",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 63,
+   "field_name": "form1[0].Page2[0].P2[0].inpt_2F[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 2F. Subtotal. Amount 2C plus line 210 plus line 220.",
+   "page": 2,
+   "box": [
+    2100.0,
+    2541.7,
+    2400.0,
+    2583.3
+   ],
+   "match": "matched",
+   "record": "p2-37",
+   "iou": 0.701,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 64,
+   "field_name": "form1[0].#pageSet[0].Page1[2].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 3,
+   "box": [
+    2137.5,
+    12.5,
+    2475.0,
+    62.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 65,
+   "field_name": "form1[0].Page3[0].P2[0].Note6[0]",
+   "field_type": "Button",
+   "tooltip": "Note6",
+   "page": 3,
+   "box": [
+    1312.5,
+    212.5,
+    1462.5,
+    262.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 66,
+   "field_name": "form1[0].Page3[0].P2[0].inpt_225[0]",
+   "field_type": "Text",
+   "tooltip": "Line 225. Capital losses from previous tax years applied against the current-year net capital gain.",
+   "page": 3,
+   "box": [
+    2087.5,
+    204.2,
+    2387.5,
+    245.8
+   ],
+   "match": "matched",
+   "record": "p3-1",
+   "iou": 0.687,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 67,
+   "field_name": "form1[0].Page3[0].P2[0].inpt_2G[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 2G. Capital losses before any request for a carryback. Amount 2F minus line 225.",
+   "page": 3,
+   "box": [
+    2087.5,
+    279.2,
+    2387.5,
+    320.8
+   ],
+   "match": "matched",
+   "record": "p3-2",
+   "iou": 0.687,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 68,
+   "field_name": "form1[0].Page3[0].P2[0].Note7[0]",
+   "field_type": "Button",
+   "tooltip": "Note7",
+   "page": 3,
+   "box": [
+    637.5,
+    350.0,
+    787.5,
+    400.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 69,
+   "field_name": "form1[0].Page3[0].P2[0].inpt951[0]",
+   "field_type": "Text",
+   "tooltip": "Line 951. Request to carry back capital loss to the first previous tax year.",
+   "page": 3,
+   "box": [
+    1687.5,
+    404.2,
+    1987.5,
+    445.8
+   ],
+   "match": "matched",
+   "record": "p3-3",
+   "iou": 0.688,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 70,
+   "field_name": "form1[0].Page3[0].P2[0].inpt952[0]",
+   "field_type": "Text",
+   "tooltip": "Line 952. Request to carry back capital loss to the second previous tax year.",
+   "page": 3,
+   "box": [
+    1687.5,
+    479.2,
+    1987.5,
+    520.8
+   ],
+   "match": "matched",
+   "record": "p3-4",
+   "iou": 0.688,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 71,
+   "field_name": "form1[0].Page3[0].P2[0].inpt953[0]",
+   "field_type": "Text",
+   "tooltip": "Line 953. Request to carry back capital loss to the third previous tax year.",
+   "page": 3,
+   "box": [
+    1687.5,
+    554.2,
+    1987.5,
+    595.8
+   ],
+   "match": "matched",
+   "record": "p3-5",
+   "iou": 0.688,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 72,
+   "field_name": "form1[0].Page3[0].P2[0].inpt1_2H[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 2H. Subtotal. Total of lines 951 to 953. Instance 1.",
+   "page": 3,
+   "box": [
+    1687.5,
+    629.2,
+    1987.5,
+    675.0
+   ],
+   "match": "matched",
+   "record": "p3-7",
+   "iou": 0.756,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 73,
+   "field_name": "form1[0].Page3[0].P2[0].inpt_2H[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 2H. Instance 2.",
+   "page": 3,
+   "box": [
+    2087.5,
+    629.2,
+    2387.5,
+    670.8
+   ],
+   "match": "matched",
+   "record": "p3-8",
+   "iou": 0.688,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 74,
+   "field_name": "form1[0].Page3[0].P2[0].Note8[0]",
+   "field_type": "Button",
+   "tooltip": "Note8",
+   "page": 3,
+   "box": [
+    1850.0,
+    700.0,
+    2000.0,
+    750.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 75,
+   "field_name": "form1[0].Page3[0].P2[0].inpt280[0]",
+   "field_type": "Text",
+   "tooltip": "Line 280. Closing balance of capital losses to be carried forward to future tax years. Amount 2G minus amount 2H.",
+   "page": 3,
+   "box": [
+    2087.5,
+    704.2,
+    2387.5,
+    745.8
+   ],
+   "match": "matched",
+   "record": "p3-9",
+   "iou": 0.688,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 76,
+   "field_name": "form1[0].Page3[0].P3[0].inpt3A[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 3A. Farm losses at the end of the previous tax year.",
+   "page": 3,
+   "box": [
+    1700.0,
+    1204.2,
+    2000.0,
+    1245.8
+   ],
+   "match": "matched",
+   "record": "p3-12",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 77,
+   "field_name": "form1[0].Page3[0].P3[0].Note9[0]",
+   "field_type": "Button",
+   "tooltip": "Note9",
+   "page": 3,
+   "box": [
+    325.0,
+    1287.5,
+    475.0,
+    1337.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 78,
+   "field_name": "form1[0].Page3[0].P3[0].inpt300[0]",
+   "field_type": "Text",
+   "tooltip": "Line 300. Farm loss expired.",
+   "page": 3,
+   "box": [
+    1700.0,
+    1279.2,
+    2000.0,
+    1320.8
+   ],
+   "match": "matched",
+   "record": "p3-14",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 79,
+   "field_name": "form1[0].Page3[0].P3[0].inpt1_302[0]",
+   "field_type": "Text",
+   "tooltip": "Line 302. Farm losses at the beginning of the tax year. Amount 3A minus line 300. Instance 1.",
+   "page": 3,
+   "box": [
+    1700.0,
+    1354.2,
+    2000.0,
+    1395.8
+   ],
+   "match": "matched",
+   "record": "p3-16",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 80,
+   "field_name": "form1[0].Page3[0].P3[0].inpt2_302[0]",
+   "field_type": "Text",
+   "tooltip": "Line 302. Instance 2.",
+   "page": 3,
+   "box": [
+    2100.0,
+    1354.2,
+    2400.0,
+    1395.8
+   ],
+   "match": "matched",
+   "record": "p3-18",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 81,
+   "field_name": "form1[0].Page3[0].P3[0].inpt305[0]",
+   "field_type": "Text",
+   "tooltip": "Line 305. Farm losses transferred on an amalgamation or on the wind-up of a subsidiary corporation.",
+   "page": 3,
+   "box": [
+    1700.0,
+    1429.2,
+    2000.0,
+    1470.8
+   ],
+   "match": "matched",
+   "record": "p3-19",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 82,
+   "field_name": "form1[0].Page3[0].P3[0].inpt310[0]",
+   "field_type": "Text",
+   "tooltip": "Line 310. Current-year farm loss. Amount 1L in Part 1.",
+   "page": 3,
+   "box": [
+    1700.0,
+    1504.2,
+    2000.0,
+    1545.8
+   ],
+   "match": "matched",
+   "record": "p3-21",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 83,
+   "field_name": "form1[0].Page3[0].P3[0].inpt1_3B[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 3B. Subtotal. Line 305 plus line 310. Instance 1.",
+   "page": 3,
+   "box": [
+    1700.0,
+    1579.2,
+    2000.0,
+    1620.8
+   ],
+   "match": "matched",
+   "record": "p3-23",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 84,
+   "field_name": "form1[0].Page3[0].P3[0].inpt2_3B[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 3B. Instance 2.",
+   "page": 3,
+   "box": [
+    2100.0,
+    1579.2,
+    2400.0,
+    1620.8
+   ],
+   "match": "matched",
+   "record": "p3-25",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 85,
+   "field_name": "form1[0].Page3[0].P3[0].inpt_3C[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 3C. Subtotal. Line 302 plus amount 3B.",
+   "page": 3,
+   "box": [
+    2100.0,
+    1654.2,
+    2400.0,
+    1695.8
+   ],
+   "match": "matched",
+   "record": "p3-26",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 86,
+   "field_name": "form1[0].Page3[0].P3[0].inpt350[0]",
+   "field_type": "Text",
+   "tooltip": "Line 350. Other adjustments. Includes adjustments for an acquisition of control.",
+   "page": 3,
+   "box": [
+    1700.0,
+    1729.2,
+    2000.0,
+    1770.8
+   ],
+   "match": "matched",
+   "record": "p3-27",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 87,
+   "field_name": "form1[0].Page3[0].P3[0].inpt340[0]",
+   "field_type": "Text",
+   "tooltip": "Line 340. Section 80. Adjustments for forgiven amounts.",
+   "page": 3,
+   "box": [
+    1700.0,
+    1804.2,
+    2000.0,
+    1845.8
+   ],
+   "match": "matched",
+   "record": "p3-28",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 88,
+   "field_name": "form1[0].Page3[0].P3[0].inpt330[0]",
+   "field_type": "Text",
+   "tooltip": "Line 330. Farm losses of previous tax years applied in the current tax year. Enter the amount from line 330 on line 334 of the T2 Return.",
+   "page": 3,
+   "box": [
+    1700.0,
+    1879.2,
+    2000.0,
+    1920.8
+   ],
+   "match": "matched",
+   "record": "p3-29",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 89,
+   "field_name": "form1[0].Page3[0].P3[0].Note10[0]",
+   "field_type": "Button",
+   "tooltip": "Note10",
+   "page": 3,
+   "box": [
+    825.0,
+    2025.0,
+    975.0,
+    2075.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 90,
+   "field_name": "form1[0].Page3[0].P3[0].inpt335[0]",
+   "field_type": "Text",
+   "tooltip": "Line 335. Current and previous years farm losses applied against current-year taxable dividends subject to Part IV tax.",
+   "page": 3,
+   "box": [
+    1700.0,
+    2016.7,
+    2000.0,
+    2058.3
+   ],
+   "match": "matched",
+   "record": "p3-30",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 91,
+   "field_name": "form1[0].Page3[0].P3[0].inpt_3D[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 3D. Subtotal. Total of lines 350, 340, 330 and 335. Instance 1.",
+   "page": 3,
+   "box": [
+    1700.0,
+    2104.2,
+    2000.0,
+    2145.8
+   ],
+   "match": "matched",
+   "record": "p3-31",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 92,
+   "field_name": "form1[0].Page3[0].P3[0].inpt2_3D[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 3D. Instance 2.",
+   "page": 3,
+   "box": [
+    2100.0,
+    2104.2,
+    2400.0,
+    2145.8
+   ],
+   "match": "matched",
+   "record": "p3-33",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 93,
+   "field_name": "form1[0].Page3[0].P3[0].inpt_3E[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 3E. Farm losses before any request for a carryback. Amount 3C minus amount 3D.",
+   "page": 3,
+   "box": [
+    2100.0,
+    2179.2,
+    2400.0,
+    2220.8
+   ],
+   "match": "matched",
+   "record": "p3-34",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 94,
+   "field_name": "form1[0].Page3[0].P3[0].inpt921[0]",
+   "field_type": "Text",
+   "tooltip": "Line 921. Request to carry back farm loss to the first previous tax year to reduce taxable income.",
+   "page": 3,
+   "box": [
+    1700.0,
+    2279.2,
+    2000.0,
+    2320.8
+   ],
+   "match": "matched",
+   "record": "p3-35",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 95,
+   "field_name": "form1[0].Page3[0].P3[0].inpt922[0]",
+   "field_type": "Text",
+   "tooltip": "Line 922. Request to carry back farm loss to the second previous tax year to reduce taxable income.",
+   "page": 3,
+   "box": [
+    1700.0,
+    2354.2,
+    2000.0,
+    2395.8
+   ],
+   "match": "matched",
+   "record": "p3-36",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 96,
+   "field_name": "form1[0].Page3[0].P3[0].inpt923[0]",
+   "field_type": "Text",
+   "tooltip": "Line 923. Request to carry back farm loss to the third previous tax year to reduce taxable income.",
+   "page": 3,
+   "box": [
+    1700.0,
+    2429.2,
+    2000.0,
+    2470.8
+   ],
+   "match": "matched",
+   "record": "p3-37",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 97,
+   "field_name": "form1[0].Page3[0].P3[0].inpt_931[0]",
+   "field_type": "Text",
+   "tooltip": "Line 931. Request to carry back farm loss to the first previous tax year to reduce taxable dividends subject to Part IV tax.",
+   "page": 3,
+   "box": [
+    1700.0,
+    2504.2,
+    2000.0,
+    2545.8
+   ],
+   "match": "matched",
+   "record": "p3-38",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 98,
+   "field_name": "form1[0].Page3[0].P3[0].inpt_932[0]",
+   "field_type": "Text",
+   "tooltip": "Line 932. Request to carry back farm loss to the second previous tax year to reduce taxable dividends subject to Part IV tax.",
+   "page": 3,
+   "box": [
+    1700.0,
+    2579.2,
+    2000.0,
+    2620.8
+   ],
+   "match": "matched",
+   "record": "p3-39",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 99,
+   "field_name": "form1[0].Page3[0].P3[0].inpt_933[0]",
+   "field_type": "Text",
+   "tooltip": "Line 933. Request to carry back farm loss to the third previous tax year to reduce taxable dividends subject to Part IV tax.",
+   "page": 3,
+   "box": [
+    1700.0,
+    2654.2,
+    2000.0,
+    2695.8
+   ],
+   "match": "matched",
+   "record": "p3-40",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 100,
+   "field_name": "form1[0].Page3[0].P3[0].inpt_3F[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 3F. Subtotal. Total of lines 921 to 933. Instance 1.",
+   "page": 3,
+   "box": [
+    1700.0,
+    2729.2,
+    2000.0,
+    2770.8
+   ],
+   "match": "matched",
+   "record": "p3-41",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 101,
+   "field_name": "form1[0].Page3[0].P3[0].inpt_3F[1]",
+   "field_type": "Text",
+   "tooltip": "Amount 3F. Instance 2.",
+   "page": 3,
+   "box": [
+    2100.0,
+    2729.2,
+    2400.0,
+    2770.8
+   ],
+   "match": "matched",
+   "record": "p3-43",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 102,
+   "field_name": "form1[0].Page3[0].P3[0].inpt380[0]",
+   "field_type": "Text",
+   "tooltip": "Line 380. Closing balance of farm losses to be carried forward to future tax years. Amount 3E minus amount 3F.",
+   "page": 3,
+   "box": [
+    2100.0,
+    2804.2,
+    2400.0,
+    2850.0
+   ],
+   "match": "matched",
+   "record": "p3-45",
+   "iou": 0.759,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 103,
+   "field_name": "form1[0].#pageSet[0].Page1[3].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 4,
+   "box": [
+    2137.5,
+    12.5,
+    2475.0,
+    62.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 104,
+   "field_name": "form1[0].Page4[0].Part4[0].inpt485[0]",
+   "field_type": "Text",
+   "tooltip": "Line 485. Total losses for the year from farming business.",
+   "page": 4,
+   "box": [
+    2100.0,
+    254.2,
+    2400.0,
+    295.8
+   ],
+   "match": "matched",
+   "record": "p4-1",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 105,
+   "field_name": "form1[0].Page4[0].Part4[0].inpt1_4A[0]",
+   "field_type": "Text",
+   "tooltip": "Line 485.",
+   "page": 4,
+   "box": [
+    325.0,
+    341.7,
+    625.0,
+    383.3
+   ],
+   "match": "matched",
+   "record": "p4-2",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 106,
+   "field_name": "form1[0].Page4[0].Part4[0].inpt2_4A[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 4A. The result of line 485 minus $2,500, divided by 2.",
+   "page": 4,
+   "box": [
+    1300.0,
+    341.7,
+    1600.0,
+    383.3
+   ],
+   "match": "matched",
+   "record": "p4-3",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 107,
+   "field_name": "form1[0].Page4[0].Part4[0].inpt_4B[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 4B. Amount 4A or $15,000, whichever is less. Instance 1.",
+   "page": 4,
+   "box": [
+    1300.0,
+    416.7,
+    1600.0,
+    458.3
+   ],
+   "match": "matched",
+   "record": "p4-5",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 108,
+   "field_name": "form1[0].Page4[0].Part4[0].inpt2_4B[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 4B. Instance 2.",
+   "page": 4,
+   "box": [
+    1700.0,
+    416.7,
+    2000.0,
+    458.3
+   ],
+   "match": "matched",
+   "record": "p4-7",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 109,
+   "field_name": "form1[0].Page4[0].Part4[0].amnt_4C[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 4C.",
+   "page": 4,
+   "box": [
+    1700.0,
+    491.7,
+    1991.7,
+    533.3
+   ],
+   "match": "unmatched",
+   "nearest_record": "p4-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 110,
+   "field_name": "form1[0].Page4[0].Part4[0].inpt1_4D[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 4D. Subtotal. Amount 4B plus amount 4C. Instance 1.",
+   "page": 4,
+   "box": [
+    1700.0,
+    566.7,
+    2000.0,
+    612.5
+   ],
+   "match": "matched",
+   "record": "p4-9",
+   "iou": 0.759,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 111,
+   "field_name": "form1[0].Page4[0].Part4[0].inpt2_4D[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 4D. Instance 2.",
+   "page": 4,
+   "box": [
+    2100.0,
+    566.7,
+    2400.0,
+    612.5
+   ],
+   "match": "matched",
+   "record": "p4-10",
+   "iou": 0.689,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 112,
+   "field_name": "form1[0].Page4[0].Part4[0].inpt_4E[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 4E. Current-year restricted farm loss. Line 485 minus amount 4D.",
+   "page": 4,
+   "box": [
+    2100.0,
+    641.7,
+    2400.0,
+    683.3
+   ],
+   "match": "matched",
+   "record": "p4-11",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 113,
+   "field_name": "form1[0].Page4[0].Part4[0].inpt_4F[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 4F. Restricted farm losses at the end of the previous tax year.",
+   "page": 4,
+   "box": [
+    1700.0,
+    754.2,
+    2000.0,
+    795.8
+   ],
+   "match": "matched",
+   "record": "p4-13",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 114,
+   "field_name": "form1[0].Page4[0].Part4[0].Note11[0]",
+   "field_type": "Button",
+   "tooltip": "Note11",
+   "page": 4,
+   "box": [
+    475.0,
+    837.5,
+    625.0,
+    887.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 115,
+   "field_name": "form1[0].Page4[0].Part4[0].inpt400[0]",
+   "field_type": "Text",
+   "tooltip": "Line 400. Restricted farm loss expired.",
+   "page": 4,
+   "box": [
+    1700.0,
+    829.2,
+    2000.0,
+    870.8
+   ],
+   "match": "matched",
+   "record": "p4-15",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 116,
+   "field_name": "form1[0].Page4[0].Part4[0].inpt1_402[0]",
+   "field_type": "Text",
+   "tooltip": "Line 402. Restricted farm losses at the beginning of the tax year. Amount 4F minus line 400. Instance 1.",
+   "page": 4,
+   "box": [
+    1700.0,
+    904.2,
+    2000.0,
+    945.8
+   ],
+   "match": "matched",
+   "record": "p4-17",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 117,
+   "field_name": "form1[0].Page4[0].Part4[0].inpt2_402[0]",
+   "field_type": "Text",
+   "tooltip": "Line 402. Instance 2.",
+   "page": 4,
+   "box": [
+    2100.0,
+    904.2,
+    2400.0,
+    945.8
+   ],
+   "match": "matched",
+   "record": "p4-19",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 118,
+   "field_name": "form1[0].Page4[0].Part4[0].inpt405[0]",
+   "field_type": "Text",
+   "tooltip": "Line 405. Restricted farm losses transferred on an amalgamation or on the wind-up of a subsidiary corporation.",
+   "page": 4,
+   "box": [
+    1700.0,
+    1054.2,
+    2000.0,
+    1095.8
+   ],
+   "match": "matched",
+   "record": "p4-20",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 119,
+   "field_name": "form1[0].Page4[0].Part4[0].inpt410[0]",
+   "field_type": "Text",
+   "tooltip": "Line 410. Current-year restricted farm loss, from amount 4E. Enter the amount from line 410 on line 233 of Schedule 1, Net Income ,Loss, for Income Tax Purposes.",
+   "page": 4,
+   "box": [
+    1700.0,
+    1129.2,
+    2000.0,
+    1170.8
+   ],
+   "match": "matched",
+   "record": "p4-22",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 120,
+   "field_name": "form1[0].Page4[0].Part4[0].inpt1_4G[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 4G. Subtotal. Line 405 plus line 410. Instance 1.",
+   "page": 4,
+   "box": [
+    1700.0,
+    1254.2,
+    2000.0,
+    1295.8
+   ],
+   "match": "matched",
+   "record": "p4-24",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 121,
+   "field_name": "form1[0].Page4[0].Part4[0].inpt_4G[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 4G. Instance 2.",
+   "page": 4,
+   "box": [
+    2100.0,
+    1254.2,
+    2400.0,
+    1295.8
+   ],
+   "match": "matched",
+   "record": "p4-26",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 122,
+   "field_name": "form1[0].Page4[0].Part4[0].inpt_4H[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 4H. Subtotal. Line 402 plus amount 4G.",
+   "page": 4,
+   "box": [
+    2100.0,
+    1329.2,
+    2400.0,
+    1370.8
+   ],
+   "match": "matched",
+   "record": "p4-27",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 123,
+   "field_name": "form1[0].Page4[0].Part4[0].inpt430[0]",
+   "field_type": "Text",
+   "tooltip": "Line 430. Restricted farm losses from previous tax years applied against current farming income. Enter the amount from line 430 on line 333 of the T2 return.",
+   "page": 4,
+   "box": [
+    1700.0,
+    1404.2,
+    2000.0,
+    1445.8
+   ],
+   "match": "matched",
+   "record": "p4-28",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 124,
+   "field_name": "form1[0].Page4[0].Part4[0].inpt440[0]",
+   "field_type": "Text",
+   "tooltip": "Line 440. Section 80. Adjustments for forgiven amounts.",
+   "page": 4,
+   "box": [
+    1700.0,
+    1516.7,
+    2000.0,
+    1558.3
+   ],
+   "match": "matched",
+   "record": "p4-29",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 125,
+   "field_name": "form1[0].Page4[0].Part4[0].inpt450[0]",
+   "field_type": "Text",
+   "tooltip": "Line 450. Other adjustments.",
+   "page": 4,
+   "box": [
+    1700.0,
+    1591.7,
+    2000.0,
+    1633.3
+   ],
+   "match": "matched",
+   "record": "p4-30",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 126,
+   "field_name": "form1[0].Page4[0].Part4[0].inpt1_4I[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 4I. Subtotal. Total of lines 430 to 450. Instance 1.",
+   "page": 4,
+   "box": [
+    1700.0,
+    1666.7,
+    2000.0,
+    1708.3
+   ],
+   "match": "matched",
+   "record": "p4-31",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 127,
+   "field_name": "form1[0].Page4[0].Part4[0].inpt2_4I[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 4I. Instance 2.",
+   "page": 4,
+   "box": [
+    2100.0,
+    1666.7,
+    2400.0,
+    1708.3
+   ],
+   "match": "matched",
+   "record": "p4-33",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 128,
+   "field_name": "form1[0].Page4[0].Part4[0].inpt4J[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 4J. Restricted farm losses before any request for a carryback. Amount 4H minus amount 4I.",
+   "page": 4,
+   "box": [
+    2100.0,
+    1741.7,
+    2400.0,
+    1783.3
+   ],
+   "match": "matched",
+   "record": "p4-34",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 129,
+   "field_name": "form1[0].Page4[0].Part4[0].inpt941[0]",
+   "field_type": "Text",
+   "tooltip": "Line 941. Request to carry back restricted farm loss to the first previous tax year to reduce farming income.",
+   "page": 4,
+   "box": [
+    1700.0,
+    1854.2,
+    2000.0,
+    1895.8
+   ],
+   "match": "matched",
+   "record": "p4-35",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 130,
+   "field_name": "form1[0].Page4[0].Part4[0].inpt942[0]",
+   "field_type": "Text",
+   "tooltip": "Line 942. Request to carry back restricted farm loss to the second previous tax year to reduce farming income.",
+   "page": 4,
+   "box": [
+    1700.0,
+    1929.2,
+    2000.0,
+    1970.8
+   ],
+   "match": "matched",
+   "record": "p4-36",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 131,
+   "field_name": "form1[0].Page4[0].Part4[0].inpjt943[0]",
+   "field_type": "Text",
+   "tooltip": "Line 943. Request to carry back restricted farm loss to the third previous tax year to reduce farming income.",
+   "page": 4,
+   "box": [
+    1700.0,
+    2004.2,
+    2000.0,
+    2045.8
+   ],
+   "match": "matched",
+   "record": "p4-37",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 132,
+   "field_name": "form1[0].Page4[0].Part4[0].lbl1_4K[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 4K. Subtotal. Total of lines 941 to 943. Instance 1.",
+   "page": 4,
+   "box": [
+    1700.0,
+    2079.2,
+    2000.0,
+    2120.8
+   ],
+   "match": "matched",
+   "record": "p4-38",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 133,
+   "field_name": "form1[0].Page4[0].Part4[0].inpt_4K[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 4K. Instance 2.",
+   "page": 4,
+   "box": [
+    2100.0,
+    2079.2,
+    2400.0,
+    2120.8
+   ],
+   "match": "matched",
+   "record": "p4-40",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 134,
+   "field_name": "form1[0].Page4[0].Part4[0].inpt480[0]",
+   "field_type": "Text",
+   "tooltip": "Line 480. Closing balance of restricted farm losses to be carried forward to future tax years. Amount 4J minus amount 4K.",
+   "page": 4,
+   "box": [
+    2100.0,
+    2154.2,
+    2400.0,
+    2195.8
+   ],
+   "match": "matched",
+   "record": "p4-41",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 135,
+   "field_name": "form1[0].#pageSet[0].Page1[4].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 5,
+   "box": [
+    2137.5,
+    12.5,
+    2475.0,
+    62.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 136,
+   "field_name": "form1[0].Page5[0].Part5[0].\u00eenpt_5A[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 5A. Listed personal property losses at the end of the previous tax year.",
+   "page": 5,
+   "box": [
+    1700.0,
+    254.2,
+    2000.0,
+    295.8
+   ],
+   "match": "matched",
+   "record": "p5-1",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 137,
+   "field_name": "form1[0].Page5[0].Part5[0].Note12[0]",
+   "field_type": "Button",
+   "tooltip": "Note12",
+   "page": 5,
+   "box": [
+    600.0,
+    337.5,
+    750.0,
+    387.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 138,
+   "field_name": "form1[0].Page5[0].Part5[0].inpt500[0]",
+   "field_type": "Text",
+   "tooltip": "Line 500. Listed personal property loss expired.",
+   "page": 5,
+   "box": [
+    1700.0,
+    329.2,
+    2000.0,
+    370.8
+   ],
+   "match": "matched",
+   "record": "p5-2",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 139,
+   "field_name": "form1[0].Page5[0].Part5[0].inpt1_502[0]",
+   "field_type": "Text",
+   "tooltip": "Line 502. Listed personal property losses at the beginning of the tax year. Amount 5A minus line 500. Instance 1.",
+   "page": 5,
+   "box": [
+    1700.0,
+    404.2,
+    2000.0,
+    445.8
+   ],
+   "match": "matched",
+   "record": "p5-3",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 140,
+   "field_name": "form1[0].Page5[0].Part5[0].inpt2_502[0]",
+   "field_type": "Text",
+   "tooltip": "Line 502. Instance 2.",
+   "page": 5,
+   "box": [
+    2100.0,
+    404.2,
+    2400.0,
+    445.8
+   ],
+   "match": "matched",
+   "record": "p5-5",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 141,
+   "field_name": "form1[0].Page5[0].Part5[0].inpt510[0]",
+   "field_type": "Text",
+   "tooltip": "Line 510. Current-year listed personal property loss, from Schedule 6.",
+   "page": 5,
+   "box": [
+    2100.0,
+    479.2,
+    2400.0,
+    520.8
+   ],
+   "match": "matched",
+   "record": "p5-6",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 142,
+   "field_name": "form1[0].Page5[0].Part5[0].inpt_5B[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 5B. Subtotal. Line 502 plus line 510.",
+   "page": 5,
+   "box": [
+    2100.0,
+    554.2,
+    2400.0,
+    595.8
+   ],
+   "match": "matched",
+   "record": "p5-7",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 143,
+   "field_name": "form1[0].Page5[0].Part5[0].inpt530[0]",
+   "field_type": "Text",
+   "tooltip": "Line 530. Listed personal property losses from previous tax years applied against listed personal property gains. Enter the amount from line 530 on line 655 of Schedule 6.",
+   "page": 5,
+   "box": [
+    1700.0,
+    691.7,
+    2000.0,
+    733.3
+   ],
+   "match": "matched",
+   "record": "p5-8",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 144,
+   "field_name": "form1[0].Page5[0].Part5[0].inpt550[0]",
+   "field_type": "Text",
+   "tooltip": "Line 550. Other adjustments.",
+   "page": 5,
+   "box": [
+    1700.0,
+    804.2,
+    2000.0,
+    845.8
+   ],
+   "match": "matched",
+   "record": "p5-9",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 145,
+   "field_name": "form1[0].Page5[0].Part5[0].inpt1_5C[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 5C. Subtotal. Line 530 plus line 550. Instance 1.",
+   "page": 5,
+   "box": [
+    1700.0,
+    879.2,
+    2000.0,
+    920.8
+   ],
+   "match": "matched",
+   "record": "p5-10",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 146,
+   "field_name": "form1[0].Page5[0].Part5[0].inpt2_5C[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 5C. Instance 2.",
+   "page": 5,
+   "box": [
+    2100.0,
+    879.2,
+    2400.0,
+    920.8
+   ],
+   "match": "matched",
+   "record": "p5-12",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 147,
+   "field_name": "form1[0].Page5[0].Part5[0].inpt_5D[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 5D. Listed personal property losses remaining before any request for a carryback. Amount 5B minus amount 5C.",
+   "page": 5,
+   "box": [
+    2100.0,
+    954.2,
+    2400.0,
+    995.8
+   ],
+   "match": "matched",
+   "record": "p5-13",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 148,
+   "field_name": "form1[0].Page5[0].Part5[0].inpt961[0]",
+   "field_type": "Text",
+   "tooltip": "Line 961. Request to carry back listed personal property loss to the first previous tax year to reduce listed personal property gains.",
+   "page": 5,
+   "box": [
+    1700.0,
+    1066.7,
+    2000.0,
+    1108.3
+   ],
+   "match": "matched",
+   "record": "p5-14",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 149,
+   "field_name": "form1[0].Page5[0].Part5[0].inpt962[0]",
+   "field_type": "Text",
+   "tooltip": "Line 962. Request to carry back listed personal property loss to the second previous tax year to reduce listed personal property gains.",
+   "page": 5,
+   "box": [
+    1700.0,
+    1141.7,
+    2000.0,
+    1183.3
+   ],
+   "match": "matched",
+   "record": "p5-15",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 150,
+   "field_name": "form1[0].Page5[0].Part5[0].Line_963[0]",
+   "field_type": "Text",
+   "tooltip": "Line 963. Request to carry back listed personal property loss to the third previous tax year to reduce listed personal property gains.",
+   "page": 5,
+   "box": [
+    1700.0,
+    1216.7,
+    2000.0,
+    1258.3
+   ],
+   "match": "matched",
+   "record": "p5-16",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 151,
+   "field_name": "form1[0].Page5[0].Part5[0].inpt1_5E[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 5E. Subtotal. Total of lines 961 to 963. Instance 1.",
+   "page": 5,
+   "box": [
+    1700.0,
+    1291.7,
+    2000.0,
+    1333.3
+   ],
+   "match": "matched",
+   "record": "p5-17",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 152,
+   "field_name": "form1[0].Page5[0].Part5[0].\u00ecnpt2_5E[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 5E. Instance 2.",
+   "page": 5,
+   "box": [
+    2100.0,
+    1291.7,
+    2400.0,
+    1333.3
+   ],
+   "match": "matched",
+   "record": "p5-19",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 153,
+   "field_name": "form1[0].Page5[0].Part5[0].inpt580[0]",
+   "field_type": "Text",
+   "tooltip": "Line 580. Closing balance of listed personal property losses to be carried forward to future tax years. Amount 5D minus amount 5E.",
+   "page": 5,
+   "box": [
+    2100.0,
+    1366.7,
+    2400.0,
+    1408.3
+   ],
+   "match": "matched",
+   "record": "p5-20",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 154,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].HeaderRow[0].header1[0].Note13[0]",
+   "field_type": "Button",
+   "tooltip": "Note13",
+   "page": 5,
+   "box": [
+    225.0,
+    1712.5,
+    375.0,
+    1762.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 155,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].HeaderRow[0].header2[0].Note14[0]",
+   "field_type": "Button",
+   "tooltip": "Note14",
+   "page": 5,
+   "box": [
+    675.0,
+    1712.5,
+    825.0,
+    1762.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 156,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row1[0].Cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Column 1. Year of origin. 4 digits. Row 1.",
+   "page": 5,
+   "box": [
+    116.7,
+    1816.7,
+    370.8,
+    1858.3
+   ],
+   "match": "matched",
+   "record": "p5-25",
+   "iou": 0.807,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 157,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row1[0].Cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Column 2. Non-capital losses. Row 1.",
+   "page": 5,
+   "box": [
+    379.2,
+    1816.7,
+    845.8,
+    1858.3
+   ],
+   "match": "matched",
+   "record": "p5-26",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 158,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row1[0].Cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Column 3. Farm losses. Row 1.",
+   "page": 5,
+   "box": [
+    854.2,
+    1816.7,
+    1383.3,
+    1858.3
+   ],
+   "match": "matched",
+   "record": "p5-27",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 159,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row1[0].Cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Column 4. Restricted farm losses. Row 1.",
+   "page": 5,
+   "box": [
+    1391.7,
+    1816.7,
+    1920.8,
+    1858.3
+   ],
+   "match": "matched",
+   "record": "p5-28",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 160,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row1[0].Cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Column 5. Listed personal property losses. Row 1.",
+   "page": 5,
+   "box": [
+    1929.2,
+    1816.7,
+    2433.3,
+    1858.3
+   ],
+   "match": "matched",
+   "record": "p5-29",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 161,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row2[0].Cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Column 1. Year of origin. 4 digits. Row 2.",
+   "page": 5,
+   "box": [
+    116.7,
+    1866.7,
+    370.8,
+    1908.3
+   ],
+   "match": "matched",
+   "record": "p5-30",
+   "iou": 0.807,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 162,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row2[0].Cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Column 2. Non-capital losses. Row 2.",
+   "page": 5,
+   "box": [
+    379.2,
+    1866.7,
+    845.8,
+    1908.3
+   ],
+   "match": "matched",
+   "record": "p5-31",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 163,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row2[0].Cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Column 3. Farm losses. Row 2.",
+   "page": 5,
+   "box": [
+    854.2,
+    1866.7,
+    1383.3,
+    1908.3
+   ],
+   "match": "matched",
+   "record": "p5-32",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 164,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row2[0].Cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Column 4. Restricted farm losses. Row 2.",
+   "page": 5,
+   "box": [
+    1391.7,
+    1866.7,
+    1920.8,
+    1908.3
+   ],
+   "match": "matched",
+   "record": "p5-33",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 165,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row2[0].Cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Column 5. Listed personal property losses. Row 2.",
+   "page": 5,
+   "box": [
+    1929.2,
+    1866.7,
+    2433.3,
+    1908.3
+   ],
+   "match": "matched",
+   "record": "p5-34",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 166,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row3[0].Cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Column 1. Year of origin. 4 digits. Row 3.",
+   "page": 5,
+   "box": [
+    116.7,
+    1916.7,
+    370.8,
+    1958.3
+   ],
+   "match": "matched",
+   "record": "p5-35",
+   "iou": 0.807,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 167,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row3[0].Cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Column 2. Non-capital losses. Row 3.",
+   "page": 5,
+   "box": [
+    379.2,
+    1916.7,
+    845.8,
+    1958.3
+   ],
+   "match": "matched",
+   "record": "p5-36",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 168,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row3[0].Cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Column 3. Farm losses. Row 3.",
+   "page": 5,
+   "box": [
+    854.2,
+    1916.7,
+    1383.3,
+    1958.3
+   ],
+   "match": "matched",
+   "record": "p5-37",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 169,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row3[0].Cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Column 4. Restricted farm losses. Row 3.",
+   "page": 5,
+   "box": [
+    1391.7,
+    1916.7,
+    1920.8,
+    1958.3
+   ],
+   "match": "matched",
+   "record": "p5-38",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 170,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row3[0].Cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Column 5. Listed personal property losses. Row 3.",
+   "page": 5,
+   "box": [
+    1929.2,
+    1916.7,
+    2433.3,
+    1958.3
+   ],
+   "match": "matched",
+   "record": "p5-39",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 171,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row4[0].Cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Column 1. Year of origin. 4 digits. Row 4.",
+   "page": 5,
+   "box": [
+    116.7,
+    1966.7,
+    370.8,
+    2008.3
+   ],
+   "match": "matched",
+   "record": "p5-40",
+   "iou": 0.807,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 172,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row4[0].Cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Column 2. Non-capital losses. Row 4.",
+   "page": 5,
+   "box": [
+    379.2,
+    1966.7,
+    845.8,
+    2008.3
+   ],
+   "match": "matched",
+   "record": "p5-41",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 173,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row4[0].Cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Column 3. Farm losses. Row 4.",
+   "page": 5,
+   "box": [
+    854.2,
+    1966.7,
+    1383.3,
+    2008.3
+   ],
+   "match": "matched",
+   "record": "p5-42",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 174,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row4[0].Cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Column 4. Restricted farm losses. Row 4.",
+   "page": 5,
+   "box": [
+    1391.7,
+    1966.7,
+    1920.8,
+    2008.3
+   ],
+   "match": "matched",
+   "record": "p5-43",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 175,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row4[0].Cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Column 5. Listed personal property losses. Row 4.",
+   "page": 5,
+   "box": [
+    1929.2,
+    1966.7,
+    2433.3,
+    2008.3
+   ],
+   "match": "matched",
+   "record": "p5-44",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 176,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row5[0].Cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Column 1. Year of origin. 4 digits. Row 5.",
+   "page": 5,
+   "box": [
+    116.7,
+    2016.6,
+    370.8,
+    2058.3
+   ],
+   "match": "matched",
+   "record": "p5-45",
+   "iou": 0.807,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 177,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row5[0].Cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Column 2. Non-capital losses. Row 5.",
+   "page": 5,
+   "box": [
+    379.2,
+    2016.6,
+    845.8,
+    2058.3
+   ],
+   "match": "matched",
+   "record": "p5-46",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 178,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row5[0].Cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Column 3. Farm losses. Row 5.",
+   "page": 5,
+   "box": [
+    854.2,
+    2016.6,
+    1383.3,
+    2058.3
+   ],
+   "match": "matched",
+   "record": "p5-47",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 179,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row5[0].Cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Column 4. Restricted farm losses. Row 5.",
+   "page": 5,
+   "box": [
+    1391.7,
+    2016.6,
+    1920.8,
+    2058.3
+   ],
+   "match": "matched",
+   "record": "p5-48",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 180,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row5[0].Cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Column 5. Listed personal property losses. Row 5.",
+   "page": 5,
+   "box": [
+    1929.2,
+    2016.6,
+    2433.3,
+    2058.3
+   ],
+   "match": "matched",
+   "record": "p5-49",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 181,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row6[0].Cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Column 1. Year of origin. 4 digits. Row 6.",
+   "page": 5,
+   "box": [
+    116.7,
+    2066.6,
+    370.8,
+    2108.3
+   ],
+   "match": "matched",
+   "record": "p5-50",
+   "iou": 0.807,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 182,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row6[0].Cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Column 2. Non-capital losses. Row 6.",
+   "page": 5,
+   "box": [
+    379.2,
+    2066.6,
+    845.8,
+    2108.3
+   ],
+   "match": "matched",
+   "record": "p5-51",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 183,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row6[0].Cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Column 3. Farm losses. Row 6.",
+   "page": 5,
+   "box": [
+    854.2,
+    2066.6,
+    1383.3,
+    2108.3
+   ],
+   "match": "matched",
+   "record": "p5-52",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 184,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row6[0].Cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Column 4. Restricted farm losses. Row 6.",
+   "page": 5,
+   "box": [
+    1391.7,
+    2066.6,
+    1920.8,
+    2108.3
+   ],
+   "match": "matched",
+   "record": "p5-53",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 185,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row6[0].Cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Column 5. Listed personal property losses. Row 6.",
+   "page": 5,
+   "box": [
+    1929.2,
+    2066.6,
+    2433.3,
+    2108.3
+   ],
+   "match": "matched",
+   "record": "p5-54",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 186,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row7[0].Cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Column 1. Year of origin. 4 digits. Row 7.",
+   "page": 5,
+   "box": [
+    116.7,
+    2116.6,
+    370.8,
+    2158.3
+   ],
+   "match": "matched",
+   "record": "p5-55",
+   "iou": 0.807,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 187,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row7[0].Cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Column 2. Non-capital losses. Row 7.",
+   "page": 5,
+   "box": [
+    379.2,
+    2116.6,
+    845.8,
+    2158.3
+   ],
+   "match": "matched",
+   "record": "p5-56",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 188,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row7[0].Cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Column 3. Farm losses. Row 7.",
+   "page": 5,
+   "box": [
+    854.2,
+    2116.6,
+    1383.3,
+    2158.3
+   ],
+   "match": "matched",
+   "record": "p5-57",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 189,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row7[0].Cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Column 4. Restricted farm losses. Row 7.",
+   "page": 5,
+   "box": [
+    1391.7,
+    2116.6,
+    1920.8,
+    2158.3
+   ],
+   "match": "matched",
+   "record": "p5-58",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 190,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row7[0].Cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Column 5. Listed personal property losses. Row 7.",
+   "page": 5,
+   "box": [
+    1929.2,
+    2116.6,
+    2433.3,
+    2158.3
+   ],
+   "match": "matched",
+   "record": "p5-59",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 191,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row8[0].Cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Column 1. Year of origin. 4 digits. Row 8.",
+   "page": 5,
+   "box": [
+    116.7,
+    2166.6,
+    370.8,
+    2208.3
+   ],
+   "match": "matched",
+   "record": "p5-60",
+   "iou": 0.807,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 192,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row8[0].Cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Column 2. Non-capital losses. Row 8.",
+   "page": 5,
+   "box": [
+    379.2,
+    2166.6,
+    845.8,
+    2208.3
+   ],
+   "match": "matched",
+   "record": "p5-61",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 193,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row8[0].Cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Column 3. Farm losses. Row 8.",
+   "page": 5,
+   "box": [
+    854.2,
+    2166.6,
+    1383.3,
+    2208.3
+   ],
+   "match": "matched",
+   "record": "p5-62",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 194,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row8[0].Cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Column 4. Restricted farm losses. Row 8.",
+   "page": 5,
+   "box": [
+    1391.7,
+    2166.6,
+    1920.8,
+    2208.3
+   ],
+   "match": "matched",
+   "record": "p5-63",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 195,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row8[0].Cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Column 5. Listed personal property losses. Row 8.",
+   "page": 5,
+   "box": [
+    1929.2,
+    2166.6,
+    2433.3,
+    2208.3
+   ],
+   "match": "matched",
+   "record": "p5-64",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 196,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row9[0].Cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Column 1. Year of origin. 4 digits. Row 9.",
+   "page": 5,
+   "box": [
+    116.7,
+    2216.6,
+    370.8,
+    2258.3
+   ],
+   "match": "matched",
+   "record": "p5-65",
+   "iou": 0.807,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 197,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row9[0].Cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Column 2. Non-capital losses. Row 9.",
+   "page": 5,
+   "box": [
+    379.2,
+    2216.6,
+    845.8,
+    2258.3
+   ],
+   "match": "matched",
+   "record": "p5-66",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 198,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row9[0].Cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Column 3. Farm losses. Row 9.",
+   "page": 5,
+   "box": [
+    854.2,
+    2216.6,
+    1383.3,
+    2258.3
+   ],
+   "match": "matched",
+   "record": "p5-67",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 199,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row9[0].Cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Column 4. Restricted farm losses. Row 9.",
+   "page": 5,
+   "box": [
+    1391.7,
+    2216.6,
+    1920.8,
+    2258.3
+   ],
+   "match": "matched",
+   "record": "p5-68",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 200,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row10[0].Cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Column 1. Year of origin. 4 digits. Row 10.",
+   "page": 5,
+   "box": [
+    116.7,
+    2266.6,
+    370.8,
+    2308.3
+   ],
+   "match": "matched",
+   "record": "p5-70",
+   "iou": 0.815,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 201,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row10[0].Cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Column 2. Non-capital losses. Row 10.",
+   "page": 5,
+   "box": [
+    379.2,
+    2266.6,
+    845.8,
+    2308.3
+   ],
+   "match": "matched",
+   "record": "p5-71",
+   "iou": 0.827,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 202,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row10[0].Cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Column 3. Farm losses. Row 10.",
+   "page": 5,
+   "box": [
+    854.2,
+    2266.6,
+    1383.3,
+    2308.3
+   ],
+   "match": "matched",
+   "record": "p5-72",
+   "iou": 0.829,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 203,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row10[0].Cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Column 4. Restricted farm losses. Row 10.",
+   "page": 5,
+   "box": [
+    1391.7,
+    2266.6,
+    1920.8,
+    2308.3
+   ],
+   "match": "matched",
+   "record": "p5-73",
+   "iou": 0.829,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 204,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row11[0].Cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Column 1. Year of origin. 4 digits. Row 11.",
+   "page": 5,
+   "box": [
+    116.7,
+    2316.6,
+    370.8,
+    2358.3
+   ],
+   "match": "matched",
+   "record": "p5-75",
+   "iou": 0.807,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 205,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row11[0].Cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Column 2. Non-capital losses. Row 11.",
+   "page": 5,
+   "box": [
+    379.2,
+    2316.6,
+    845.8,
+    2358.3
+   ],
+   "match": "matched",
+   "record": "p5-76",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 206,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row11[0].Cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Column 3. Farm losses. Row 11.",
+   "page": 5,
+   "box": [
+    854.2,
+    2316.6,
+    1383.3,
+    2358.3
+   ],
+   "match": "matched",
+   "record": "p5-77",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 207,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row11[0].Cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Column 4. Restricted farm losses. Row 11.",
+   "page": 5,
+   "box": [
+    1391.7,
+    2316.6,
+    1920.8,
+    2358.3
+   ],
+   "match": "matched",
+   "record": "p5-78",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 208,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row12[0].Cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Column 1. Year of origin. 4 digits. Row 12.",
+   "page": 5,
+   "box": [
+    116.7,
+    2366.6,
+    370.8,
+    2408.3
+   ],
+   "match": "matched",
+   "record": "p5-80",
+   "iou": 0.807,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 209,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row12[0].Cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Column 2. Non-capital losses. Row 12.",
+   "page": 5,
+   "box": [
+    379.2,
+    2366.6,
+    845.8,
+    2408.3
+   ],
+   "match": "matched",
+   "record": "p5-81",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 210,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row12[0].Cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Column 3. Farm losses. Row 12.",
+   "page": 5,
+   "box": [
+    854.2,
+    2366.6,
+    1383.3,
+    2408.3
+   ],
+   "match": "matched",
+   "record": "p5-82",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 211,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row12[0].Cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Column 4. Restricted farm losses. Row 12.",
+   "page": 5,
+   "box": [
+    1391.7,
+    2366.6,
+    1920.8,
+    2408.3
+   ],
+   "match": "matched",
+   "record": "p5-83",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 212,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row13[0].Cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Column 1. Year of origin. 4 digits. Row 13.",
+   "page": 5,
+   "box": [
+    116.7,
+    2416.6,
+    370.8,
+    2458.3
+   ],
+   "match": "matched",
+   "record": "p5-85",
+   "iou": 0.807,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 213,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row13[0].Cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Column 2. Non-capital losses. Row 13",
+   "page": 5,
+   "box": [
+    379.2,
+    2416.6,
+    845.8,
+    2458.3
+   ],
+   "match": "matched",
+   "record": "p5-86",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 214,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row13[0].Cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Column 3. Farm losses. Row 13.",
+   "page": 5,
+   "box": [
+    854.2,
+    2416.6,
+    1383.3,
+    2458.3
+   ],
+   "match": "matched",
+   "record": "p5-87",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 215,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row13[0].Cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Column 4. Restricted farm losses. Row 13.",
+   "page": 5,
+   "box": [
+    1391.7,
+    2416.6,
+    1920.8,
+    2458.3
+   ],
+   "match": "matched",
+   "record": "p5-88",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 216,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row14[0].Cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Column 1. Year of origin. 4 digits. Row 14.",
+   "page": 5,
+   "box": [
+    116.7,
+    2466.6,
+    370.8,
+    2508.3
+   ],
+   "match": "matched",
+   "record": "p5-90",
+   "iou": 0.807,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 217,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row14[0].Cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Column 2. Non-capital losses. Row 14.",
+   "page": 5,
+   "box": [
+    379.2,
+    2466.6,
+    845.8,
+    2508.3
+   ],
+   "match": "matched",
+   "record": "p5-91",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 218,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row14[0].Cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Column 3. Farm losses. Row 14.",
+   "page": 5,
+   "box": [
+    854.2,
+    2466.6,
+    1383.3,
+    2508.3
+   ],
+   "match": "matched",
+   "record": "p5-92",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 219,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row14[0].Cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Column 4. Restricted farm losses. Row 14.",
+   "page": 5,
+   "box": [
+    1391.7,
+    2466.6,
+    1920.8,
+    2508.3
+   ],
+   "match": "matched",
+   "record": "p5-93",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 220,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row15[0].Cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Column 1. Year of origin. 4 digits. Row 15.",
+   "page": 5,
+   "box": [
+    116.7,
+    2516.6,
+    370.8,
+    2558.3
+   ],
+   "match": "matched",
+   "record": "p5-95",
+   "iou": 0.807,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 221,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row15[0].Cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Column 2. Non-capital losses. Row 15.",
+   "page": 5,
+   "box": [
+    379.2,
+    2516.6,
+    845.8,
+    2558.3
+   ],
+   "match": "matched",
+   "record": "p5-96",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 222,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row15[0].Cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Column 3. Farm losses. Row 15.",
+   "page": 5,
+   "box": [
+    854.2,
+    2516.6,
+    1383.3,
+    2558.3
+   ],
+   "match": "matched",
+   "record": "p5-97",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 223,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row15[0].Cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Column 4. Restricted farm losses. Row 15.",
+   "page": 5,
+   "box": [
+    1391.7,
+    2516.6,
+    1920.8,
+    2558.3
+   ],
+   "match": "matched",
+   "record": "p5-98",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 224,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row16[0].Cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Column 1. Year of origin. 4 digits. Row 16.",
+   "page": 5,
+   "box": [
+    116.7,
+    2566.6,
+    370.8,
+    2608.3
+   ],
+   "match": "matched",
+   "record": "p5-100",
+   "iou": 0.807,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 225,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row16[0].Cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Column 2. Non-capital losses. Row 16.",
+   "page": 5,
+   "box": [
+    379.2,
+    2566.6,
+    845.8,
+    2608.3
+   ],
+   "match": "matched",
+   "record": "p5-101",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 226,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row16[0].Cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Column 3. Farm losses. Row 16.",
+   "page": 5,
+   "box": [
+    854.2,
+    2566.6,
+    1383.3,
+    2608.3
+   ],
+   "match": "matched",
+   "record": "p5-102",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 227,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row16[0].Cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Column 4. Restricted farm losses. Row 16.",
+   "page": 5,
+   "box": [
+    1391.7,
+    2566.6,
+    1920.8,
+    2608.3
+   ],
+   "match": "matched",
+   "record": "p5-103",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 228,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row17[0].Cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Column 1. Year of origin. 4 digits. Row 17.",
+   "page": 5,
+   "box": [
+    116.7,
+    2616.6,
+    370.8,
+    2658.3
+   ],
+   "match": "matched",
+   "record": "p5-105",
+   "iou": 0.807,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 229,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row17[0].Cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Column 2. Non-capital losses. Row 17.",
+   "page": 5,
+   "box": [
+    379.2,
+    2616.6,
+    845.8,
+    2658.3
+   ],
+   "match": "matched",
+   "record": "p5-106",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 230,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row17[0].Cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Column 3. Farm losses. Row 17.",
+   "page": 5,
+   "box": [
+    854.2,
+    2616.6,
+    1383.3,
+    2658.3
+   ],
+   "match": "matched",
+   "record": "p5-107",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 231,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row17[0].Cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Column 4. Restricted farm losses. Row 17.",
+   "page": 5,
+   "box": [
+    1391.7,
+    2616.6,
+    1920.8,
+    2658.3
+   ],
+   "match": "matched",
+   "record": "p5-108",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 232,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row18[0].Cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Column 1. Year of origin. 4 digits. Row 18.",
+   "page": 5,
+   "box": [
+    116.7,
+    2666.6,
+    370.8,
+    2708.3
+   ],
+   "match": "matched",
+   "record": "p5-110",
+   "iou": 0.807,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 233,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row18[0].Cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Column 2. Non-capital losses. Row 18.",
+   "page": 5,
+   "box": [
+    379.2,
+    2666.6,
+    845.8,
+    2708.3
+   ],
+   "match": "matched",
+   "record": "p5-111",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 234,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row18[0].Cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Column 3. Farm losses. Row 18.",
+   "page": 5,
+   "box": [
+    854.2,
+    2666.6,
+    1383.3,
+    2708.3
+   ],
+   "match": "matched",
+   "record": "p5-112",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 235,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row18[0].Cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Column 4. Restricted farm losses. Row 18.",
+   "page": 5,
+   "box": [
+    1391.7,
+    2666.6,
+    1920.8,
+    2708.3
+   ],
+   "match": "matched",
+   "record": "p5-113",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 236,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row19[0].Cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Column 1. Year of origin. 4 digits. Row 19.",
+   "page": 5,
+   "box": [
+    116.7,
+    2716.6,
+    370.8,
+    2758.2
+   ],
+   "match": "matched",
+   "record": "p5-115",
+   "iou": 0.807,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 237,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row19[0].Cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Column 2. Non-capital losses. Row 19.",
+   "page": 5,
+   "box": [
+    379.2,
+    2716.6,
+    845.8,
+    2758.2
+   ],
+   "match": "matched",
+   "record": "p5-116",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 238,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row19[0].Cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Column 3. Farm losses. Row 19.",
+   "page": 5,
+   "box": [
+    854.2,
+    2716.6,
+    1383.3,
+    2758.2
+   ],
+   "match": "matched",
+   "record": "p5-117",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 239,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row19[0].Cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Column 4. Restricted farm losses. Row 19.",
+   "page": 5,
+   "box": [
+    1391.7,
+    2716.6,
+    1920.8,
+    2758.2
+   ],
+   "match": "matched",
+   "record": "p5-118",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 240,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row20[0].Cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Column 1. Year of origin. 4 digits. Row 20.",
+   "page": 5,
+   "box": [
+    116.7,
+    2766.6,
+    370.8,
+    2808.2
+   ],
+   "match": "matched",
+   "record": "p5-120",
+   "iou": 0.807,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 241,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row20[0].Cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Column 2. Non-capital losses. Row 20.",
+   "page": 5,
+   "box": [
+    379.2,
+    2766.6,
+    845.8,
+    2808.2
+   ],
+   "match": "matched",
+   "record": "p5-121",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 242,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row20[0].Cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Column 3. Farm losses. Row 20.",
+   "page": 5,
+   "box": [
+    854.2,
+    2766.6,
+    1383.3,
+    2808.2
+   ],
+   "match": "matched",
+   "record": "p5-122",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 243,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row20[0].Cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Column 4. Restricted farm losses. Row 20.",
+   "page": 5,
+   "box": [
+    1391.7,
+    2766.6,
+    1920.8,
+    2808.2
+   ],
+   "match": "matched",
+   "record": "p5-123",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 244,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row21[0].Cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Column 2. Non-capital losses. Total.",
+   "page": 5,
+   "box": [
+    379.2,
+    2816.6,
+    845.8,
+    2858.2
+   ],
+   "match": "matched",
+   "record": "p5-125",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 245,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row21[0].Cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Column 3. Farm losses. Total.",
+   "page": 5,
+   "box": [
+    854.2,
+    2816.6,
+    1383.3,
+    2858.2
+   ],
+   "match": "matched",
+   "record": "p5-126",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 246,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row21[0].Cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Column 4. Restricted farm losses. Total.",
+   "page": 5,
+   "box": [
+    1391.7,
+    2816.6,
+    1920.8,
+    2858.2
+   ],
+   "match": "matched",
+   "record": "p5-127",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 247,
+   "field_name": "form1[0].Page5[0].P6[0].Table[0].Row21[0].Cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Column 5. Listed personal property losses. Total.",
+   "page": 5,
+   "box": [
+    1929.2,
+    2816.6,
+    2433.3,
+    2858.2
+   ],
+   "match": "matched",
+   "record": "p5-128",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 248,
+   "field_name": "form1[0].#pageSet[0].Page1[5].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 6,
+   "box": [
+    2137.5,
+    12.5,
+    2475.0,
+    62.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 249,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].HeaderRow[0].Header5[0].Note15[0]",
+   "field_type": "Button",
+   "tooltip": "Note15",
+   "page": 6,
+   "box": [
+    1750.0,
+    675.0,
+    1900.0,
+    725.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 250,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row1[0].cell1[0].RZ1[0]",
+   "field_type": "Text",
+   "tooltip": "Line 600. Column 1. First 9 digits of the partnership account number. Row 1.",
+   "page": 6,
+   "box": [
+    91.7,
+    841.7,
+    533.3,
+    883.3
+   ],
+   "match": "matched",
+   "record": "p6-6",
+   "iou": 0.818,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 251,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row1[0].cell1[0].RZ[0]",
+   "field_type": "Text",
+   "tooltip": "RZ",
+   "page": 6,
+   "box": [
+    539.6,
+    839.6,
+    635.4,
+    883.3
+   ],
+   "match": "unmatched",
+   "nearest_record": "p6-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 252,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row1[0].cell1[0].RZ2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 600. Column 1. Last 4 digits of the partnership account number. Row 1.",
+   "page": 6,
+   "box": [
+    641.7,
+    841.7,
+    833.3,
+    883.3
+   ],
+   "match": "matched",
+   "record": "p6-7",
+   "iou": 0.799,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 253,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row1[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 602. Column 2. Tax year ending. Year 4 digits. Month 2 digits. Day 2 digits. Row 1.",
+   "page": 6,
+   "box": [
+    841.7,
+    841.7,
+    1070.8,
+    883.4
+   ],
+   "match": "matched",
+   "record": "p6-8",
+   "iou": 0.804,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 254,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row1[0].cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Line 604. Column 3. Corporation's share of limited partnership loss. Row 1.",
+   "page": 6,
+   "box": [
+    1079.2,
+    841.7,
+    1345.8,
+    883.4
+   ],
+   "match": "matched",
+   "record": "p6-9",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 255,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row1[0].cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Line 606. Column 4. Corporation's\r at-risk amount. Row 1.",
+   "page": 6,
+   "box": [
+    1354.2,
+    841.7,
+    1620.8,
+    883.4
+   ],
+   "match": "matched",
+   "record": "p6-10",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 256,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row1[0].cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Line 608. Column 5. Total of corporation's share of partnership investment tax credit, clean economy tax credit, farming losses, and resource expenses. Row 1.",
+   "page": 6,
+   "box": [
+    1629.2,
+    841.7,
+    1895.8,
+    883.4
+   ],
+   "match": "matched",
+   "record": "p6-11",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 257,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row1[0].cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Column 6. Column 4 minus column 5. If negative, enter 0. Row 1.",
+   "page": 6,
+   "box": [
+    1904.2,
+    841.7,
+    2170.8,
+    883.4
+   ],
+   "match": "matched",
+   "record": "p6-12",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 258,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row1[0].cell7[0]",
+   "field_type": "Text",
+   "tooltip": "Line 620. Column 7. Current-year limited partnership losses. Column 3 minus column 6. Row 1.",
+   "page": 6,
+   "box": [
+    2179.2,
+    841.7,
+    2458.3,
+    883.4
+   ],
+   "match": "matched",
+   "record": "p6-13",
+   "iou": 0.809,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 259,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row2[0].cell1[0].RZ1[0]",
+   "field_type": "Text",
+   "tooltip": "Line 600. Column 1. First 9 digits of the partnership account number. Row 2.",
+   "page": 6,
+   "box": [
+    91.7,
+    891.7,
+    533.3,
+    933.3
+   ],
+   "match": "matched",
+   "record": "p6-14",
+   "iou": 0.818,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 260,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row2[0].cell1[0].RZ[0]",
+   "field_type": "Text",
+   "tooltip": "RZ",
+   "page": 6,
+   "box": [
+    539.6,
+    889.6,
+    635.4,
+    933.3
+   ],
+   "match": "unmatched",
+   "nearest_record": "p6-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 261,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row2[0].cell1[0].RZ2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 600. Column 1. Last 4 digits of the partnership account number. Row 2.",
+   "page": 6,
+   "box": [
+    641.7,
+    891.7,
+    833.3,
+    933.3
+   ],
+   "match": "matched",
+   "record": "p6-15",
+   "iou": 0.799,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 262,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row2[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 602. Column 2. Tax year ending. Year 4 digits. Month 2 digits. Day 2 digits. Row 2.",
+   "page": 6,
+   "box": [
+    841.7,
+    891.7,
+    1070.8,
+    933.4
+   ],
+   "match": "matched",
+   "record": "p6-16",
+   "iou": 0.804,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 263,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row2[0].cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Line 604. Column 3. Corporation's share of limited partnership loss. Row 2.",
+   "page": 6,
+   "box": [
+    1079.2,
+    891.7,
+    1345.8,
+    933.4
+   ],
+   "match": "matched",
+   "record": "p6-17",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 264,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row2[0].cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Line 606. Column 4. Corporation's\r at-risk amount. Row 2.",
+   "page": 6,
+   "box": [
+    1354.2,
+    891.7,
+    1620.8,
+    933.4
+   ],
+   "match": "matched",
+   "record": "p6-18",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 265,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row2[0].cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Line 608. Column 5. Total of corporation's share of partnership investment tax credit, clean economy tax credit, farming losses, and resource expenses. Row 2.",
+   "page": 6,
+   "box": [
+    1629.2,
+    891.7,
+    1895.8,
+    933.4
+   ],
+   "match": "matched",
+   "record": "p6-19",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 266,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row2[0].Cell7[0]",
+   "field_type": "Text",
+   "tooltip": "Column 6. Column 4 minus column 5. If negative, enter 0. Row 2.",
+   "page": 6,
+   "box": [
+    1904.2,
+    891.7,
+    2170.8,
+    933.4
+   ],
+   "match": "matched",
+   "record": "p6-20",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 267,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row2[0].Cell8[0]",
+   "field_type": "Text",
+   "tooltip": "Line 620. Column 7. Current-year limited partnership losses. Column 3 minus column 6. Row 2.",
+   "page": 6,
+   "box": [
+    2179.2,
+    891.7,
+    2458.3,
+    933.4
+   ],
+   "match": "matched",
+   "record": "p6-21",
+   "iou": 0.809,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 268,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row3[0].cell1[0].RZ1[0]",
+   "field_type": "Text",
+   "tooltip": "Line 600. Column 1. First 9 digits of the partnership account number. Row 3.",
+   "page": 6,
+   "box": [
+    91.7,
+    941.7,
+    533.3,
+    983.4
+   ],
+   "match": "unmatched",
+   "nearest_record": "p6-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 269,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row3[0].cell1[0].RZ[0]",
+   "field_type": "Text",
+   "tooltip": "RZ",
+   "page": 6,
+   "box": [
+    539.6,
+    939.6,
+    635.4,
+    983.4
+   ],
+   "match": "unmatched",
+   "nearest_record": "p6-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 270,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row3[0].cell1[0].RZ2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 600. Column 1. Last 4 digits of the partnership account number. Row 3.",
+   "page": 6,
+   "box": [
+    641.7,
+    941.7,
+    833.3,
+    983.4
+   ],
+   "match": "matched",
+   "record": "p6-22",
+   "iou": 0.799,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 271,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row3[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 602. Column 2. Tax year ending. Year 4 digits. Month 2 digits. Day 2 digits. Row 3.",
+   "page": 6,
+   "box": [
+    841.7,
+    941.7,
+    1070.8,
+    983.4
+   ],
+   "match": "matched",
+   "record": "p6-23",
+   "iou": 0.804,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 272,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row3[0].cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Line 604. Column 3. Corporation's share of limited partnership loss. Row 3.",
+   "page": 6,
+   "box": [
+    1079.2,
+    941.7,
+    1345.8,
+    983.4
+   ],
+   "match": "matched",
+   "record": "p6-24",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 273,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row3[0].cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Line 606. Column 4. Corporation's\r at-risk amount. Row 3.",
+   "page": 6,
+   "box": [
+    1354.2,
+    941.7,
+    1620.8,
+    983.4
+   ],
+   "match": "matched",
+   "record": "p6-25",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 274,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row3[0].cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Line 608. Column 5. Total of corporation's share of partnership investment tax credit, clean economy tax credit, farming losses, and resource expenses. Row 3.",
+   "page": 6,
+   "box": [
+    1629.2,
+    941.7,
+    1895.8,
+    983.4
+   ],
+   "match": "matched",
+   "record": "p6-26",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 275,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row3[0].cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Column 6. Column 4 minus column 5. If negative, enter 0. Row 3.",
+   "page": 6,
+   "box": [
+    1904.2,
+    941.7,
+    2170.8,
+    983.4
+   ],
+   "match": "matched",
+   "record": "p6-27",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 276,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row3[0].cell7[0]",
+   "field_type": "Text",
+   "tooltip": "Line 620. Column 7. Current-year limited partnership losses. Column 3 minus column 6. Row 3.",
+   "page": 6,
+   "box": [
+    2179.2,
+    941.7,
+    2458.3,
+    983.4
+   ],
+   "match": "matched",
+   "record": "p6-28",
+   "iou": 0.809,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 277,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row4[0].cell1[0].RZ1[0]",
+   "field_type": "Text",
+   "tooltip": "Line 600. Column 1. First 9 digits of the partnership account number. Row 4.",
+   "page": 6,
+   "box": [
+    91.7,
+    991.7,
+    533.3,
+    1033.4
+   ],
+   "match": "unmatched",
+   "nearest_record": "p6-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 278,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row4[0].cell1[0].RZ[0]",
+   "field_type": "Text",
+   "tooltip": "RZ",
+   "page": 6,
+   "box": [
+    539.6,
+    989.6,
+    635.4,
+    1033.4
+   ],
+   "match": "unmatched",
+   "nearest_record": "p6-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 279,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row4[0].cell1[0].RZ2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 600. Column 1. Last 4 digits of the partnership account number. Row 4.",
+   "page": 6,
+   "box": [
+    641.7,
+    991.7,
+    833.3,
+    1033.4
+   ],
+   "match": "unmatched",
+   "nearest_record": "p6-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 280,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row4[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 602. Column 2. Tax year ending. Year 4 digits. Month 2 digits. Day 2 digits. Row 4.",
+   "page": 6,
+   "box": [
+    841.7,
+    991.7,
+    1070.8,
+    1033.4
+   ],
+   "match": "matched",
+   "record": "p6-29",
+   "iou": 0.804,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 281,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row4[0].cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Line 604. Column 3. Corporation's share of limited partnership loss. Row 4.",
+   "page": 6,
+   "box": [
+    1079.2,
+    991.7,
+    1345.8,
+    1033.4
+   ],
+   "match": "matched",
+   "record": "p6-30",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 282,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row4[0].cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Line 606. Column 4. Corporation's\r at-risk amount. Row 4.",
+   "page": 6,
+   "box": [
+    1354.2,
+    991.7,
+    1620.8,
+    1033.4
+   ],
+   "match": "matched",
+   "record": "p6-31",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 283,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row4[0].cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Line 608. Column 5. Total of corporation's share of partnership investment tax credit, clean economy tax credit, farming losses, and resource expenses. Row 4.",
+   "page": 6,
+   "box": [
+    1629.2,
+    991.7,
+    1895.8,
+    1033.4
+   ],
+   "match": "matched",
+   "record": "p6-32",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 284,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row4[0].cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Column 6. Column 4 minus column 5. If negative, enter 0. Row 4.",
+   "page": 6,
+   "box": [
+    1904.2,
+    991.7,
+    2170.8,
+    1033.4
+   ],
+   "match": "matched",
+   "record": "p6-33",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 285,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row4[0].cell7[0]",
+   "field_type": "Text",
+   "tooltip": "Line 620. Column 7. Current-year limited partnership losses. Column 3 minus column 6. Row 4.",
+   "page": 6,
+   "box": [
+    2179.2,
+    991.7,
+    2458.3,
+    1033.4
+   ],
+   "match": "matched",
+   "record": "p6-34",
+   "iou": 0.809,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 286,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row5[0].cell1[0].RZ1[0]",
+   "field_type": "Text",
+   "tooltip": "Line 600. Column 1. First 9 digits of the partnership account number. Row 5.",
+   "page": 6,
+   "box": [
+    91.7,
+    1041.7,
+    533.3,
+    1083.4
+   ],
+   "match": "unmatched",
+   "nearest_record": "p6-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 287,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row5[0].cell1[0].RZ[0]",
+   "field_type": "Text",
+   "tooltip": "RZ",
+   "page": 6,
+   "box": [
+    539.6,
+    1039.6,
+    635.4,
+    1083.4
+   ],
+   "match": "unmatched",
+   "nearest_record": "p6-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 288,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row5[0].cell1[0].RZ2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 600. Column 1. Last 4 digits of the partnership account number. Row 5.",
+   "page": 6,
+   "box": [
+    641.7,
+    1041.7,
+    833.3,
+    1083.4
+   ],
+   "match": "matched",
+   "record": "p6-35",
+   "iou": 0.799,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 289,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row5[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 602. Column 2. Tax year ending. Year 4 digits. Month 2 digits. Day 2 digits. Row 5.",
+   "page": 6,
+   "box": [
+    841.7,
+    1041.7,
+    1070.8,
+    1083.4
+   ],
+   "match": "matched",
+   "record": "p6-36",
+   "iou": 0.804,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 290,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row5[0].cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Line 604. Column 3. Corporation's share of limited partnership loss. Row 5.",
+   "page": 6,
+   "box": [
+    1079.2,
+    1041.7,
+    1345.8,
+    1083.4
+   ],
+   "match": "matched",
+   "record": "p6-37",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 291,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row5[0].cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Line 606. Column 4. Corporation's\r at-risk amount. Row 5.",
+   "page": 6,
+   "box": [
+    1354.2,
+    1041.7,
+    1620.8,
+    1083.4
+   ],
+   "match": "matched",
+   "record": "p6-38",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 292,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row5[0].cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Line 608. Column 5. Total of corporation's share of partnership investment tax credit, clean economy tax credit, farming losses, and resource expenses. Row 5.",
+   "page": 6,
+   "box": [
+    1629.2,
+    1041.7,
+    1895.8,
+    1083.4
+   ],
+   "match": "matched",
+   "record": "p6-39",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 293,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row5[0].cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Column 6. Column 4 minus column 5. If negative, enter 0. Row 5.",
+   "page": 6,
+   "box": [
+    1904.2,
+    1041.7,
+    2170.8,
+    1083.4
+   ],
+   "match": "matched",
+   "record": "p6-40",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 294,
+   "field_name": "form1[0].Page6[0].P7[0].Table[0].Row5[0].cell7[0]",
+   "field_type": "Text",
+   "tooltip": "Line 620. Column 7. Current-year limited partnership losses. Column 3 minus column 6. Row 5.",
+   "page": 6,
+   "box": [
+    2179.2,
+    1041.7,
+    2458.3,
+    1083.4
+   ],
+   "match": "matched",
+   "record": "p6-41",
+   "iou": 0.809,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 295,
+   "field_name": "form1[0].Page6[0].P7[0].inptTbl1[0]",
+   "field_type": "Text",
+   "tooltip": "Column 7. Current-year limited partnership losses, column 3 minus column 6. Total. Enter this amount on line 222 of Schedule 1.",
+   "page": 6,
+   "box": [
+    2179.2,
+    1091.7,
+    2458.3,
+    1133.3
+   ],
+   "match": "matched",
+   "record": "p6-49",
+   "iou": 0.809,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 296,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].header[0].header5[0].Note15[0]",
+   "field_type": "Button",
+   "tooltip": "Note15",
+   "page": 6,
+   "box": [
+    1750.0,
+    1700.0,
+    1900.0,
+    1750.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 297,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row1[0].cell1[0].Account_Number_Comb_EN[0].RZ1[0]",
+   "field_type": "Text",
+   "tooltip": "Line 630. Column 1. First 9 digits of the partnership account number. Row 1.",
+   "page": 6,
+   "box": [
+    91.7,
+    1841.7,
+    533.3,
+    1883.3
+   ],
+   "match": "unmatched",
+   "nearest_record": "p6-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 298,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row1[0].cell1[0].Account_Number_Comb_EN[0].RZ[0]",
+   "field_type": "Text",
+   "tooltip": "RZ",
+   "page": 6,
+   "box": [
+    539.6,
+    1839.6,
+    635.4,
+    1883.3
+   ],
+   "match": "unmatched",
+   "nearest_record": "p6-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 299,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row1[0].cell1[0].Account_Number_Comb_EN[0].RZ2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 630. Column 1. Last 4 digits of the partnership account number. Row 1.",
+   "page": 6,
+   "box": [
+    641.7,
+    1841.7,
+    833.3,
+    1883.3
+   ],
+   "match": "unmatched",
+   "nearest_record": "p6-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 300,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row1[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 632. Column 2. Tax year ending. Year 4 digits. Month 2 digits. Day 2 digits. Row 1.",
+   "page": 6,
+   "box": [
+    841.7,
+    1837.5,
+    1070.8,
+    1883.3
+   ],
+   "match": "matched",
+   "record": "p6-54",
+   "iou": 0.885,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 301,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row1[0].cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Line 634. Column 3. Limited partnership losses at the end of the previous tax year and amounts transferred on an amalgamation or on the wind-up of a subsidiary. Row 1.",
+   "page": 6,
+   "box": [
+    1079.2,
+    1841.7,
+    1345.8,
+    1883.3
+   ],
+   "match": "matched",
+   "record": "p6-55",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 302,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row1[0].cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Line 636. Column 4. Corporation's\r at-risk amount. Row 1.",
+   "page": 6,
+   "box": [
+    1354.2,
+    1841.7,
+    1620.8,
+    1883.3
+   ],
+   "match": "matched",
+   "record": "p6-56",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 303,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row1[0].cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Line 638. Column 5. Total of corporation's share of partnership investment tax credit, clean economy tax credit, business or property losses, and resource expenses. Row 1.",
+   "page": 6,
+   "box": [
+    1629.2,
+    1841.7,
+    1895.8,
+    1883.3
+   ],
+   "match": "matched",
+   "record": "p6-57",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 304,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row1[0].cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Column 6. Column 4 minus column 5. If negative, enter 0. Row 1.",
+   "page": 6,
+   "box": [
+    1904.2,
+    1841.7,
+    2170.8,
+    1883.3
+   ],
+   "match": "matched",
+   "record": "p6-58",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 305,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row1[0].cell7[0]",
+   "field_type": "Text",
+   "tooltip": "Line 650. Column 7. Limited partnership losses that may be applied in the year. The lesser of column 3 and 6. Row 1.",
+   "page": 6,
+   "box": [
+    2179.2,
+    1841.7,
+    2458.3,
+    1883.3
+   ],
+   "match": "matched",
+   "record": "p6-59",
+   "iou": 0.809,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 306,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row2[0].cell1[0].Account_Number_Comb_EN[0].RZ1[0]",
+   "field_type": "Text",
+   "tooltip": "Line 630. Column 1. First 9 digits of the partnership account number. Row 2.",
+   "page": 6,
+   "box": [
+    91.7,
+    1891.7,
+    533.3,
+    1933.3
+   ],
+   "match": "unmatched",
+   "nearest_record": "p6-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 307,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row2[0].cell1[0].Account_Number_Comb_EN[0].RZ[0]",
+   "field_type": "Text",
+   "tooltip": "RZ",
+   "page": 6,
+   "box": [
+    539.6,
+    1889.6,
+    635.4,
+    1933.3
+   ],
+   "match": "unmatched",
+   "nearest_record": "p6-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 308,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row2[0].cell1[0].Account_Number_Comb_EN[0].RZ2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 630. Column 1. Last 4 digits of the partnership account number. Row 2.",
+   "page": 6,
+   "box": [
+    641.7,
+    1891.7,
+    833.3,
+    1933.3
+   ],
+   "match": "unmatched",
+   "nearest_record": "p6-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 309,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row2[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 632. Column 2. Tax year ending. Year 4 digits. Month 2 digits. Day 2 digits. Row 2.",
+   "page": 6,
+   "box": [
+    841.7,
+    1887.5,
+    1070.8,
+    1933.3
+   ],
+   "match": "matched",
+   "record": "p6-60",
+   "iou": 0.885,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 310,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row2[0].cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Line 634. Column 3. Limited partnership losses at the end of the previous tax year and amounts transferred on an amalgamation or on the wind-up of a subsidiary. Row 2.",
+   "page": 6,
+   "box": [
+    1079.2,
+    1891.7,
+    1345.8,
+    1933.3
+   ],
+   "match": "matched",
+   "record": "p6-61",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 311,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row2[0].cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Line 636. Column 4. Corporation's\r at-risk amount. Row 2.",
+   "page": 6,
+   "box": [
+    1354.2,
+    1891.7,
+    1620.8,
+    1933.3
+   ],
+   "match": "matched",
+   "record": "p6-62",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 312,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row2[0].cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Line 638. Column 5. Total of corporation's share of partnership investment tax credit, clean economy tax credit, business or property losses, and resource expenses. Row 2.",
+   "page": 6,
+   "box": [
+    1629.2,
+    1891.7,
+    1895.8,
+    1933.3
+   ],
+   "match": "matched",
+   "record": "p6-63",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 313,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row2[0].cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Column 6. Column 4 minus column 5. If negative, enter 0. Row 2.",
+   "page": 6,
+   "box": [
+    1904.2,
+    1891.7,
+    2170.8,
+    1933.3
+   ],
+   "match": "matched",
+   "record": "p6-64",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 314,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row2[0].cell7[0]",
+   "field_type": "Text",
+   "tooltip": "Line 650. Column 7. Limited partnership losses that may be applied in the year. The lesser of column 3 and 6. Row 2.",
+   "page": 6,
+   "box": [
+    2179.2,
+    1891.7,
+    2458.3,
+    1933.3
+   ],
+   "match": "matched",
+   "record": "p6-65",
+   "iou": 0.809,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 315,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row3[0].cell1[0].Account_Number_Comb_EN[0].RZ1[0]",
+   "field_type": "Text",
+   "tooltip": "Line 630. Column 1. First 9 digits of the partnership account number. Row 3.",
+   "page": 6,
+   "box": [
+    91.7,
+    1941.7,
+    533.3,
+    1983.3
+   ],
+   "match": "unmatched",
+   "nearest_record": "p6-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 316,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row3[0].cell1[0].Account_Number_Comb_EN[0].RZ[0]",
+   "field_type": "Text",
+   "tooltip": "RZ",
+   "page": 6,
+   "box": [
+    539.6,
+    1939.6,
+    635.4,
+    1983.3
+   ],
+   "match": "unmatched",
+   "nearest_record": "p6-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 317,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row3[0].cell1[0].Account_Number_Comb_EN[0].RZ2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 630. Column 1. Last 4 digits of the partnership account number. Row 3.",
+   "page": 6,
+   "box": [
+    641.7,
+    1941.7,
+    833.3,
+    1983.3
+   ],
+   "match": "matched",
+   "record": "p6-66",
+   "iou": 0.799,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 318,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row3[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 632. Column 2. Tax year ending. Year 4 digits. Month 2 digits. Day 2 digits. Row 3.",
+   "page": 6,
+   "box": [
+    841.7,
+    1937.5,
+    1070.8,
+    1983.4
+   ],
+   "match": "matched",
+   "record": "p6-67",
+   "iou": 0.885,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 319,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row3[0].cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Line 634. Column 3. Limited partnership losses at the end of the previous tax year and amounts transferred on an amalgamation or on the wind-up of a subsidiary. Row 3.",
+   "page": 6,
+   "box": [
+    1079.2,
+    1941.7,
+    1345.8,
+    1983.4
+   ],
+   "match": "matched",
+   "record": "p6-68",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 320,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row3[0].cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Line 636. Column 4. Corporation's\r at-risk amount. Row 3.",
+   "page": 6,
+   "box": [
+    1354.2,
+    1941.7,
+    1620.8,
+    1983.4
+   ],
+   "match": "matched",
+   "record": "p6-69",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 321,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row3[0].cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Line 638. Column 5. Total of corporation's share of partnership investment tax credit, clean economy tax credit, business or property losses, and resource expenses. Row 3.",
+   "page": 6,
+   "box": [
+    1629.2,
+    1941.7,
+    1895.8,
+    1983.4
+   ],
+   "match": "matched",
+   "record": "p6-70",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 322,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row3[0].cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Column 6. Column 4 minus column 5. If negative, enter 0. Row 3.",
+   "page": 6,
+   "box": [
+    1904.2,
+    1941.7,
+    2170.8,
+    1983.4
+   ],
+   "match": "matched",
+   "record": "p6-71",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 323,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row3[0].cell7[0]",
+   "field_type": "Text",
+   "tooltip": "Line 650. Column 7. Limited partnership losses that may be applied in the year. The lesser of column 3 and 6. Row 3.",
+   "page": 6,
+   "box": [
+    2179.2,
+    1941.7,
+    2458.3,
+    1983.4
+   ],
+   "match": "matched",
+   "record": "p6-72",
+   "iou": 0.809,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 324,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row4[0].cell1[0].Account_Number_Comb_EN[0].RZ1[0]",
+   "field_type": "Text",
+   "tooltip": "Line 630. Column 1. First 9 digits of the partnership account number. Row 4.",
+   "page": 6,
+   "box": [
+    91.7,
+    1991.7,
+    533.3,
+    2033.4
+   ],
+   "match": "unmatched",
+   "nearest_record": "p6-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 325,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row4[0].cell1[0].Account_Number_Comb_EN[0].RZ[0]",
+   "field_type": "Text",
+   "tooltip": "RZ",
+   "page": 6,
+   "box": [
+    539.6,
+    1989.6,
+    635.4,
+    2033.4
+   ],
+   "match": "unmatched",
+   "nearest_record": "p6-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 326,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row4[0].cell1[0].Account_Number_Comb_EN[0].RZ2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 630. Column 1. Last 4 digits of the partnership account number. Row 4.",
+   "page": 6,
+   "box": [
+    641.7,
+    1991.7,
+    833.3,
+    2033.4
+   ],
+   "match": "matched",
+   "record": "p6-73",
+   "iou": 0.799,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 327,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row4[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 632. Column 2. Tax year ending. Year 4 digits. Month 2 digits. Day 2 digits. Row 4.",
+   "page": 6,
+   "box": [
+    841.7,
+    1987.5,
+    1070.8,
+    2033.4
+   ],
+   "match": "matched",
+   "record": "p6-74",
+   "iou": 0.885,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 328,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row4[0].cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Line 634. Column 3. Limited partnership losses at the end of the previous tax year and amounts transferred on an amalgamation or on the wind-up of a subsidiary. Row 4.",
+   "page": 6,
+   "box": [
+    1079.2,
+    1991.7,
+    1345.8,
+    2033.4
+   ],
+   "match": "matched",
+   "record": "p6-75",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 329,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row4[0].cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Line 636. Column 4. Corporation's\r at-risk amount. Row 4.",
+   "page": 6,
+   "box": [
+    1354.2,
+    1991.7,
+    1620.8,
+    2033.4
+   ],
+   "match": "matched",
+   "record": "p6-76",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 330,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row4[0].cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Line 638. Column 5. Total of corporation's share of partnership investment tax credit, clean economy tax credit, business or property losses, and resource expenses. Row 4.",
+   "page": 6,
+   "box": [
+    1629.2,
+    1991.7,
+    1895.8,
+    2033.4
+   ],
+   "match": "matched",
+   "record": "p6-77",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 331,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row4[0].cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Column 6. Column 4 minus column 5. If negative, enter 0. Row 4.",
+   "page": 6,
+   "box": [
+    1904.2,
+    1991.7,
+    2170.8,
+    2033.4
+   ],
+   "match": "matched",
+   "record": "p6-78",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 332,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row4[0].cell7[0]",
+   "field_type": "Text",
+   "tooltip": "Line 650. Column 7. Limited partnership losses that may be applied in the year. The lesser of column 3 and 6. Row 4.",
+   "page": 6,
+   "box": [
+    2179.2,
+    1991.7,
+    2458.3,
+    2033.4
+   ],
+   "match": "matched",
+   "record": "p6-79",
+   "iou": 0.809,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 333,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row5[0].cell1[0].Account_Number_Comb_EN[0].RZ1[0]",
+   "field_type": "Text",
+   "tooltip": "Line 630. Column 1. First 9 digits of the partnership account number. Row 5.",
+   "page": 6,
+   "box": [
+    91.7,
+    2041.7,
+    533.3,
+    2083.4
+   ],
+   "match": "matched",
+   "record": "p6-80",
+   "iou": 0.818,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 334,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row5[0].cell1[0].Account_Number_Comb_EN[0].RZ[0]",
+   "field_type": "Text",
+   "tooltip": "RZ",
+   "page": 6,
+   "box": [
+    539.6,
+    2039.6,
+    635.4,
+    2083.4
+   ],
+   "match": "unmatched",
+   "nearest_record": "p6-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 335,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row5[0].cell1[0].Account_Number_Comb_EN[0].RZ2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 630. Column 1. Last 4 digits of the partnership account number. Row 5.",
+   "page": 6,
+   "box": [
+    641.7,
+    2041.7,
+    833.3,
+    2083.4
+   ],
+   "match": "matched",
+   "record": "p6-81",
+   "iou": 0.799,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 336,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row5[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 632. Column 2. Tax year ending. Year 4 digits. Month 2 digits. Day 2 digits. Row 5.",
+   "page": 6,
+   "box": [
+    841.7,
+    2037.5,
+    1070.8,
+    2083.4
+   ],
+   "match": "matched",
+   "record": "p6-82",
+   "iou": 0.885,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 337,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row5[0].cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Line 634. Column 3. Limited partnership losses at the end of the previous tax year and amounts transferred on an amalgamation or on the wind-up of a subsidiary. Row 5.",
+   "page": 6,
+   "box": [
+    1079.2,
+    2041.7,
+    1345.8,
+    2083.4
+   ],
+   "match": "matched",
+   "record": "p6-83",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 338,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row5[0].cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Line 636. Column 4. Corporation's\r at-risk amount. Row 5.",
+   "page": 6,
+   "box": [
+    1354.2,
+    2041.7,
+    1620.8,
+    2083.4
+   ],
+   "match": "matched",
+   "record": "p6-84",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 339,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row5[0].cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Line 638. Column 5. Total of corporation's share of partnership investment tax credit, clean economy tax credit, business or property losses, and resource expenses. Row 5.",
+   "page": 6,
+   "box": [
+    1629.2,
+    2041.7,
+    1895.8,
+    2083.4
+   ],
+   "match": "matched",
+   "record": "p6-85",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 340,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row5[0].cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Column 6. Column 4 minus column 5. If negative, enter 0. Row 5.",
+   "page": 6,
+   "box": [
+    1904.2,
+    2041.7,
+    2170.8,
+    2083.4
+   ],
+   "match": "matched",
+   "record": "p6-86",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 341,
+   "field_name": "form1[0].Page6[0].P7[0].Table2[0].Row5[0].cell7[0]",
+   "field_type": "Text",
+   "tooltip": "Line 650. Column 7. Limited partnership losses that may be applied in the year. The lesser of column 3 and 6. Row 5.",
+   "page": 6,
+   "box": [
+    2179.2,
+    2041.7,
+    2458.3,
+    2083.4
+   ],
+   "match": "matched",
+   "record": "p6-87",
+   "iou": 0.809,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 342,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row1[0].cell1[0].Account_Number_Comb_EN[0].RZ1[0]",
+   "field_type": "Text",
+   "tooltip": "Line 660. Column 1. First 9 digits of the partnership account number. Row 1.",
+   "page": 6,
+   "box": [
+    91.7,
+    2679.2,
+    533.3,
+    2720.8
+   ],
+   "match": "unmatched",
+   "nearest_record": "p6-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 343,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row1[0].cell1[0].Account_Number_Comb_EN[0].RZ[0]",
+   "field_type": "Text",
+   "tooltip": "RZ",
+   "page": 6,
+   "box": [
+    539.6,
+    2677.1,
+    635.4,
+    2720.8
+   ],
+   "match": "unmatched",
+   "nearest_record": "p6-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 344,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row1[0].cell1[0].Account_Number_Comb_EN[0].RZ2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 660. Column 1. Last 4 digits of the partnership account number. Row 1.",
+   "page": 6,
+   "box": [
+    641.7,
+    2679.2,
+    833.3,
+    2720.8
+   ],
+   "match": "matched",
+   "record": "p6-96",
+   "iou": 0.799,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 345,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row1[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 662. Column 2. Limited partnership losses at the end of the previous tax year. Row 1.",
+   "page": 6,
+   "box": [
+    841.7,
+    2679.2,
+    1158.3,
+    2720.8
+   ],
+   "match": "matched",
+   "record": "p6-97",
+   "iou": 0.812,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 346,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row1[0].cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Line 664. Column 3. Limited partnership losses transferred in the year on an amalgamation or on the wind-up of a \rsubsidiary. Row 1.",
+   "page": 6,
+   "box": [
+    1166.7,
+    2679.2,
+    1483.3,
+    2720.8
+   ],
+   "match": "matched",
+   "record": "p6-98",
+   "iou": 0.812,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 347,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row1[0].cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Line 670. Column 4. Current-year limited partnership losses. From line 620. Row 1.",
+   "page": 6,
+   "box": [
+    1491.7,
+    2679.2,
+    1808.3,
+    2720.8
+   ],
+   "match": "matched",
+   "record": "p6-99",
+   "iou": 0.812,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 348,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row1[0].cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Line 675. Column 5. Limited partnership losses applied in the current year. Must be equal to or less than line 650. Row 1.",
+   "page": 6,
+   "box": [
+    1816.7,
+    2679.2,
+    2108.3,
+    2720.8
+   ],
+   "match": "matched",
+   "record": "p6-100",
+   "iou": 0.81,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 349,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row1[0].cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Line 680. Column 6. Current year limited partnership losses closing balance to be carried forward to future years. Column 2 plus column 3 plus column 4 minus column 5. Row 1.",
+   "page": 6,
+   "box": [
+    2116.7,
+    2679.2,
+    2458.3,
+    2720.8
+   ],
+   "match": "matched",
+   "record": "p6-101",
+   "iou": 0.814,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 350,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row2[0].cell1[0].Account_Number_Comb_EN[0].RZ1[0]",
+   "field_type": "Text",
+   "tooltip": "Line 660. Column 1. First 9 digits of the partnership account number. Row 2.",
+   "page": 6,
+   "box": [
+    91.7,
+    2729.2,
+    533.3,
+    2770.8
+   ],
+   "match": "unmatched",
+   "nearest_record": "p6-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 351,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row2[0].cell1[0].Account_Number_Comb_EN[0].RZ[0]",
+   "field_type": "Text",
+   "tooltip": "RZ",
+   "page": 6,
+   "box": [
+    539.6,
+    2727.1,
+    635.4,
+    2770.8
+   ],
+   "match": "unmatched",
+   "nearest_record": "p6-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 352,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row2[0].cell1[0].Account_Number_Comb_EN[0].RZ2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 660. Column 1. Last 4 digits of the partnership account number. Row 2.",
+   "page": 6,
+   "box": [
+    641.7,
+    2729.2,
+    833.3,
+    2770.8
+   ],
+   "match": "matched",
+   "record": "p6-103",
+   "iou": 0.799,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 353,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row2[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 662. Column 2. Limited partnership losses at the end of the previous tax year. Row 2.",
+   "page": 6,
+   "box": [
+    841.7,
+    2729.2,
+    1158.3,
+    2770.8
+   ],
+   "match": "matched",
+   "record": "p6-104",
+   "iou": 0.812,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 354,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row2[0].cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Line 664. Column 3. Limited partnership losses transferred in the year on an amalgamation or on the wind-up of a \rsubsidiary. Row 2.",
+   "page": 6,
+   "box": [
+    1166.7,
+    2729.2,
+    1483.3,
+    2770.8
+   ],
+   "match": "matched",
+   "record": "p6-105",
+   "iou": 0.812,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 355,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row2[0].cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Line 670. Column 4. Current-year limited partnership losses. From line 620. Row 2.",
+   "page": 6,
+   "box": [
+    1491.7,
+    2729.2,
+    1808.3,
+    2770.8
+   ],
+   "match": "matched",
+   "record": "p6-106",
+   "iou": 0.812,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 356,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row2[0].cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Line 675. Column 5. Limited partnership losses applied in the current year. Must be equal to or less than line 650. Row 2.",
+   "page": 6,
+   "box": [
+    1816.7,
+    2729.2,
+    2108.3,
+    2770.8
+   ],
+   "match": "matched",
+   "record": "p6-107",
+   "iou": 0.81,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 357,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row2[0].cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Line 680. Column 6. Current year limited partnership losses closing balance to be carried forward to future years. Column 2 plus column 3 plus column 4 minus column 5. Row 2.",
+   "page": 6,
+   "box": [
+    2116.7,
+    2729.2,
+    2458.3,
+    2770.8
+   ],
+   "match": "matched",
+   "record": "p6-108",
+   "iou": 0.814,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 358,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row3[0].cell1[0].Account_Number_Comb_EN[0].RZ1[0]",
+   "field_type": "Text",
+   "tooltip": "Line 660. Column 1. First 9 digits of the partnership account number. Row 3.",
+   "page": 6,
+   "box": [
+    91.7,
+    2779.2,
+    533.3,
+    2820.8
+   ],
+   "match": "unmatched",
+   "nearest_record": "p6-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 359,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row3[0].cell1[0].Account_Number_Comb_EN[0].RZ[0]",
+   "field_type": "Text",
+   "tooltip": "RZ",
+   "page": 6,
+   "box": [
+    539.6,
+    2777.1,
+    635.4,
+    2820.8
+   ],
+   "match": "unmatched",
+   "nearest_record": "p6-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 360,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row3[0].cell1[0].Account_Number_Comb_EN[0].RZ2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 660. Column 1. Last 4 digits of the partnership account number. Row 3.",
+   "page": 6,
+   "box": [
+    641.7,
+    2779.2,
+    833.3,
+    2820.8
+   ],
+   "match": "matched",
+   "record": "p6-110",
+   "iou": 0.799,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 361,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row3[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 662. Column 2. Limited partnership losses at the end of the previous tax year. Row 3.",
+   "page": 6,
+   "box": [
+    841.7,
+    2779.2,
+    1158.3,
+    2820.9
+   ],
+   "match": "matched",
+   "record": "p6-111",
+   "iou": 0.812,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 362,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row3[0].cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Line 664. Column 3. Limited partnership losses transferred in the year on an amalgamation or on the wind-up of a \rsubsidiary. Row 3.",
+   "page": 6,
+   "box": [
+    1166.7,
+    2779.2,
+    1483.3,
+    2820.9
+   ],
+   "match": "matched",
+   "record": "p6-112",
+   "iou": 0.812,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 363,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row3[0].cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Line 670. Column 4. Current-year limited partnership losses. From line 620. Row 3.",
+   "page": 6,
+   "box": [
+    1491.7,
+    2779.2,
+    1808.3,
+    2820.9
+   ],
+   "match": "matched",
+   "record": "p6-113",
+   "iou": 0.812,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 364,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row3[0].cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Line 675. Column 5. Limited partnership losses applied in the current year. Must be equal to or less than line 650. Row 3.",
+   "page": 6,
+   "box": [
+    1816.7,
+    2779.2,
+    2108.3,
+    2820.9
+   ],
+   "match": "matched",
+   "record": "p6-114",
+   "iou": 0.81,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 365,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row3[0].cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Line 680. Column 6. Current year limited partnership losses closing balance to be carried forward to future years. Column 2 plus column 3 plus column 4 minus column 5. Row 3.",
+   "page": 6,
+   "box": [
+    2116.7,
+    2779.2,
+    2458.3,
+    2820.9
+   ],
+   "match": "matched",
+   "record": "p6-115",
+   "iou": 0.814,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 366,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row4[0].cell1[0].Account_Number_Comb_EN[0].RZ1[0]",
+   "field_type": "Text",
+   "tooltip": "Line 660. Column 1. First 9 digits of the partnership account number. Row 4.",
+   "page": 6,
+   "box": [
+    91.7,
+    2829.2,
+    533.3,
+    2870.9
+   ],
+   "match": "unmatched",
+   "nearest_record": "p6-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 367,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row4[0].cell1[0].Account_Number_Comb_EN[0].RZ[0]",
+   "field_type": "Text",
+   "tooltip": "RZ",
+   "page": 6,
+   "box": [
+    539.6,
+    2827.1,
+    635.4,
+    2870.9
+   ],
+   "match": "unmatched",
+   "nearest_record": "p6-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 368,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row4[0].cell1[0].Account_Number_Comb_EN[0].RZ2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 660. Column 1. Last 4 digits of the partnership account number. Row 4.",
+   "page": 6,
+   "box": [
+    641.7,
+    2829.2,
+    833.3,
+    2870.9
+   ],
+   "match": "matched",
+   "record": "p6-117",
+   "iou": 0.799,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 369,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row4[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 662. Column 2. Limited partnership losses at the end of the previous tax year. Row 4.",
+   "page": 6,
+   "box": [
+    841.7,
+    2829.2,
+    1158.3,
+    2870.9
+   ],
+   "match": "matched",
+   "record": "p6-118",
+   "iou": 0.812,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 370,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row4[0].cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Line 664. Column 3. Limited partnership losses transferred in the year on an amalgamation or on the wind-up of a \rsubsidiary. Row 4.",
+   "page": 6,
+   "box": [
+    1166.7,
+    2829.2,
+    1483.3,
+    2870.9
+   ],
+   "match": "matched",
+   "record": "p6-119",
+   "iou": 0.812,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 371,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row4[0].cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Line 670. Column 4. Current-year limited partnership losses. From line 620. Row 4.",
+   "page": 6,
+   "box": [
+    1491.7,
+    2829.2,
+    1808.3,
+    2870.9
+   ],
+   "match": "matched",
+   "record": "p6-120",
+   "iou": 0.812,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 372,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row4[0].cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Line 675. Column 5. Limited partnership losses applied in the current year. Must be equal to or less than line 650. Row 4.",
+   "page": 6,
+   "box": [
+    1816.7,
+    2829.2,
+    2108.3,
+    2870.9
+   ],
+   "match": "matched",
+   "record": "p6-121",
+   "iou": 0.81,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 373,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row4[0].cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Line 680. Column 6. Current year limited partnership losses closing balance to be carried forward to future years. Column 2 plus column 3 plus column 4 minus column 5. Row 4.",
+   "page": 6,
+   "box": [
+    2116.7,
+    2829.2,
+    2458.3,
+    2870.9
+   ],
+   "match": "matched",
+   "record": "p6-122",
+   "iou": 0.814,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 374,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row5[0].cell1[0].Account_Number_Comb_EN[0].RZ1[0]",
+   "field_type": "Text",
+   "tooltip": "Line 660. Column 1. First 9 digits of the partnership account number. Row 5.",
+   "page": 6,
+   "box": [
+    91.7,
+    2879.2,
+    533.3,
+    2920.9
+   ],
+   "match": "matched",
+   "record": "p6-124",
+   "iou": 0.818,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 375,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row5[0].cell1[0].Account_Number_Comb_EN[0].RZ[0]",
+   "field_type": "Text",
+   "tooltip": "RZ",
+   "page": 6,
+   "box": [
+    539.6,
+    2877.1,
+    635.4,
+    2920.9
+   ],
+   "match": "unmatched",
+   "nearest_record": "p6-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 376,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row5[0].cell1[0].Account_Number_Comb_EN[0].RZ2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 660. Column 1. Last 4 digits of the partnership account number. Row 5.",
+   "page": 6,
+   "box": [
+    641.7,
+    2879.2,
+    833.3,
+    2920.9
+   ],
+   "match": "matched",
+   "record": "p6-125",
+   "iou": 0.799,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 377,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row5[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 662. Column 2. Limited partnership losses at the end of the previous tax year. Row 5.",
+   "page": 6,
+   "box": [
+    841.7,
+    2879.2,
+    1158.3,
+    2920.9
+   ],
+   "match": "matched",
+   "record": "p6-126",
+   "iou": 0.812,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 378,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row5[0].cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Line 664. Column 3. Limited partnership losses transferred in the year on an amalgamation or on the wind-up of a \rsubsidiary. Row 5.",
+   "page": 6,
+   "box": [
+    1166.7,
+    2879.2,
+    1483.3,
+    2920.9
+   ],
+   "match": "matched",
+   "record": "p6-127",
+   "iou": 0.812,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 379,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row5[0].cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Line 670. Column 4. Current-year limited partnership losses. From line 620. Row 5.",
+   "page": 6,
+   "box": [
+    1491.7,
+    2879.2,
+    1808.3,
+    2920.9
+   ],
+   "match": "matched",
+   "record": "p6-128",
+   "iou": 0.812,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 380,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row5[0].cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Line 675. Column 5. Limited partnership losses applied in the current year. Must be equal to or less than line 650. Row 5.",
+   "page": 6,
+   "box": [
+    1816.7,
+    2879.2,
+    2108.3,
+    2920.9
+   ],
+   "match": "matched",
+   "record": "p6-129",
+   "iou": 0.81,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 381,
+   "field_name": "form1[0].Page6[0].P7[0].Table3[0].Row5[0].cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Line 680. Column 6. Current year limited partnership losses closing balance to be carried forward to future years. Column 2 plus column 3 plus column 4 minus column 5. Row 5.",
+   "page": 6,
+   "box": [
+    2116.7,
+    2879.2,
+    2458.3,
+    2920.9
+   ],
+   "match": "matched",
+   "record": "p6-130",
+   "iou": 0.814,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 382,
+   "field_name": "form1[0].Page6[0].P7[0].Total_line675[0]",
+   "field_type": "Text",
+   "tooltip": "Column 5. Limited partnership losses applied in the current year, must be equal to or less than line 650. Total. Enter this amount on line 335 of the T2 return. ",
+   "page": 6,
+   "box": [
+    1816.7,
+    2929.2,
+    2108.3,
+    2970.8
+   ],
+   "match": "matched",
+   "record": "p6-139",
+   "iou": 0.67,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 383,
+   "field_name": "form1[0].#pageSet[0].Page1[6].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 7,
+   "box": [
+    2137.5,
+    12.5,
+    2475.0,
+    62.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 384,
+   "field_name": "form1[0].Page7[0].P8[0].inpt700[0]",
+   "field_type": "Text",
+   "tooltip": "Line 700. Restricted interest and financing expenses at the end of the previous tax year.",
+   "page": 7,
+   "box": [
+    1700.0,
+    279.2,
+    2000.0,
+    320.8
+   ],
+   "match": "matched",
+   "record": "p7-1",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 385,
+   "field_name": "form1[0].Page7[0].P8[0].inpt705[0]",
+   "field_type": "Text",
+   "tooltip": "Line 705. Restricted interest and financing expenses transferred on an amalgamation or on the wind-up of a subsidiary corporation.",
+   "page": 7,
+   "box": [
+    1700.0,
+    354.2,
+    2000.0,
+    395.8
+   ],
+   "match": "matched",
+   "record": "p7-2",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 386,
+   "field_name": "form1[0].Page7[0].P8[0].inpt750[0]",
+   "field_type": "Text",
+   "tooltip": "Line 750. Restricted interest and financing expenses adjustments for an acquisition of control.",
+   "page": 7,
+   "box": [
+    1700.0,
+    429.2,
+    2000.0,
+    470.8
+   ],
+   "match": "matched",
+   "record": "p7-3",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 387,
+   "field_name": "form1[0].Page7[0].P8[0].inp1_8A[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 8A. Subtotal, line 700 plus line 705 minus line 750. Instance 1.",
+   "page": 7,
+   "box": [
+    1700.0,
+    504.2,
+    2000.0,
+    545.8
+   ],
+   "match": "matched",
+   "record": "p7-4",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 388,
+   "field_name": "form1[0].Page7[0].P8[0].inpt2_8A[0]",
+   "field_type": "Text",
+   "tooltip": "Amount 8A. Instance 2.",
+   "page": 7,
+   "box": [
+    2100.0,
+    504.2,
+    2400.0,
+    545.8
+   ],
+   "match": "matched",
+   "record": "p7-6",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 389,
+   "field_name": "form1[0].Page7[0].P8[0].inpt710[0]",
+   "field_type": "Text",
+   "tooltip": "Line 710. Current-year restricted interest and financing expense determined under subsection 111(8), amount A from Part 2O of Schedule 130.",
+   "page": 7,
+   "box": [
+    2100.0,
+    666.7,
+    2400.0,
+    708.3
+   ],
+   "match": "matched",
+   "record": "p7-7",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 390,
+   "field_name": "form1[0].Page7[0].P8[0].Note16[0]",
+   "field_type": "Button",
+   "tooltip": "Note16",
+   "page": 7,
+   "box": [
+    512.5,
+    750.0,
+    662.5,
+    800.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 391,
+   "field_name": "form1[0].Page7[0].P8[0].inpt730[0]",
+   "field_type": "Text",
+   "tooltip": "Line 730. Restricted interest and financing expenses deducted for the tax year. Enter the amount from line 730 on line 336 of the T2 return.",
+   "page": 7,
+   "box": [
+    2100.0,
+    741.7,
+    2400.0,
+    783.3
+   ],
+   "match": "matched",
+   "record": "p7-8",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 392,
+   "field_name": "form1[0].Page7[0].P8[0].inpt780[0]",
+   "field_type": "Text",
+   "tooltip": "Line 780. Closing balance or restricted interest and financing expenses, amount 8A plus line 710 minus line 730.",
+   "page": 7,
+   "box": [
+    2100.0,
+    879.2,
+    2400.0,
+    920.8
+   ],
+   "match": "matched",
+   "record": "p7-9",
+   "iou": 0.69,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 393,
+   "field_name": "form1[0].Page7[0].P9[0].Line_190[0].CheckBox[0]",
+   "field_type": "CheckBox",
+   "tooltip": " Line 190. If you are making an election under paragraph 88(1.1)(f), tick the box. Yes.",
+   "page": 7,
+   "box": [
+    2175.0,
+    1097.9,
+    2225.0,
+    1147.9
+   ],
+   "match": "matched",
+   "record": "p7-12",
+   "iou": 0.997,
+   "confidence": "sure",
+   "kind_agrees": true
+  }
+ ],
+ "records_with_no_control": [
+  {
+   "record": "p1-1",
+   "page": 1,
+   "box": [
+    73,
+    1088.0,
+    2477,
+    1148
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-10",
+   "page": 1,
+   "box": [
+    1699,
+    1760.0,
+    2001,
+    1820
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-15",
+   "page": 1,
+   "box": [
+    2099,
+    1985.0,
+    2401,
+    2045
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-18",
+   "page": 1,
+   "box": [
+    2099,
+    2160.0,
+    2401,
+    2220
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-20",
+   "page": 1,
+   "box": [
+    2099,
+    2326.0,
+    2401,
+    2393
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-22",
+   "page": 1,
+   "box": [
+    2099,
+    2400.0,
+    2401,
+    2471
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-24",
+   "page": 1,
+   "box": [
+    1699,
+    2485.0,
+    2001,
+    2545
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-27",
+   "page": 1,
+   "box": [
+    2099,
+    2587,
+    2401,
+    2668
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-29",
+   "page": 1,
+   "box": [
+    2099,
+    2664,
+    2401,
+    2731
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-31",
+   "page": 1,
+   "box": [
+    1699,
+    2747.0,
+    2001,
+    2807
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-0",
+   "page": 2,
+   "box": [
+    73,
+    113.0,
+    2477,
+    173
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-6",
+   "page": 2,
+   "box": [
+    1699,
+    572.0,
+    2001,
+    632
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-16",
+   "page": 2,
+   "box": [
+    1699,
+    1210.0,
+    2001,
+    1270
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-19",
+   "page": 2,
+   "box": [
+    2086,
+    1285.0,
+    2389,
+    1345
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-20",
+   "page": 2,
+   "box": [
+    73,
+    1451,
+    2477,
+    1510
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-24",
+   "page": 2,
+   "box": [
+    1699,
+    1747.0,
+    2001,
+    1807
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-29",
+   "page": 2,
+   "box": [
+    1699,
+    2022.0,
+    2001,
+    2082
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p3-0",
+   "page": 3,
+   "box": [
+    73,
+    100.0,
+    2477,
+    160
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p3-6",
+   "page": 3,
+   "box": [
+    1686,
+    614.0,
+    1989,
+    674
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p3-10",
+   "page": 3,
+   "box": [
+    2086,
+    697.0,
+    2389,
+    757
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p3-11",
+   "page": 3,
+   "box": [
+    73,
+    1064,
+    2477,
+    1110
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p3-13",
+   "page": 3,
+   "box": [
+    2099,
+    1189.0,
+    2401,
+    1257
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p3-15",
+   "page": 3,
+   "box": [
+    2099,
+    1263.0,
+    2401,
+    1333
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p3-17",
+   "page": 3,
+   "box": [
+    1699,
+    1347.0,
+    2001,
+    1407
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p3-20",
+   "page": 3,
+   "box": [
+    2099,
+    1414.0,
+    2401,
+    1482
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p3-22",
+   "page": 3,
+   "box": [
+    2099,
+    1488.0,
+    2401,
+    1556
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p3-24",
+   "page": 3,
+   "box": [
+    1699,
+    1572.0,
+    2001,
+    1632
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p3-32",
+   "page": 3,
+   "box": [
+    1699,
+    2097.0,
+    2001,
+    2157
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p3-42",
+   "page": 3,
+   "box": [
+    1699,
+    2722.0,
+    2001,
+    2782
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p3-44",
+   "page": 3,
+   "box": [
+    2099,
+    2789.0,
+    2401,
+    2849
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p3-46",
+   "page": 3,
+   "box": [
+    74,
+    2965,
+    2476,
+    2999
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p4-0",
+   "page": 4,
+   "box": [
+    73,
+    100.0,
+    2477,
+    160
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p4-4",
+   "page": 4,
+   "box": [
+    1299,
+    335.0,
+    1601,
+    395
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p4-6",
+   "page": 4,
+   "box": [
+    1299,
+    410.0,
+    1601,
+    470
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p4-8",
+   "page": 4,
+   "box": [
+    1699,
+    551.0,
+    2001,
+    611
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p4-12",
+   "page": 4,
+   "box": [
+    2099,
+    635.0,
+    2401,
+    695
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p4-14",
+   "page": 4,
+   "box": [
+    2099,
+    739.0,
+    2401,
+    807
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p4-16",
+   "page": 4,
+   "box": [
+    2099,
+    813.0,
+    2401,
+    882
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p4-18",
+   "page": 4,
+   "box": [
+    1699,
+    897.0,
+    2001,
+    957
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p4-21",
+   "page": 4,
+   "box": [
+    2099,
+    1037,
+    2401,
+    1099
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p4-23",
+   "page": 4,
+   "box": [
+    2099,
+    1114.0,
+    2401,
+    1181
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p4-25",
+   "page": 4,
+   "box": [
+    1699,
+    1247.0,
+    2001,
+    1307
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p4-32",
+   "page": 4,
+   "box": [
+    1699,
+    1660.0,
+    2001,
+    1720
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p4-39",
+   "page": 4,
+   "box": [
+    1699,
+    2072.0,
+    2001,
+    2132
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p4-42",
+   "page": 4,
+   "box": [
+    2099,
+    2147.0,
+    2401,
+    2207
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p5-0",
+   "page": 5,
+   "box": [
+    73,
+    100.0,
+    2477,
+    160
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p5-4",
+   "page": 5,
+   "box": [
+    1699,
+    397.0,
+    2001,
+    457
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p5-11",
+   "page": 5,
+   "box": [
+    1699,
+    872.0,
+    2001,
+    932
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p5-18",
+   "page": 5,
+   "box": [
+    1699,
+    1285.0,
+    2001,
+    1345
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p5-21",
+   "page": 5,
+   "box": [
+    2099,
+    1360.0,
+    2401,
+    1420
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p5-22",
+   "page": 5,
+   "box": [
+    74,
+    1502,
+    2476,
+    1536
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p5-23",
+   "page": 5,
+   "box": [
+    73,
+    1550.0,
+    2477,
+    1610
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p5-24",
+   "page": 5,
+   "box": [
+    111,
+    1615,
+    2439,
+    1661
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p5-69",
+   "page": 5,
+   "box": [
+    1925.0,
+    2212.5,
+    2437.5,
+    2262.5
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p5-74",
+   "page": 5,
+   "box": [
+    1925.0,
+    2262.5,
+    2437.5,
+    2312.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p5-79",
+   "page": 5,
+   "box": [
+    1925.0,
+    2312.0,
+    2437.5,
+    2362.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p5-84",
+   "page": 5,
+   "box": [
+    1925.0,
+    2362.0,
+    2437.5,
+    2412.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p5-89",
+   "page": 5,
+   "box": [
+    1925.0,
+    2412.0,
+    2437.5,
+    2462.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p5-94",
+   "page": 5,
+   "box": [
+    1925.0,
+    2462.0,
+    2437.5,
+    2512.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p5-99",
+   "page": 5,
+   "box": [
+    1925.0,
+    2512.0,
+    2437.5,
+    2562.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p5-104",
+   "page": 5,
+   "box": [
+    1925.0,
+    2562.0,
+    2437.5,
+    2612.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p5-109",
+   "page": 5,
+   "box": [
+    1925.0,
+    2612.0,
+    2437.5,
+    2662.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p5-114",
+   "page": 5,
+   "box": [
+    1925.0,
+    2662.0,
+    2437.5,
+    2712.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p5-119",
+   "page": 5,
+   "box": [
+    1925.0,
+    2712.0,
+    2437.5,
+    2762.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p5-124",
+   "page": 5,
+   "box": [
+    1925.0,
+    2762.0,
+    2437.5,
+    2812.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p6-0",
+   "page": 6,
+   "box": [
+    73,
+    88.0,
+    127,
+    148
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p6-1",
+   "page": 6,
+   "box": [
+    848,
+    110,
+    2477,
+    148
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p6-2",
+   "page": 6,
+   "box": [
+    87.5,
+    343.5,
+    837.5,
+    380.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p6-3",
+   "page": 6,
+   "box": [
+    87.5,
+    380.5,
+    837.5,
+    743.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p6-4",
+   "page": 6,
+   "box": [
+    1350.0,
+    380.5,
+    1625.0,
+    743.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p6-5",
+   "page": 6,
+   "box": [
+    1900.0,
+    743.0,
+    2175.0,
+    837.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p6-42",
+   "page": 6,
+   "box": [
+    87.5,
+    1087.5,
+    637.5,
+    1137.5
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p6-43",
+   "page": 6,
+   "box": [
+    637.5,
+    1087.5,
+    837.5,
+    1137.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p6-44",
+   "page": 6,
+   "box": [
+    837.5,
+    1087.5,
+    1075.0,
+    1137.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p6-45",
+   "page": 6,
+   "box": [
+    1075.0,
+    1087.5,
+    1350.0,
+    1137.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p6-46",
+   "page": 6,
+   "box": [
+    1350.0,
+    1087.5,
+    1625.0,
+    1137.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p6-47",
+   "page": 6,
+   "box": [
+    1625.0,
+    1087.5,
+    1900.0,
+    1137.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p6-48",
+   "page": 6,
+   "box": [
+    1900.0,
+    1087.5,
+    2175.0,
+    1137.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p6-50",
+   "page": 6,
+   "box": [
+    87.5,
+    1330.5,
+    837.5,
+    1405.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p6-51",
+   "page": 6,
+   "box": [
+    87.5,
+    1405.0,
+    1075.0,
+    1755.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p6-52",
+   "page": 6,
+   "box": [
+    1350.0,
+    1405.0,
+    1625.0,
+    1755.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p6-53",
+   "page": 6,
+   "box": [
+    1900.0,
+    1755.0,
+    2175.0,
+    1837.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p6-88",
+   "page": 6,
+   "box": [
+    87.5,
+    2268.5,
+    837.5,
+    2305.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p6-89",
+   "page": 6,
+   "box": [
+    87.5,
+    2305.5,
+    837.5,
+    2343.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p6-90",
+   "page": 6,
+   "box": [
+    87.5,
+    2343.5,
+    837.5,
+    2381.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p6-91",
+   "page": 6,
+   "box": [
+    837.5,
+    2343.5,
+    1162.5,
+    2381.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p6-92",
+   "page": 6,
+   "box": [
+    1487.5,
+    2343.5,
+    1812.5,
+    2381.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p6-93",
+   "page": 6,
+   "box": [
+    87.5,
+    2381.0,
+    837.5,
+    2418.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p6-94",
+   "page": 6,
+   "box": [
+    837.5,
+    2381.0,
+    1162.5,
+    2418.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p6-95",
+   "page": 6,
+   "box": [
+    1487.5,
+    2381.0,
+    1812.5,
+    2418.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p6-102",
+   "page": 6,
+   "box": [
+    2175.0,
+    2675.0,
+    2462.5,
+    2725.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p6-109",
+   "page": 6,
+   "box": [
+    2175.0,
+    2725.0,
+    2462.5,
+    2775.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p6-116",
+   "page": 6,
+   "box": [
+    2175.0,
+    2775.0,
+    2462.5,
+    2825.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p6-123",
+   "page": 6,
+   "box": [
+    2175.0,
+    2825.0,
+    2462.5,
+    2875.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p6-131",
+   "page": 6,
+   "box": [
+    2175.0,
+    2875.0,
+    2462.5,
+    2925.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p6-132",
+   "page": 6,
+   "box": [
+    87.5,
+    2925.0,
+    637.5,
+    2975.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p6-133",
+   "page": 6,
+   "box": [
+    637.5,
+    2925.0,
+    837.5,
+    2975.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p6-134",
+   "page": 6,
+   "box": [
+    837.5,
+    2925.0,
+    1162.5,
+    2975.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p6-135",
+   "page": 6,
+   "box": [
+    1162.5,
+    2925.0,
+    1350.0,
+    2975.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p6-136",
+   "page": 6,
+   "box": [
+    1350.0,
+    2925.0,
+    1487.5,
+    2975.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p6-137",
+   "page": 6,
+   "box": [
+    1487.5,
+    2925.0,
+    1625.0,
+    2975.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p6-138",
+   "page": 6,
+   "box": [
+    1625.0,
+    2925.0,
+    1812.5,
+    2975.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p6-140",
+   "page": 6,
+   "box": [
+    2175.0,
+    2925.0,
+    2462.5,
+    2975.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p7-0",
+   "page": 7,
+   "box": [
+    73,
+    100.0,
+    2477,
+    160
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p7-5",
+   "page": 7,
+   "box": [
+    1699,
+    497.0,
+    2001,
+    557
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p7-10",
+   "page": 7,
+   "box": [
+    2099,
+    872.0,
+    2401,
+    932
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p7-11",
+   "page": 7,
+   "box": [
+    74,
+    1014,
+    2476,
+    1060
+   ],
+   "kind": "text",
+   "confidence": "review"
+  }
+ ]
+}

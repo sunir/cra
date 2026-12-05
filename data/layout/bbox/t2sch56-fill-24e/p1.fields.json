@@ -1,0 +1,386 @@
+{
+ "page": 1,
+ "fields": [
+  {
+   "id": "p1-0",
+   "page": 1,
+   "box": [
+    88,
+    402,
+    1425,
+    500
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-1",
+   "page": 1,
+   "box": [
+    85,
+    1013.0,
+    152,
+    1073
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-2",
+   "page": 1,
+   "box": [
+    1223,
+    1013.0,
+    2465,
+    1073
+   ],
+   "kind": "text",
+   "label": "Calculation of Part II.2 tax on repurchases of equity",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Calculation of Part II.2 tax repurchases of equity on",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-3",
+   "page": 1,
+   "box": [
+    2086,
+    1151.0,
+    2389,
+    1211
+   ],
+   "kind": "text",
+   "label": "year Total (see fair market note 1) value (FMV) of your equity (other than substantive debt) that you redeemed, acquired or cancelled in the tax 200",
+   "line_number": "200",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Calculation of Part II.2 tax repurchases of equity on",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-4",
+   "page": 1,
+   "box": [
+    1611,
+    1614.0,
+    1914,
+    1674
+   ],
+   "kind": "text",
+   "label": "Total reorganization FMV of equity transaction (other (see than note substantive 2) in the debt) tax year redeemed, - acquired or cancelled in a",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": "A",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Calculation of Part II.2 tax repurchases of equity on",
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "(other debt) Total FMV of equity than substantive redeemed, acquired or cancelled in a reorganization transaction (see 2) in the tax note year -",
+    "column_header": "A"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-5",
+   "page": 1,
+   "box": [
+    1611,
+    1725.0,
+    1914,
+    1785
+   ],
+   "kind": "text",
+   "label": "Total redeemed, FMV of acquired any equity or cancelled consideration in a reorganization received by the transaction equity holder in the for tax the year equity (see that note was 3)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": "B",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Calculation of Part II.2 tax repurchases of equity on",
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Total FMV of any equity consideration received by the equity holder for the equity that was redeemed, acquired cancelled in reorganization transaction in the tax (see note 3) or a year Subtotal A minus B)(if negative, (amount amount enter",
+    "column_header": "A"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-6",
+   "page": 1,
+   "box": [
+    1611,
+    1814.0,
+    1914,
+    1874
+   ],
+   "kind": "text",
+   "label": "\"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Calculation of Part II.2 tax repurchases of equity on",
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Total FMV of any equity consideration received by the equity holder for the equity that was redeemed, acquired cancelled in reorganization transaction in the tax (see note 3) or a year Subtotal A minus B)(if negative, (amount amount enter",
+    "column_header": "A"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-7",
+   "page": 1,
+   "box": [
+    2086,
+    1813.0,
+    2389,
+    1873
+   ],
+   "kind": "text",
+   "label": "\"0\") 205",
+   "line_number": "205",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Calculation of Part II.2 tax repurchases of equity on",
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Total FMV of any equity consideration received by the equity holder for the equity that was redeemed, acquired cancelled in reorganization transaction in the tax (see note 3) or a year Subtotal A minus B)(if negative, (amount amount enter",
+    "column_header": "A"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-8",
+   "page": 1,
+   "box": [
+    2086,
+    1889.0,
+    2389,
+    1957
+   ],
+   "kind": "text",
+   "label": "Subtotal (line 200 plus line 205)",
+   "line_number": "200",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Calculation of Part II.2 tax repurchases of equity on",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-9",
+   "page": 1,
+   "box": [
+    1611,
+    1989.0,
+    1914,
+    2049
+   ],
+   "kind": "text",
+   "label": "Total FMV of your equity (other than substantive debt) issued in a qualifying issuance in the tax year",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Calculation of Part II.2 tax repurchases of equity on",
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Total FMV of equity (other than substantive debt) issued in qualifying issuance in the tax your a year",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-10",
+   "page": 1,
+   "box": [
+    1611,
+    2113.0,
+    1914,
+    2173
+   ],
+   "kind": "text",
+   "label": "Total FMV of your equity (other than substantive debt) disposed of in the tax year by a",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": "E",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Calculation of Part II.2 tax repurchases of equity on",
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Total FMV of equity (other than substantive debt) disposed of in the tax by your year a",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-11",
+   "page": 1,
+   "box": [
+    1611,
+    2201.0,
+    1914,
+    2270
+   ],
+   "kind": "text",
+   "label": "Subtotal (amount D plus amount E)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Calculation of Part II.2 tax repurchases of equity on",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-12",
+   "page": 1,
+   "box": [
+    2086,
+    2200.0,
+    2389,
+    2260
+   ],
+   "kind": "text",
+   "label": "Subtotal (amount D plus amount E) 210",
+   "line_number": "210",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Calculation of Part II.2 tax repurchases of equity on",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-13",
+   "page": 1,
+   "box": [
+    2086,
+    2276.0,
+    2389,
+    2345
+   ],
+   "kind": "text",
+   "label": "Subtotal (amount C minus line 210)(if negative, enter \"0\")",
+   "line_number": "210",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Calculation of Part II.2 tax repurchases of equity on",
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Subtotal (amount C minus line 210)(if negative, enter \"0\")",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-14",
+   "page": 1,
+   "box": [
+    2086,
+    2364.0,
+    2389,
+    2424
+   ],
+   "kind": "text",
+   "label": "Part II.2 tax on repurchases of equity (amount F multiplied by 2%)(see note 5)",
+   "line_number": "210",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Calculation of Part II.2 tax repurchases of equity on",
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Part II.2 tax repurchases of equity (amount multiplied by 2%)(see note 5) on F",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-15",
+   "page": 1,
+   "box": [
+    2086,
+    2372.0,
+    2389,
+    2432
+   ],
+   "kind": "text",
+   "label": "Part II.2 tax on repurchases of equity (amount F multiplied by 2%)(see note 5)",
+   "line_number": "210",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Calculation of Part II.2 tax repurchases of equity on",
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Part II.2 tax repurchases of equity (amount multiplied by 2%)(see note 5) on F",
+    "column_header": null
+   },
+   "tick_label": null
+  }
+ ]
+}

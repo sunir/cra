@@ -1,0 +1,474 @@
+{
+ "counts": {
+  "controls": 19,
+  "buttons": 3,
+  "matched": 16,
+  "unmatched": 0,
+  "matched_kind_agrees": 16,
+  "records": 26,
+  "records_with_no_control": 10,
+  "records_by_confidence": {
+   "sure": 15,
+   "likely": 11,
+   "review": 0
+  },
+  "sure_records_with_a_control": 15
+ },
+ "controls": [
+  {
+   "control_index": 0,
+   "field_name": "form1[0].#pageSet[0].Page1[0].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 1,
+   "box": [
+    2112.5,
+    12.5,
+    2450.0,
+    68.7
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 1,
+   "field_name": "form1[0].Page1[0].Lines1-6[0].Line1[0].Line1Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 35200. Line 1. Age amount, if your spouse or common-law partner was born in 1960 or earlier. Enter the amount from line 30100 of their return.",
+   "page": 1,
+   "box": [
+    2037.5,
+    987.5,
+    2375.0,
+    1084.5
+   ],
+   "match": "matched",
+   "record": "p1-0",
+   "iou": 0.943,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 2,
+   "field_name": "form1[0].Page1[0].Lines1-6[0].Line2[0].Line2Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 35300. Line 2. Canada caregiver amount for infirm children under 18 years of age. Enter the amount from line 30500 of their return.",
+   "page": 1,
+   "box": [
+    2087.5,
+    1100.0,
+    2375.0,
+    1197.0
+   ],
+   "match": "matched",
+   "record": "p1-1",
+   "iou": 0.646,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 3,
+   "field_name": "form1[0].Page1[0].Lines1-6[0].Line3[0].Line3Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 35500. Line 3. Pension income amount. Enter the amount from line 31400 of their return. Maximum $2,000.",
+   "page": 1,
+   "box": [
+    2087.5,
+    1212.5,
+    2375.0,
+    1309.5
+   ],
+   "match": "matched",
+   "record": "p1-3",
+   "iou": 0.654,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 4,
+   "field_name": "form1[0].Page1[0].Lines1-6[0].Line4[0].Note1[0]",
+   "field_type": "Button",
+   "tooltip": "Note1",
+   "page": 1,
+   "box": [
+    950.0,
+    1362.5,
+    1100.0,
+    1412.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 5,
+   "field_name": "form1[0].Page1[0].Lines1-6[0].Line4[0].Line4Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 35700. Line 4. Disability amount. Enter the amount from line 31600 of their return. ",
+   "page": 1,
+   "box": [
+    2087.5,
+    1325.0,
+    2375.0,
+    1422.0
+   ],
+   "match": "matched",
+   "record": "p1-5",
+   "iou": 0.646,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 6,
+   "field_name": "form1[0].Page1[0].Lines1-6[0].Line5[0].Note2[0]",
+   "field_type": "Button",
+   "tooltip": "Note2",
+   "page": 1,
+   "box": [
+    1637.5,
+    1475.0,
+    1787.5,
+    1525.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 7,
+   "field_name": "form1[0].Page1[0].Lines1-6[0].Line5[0].Line5Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 36000. Line 5. Tuition amount. Enter the federal amount designated to you from their forms T2202, TL11A, or TL11C.",
+   "page": 1,
+   "box": [
+    2087.5,
+    1437.5,
+    2375.0,
+    1534.5
+   ],
+   "match": "matched",
+   "record": "p1-7",
+   "iou": 0.665,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 8,
+   "field_name": "form1[0].Page1[0].Lines1-6[0].Line6[0].Line6Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 6. Add lines 1 to 5.",
+   "page": 1,
+   "box": [
+    2087.5,
+    1550.0,
+    2375.0,
+    1597.0
+   ],
+   "match": "matched",
+   "record": "p1-9",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 9,
+   "field_name": "form1[0].Page1[0].Line7[0].Line7[0].Line6Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Amount from line 76 of their return.",
+   "page": 1,
+   "box": [
+    912.5,
+    1775.0,
+    1250.0,
+    1822.0
+   ],
+   "match": "matched",
+   "record": "p1-11",
+   "iou": 0.958,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 10,
+   "field_name": "form1[0].Page1[0].Line7[0].Line7[1]",
+   "field_type": "Text",
+   "tooltip": "Line 7. Spouse's or common-law partner's taxable income. Enter the amount from line 26000 of their return on line 7 if it is $57,375 or less. If it is more than $57,375, enter the result of the following calculation. Amount from line 76 of their return divided by 14.5%.",
+   "page": 1,
+   "box": [
+    1587.5,
+    1725.0,
+    1925.0,
+    1822.0
+   ],
+   "match": "matched",
+   "record": "p1-12",
+   "iou": 0.938,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 11,
+   "field_name": "form1[0].Page1[0].Line8[0].Line8Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 8. Amount from line 30000 of their return.",
+   "page": 1,
+   "box": [
+    1137.5,
+    1837.5,
+    1475.0,
+    1884.5
+   ],
+   "match": "matched",
+   "record": "p1-13",
+   "iou": 0.778,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 12,
+   "field_name": "form1[0].Page1[0].Line9[0].Line9Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 9. Amount from line 96 of their return.",
+   "page": 1,
+   "box": [
+    1187.5,
+    1900.0,
+    1475.0,
+    1947.0
+   ],
+   "match": "matched",
+   "record": "p1-15",
+   "iou": 0.662,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 13,
+   "field_name": "form1[0].Page1[0].Lines10-13[0].Line10[0].Line10Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 10. Amount from line 32300 of their return.",
+   "page": 1,
+   "box": [
+    1187.5,
+    1962.5,
+    1475.0,
+    2009.5
+   ],
+   "match": "matched",
+   "record": "p1-17",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 14,
+   "field_name": "form1[0].Page1[0].Lines10-13[0].Line11[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Line 11. Add lines 8 to 10. Instance 1.",
+   "page": 1,
+   "box": [
+    1187.5,
+    2025.0,
+    1475.0,
+    2072.0
+   ],
+   "match": "matched",
+   "record": "p1-19",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 15,
+   "field_name": "form1[0].Page1[0].Lines10-13[0].Line11[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 11. Instance 2.",
+   "page": 1,
+   "box": [
+    1637.5,
+    2025.0,
+    1925.0,
+    2072.0
+   ],
+   "match": "matched",
+   "record": "p1-21",
+   "iou": 0.785,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 16,
+   "field_name": "form1[0].Page1[0].Lines10-13[0].Line12[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Line 36100. Spouse's or common-law partner's adjusted taxable income. Line 7 minus line 11. If negative, enter 0.",
+   "page": 1,
+   "box": [
+    1637.5,
+    2087.5,
+    1925.0,
+    2184.5
+   ],
+   "match": "matched",
+   "record": "p1-22",
+   "iou": 0.653,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 17,
+   "field_name": "form1[0].Page1[0].Lines10-13[0].Line12[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 12. Amount from line 36100.",
+   "page": 1,
+   "box": [
+    2087.5,
+    2087.5,
+    2375.0,
+    2184.5
+   ],
+   "match": "matched",
+   "record": "p1-24",
+   "iou": 0.828,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 18,
+   "field_name": "form1[0].Page1[0].Lines10-13[0].Line13[0].Line13Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 13. Federal amounts transferred from your spouse or common-law partner. Line 6 minus line 12. If negative, enter 0. Enter this amount on line 32600 of your return.",
+   "page": 1,
+   "box": [
+    2087.5,
+    2203.0,
+    2375.0,
+    2297.0
+   ],
+   "match": "matched",
+   "record": "p1-25",
+   "iou": 0.818,
+   "confidence": "sure",
+   "kind_agrees": true
+  }
+ ],
+ "records_with_no_control": [
+  {
+   "record": "p1-2",
+   "page": 1,
+   "box": [
+    2301,
+    1100,
+    2375,
+    1199
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-4",
+   "page": 1,
+   "box": [
+    2301,
+    1213,
+    2375,
+    1311
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-6",
+   "page": 1,
+   "box": [
+    2301,
+    1325,
+    2375,
+    1424
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-8",
+   "page": 1,
+   "box": [
+    2301,
+    1438,
+    2375,
+    1535
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-10",
+   "page": 1,
+   "box": [
+    2301,
+    1550,
+    2375,
+    1599
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-14",
+   "page": 1,
+   "box": [
+    1401,
+    1838,
+    1475,
+    1886
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-16",
+   "page": 1,
+   "box": [
+    1401,
+    1900,
+    1475,
+    1949
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-18",
+   "page": 1,
+   "box": [
+    1401,
+    1962,
+    1475,
+    2010
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-20",
+   "page": 1,
+   "box": [
+    1401,
+    2025,
+    1475,
+    2074
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-23",
+   "page": 1,
+   "box": [
+    1851,
+    2087,
+    1925,
+    2186
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  }
+ ]
+}

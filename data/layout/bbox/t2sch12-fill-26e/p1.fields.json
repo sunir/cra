@@ -1,0 +1,823 @@
+{
+ "page": 1,
+ "fields": [
+  {
+   "id": "p1-0",
+   "page": 1,
+   "box": [
+    75,
+    275,
+    1600,
+    375
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-1",
+   "page": 1,
+   "box": [
+    74,
+    1064,
+    140,
+    1110
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-2",
+   "page": 1,
+   "box": [
+    1060,
+    1070,
+    2476,
+    1110
+   ],
+   "kind": "text",
+   "label": "base",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-3",
+   "page": 1,
+   "box": [
+    100.0,
+    1137.5,
+    1575.0,
+    1199.9
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-4",
+   "page": 1,
+   "box": [
+    1575.0,
+    1386.7,
+    2000.0,
+    1450.0
+   ],
+   "kind": "text",
+   "label": "Deduct: amount transferred on sale of resource property to successor 110",
+   "line_number": "110",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 4,
+    "column": 1,
+    "row_label": "110 135 Deduct: amount transferred sale of property to on resource successor",
+    "column_header": "Regular expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-5",
+   "page": 1,
+   "box": [
+    2000.0,
+    1386.7,
+    2425.0,
+    1450.0
+   ],
+   "kind": "text",
+   "label": "Deduct: amount transferred on sale of resource property to successor 110 135",
+   "line_number": "135",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 4,
+    "column": 2,
+    "row_label": "110 135 Deduct: amount transferred sale of property to on resource successor",
+    "column_header": "Successor expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-6",
+   "page": 1,
+   "box": [
+    2384,
+    1466,
+    2403,
+    1490
+   ],
+   "kind": "tick",
+   "label": "B",
+   "line_number": "135",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 5,
+    "column": 2,
+    "row_label": "Amount available 2",
+    "column_header": "Successor expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-7",
+   "page": 1,
+   "box": [
+    1575.0,
+    1512.5,
+    2000.0,
+    1575.0
+   ],
+   "kind": "text",
+   "label": "Deduct: claim for the year under Regulation 1202(2)",
+   "line_number": "110",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 6,
+    "column": 1,
+    "row_label": "Deduct: claim for the under Regulation 1202(2) year",
+    "column_header": "Regular expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-8",
+   "page": 1,
+   "box": [
+    1575.0,
+    1575.0,
+    2000.0,
+    1636.8
+   ],
+   "kind": "text",
+   "label": "Deduct: claim for the year under Regulation 1201",
+   "line_number": "110",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 7,
+    "column": 1,
+    "row_label": "115 Deduct: claim for the year under Regulation 1201",
+    "column_header": "Regular expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-9",
+   "page": 1,
+   "box": [
+    2000.0,
+    1575.0,
+    2425.0,
+    1636.8
+   ],
+   "kind": "text",
+   "label": "Deduct: claim for the year under Regulation 1201 115",
+   "line_number": "115",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 7,
+    "column": 2,
+    "row_label": "115 Deduct: claim for the year under Regulation 1201",
+    "column_header": "Successor expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-10",
+   "page": 1,
+   "box": [
+    74,
+    1889,
+    2477,
+    1935
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-11",
+   "page": 1,
+   "box": [
+    2074,
+    1951.0,
+    2376,
+    2011
+   ],
+   "kind": "text",
+   "label": "Balance at end of previous tax year 150",
+   "line_number": "150",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Continuity Part 2 of mining exploration depletion base I-",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-12",
+   "page": 1,
+   "box": [
+    1674,
+    2064.0,
+    1976,
+    2124
+   ],
+   "kind": "text",
+   "label": "Amount transferred on amalgamation or windup of subsidiary - 155",
+   "line_number": "155",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Continuity Part 2 of mining exploration depletion base I-",
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "Amount transferred amalgamation windup of subsidiary on or -",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-13",
+   "page": 1,
+   "box": [
+    1674,
+    2126,
+    1976,
+    2185
+   ],
+   "kind": "text",
+   "label": "Amount transferred other than on amalgamation or windup of subsidiary - 160",
+   "line_number": "160",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Continuity Part 2 of mining exploration depletion base I-",
+   "table": {
+    "row": 1,
+    "column": 2,
+    "row_label": "Amount transferred other than amalgamation windup of subsidiary on or -",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-14",
+   "page": 1,
+   "box": [
+    1674,
+    2190,
+    1976,
+    2249
+   ],
+   "kind": "text",
+   "label": "Subtotal (line 155 plus line 160)",
+   "line_number": "155",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Continuity Part 2 of mining exploration depletion base I-",
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "Subtotal (line",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-15",
+   "page": 1,
+   "box": [
+    1674,
+    2197.0,
+    1976,
+    2257
+   ],
+   "kind": "text",
+   "label": "Subtotal (line 155 plus line 160)",
+   "line_number": "155",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Continuity Part 2 of mining exploration depletion base I-",
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "Subtotal (line",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-16",
+   "page": 1,
+   "box": [
+    2074,
+    2188.0,
+    2376,
+    2248
+   ],
+   "kind": "text",
+   "label": "Subtotal (line 155 plus line 160)",
+   "line_number": "155",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Continuity Part 2 of mining exploration depletion base I-",
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "Subtotal (line",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-17",
+   "page": 1,
+   "box": [
+    101,
+    2252,
+    1139,
+    2311
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Continuity Part 2 of mining exploration depletion base I-",
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-18",
+   "page": 1,
+   "box": [
+    2074,
+    2252,
+    2376,
+    2311
+   ],
+   "kind": "text",
+   "label": "Subtotal (line 150 plus amount 2A)",
+   "line_number": "150",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Continuity Part 2 of mining exploration depletion base I-",
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": null,
+    "column_header": "2B"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-19",
+   "page": 1,
+   "box": [
+    2074,
+    2314,
+    2376,
+    2373
+   ],
+   "kind": "text",
+   "label": "Deduct: Amount transterred on sale of resource property to successor 165",
+   "line_number": "165",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Continuity Part 2 of mining exploration depletion base I-",
+   "table": {
+    "row": 1,
+    "column": 2,
+    "row_label": "Deduct: Amount transterred on sale of resource property to successor",
+    "column_header": "2B"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-20",
+   "page": 1,
+   "box": [
+    100,
+    2377,
+    1139,
+    2436
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Continuity Part 2 of mining exploration depletion base I-",
+   "table": {
+    "row": 2,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-21",
+   "page": 1,
+   "box": [
+    1532,
+    2377,
+    2050,
+    2436
+   ],
+   "kind": "text",
+   "label": "property",
+   "line_number": "165",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Continuity Part 2 of mining exploration depletion base I-",
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": null,
+    "column_header": "Subtotal (line 150 plus 2A) amount"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-22",
+   "page": 1,
+   "box": [
+    2074,
+    2377,
+    2376,
+    2436
+   ],
+   "kind": "text",
+   "label": "property",
+   "line_number": "165",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Continuity Part 2 of mining exploration depletion base I-",
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": null,
+    "column_header": "2B"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-23",
+   "page": 1,
+   "box": [
+    2074,
+    2439,
+    2376,
+    2498
+   ],
+   "kind": "text",
+   "label": "Deduct: claim for the year under Regulation 1203(1) 170",
+   "line_number": "170",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Continuity Part 2 of mining exploration depletion base I-",
+   "table": {
+    "row": 3,
+    "column": 2,
+    "row_label": "1203(1) Deduct: claim for the year under Regulation",
+    "column_header": "2B"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-24",
+   "page": 1,
+   "box": [
+    2074,
+    2502,
+    2376,
+    2570
+   ],
+   "kind": "text",
+   "label": "Closing balance (amount 2C minus line 170) 175",
+   "line_number": "175",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Continuity Part 2 of mining exploration depletion base I-",
+   "table": {
+    "row": 4,
+    "column": 2,
+    "row_label": "Closing balance (amount 2C minus line 170) 3 If amount 2C is negative, enter \"O\" on lines 170 and 175.",
+    "column_header": "2B"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-25",
+   "page": 1,
+   "box": [
+    74,
+    2639,
+    140,
+    2685
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-26",
+   "page": 1,
+   "box": [
+    523,
+    2639,
+    2477,
+    2685
+   ],
+   "kind": "text",
+   "label": "Part 3 I Depletion",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-27",
+   "page": 1,
+   "box": [
+    2074,
+    2701.0,
+    2376,
+    2761
+   ],
+   "kind": "text",
+   "label": "Claim for the year under Regulation 1201 (line 115 from Part 1)",
+   "line_number": "115",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 3 Depletion I",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-28",
+   "page": 1,
+   "box": [
+    2074,
+    2764.0,
+    2376,
+    2824
+   ],
+   "kind": "text",
+   "label": "Claim for the year under Regulation 1202(2) (line 140 from Part 1)",
+   "line_number": "140",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 3 Depletion I",
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "Claim for the under Regulation 1202(2) (line year",
+    "column_header": "3B"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-29",
+   "page": 1,
+   "box": [
+    2074,
+    2826,
+    2376,
+    2885
+   ],
+   "kind": "text",
+   "label": "Claim for the year under Regulation 1203(1) (line 170 from Part 2) -",
+   "line_number": "170",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 3 Depletion I",
+   "table": {
+    "row": 1,
+    "column": 2,
+    "row_label": "Claim for the year under Regulation 1203(1) (line",
+    "column_header": "3B"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-30",
+   "page": 1,
+   "box": [
+    834,
+    2890,
+    1093,
+    2957
+   ],
+   "kind": "text",
+   "label": "Depletion (add amounts 3A, 3B and 3C)",
+   "line_number": "170",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Part 3 Depletion I",
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Depletion (add amounts 3A, 3B and 3C) Enter amount 3D line 344 of Schedule 1. on",
+    "column_header": "140 from Part 1)"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-31",
+   "page": 1,
+   "box": [
+    2074,
+    2890,
+    2376,
+    2949
+   ],
+   "kind": "text",
+   "label": "Depletion (add amounts 3A, 3B and 3C)",
+   "line_number": "170",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 3 Depletion I",
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "Depletion (add amounts 3A, 3B and 3C) Enter amount 3D line 344 of Schedule 1. on",
+    "column_header": "3B"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-32",
+   "page": 1,
+   "box": [
+    2074,
+    2897.0,
+    2376,
+    2957
+   ],
+   "kind": "text",
+   "label": "Depletion (add amounts 3A, 3B and 3C)",
+   "line_number": "170",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 3 Depletion I",
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "Depletion (add amounts 3A, 3B and 3C) Enter amount 3D line 344 of Schedule 1. on",
+    "column_header": "3B"
+   },
+   "tick_label": null
+  }
+ ]
+}

@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from .db_writes import SQLITE_WRITE_LOCK
+from .pdf_geometry import read_pdf_geometry
 
 
 def _normalize_report(
@@ -280,27 +281,36 @@ def _import_bbox_report(
     con.row_factory = sqlite3.Row
     try:
         artifact = con.execute("SELECT page_count FROM artifacts WHERE sha256=?", (source_sha,)).fetchone()
-        if artifact is None:
-            raise ValueError("source PDF SHA-256 is not present in the CRA catalog")
-        page_rows = con.execute(
-            "SELECT page_index,width,height,rotation FROM pages WHERE sha256=? ORDER BY page_index", (source_sha,),
-        ).fetchall()
-        if len(page_rows) != artifact["page_count"]:
-            raise ValueError("catalog page geometry is incomplete for this PDF")
+        catalogued_source = artifact is not None
+        if catalogued_source:
+            page_rows = con.execute(
+                "SELECT page_index,width,height,rotation FROM pages WHERE sha256=? ORDER BY page_index", (source_sha,),
+            ).fetchall()
+            if len(page_rows) != artifact["page_count"]:
+                raise ValueError("catalog page geometry is incomplete for this PDF")
+        else:
+            page_rows = [{
+                "page_index": page.page_index, "width": page.width,
+                "height": page.height, "rotation": page.rotation,
+            } for page in read_pdf_geometry(pdf_bytes)]
+            # bbox's widget assignments cannot be verified against the CRA
+            # catalog until this exact PDF has native-widget catalog data.
+            native_matches = {}
         candidates, rejected = _normalize_report(report, page_rows, native_matches)
-        if match_report is None and native_matches is None:
+        if catalogued_source and match_report is None and native_matches is None:
             native_matches, match_report = _link_native_widgets(con, source_sha, candidates)
             for _page_index, candidate in candidates:
                 key = candidate.get("bbox_record_id") or candidate["candidate_id"]
                 candidate["native_controls"] = native_matches.get(key, [])
         if trees and len(trees) != len(page_rows):
             raise ValueError("bbox handoff page trees do not cover every source page")
-        if match_report:
-            if provenance is not None and provenance.get("source_sha256") != source_sha:
-                raise ValueError("bbox match report is not pinned to the supplied PDF")
-            for page_no, tree in (trees or {}).items():
-                if not isinstance(tree, dict):
-                    raise ValueError(f"bbox page {page_no} tree must be an object")
+        native_matches_verified = catalogued_source
+        if provenance is not None and provenance.get("source_sha256") != source_sha:
+            raise ValueError("bbox handoff provenance is not pinned to the supplied PDF")
+        for page_no, tree in (trees or {}).items():
+            if not isinstance(tree, dict):
+                raise ValueError(f"bbox page {page_no} tree must be an object")
+        if match_report and catalogued_source:
             for control in match_report.get("controls", []):
                 if control.get("match") != "matched":
                     continue
@@ -311,6 +321,15 @@ def _import_bbox_report(
                 if (widget is None or widget["page_index"] != control.get("page", 0) - 1
                         or widget["field_name"] != control.get("field_name")):
                     raise ValueError("bbox native-control link does not resolve to the pinned PDF widget")
+        elif match_report:
+            for control in match_report.get("controls", []):
+                if control.get("match") != "matched":
+                    continue
+                record_id = control.get("record")
+                if not isinstance(record_id, str) or record_id not in {
+                    candidate.get("bbox_record_id") for _, candidate in candidates
+                }:
+                    raise ValueError("bbox native-control match is missing its bbox record ID")
         rendered_pages = [dict(row) for row in page_rows]
         summary = {
             "schema": "cra.bbox-import/1", "form": report["form"], "source_sha256": source_sha,
@@ -321,7 +340,10 @@ def _import_bbox_report(
             "rejected_candidates": rejected,
             "rejected_candidate_count": len(rejected),
             "bbox_provenance": provenance,
-            "native_match_counts": (match_report or {}).get("counts"),
+            "native_match_counts": (match_report or {}).get("counts") if native_matches_verified else None,
+            "bbox_reported_native_match_counts_unverified": (
+                (match_report or {}).get("counts") if not native_matches_verified else None
+            ),
             "native_match_report": match_report,
             "import_status": "review_required", "writable": False,
             "source_pages": rendered_pages,
@@ -382,7 +404,10 @@ def _import_bbox_report(
                 "page_count": len(page_rows), "candidate_count": len(candidates),
                 "rejected_candidate_count": len(rejected),
                 "page_layout_count": len(trees or {}),
-                "native_match_counts": (match_report or {}).get("counts"),
+                "native_match_counts": (match_report or {}).get("counts") if native_matches_verified else None,
+                "bbox_reported_native_match_counts_unverified": (
+                    (match_report or {}).get("counts") if not native_matches_verified else None
+                ),
                 "confidence_counts": summary["confidence_counts"], "review_status": "review_required",
                 "writable": False}
     finally:

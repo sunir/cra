@@ -1,0 +1,433 @@
+{
+ "page": 5,
+ "fields": [
+  {
+   "id": "p5-0",
+   "page": 5,
+   "box": [
+    2035,
+    773.6,
+    2377,
+    848
+   ],
+   "kind": "text",
+   "label": "Part 3a = Amount from line 24 is positive",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p5-1",
+   "page": 5,
+   "box": [
+    2038,
+    851,
+    2374,
+    999
+   ],
+   "kind": "text",
+   "label": "Enter the amount from line 15. Enter this amount (in dollars and cents) on line 30800 of your",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p5-2",
+   "page": 5,
+   "box": [
+    2038,
+    1351,
+    2374,
+    1449
+   ],
+   "kind": "text",
+   "label": "CPP Enter overpayment: the amount from line 24. Enter this amount (in dollars and cents) on line 44800 of your return.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "CPP overpayment: Enter the amount from line 24. Enter this amount (in dollars and cents) line 44800 of return. on your",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-3",
+   "page": 5,
+   "box": [
+    2039,
+    1565,
+    2373,
+    1663
+   ],
+   "kind": "text",
+   "label": "continue at",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Part 3b Amount from line 24 is \"O\" or negative I If line 16 is positive \"O\", enter the amount from line 15 at line 30 and line 36, and or line 37. If not, enter the amount from line 14 and continue at line 31.",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-4",
+   "page": 5,
+   "box": [
+    1589,
+    1752,
+    1923,
+    1800
+   ],
+   "kind": "text",
+   "label": "Enter the amount from line 16 as a positive amount.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1850,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p5-5",
+   "page": 5,
+   "box": [
+    1586,
+    1835.6,
+    1927,
+    1910
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p5-6",
+   "page": 5,
+   "box": [
+    1851,
+    1813,
+    1925,
+    1910
+   ],
+   "kind": "text",
+   "label": "amount from line 19 or line 31. If not, enter \"O\". \u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p5-7",
+   "page": 5,
+   "box": [
+    2038,
+    1815,
+    2373,
+    1911
+   ],
+   "kind": "text",
+   "label": "amount from line 19 or line 31. If not, enter \"O\". \u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p5-8",
+   "page": 5,
+   "box": [
+    1585,
+    1915,
+    1927,
+    1974
+   ],
+   "kind": "text",
+   "label": "Line 31 minus line 32",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p5-9",
+   "page": 5,
+   "box": [
+    1851,
+    1925,
+    1925,
+    1974
+   ],
+   "kind": "text",
+   "label": "Line 31 minus line 32",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p5-10",
+   "page": 5,
+   "box": [
+    2036.5,
+    1038.0,
+    2375.0,
+    1087.5
+   ],
+   "kind": "text",
+   "label": "Amount from line 18",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-11",
+   "page": 5,
+   "box": [
+    2036.8,
+    1087.5,
+    2300.0,
+    1156.2
+   ],
+   "kind": "text",
+   "label": "Amount from line 22 (if any)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-12",
+   "page": 5,
+   "box": [
+    2300.0,
+    1100.0,
+    2375,
+    1156.2
+   ],
+   "kind": "text",
+   "label": "Amount from line 22 (if any)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-13",
+   "page": 5,
+   "box": [
+    2037.0,
+    1156.2,
+    2375.0,
+    1312.5
+   ],
+   "kind": "text",
+   "label": "Line Deduction Enter 26 this plus amount for line CPP 27 (in enhanced dollars and contributions cents) on line on 22215 employment of your return. income:",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 3,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-14",
+   "page": 5,
+   "box": [
+    2037.0,
+    1988.0,
+    2375,
+    2037.5
+   ],
+   "kind": "text",
+   "label": "Line 30 plus line 32",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-15",
+   "page": 5,
+   "box": [
+    2037.0,
+    2037.5,
+    2300.0,
+    2106.2
+   ],
+   "kind": "text",
+   "label": "If line 23 and line 33 are both positive, enter whichever is less. If not, enter \"0\".",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-16",
+   "page": 5,
+   "box": [
+    2300.0,
+    2050.0,
+    2375,
+    2106.2
+   ],
+   "kind": "text",
+   "label": "If line 23 and line 33 are both positive, enter whichever is less. If not, enter \"0\".",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-17",
+   "page": 5,
+   "box": [
+    2037.0,
+    2106.2,
+    2375.0,
+    2262.5
+   ],
+   "kind": "text",
+   "label": "Line Base line 58240 34 CPP plus contributions of line your 35. Form Enter 428. through this amount employment (in dollars and income: cents) on line 30800 of your return and",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 3,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  }
+ ]
+}

@@ -1,0 +1,823 @@
+{
+ "counts": {
+  "controls": 37,
+  "buttons": 2,
+  "matched": 28,
+  "unmatched": 7,
+  "matched_kind_agrees": 28,
+  "records": 41,
+  "records_with_no_control": 13,
+  "records_by_confidence": {
+   "sure": 28,
+   "likely": 4,
+   "review": 9
+  },
+  "sure_records_with_a_control": 27
+ },
+ "controls": [
+  {
+   "control_index": 0,
+   "field_name": "form1[0].#pageSet[0].Page1[0].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 1,
+   "box": [
+    2050.0,
+    12.5,
+    2450.0,
+    75.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 1,
+   "field_name": "form1[0].Page1[0].OTB[0].OEPTC[0].Line61180[0].CheckBox_line61180[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 61020. If you met any of these conditions and are applying for the 2026 Ontario energy and property tax credit, tick this box and complete Part A and Part B of this form.",
+   "page": 1,
+   "box": [
+    2087.5,
+    1862.5,
+    2137.5,
+    1912.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 2,
+   "field_name": "form1[0].Page1[0].OTB[0].NOEC[0].Line61140[0].Line61190_CheckBox[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 61040. If you met any of these conditions and are applying for the 2026 Northern Ontario energy credit, tick this box and complete Part A and Part B of this form.",
+   "page": 1,
+   "box": [
+    2087.5,
+    2550.0,
+    2137.5,
+    2600.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 3,
+   "field_name": "form1[0].Page1[0].OTB[0].OTB-Payment[0].Line61060[0].Line61090_CheckBox[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 61060. By ticking this box, you are choosing to wait until June 2027 to get your 2026 Ontario trillium benefit entitlement. You will get your Ontario trillium benefit in one payment at the end of the benefit year, June 2027, instead of receiving it monthly from July 2026 to June 2027.",
+   "page": 1,
+   "box": [
+    2087.5,
+    2812.5,
+    2137.5,
+    2862.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 4,
+   "field_name": "form1[0].#pageSet[0].Page1[1].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 2,
+   "box": [
+    2050.0,
+    12.5,
+    2450.0,
+    75.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 5,
+   "field_name": "form1[0].Page2[0].OSHPTG[0].Line61070[0].Line61070_CheckBox[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 61070. If you met the conditions above and are applying for the 2026 Ontario senior homeowners' property tax grant, tick this box. Enter the total amount of property tax paid on line 61120 in Part A and complete Part B of this form.",
+   "page": 2,
+   "box": [
+    2087.5,
+    487.5,
+    2137.5,
+    537.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p2-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 6,
+   "field_name": "form1[0].Page2[0].PartA[0].Line61080[0].Line61080_CheckBox[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 61080. If, on December 31, 2025, you and your spouse or common-law partner occupied separate principal residences for medical reasons and you are choosing to apply individually for the Ontario energy and property tax credit, the Northern Ontario energy credit, or the Ontario senior homeowners' property tax grant, tick this box and enter your spouse's or common-law partner's address in Part C of this form.",
+   "page": 2,
+   "box": [
+    2087.5,
+    862.5,
+    2137.5,
+    912.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p2-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 7,
+   "field_name": "form1[0].Page2[0].PartA[0].Line61100[0].Line61100_Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 61100. Enter the total amount of rent paid for your principal residence, including a private long-term care home, in Ontario for 2025. Do not include rent paid for a principal residence that was not subject to property tax. If you lived in a subsidized housing unit, check with your landlord to find out if property tax was paid for your unit.",
+   "page": 2,
+   "box": [
+    2087.5,
+    1062.5,
+    2425.0,
+    1109.5
+   ],
+   "match": "matched",
+   "record": "p2-0",
+   "iou": 0.895,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 8,
+   "field_name": "form1[0].Page2[0].PartA[0].Line61120[0].Line61120_Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 61120. Enter the total amount of property tax paid for your principal residence in Ontario for 2025. If your municipality let you defer all or part of your 2025 property tax, enter only the amount of property tax actually paid to the municipality for the year.",
+   "page": 2,
+   "box": [
+    2087.5,
+    1225.0,
+    2425.0,
+    1272.0
+   ],
+   "match": "matched",
+   "record": "p2-3",
+   "iou": 0.858,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 9,
+   "field_name": "form1[0].Page2[0].PartA[0].Line61140[0].Line61140_CheckBox[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 61140. If you resided in a designated student residence in Ontario in 2025, tick this box.",
+   "page": 2,
+   "box": [
+    2087.5,
+    1287.5,
+    2137.5,
+    1337.5
+   ],
+   "match": "matched",
+   "record": "p2-4",
+   "iou": 0.857,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 10,
+   "field_name": "form1[0].Page2[0].PartA[0].Line61210[0].Line61210_Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 61210. If you lived on a reserve, enter the total amount of home energy costs, like electricity and heat, paid for your principal residence in Ontario for 2025.",
+   "page": 2,
+   "box": [
+    2087.5,
+    1400.0,
+    2425.0,
+    1447.0
+   ],
+   "match": "matched",
+   "record": "p2-1",
+   "iou": 0.893,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 11,
+   "field_name": "form1[0].Page2[0].PartA[0].Line61230[0].Line61230_Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 61230. Enter the total amount paid for your accommodation in a public long-term care home or non-profit long-term care home in Ontario for 2025.",
+   "page": 2,
+   "box": [
+    2087.5,
+    1512.5,
+    2425.0,
+    1559.5
+   ],
+   "match": "matched",
+   "record": "p2-2",
+   "iou": 0.912,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 12,
+   "field_name": "form1[0].Page2[0].PartB[0].Table[0].Row1[0].Cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Address. Row 1.",
+   "page": 2,
+   "box": [
+    103.0,
+    2228.0,
+    634.5,
+    2297.0
+   ],
+   "match": "matched",
+   "record": "p2-6",
+   "iou": 0.968,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 13,
+   "field_name": "form1[0].Page2[0].PartB[0].Table[0].Row1[0].Cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Postal Code. 6 characters. Row 1. ",
+   "page": 2,
+   "box": [
+    640.5,
+    2228.0,
+    859.5,
+    2297.0
+   ],
+   "match": "matched",
+   "record": "p2-7",
+   "iou": 0.953,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 14,
+   "field_name": "form1[0].Page2[0].PartB[0].Table[0].Row1[0].Cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Number of months resident in 2025. Row 1. ",
+   "page": 2,
+   "box": [
+    865.5,
+    2228.0,
+    1222.0,
+    2297.0
+   ],
+   "match": "matched",
+   "record": "p2-8",
+   "iou": 0.963,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 15,
+   "field_name": "form1[0].Page2[0].PartB[0].Table[0].Row1[0].Cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Amount paid for 2025. Row 1.",
+   "page": 2,
+   "box": [
+    1228.0,
+    2228.0,
+    1509.5,
+    2297.0
+   ],
+   "match": "matched",
+   "record": "p2-9",
+   "iou": 0.958,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 16,
+   "field_name": "form1[0].Page2[0].PartB[0].Table[0].Row1[0].Cell5_CheckBox[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Tick this box if it is a long-term care home. Row 1.",
+   "page": 2,
+   "box": [
+    1707.5,
+    2237.5,
+    1757.5,
+    2287.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p2-10",
+   "iou": 0.145
+  },
+  {
+   "control_index": 17,
+   "field_name": "form1[0].Page2[0].PartB[0].Table[0].Row1[0].Cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Name of landlord, municipality, or supplier payment was made to. Row 1. ",
+   "page": 2,
+   "box": [
+    1940.5,
+    2228.0,
+    2447.0,
+    2297.0
+   ],
+   "match": "matched",
+   "record": "p2-12",
+   "iou": 0.967,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 18,
+   "field_name": "form1[0].Page2[0].PartB[0].Table[0].Row2[0].Cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Address. Row 2. ",
+   "page": 2,
+   "box": [
+    103.0,
+    2303.0,
+    634.5,
+    2372.0
+   ],
+   "match": "matched",
+   "record": "p2-13",
+   "iou": 0.91,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 19,
+   "field_name": "form1[0].Page2[0].PartB[0].Table[0].Row2[0].Cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Postal Code. 6 characters. Row 2. ",
+   "page": 2,
+   "box": [
+    640.5,
+    2303.0,
+    859.5,
+    2372.0
+   ],
+   "match": "matched",
+   "record": "p2-14",
+   "iou": 0.895,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 20,
+   "field_name": "form1[0].Page2[0].PartB[0].Table[0].Row2[0].Cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Number of months resident in 2025. Row 2. ",
+   "page": 2,
+   "box": [
+    865.5,
+    2303.0,
+    1222.0,
+    2372.0
+   ],
+   "match": "matched",
+   "record": "p2-15",
+   "iou": 0.905,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 21,
+   "field_name": "form1[0].Page2[0].PartB[0].Table[0].Row2[0].Cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Amount paid for 2025. Row 2. ",
+   "page": 2,
+   "box": [
+    1228.0,
+    2303.0,
+    1509.5,
+    2372.0
+   ],
+   "match": "matched",
+   "record": "p2-16",
+   "iou": 0.901,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 22,
+   "field_name": "form1[0].Page2[0].PartB[0].Table[0].Row2[0].Cell5_CheckBox[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Tick this box if it is a long-term care home. Row 2.",
+   "page": 2,
+   "box": [
+    1707.5,
+    2312.5,
+    1757.5,
+    2362.5
+   ],
+   "match": "matched",
+   "record": "p2-20",
+   "iou": 0.836,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 23,
+   "field_name": "form1[0].Page2[0].PartB[0].Table[0].Row2[0].Cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Name of landlord, municipality, or supplier payment was made to. Row 2. ",
+   "page": 2,
+   "box": [
+    1940.5,
+    2303.0,
+    2447.0,
+    2372.0
+   ],
+   "match": "matched",
+   "record": "p2-19",
+   "iou": 0.909,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 24,
+   "field_name": "form1[0].Page2[0].PartB[0].Table[0].Row3[0].Cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Address. Row 3.",
+   "page": 2,
+   "box": [
+    103.0,
+    2378.0,
+    634.5,
+    2447.0
+   ],
+   "match": "matched",
+   "record": "p2-21",
+   "iou": 0.91,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 25,
+   "field_name": "form1[0].Page2[0].PartB[0].Table[0].Row3[0].Cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Postal Code. 6 characters. Row 3. ",
+   "page": 2,
+   "box": [
+    640.5,
+    2378.0,
+    859.5,
+    2447.0
+   ],
+   "match": "matched",
+   "record": "p2-22",
+   "iou": 0.895,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 26,
+   "field_name": "form1[0].Page2[0].PartB[0].Table[0].Row3[0].Cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Number of months resident in 2025. Row 3. ",
+   "page": 2,
+   "box": [
+    865.5,
+    2378.0,
+    1222.0,
+    2447.0
+   ],
+   "match": "matched",
+   "record": "p2-23",
+   "iou": 0.905,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 27,
+   "field_name": "form1[0].Page2[0].PartB[0].Table[0].Row3[0].Cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Amount paid for 2025. Row 3. ",
+   "page": 2,
+   "box": [
+    1228.0,
+    2378.0,
+    1509.5,
+    2447.0
+   ],
+   "match": "matched",
+   "record": "p2-24",
+   "iou": 0.901,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 28,
+   "field_name": "form1[0].Page2[0].PartB[0].Table[0].Row3[0].Cell5_CheckBox[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Tick this box if it is a long-term care home. Row 3.",
+   "page": 2,
+   "box": [
+    1707.5,
+    2387.5,
+    1757.5,
+    2437.5
+   ],
+   "match": "matched",
+   "record": "p2-28",
+   "iou": 0.836,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 29,
+   "field_name": "form1[0].Page2[0].PartB[0].Table[0].Row3[0].Cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Name of landlord, municipality, or supplier payment was made to. Row 3. ",
+   "page": 2,
+   "box": [
+    1940.5,
+    2378.0,
+    2447.0,
+    2447.0
+   ],
+   "match": "matched",
+   "record": "p2-27",
+   "iou": 0.909,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 30,
+   "field_name": "form1[0].Page2[0].PartB[0].Table[0].Row4[0].Cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Address. Row 4. ",
+   "page": 2,
+   "box": [
+    103.0,
+    2453.0,
+    634.5,
+    2522.0
+   ],
+   "match": "matched",
+   "record": "p2-29",
+   "iou": 0.91,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 31,
+   "field_name": "form1[0].Page2[0].PartB[0].Table[0].Row4[0].Cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Postal Code. 6 characters. Row 4. ",
+   "page": 2,
+   "box": [
+    640.5,
+    2453.0,
+    859.5,
+    2522.0
+   ],
+   "match": "matched",
+   "record": "p2-30",
+   "iou": 0.895,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 32,
+   "field_name": "form1[0].Page2[0].PartB[0].Table[0].Row4[0].Cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Number of months resident in 2025. Row 4. ",
+   "page": 2,
+   "box": [
+    865.5,
+    2453.0,
+    1222.0,
+    2522.0
+   ],
+   "match": "matched",
+   "record": "p2-31",
+   "iou": 0.905,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 33,
+   "field_name": "form1[0].Page2[0].PartB[0].Table[0].Row4[0].Cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Amount paid for 2025. Row 4. ",
+   "page": 2,
+   "box": [
+    1228.0,
+    2453.0,
+    1509.5,
+    2522.0
+   ],
+   "match": "matched",
+   "record": "p2-32",
+   "iou": 0.901,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 34,
+   "field_name": "form1[0].Page2[0].PartB[0].Table[0].Row4[0].Cell5_CheckBox[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Tick this box if it is a long-term care home. Row 4.",
+   "page": 2,
+   "box": [
+    1707.5,
+    2462.5,
+    1757.5,
+    2512.5
+   ],
+   "match": "matched",
+   "record": "p2-36",
+   "iou": 0.841,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 35,
+   "field_name": "form1[0].Page2[0].PartB[0].Table[0].Row4[0].Cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Name of landlord, municipality, or supplier payment was made to. Row 4. ",
+   "page": 2,
+   "box": [
+    1940.5,
+    2453.0,
+    2447.0,
+    2522.0
+   ],
+   "match": "matched",
+   "record": "p2-35",
+   "iou": 0.909,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 36,
+   "field_name": "form1[0].Page2[0].PartC[0].Address[0].Address_Box[0].HomeRenovation_AddressBox[0]",
+   "field_type": "Text",
+   "tooltip": "If, on December 31, 2025, you and your spouse or common-law partner occupied separate principal residences in Ontario for medical reasons and you are choosing to apply individually for the the Ontario energy and property tax credit, the Northern Ontario energy credit, or the Ontario senior homeowners' property tax grant, enter your spouse's or common-law partner's address.",
+   "page": 2,
+   "box": [
+    1512.5,
+    2687.5,
+    2412.5,
+    2837.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p2-38",
+   "iou": 0.325
+  }
+ ],
+ "records_with_no_control": [
+  {
+   "record": "p1-0",
+   "page": 1,
+   "box": [
+    99,
+    997,
+    2451,
+    1061
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-5",
+   "page": 2,
+   "box": [
+    2137.5,
+    1279.7,
+    2425.0,
+    1337.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-10",
+   "page": 2,
+   "box": [
+    1512.5,
+    2226.8,
+    1757.5,
+    2297.3
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-11",
+   "page": 2,
+   "box": [
+    1757.5,
+    2226.8,
+    1937.5,
+    2297.3
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-17",
+   "page": 2,
+   "box": [
+    1512.5,
+    2293.8,
+    1707.5,
+    2368.8
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-18",
+   "page": 2,
+   "box": [
+    1757.5,
+    2293.8,
+    1937.5,
+    2368.8
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-25",
+   "page": 2,
+   "box": [
+    1512.5,
+    2368.8,
+    1707.5,
+    2443.8
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-26",
+   "page": 2,
+   "box": [
+    1757.5,
+    2368.8,
+    1937.5,
+    2443.8
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-33",
+   "page": 2,
+   "box": [
+    1512.5,
+    2443.8,
+    1707.5,
+    2518.8
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-34",
+   "page": 2,
+   "box": [
+    1757.5,
+    2443.8,
+    1937.5,
+    2518.8
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-37",
+   "page": 2,
+   "box": [
+    1515,
+    2690,
+    2411,
+    2737
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p2-38",
+   "page": 2,
+   "box": [
+    1515,
+    2738,
+    2411,
+    2787
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p2-39",
+   "page": 2,
+   "box": [
+    1515,
+    2788,
+    2411,
+    2837
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  }
+ ]
+}

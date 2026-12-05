@@ -1,0 +1,631 @@
+{
+ "page": 2,
+ "fields": [
+  {
+   "id": "p2-0",
+   "page": 2,
+   "box": [
+    2401,
+    374,
+    2422,
+    403
+   ],
+   "kind": "tick",
+   "label": "2",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 2,
+    "row_label": null,
+    "column_header": "1"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-1",
+   "page": 2,
+   "box": [
+    103,
+    635.6,
+    344,
+    710
+   ],
+   "kind": "text",
+   "label": "Line",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Base amount"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-2",
+   "page": 2,
+   "box": [
+    2036,
+    635.6,
+    2376,
+    710
+   ],
+   "kind": "text",
+   "label": "5",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": null,
+    "column_header": "17,219.00"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-3",
+   "page": 2,
+   "box": [
+    2039,
+    726,
+    2374,
+    824
+   ],
+   "kind": "text",
+   "label": "Enter this amount on line 58440 of your Form AB428. (maximum $30,141)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p2-4",
+   "page": 2,
+   "box": [
+    1624,
+    350.0,
+    1964.5,
+    412.5
+   ],
+   "kind": "text",
+   "label": "Maximum amount 12,922/00",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1887.5,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "Maximum amount",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-5",
+   "page": 2,
+   "box": [
+    1624,
+    650.0,
+    1964.5,
+    712.5
+   ],
+   "kind": "text",
+   "label": "Line 2 minus line 5 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1887.5,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 4,
+    "column": 2,
+    "row_label": "Line 2 minus line 5 (if negative, \"0\") enter",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-6",
+   "page": 2,
+   "box": [
+    1211,
+    1436.6,
+    1551,
+    1511
+   ],
+   "kind": "text",
+   "label": "dependant claimed by you or another person",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58480 Disability amount transferred from dependant a - -",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p2-7",
+   "page": 2,
+   "box": [
+    1211,
+    1577,
+    1551,
+    1636
+   ],
+   "kind": "text",
+   "label": "Line 3 minus line 4 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58480 Disability amount transferred from dependant a - -",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p2-8",
+   "page": 2,
+   "box": [
+    1624,
+    1560.6,
+    1965,
+    1635
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58480 Disability amount transferred from dependant a - -",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p2-9",
+   "page": 2,
+   "box": [
+    1623,
+    1640,
+    1965,
+    1699
+   ],
+   "kind": "text",
+   "label": "Line 2 minus line 5 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58480 Disability amount transferred from dependant a - -",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p2-10",
+   "page": 2,
+   "box": [
+    2036,
+    1623.6,
+    2377,
+    1698
+   ],
+   "kind": "text",
+   "label": "Line 2 minus line 5 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58480 Disability amount transferred from dependant a - -",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p2-11",
+   "page": 2,
+   "box": [
+    2035,
+    1702,
+    2377,
+    1761
+   ],
+   "kind": "text",
+   "label": "(maximum $30,141)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58480 Disability amount transferred from dependant a - -",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p2-12",
+   "page": 2,
+   "box": [
+    2036,
+    1764,
+    2377,
+    1823
+   ],
+   "kind": "text",
+   "label": "Enter the amount from line 36 of the dependant's Form AB428.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58480 Disability amount transferred from dependant a - -",
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Enter the from line 36 of the dependant's Form AB428. amount"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-13",
+   "page": 2,
+   "box": [
+    2035,
+    1827,
+    2377,
+    1886
+   ],
+   "kind": "text",
+   "label": "Line 7 plus line 8",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58480 Disability amount transferred from dependant a - -",
+   "table": {
+    "row": 1,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Enter the from line 36 of the dependant's Form AB428. amount"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-14",
+   "page": 2,
+   "box": [
+    2036,
+    1889,
+    2377,
+    1948
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58480 Disability amount transferred from dependant a - -",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p2-15",
+   "page": 2,
+   "box": [
+    2035,
+    1952,
+    2377,
+    2010
+   ],
+   "kind": "text",
+   "label": "Line 9 minus line 10 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58480 Disability amount transferred from dependant a - -",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p2-16",
+   "page": 2,
+   "box": [
+    2039,
+    2026,
+    2374,
+    2124
+   ],
+   "kind": "text",
+   "label": "amount from line 7 or line 11. Allowable amount for this dependant",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58480 Disability amount transferred from dependant a - -",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p2-17",
+   "page": 2,
+   "box": [
+    1211,
+    2469,
+    1552,
+    2536
+   ],
+   "kind": "text",
+   "label": "Medical expenses for other dependant",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58729 Allowable amount of medical for other dependants expenses I",
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Medical for other dependant expenses",
+    "column_header": "Dependant 1"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-18",
+   "page": 2,
+   "box": [
+    1624,
+    2469,
+    1965,
+    2536
+   ],
+   "kind": "text",
+   "label": "Medical expenses for other dependant",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58729 Allowable amount of medical for other dependants expenses I",
+   "table": {
+    "row": 1,
+    "column": 2,
+    "row_label": "Medical for other dependant expenses",
+    "column_header": "Dependant 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-19",
+   "page": 2,
+   "box": [
+    2036,
+    2469,
+    2377,
+    2536
+   ],
+   "kind": "text",
+   "label": "Medical expenses for other dependant",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58729 Allowable amount of medical for other dependants expenses I",
+   "table": {
+    "row": 1,
+    "column": 3,
+    "row_label": "Medical for other dependant expenses",
+    "column_header": "Dependant 3"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-20",
+   "page": 2,
+   "box": [
+    1211,
+    2573.6,
+    1552,
+    2648
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58729 Allowable amount of medical for other dependants expenses I",
+   "table": {
+    "row": 3,
+    "column": 1,
+    "row_label": "Form AB428.",
+    "column_header": "Dependant 1"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-21",
+   "page": 2,
+   "box": [
+    1624,
+    2573.6,
+    1965,
+    2648
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58729 Allowable amount of medical for other dependants expenses I",
+   "table": {
+    "row": 3,
+    "column": 2,
+    "row_label": "Form AB428.",
+    "column_header": "Dependant 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-22",
+   "page": 2,
+   "box": [
+    2036,
+    2573.6,
+    2377,
+    2648
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58729 Allowable amount of medical for other dependants expenses I",
+   "table": {
+    "row": 3,
+    "column": 3,
+    "row_label": "Form AB428.",
+    "column_header": "Dependant 3"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-23",
+   "page": 2,
+   "box": [
+    1210,
+    2652,
+    1552,
+    2711
+   ],
+   "kind": "text",
+   "label": "Line 1 minus line 2 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58729 Allowable amount of medical for other dependants expenses I",
+   "table": {
+    "row": 4,
+    "column": 1,
+    "row_label": "Line 1 minus line 2 (if negative, \"0\") enter Add the amounts from line 3 of columns 1, 2, and 3 (and Enter this line 58729 of Form AB428. amount on your",
+    "column_header": "Dependant 1"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-24",
+   "page": 2,
+   "box": [
+    1623,
+    2652,
+    1965,
+    2711
+   ],
+   "kind": "text",
+   "label": "Line 1 minus line 2 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58729 Allowable amount of medical for other dependants expenses I",
+   "table": {
+    "row": 4,
+    "column": 2,
+    "row_label": "Line 1 minus line 2 (if negative, \"0\") enter Add the amounts from line 3 of columns 1, 2, and 3 (and Enter this line 58729 of Form AB428. amount on your",
+    "column_header": "Dependant 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-25",
+   "page": 2,
+   "box": [
+    2035,
+    2652,
+    2377,
+    2836
+   ],
+   "kind": "text",
+   "label": "Add Line Enter the 1 this minus amounts amount line 2 from on (if line negative, line 58729 3 of columns enter of your \"0\") Form 1, 2, and AB428. 3 (and others, if any).",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58729 Allowable amount of medical for other dependants expenses I",
+   "table": {
+    "row": 4,
+    "column": 3,
+    "row_label": "Line 1 minus line 2 (if negative, \"0\") enter Add the amounts from line 3 of columns 1, 2, and 3 (and Enter this line 58729 of Form AB428. amount on your",
+    "column_header": "Dependant 3"
+   },
+   "tick_label": null
+  }
+ ]
+}

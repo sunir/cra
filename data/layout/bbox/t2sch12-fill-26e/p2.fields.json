@@ -1,0 +1,818 @@
+{
+ "page": 2,
+ "fields": [
+  {
+   "id": "p2-0",
+   "page": 2,
+   "box": [
+    74,
+    125.0,
+    152,
+    185
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p2-1",
+   "page": 2,
+   "box": [
+    1223,
+    125.0,
+    2476,
+    185
+   ],
+   "kind": "text",
+   "label": "Part 4 I Cumulative Canadian exploration expenses",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p2-2",
+   "page": 2,
+   "box": [
+    1574,
+    190,
+    2426,
+    224
+   ],
+   "kind": "text",
+   "label": "Part 4 Cumulative Canadian exploration expenses",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p2-3",
+   "page": 2,
+   "box": [
+    100.0,
+    225.0,
+    1575.0,
+    287.1
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-4",
+   "page": 2,
+   "box": [
+    1575.1,
+    349.8,
+    2000.0,
+    412.2
+   ],
+   "kind": "text",
+   "label": "Add: current-year expenses, excluding expenses incurred under look-back rule",
+   "line_number": "250",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "205 Add: current-year expenses, excluding expenses incurred under look-back rule",
+    "column_header": "Regular expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-5",
+   "page": 2,
+   "box": [
+    2000.0,
+    349.8,
+    2425.0,
+    412.2
+   ],
+   "kind": "text",
+   "label": "Add: current-year expenses, excluding expenses incurred under look-back rule 205",
+   "line_number": "205",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "205 Add: current-year expenses, excluding expenses incurred under look-back rule",
+    "column_header": "Successor expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-6",
+   "page": 2,
+   "box": [
+    1575.1,
+    412.2,
+    2000.0,
+    474.8
+   ],
+   "kind": "text",
+   "label": "Add: current-year expenses under look-back rule [subsection 66(12.66)]",
+   "line_number": "205",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 3,
+    "column": 1,
+    "row_label": "206 Add: under look-back rule [subsection 66(12.66)] current-year expenses",
+    "column_header": "Regular expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-7",
+   "page": 2,
+   "box": [
+    2000.0,
+    412.2,
+    2425.0,
+    474.8
+   ],
+   "kind": "text",
+   "label": "Add: current-year expenses under look-back rule [subsection 66(12.66)] 206",
+   "line_number": "206",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 3,
+    "column": 2,
+    "row_label": "206 Add: under look-back rule [subsection 66(12.66)] current-year expenses",
+    "column_header": "Successor expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-8",
+   "page": 2,
+   "box": [
+    1575.1,
+    474.8,
+    2000.0,
+    537.5
+   ],
+   "kind": "text",
+   "label": "Add: reclassified Canadian development expenses under subsections 66.1(9) and 66.7(9)",
+   "line_number": "206",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 4,
+    "column": 1,
+    "row_label": "210 255 Add: reclassified Canadian development under subsections 66.1(9) and 66.7(9) expenses",
+    "column_header": "Regular expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-9",
+   "page": 2,
+   "box": [
+    2000.0,
+    474.8,
+    2425.0,
+    537.5
+   ],
+   "kind": "text",
+   "label": "Add: reclassified Canadian development expenses under subsections 66.1(9) and 66.7(9) 210",
+   "line_number": "210",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 4,
+    "column": 2,
+    "row_label": "210 255 Add: reclassified Canadian development under subsections 66.1(9) and 66.7(9) expenses",
+    "column_header": "Successor expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-10",
+   "page": 2,
+   "box": [
+    1575.1,
+    537.5,
+    2000.0,
+    599.9
+   ],
+   "kind": "text",
+   "label": "Add: amount transferred on amalgamation or windup of subsidiary 4",
+   "line_number": "210",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 5,
+    "column": 1,
+    "row_label": "215 260 Add: amount transferred amalgamation windup of subsidiary 4 on or",
+    "column_header": "Regular expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-11",
+   "page": 2,
+   "box": [
+    2000.0,
+    537.5,
+    2425.0,
+    599.9
+   ],
+   "kind": "text",
+   "label": "Add: amount transferred on amalgamation or windup of subsidiary 4 215",
+   "line_number": "215",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 5,
+    "column": 2,
+    "row_label": "215 260 Add: amount transferred amalgamation windup of subsidiary 4 on or",
+    "column_header": "Successor expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-12",
+   "page": 2,
+   "box": [
+    100.0,
+    662.2,
+    1575.1,
+    724.9
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": "215",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 7,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-13",
+   "page": 2,
+   "box": [
+    2000.0,
+    662.2,
+    2425.0,
+    724.9
+   ],
+   "kind": "text",
+   "label": "Add: Canadian renewable and conservation expenses 217",
+   "line_number": "217",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 7,
+    "column": 2,
+    "row_label": null,
+    "column_header": "Successor expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-14",
+   "page": 2,
+   "box": [
+    1575.1,
+    724.9,
+    2000.0,
+    787.2
+   ],
+   "kind": "text",
+   "label": "Add: other additions 220",
+   "line_number": "220",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 8,
+    "column": 1,
+    "row_label": "Add: other additions 220",
+    "column_header": "Regular expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-15",
+   "page": 2,
+   "box": [
+    2000.0,
+    724.9,
+    2425.0,
+    787.2
+   ],
+   "kind": "text",
+   "label": "Add: other additions 220",
+   "line_number": "220",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 8,
+    "column": 2,
+    "row_label": "Add: other additions 220",
+    "column_header": "Successor expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-16",
+   "page": 2,
+   "box": [
+    1575.1,
+    787.2,
+    2000.0,
+    849.8
+   ],
+   "kind": "text",
+   "label": "Deduct: government assistance and grants",
+   "line_number": "220",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 9,
+    "column": 1,
+    "row_label": "225 Deduct: government assistance and grants",
+    "column_header": "Regular expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-17",
+   "page": 2,
+   "box": [
+    2000.0,
+    787.2,
+    2425.0,
+    849.8
+   ],
+   "kind": "text",
+   "label": "Deduct: government assistance and grants 225",
+   "line_number": "225",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 9,
+    "column": 2,
+    "row_label": "225 Deduct: government assistance and grants",
+    "column_header": "Successor expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-18",
+   "page": 2,
+   "box": [
+    1575.1,
+    849.8,
+    2000.0,
+    912.0
+   ],
+   "kind": "text",
+   "label": "Deduct: other deductions or transfers",
+   "line_number": "225",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 10,
+    "column": 1,
+    "row_label": "230 280 Deduct: other deductions transfers or",
+    "column_header": "Regular expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-19",
+   "page": 2,
+   "box": [
+    2000.0,
+    849.8,
+    2425.0,
+    912.0
+   ],
+   "kind": "text",
+   "label": "Deduct: other deductions or transfers 230",
+   "line_number": "230",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 10,
+    "column": 2,
+    "row_label": "230 280 Deduct: other deductions transfers or",
+    "column_header": "Successor expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-20",
+   "page": 2,
+   "box": [
+    1575.1,
+    912.0,
+    2000.0,
+    974.9
+   ],
+   "kind": "text",
+   "label": "Deduct: amount transferred on disposition of resource property to successor 240",
+   "line_number": "240",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 11,
+    "column": 1,
+    "row_label": "240 290 Deduct: amount transferred on disposition of resource property to successor",
+    "column_header": "Regular expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-21",
+   "page": 2,
+   "box": [
+    2000.0,
+    912.0,
+    2425.0,
+    974.9
+   ],
+   "kind": "text",
+   "label": "Deduct: amount transferred on disposition of resource property to successor 240",
+   "line_number": "240",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 11,
+    "column": 2,
+    "row_label": "240 290 Deduct: amount transferred on disposition of resource property to successor",
+    "column_header": "Successor expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-22",
+   "page": 2,
+   "box": [
+    2000.0,
+    974.9,
+    2425.0,
+    1075.0
+   ],
+   "kind": "text",
+   "label": "Deduct: current under a and flow-through previous-year share Canadian agreement exploration expenses renounced in the year 243",
+   "line_number": "243",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 12,
+    "column": 2,
+    "row_label": "243 Deduct: current and previous-year Canadian exploration expenses renounced in the year under flow-through share agreement a",
+    "column_header": "Successor expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-23",
+   "page": 2,
+   "box": [
+    1575.1,
+    1075.0,
+    2000.0,
+    1137.5
+   ],
+   "kind": "text",
+   "label": "Deduct: expenses renounced under look-back rule [subsection 66(12.66)]",
+   "line_number": "243",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 13,
+    "column": 1,
+    "row_label": "244 Deduct: renounced under look-back rule [subsection 66(12.66)] expenses",
+    "column_header": "Regular expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-24",
+   "page": 2,
+   "box": [
+    2000.0,
+    1075.0,
+    2425.0,
+    1137.5
+   ],
+   "kind": "text",
+   "label": "Deduct: expenses renounced under look-back rule [subsection 66(12.66)] 244",
+   "line_number": "244",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 13,
+    "column": 2,
+    "row_label": "244 Deduct: renounced under look-back rule [subsection 66(12.66)] expenses",
+    "column_header": "Successor expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-25",
+   "page": 2,
+   "box": [
+    1575.0,
+    1137.5,
+    2000.0,
+    1199.8
+   ],
+   "kind": "text",
+   "label": "Amount available 5",
+   "line_number": "244",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 14,
+    "column": 1,
+    "row_label": "Amount available 5",
+    "column_header": "Regular expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-26",
+   "page": 2,
+   "box": [
+    2000.0,
+    1137.5,
+    2425.0,
+    1199.8
+   ],
+   "kind": "text",
+   "label": "Amount available 5",
+   "line_number": "290",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 14,
+    "column": 2,
+    "row_label": "Amount available 5",
+    "column_header": "Successor expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-27",
+   "page": 2,
+   "box": [
+    1638,
+    1201.0,
+    1999,
+    1261
+   ],
+   "kind": "text",
+   "label": "Deduct: current-year claim under subsections 66.1(2) or 66.1(3) and 66.7(3) 6 245",
+   "line_number": "245",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p2-28",
+   "page": 2,
+   "box": [
+    2063,
+    1201.0,
+    2426,
+    1261
+   ],
+   "kind": "text",
+   "label": "Deduct: current-year claim under subsections 66.1(2) or 66.1(3) and 66.7(3) 6 245 295",
+   "line_number": "295",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p2-29",
+   "page": 2,
+   "box": [
+    2061,
+    1364.0,
+    2364,
+    1424
+   ],
+   "kind": "text",
+   "label": "Claim for the year under subsections 66.1(2) or 66.1 1(3) (from line 245)",
+   "line_number": "299",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p2-30",
+   "page": 2,
+   "box": [
+    2061,
+    1426,
+    2364,
+    1485
+   ],
+   "kind": "text",
+   "label": "Claim for the year under subsection 66.7(3) (from line 295) -",
+   "line_number": "299",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p2-31",
+   "page": 2,
+   "box": [
+    2061,
+    1490,
+    2364,
+    1549
+   ],
+   "kind": "text",
+   "label": "Canadian exploration expenses (amount 4A plus amount 4B)",
+   "line_number": "299",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p2-32",
+   "page": 2,
+   "box": [
+    2061,
+    1497.0,
+    2364,
+    1557
+   ],
+   "kind": "text",
+   "label": "Canadian exploration expenses (amount 4A plus amount 4B)",
+   "line_number": "299",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  }
+ ]
+}

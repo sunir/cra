@@ -1,0 +1,130 @@
+{
+ "page": 5,
+ "fields": [
+  {
+   "id": "p5-0",
+   "page": 5,
+   "box": [
+    2036,
+    1939,
+    2377,
+    1998
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Infirm dependant's net from line 23600 of their return income",
+    "column_header": "28,798100"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-1",
+   "page": 5,
+   "box": [
+    2039,
+    2014,
+    2374,
+    2111
+   ],
+   "kind": "text",
+   "label": "Line 1 minus line 2 (if negative, enter \"0\") (maximum $8,601)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p5-2",
+   "page": 5,
+   "box": [
+    2039,
+    2115,
+    2126,
+    2186
+   ],
+   "kind": "text",
+   "label": "dependants.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Enter line 30450 of return the total of allowable amounts claimed for all on your",
+    "column_header": "dependants."
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-3",
+   "page": 5,
+   "box": [
+    2039,
+    2189,
+    2126,
+    2236
+   ],
+   "kind": "text",
+   "label": "Enter the number of dependants you are claiming this amount for. 51120",
+   "line_number": "51120",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Enter the number of dependants claiming this amount for. you are",
+    "column_header": "dependants."
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-4",
+   "page": 5,
+   "box": [
+    1512.5,
+    1650.0,
+    2375.0,
+    1750.0
+   ],
+   "kind": "text",
+   "label": "First and last name",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "First and last name",
+    "column_header": null
+   },
+   "tick_label": null
+  }
+ ]
+}

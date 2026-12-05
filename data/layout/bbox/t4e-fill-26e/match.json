@@ -1,0 +1,1199 @@
+{
+ "counts": {
+  "controls": 60,
+  "buttons": 2,
+  "matched": 44,
+  "unmatched": 14,
+  "matched_kind_agrees": 44,
+  "records": 55,
+  "records_with_no_control": 11,
+  "records_by_confidence": {
+   "sure": 34,
+   "likely": 20,
+   "review": 1
+  },
+  "sure_records_with_a_control": 24
+ },
+ "controls": [
+  {
+   "control_index": 0,
+   "field_name": "form1[0].#pageSet[0].Page1[0].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 1,
+   "box": [
+    2145.0,
+    12.5,
+    2475.0,
+    72.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 1,
+   "field_name": "form1[0].Page1[0].Slip1[0].Year[0].Slip1Year[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Date. Year 4 digits.",
+   "page": 1,
+   "box": [
+    156.0,
+    231.0,
+    354.0,
+    270.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-4",
+   "iou": 0.418
+  },
+  {
+   "control_index": 2,
+   "field_name": "form1[0].Page1[0].Slip1[0].Box7[0].Slip1Box7[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Box 7. Repayment rate.",
+   "page": 1,
+   "box": [
+    366.0,
+    231.0,
+    564.0,
+    270.0
+   ],
+   "match": "matched",
+   "record": "p1-0",
+   "iou": 0.735,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 3,
+   "field_name": "form1[0].Page1[0].Slip1[0].Box14[0].Slip1Box14[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Box 14. Total benefits paid.",
+   "page": 1,
+   "box": [
+    576.0,
+    231.0,
+    924.0,
+    270.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-5",
+   "iou": 0.449
+  },
+  {
+   "control_index": 4,
+   "field_name": "form1[0].Page1[0].Slip1[0].Box15[0].Slip1Box15[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Box 15. Regular and other benefits paid.",
+   "page": 1,
+   "box": [
+    936.0,
+    231.0,
+    1284.0,
+    270.0
+   ],
+   "match": "matched",
+   "record": "p1-1",
+   "iou": 0.838,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 5,
+   "field_name": "form1[0].Page1[0].Slip1[0].Box17[0].Slip1Box17[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Box 17. Employment benefits and support measures paid.",
+   "page": 1,
+   "box": [
+    1296.0,
+    231.0,
+    1644.0,
+    270.0
+   ],
+   "match": "matched",
+   "record": "p1-6",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 6,
+   "field_name": "form1[0].Page1[0].Slip1[0].Box20[0].Slip1Box20[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Box 20. Taxable tuition assistance.",
+   "page": 1,
+   "box": [
+    1656.0,
+    231.0,
+    2004.0,
+    270.0
+   ],
+   "match": "matched",
+   "record": "p1-2",
+   "iou": 0.589,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 7,
+   "field_name": "form1[0].Page1[0].Slip1[0].Box21[0].Slip1Box21[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Box 21. Non-taxable tuition assistance.",
+   "page": 1,
+   "box": [
+    2016.0,
+    231.0,
+    2364.0,
+    270.0
+   ],
+   "match": "matched",
+   "record": "p1-3",
+   "iou": 0.754,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 8,
+   "field_name": "form1[0].Page1[0].Slip1[0].Box22[0].Slip1Box22[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Box 22. Income tax deducted.",
+   "page": 1,
+   "box": [
+    156.0,
+    381.0,
+    564.0,
+    420.0
+   ],
+   "match": "matched",
+   "record": "p1-7",
+   "iou": 0.729,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 9,
+   "field_name": "form1[0].Page1[0].Slip1[0].Box23[0].Slip1Box23[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Box 23. Quebec income tax deducted.",
+   "page": 1,
+   "box": [
+    576.0,
+    381.0,
+    924.0,
+    420.0
+   ],
+   "match": "matched",
+   "record": "p1-8",
+   "iou": 0.739,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 10,
+   "field_name": "form1[0].Page1[0].Slip1[0].Box12[0].Slip1Box12[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Box 12. Social insurance number. 9 digits.",
+   "page": 1,
+   "box": [
+    936.0,
+    381.0,
+    1359.0,
+    420.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-10",
+   "iou": 0.412
+  },
+  {
+   "control_index": 11,
+   "field_name": "form1[0].Page1[0].Slip1[0].RecipientsName[0].Slip1RecipientsName[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Recipient\u2019s name and address.",
+   "page": 1,
+   "box": [
+    156.0,
+    546.0,
+    1329.0,
+    759.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 12,
+   "field_name": "form1[0].Page1[0].Slip1[0].OtherInformation[0].Box1[0].Slip1Box1[0]",
+   "field_type": "ComboBox",
+   "tooltip": "Slip 1. Other information. See the next page. Box. Instance 1.",
+   "page": 1,
+   "box": [
+    1386.0,
+    381.0,
+    1494.0,
+    420.0
+   ],
+   "match": "matched",
+   "record": "p1-11",
+   "iou": 0.773,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 13,
+   "field_name": "form1[0].Page1[0].Slip1[0].OtherInformation[0].Amount1[0].Slip1Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Other information. See the next page. Amount. Instance 1.",
+   "page": 1,
+   "box": [
+    1521.0,
+    381.0,
+    1839.0,
+    420.0
+   ],
+   "match": "matched",
+   "record": "p1-12",
+   "iou": 0.809,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 14,
+   "field_name": "form1[0].Page1[0].Slip1[0].OtherInformation[0].Box2[0].Slip1Box2[0]",
+   "field_type": "ComboBox",
+   "tooltip": "Slip 1. Other information. See the next page. Box. Instance 2.",
+   "page": 1,
+   "box": [
+    1896.0,
+    381.0,
+    2004.0,
+    420.0
+   ],
+   "match": "matched",
+   "record": "p1-13",
+   "iou": 0.773,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 15,
+   "field_name": "form1[0].Page1[0].Slip1[0].OtherInformation[0].Amount2[0].Slip1Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Other information. See the next page. Amount. Instance 2.",
+   "page": 1,
+   "box": [
+    2031.0,
+    381.0,
+    2349.0,
+    420.0
+   ],
+   "match": "matched",
+   "record": "p1-14",
+   "iou": 0.809,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 16,
+   "field_name": "form1[0].Page1[0].Slip1[0].OtherInformation[0].Box3[0].Slip1Box3[0]",
+   "field_type": "ComboBox",
+   "tooltip": "Slip 1. Other information. See the next page. Box. Instance 3.",
+   "page": 1,
+   "box": [
+    1386.0,
+    486.0,
+    1494.0,
+    525.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-15",
+   "iou": 0.194
+  },
+  {
+   "control_index": 17,
+   "field_name": "form1[0].Page1[0].Slip1[0].OtherInformation[0].Amount3[0].Slip1Amount3[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Other information. See the next page. Amount. Instance 3.",
+   "page": 1,
+   "box": [
+    1521.0,
+    486.0,
+    1839.0,
+    525.0
+   ],
+   "match": "matched",
+   "record": "p1-15",
+   "iou": 0.572,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 18,
+   "field_name": "form1[0].Page1[0].Slip1[0].OtherInformation[0].Box4[0].Slip1Box4[0]",
+   "field_type": "ComboBox",
+   "tooltip": "Slip 1. Other information. See the next page. Box. Instance 4.",
+   "page": 1,
+   "box": [
+    1896.0,
+    486.0,
+    2004.0,
+    525.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-16",
+   "iou": 0.194
+  },
+  {
+   "control_index": 19,
+   "field_name": "form1[0].Page1[0].Slip1[0].OtherInformation[0].Amount4[0].Slip1Amount4[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Other information. See the next page. Amount. Instance 4.",
+   "page": 1,
+   "box": [
+    2031.0,
+    486.0,
+    2349.0,
+    525.0
+   ],
+   "match": "matched",
+   "record": "p1-16",
+   "iou": 0.572,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 20,
+   "field_name": "form1[0].Page1[0].Slip1[0].OtherInformation[0].Box5[0].Slip1Box5[0]",
+   "field_type": "ComboBox",
+   "tooltip": "Slip 1. Other information. See the next page. Box. Instance 5.",
+   "page": 1,
+   "box": [
+    1896.0,
+    583.5,
+    2004.0,
+    622.5
+   ],
+   "match": "matched",
+   "record": "p1-17",
+   "iou": 0.789,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 21,
+   "field_name": "form1[0].Page1[0].Slip1[0].OtherInformation[0].Amount5[0].Slip1Amount5[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Other information. See the next page. Amount. Instance 5.",
+   "page": 1,
+   "box": [
+    2031.0,
+    583.5,
+    2349.0,
+    622.5
+   ],
+   "match": "matched",
+   "record": "p1-18",
+   "iou": 0.827,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 22,
+   "field_name": "form1[0].Page1[0].Slip1[0].OtherInformation[0].Box6[0].Slip1Box6[0]",
+   "field_type": "ComboBox",
+   "tooltip": "Slip 1. Other information. See the next page. Box. Instance 6.",
+   "page": 1,
+   "box": [
+    1896.0,
+    684.0,
+    2004.0,
+    723.0
+   ],
+   "match": "matched",
+   "record": "p1-19",
+   "iou": 0.773,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 23,
+   "field_name": "form1[0].Page1[0].Slip1[0].OtherInformation[0].Amount6[0].Slip1Amount6[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Other information. See the next page. Amount. Instance 6.",
+   "page": 1,
+   "box": [
+    2031.0,
+    684.0,
+    2349.0,
+    723.0
+   ],
+   "match": "matched",
+   "record": "p1-20",
+   "iou": 0.809,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 24,
+   "field_name": "form1[0].Page1[0].Slip1[0].PayersName[0].Slip1PayersName[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Payer's name.",
+   "page": 1,
+   "box": [
+    1812.0,
+    825.0,
+    2349.0,
+    978.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 25,
+   "field_name": "form1[0].Page1[0].Slip2[0].Year[0].Slip1Year[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Date. Year 4 digits.",
+   "page": 1,
+   "box": [
+    156.0,
+    1277.9,
+    354.0,
+    1316.9
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-26",
+   "iou": 0.418
+  },
+  {
+   "control_index": 26,
+   "field_name": "form1[0].Page1[0].Slip2[0].Box7[0].Slip1Box7[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Box 7. Repayment rate.",
+   "page": 1,
+   "box": [
+    366.0,
+    1277.9,
+    564.0,
+    1316.9
+   ],
+   "match": "matched",
+   "record": "p1-22",
+   "iou": 0.735,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 27,
+   "field_name": "form1[0].Page1[0].Slip2[0].Box14[0].Slip1Box14[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Box 14. Total benefits paid.",
+   "page": 1,
+   "box": [
+    576.0,
+    1277.9,
+    924.0,
+    1316.9
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-27",
+   "iou": 0.449
+  },
+  {
+   "control_index": 28,
+   "field_name": "form1[0].Page1[0].Slip2[0].Box15[0].Slip1Box15[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Box 15. Regular and other benefits paid.",
+   "page": 1,
+   "box": [
+    936.0,
+    1277.9,
+    1284.0,
+    1316.9
+   ],
+   "match": "matched",
+   "record": "p1-23",
+   "iou": 0.838,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 29,
+   "field_name": "form1[0].Page1[0].Slip2[0].Box17[0].Slip1Box17[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Box 17. Employment benefits and support measures paid.",
+   "page": 1,
+   "box": [
+    1296.0,
+    1277.9,
+    1644.0,
+    1316.9
+   ],
+   "match": "matched",
+   "record": "p1-28",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 30,
+   "field_name": "form1[0].Page1[0].Slip2[0].Box20[0].Slip1Box20[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Box 20. Taxable tuition assistance.",
+   "page": 1,
+   "box": [
+    1656.0,
+    1277.9,
+    2004.0,
+    1316.9
+   ],
+   "match": "matched",
+   "record": "p1-24",
+   "iou": 0.589,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 31,
+   "field_name": "form1[0].Page1[0].Slip2[0].Box21[0].Slip1Box21[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Box 21. Non-taxable tuition assistance.",
+   "page": 1,
+   "box": [
+    2016.0,
+    1277.9,
+    2364.0,
+    1316.9
+   ],
+   "match": "matched",
+   "record": "p1-25",
+   "iou": 0.754,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 32,
+   "field_name": "form1[0].Page1[0].Slip2[0].Box22[0].Slip1Box22[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Box 22. Income tax deducted.",
+   "page": 1,
+   "box": [
+    156.0,
+    1431.0,
+    564.0,
+    1470.0
+   ],
+   "match": "matched",
+   "record": "p1-29",
+   "iou": 0.729,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 33,
+   "field_name": "form1[0].Page1[0].Slip2[0].Box23[0].Slip1Box23[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Box 23. Quebec income tax deducted.",
+   "page": 1,
+   "box": [
+    576.0,
+    1431.0,
+    924.0,
+    1470.0
+   ],
+   "match": "matched",
+   "record": "p1-30",
+   "iou": 0.739,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 34,
+   "field_name": "form1[0].Page1[0].Slip2[0].Box12[0].Slip1Box12[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Box 12. Social insurance number. 9 digits.",
+   "page": 1,
+   "box": [
+    936.0,
+    1431.0,
+    1359.0,
+    1470.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-32",
+   "iou": 0.417
+  },
+  {
+   "control_index": 35,
+   "field_name": "form1[0].Page1[0].Slip2[0].RecipientsName[0].Slip1RecipientsName[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Recipient\u2019s name and address.",
+   "page": 1,
+   "box": [
+    156.0,
+    1596.0,
+    1329.0,
+    1809.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 36,
+   "field_name": "form1[0].Page1[0].Slip2[0].OtherInformation[0].Box1[0].Slip1Box1[0]",
+   "field_type": "ComboBox",
+   "tooltip": "Slip 2. Other information. See the next page. Box. Instance 1.",
+   "page": 1,
+   "box": [
+    1386.0,
+    1431.0,
+    1494.0,
+    1470.0
+   ],
+   "match": "matched",
+   "record": "p1-33",
+   "iou": 0.773,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 37,
+   "field_name": "form1[0].Page1[0].Slip2[0].OtherInformation[0].Amount1[0].Slip1Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Other information. See the next page. Amount. Instance 1.",
+   "page": 1,
+   "box": [
+    1521.0,
+    1431.0,
+    1839.0,
+    1470.0
+   ],
+   "match": "matched",
+   "record": "p1-34",
+   "iou": 0.809,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 38,
+   "field_name": "form1[0].Page1[0].Slip2[0].OtherInformation[0].Box2[0].Slip1Box2[0]",
+   "field_type": "ComboBox",
+   "tooltip": "Slip 2. Other information. See the next page. Box. Instance 2.",
+   "page": 1,
+   "box": [
+    1896.0,
+    1431.0,
+    2004.0,
+    1470.0
+   ],
+   "match": "matched",
+   "record": "p1-35",
+   "iou": 0.773,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 39,
+   "field_name": "form1[0].Page1[0].Slip2[0].OtherInformation[0].Amount2[0].Slip1Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Other information. See the next page. Amount. Instance 2.",
+   "page": 1,
+   "box": [
+    2031.0,
+    1431.0,
+    2349.0,
+    1470.0
+   ],
+   "match": "matched",
+   "record": "p1-36",
+   "iou": 0.809,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 40,
+   "field_name": "form1[0].Page1[0].Slip2[0].OtherInformation[0].Box3[0].Slip1Box3[0]",
+   "field_type": "ComboBox",
+   "tooltip": "Slip 2. Other information. See the next page. Box. Instance 3.",
+   "page": 1,
+   "box": [
+    1386.0,
+    1536.0,
+    1494.0,
+    1575.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-37",
+   "iou": 0.194
+  },
+  {
+   "control_index": 41,
+   "field_name": "form1[0].Page1[0].Slip2[0].OtherInformation[0].Amount3[0].Slip1Amount3[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Other information. See the next page. Amount. Instance 3.",
+   "page": 1,
+   "box": [
+    1521.0,
+    1536.0,
+    1839.0,
+    1575.0
+   ],
+   "match": "matched",
+   "record": "p1-37",
+   "iou": 0.572,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 42,
+   "field_name": "form1[0].Page1[0].Slip2[0].OtherInformation[0].Box4[0].Slip1Box4[0]",
+   "field_type": "ComboBox",
+   "tooltip": "Slip 2. Other information. See the next page. Box. Instance 4.",
+   "page": 1,
+   "box": [
+    1896.0,
+    1536.0,
+    2004.0,
+    1575.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-38",
+   "iou": 0.194
+  },
+  {
+   "control_index": 43,
+   "field_name": "form1[0].Page1[0].Slip2[0].OtherInformation[0].Amount4[0].Slip1Amount4[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Other information. See the next page. Amount. Instance 4.",
+   "page": 1,
+   "box": [
+    2031.0,
+    1536.0,
+    2349.0,
+    1575.0
+   ],
+   "match": "matched",
+   "record": "p1-38",
+   "iou": 0.572,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 44,
+   "field_name": "form1[0].Page1[0].Slip2[0].OtherInformation[0].Box5[0].Slip1Box5[0]",
+   "field_type": "ComboBox",
+   "tooltip": "Slip 2. Other information. See the next page. Box. Instance 5.",
+   "page": 1,
+   "box": [
+    1896.0,
+    1633.5,
+    2004.0,
+    1672.5
+   ],
+   "match": "matched",
+   "record": "p1-39",
+   "iou": 0.789,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 45,
+   "field_name": "form1[0].Page1[0].Slip2[0].OtherInformation[0].Amount5[0].Slip1Amount5[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Other information. See the next page. Amount. Instance 5.",
+   "page": 1,
+   "box": [
+    2031.0,
+    1633.5,
+    2349.0,
+    1672.5
+   ],
+   "match": "matched",
+   "record": "p1-40",
+   "iou": 0.827,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 46,
+   "field_name": "form1[0].Page1[0].Slip2[0].OtherInformation[0].Box6[0].Slip1Box6[0]",
+   "field_type": "ComboBox",
+   "tooltip": "Slip 2. Other information. See the next page. Box. Instance 6.",
+   "page": 1,
+   "box": [
+    1896.0,
+    1734.0,
+    2004.0,
+    1773.0
+   ],
+   "match": "matched",
+   "record": "p1-41",
+   "iou": 0.773,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 47,
+   "field_name": "form1[0].Page1[0].Slip2[0].OtherInformation[0].Amount6[0].Slip1Amount6[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Other information. See the next page. Amount. Instance 6.",
+   "page": 1,
+   "box": [
+    2031.0,
+    1734.0,
+    2349.0,
+    1773.0
+   ],
+   "match": "matched",
+   "record": "p1-42",
+   "iou": 0.809,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 48,
+   "field_name": "form1[0].Page1[0].Slip2[0].PayersName[0].Slip1PayersName[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Payer's name.",
+   "page": 1,
+   "box": [
+    1812.0,
+    1875.0,
+    2349.0,
+    2028.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 49,
+   "field_name": "form1[0].Page1[0].RepaymentChart_EN[0].Chart[0].Line0[0].Slip1Line0[0]",
+   "field_type": "Text",
+   "tooltip": "Line 0. Enter the amount from box 15 minus any amount from box 30 (if negative, enter \"0\").",
+   "page": 1,
+   "box": [
+    912.0,
+    2455.0,
+    1170.0,
+    2495.5
+   ],
+   "match": "matched",
+   "record": "p1-44",
+   "iou": 0.728,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 50,
+   "field_name": "form1[0].Page1[0].RepaymentChart_EN[0].Chart[0].Line1[0].Slip1Line1[0]",
+   "field_type": "Text",
+   "tooltip": "Line 1. Total of amounts on lines 21300 and 23400 plus the amount of RDSP included on line 23200 of your return, minus the amounts on lines 11700 and 12500.",
+   "page": 1,
+   "box": [
+    912.0,
+    2613.5,
+    1170.0,
+    2654.0
+   ],
+   "match": "matched",
+   "record": "p1-45",
+   "iou": 0.728,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 51,
+   "field_name": "form1[0].Page1[0].RepaymentChart_EN[0].Chart[0].Line2[0].Slip2Line2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 2. Line 1 minus $86,125. If negative, enter 0.",
+   "page": 1,
+   "box": [
+    912.0,
+    2688.5,
+    1170.0,
+    2729.0
+   ],
+   "match": "matched",
+   "record": "p1-46",
+   "iou": 0.728,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 52,
+   "field_name": "form1[0].Page1[0].RepaymentChart_EN[0].Chart[0].Line3[0].Slip3Line3[0]",
+   "field_type": "Text",
+   "tooltip": "Line 3. Enter the amount from line 0 or 2, whichever is less.",
+   "page": 1,
+   "box": [
+    912.0,
+    2766.0,
+    1170.0,
+    2806.5
+   ],
+   "match": "matched",
+   "record": "p1-47",
+   "iou": 0.728,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 53,
+   "field_name": "form1[0].Page1[0].RepaymentChart_EN[0].Chart[0].Line4[0].Slip1Line4[0]",
+   "field_type": "Text",
+   "tooltip": "Line 4. Multiply the amount on line 3 by 30%.",
+   "page": 1,
+   "box": [
+    927.0,
+    2841.0,
+    1170.0,
+    2881.5
+   ],
+   "match": "matched",
+   "record": "p1-48",
+   "iou": 0.685,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 54,
+   "field_name": "form1[0].Page1[0].RepaymentChart_FR[0].Chart[0].Line0[0].Slip1Line0[0]",
+   "field_type": "Text",
+   "tooltip": "Ligne 0. Inscrivez le montant de la case 15 moins le montant de la case 30 (si n\u00e9gatif, inscrivez \u00ab 0 \u00bb).",
+   "page": 1,
+   "box": [
+    2082.0,
+    2455.0,
+    2340.0,
+    2495.5
+   ],
+   "match": "matched",
+   "record": "p1-50",
+   "iou": 0.728,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 55,
+   "field_name": "form1[0].Page1[0].RepaymentChart_FR[0].Chart[0].Line1[0].Slip1Line1[0]",
+   "field_type": "Text",
+   "tooltip": "Ligne 1. Total des montants des lignes 21300 et 23400 plus le montant de REEI inclus \u00e0 la ligne 23200 de votre d\u00e9claration, moins les montants des lignes 11700 et 12500.",
+   "page": 1,
+   "box": [
+    2082.0,
+    2611.0,
+    2340.0,
+    2651.5
+   ],
+   "match": "matched",
+   "record": "p1-51",
+   "iou": 0.728,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 56,
+   "field_name": "form1[0].Page1[0].RepaymentChart_FR[0].Chart[0].Line2[0].Slip2Line2[0]",
+   "field_type": "Text",
+   "tooltip": "Ligne 2. Ligne 1 moins 86 125 $. Si n\u00e9gatif, inscrivez 0.",
+   "page": 1,
+   "box": [
+    2082.0,
+    2686.0,
+    2340.0,
+    2726.5
+   ],
+   "match": "matched",
+   "record": "p1-52",
+   "iou": 0.728,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 57,
+   "field_name": "form1[0].Page1[0].RepaymentChart_FR[0].Chart[0].Line3[0].Slip3Line3[0]",
+   "field_type": "Text",
+   "tooltip": "Ligne 3. Inscrivez le montant le moins \u00e9lev\u00e9 : ligne 0 ou ligne 2.",
+   "page": 1,
+   "box": [
+    2082.0,
+    2763.5,
+    2340.0,
+    2804.0
+   ],
+   "match": "matched",
+   "record": "p1-53",
+   "iou": 0.728,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 58,
+   "field_name": "form1[0].Page1[0].RepaymentChart_FR[0].Chart[0].Line4[0].Slip1Line4[0]",
+   "field_type": "Text",
+   "tooltip": "Ligne 4. Multipliez le montant de la ligne 3 par 30 %.",
+   "page": 1,
+   "box": [
+    2097.0,
+    2838.5,
+    2340.0,
+    2879.0
+   ],
+   "match": "matched",
+   "record": "p1-54",
+   "iou": 0.685,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 59,
+   "field_name": "form1[0].#pageSet[0].Page1[1].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 2,
+   "box": [
+    2145.0,
+    12.5,
+    2475.0,
+    72.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  }
+ ],
+ "records_with_no_control": [
+  {
+   "record": "p1-4",
+   "page": 1,
+   "box": [
+    150,
+    208,
+    360,
+    296
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-5",
+   "page": 1,
+   "box": [
+    570,
+    212,
+    930,
+    296
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-9",
+   "page": 1,
+   "box": [
+    109,
+    414,
+    133,
+    433
+   ],
+   "kind": "tick",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-10",
+   "page": 1,
+   "box": [
+    930,
+    358,
+    1365,
+    450
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-21",
+   "page": 1,
+   "box": [
+    109,
+    855,
+    133,
+    874
+   ],
+   "kind": "tick",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-26",
+   "page": 1,
+   "box": [
+    150,
+    1258,
+    360,
+    1346
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-27",
+   "page": 1,
+   "box": [
+    570,
+    1262,
+    930,
+    1346
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-31",
+   "page": 1,
+   "box": [
+    109,
+    1461,
+    133,
+    1480
+   ],
+   "kind": "tick",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-32",
+   "page": 1,
+   "box": [
+    930,
+    1408,
+    1365,
+    1499
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-43",
+   "page": 1,
+   "box": [
+    109,
+    1902,
+    133,
+    1921
+   ],
+   "kind": "tick",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-49",
+   "page": 1,
+   "box": [
+    149,
+    3046.2,
+    1231,
+    3099
+   ],
+   "kind": "text",
+   "confidence": "review"
+  }
+ ]
+}

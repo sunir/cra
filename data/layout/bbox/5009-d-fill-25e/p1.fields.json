@@ -1,0 +1,843 @@
+{
+ "page": 1,
+ "fields": [
+  {
+   "id": "p1-0",
+   "page": 1,
+   "box": [
+    1624,
+    901,
+    1964,
+    961
+   ],
+   "kind": "text",
+   "label": "Amount from line 23600 of your return",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-1",
+   "page": 1,
+   "box": [
+    1624,
+    1027,
+    1964,
+    1086
+   ],
+   "kind": "text",
+   "label": "Line 2 minus line 3 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Line 2 minus line 3 (if negative, enter \"0\")",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-2",
+   "page": 1,
+   "box": [
+    1624,
+    1152,
+    1964,
+    1211
+   ],
+   "kind": "text",
+   "label": "Line 4 multiplied by the percentage from line 5",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-3",
+   "page": 1,
+   "box": [
+    2036,
+    1135.6,
+    2377,
+    1210
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-4",
+   "page": 1,
+   "box": [
+    2039,
+    1226,
+    2374,
+    1324
+   ],
+   "kind": "text",
+   "label": "Enter this amount on line 58080 of your Form AB428.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-5",
+   "page": 1,
+   "box": [
+    1211,
+    1676,
+    1552,
+    1735
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58200 Amount for infirm dependants 18 older age or I",
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Dependant's income from line of their net 23600 return",
+    "column_header": "Dependant 1"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-6",
+   "page": 1,
+   "box": [
+    1624,
+    1676,
+    1965,
+    1735
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58200 Amount for infirm dependants 18 older age or I",
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "Dependant's income from line of their net 23600 return",
+    "column_header": "Dependant 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-7",
+   "page": 1,
+   "box": [
+    2036,
+    1676,
+    2377,
+    1735
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58200 Amount for infirm dependants 18 older age or I",
+   "table": {
+    "row": 2,
+    "column": 3,
+    "row_label": "Dependant's income from line of their net 23600 return",
+    "column_header": "Dependant 3"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-8",
+   "page": 1,
+   "box": [
+    1210,
+    1774.6,
+    1552,
+    1849
+   ],
+   "kind": "text",
+   "label": "(maximum $12,922 per dependant)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58200 Amount for infirm dependants 18 older age or I",
+   "table": {
+    "row": 4,
+    "column": 1,
+    "row_label": "(maximum $12,922 dependant) per",
+    "column_header": "Dependant 1"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-9",
+   "page": 1,
+   "box": [
+    1623,
+    1774.6,
+    1965,
+    1849
+   ],
+   "kind": "text",
+   "label": "(maximum $12,922 per dependant)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58200 Amount for infirm dependants 18 older age or I",
+   "table": {
+    "row": 4,
+    "column": 2,
+    "row_label": "(maximum $12,922 dependant) per",
+    "column_header": "Dependant 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-10",
+   "page": 1,
+   "box": [
+    2035,
+    1774.6,
+    2377,
+    1849
+   ],
+   "kind": "text",
+   "label": "(maximum $12,922 per dependant)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58200 Amount for infirm dependants 18 older age or I",
+   "table": {
+    "row": 4,
+    "column": 3,
+    "row_label": "(maximum $12,922 dependant) per",
+    "column_header": "Dependant 3"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-11",
+   "page": 1,
+   "box": [
+    1211,
+    1885.6,
+    1552,
+    1960
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58200 Amount for infirm dependants 18 older age or I",
+   "table": {
+    "row": 5,
+    "column": 1,
+    "row_label": "Amount claimed for this dependant on line 58160 of Form AB428, if your any",
+    "column_header": "Dependant 1"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-12",
+   "page": 1,
+   "box": [
+    1624,
+    1885.6,
+    1965,
+    1960
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58200 Amount for infirm dependants 18 older age or I",
+   "table": {
+    "row": 5,
+    "column": 2,
+    "row_label": "Amount claimed for this dependant on line 58160 of Form AB428, if your any",
+    "column_header": "Dependant 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-13",
+   "page": 1,
+   "box": [
+    2036,
+    1885.6,
+    2377,
+    1960
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58200 Amount for infirm dependants 18 older age or I",
+   "table": {
+    "row": 5,
+    "column": 3,
+    "row_label": "Amount claimed for this dependant on line 58160 of Form AB428, if your any",
+    "column_header": "Dependant 3"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-14",
+   "page": 1,
+   "box": [
+    1210,
+    1999.6,
+    1552,
+    2074
+   ],
+   "kind": "text",
+   "label": "line 3 minus line 4 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58200 Amount for infirm dependants 18 older age or I",
+   "table": {
+    "row": 7,
+    "column": 1,
+    "row_label": "line minus line (if negative, \"0\") 3 4 enter",
+    "column_header": "Dependant 1"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-15",
+   "page": 1,
+   "box": [
+    1623,
+    1999.6,
+    1965,
+    2074
+   ],
+   "kind": "text",
+   "label": "line 3 minus line 4 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58200 Amount for infirm dependants 18 older age or I",
+   "table": {
+    "row": 7,
+    "column": 2,
+    "row_label": "line minus line (if negative, \"0\") 3 4 enter",
+    "column_header": "Dependant 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-16",
+   "page": 1,
+   "box": [
+    2035,
+    1998.6,
+    2377,
+    2073
+   ],
+   "kind": "text",
+   "label": "line 3 minus line 4 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58200 Amount for infirm dependants 18 older age or I",
+   "table": {
+    "row": 7,
+    "column": 3,
+    "row_label": "line minus line (if negative, \"0\") 3 4 enter",
+    "column_header": "Dependant 3"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-17",
+   "page": 1,
+   "box": [
+    1623,
+    2101,
+    1965,
+    2199
+   ],
+   "kind": "text",
+   "label": "Add Enter the this amounts amount from on line line 58200 5 of columns of your Form 1, 2, and AB428. 3 (and others, if any).",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Line 58200 Amount for infirm dependants 18 older age or I",
+   "table": {
+    "row": 8,
+    "column": 2,
+    "row_label": "Add the amounts from line 5 of columns 1, 2, and 3 (and Enter this amount line 58200 of Form AB428. on your",
+    "column_header": "Dependant 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-18",
+   "page": 1,
+   "box": [
+    2039,
+    2101,
+    2374,
+    2199
+   ],
+   "kind": "text",
+   "label": "Add Enter the this amounts amount from on line line 58200 5 of columns of your Form 1, 2, and AB428. 3 (and others, if any).",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": "Line 58200 Amount for infirm dependants 18 older age or I",
+   "table": {
+    "row": 8,
+    "column": 3,
+    "row_label": "Add the amounts from line 5 of columns 1, 2, and 3 (and Enter this amount line 58200 of Form AB428. on your",
+    "column_header": "Dependant 3"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-19",
+   "page": 1,
+   "box": [
+    1211,
+    2551,
+    1552,
+    2610
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58400 Caregiver amount =",
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Dependant's net income from line 23600 of their return",
+    "column_header": "Dependant 1"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-20",
+   "page": 1,
+   "box": [
+    1624,
+    2551,
+    1965,
+    2610
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58400 Caregiver amount =",
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "Dependant's net income from line 23600 of their return",
+    "column_header": "Dependant 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-21",
+   "page": 1,
+   "box": [
+    2036,
+    2551,
+    2377,
+    2610
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58400 Caregiver amount =",
+   "table": {
+    "row": 2,
+    "column": 3,
+    "row_label": "Dependant's net income from line 23600 of their return",
+    "column_header": "Dependant 3"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-22",
+   "page": 1,
+   "box": [
+    1210,
+    2649.6,
+    1552,
+    2724
+   ],
+   "kind": "text",
+   "label": "(maximum $12,922 per dependant)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58400 Caregiver amount =",
+   "table": {
+    "row": 4,
+    "column": 1,
+    "row_label": "(maximum $12,922 dependant) per",
+    "column_header": "Dependant 1"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-23",
+   "page": 1,
+   "box": [
+    1623,
+    2649.6,
+    1965,
+    2724
+   ],
+   "kind": "text",
+   "label": "(maximum $12,922 per dependant)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58400 Caregiver amount =",
+   "table": {
+    "row": 4,
+    "column": 2,
+    "row_label": "(maximum $12,922 dependant) per",
+    "column_header": "Dependant 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-24",
+   "page": 1,
+   "box": [
+    2035,
+    2649.6,
+    2377,
+    2724
+   ],
+   "kind": "text",
+   "label": "(maximum $12,922 per dependant)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58400 Caregiver amount =",
+   "table": {
+    "row": 4,
+    "column": 3,
+    "row_label": "(maximum $12,922 dependant) per",
+    "column_header": "Dependant 3"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-25",
+   "page": 1,
+   "box": [
+    1211,
+    2760.6,
+    1552,
+    2835
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58400 Caregiver amount =",
+   "table": {
+    "row": 5,
+    "column": 1,
+    "row_label": "Amount claimed for this dependant line 58160 on of Form AB428, if your any",
+    "column_header": "Dependant 1"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-26",
+   "page": 1,
+   "box": [
+    1624,
+    2760.6,
+    1965,
+    2835
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58400 Caregiver amount =",
+   "table": {
+    "row": 5,
+    "column": 2,
+    "row_label": "Amount claimed for this dependant line 58160 on of Form AB428, if your any",
+    "column_header": "Dependant 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-27",
+   "page": 1,
+   "box": [
+    2036,
+    2760.6,
+    2377,
+    2835
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": "L",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58400 Caregiver amount =",
+   "table": {
+    "row": 5,
+    "column": 3,
+    "row_label": "Amount claimed for this dependant line 58160 on of Form AB428, if your any",
+    "column_header": "Dependant 3"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-28",
+   "page": 1,
+   "box": [
+    1210,
+    2874.6,
+    1552,
+    2949
+   ],
+   "kind": "text",
+   "label": "line 3 minus line 4 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58400 Caregiver amount =",
+   "table": {
+    "row": 7,
+    "column": 1,
+    "row_label": "line 3 minus line 4 (if negative, enter \"0\")",
+    "column_header": "Dependant 1"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-29",
+   "page": 1,
+   "box": [
+    1623,
+    2874.6,
+    1965,
+    2949
+   ],
+   "kind": "text",
+   "label": "line 3 minus line 4 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58400 Caregiver amount =",
+   "table": {
+    "row": 7,
+    "column": 2,
+    "row_label": "line 3 minus line 4 (if negative, enter \"0\")",
+    "column_header": "Dependant 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-30",
+   "page": 1,
+   "box": [
+    2035,
+    2873.6,
+    2377,
+    2948
+   ],
+   "kind": "text",
+   "label": "line 3 minus line 4 (if negative, enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Line 58400 Caregiver amount =",
+   "table": {
+    "row": 7,
+    "column": 3,
+    "row_label": "line 3 minus line 4 (if negative, enter \"0\")",
+    "column_header": "Dependant 3"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-31",
+   "page": 1,
+   "box": [
+    1623,
+    2976,
+    1965,
+    3074
+   ],
+   "kind": "text",
+   "label": "Add Enter the this amounts amount from on line line 58400 5 of columns of your Form 1, 2, and AB428. 3 (and others, if any).",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Line 58400 Caregiver amount =",
+   "table": {
+    "row": 8,
+    "column": 2,
+    "row_label": "Add the from line 5 of columns 1, 2, and 3 (and amounts Enter this amount line 58400 of Form AB428. on your",
+    "column_header": "Dependant 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-32",
+   "page": 1,
+   "box": [
+    2039,
+    2976,
+    2374,
+    3074
+   ],
+   "kind": "text",
+   "label": "Add Enter the this amounts amount from on line line 58400 5 of columns of your Form 1, 2, and AB428. 3 (and others, if any).",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": "Line 58400 Caregiver amount =",
+   "table": {
+    "row": 8,
+    "column": 3,
+    "row_label": "Add the from line 5 of columns 1, 2, and 3 (and amounts Enter this amount line 58400 of Form AB428. on your",
+    "column_header": "Dependant 3"
+   },
+   "tick_label": null
+  }
+ ]
+}

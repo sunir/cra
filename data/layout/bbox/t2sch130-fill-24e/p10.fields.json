@@ -1,0 +1,853 @@
+{
+ "page": 10,
+ "fields": [
+  {
+   "id": "p10-0",
+   "page": 10,
+   "box": [
+    2424,
+    226.0,
+    2726,
+    286
+   ],
+   "kind": "text",
+   "label": "ATI of the corporation for the year (line 106 from Part 2F) 107",
+   "line_number": "107",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "ATI of the corporation for the year (line 106 from Part 2F)",
+    "column_header": "107"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p10-1",
+   "page": 10,
+   "box": [
+    2424,
+    301.0,
+    2726,
+    361
+   ],
+   "kind": "text",
+   "label": "The ratio of permissible expenses of the corporation for the year - 108",
+   "line_number": "108",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "The ratio of permissible of the corporation for the expenses year -",
+    "column_header": "107"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p10-2",
+   "page": 10,
+   "box": [
+    2424,
+    376.0,
+    2726,
+    436
+   ],
+   "kind": "text",
+   "label": "Line 107 multiplied by line 108",
+   "line_number": "108",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p10-3",
+   "page": 10,
+   "box": [
+    2424,
+    385.0,
+    2726,
+    445
+   ],
+   "kind": "text",
+   "label": "Line 107 multiplied by line 108",
+   "line_number": "108",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p10-4",
+   "page": 10,
+   "box": [
+    2824,
+    376.0,
+    3126,
+    436
+   ],
+   "kind": "text",
+   "label": "Line 107 multiplied by line 108",
+   "line_number": "108",
+   "line_number_from": "same line, left",
+   "letter": "A",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p10-5",
+   "page": 10,
+   "box": [
+    2424,
+    489.0,
+    2726,
+    549
+   ],
+   "kind": "text",
+   "label": "IFR of the corporation for the year (line 072 from Part 2D) 109",
+   "line_number": "109",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p10-6",
+   "page": 10,
+   "box": [
+    1624,
+    564.0,
+    1926,
+    624
+   ],
+   "kind": "text",
+   "label": "The amount by which the IFR exceeds the IFE for the year. If negative, enter \"O\" 110",
+   "line_number": "110",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "The amount by which the IFR exceeds the IFE for the If negative, enter \"O\" year.",
+    "column_header": "110"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p10-7",
+   "page": 10,
+   "box": [
+    1624,
+    651.0,
+    1926,
+    711
+   ],
+   "kind": "text",
+   "label": "otherwise If, in the absence nil. of section 257, the ATI is a negative amount, the absolute value of ATI, 111",
+   "line_number": "111",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "If, in the absence of section 257, the ATI is negative the absolute value of ATI, a amount, otherwise nil.",
+    "column_header": "110"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p10-8",
+   "page": 10,
+   "box": [
+    2024,
+    726.0,
+    2326,
+    786
+   ],
+   "kind": "text",
+   "label": "The lesser of lines 110 and 111",
+   "line_number": "111",
+   "line_number_from": "same line, left",
+   "letter": "B",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p10-9",
+   "page": 10,
+   "box": [
+    2024,
+    801.0,
+    2326,
+    861
+   ],
+   "kind": "text",
+   "label": "The ratio of permissible expenses of the corporation for the year - 112",
+   "line_number": "112",
+   "line_number_from": "same line, left",
+   "letter": "B",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p10-10",
+   "page": 10,
+   "box": [
+    2024,
+    876.0,
+    2326,
+    936
+   ],
+   "kind": "text",
+   "label": "Amount B multiplied by line 112",
+   "line_number": "112",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p10-11",
+   "page": 10,
+   "box": [
+    2424,
+    876.0,
+    2726,
+    936
+   ],
+   "kind": "text",
+   "label": "Amount B multiplied by line 112",
+   "line_number": "112",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p10-12",
+   "page": 10,
+   "box": [
+    2424,
+    951.0,
+    2726,
+    1011
+   ],
+   "kind": "text",
+   "label": "Line 109 minus amount C. If negative, enter \"0\".",
+   "line_number": "109",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p10-13",
+   "page": 10,
+   "box": [
+    2424,
+    960.0,
+    2726,
+    1020
+   ],
+   "kind": "text",
+   "label": "Line 109 minus amount C. If negative, enter \"0\".",
+   "line_number": "109",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p10-14",
+   "page": 10,
+   "box": [
+    2824,
+    951.0,
+    3126,
+    1011
+   ],
+   "kind": "text",
+   "label": "Line 109 minus amount C. If negative, enter \"0\".",
+   "line_number": "109",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p10-15",
+   "page": 10,
+   "box": [
+    2824,
+    1026.0,
+    3126,
+    1086
+   ],
+   "kind": "text",
+   "label": "Amount A plus amount D",
+   "line_number": "112",
+   "line_number_from": "list heading",
+   "letter": "E",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p10-16",
+   "page": 10,
+   "box": [
+    2824,
+    1035.0,
+    3126,
+    1095
+   ],
+   "kind": "text",
+   "label": "Amount A plus amount D",
+   "line_number": "112",
+   "line_number_from": "list heading",
+   "letter": "E",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p10-17",
+   "page": 10,
+   "box": [
+    2824,
+    1101.0,
+    3126,
+    1161
+   ],
+   "kind": "text",
+   "label": "The corporation's IFE for the year (line 045 from Part 2A) 113",
+   "line_number": "113",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p10-18",
+   "page": 10,
+   "box": [
+    2824,
+    1176.0,
+    3126,
+    1236
+   ],
+   "kind": "text",
+   "label": "Amount E minus line 113. If negative, enter \"0\". (enter on line 129 in Part 2J)",
+   "line_number": "129",
+   "line_number_from": "same line, left",
+   "letter": "F",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p10-19",
+   "page": 10,
+   "box": [
+    2824,
+    1185.0,
+    3126,
+    1245
+   ],
+   "kind": "text",
+   "label": "Amount E minus line 113. If negative, enter \"0\". (enter on line 129 in Part 2J)",
+   "line_number": "129",
+   "line_number_from": "same line, left",
+   "letter": "F",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p10-20",
+   "page": 10,
+   "box": [
+    2824,
+    1251.0,
+    3126,
+    1311
+   ],
+   "kind": "text",
+   "label": "The restricted interest and financing expenses deductible under paragraph 111(1)(a.1) for the year (amount B from Part 2J) 114",
+   "line_number": "114",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p10-21",
+   "page": 10,
+   "box": [
+    2824,
+    1326.0,
+    3126,
+    1386
+   ],
+   "kind": "text",
+   "label": "Excess capacity for the current year. Amount F minus line 114. If negative, enter \"0\". (enter on line 126 in Part 21) 115",
+   "line_number": "115",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p10-22",
+   "page": 10,
+   "box": [
+    2824,
+    1335.0,
+    3126,
+    1395
+   ],
+   "kind": "text",
+   "label": "Excess capacity for the current year. Amount F minus line 114. If negative, enter \"0\". (enter on line 126 in Part 21) 115",
+   "line_number": "115",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p10-23",
+   "page": 10,
+   "box": [
+    685,
+    1488.0,
+    3215,
+    1548
+   ],
+   "kind": "text",
+   "label": "Part 2H - Absorbed capacity",
+   "line_number": "045",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p10-24",
+   "page": 10,
+   "box": [
+    2824,
+    1601.0,
+    3126,
+    1661
+   ],
+   "kind": "text",
+   "label": "Cumulative unused excess capacity determined as if the absorbed capacity for the year were nil (amount B in Part 21) - 116",
+   "line_number": "116",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p10-25",
+   "page": 10,
+   "box": [
+    2424,
+    1676.0,
+    2726,
+    1736
+   ],
+   "kind": "text",
+   "label": "The corporation's IFE for the year (line 045 in Part 2A) - 117",
+   "line_number": "117",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p10-26",
+   "page": 10,
+   "box": [
+    2024,
+    1751.0,
+    2326,
+    1811
+   ],
+   "kind": "text",
+   "label": "If the corporation has made a group ratio election under subsection 18.21(2), the allocated group ratio amount 118",
+   "line_number": "118",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p10-27",
+   "page": 10,
+   "box": [
+    1624,
+    1826.0,
+    1926,
+    1886
+   ],
+   "kind": "text",
+   "label": "If it has not made a group ratio election, the ATI (line 106 from Part 2F) 119",
+   "line_number": "119",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "If it has not made ratio election, the ATI (line 106 from Part 2F) a group",
+    "column_header": "119"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p10-28",
+   "page": 10,
+   "box": [
+    1624,
+    1901.0,
+    1926,
+    1961
+   ],
+   "kind": "text",
+   "label": "Ratio of permissible expenses for the year - 120",
+   "line_number": "120",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Ratio of permissible for the expenses year -",
+    "column_header": "119"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p10-29",
+   "page": 10,
+   "box": [
+    1624,
+    1972.0,
+    1926,
+    2032
+   ],
+   "kind": "text",
+   "label": "Line 119 multiplied by line 120",
+   "line_number": "120",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p10-30",
+   "page": 10,
+   "box": [
+    2024,
+    1972.0,
+    2326,
+    2032
+   ],
+   "kind": "text",
+   "label": "Line 119 multiplied by line 120",
+   "line_number": "120",
+   "line_number_from": "same line, left",
+   "letter": "A",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p10-31",
+   "page": 10,
+   "box": [
+    2024,
+    2051.0,
+    2326,
+    2111
+   ],
+   "kind": "text",
+   "label": "The corporation's IFR for the year (line 072 from Part 2D). 121",
+   "line_number": "121",
+   "line_number_from": "same line, left",
+   "letter": "A",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p10-32",
+   "page": 10,
+   "box": [
+    2024,
+    2126.0,
+    2326,
+    2186
+   ],
+   "kind": "text",
+   "label": "Either line 118 or amount A, whichever applies, plus line 121",
+   "line_number": "121",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p10-33",
+   "page": 10,
+   "box": [
+    2424,
+    2126.0,
+    2726,
+    2186
+   ],
+   "kind": "text",
+   "label": "Either line 118 or amount A, whichever applies, plus line 121",
+   "line_number": "121",
+   "line_number_from": "same line, left",
+   "letter": "B",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p10-34",
+   "page": 10,
+   "box": [
+    2424,
+    2201.0,
+    2726,
+    2261
+   ],
+   "kind": "text",
+   "label": "Line 117 minus amount B. If negative, enter \"O\".",
+   "line_number": "117",
+   "line_number_from": "same line, left",
+   "letter": "B",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Line 117 minus amount B. If negative, enter \"O\"."
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p10-35",
+   "page": 10,
+   "box": [
+    2824,
+    2201.0,
+    3126,
+    2261
+   ],
+   "kind": "text",
+   "label": "Line 117 minus amount B. If negative, enter \"O\".",
+   "line_number": "117",
+   "line_number_from": "same line, left",
+   "letter": "C",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Line 117 minus amount B. If negative, enter \"O\".",
+    "column_header": "C"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p10-36",
+   "page": 10,
+   "box": [
+    2824,
+    2210.0,
+    3126,
+    2270
+   ],
+   "kind": "text",
+   "label": "Line 117 minus amount B. If negative, enter \"O\".",
+   "line_number": "117",
+   "line_number_from": "same line, left",
+   "letter": "C",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Line 117 minus amount B. If negative, enter \"O\".",
+    "column_header": "C"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p10-37",
+   "page": 10,
+   "box": [
+    2824,
+    2272.0,
+    3126,
+    2332
+   ],
+   "kind": "text",
+   "label": "Absorbed capacity. The lesser of line 116 or amount C. (enter on line 127 in Part 21 and on line 138 in Part 2K)",
+   "line_number": "138",
+   "line_number_from": "same line, left",
+   "letter": "C",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Absorbed capacity. The lesser of line 116 amount C. (enter line 127 in Part 21 and line 138 in Part 2K) or on on",
+    "column_header": "C"
+   },
+   "tick_label": null
+  }
+ ]
+}

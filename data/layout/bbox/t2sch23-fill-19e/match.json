@@ -1,0 +1,729 @@
+{
+ "counts": {
+  "controls": 37,
+  "buttons": 2,
+  "matched": 35,
+  "unmatched": 0,
+  "matched_kind_agrees": 35,
+  "records": 39,
+  "records_with_no_control": 4,
+  "records_by_confidence": {
+   "sure": 35,
+   "likely": 0,
+   "review": 4
+  },
+  "sure_records_with_a_control": 35
+ },
+ "controls": [
+  {
+   "control_index": 0,
+   "field_name": "form1[0].#pageSet[0].Page1[0].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 1,
+   "box": [
+    2125.0,
+    12.5,
+    2462.5,
+    62.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 1,
+   "field_name": "form1[0].Page1[0].Tbl_2_sf[0].Alctng_ln025_sf[0].DateYYYYMMDD_Comb_BordersAll[0].DateYYYYMMDD_Comb[0]",
+   "field_type": "Text",
+   "tooltip": "Line 025. Date filed. Do not use this area. Year 4 digits. Month 2 digits. Day 2 digits.",
+   "page": 1,
+   "box": [
+    2004.2,
+    1587.5,
+    2395.8,
+    1633.3
+   ],
+   "match": "matched",
+   "record": "p1-3",
+   "iou": 0.797,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 2,
+   "field_name": "form1[0].Page1[0].Tbl_2_sf[0].Alctng_ln050_sf[0].DateYYYY_Comb[0]",
+   "field_type": "Text",
+   "tooltip": "Line 050. Enter the calendar year the agreement applies to. Year 4 digits.",
+   "page": 1,
+   "box": [
+    2004.2,
+    1712.5,
+    2195.8,
+    1758.3
+   ],
+   "match": "matched",
+   "record": "p1-4",
+   "iou": 0.725,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 3,
+   "field_name": "form1[0].Page1[0].Tbl_2_sf[0].Alctng_ln075_sf[0].RadioButtonGroup[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup",
+   "page": 1,
+   "box": [
+    2025.0,
+    1827.1,
+    2075.0,
+    1877.1
+   ],
+   "match": "matched",
+   "record": "p1-5",
+   "iou": 0.996,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 4,
+   "field_name": "form1[0].Page1[0].Tbl_2_sf[0].Alctng_ln075_sf[0].RadioButtonGroup[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup",
+   "page": 1,
+   "box": [
+    2250.0,
+    1827.1,
+    2300.0,
+    1877.1
+   ],
+   "match": "matched",
+   "record": "p1-6",
+   "iou": 0.996,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 5,
+   "field_name": "form1[0].Page1[0].Tbl_2_sf[0].Table[0].HeaderRow[0].Column6[0].Footnote_1[0]",
+   "field_type": "Button",
+   "tooltip": "Footnote_1",
+   "page": 1,
+   "box": [
+    2225.0,
+    2025.0,
+    2375.0,
+    2075.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 6,
+   "field_name": "form1[0].Page1[0].Tbl_2_sf[0].Table[0].Row1[0].Cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Cell1",
+   "page": 1,
+   "box": [
+    129.2,
+    2216.7,
+    758.3,
+    2258.3
+   ],
+   "match": "matched",
+   "record": "p1-8",
+   "iou": 0.822,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 7,
+   "field_name": "form1[0].Page1[0].Tbl_2_sf[0].Table[0].Row1[0].Cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Cell2",
+   "page": 1,
+   "box": [
+    766.7,
+    2216.7,
+    1133.3,
+    2258.3
+   ],
+   "match": "matched",
+   "record": "p1-9",
+   "iou": 0.815,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 8,
+   "field_name": "form1[0].Page1[0].Tbl_2_sf[0].Table[0].Row1[0].Cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Cell3",
+   "page": 1,
+   "box": [
+    1141.7,
+    2216.7,
+    1383.3,
+    2258.3
+   ],
+   "match": "matched",
+   "record": "p1-10",
+   "iou": 0.806,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 9,
+   "field_name": "form1[0].Page1[0].Tbl_2_sf[0].Table[0].Row1[0].Cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Cell4",
+   "page": 1,
+   "box": [
+    1391.7,
+    2216.7,
+    1720.8,
+    2258.3
+   ],
+   "match": "matched",
+   "record": "p1-11",
+   "iou": 0.813,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 10,
+   "field_name": "form1[0].Page1[0].Tbl_2_sf[0].Table[0].Row1[0].Cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Cell5",
+   "page": 1,
+   "box": [
+    1729.2,
+    2216.7,
+    2058.3,
+    2258.3
+   ],
+   "match": "matched",
+   "record": "p1-12",
+   "iou": 0.813,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 11,
+   "field_name": "form1[0].Page1[0].Tbl_2_sf[0].Table[0].Row1[0].Cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Cell6",
+   "page": 1,
+   "box": [
+    2066.7,
+    2216.7,
+    2395.8,
+    2258.3
+   ],
+   "match": "matched",
+   "record": "p1-13",
+   "iou": 0.813,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 12,
+   "field_name": "form1[0].Page1[0].Tbl_2_sf[0].Table[0].Row2[0].Cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Cell1",
+   "page": 1,
+   "box": [
+    129.2,
+    2266.7,
+    758.3,
+    2308.3
+   ],
+   "match": "matched",
+   "record": "p1-14",
+   "iou": 0.822,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 13,
+   "field_name": "form1[0].Page1[0].Tbl_2_sf[0].Table[0].Row2[0].Cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Cell2",
+   "page": 1,
+   "box": [
+    766.7,
+    2266.7,
+    1133.3,
+    2308.3
+   ],
+   "match": "matched",
+   "record": "p1-15",
+   "iou": 0.815,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 14,
+   "field_name": "form1[0].Page1[0].Tbl_2_sf[0].Table[0].Row2[0].Cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Cell3",
+   "page": 1,
+   "box": [
+    1141.7,
+    2266.7,
+    1383.3,
+    2308.3
+   ],
+   "match": "matched",
+   "record": "p1-16",
+   "iou": 0.806,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 15,
+   "field_name": "form1[0].Page1[0].Tbl_2_sf[0].Table[0].Row2[0].Cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Cell4",
+   "page": 1,
+   "box": [
+    1391.7,
+    2266.7,
+    1720.8,
+    2308.3
+   ],
+   "match": "matched",
+   "record": "p1-17",
+   "iou": 0.813,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 16,
+   "field_name": "form1[0].Page1[0].Tbl_2_sf[0].Table[0].Row2[0].Cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Cell5",
+   "page": 1,
+   "box": [
+    1729.2,
+    2266.7,
+    2058.3,
+    2308.3
+   ],
+   "match": "matched",
+   "record": "p1-18",
+   "iou": 0.813,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 17,
+   "field_name": "form1[0].Page1[0].Tbl_2_sf[0].Table[0].Row2[0].Cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Cell6",
+   "page": 1,
+   "box": [
+    2066.7,
+    2266.7,
+    2395.8,
+    2308.3
+   ],
+   "match": "matched",
+   "record": "p1-19",
+   "iou": 0.813,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 18,
+   "field_name": "form1[0].Page1[0].Tbl_2_sf[0].Table[0].Row3[0].Cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Cell1",
+   "page": 1,
+   "box": [
+    129.2,
+    2316.7,
+    758.3,
+    2358.3
+   ],
+   "match": "matched",
+   "record": "p1-20",
+   "iou": 0.822,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 19,
+   "field_name": "form1[0].Page1[0].Tbl_2_sf[0].Table[0].Row3[0].Cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Cell2",
+   "page": 1,
+   "box": [
+    766.7,
+    2316.7,
+    1133.3,
+    2358.3
+   ],
+   "match": "matched",
+   "record": "p1-21",
+   "iou": 0.815,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 20,
+   "field_name": "form1[0].Page1[0].Tbl_2_sf[0].Table[0].Row3[0].Cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Cell3",
+   "page": 1,
+   "box": [
+    1141.7,
+    2316.7,
+    1383.3,
+    2358.3
+   ],
+   "match": "matched",
+   "record": "p1-22",
+   "iou": 0.806,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 21,
+   "field_name": "form1[0].Page1[0].Tbl_2_sf[0].Table[0].Row3[0].Cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Cell4",
+   "page": 1,
+   "box": [
+    1391.7,
+    2316.7,
+    1720.8,
+    2358.3
+   ],
+   "match": "matched",
+   "record": "p1-23",
+   "iou": 0.813,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 22,
+   "field_name": "form1[0].Page1[0].Tbl_2_sf[0].Table[0].Row3[0].Cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Cell5",
+   "page": 1,
+   "box": [
+    1729.2,
+    2316.7,
+    2058.3,
+    2358.3
+   ],
+   "match": "matched",
+   "record": "p1-24",
+   "iou": 0.813,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 23,
+   "field_name": "form1[0].Page1[0].Tbl_2_sf[0].Table[0].Row3[0].Cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Cell6",
+   "page": 1,
+   "box": [
+    2066.7,
+    2316.7,
+    2395.8,
+    2358.3
+   ],
+   "match": "matched",
+   "record": "p1-25",
+   "iou": 0.813,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 24,
+   "field_name": "form1[0].Page1[0].Tbl_2_sf[0].Table[0].Row4[0].Cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Cell1",
+   "page": 1,
+   "box": [
+    129.2,
+    2366.7,
+    758.3,
+    2408.3
+   ],
+   "match": "matched",
+   "record": "p1-26",
+   "iou": 0.822,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 25,
+   "field_name": "form1[0].Page1[0].Tbl_2_sf[0].Table[0].Row4[0].Cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Cell2",
+   "page": 1,
+   "box": [
+    766.7,
+    2366.7,
+    1133.3,
+    2408.3
+   ],
+   "match": "matched",
+   "record": "p1-27",
+   "iou": 0.815,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 26,
+   "field_name": "form1[0].Page1[0].Tbl_2_sf[0].Table[0].Row4[0].Cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Cell3",
+   "page": 1,
+   "box": [
+    1141.7,
+    2366.7,
+    1383.3,
+    2408.3
+   ],
+   "match": "matched",
+   "record": "p1-28",
+   "iou": 0.806,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 27,
+   "field_name": "form1[0].Page1[0].Tbl_2_sf[0].Table[0].Row4[0].Cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Cell4",
+   "page": 1,
+   "box": [
+    1391.7,
+    2366.7,
+    1720.8,
+    2408.3
+   ],
+   "match": "matched",
+   "record": "p1-29",
+   "iou": 0.813,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 28,
+   "field_name": "form1[0].Page1[0].Tbl_2_sf[0].Table[0].Row4[0].Cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Cell5",
+   "page": 1,
+   "box": [
+    1729.2,
+    2366.7,
+    2058.3,
+    2408.3
+   ],
+   "match": "matched",
+   "record": "p1-30",
+   "iou": 0.813,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 29,
+   "field_name": "form1[0].Page1[0].Tbl_2_sf[0].Table[0].Row4[0].Cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Cell6",
+   "page": 1,
+   "box": [
+    2066.7,
+    2366.7,
+    2395.8,
+    2408.3
+   ],
+   "match": "matched",
+   "record": "p1-31",
+   "iou": 0.813,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 30,
+   "field_name": "form1[0].Page1[0].Tbl_2_sf[0].Table[0].Row5[0].Cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Cell1",
+   "page": 1,
+   "box": [
+    129.2,
+    2416.7,
+    758.3,
+    2458.3
+   ],
+   "match": "matched",
+   "record": "p1-32",
+   "iou": 0.822,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 31,
+   "field_name": "form1[0].Page1[0].Tbl_2_sf[0].Table[0].Row5[0].Cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Cell2",
+   "page": 1,
+   "box": [
+    766.7,
+    2416.7,
+    1133.3,
+    2458.3
+   ],
+   "match": "matched",
+   "record": "p1-33",
+   "iou": 0.815,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 32,
+   "field_name": "form1[0].Page1[0].Tbl_2_sf[0].Table[0].Row5[0].Cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Cell3",
+   "page": 1,
+   "box": [
+    1141.7,
+    2416.7,
+    1383.3,
+    2458.3
+   ],
+   "match": "matched",
+   "record": "p1-34",
+   "iou": 0.806,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 33,
+   "field_name": "form1[0].Page1[0].Tbl_2_sf[0].Table[0].Row5[0].Cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Cell4",
+   "page": 1,
+   "box": [
+    1391.7,
+    2416.7,
+    1720.8,
+    2458.3
+   ],
+   "match": "matched",
+   "record": "p1-35",
+   "iou": 0.813,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 34,
+   "field_name": "form1[0].Page1[0].Tbl_2_sf[0].Table[0].Row5[0].Cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Cell5",
+   "page": 1,
+   "box": [
+    1729.2,
+    2416.7,
+    2058.3,
+    2458.3
+   ],
+   "match": "matched",
+   "record": "p1-36",
+   "iou": 0.813,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 35,
+   "field_name": "form1[0].Page1[0].Tbl_2_sf[0].Table[0].Row5[0].Cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Cell6",
+   "page": 1,
+   "box": [
+    2066.7,
+    2416.7,
+    2395.8,
+    2458.3
+   ],
+   "match": "matched",
+   "record": "p1-37",
+   "iou": 0.813,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 36,
+   "field_name": "form1[0].Page1[0].Tbl_2_sf[0].AmountA[0].AmountA_input[0]",
+   "field_type": "Text",
+   "tooltip": "Amount A. Total of business limit allocated.",
+   "page": 1,
+   "box": [
+    2066.7,
+    2466.7,
+    2395.8,
+    2508.3
+   ],
+   "match": "matched",
+   "record": "p1-38",
+   "iou": 0.813,
+   "confidence": "sure",
+   "kind_agrees": true
+  }
+ ],
+ "records_with_no_control": [
+  {
+   "record": "p1-0",
+   "page": 1,
+   "box": [
+    236,
+    21,
+    460,
+    55
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-1",
+   "page": 1,
+   "box": [
+    507,
+    21,
+    739,
+    55
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-2",
+   "page": 1,
+   "box": [
+    85,
+    1425.0,
+    2452,
+    1485
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-7",
+   "page": 1,
+   "box": [
+    124,
+    1901.0,
+    2401,
+    1961
+   ],
+   "kind": "text",
+   "confidence": "review"
+  }
+ ]
+}

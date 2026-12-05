@@ -1,0 +1,246 @@
+{
+ "counts": {
+  "controls": 10,
+  "buttons": 1,
+  "matched": 9,
+  "unmatched": 0,
+  "matched_kind_agrees": 9,
+  "records": 13,
+  "records_with_no_control": 4,
+  "records_by_confidence": {
+   "sure": 9,
+   "likely": 4,
+   "review": 0
+  },
+  "sure_records_with_a_control": 8
+ },
+ "controls": [
+  {
+   "control_index": 0,
+   "field_name": "form1[0].#pageSet[0].Page1[0].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 1,
+   "box": [
+    2050.0,
+    12.5,
+    2450.0,
+    75.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 1,
+   "field_name": "form1[0].Page1[0].Line1[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 1. Unused tuition and education amounts. Enter your unused Ontario tuition and education amounts from your 2024 notice of assessment or reassessment. ",
+   "page": 1,
+   "box": [
+    2037.5,
+    912.5,
+    2375.0,
+    1009.5
+   ],
+   "match": "matched",
+   "record": "p1-0",
+   "iou": 0.947,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 2,
+   "field_name": "form1[0].Page1[0].Line2[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Amount from line 8 of your Form ON428.",
+   "page": 1,
+   "box": [
+    937.5,
+    1150.0,
+    1275.0,
+    1197.0
+   ],
+   "match": "matched",
+   "record": "p1-1",
+   "iou": 0.958,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 3,
+   "field_name": "form1[0].Page1[0].Line2[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 2. Enter the amount from line 26000 of your return on line 2 if it is $52,886 or less. If it is more than $52,886, enter the result of the following calculation. Amount from line 8 of your Form ON428 divided by 5.05%.",
+   "page": 1,
+   "box": [
+    1625.0,
+    1100.0,
+    1962.5,
+    1197.0
+   ],
+   "match": "matched",
+   "record": "p1-2",
+   "iou": 0.94,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 4,
+   "field_name": "form1[0].Page1[0].Line3[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 3. Enter the amount from line 31 of your Form ON428.",
+   "page": 1,
+   "box": [
+    1675.0,
+    1212.5,
+    1962.5,
+    1259.5
+   ],
+   "match": "matched",
+   "record": "p1-3",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 5,
+   "field_name": "form1[0].Page1[0].Line4[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 4. Line 2 minus line 3. If negative, enter 0.",
+   "page": 1,
+   "box": [
+    1675.0,
+    1275.0,
+    1962.5,
+    1322.0
+   ],
+   "match": "matched",
+   "record": "p1-5",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 6,
+   "field_name": "form1[0].Page1[0].Line5[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 5. Your unused Ontario tuition and education amounts claimed for 2025. Enter whichever is less. Amount from line 1 or line 4. Enter this amount on line 58560 of your Form ON428.",
+   "page": 1,
+   "box": [
+    2037.5,
+    1365.5,
+    2375.0,
+    1459.5
+   ],
+   "match": "matched",
+   "record": "p1-7",
+   "iou": 0.962,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 7,
+   "field_name": "form1[0].Page1[0].Line6[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 6. Amount from line 1 above.",
+   "page": 1,
+   "box": [
+    2037.5,
+    1687.5,
+    2375.0,
+    1734.5
+   ],
+   "match": "matched",
+   "record": "p1-8",
+   "iou": 0.895,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 8,
+   "field_name": "form1[0].Page1[0].Line7[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 7. Amount from line 5 above.",
+   "page": 1,
+   "box": [
+    2087.5,
+    1750.0,
+    2375.0,
+    1797.0
+   ],
+   "match": "matched",
+   "record": "p1-9",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 9,
+   "field_name": "form1[0].Page1[0].Line8[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 8. Unused provincial tuition and education amounts available to carry forward to a future year. Line 6 minus line 7.",
+   "page": 1,
+   "box": [
+    2087.5,
+    1812.5,
+    2375.0,
+    1909.5
+   ],
+   "match": "matched",
+   "record": "p1-11",
+   "iou": 0.65,
+   "confidence": "sure",
+   "kind_agrees": true
+  }
+ ],
+ "records_with_no_control": [
+  {
+   "record": "p1-4",
+   "page": 1,
+   "box": [
+    1889,
+    1212,
+    1963,
+    1260
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-6",
+   "page": 1,
+   "box": [
+    2035,
+    1285.6,
+    2377,
+    1360
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-10",
+   "page": 1,
+   "box": [
+    2301,
+    1750,
+    2375,
+    1798
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-12",
+   "page": 1,
+   "box": [
+    2301,
+    1812,
+    2375,
+    1911
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  }
+ ]
+}

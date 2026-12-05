@@ -26,7 +26,10 @@ uv run python -m cra_forms ingest-bbox-fields \
 
 The importer rejects a source-hash mismatch, missing page geometry, incomplete
 page coverage, unsupported page rotations, out-of-page boxes, invalid match
-links, and unknown detector statuses. Coordinates convert from pixels at the
+links, and unknown detector statuses. If the exact PDF is not yet in the CRA
+artifact catalog, it derives page geometry from the pinned PDF. bbox-reported
+native-widget matches are retained as unverified evidence and are not attached
+as verified native controls until the catalog has matching widget rows. Coordinates convert from pixels at the
 reported DPI to top-left page points. Degenerate boxes are retained as
 rejection evidence in the run report but do not enter the field-candidate table.
 
@@ -50,11 +53,12 @@ them; bbox cannot see invisible controls.
 
 ## Current evidence
 
-The current handoffs are English T2 2026, T2 Schedule 1 2025, T1 General
-5000-R 2025, print-only T2203 2025, and checkbox-heavy T1 Schedule 6 2025.
-All five use bbox revision `29e3d54` and OCR build `060c0d4` on every page.
-Field regions, full page trees, PDF widget matches, and provenance are tracked
-under `data/layout/bbox/`.
+The focused evidence table below shows five representative handoffs: English T2
+2026, T2 Schedule 1 2025, T1 General 5000-R 2025, print-only T2203 2025, and
+checkbox-heavy T1 Schedule 6 2025. The separate 40-form development batch also
+uses bbox revision `29e3d54` and OCR build `060c0d4` on every page. Field regions,
+full page trees, PDF widget matches, and provenance are tracked under
+`data/layout/bbox/`.
 
 | Form edition | bbox split | Regions (sure / total) | Fillable native controls | Matched controls | Sure-tier linked regions | Matches with correct kind |
 |---|---|---:|---:|---:|---:|---:|
@@ -73,6 +77,25 @@ and 53 of 62 text controls. The remaining misses are mostly printed tax
 chart constants and the province dropdown; day-cell geometry still needs OCR review. Treat the current score as a tuned
 diagnostic, not a blind result or general performance estimate. Package history
 and the independent original blind score are recorded in the evidence JSON.
+
+### Forty-form development batch
+
+bbox supplied a reproducible development batch covering 40 forms. CRA imported
+all **6,475 handoff records and 153 page trees**: 6,472 valid candidates stored, with three zero-width T4 boxes retained as rejection evidence. The batch reports 4,685 of
+5,187 fillable controls matched; 36 PDFs had exact catalog artifact/widget
+records, allowing CRA to verify 4,487 matches. Four PDFs had no catalog artifact
+rows, and their original bbox manifest lacked form identity. Their exact hashes
+were checked and page geometry was read directly from the PDFs; CRA linked form
+IDs and available URLs from the bilingual index snapshot in the aggregate
+manifest. Their 198 bbox-reported widget matches remain unverified. The imported
+PDFs are T5008, T5SUM, the 2026 T4 edition, and a local 2025 T2202 edition; the
+2025 T2202 PDF is not among the index snapshot's direct PDF URLs. All candidates remain
+review-required and non-writable. These are development/tuning forms, not held-out
+validation. The per-form SHA, source metadata, split and counts are recorded in
+[`manifest.json`](../data/layout/bbox/manifest.json) and the original
+[`DEV40_MANIFEST.json`](../data/layout/bbox/DEV40_MANIFEST.json). The all-form
+ledger joins manifest entries by form ID, language, and PDF hash, so uncatalogued
+source PDFs appear without double-counting catalogued editions.
 
 An independent CRA-side maximum one-to-one IoU scorer is also recorded in the
 evidence file. For T1 General, it matches 138/205 `sure` regions when scoring

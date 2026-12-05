@@ -1,0 +1,2605 @@
+{
+ "counts": {
+  "controls": 86,
+  "buttons": 2,
+  "matched": 41,
+  "unmatched": 43,
+  "matched_kind_agrees": 41,
+  "records": 135,
+  "records_with_no_control": 94,
+  "records_by_confidence": {
+   "sure": 57,
+   "likely": 32,
+   "review": 46
+  },
+  "sure_records_with_a_control": 29
+ },
+ "controls": [
+  {
+   "control_index": 0,
+   "field_name": "form1[0].#pageSet[0].Page1[0].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 1,
+   "box": [
+    2125.0,
+    12.5,
+    2462.5,
+    62.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 1,
+   "field_name": "form1[0].Page1[0].Part1_form[0].Year[0].Slip1Year[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 1. Year 4 digits.",
+   "page": 1,
+   "box": [
+    2128.5,
+    231.0,
+    2356.5,
+    294.0
+   ],
+   "match": "matched",
+   "record": "p1-1",
+   "iou": 0.801,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 2,
+   "field_name": "form1[0].Page1[0].Part1_form[0].Part1_Form[0].Part1_Name_Address[0].Part1_Name_Address[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 1. Name and address of designated educational institution.",
+   "page": 1,
+   "box": [
+    95.1,
+    405.6,
+    1229.7,
+    608.3
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 3,
+   "field_name": "form1[0].Page1[0].Part1_form[0].Part1_Form[0].Part1_box11[0].Part1_box11_schoolType[0]",
+   "field_type": "ComboBox",
+   "tooltip": "Certificate 1. Box 11. School type. Select your option from the drop down menu.",
+   "page": 1,
+   "box": [
+    1291.7,
+    415.0,
+    1695.8,
+    454.9
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-4",
+   "iou": 0.124
+  },
+  {
+   "control_index": 4,
+   "field_name": "form1[0].Page1[0].Part1_form[0].Part1_Form[0].Part1_box12[0].Part1_box12_FlyingSchool[0]",
+   "field_type": "ComboBox",
+   "tooltip": "Certificate 1. Box 12. Flying school or club. Select your option from the drop down menu.",
+   "page": 1,
+   "box": [
+    1759.0,
+    415.0,
+    2459.1,
+    454.9
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-10",
+   "iou": 0.199
+  },
+  {
+   "control_index": 5,
+   "field_name": "form1[0].Page1[0].Part1_form[0].Part1_Form[0].Part1_box13[0].Part1_box13_nameProgram[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 1. Box 13. Name of program or course.",
+   "page": 1,
+   "box": [
+    95.1,
+    718.4,
+    1129.3,
+    779.1
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-20",
+   "iou": 0.255
+  },
+  {
+   "control_index": 6,
+   "field_name": "form1[0].Page1[0].Part1_form[0].Part1_Form[0].Part1_box14[0].Part1_box14_StudentNumber[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 1. Box 14. Student Number. Max 20 characters. ",
+   "page": 1,
+   "box": [
+    1283.8,
+    561.7,
+    1689.1,
+    603.4
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-13",
+   "iou": 0.127
+  },
+  {
+   "control_index": 7,
+   "field_name": "form1[0].Page1[0].Part1_form[0].Part1_Form[0].Part1_15[0].Account_Number_Comb_EN[0].Account_Number_RT1[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 1. Box 15. First 9 digits of the Filer Account Number. ",
+   "page": 1,
+   "box": [
+    1729.2,
+    573.2,
+    2170.8,
+    619.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-18",
+   "iou": 0.25
+  },
+  {
+   "control_index": 8,
+   "field_name": "form1[0].Page1[0].Part1_form[0].Part1_Form[0].Part1_15[0].Account_Number_Comb_EN[0].Account_Number_RT[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 1. Box 15. Two letters of the filer account number.",
+   "page": 1,
+   "box": [
+    2177.1,
+    573.2,
+    2272.9,
+    619.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-19",
+   "iou": 0.085
+  },
+  {
+   "control_index": 9,
+   "field_name": "form1[0].Page1[0].Part1_form[0].Part1_Form[0].Part1_15[0].Account_Number_Comb_EN[0].Account_Number_RT2[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 1. Box 15. Last 4 digits of the Filer Account Number.",
+   "page": 1,
+   "box": [
+    2279.2,
+    573.2,
+    2470.8,
+    619.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-19",
+   "iou": 0.17
+  },
+  {
+   "control_index": 10,
+   "field_name": "form1[0].Page1[0].Part1_form[0].Part1_Form[0].Part1_StudentName[0].Part1_studentName[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 1. Student name.",
+   "page": 1,
+   "box": [
+    95.1,
+    889.6,
+    1131.5,
+    943.1
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 11,
+   "field_name": "form1[0].Page1[0].Part1_form[0].Part1_Form[0].Part1_Student_Address[0].Part1_StudentAddr[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 1. Student Address.",
+   "page": 1,
+   "box": [
+    95.1,
+    1057.5,
+    1130.0,
+    1306.6
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 12,
+   "field_name": "form1[0].Page1[0].Part1_form[0].Part1_Form[0].Part1_box17[0].SIN_Comb[0].SIN[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 1. Box 17. Social insurance number. 9 digits.",
+   "page": 1,
+   "box": [
+    588.5,
+    1419.0,
+    1145.7,
+    1460.7
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 13,
+   "field_name": "form1[0].Page1[0].Part1_form[0].Part1_Form[0].Part1_Table[0].Part1_session1[0].Part1_row1_box19[0].Row1_Date_1[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 1. Box 19. From Date. Year 2 digits. Month 2 digits. Session 1.",
+   "page": 1,
+   "box": [
+    1288.8,
+    890.2,
+    1430.5,
+    931.9
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-36",
+   "iou": 0.454
+  },
+  {
+   "control_index": 14,
+   "field_name": "form1[0].Page1[0].Part1_form[0].Part1_Form[0].Part1_Table[0].Part1_session1[0].Part1_Row1_To[0].Row1_Date_2[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 1. Box 20. to Date. Year 2 digits. Month 2 digits. Session 1.",
+   "page": 1,
+   "box": [
+    1437.6,
+    890.2,
+    1579.3,
+    931.9
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-37",
+   "iou": 0.45
+  },
+  {
+   "control_index": 15,
+   "field_name": "form1[0].Page1[0].Part1_form[0].Part1_Form[0].Part1_Table[0].Part1_session1[0].box21_row1[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 1. Box 21. Number of months part-time. Session 1. ",
+   "page": 1,
+   "box": [
+    1631.0,
+    890.2,
+    1823.6,
+    931.9
+   ],
+   "match": "matched",
+   "record": "p1-39",
+   "iou": 0.802,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 16,
+   "field_name": "form1[0].Page1[0].Part1_form[0].Part1_Form[0].Part1_Table[0].Part1_session1[0].box22_row1[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 1. Box 22. Number of months full-time. Session 1. ",
+   "page": 1,
+   "box": [
+    1881.0,
+    890.2,
+    2073.2,
+    931.8
+   ],
+   "match": "matched",
+   "record": "p1-40",
+   "iou": 0.799,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 17,
+   "field_name": "form1[0].Page1[0].Part1_form[0].Part1_Form[0].Part1_Table[0].Part1_session1[0].box23_row1[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 1. Box 23. Eligible tuition fees, part-time and full-time. Session 1. ",
+   "page": 1,
+   "box": [
+    2129.6,
+    888.8,
+    2470.8,
+    930.5
+   ],
+   "match": "matched",
+   "record": "p1-41",
+   "iou": 0.815,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 18,
+   "field_name": "form1[0].Page1[0].Part1_form[0].Part1_Form[0].Part1_Table[0].Part1_session2[0].Row2_Date1[0].Row2_Date_1[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 1. Box 19. From Date. Year 2 digits. Month 2 digits. Session 2.",
+   "page": 1,
+   "box": [
+    1288.8,
+    940.6,
+    1430.5,
+    982.3
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-43",
+   "iou": 0.451
+  },
+  {
+   "control_index": 19,
+   "field_name": "form1[0].Page1[0].Part1_form[0].Part1_Form[0].Part1_Table[0].Part1_session2[0].Part1_box20_Row2[0].Row2_Date_2[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 1. Box 20. to Date. Year 2 digits. Month 2 digits. Session 2.",
+   "page": 1,
+   "box": [
+    1437.6,
+    940.6,
+    1579.3,
+    982.3
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-44",
+   "iou": 0.447
+  },
+  {
+   "control_index": 20,
+   "field_name": "form1[0].Page1[0].Part1_form[0].Part1_Form[0].Part1_Table[0].Part1_session2[0].box21_row2[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 1. Box 21. Number of months part-time. Session 2. ",
+   "page": 1,
+   "box": [
+    1631.0,
+    940.6,
+    1823.6,
+    982.3
+   ],
+   "match": "matched",
+   "record": "p1-46",
+   "iou": 0.792,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 21,
+   "field_name": "form1[0].Page1[0].Part1_form[0].Part1_Form[0].Part1_Table[0].Part1_session2[0].box22_row2[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 1. Box 22. Number of months full-time. Session 2. ",
+   "page": 1,
+   "box": [
+    1881.0,
+    940.1,
+    2073.2,
+    982.3
+   ],
+   "match": "matched",
+   "record": "p1-47",
+   "iou": 0.8,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 22,
+   "field_name": "form1[0].Page1[0].Part1_form[0].Part1_Form[0].Part1_Table[0].Part1_session2[0].box23_row2[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 1. Box 23. Eligible tuition fees, part-time and full-time. Session 2. ",
+   "page": 1,
+   "box": [
+    2129.6,
+    938.9,
+    2470.8,
+    980.8
+   ],
+   "match": "matched",
+   "record": "p1-48",
+   "iou": 0.817,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 23,
+   "field_name": "form1[0].Page1[0].Part1_form[0].Part1_Form[0].Part1_Table[0].Part1_session3[0].Part1_Row3_box19[0].Row3_Date_1[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 1. Box 19. From Date. Year 2 digits. Month 2 digits. Session 3.",
+   "page": 1,
+   "box": [
+    1288.8,
+    990.7,
+    1430.5,
+    1032.3
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-50",
+   "iou": 0.455
+  },
+  {
+   "control_index": 24,
+   "field_name": "form1[0].Page1[0].Part1_form[0].Part1_Form[0].Part1_Table[0].Part1_session3[0].Part1_Row3_box20[0].Row3_Date_2[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 1. Box 20. to Date. Year 2 digits. Month 2 digits. Session 3.",
+   "page": 1,
+   "box": [
+    1437.6,
+    990.7,
+    1579.3,
+    1032.3
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-51",
+   "iou": 0.451
+  },
+  {
+   "control_index": 25,
+   "field_name": "form1[0].Page1[0].Part1_form[0].Part1_Form[0].Part1_Table[0].Part1_session3[0].box21_row3[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 1. Box 21. Number of months part-time. Session 3. ",
+   "page": 1,
+   "box": [
+    1631.0,
+    990.6,
+    1823.6,
+    1032.3
+   ],
+   "match": "matched",
+   "record": "p1-53",
+   "iou": 0.805,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 26,
+   "field_name": "form1[0].Page1[0].Part1_form[0].Part1_Form[0].Part1_Table[0].Part1_session3[0].box22_row3[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 1. Box 22. Number of months full-time. Session 3. ",
+   "page": 1,
+   "box": [
+    1881.0,
+    990.6,
+    2073.2,
+    1032.3
+   ],
+   "match": "matched",
+   "record": "p1-54",
+   "iou": 0.803,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 27,
+   "field_name": "form1[0].Page1[0].Part1_form[0].Part1_Form[0].Part1_Table[0].Part1_session3[0].box23_row3[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 1. Box 23. Eligible tuition fees, part-time and full-time. Session 3. ",
+   "page": 1,
+   "box": [
+    2129.6,
+    988.6,
+    2470.8,
+    1030.4
+   ],
+   "match": "matched",
+   "record": "p1-55",
+   "iou": 0.822,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 28,
+   "field_name": "form1[0].Page1[0].Part1_form[0].Part1_Form[0].Part1_Table[0].Part1_session4[0].Part1_Row4_box19[0].Row4_Date_1[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 1. Box 19. From Date. Year 2 digits. Month 2 digits. Session 4.",
+   "page": 1,
+   "box": [
+    1288.8,
+    1039.7,
+    1430.5,
+    1081.4
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-57",
+   "iou": 0.459
+  },
+  {
+   "control_index": 29,
+   "field_name": "form1[0].Page1[0].Part1_form[0].Part1_Form[0].Part1_Table[0].Part1_session4[0].Part1_Row4_box20[0].Row4_Date_2[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 1. Box 20. to Date. Year 2 digits. Month 2 digits. Session 4.",
+   "page": 1,
+   "box": [
+    1437.6,
+    1039.7,
+    1579.3,
+    1081.4
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-58",
+   "iou": 0.454
+  },
+  {
+   "control_index": 30,
+   "field_name": "form1[0].Page1[0].Part1_form[0].Part1_Form[0].Part1_Table[0].Part1_session4[0].box21_row4[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 1. Box 21. Number of months part-time. Session 4. ",
+   "page": 1,
+   "box": [
+    1631.0,
+    1039.7,
+    1823.6,
+    1081.4
+   ],
+   "match": "matched",
+   "record": "p1-60",
+   "iou": 0.817,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 31,
+   "field_name": "form1[0].Page1[0].Part1_form[0].Part1_Form[0].Part1_Table[0].Part1_session4[0].box22_row4[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 1. Box 22. Number of months full-time. Session 4. ",
+   "page": 1,
+   "box": [
+    1881.0,
+    1039.7,
+    2073.2,
+    1081.4
+   ],
+   "match": "matched",
+   "record": "p1-61",
+   "iou": 0.815,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 32,
+   "field_name": "form1[0].Page1[0].Part1_form[0].Part1_Form[0].Part1_Table[0].Part1_session4[0].box23_row4[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 1. Box 23. Eligible tuition fees, part-time and full-time. Session 4. ",
+   "page": 1,
+   "box": [
+    2129.6,
+    1038.8,
+    2470.8,
+    1081.1
+   ],
+   "match": "matched",
+   "record": "p1-62",
+   "iou": 0.844,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 33,
+   "field_name": "form1[0].Page1[0].Part1_form[0].Part1_Form[0].Part1_Table[0].Part1_sessiontotal[0].Totals_Box21_row5[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 1. Box 24. Total of number of months part-time. 2 digits.",
+   "page": 1,
+   "box": [
+    1631.0,
+    1090.1,
+    1823.6,
+    1131.8
+   ],
+   "match": "matched",
+   "record": "p1-69",
+   "iou": 0.684,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 34,
+   "field_name": "form1[0].Page1[0].Part1_form[0].Part1_Form[0].Part1_Table[0].Part1_sessiontotal[0].Totals_Box25_row5[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 1. Box 25. Total of number of months full-time. 2 digits.",
+   "page": 1,
+   "box": [
+    1881.0,
+    1090.1,
+    2073.2,
+    1131.8
+   ],
+   "match": "matched",
+   "record": "p1-70",
+   "iou": 0.683,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 35,
+   "field_name": "form1[0].Page1[0].Part1_form[0].Part1_Form[0].Part1_Table[0].Part1_sessiontotal[0].Totals_Box26_row5[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 1. Box 26. Total amount of eligible tuition fees, part-time and full-time. ",
+   "page": 1,
+   "box": [
+    2129.7,
+    1090.1,
+    2470.8,
+    1131.8
+   ],
+   "match": "matched",
+   "record": "p1-71",
+   "iou": 0.695,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 36,
+   "field_name": "form1[0].Page1[0].Part2_form[0].Year[0].Slip1Year[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Year 4 digits.",
+   "page": 1,
+   "box": [
+    2128.5,
+    1816.5,
+    2356.5,
+    1879.5
+   ],
+   "match": "matched",
+   "record": "p1-76",
+   "iou": 0.812,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 37,
+   "field_name": "form1[0].Page1[0].Part2_form[0].Part1_Form[0].Part1_Name_Address[0].Part1_Name_Address[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Name and address of designated educational institution.",
+   "page": 1,
+   "box": [
+    95.1,
+    1992.8,
+    1229.7,
+    2195.5
+   ],
+   "match": "matched",
+   "record": "p1-79",
+   "iou": 0.873,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 38,
+   "field_name": "form1[0].Page1[0].Part2_form[0].Part1_Form[0].Part1_box11[0].Part1_box11_schoolType[0]",
+   "field_type": "ComboBox",
+   "tooltip": "Certificate 2. Box 11. School type. Select your option from the drop down menu.",
+   "page": 1,
+   "box": [
+    1291.7,
+    2002.2,
+    1695.8,
+    2042.1
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-77",
+   "iou": 0.459
+  },
+  {
+   "control_index": 39,
+   "field_name": "form1[0].Page1[0].Part2_form[0].Part1_Form[0].Part1_box12[0].Part1_box12_FlyingSchool[0]",
+   "field_type": "ComboBox",
+   "tooltip": "Certificate 2. Box 12. Flying school or club. Select your option from the drop down menu.",
+   "page": 1,
+   "box": [
+    1759.0,
+    2002.2,
+    2459.1,
+    2042.1
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-78",
+   "iou": 0.49
+  },
+  {
+   "control_index": 40,
+   "field_name": "form1[0].Page1[0].Part2_form[0].Part1_Form[0].Part1_box13[0].Part1_box13_nameProgram[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Box 13. Name of program or course.",
+   "page": 1,
+   "box": [
+    95.1,
+    2306.2,
+    1129.3,
+    2366.9
+   ],
+   "match": "matched",
+   "record": "p1-85",
+   "iou": 0.584,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 41,
+   "field_name": "form1[0].Page1[0].Part2_form[0].Part1_Form[0].Part1_box14[0].Part1_box14_StudentNumber[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Box 14. Student Number. Max 20 characters. ",
+   "page": 1,
+   "box": [
+    1283.8,
+    2148.9,
+    1689.1,
+    2190.6
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-80",
+   "iou": 0.44
+  },
+  {
+   "control_index": 42,
+   "field_name": "form1[0].Page1[0].Part2_form[0].Part1_Form[0].Part1_box15[0].Account_Number_Comb_EN[0].Account_Number_RT1[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Box 15. First 9 digits of the Filer Account Number. ",
+   "page": 1,
+   "box": [
+    1729.2,
+    2160.3,
+    2170.8,
+    2206.2
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-81",
+   "iou": 0.329
+  },
+  {
+   "control_index": 43,
+   "field_name": "form1[0].Page1[0].Part2_form[0].Part1_Form[0].Part1_box15[0].Account_Number_Comb_EN[0].Account_Number_RT[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Box 15. Two letters of the filer account number.",
+   "page": 1,
+   "box": [
+    2177.1,
+    2160.3,
+    2272.9,
+    2206.2
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-81",
+   "iou": 0.071
+  },
+  {
+   "control_index": 44,
+   "field_name": "form1[0].Page1[0].Part2_form[0].Part1_Form[0].Part1_box15[0].Account_Number_Comb_EN[0].Account_Number_RT2[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Box 15. Last 4 digits of the Filer Account Number.",
+   "page": 1,
+   "box": [
+    2279.2,
+    2160.3,
+    2470.8,
+    2206.2
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-81",
+   "iou": 0.143
+  },
+  {
+   "control_index": 45,
+   "field_name": "form1[0].Page1[0].Part2_form[0].Part1_Form[0].Part1_StudentName[0].Part1_studentName[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Student name.",
+   "page": 1,
+   "box": [
+    95.1,
+    2476.8,
+    1131.5,
+    2530.2
+   ],
+   "match": "matched",
+   "record": "p1-86",
+   "iou": 0.543,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 46,
+   "field_name": "form1[0].Page1[0].Part2_form[0].Part1_Form[0].Part1_Student_Address[0].Part1_StudentAddr[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Student Address.",
+   "page": 1,
+   "box": [
+    95.1,
+    2644.6,
+    1130.0,
+    2893.7
+   ],
+   "match": "matched",
+   "record": "p1-109",
+   "iou": 0.821,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 47,
+   "field_name": "form1[0].Page1[0].Part2_form[0].Part1_Form[0].Part1_box17[0].SIN_Comb[0].SIN[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Box 17. Social insurance number. 9 digits.",
+   "page": 1,
+   "box": [
+    588.5,
+    3006.2,
+    1145.7,
+    3047.9
+   ],
+   "match": "matched",
+   "record": "p1-116",
+   "iou": 0.774,
+   "confidence": "review",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 48,
+   "field_name": "form1[0].Page1[0].Part2_form[0].Part1_Form[0].Part1_session1[0].Part1_row1_box19[0].Row1_Date_1[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Box 19. From Date. Year 2 digits. Month 2 digits. Session 1.",
+   "page": 1,
+   "box": [
+    1288.8,
+    2477.4,
+    1430.5,
+    2519.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-88",
+   "iou": 0.455
+  },
+  {
+   "control_index": 49,
+   "field_name": "form1[0].Page1[0].Part2_form[0].Part1_Form[0].Part1_session1[0].Part1_Row1_To[0].Row1_Date_2[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Box 20. to Date. Year 2 digits. Month 2 digits. Session 1.",
+   "page": 1,
+   "box": [
+    1437.4,
+    2477.4,
+    1579.1,
+    2519.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-90",
+   "iou": 0.443
+  },
+  {
+   "control_index": 50,
+   "field_name": "form1[0].Page1[0].Part2_form[0].Part1_Form[0].Part1_session1[0].box21_row1[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Box 21. Number of months part-time. Session 1. ",
+   "page": 1,
+   "box": [
+    1631.0,
+    2477.3,
+    1823.6,
+    2519.0
+   ],
+   "match": "matched",
+   "record": "p1-91",
+   "iou": 0.798,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 51,
+   "field_name": "form1[0].Page1[0].Part2_form[0].Part1_Form[0].Part1_session1[0].box22_row1[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Box 22. Number of months full-time. Session 1. ",
+   "page": 1,
+   "box": [
+    1881.0,
+    2477.3,
+    2073.2,
+    2519.0
+   ],
+   "match": "matched",
+   "record": "p1-92",
+   "iou": 0.8,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 52,
+   "field_name": "form1[0].Page1[0].Part2_form[0].Part1_Form[0].Part1_session1[0].box23_row1[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Box 23. Eligible tuition fees, part-time and full-time. Session 1. ",
+   "page": 1,
+   "box": [
+    2129.6,
+    2476.0,
+    2470.8,
+    2517.7
+   ],
+   "match": "matched",
+   "record": "p1-93",
+   "iou": 0.831,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 53,
+   "field_name": "form1[0].Page1[0].Part2_form[0].Part1_Form[0].Part1_session2[0].Row2_Date1[0].Row2_Date_1[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Box 19. From Date. Year 2 digits. Month 2 digits. Session 2.",
+   "page": 1,
+   "box": [
+    1288.8,
+    2527.8,
+    1430.5,
+    2569.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-96",
+   "iou": 0.45
+  },
+  {
+   "control_index": 54,
+   "field_name": "form1[0].Page1[0].Part2_form[0].Part1_Form[0].Part1_session2[0].Part1_box20_Row2[0].Row2_Date_2[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Box 20. to Date. Year 2 digits. Month 2 digits. Session 2.",
+   "page": 1,
+   "box": [
+    1437.4,
+    2527.8,
+    1579.1,
+    2569.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-98",
+   "iou": 0.438
+  },
+  {
+   "control_index": 55,
+   "field_name": "form1[0].Page1[0].Part2_form[0].Part1_Form[0].Part1_session2[0].box21_row2[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Box 21. Number of months part-time. Session 2. ",
+   "page": 1,
+   "box": [
+    1631.0,
+    2527.8,
+    1823.6,
+    2569.5
+   ],
+   "match": "matched",
+   "record": "p1-99",
+   "iou": 0.798,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 56,
+   "field_name": "form1[0].Page1[0].Part2_form[0].Part1_Form[0].Part1_session2[0].box22_row2[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Box 22. Number of months full-time. Session 2. ",
+   "page": 1,
+   "box": [
+    1881.0,
+    2527.3,
+    2073.2,
+    2569.5
+   ],
+   "match": "matched",
+   "record": "p1-100",
+   "iou": 0.795,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 57,
+   "field_name": "form1[0].Page1[0].Part2_form[0].Part1_Form[0].Part1_session2[0].box23_row2[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Box 23. Eligible tuition fees, part-time and full-time. Session 2. ",
+   "page": 1,
+   "box": [
+    2129.6,
+    2526.1,
+    2470.8,
+    2567.9
+   ],
+   "match": "matched",
+   "record": "p1-101",
+   "iou": 0.818,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 58,
+   "field_name": "form1[0].Page1[0].Part2_form[0].Part1_Form[0].Part1_session3[0].Part1_Row3_box19[0].Row3_Date_1[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Box 19. From Date. Year 2 digits. Month 2 digits. Session 3.",
+   "page": 1,
+   "box": [
+    1288.8,
+    2577.8,
+    1430.5,
+    2619.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-103",
+   "iou": 0.295
+  },
+  {
+   "control_index": 59,
+   "field_name": "form1[0].Page1[0].Part2_form[0].Part1_Form[0].Part1_session3[0].Part1_Row3_box20[0].Row3_Date_2[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Box 20. to Date. Year 2 digits. Month 2 digits. Session 3.",
+   "page": 1,
+   "box": [
+    1437.4,
+    2577.8,
+    1579.1,
+    2619.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-105",
+   "iou": 0.288
+  },
+  {
+   "control_index": 60,
+   "field_name": "form1[0].Page1[0].Part2_form[0].Part1_Form[0].Part1_session3[0].box21_row3[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Box 21. Number of months part-time. Session 3. ",
+   "page": 1,
+   "box": [
+    1631.0,
+    2577.8,
+    1823.6,
+    2619.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-106",
+   "iou": 0.407
+  },
+  {
+   "control_index": 61,
+   "field_name": "form1[0].Page1[0].Part2_form[0].Part1_Form[0].Part1_session3[0].box22_row3[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Box 22. Number of months full-time. Session 3. ",
+   "page": 1,
+   "box": [
+    1881.0,
+    2577.8,
+    2073.2,
+    2619.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-107",
+   "iou": 0.408
+  },
+  {
+   "control_index": 62,
+   "field_name": "form1[0].Page1[0].Part2_form[0].Part1_Form[0].Part1_session3[0].box23_row3[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Box 23. Eligible tuition fees, part-time and full-time. Session 3. ",
+   "page": 1,
+   "box": [
+    2129.6,
+    2575.7,
+    2470.8,
+    2617.6
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-108",
+   "iou": 0.409
+  },
+  {
+   "control_index": 63,
+   "field_name": "form1[0].Page1[0].Part2_form[0].Part1_Form[0].Part1_session4[0].Part1_Row4_box19[0].Row4_Date_1[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Box 19. From Date. Year 2 digits. Month 2 digits. Session 4.",
+   "page": 1,
+   "box": [
+    1288.8,
+    2626.5,
+    1430.5,
+    2668.1
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-103",
+   "iou": 0.295
+  },
+  {
+   "control_index": 64,
+   "field_name": "form1[0].Page1[0].Part2_form[0].Part1_Form[0].Part1_session4[0].Part1_Row4_box20[0].Row4_Date_2[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Box 20. to Date. Year 2 digits. Month 2 digits. Session 4.",
+   "page": 1,
+   "box": [
+    1437.4,
+    2626.5,
+    1579.1,
+    2668.1
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-105",
+   "iou": 0.288
+  },
+  {
+   "control_index": 65,
+   "field_name": "form1[0].Page1[0].Part2_form[0].Part1_Form[0].Part1_session4[0].box21_row4[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Box 21. Number of months part-time. Session 4. ",
+   "page": 1,
+   "box": [
+    1631.0,
+    2626.9,
+    1823.6,
+    2668.6
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-106",
+   "iou": 0.407
+  },
+  {
+   "control_index": 66,
+   "field_name": "form1[0].Page1[0].Part2_form[0].Part1_Form[0].Part1_session4[0].box22_row4[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Box 22. Number of months full-time. Session 4. ",
+   "page": 1,
+   "box": [
+    1881.0,
+    2626.9,
+    2073.2,
+    2668.6
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-107",
+   "iou": 0.408
+  },
+  {
+   "control_index": 67,
+   "field_name": "form1[0].Page1[0].Part2_form[0].Part1_Form[0].Part1_session4[0].box23_row4[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Box 23. Eligible tuition fees, part-time and full-time. Session 4. ",
+   "page": 1,
+   "box": [
+    2129.6,
+    2625.9,
+    2470.8,
+    2668.3
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-108",
+   "iou": 0.414
+  },
+  {
+   "control_index": 68,
+   "field_name": "form1[0].Page1[0].Part2_form[0].Part1_Form[0].Part1_sessiontotal[0].Totals_Box21_row5[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Box 24. Total of number of months part-time. 2 digits.",
+   "page": 1,
+   "box": [
+    1631.0,
+    2677.3,
+    1823.6,
+    2718.9
+   ],
+   "match": "matched",
+   "record": "p1-110",
+   "iou": 0.739,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 69,
+   "field_name": "form1[0].Page1[0].Part2_form[0].Part1_Form[0].Part1_sessiontotal[0].Totals_Box25_row5[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Box 25. Total of number of months full-time. 2 digits.",
+   "page": 1,
+   "box": [
+    1881.0,
+    2677.3,
+    2073.2,
+    2718.9
+   ],
+   "match": "matched",
+   "record": "p1-112",
+   "iou": 0.741,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 70,
+   "field_name": "form1[0].Page1[0].Part2_form[0].Part1_Form[0].Part1_sessiontotal[0].Totals_Box26_row5[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Box 26. Total amount of eligible tuition fees, part-time and full-time. ",
+   "page": 1,
+   "box": [
+    2129.7,
+    2677.3,
+    2470.8,
+    2718.9
+   ],
+   "match": "matched",
+   "record": "p1-114",
+   "iou": 0.754,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 71,
+   "field_name": "form1[0].#pageSet[0].Page1[1].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 2,
+   "box": [
+    2125.0,
+    12.5,
+    2462.5,
+    62.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 72,
+   "field_name": "form1[0].Page2[0].Page2_Part1_signature_EN[0].Type_occupation_Caption[0].Type_occupation_E[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 1. Type of occupation.",
+   "page": 2,
+   "box": [
+    91.7,
+    488.7,
+    1233.3,
+    530.3
+   ],
+   "match": "unmatched",
+   "nearest_record": "p2-2",
+   "iou": 0.064
+  },
+  {
+   "control_index": 73,
+   "field_name": "form1[0].Page2[0].Page2_Part1_signature_EN[0].Page2_Date_E[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 1. Signature date. Year 4 digits. Month 2 digits. Day 2 digits.",
+   "page": 2,
+   "box": [
+    840.8,
+    684.5,
+    1195.0,
+    730.4
+   ],
+   "match": "unmatched",
+   "nearest_record": "p2-2",
+   "iou": 0.022
+  },
+  {
+   "control_index": 74,
+   "field_name": "form1[0].Page2[0].#subform[1].Type_occupation_Caption_FR[0].Type_occupation_F[0]",
+   "field_type": "Text",
+   "tooltip": "Certificat 1. Genre d'emplois.",
+   "page": 2,
+   "box": [
+    1291.7,
+    488.7,
+    2433.3,
+    530.3
+   ],
+   "match": "unmatched",
+   "nearest_record": "p2-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 75,
+   "field_name": "form1[0].Page2[0].#subform[1].Page2_Date_F[0]",
+   "field_type": "Text",
+   "tooltip": "Certificat 1. Signature date. Ann\u00e9e 4 chiffres. Mois 2 chiffres. Jour 2 chiffres.",
+   "page": 2,
+   "box": [
+    2061.7,
+    684.5,
+    2415.8,
+    730.4
+   ],
+   "match": "unmatched",
+   "nearest_record": "p2-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 76,
+   "field_name": "form1[0].Page2[0].Part2_EN_instruction[0].Part2_designate[0].Individuals_Name_E[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Individual's name.",
+   "page": 2,
+   "box": [
+    254.8,
+    1837.7,
+    646.4,
+    1883.6
+   ],
+   "match": "matched",
+   "record": "p2-4",
+   "iou": 0.846,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 77,
+   "field_name": "form1[0].Page2[0].Part2_EN_instruction[0].Part2_designate[0].Relationship_E[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Relationship to you. ",
+   "page": 2,
+   "box": [
+    722.9,
+    1837.7,
+    1077.1,
+    1883.5
+   ],
+   "match": "matched",
+   "record": "p2-5",
+   "iou": 0.845,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 78,
+   "field_name": "form1[0].Page2[0].Part2_EN_instruction[0].Part2_item1_EN[0].Federal_Amount_E[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Federal tuition amount. ",
+   "page": 2,
+   "box": [
+    206.1,
+    1938.3,
+    668.3,
+    1983.2
+   ],
+   "match": "matched",
+   "record": "p2-6",
+   "iou": 0.806,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 79,
+   "field_name": "form1[0].Page2[0].Part2_EN_instruction[0].Part2_item2_EN[0].Provincial_Amount_E[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Provincial or territorial amount.",
+   "page": 2,
+   "box": [
+    206.1,
+    2113.2,
+    668.3,
+    2159.0
+   ],
+   "match": "matched",
+   "record": "p2-7",
+   "iou": 0.828,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 80,
+   "field_name": "form1[0].Page2[0].Part2_EN_instruction[0].Part2_sign-date[0].Signature_Date_E[0]",
+   "field_type": "Text",
+   "tooltip": "Certificate 2. Signature date. Year 4 digits. Month 2 digits. Day 2 digits.",
+   "page": 2,
+   "box": [
+    840.8,
+    2650.0,
+    1195.0,
+    2691.5
+   ],
+   "match": "matched",
+   "record": "p2-9",
+   "iou": 0.733,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 81,
+   "field_name": "form1[0].Page2[0].Part2_FR_instruction[0].Part2_designate[0].Individuals_Name_F[0]",
+   "field_type": "Text",
+   "tooltip": "Certificat 2. Nom de la personne.",
+   "page": 2,
+   "box": [
+    1439.2,
+    1832.3,
+    1830.8,
+    1878.1
+   ],
+   "match": "matched",
+   "record": "p2-10",
+   "iou": 0.825,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 82,
+   "field_name": "form1[0].Page2[0].Part2_FR_instruction[0].Part2_designate[0].Relationship_F[0]",
+   "field_type": "Text",
+   "tooltip": "Certificat 2. Lien de parent\u00e9.",
+   "page": 2,
+   "box": [
+    2000.4,
+    1832.3,
+    2304.6,
+    1878.1
+   ],
+   "match": "matched",
+   "record": "p2-11",
+   "iou": 0.822,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 83,
+   "field_name": "form1[0].Page2[0].Part2_FR_instruction[0].Part2_item1[0].Federal_Amount_F[0]",
+   "field_type": "Text",
+   "tooltip": "Certificat 2. Montants f\u00e9d\u00e9raux des frais de scolarit\u00e9.",
+   "page": 2,
+   "box": [
+    1376.7,
+    1967.3,
+    1931.3,
+    2013.1
+   ],
+   "match": "matched",
+   "record": "p2-13",
+   "iou": 0.828,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 84,
+   "field_name": "form1[0].Page2[0].Part2_FR_instruction[0].Part2_item2[0].Provincial_Amount_F[0]",
+   "field_type": "Text",
+   "tooltip": "Certificat 2. Montant provincial ou territorial.",
+   "page": 2,
+   "box": [
+    1394.5,
+    2140.8,
+    1825.0,
+    2183.0
+   ],
+   "match": "matched",
+   "record": "p2-14",
+   "iou": 0.762,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 85,
+   "field_name": "form1[0].Page2[0].Part2_FR_instruction[0].Part2_sign-date[0].Signature_Date_F[0]",
+   "field_type": "Text",
+   "tooltip": "Certificat 2. Signature date. Ann\u00e9e 4 chiffres. Mois 2 chiffres. Jour 2 chiffres.",
+   "page": 2,
+   "box": [
+    2061.7,
+    2670.6,
+    2415.8,
+    2713.3
+   ],
+   "match": "matched",
+   "record": "p2-16",
+   "iou": 0.762,
+   "confidence": "sure",
+   "kind_agrees": true
+  }
+ ],
+ "records_with_no_control": [
+  {
+   "record": "p1-0",
+   "page": 1,
+   "box": [
+    2123,
+    209,
+    2362,
+    251
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-2",
+   "page": 1,
+   "box": [
+    1285.0,
+    325.0,
+    1358.0,
+    475.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-3",
+   "page": 1,
+   "box": [
+    1358.0,
+    325.0,
+    1433.5,
+    475.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-4",
+   "page": 1,
+   "box": [
+    1433.5,
+    325.0,
+    1510.0,
+    475.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-5",
+   "page": 1,
+   "box": [
+    1510.0,
+    325.0,
+    1582.1,
+    475.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-6",
+   "page": 1,
+   "box": [
+    1582.1,
+    325.0,
+    1627.0,
+    475.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-7",
+   "page": 1,
+   "box": [
+    1627.0,
+    325.0,
+    1725.0,
+    475.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-8",
+   "page": 1,
+   "box": [
+    1827.5,
+    325.0,
+    1877.0,
+    475.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-9",
+   "page": 1,
+   "box": [
+    1877.0,
+    325.0,
+    2125.5,
+    475.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-10",
+   "page": 1,
+   "box": [
+    2125.5,
+    325.0,
+    2474.9,
+    475.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-11",
+   "page": 1,
+   "box": [
+    1285.0,
+    475.0,
+    1358.0,
+    623.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-12",
+   "page": 1,
+   "box": [
+    1358.0,
+    475.0,
+    1433.5,
+    623.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-13",
+   "page": 1,
+   "box": [
+    1433.5,
+    475.0,
+    1510.0,
+    623.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-14",
+   "page": 1,
+   "box": [
+    1510.0,
+    475.0,
+    1582.1,
+    623.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-15",
+   "page": 1,
+   "box": [
+    1582.1,
+    475.0,
+    1627.0,
+    623.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-16",
+   "page": 1,
+   "box": [
+    1627.0,
+    475.0,
+    1725.0,
+    623.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-17",
+   "page": 1,
+   "box": [
+    1827.5,
+    475.0,
+    1877.0,
+    623.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-18",
+   "page": 1,
+   "box": [
+    1877.0,
+    475.0,
+    2125.5,
+    623.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-19",
+   "page": 1,
+   "box": [
+    2125.5,
+    475.0,
+    2474.9,
+    623.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-20",
+   "page": 1,
+   "box": [
+    584.0,
+    623.0,
+    1150.0,
+    800.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-21",
+   "page": 1,
+   "box": [
+    1358.0,
+    623.0,
+    1433.5,
+    800.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-22",
+   "page": 1,
+   "box": [
+    1510.0,
+    623.0,
+    1582.1,
+    800.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-23",
+   "page": 1,
+   "box": [
+    1580.2,
+    623.0,
+    1627.0,
+    1085.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-24",
+   "page": 1,
+   "box": [
+    1725.0,
+    623.0,
+    1827.5,
+    800.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-25",
+   "page": 1,
+   "box": [
+    1827.5,
+    623.0,
+    1877.0,
+    1085.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-26",
+   "page": 1,
+   "box": [
+    2077.5,
+    623.0,
+    2125.5,
+    1085.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-27",
+   "page": 1,
+   "box": [
+    1285.0,
+    800.0,
+    1358.0,
+    886.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-28",
+   "page": 1,
+   "box": [
+    1358.0,
+    800.0,
+    1433.5,
+    886.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-29",
+   "page": 1,
+   "box": [
+    1433.5,
+    800.0,
+    1510.0,
+    886.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-30",
+   "page": 1,
+   "box": [
+    1510.0,
+    800.0,
+    1582.1,
+    886.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-31",
+   "page": 1,
+   "box": [
+    1627.0,
+    800.0,
+    1725.0,
+    886.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-32",
+   "page": 1,
+   "box": [
+    1725.0,
+    800.0,
+    1827.5,
+    886.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-33",
+   "page": 1,
+   "box": [
+    1877.0,
+    800.0,
+    2077.5,
+    886.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-34",
+   "page": 1,
+   "box": [
+    2125.5,
+    800.0,
+    2474.9,
+    886.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-35",
+   "page": 1,
+   "box": [
+    1285.0,
+    886.0,
+    1358.0,
+    935.9
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-36",
+   "page": 1,
+   "box": [
+    1358.0,
+    886.0,
+    1433.5,
+    935.9
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-37",
+   "page": 1,
+   "box": [
+    1433.5,
+    886.0,
+    1510.0,
+    935.9
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-38",
+   "page": 1,
+   "box": [
+    1510.0,
+    886.0,
+    1583.5,
+    935.9
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-42",
+   "page": 1,
+   "box": [
+    1285.0,
+    936.0,
+    1358.0,
+    986.5
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-43",
+   "page": 1,
+   "box": [
+    1358.0,
+    936.0,
+    1433.5,
+    986.5
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-44",
+   "page": 1,
+   "box": [
+    1433.5,
+    936.0,
+    1510.0,
+    986.5
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-45",
+   "page": 1,
+   "box": [
+    1510.0,
+    936.0,
+    1583.5,
+    986.5
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-49",
+   "page": 1,
+   "box": [
+    1285.0,
+    986.3,
+    1358.0,
+    1036.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-50",
+   "page": 1,
+   "box": [
+    1358.0,
+    986.3,
+    1433.5,
+    1036.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-51",
+   "page": 1,
+   "box": [
+    1433.5,
+    986.3,
+    1510.0,
+    1036.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-52",
+   "page": 1,
+   "box": [
+    1510.0,
+    986.3,
+    1583.5,
+    1036.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-56",
+   "page": 1,
+   "box": [
+    1285.0,
+    1036.0,
+    1358.0,
+    1085.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-57",
+   "page": 1,
+   "box": [
+    1358.0,
+    1036.0,
+    1433.5,
+    1085.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-58",
+   "page": 1,
+   "box": [
+    1433.5,
+    1036.0,
+    1510.0,
+    1085.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-59",
+   "page": 1,
+   "box": [
+    1510.0,
+    1036.0,
+    1580.2,
+    1085.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-63",
+   "page": 1,
+   "box": [
+    1150.0,
+    1085.0,
+    1162.0,
+    1122.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-64",
+   "page": 1,
+   "box": [
+    1162.0,
+    1085.0,
+    1285.0,
+    1122.5
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-65",
+   "page": 1,
+   "box": [
+    1285.0,
+    1085.0,
+    1358.0,
+    1122.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-66",
+   "page": 1,
+   "box": [
+    1358.0,
+    1085.0,
+    1433.5,
+    1122.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-67",
+   "page": 1,
+   "box": [
+    1433.5,
+    1085.0,
+    1510.0,
+    1122.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-68",
+   "page": 1,
+   "box": [
+    1510.0,
+    1085.0,
+    1582.1,
+    1122.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-72",
+   "page": 1,
+   "box": [
+    1262.5,
+    1122.5,
+    1285.0,
+    1143.5
+   ],
+   "kind": "tick",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-73",
+   "page": 1,
+   "box": [
+    1150.0,
+    1143.5,
+    1162.0,
+    1465.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-74",
+   "page": 1,
+   "box": [
+    75.0,
+    1326.0,
+    584.0,
+    1465.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-75",
+   "page": 1,
+   "box": [
+    2123,
+    1795,
+    2362,
+    1837
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-77",
+   "page": 1,
+   "box": [
+    1263,
+    1986,
+    1725,
+    2062
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-78",
+   "page": 1,
+   "box": [
+    1725,
+    1986,
+    2475,
+    2062
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-80",
+   "page": 1,
+   "box": [
+    1263,
+    2127,
+    1725,
+    2210
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-81",
+   "page": 1,
+   "box": [
+    1725,
+    2128,
+    2475,
+    2210
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-82",
+   "page": 1,
+   "box": [
+    1583,
+    2211,
+    1627,
+    2672
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-83",
+   "page": 1,
+   "box": [
+    1828,
+    2211,
+    1877,
+    2672
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-84",
+   "page": 1,
+   "box": [
+    2078,
+    2211,
+    2125,
+    2672
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-87",
+   "page": 1,
+   "box": [
+    1285,
+    2473,
+    1358,
+    2523
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-88",
+   "page": 1,
+   "box": [
+    1358,
+    2473,
+    1433,
+    2523
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-89",
+   "page": 1,
+   "box": [
+    1433,
+    2473,
+    1508,
+    2523
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-90",
+   "page": 1,
+   "box": [
+    1508,
+    2473,
+    1583,
+    2523
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-94",
+   "page": 1,
+   "box": [
+    75,
+    2522,
+    1150,
+    2574
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-95",
+   "page": 1,
+   "box": [
+    1285,
+    2523,
+    1358,
+    2574
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-96",
+   "page": 1,
+   "box": [
+    1358,
+    2523,
+    1433,
+    2574
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-97",
+   "page": 1,
+   "box": [
+    1433,
+    2523,
+    1508,
+    2574
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-98",
+   "page": 1,
+   "box": [
+    1508,
+    2523,
+    1583,
+    2574
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-102",
+   "page": 1,
+   "box": [
+    1285,
+    2574,
+    1358,
+    2672
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-103",
+   "page": 1,
+   "box": [
+    1358,
+    2574,
+    1433,
+    2672
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-104",
+   "page": 1,
+   "box": [
+    1433,
+    2574,
+    1508,
+    2672
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-105",
+   "page": 1,
+   "box": [
+    1508,
+    2574,
+    1583,
+    2672
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-106",
+   "page": 1,
+   "box": [
+    1627,
+    2574,
+    1828,
+    2672
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-107",
+   "page": 1,
+   "box": [
+    1877,
+    2574,
+    2077,
+    2672
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-108",
+   "page": 1,
+   "box": [
+    2126,
+    2572,
+    2475,
+    2672
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-111",
+   "page": 1,
+   "box": [
+    1828,
+    2709,
+    1877,
+    2726
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-113",
+   "page": 1,
+   "box": [
+    2078,
+    2710,
+    2125,
+    2726
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-115",
+   "page": 1,
+   "box": [
+    74,
+    2859.2,
+    1151,
+    2912
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-117",
+   "page": 1,
+   "box": [
+    1160,
+    2997.2,
+    2476,
+    3050
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-0",
+   "page": 2,
+   "box": [
+    74,
+    140.2,
+    1254,
+    193
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-1",
+   "page": 2,
+   "box": [
+    1274,
+    154,
+    2476,
+    193
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-2",
+   "page": 2,
+   "box": [
+    74,
+    194.0,
+    1275.0,
+    816.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-3",
+   "page": 2,
+   "box": [
+    74,
+    1696.2,
+    1253,
+    1749
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-8",
+   "page": 2,
+   "box": [
+    111,
+    2638.2,
+    814,
+    2691
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-12",
+   "page": 2,
+   "box": [
+    1860,
+    1888,
+    1982,
+    1917
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-15",
+   "page": 2,
+   "box": [
+    1322,
+    2660.2,
+    2024,
+    2713
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  }
+ ]
+}

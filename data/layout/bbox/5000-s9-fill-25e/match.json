@@ -1,0 +1,1103 @@
+{
+ "counts": {
+  "controls": 42,
+  "buttons": 2,
+  "matched": 38,
+  "unmatched": 2,
+  "matched_kind_agrees": 38,
+  "records": 66,
+  "records_with_no_control": 28,
+  "records_by_confidence": {
+   "sure": 39,
+   "likely": 17,
+   "review": 10
+  },
+  "sure_records_with_a_control": 33
+ },
+ "controls": [
+  {
+   "control_index": 0,
+   "field_name": "form1[0].#pageSet[0].Page1[0].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 1,
+   "box": [
+    2050.0,
+    12.5,
+    2450.0,
+    75.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 1,
+   "field_name": "form1[0].Page1[0].Line1[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 1. Donations made to registered charities, registered Canadian amateur athletic associations, registered journalism organizations and registered housing corporations resident in Canada set up only to provide low-cost housing for the aged.",
+   "page": 1,
+   "box": [
+    2037.5,
+    1200.0,
+    2375.0,
+    1297.0
+   ],
+   "match": "matched",
+   "record": "p1-26",
+   "iou": 0.969,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 2,
+   "field_name": "form1[0].Page1[0].Line2[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 32900. Line 2. Donations made to the Government of Canada or a province or territory, registered municipalities in Canada, or registered municipal or public bodies performing functions of government in Canada.",
+   "page": 1,
+   "box": [
+    2087.5,
+    1312.5,
+    2375.0,
+    1409.5
+   ],
+   "match": "matched",
+   "record": "p1-28",
+   "iou": 0.824,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 3,
+   "field_name": "form1[0].Page1[0].Line3[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 33300. Line 3. Donations made to registered universities outside Canada.",
+   "page": 1,
+   "box": [
+    2087.5,
+    1425.0,
+    2375.0,
+    1472.0
+   ],
+   "match": "matched",
+   "record": "p1-29",
+   "iou": 0.502,
+   "confidence": "review",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 4,
+   "field_name": "form1[0].Page1[0].Line4[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 33400. Line 4. Donations made to the United Nations and its agencies, and registered foreign charities that have received a gift from the Government of Canada.",
+   "page": 1,
+   "box": [
+    2087.5,
+    1487.5,
+    2375.0,
+    1584.5
+   ],
+   "match": "matched",
+   "record": "p1-32",
+   "iou": 0.824,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 5,
+   "field_name": "form1[0].Page1[0].Line5[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 5. Total eligible amount of charitable donations. Add lines 1 to 4. ",
+   "page": 1,
+   "box": [
+    2087.5,
+    1600.0,
+    2375.0,
+    1647.0
+   ],
+   "match": "matched",
+   "record": "p1-33",
+   "iou": 0.502,
+   "confidence": "review",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 6,
+   "field_name": "form1[0].Page1[0].Line6[0].AmountA[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Amount A. Enter your net income from line 23600 of your return.",
+   "page": 1,
+   "box": [
+    1250.0,
+    1687.5,
+    1587.5,
+    1734.5
+   ],
+   "match": "matched",
+   "record": "p1-0",
+   "iou": 0.895,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 7,
+   "field_name": "form1[0].Page1[0].Line6[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 6. Amount A multiplied by 75%.",
+   "page": 1,
+   "box": [
+    2037.5,
+    1687.5,
+    2375.0,
+    1734.5
+   ],
+   "match": "matched",
+   "record": "p1-1",
+   "iou": 0.895,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 8,
+   "field_name": "form1[0].Page1[0].AmountB[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 33700. Amount B. Gifts of capital property that are depreciable property. Complete the chart on page 2.",
+   "page": 1,
+   "box": [
+    1250.0,
+    1750.0,
+    1587.5,
+    1847.0
+   ],
+   "match": "matched",
+   "record": "p1-2",
+   "iou": 0.729,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 9,
+   "field_name": "form1[0].Page1[0].AmountC[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 33900. Amount C. Gifts of capital property. Complete the chart on page 2.",
+   "page": 1,
+   "box": [
+    1300.0,
+    1862.5,
+    1587.5,
+    1959.5
+   ],
+   "match": "matched",
+   "record": "p1-4",
+   "iou": 0.665,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 10,
+   "field_name": "form1[0].Page1[0].Line7[0].AmountD[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Amount D. Amount B plus amount C.",
+   "page": 1,
+   "box": [
+    1300.0,
+    1975.0,
+    1587.5,
+    2022.0
+   ],
+   "match": "matched",
+   "record": "p1-6",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 11,
+   "field_name": "form1[0].Page1[0].Line7[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 7. Amount D multiplied by 25%.",
+   "page": 1,
+   "box": [
+    2087.5,
+    1975.0,
+    2375.0,
+    2022.0
+   ],
+   "match": "matched",
+   "record": "p1-35",
+   "iou": 0.796,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 12,
+   "field_name": "form1[0].Page1[0].Line8[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 8. Line 6 plus line 7.",
+   "page": 1,
+   "box": [
+    2087.5,
+    2037.5,
+    2375.0,
+    2084.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-36",
+   "iou": 0.499
+  },
+  {
+   "control_index": 13,
+   "field_name": "form1[0].Page1[0].Line9[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 9. Total charitable donations limit. Enter whichever is less: amount A or line 8.",
+   "page": 1,
+   "box": [
+    2037.5,
+    2125.0,
+    2375.0,
+    2172.0
+   ],
+   "match": "matched",
+   "record": "p1-8",
+   "iou": 0.889,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 14,
+   "field_name": "form1[0].Page1[0].Line10[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 34000. Line 10.  Enter whichever is less: amount from line 5 or line 9.",
+   "page": 1,
+   "box": [
+    2037.5,
+    2212.5,
+    2375.0,
+    2259.5
+   ],
+   "match": "matched",
+   "record": "p1-9",
+   "iou": 0.895,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 15,
+   "field_name": "form1[0].Page1[0].Line11[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 34200. Line 11. Eligible amount of ecological gifts and cultural gifts. See Guide P113.",
+   "page": 1,
+   "box": [
+    2087.5,
+    2275.0,
+    2375.0,
+    2322.0
+   ],
+   "match": "matched",
+   "record": "p1-10",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 16,
+   "field_name": "form1[0].Page1[0].Line12[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 12. Line 10 plus line 11.",
+   "page": 1,
+   "box": [
+    2087.5,
+    2337.5,
+    2375.0,
+    2384.5
+   ],
+   "match": "matched",
+   "record": "p1-12",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 17,
+   "field_name": "form1[0].Page1[0].Line13[0].Amount_Line13[0]",
+   "field_type": "Text",
+   "tooltip": "Line 13. Enter whichever is less: amount from line 12 or $200.",
+   "page": 1,
+   "box": [
+    2087.5,
+    2400.0,
+    2375.0,
+    2447.0
+   ],
+   "match": "matched",
+   "record": "p1-14",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 18,
+   "field_name": "form1[0].Page1[0].Line14[0].Amount_Line14[0]",
+   "field_type": "Text",
+   "tooltip": "Line 14. Line 12 minus line 13. ",
+   "page": 1,
+   "box": [
+    2087.5,
+    2462.5,
+    2375.0,
+    2509.5
+   ],
+   "match": "matched",
+   "record": "p1-16",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 19,
+   "field_name": "form1[0].Page1[0].Line15[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 34210. Line 15. Total ecological gifts made after February 10, 2014, and before 2016 included in the amount on line 11.",
+   "page": 1,
+   "box": [
+    2087.5,
+    2525.0,
+    2375.0,
+    2622.0
+   ],
+   "match": "matched",
+   "record": "p1-18",
+   "iou": 0.658,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 20,
+   "field_name": "form1[0].Page1[0].Line16[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 16. Line 14 minus line 15. If negative, enter 0.",
+   "page": 1,
+   "box": [
+    2087.5,
+    2637.5,
+    2375.0,
+    2684.5
+   ],
+   "match": "matched",
+   "record": "p1-20",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 21,
+   "field_name": "form1[0].Page1[0].Line17[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 17. Enter your taxable income from line 26000 of your return.",
+   "page": 1,
+   "box": [
+    2037.5,
+    2725.0,
+    2375.0,
+    2772.0
+   ],
+   "match": "matched",
+   "record": "p1-22",
+   "iou": 0.889,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 22,
+   "field_name": "form1[0].Page1[0].Line18[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 18. Income threshold.",
+   "page": 1,
+   "box": [
+    2087.5,
+    2787.5,
+    2375.0,
+    2834.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-23",
+   "iou": 0.256
+  },
+  {
+   "control_index": 23,
+   "field_name": "form1[0].Page1[0].Line19[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 19. Line 17 minus line 18. If negative, enter 0. ",
+   "page": 1,
+   "box": [
+    2087.5,
+    2850.0,
+    2375.0,
+    2897.0
+   ],
+   "match": "matched",
+   "record": "p1-24",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 24,
+   "field_name": "form1[0].#pageSet[0].Page1[1].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 2,
+   "box": [
+    2050.0,
+    12.5,
+    2450.0,
+    75.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 25,
+   "field_name": "form1[0].Page2[0].AmountE[0].Amount_Line14[0]",
+   "field_type": "Text",
+   "tooltip": "Amount E. Amount from line 14 of the previous page. ",
+   "page": 2,
+   "box": [
+    1250.0,
+    225.0,
+    1587.5,
+    272.0
+   ],
+   "match": "matched",
+   "record": "p2-7",
+   "iou": 0.891,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 26,
+   "field_name": "form1[0].Page2[0].Line20[0].AmountF[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Amount F. Enter whichever is less: amount from line 16 or line 19.",
+   "page": 2,
+   "box": [
+    1300.0,
+    287.5,
+    1587.5,
+    334.5
+   ],
+   "match": "matched",
+   "record": "p2-8",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 27,
+   "field_name": "form1[0].Page2[0].Line20[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 20. Amount F multiplied by 33%.",
+   "page": 2,
+   "box": [
+    2037.5,
+    287.5,
+    2375.0,
+    334.5
+   ],
+   "match": "matched",
+   "record": "p2-0",
+   "iou": 0.927,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 28,
+   "field_name": "form1[0].Page2[0].Line21[0].AmountG[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Amount G. Amount E minus amount F.",
+   "page": 2,
+   "box": [
+    1300.0,
+    350.0,
+    1587.5,
+    397.0
+   ],
+   "match": "matched",
+   "record": "p2-10",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 29,
+   "field_name": "form1[0].Page2[0].Line21[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 21. Amount G multiplied by 29%.",
+   "page": 2,
+   "box": [
+    2087.5,
+    350.0,
+    2375.0,
+    397.0
+   ],
+   "match": "matched",
+   "record": "p2-1",
+   "iou": 0.501,
+   "confidence": "review",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 30,
+   "field_name": "form1[0].Page2[0].Line22[0].AmountH[0].Amount_Line14[0]",
+   "field_type": "Text",
+   "tooltip": "Amount H. Amount from line 13 of the previous page. ",
+   "page": 2,
+   "box": [
+    1250.0,
+    412.5,
+    1587.5,
+    459.5
+   ],
+   "match": "matched",
+   "record": "p2-12",
+   "iou": 0.778,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 31,
+   "field_name": "form1[0].Page2[0].Line22[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 22. Amount H multiplied by 14.5%.",
+   "page": 2,
+   "box": [
+    2087.5,
+    412.5,
+    2375.0,
+    459.5
+   ],
+   "match": "matched",
+   "record": "p2-3",
+   "iou": 0.501,
+   "confidence": "review",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 32,
+   "field_name": "form1[0].Page2[0].Line23[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 23. Allowable donations for 2025. Add lines 20 to 22. Enter this amount on line 34900 of your return.",
+   "page": 2,
+   "box": [
+    2087.5,
+    478.0,
+    2375.0,
+    572.0
+   ],
+   "match": "matched",
+   "record": "p2-6",
+   "iou": 0.801,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 33,
+   "field_name": "form1[0].Page2[0].Chart1[0].TextField_Underlined_Bottom[0]",
+   "field_type": "Text",
+   "tooltip": "Class of property.",
+   "page": 2,
+   "box": [
+    466.7,
+    991.7,
+    795.8,
+    1037.5
+   ],
+   "match": "matched",
+   "record": "p2-15",
+   "iou": 0.959,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 34,
+   "field_name": "form1[0].Page2[0].Chart1[0].Line_1[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 1. Amount of recaptured depreciation included on your 2025 return.",
+   "page": 2,
+   "box": [
+    2037.5,
+    1062.5,
+    2375.0,
+    1109.5
+   ],
+   "match": "matched",
+   "record": "p2-16",
+   "iou": 0.907,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 35,
+   "field_name": "form1[0].Page2[0].Chart1[0].Line_2[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 2. Net proceeds of disposition of property donated in 2025 for this class. ",
+   "page": 2,
+   "box": [
+    1587.5,
+    1150.0,
+    1925.0,
+    1197.0
+   ],
+   "match": "matched",
+   "record": "p2-17",
+   "iou": 0.888,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 36,
+   "field_name": "form1[0].Page2[0].Chart1[0].Line_3[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 3. Capital cost of property donated in 2025 for this class.",
+   "page": 2,
+   "box": [
+    1587.5,
+    1237.5,
+    1925.0,
+    1284.5
+   ],
+   "match": "matched",
+   "record": "p2-18",
+   "iou": 0.895,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 37,
+   "field_name": "form1[0].Page2[0].Chart1[0].Line_4[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 4. Enter whichever is less: amount from line 2 or line 3.",
+   "page": 2,
+   "box": [
+    2037.5,
+    1325.0,
+    2375.0,
+    1372.0
+   ],
+   "match": "matched",
+   "record": "p2-19",
+   "iou": 0.888,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 38,
+   "field_name": "form1[0].Page2[0].Chart1[0].Line_5[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 5. Enter whichever is less: amount from line 1 or line 4. Enter this amount on line 33700 of the previous page.",
+   "page": 2,
+   "box": [
+    2037.5,
+    1412.5,
+    2375.0,
+    1509.5
+   ],
+   "match": "matched",
+   "record": "p2-20",
+   "iou": 0.947,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 39,
+   "field_name": "form1[0].Page2[0].Chart2[0].Line1[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Line 1. Amount of current-year taxable capital gains from capital property donated in 2025.",
+   "page": 2,
+   "box": [
+    2037.5,
+    1725.0,
+    2375.0,
+    1772.0
+   ],
+   "match": "matched",
+   "record": "p2-23",
+   "iou": 0.889,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 40,
+   "field_name": "form1[0].Page2[0].Chart2[0].Line2[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 2. Amount of current-year capital gains deduction from capital property donated in 2025.",
+   "page": 2,
+   "box": [
+    2087.5,
+    1787.5,
+    2375.0,
+    1834.5
+   ],
+   "match": "matched",
+   "record": "p2-24",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 41,
+   "field_name": "form1[0].Page2[0].Chart2[0].Line3[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 3. Line 1 minus Line 2. Line 1 minus Line 2. Enter this amount on line 33900 on the previous page.",
+   "page": 2,
+   "box": [
+    2087.5,
+    1850.0,
+    2375.0,
+    1947.0
+   ],
+   "match": "matched",
+   "record": "p2-26",
+   "iou": 0.643,
+   "confidence": "sure",
+   "kind_agrees": true
+  }
+ ],
+ "records_with_no_control": [
+  {
+   "record": "p1-3",
+   "page": 1,
+   "box": [
+    1514,
+    1750,
+    1588,
+    1849
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-5",
+   "page": 1,
+   "box": [
+    1514,
+    1863,
+    1588,
+    1960
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-7",
+   "page": 1,
+   "box": [
+    1514,
+    1975,
+    1588,
+    2024
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-11",
+   "page": 1,
+   "box": [
+    2301,
+    2275,
+    2375,
+    2323
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-13",
+   "page": 1,
+   "box": [
+    2301,
+    2337,
+    2375,
+    2386
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-15",
+   "page": 1,
+   "box": [
+    2301,
+    2400,
+    2375,
+    2448
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-17",
+   "page": 1,
+   "box": [
+    2301,
+    2463,
+    2375,
+    2511
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-19",
+   "page": 1,
+   "box": [
+    2301,
+    2525,
+    2375,
+    2623
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-21",
+   "page": 1,
+   "box": [
+    2301,
+    2637,
+    2375,
+    2686
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-23",
+   "page": 1,
+   "box": [
+    2301,
+    2787,
+    2375,
+    2835
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-25",
+   "page": 1,
+   "box": [
+    2301,
+    2850,
+    2375,
+    2899
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-27",
+   "page": 1,
+   "box": [
+    2038.0,
+    1300.0,
+    2300.0,
+    1412.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-30",
+   "page": 1,
+   "box": [
+    2300.0,
+    1425.0,
+    2375.0,
+    1475.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-31",
+   "page": 1,
+   "box": [
+    2038.0,
+    1475.0,
+    2300.0,
+    1587.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-34",
+   "page": 1,
+   "box": [
+    2300.0,
+    1600.0,
+    2375.0,
+    1650.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-36",
+   "page": 1,
+   "box": [
+    2036.0,
+    2025.0,
+    2300.0,
+    2087.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-37",
+   "page": 1,
+   "box": [
+    2300.0,
+    2037.0,
+    2375.0,
+    2087.5
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-2",
+   "page": 2,
+   "box": [
+    2300.0,
+    350.0,
+    2375.0,
+    400.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-4",
+   "page": 2,
+   "box": [
+    2300.0,
+    413.0,
+    2375.5,
+    462.5
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-5",
+   "page": 2,
+   "box": [
+    2037.5,
+    462.5,
+    2300.0,
+    575.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-9",
+   "page": 2,
+   "box": [
+    1514,
+    288,
+    1588,
+    335
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p2-11",
+   "page": 2,
+   "box": [
+    1514,
+    350,
+    1588,
+    399
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p2-13",
+   "page": 2,
+   "box": [
+    1514,
+    413,
+    1588,
+    461
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p2-14",
+   "page": 2,
+   "box": [
+    463.5,
+    963,
+    801,
+    1039
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-21",
+   "page": 2,
+   "box": [
+    2040,
+    1649,
+    2373,
+    1697
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-22",
+   "page": 2,
+   "box": [
+    2401,
+    1649,
+    2422,
+    1697
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-25",
+   "page": 2,
+   "box": [
+    2301,
+    1787,
+    2375,
+    1835
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p2-27",
+   "page": 2,
+   "box": [
+    2301,
+    1850,
+    2375,
+    1949
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  }
+ ]
+}

@@ -1,0 +1,6387 @@
+{
+ "counts": {
+  "controls": 337,
+  "buttons": 16,
+  "matched": 309,
+  "unmatched": 12,
+  "matched_kind_agrees": 309,
+  "records": 340,
+  "records_with_no_control": 31,
+  "records_by_confidence": {
+   "sure": 318,
+   "likely": 0,
+   "review": 22
+  },
+  "sure_records_with_a_control": 309
+ },
+ "controls": [
+  {
+   "control_index": 0,
+   "field_name": "form1[0].#pageSet[0].Page1[0].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 1,
+   "box": [
+    2125.0,
+    12.5,
+    2462.5,
+    62.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 1,
+   "field_name": "form1[0].Page1[0].Pg1_Ident_bar1[0].Corp_name[0]",
+   "field_type": "Text",
+   "tooltip": "Corporation's name.",
+   "page": 1,
+   "box": [
+    91.7,
+    425.0,
+    1295.8,
+    483.3
+   ],
+   "match": "matched",
+   "record": "p1-0",
+   "iou": 0.604,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 2,
+   "field_name": "form1[0].Page1[0].Pg1_Ident_bar1[0].Bus_no[0]",
+   "field_type": "Text",
+   "tooltip": "Business number. 9 digits, 2 letters, and 4 digits.",
+   "page": 1,
+   "box": [
+    1304.2,
+    425.0,
+    1958.3,
+    483.3
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 3,
+   "field_name": "form1[0].Page1[0].Pg1_Ident_bar1[0].Tax_y-e[0].DateYYYYMMDD_Comb[0]",
+   "field_type": "Text",
+   "tooltip": "Tax year-end. Year 4 digits. Month 2 digits. Day 2 digits.",
+   "page": 1,
+   "box": [
+    1966.7,
+    425.2,
+    2458.3,
+    483.3
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 4,
+   "field_name": "form1[0].Page1[0].Pg1_Ident_bar2[0].Line_0001[0].Input_0001[0]",
+   "field_type": "Text",
+   "tooltip": "Line 0001. Operating Name.",
+   "page": 1,
+   "box": [
+    91.7,
+    787.5,
+    1045.8,
+    845.8
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 5,
+   "field_name": "form1[0].Page1[0].Pg1_Ident_bar2[0].Line_0002[0].Input_0002[0]",
+   "field_type": "Text",
+   "tooltip": "Line 0002. Description of the operation.",
+   "page": 1,
+   "box": [
+    1054.2,
+    787.5,
+    2008.3,
+    845.8
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 6,
+   "field_name": "form1[0].Page1[0].Pg1_Ident_bar2[0].Line_0003[0].Footnote_1[0]",
+   "field_type": "Button",
+   "tooltip": "Footnote_1",
+   "page": 1,
+   "box": [
+    2125.0,
+    712.5,
+    2462.5,
+    762.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 7,
+   "field_name": "form1[0].Page1[0].Pg1_Ident_bar2[0].Line_0003[0].Input_0003[0]",
+   "field_type": "Text",
+   "tooltip": "Line 0003. Sequence number. 2 numbers.",
+   "page": 1,
+   "box": [
+    2016.7,
+    787.5,
+    2458.3,
+    845.8
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 8,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row1[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Field Code. Row 1.",
+   "page": 1,
+   "box": [
+    90.5,
+    1115.5,
+    284.5,
+    1159.5
+   ],
+   "match": "matched",
+   "record": "p1-74",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 9,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row1[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Amount. Row 1.",
+   "page": 1,
+   "box": [
+    290.5,
+    1115.5,
+    784.5,
+    1159.5
+   ],
+   "match": "matched",
+   "record": "p1-75",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 10,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row2[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Field Code. Row 2.",
+   "page": 1,
+   "box": [
+    90.5,
+    1165.5,
+    284.5,
+    1209.5
+   ],
+   "match": "matched",
+   "record": "p1-78",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 11,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row2[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Amount. Row 2.",
+   "page": 1,
+   "box": [
+    290.5,
+    1165.5,
+    784.5,
+    1209.5
+   ],
+   "match": "matched",
+   "record": "p1-79",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 12,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row3[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Field Code. Row 3.",
+   "page": 1,
+   "box": [
+    90.5,
+    1215.5,
+    284.5,
+    1259.5
+   ],
+   "match": "matched",
+   "record": "p1-82",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 13,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row3[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Amount. Row 3.",
+   "page": 1,
+   "box": [
+    290.5,
+    1215.5,
+    784.5,
+    1259.5
+   ],
+   "match": "matched",
+   "record": "p1-83",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 14,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row4[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Field Code. Row 4.",
+   "page": 1,
+   "box": [
+    90.5,
+    1265.5,
+    284.5,
+    1309.5
+   ],
+   "match": "matched",
+   "record": "p1-86",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 15,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row4[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Amount. Row 4.",
+   "page": 1,
+   "box": [
+    290.5,
+    1265.5,
+    784.5,
+    1309.5
+   ],
+   "match": "matched",
+   "record": "p1-87",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 16,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row5[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Field Code. Row 5.",
+   "page": 1,
+   "box": [
+    90.5,
+    1315.5,
+    284.5,
+    1359.5
+   ],
+   "match": "matched",
+   "record": "p1-90",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 17,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row5[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Amount. Row 5.",
+   "page": 1,
+   "box": [
+    290.5,
+    1315.5,
+    784.5,
+    1359.5
+   ],
+   "match": "matched",
+   "record": "p1-91",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 18,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row6[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Field Code. Row 6.",
+   "page": 1,
+   "box": [
+    90.5,
+    1365.5,
+    284.5,
+    1409.5
+   ],
+   "match": "matched",
+   "record": "p1-94",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 19,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row6[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Amount. Row 6.",
+   "page": 1,
+   "box": [
+    290.5,
+    1365.5,
+    784.5,
+    1409.5
+   ],
+   "match": "matched",
+   "record": "p1-95",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 20,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row7[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Field Code. Row 7.",
+   "page": 1,
+   "box": [
+    90.5,
+    1415.5,
+    284.5,
+    1459.5
+   ],
+   "match": "matched",
+   "record": "p1-98",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 21,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row7[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Amount. Row 7.",
+   "page": 1,
+   "box": [
+    290.5,
+    1415.5,
+    784.5,
+    1459.5
+   ],
+   "match": "matched",
+   "record": "p1-99",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 22,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row8[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Field Code. Row 8.",
+   "page": 1,
+   "box": [
+    90.5,
+    1465.5,
+    284.5,
+    1509.5
+   ],
+   "match": "matched",
+   "record": "p1-102",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 23,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row8[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Amount. Row 8.",
+   "page": 1,
+   "box": [
+    290.5,
+    1465.5,
+    784.5,
+    1509.5
+   ],
+   "match": "matched",
+   "record": "p1-103",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 24,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row9[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Field Code. Row 9.",
+   "page": 1,
+   "box": [
+    90.5,
+    1515.5,
+    284.5,
+    1559.5
+   ],
+   "match": "matched",
+   "record": "p1-106",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 25,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row9[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Amount. Row 9.",
+   "page": 1,
+   "box": [
+    290.5,
+    1515.5,
+    784.5,
+    1559.5
+   ],
+   "match": "matched",
+   "record": "p1-107",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 26,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row10[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Field Code. Row 10.",
+   "page": 1,
+   "box": [
+    90.5,
+    1565.5,
+    284.5,
+    1609.5
+   ],
+   "match": "matched",
+   "record": "p1-110",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 27,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row10[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Amount. Row 10.",
+   "page": 1,
+   "box": [
+    290.5,
+    1565.5,
+    784.5,
+    1609.5
+   ],
+   "match": "matched",
+   "record": "p1-111",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 28,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row11[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Field Code. Row 11.",
+   "page": 1,
+   "box": [
+    90.5,
+    1615.5,
+    284.5,
+    1659.5
+   ],
+   "match": "matched",
+   "record": "p1-114",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 29,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row11[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Amount. Row 11.",
+   "page": 1,
+   "box": [
+    290.5,
+    1615.5,
+    784.5,
+    1659.5
+   ],
+   "match": "matched",
+   "record": "p1-115",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 30,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row12[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Field Code. Row 12.",
+   "page": 1,
+   "box": [
+    90.5,
+    1665.5,
+    284.5,
+    1709.5
+   ],
+   "match": "matched",
+   "record": "p1-118",
+   "iou": 0.862,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 31,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row12[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Amount. Row 12.",
+   "page": 1,
+   "box": [
+    290.5,
+    1665.5,
+    784.5,
+    1709.5
+   ],
+   "match": "matched",
+   "record": "p1-119",
+   "iou": 0.878,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 32,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row13[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Field Code. Row 13.",
+   "page": 1,
+   "box": [
+    90.5,
+    1715.5,
+    284.5,
+    1759.5
+   ],
+   "match": "matched",
+   "record": "p1-122",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 33,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row13[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Amount. Row 13.",
+   "page": 1,
+   "box": [
+    290.5,
+    1715.5,
+    784.5,
+    1759.5
+   ],
+   "match": "matched",
+   "record": "p1-123",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 34,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row14[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Field Code. Row 14.",
+   "page": 1,
+   "box": [
+    90.5,
+    1765.5,
+    284.5,
+    1809.4
+   ],
+   "match": "matched",
+   "record": "p1-126",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 35,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row14[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Amount. Row 14.",
+   "page": 1,
+   "box": [
+    290.5,
+    1765.5,
+    784.5,
+    1809.4
+   ],
+   "match": "matched",
+   "record": "p1-127",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 36,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row15[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Field Code. Row 15.",
+   "page": 1,
+   "box": [
+    90.5,
+    1815.4,
+    284.5,
+    1859.4
+   ],
+   "match": "matched",
+   "record": "p1-130",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 37,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row15[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Amount. Row 15.",
+   "page": 1,
+   "box": [
+    290.5,
+    1815.4,
+    784.5,
+    1859.4
+   ],
+   "match": "matched",
+   "record": "p1-131",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 38,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row16[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Field Code. Row 16.",
+   "page": 1,
+   "box": [
+    90.5,
+    1865.4,
+    284.5,
+    1909.4
+   ],
+   "match": "matched",
+   "record": "p1-134",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 39,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row16[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Amount. Row 16.",
+   "page": 1,
+   "box": [
+    290.5,
+    1865.4,
+    784.5,
+    1909.4
+   ],
+   "match": "matched",
+   "record": "p1-135",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 40,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row17[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Field Code. Row 17.",
+   "page": 1,
+   "box": [
+    90.5,
+    1915.4,
+    284.5,
+    1959.4
+   ],
+   "match": "matched",
+   "record": "p1-138",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 41,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row17[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Amount. Row 17.",
+   "page": 1,
+   "box": [
+    290.5,
+    1915.4,
+    784.5,
+    1959.4
+   ],
+   "match": "matched",
+   "record": "p1-139",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 42,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row18[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Field Code. Row 18.",
+   "page": 1,
+   "box": [
+    90.5,
+    1965.4,
+    284.5,
+    2009.4
+   ],
+   "match": "matched",
+   "record": "p1-142",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 43,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row18[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Amount. Row 18.",
+   "page": 1,
+   "box": [
+    290.5,
+    1965.4,
+    784.5,
+    2009.4
+   ],
+   "match": "matched",
+   "record": "p1-143",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 44,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row19[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Field Code. Row 19.",
+   "page": 1,
+   "box": [
+    90.5,
+    2015.4,
+    284.5,
+    2059.4
+   ],
+   "match": "matched",
+   "record": "p1-146",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 45,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row19[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Amount. Row 19.",
+   "page": 1,
+   "box": [
+    290.5,
+    2015.4,
+    784.5,
+    2059.4
+   ],
+   "match": "matched",
+   "record": "p1-147",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 46,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row20[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Field Code. Row 20.",
+   "page": 1,
+   "box": [
+    90.5,
+    2065.4,
+    284.5,
+    2109.4
+   ],
+   "match": "matched",
+   "record": "p1-150",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 47,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row20[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Amount. Row 20.",
+   "page": 1,
+   "box": [
+    290.5,
+    2065.4,
+    784.5,
+    2109.4
+   ],
+   "match": "matched",
+   "record": "p1-151",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 48,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row21[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Field Code. Row 21.",
+   "page": 1,
+   "box": [
+    90.5,
+    2115.4,
+    284.5,
+    2159.4
+   ],
+   "match": "matched",
+   "record": "p1-154",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 49,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row21[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Amount. Row 21.",
+   "page": 1,
+   "box": [
+    290.5,
+    2115.4,
+    784.5,
+    2159.4
+   ],
+   "match": "matched",
+   "record": "p1-155",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 50,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row22[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Field Code. Row 22.",
+   "page": 1,
+   "box": [
+    90.5,
+    2165.4,
+    284.5,
+    2209.4
+   ],
+   "match": "matched",
+   "record": "p1-158",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 51,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row22[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Amount. Row 22.",
+   "page": 1,
+   "box": [
+    290.5,
+    2165.4,
+    784.5,
+    2209.4
+   ],
+   "match": "matched",
+   "record": "p1-159",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 52,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row23[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Field Code. Row 23.",
+   "page": 1,
+   "box": [
+    90.5,
+    2215.4,
+    284.5,
+    2259.4
+   ],
+   "match": "matched",
+   "record": "p1-162",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 53,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row23[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Amount. Row 23.",
+   "page": 1,
+   "box": [
+    290.5,
+    2215.4,
+    784.5,
+    2259.4
+   ],
+   "match": "matched",
+   "record": "p1-163",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 54,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row24[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Field Code. Row 24.",
+   "page": 1,
+   "box": [
+    90.5,
+    2265.4,
+    284.5,
+    2309.4
+   ],
+   "match": "matched",
+   "record": "p1-166",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 55,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row24[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Amount. Row 24.",
+   "page": 1,
+   "box": [
+    290.5,
+    2265.4,
+    784.5,
+    2309.4
+   ],
+   "match": "matched",
+   "record": "p1-167",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 56,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row25[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Field Code. Row 25.",
+   "page": 1,
+   "box": [
+    90.5,
+    2315.4,
+    284.5,
+    2359.4
+   ],
+   "match": "matched",
+   "record": "p1-170",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 57,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row25[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Amount. Row 25.",
+   "page": 1,
+   "box": [
+    290.5,
+    2315.4,
+    784.5,
+    2359.4
+   ],
+   "match": "matched",
+   "record": "p1-171",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 58,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row26[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Field Code. Row 26.",
+   "page": 1,
+   "box": [
+    90.5,
+    2365.4,
+    284.5,
+    2409.4
+   ],
+   "match": "matched",
+   "record": "p1-174",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 59,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row26[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Amount. Row 26.",
+   "page": 1,
+   "box": [
+    290.5,
+    2365.4,
+    784.5,
+    2409.4
+   ],
+   "match": "matched",
+   "record": "p1-175",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 60,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row27[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Field Code. Row 27.",
+   "page": 1,
+   "box": [
+    90.5,
+    2415.4,
+    284.5,
+    2459.4
+   ],
+   "match": "matched",
+   "record": "p1-178",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 61,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row27[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Amount. Row 27.",
+   "page": 1,
+   "box": [
+    290.5,
+    2415.4,
+    784.5,
+    2459.4
+   ],
+   "match": "matched",
+   "record": "p1-179",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 62,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row28[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Field Code. Row 28.",
+   "page": 1,
+   "box": [
+    90.5,
+    2465.4,
+    284.5,
+    2509.4
+   ],
+   "match": "matched",
+   "record": "p1-182",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 63,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row28[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Amount. Row 28.",
+   "page": 1,
+   "box": [
+    290.5,
+    2465.4,
+    784.5,
+    2509.4
+   ],
+   "match": "matched",
+   "record": "p1-183",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 64,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row29[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Field Code. Row 29.",
+   "page": 1,
+   "box": [
+    90.5,
+    2515.4,
+    284.5,
+    2559.4
+   ],
+   "match": "matched",
+   "record": "p1-186",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 65,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row29[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Amount. Row 29.",
+   "page": 1,
+   "box": [
+    290.5,
+    2515.4,
+    784.5,
+    2559.4
+   ],
+   "match": "matched",
+   "record": "p1-187",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 66,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row30[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Field Code. Row 30.",
+   "page": 1,
+   "box": [
+    90.5,
+    2565.4,
+    284.5,
+    2609.4
+   ],
+   "match": "matched",
+   "record": "p1-190",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 67,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row30[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Amount. Row 30.",
+   "page": 1,
+   "box": [
+    290.5,
+    2565.4,
+    784.5,
+    2609.4
+   ],
+   "match": "matched",
+   "record": "p1-191",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 68,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row31[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Field Code. Row 31.",
+   "page": 1,
+   "box": [
+    90.5,
+    2615.4,
+    284.5,
+    2659.4
+   ],
+   "match": "matched",
+   "record": "p1-194",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 69,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row31[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Amount. Row 31.",
+   "page": 1,
+   "box": [
+    290.5,
+    2615.4,
+    784.5,
+    2659.4
+   ],
+   "match": "matched",
+   "record": "p1-195",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 70,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row32[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Field Code. Row 32.",
+   "page": 1,
+   "box": [
+    90.5,
+    2665.4,
+    284.5,
+    2709.4
+   ],
+   "match": "matched",
+   "record": "p1-198",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 71,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row32[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming revenue. Amount. Row 32.",
+   "page": 1,
+   "box": [
+    290.5,
+    2665.4,
+    784.5,
+    2709.4
+   ],
+   "match": "matched",
+   "record": "p1-199",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 72,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row33[0].cell1[0].Footnote_2[0]",
+   "field_type": "Button",
+   "tooltip": "Footnote_2",
+   "page": 1,
+   "box": [
+    100.0,
+    2712.4,
+    250.0,
+    2762.4
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 73,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table1[0].Row33[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Field code 8299. Total non-farming revenue. Amount.",
+   "page": 1,
+   "box": [
+    290.5,
+    2715.4,
+    784.5,
+    2759.4
+   ],
+   "match": "matched",
+   "record": "p1-202",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 74,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row1[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Field code. Row 1.",
+   "page": 1,
+   "box": [
+    928.0,
+    1115.5,
+    1122.0,
+    1159.5
+   ],
+   "match": "matched",
+   "record": "p1-76",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 75,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row1[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Amount. Row 1.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1115.5,
+    1622.0,
+    1159.5
+   ],
+   "match": "matched",
+   "record": "p1-77",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 76,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row2[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Field code. Row 2.",
+   "page": 1,
+   "box": [
+    928.0,
+    1165.5,
+    1122.0,
+    1209.5
+   ],
+   "match": "matched",
+   "record": "p1-80",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 77,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row2[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Amount. Row 2.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1165.5,
+    1622.0,
+    1209.5
+   ],
+   "match": "matched",
+   "record": "p1-81",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 78,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row3[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Field code. Row 3.",
+   "page": 1,
+   "box": [
+    928.0,
+    1215.5,
+    1122.0,
+    1259.5
+   ],
+   "match": "matched",
+   "record": "p1-84",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 79,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row3[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Amount. Row 3.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1215.5,
+    1622.0,
+    1259.5
+   ],
+   "match": "matched",
+   "record": "p1-85",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 80,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row4[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Field code. Row 4.",
+   "page": 1,
+   "box": [
+    928.0,
+    1265.5,
+    1122.0,
+    1309.5
+   ],
+   "match": "matched",
+   "record": "p1-88",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 81,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row4[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Amount. Row 4.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1265.5,
+    1622.0,
+    1309.5
+   ],
+   "match": "matched",
+   "record": "p1-89",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 82,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row5[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Field code. Row 5.",
+   "page": 1,
+   "box": [
+    928.0,
+    1315.5,
+    1122.0,
+    1359.5
+   ],
+   "match": "matched",
+   "record": "p1-92",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 83,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row5[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Amount. Row 5.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1315.5,
+    1622.0,
+    1359.5
+   ],
+   "match": "matched",
+   "record": "p1-93",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 84,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row6[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Field code. Row 6.",
+   "page": 1,
+   "box": [
+    928.0,
+    1365.5,
+    1122.0,
+    1409.5
+   ],
+   "match": "matched",
+   "record": "p1-96",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 85,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row6[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Amount. Row 6.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1365.5,
+    1622.0,
+    1409.5
+   ],
+   "match": "matched",
+   "record": "p1-97",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 86,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row7[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Field code. Row 7.",
+   "page": 1,
+   "box": [
+    928.0,
+    1415.5,
+    1122.0,
+    1459.5
+   ],
+   "match": "matched",
+   "record": "p1-100",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 87,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row7[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Amount. Row 7.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1415.5,
+    1622.0,
+    1459.5
+   ],
+   "match": "matched",
+   "record": "p1-101",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 88,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row8[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Field code. Row 8.",
+   "page": 1,
+   "box": [
+    928.0,
+    1465.5,
+    1122.0,
+    1509.5
+   ],
+   "match": "matched",
+   "record": "p1-104",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 89,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row8[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Amount. Row 8.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1465.5,
+    1622.0,
+    1509.5
+   ],
+   "match": "matched",
+   "record": "p1-105",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 90,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row9[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Field code. Row 9.",
+   "page": 1,
+   "box": [
+    928.0,
+    1515.5,
+    1122.0,
+    1559.5
+   ],
+   "match": "matched",
+   "record": "p1-108",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 91,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row9[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Amount. Row 9.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1515.5,
+    1622.0,
+    1559.5
+   ],
+   "match": "matched",
+   "record": "p1-109",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 92,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row10[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Field code. Row 10.",
+   "page": 1,
+   "box": [
+    928.0,
+    1565.5,
+    1122.0,
+    1609.5
+   ],
+   "match": "matched",
+   "record": "p1-112",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 93,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row10[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Amount. Row 10.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1565.5,
+    1622.0,
+    1609.5
+   ],
+   "match": "matched",
+   "record": "p1-113",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 94,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row11[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Field code. Row 11.",
+   "page": 1,
+   "box": [
+    928.0,
+    1615.5,
+    1122.0,
+    1659.5
+   ],
+   "match": "matched",
+   "record": "p1-116",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 95,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row11[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Amount. Row 11.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1615.5,
+    1622.0,
+    1659.5
+   ],
+   "match": "matched",
+   "record": "p1-117",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 96,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row12[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Field code. Row 12.",
+   "page": 1,
+   "box": [
+    928.0,
+    1665.5,
+    1122.0,
+    1709.5
+   ],
+   "match": "matched",
+   "record": "p1-120",
+   "iou": 0.862,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 97,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row12[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Amount. Row 12.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1665.5,
+    1622.0,
+    1709.5
+   ],
+   "match": "matched",
+   "record": "p1-121",
+   "iou": 0.878,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 98,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row13[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Field code. Row 13.",
+   "page": 1,
+   "box": [
+    928.0,
+    1715.5,
+    1122.0,
+    1759.5
+   ],
+   "match": "matched",
+   "record": "p1-124",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 99,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row13[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Amount. Row 13.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1715.5,
+    1622.0,
+    1759.5
+   ],
+   "match": "matched",
+   "record": "p1-125",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 100,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row14[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Field code. Row 14.",
+   "page": 1,
+   "box": [
+    928.0,
+    1765.5,
+    1122.0,
+    1809.4
+   ],
+   "match": "matched",
+   "record": "p1-128",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 101,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row14[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Amount. Row 14.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1765.5,
+    1622.0,
+    1809.4
+   ],
+   "match": "matched",
+   "record": "p1-129",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 102,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row15[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Field code. Row 15.",
+   "page": 1,
+   "box": [
+    928.0,
+    1815.4,
+    1122.0,
+    1859.4
+   ],
+   "match": "matched",
+   "record": "p1-132",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 103,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row15[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Amount. Row 15.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1815.4,
+    1622.0,
+    1859.4
+   ],
+   "match": "matched",
+   "record": "p1-133",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 104,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row16[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Field code. Row 16.",
+   "page": 1,
+   "box": [
+    928.0,
+    1865.4,
+    1122.0,
+    1909.4
+   ],
+   "match": "matched",
+   "record": "p1-136",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 105,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row16[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Amount. Row 16.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1865.4,
+    1622.0,
+    1909.4
+   ],
+   "match": "matched",
+   "record": "p1-137",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 106,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row17[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Field code. Row 17.",
+   "page": 1,
+   "box": [
+    928.0,
+    1915.4,
+    1122.0,
+    1959.4
+   ],
+   "match": "matched",
+   "record": "p1-140",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 107,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row17[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Amount. Row 17.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1915.4,
+    1622.0,
+    1959.4
+   ],
+   "match": "matched",
+   "record": "p1-141",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 108,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row18[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Field code. Row 18.",
+   "page": 1,
+   "box": [
+    928.0,
+    1965.4,
+    1122.0,
+    2009.4
+   ],
+   "match": "matched",
+   "record": "p1-144",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 109,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row18[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Amount. Row 18.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1965.4,
+    1622.0,
+    2009.4
+   ],
+   "match": "matched",
+   "record": "p1-145",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 110,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row19[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Field code. Row 19.",
+   "page": 1,
+   "box": [
+    928.0,
+    2015.4,
+    1122.0,
+    2059.4
+   ],
+   "match": "matched",
+   "record": "p1-148",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 111,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row19[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Amount. Row 19.",
+   "page": 1,
+   "box": [
+    1128.0,
+    2015.4,
+    1622.0,
+    2059.4
+   ],
+   "match": "matched",
+   "record": "p1-149",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 112,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row20[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Field code. Row 20.",
+   "page": 1,
+   "box": [
+    928.0,
+    2065.4,
+    1122.0,
+    2109.4
+   ],
+   "match": "matched",
+   "record": "p1-152",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 113,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row20[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Amount. Row 20.",
+   "page": 1,
+   "box": [
+    1128.0,
+    2065.4,
+    1622.0,
+    2109.4
+   ],
+   "match": "matched",
+   "record": "p1-153",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 114,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row21[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Field code. Row 21.",
+   "page": 1,
+   "box": [
+    928.0,
+    2115.4,
+    1122.0,
+    2159.4
+   ],
+   "match": "matched",
+   "record": "p1-156",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 115,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row21[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Amount. Row 21.",
+   "page": 1,
+   "box": [
+    1128.0,
+    2115.4,
+    1622.0,
+    2159.4
+   ],
+   "match": "matched",
+   "record": "p1-157",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 116,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row22[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Field code. Row 22.",
+   "page": 1,
+   "box": [
+    928.0,
+    2165.4,
+    1122.0,
+    2209.4
+   ],
+   "match": "matched",
+   "record": "p1-160",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 117,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row22[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Amount. Row 22.",
+   "page": 1,
+   "box": [
+    1128.0,
+    2165.4,
+    1622.0,
+    2209.4
+   ],
+   "match": "matched",
+   "record": "p1-161",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 118,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row23[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Field code. Row 23.",
+   "page": 1,
+   "box": [
+    928.0,
+    2215.4,
+    1122.0,
+    2259.4
+   ],
+   "match": "matched",
+   "record": "p1-164",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 119,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row23[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Amount. Row 23.",
+   "page": 1,
+   "box": [
+    1128.0,
+    2215.4,
+    1622.0,
+    2259.4
+   ],
+   "match": "matched",
+   "record": "p1-165",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 120,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row24[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Field code. Row 24.",
+   "page": 1,
+   "box": [
+    928.0,
+    2265.4,
+    1122.0,
+    2309.4
+   ],
+   "match": "matched",
+   "record": "p1-168",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 121,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row24[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Amount. Row 24.",
+   "page": 1,
+   "box": [
+    1128.0,
+    2265.4,
+    1622.0,
+    2309.4
+   ],
+   "match": "matched",
+   "record": "p1-169",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 122,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row25[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Field code. Row 25.",
+   "page": 1,
+   "box": [
+    928.0,
+    2315.4,
+    1122.0,
+    2359.4
+   ],
+   "match": "matched",
+   "record": "p1-172",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 123,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row25[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Amount. Row 25.",
+   "page": 1,
+   "box": [
+    1128.0,
+    2315.4,
+    1622.0,
+    2359.4
+   ],
+   "match": "matched",
+   "record": "p1-173",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 124,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row26[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Field code. Row 26.",
+   "page": 1,
+   "box": [
+    928.0,
+    2365.4,
+    1122.0,
+    2409.4
+   ],
+   "match": "matched",
+   "record": "p1-176",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 125,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row26[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Amount. Row 26.",
+   "page": 1,
+   "box": [
+    1128.0,
+    2365.4,
+    1622.0,
+    2409.4
+   ],
+   "match": "matched",
+   "record": "p1-177",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 126,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row27[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Field code. Row 27.",
+   "page": 1,
+   "box": [
+    928.0,
+    2415.4,
+    1122.0,
+    2459.4
+   ],
+   "match": "matched",
+   "record": "p1-180",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 127,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row27[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Amount. Row 27.",
+   "page": 1,
+   "box": [
+    1128.0,
+    2415.4,
+    1622.0,
+    2459.4
+   ],
+   "match": "matched",
+   "record": "p1-181",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 128,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row28[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Field code. Row 28.",
+   "page": 1,
+   "box": [
+    928.0,
+    2465.4,
+    1122.0,
+    2509.4
+   ],
+   "match": "matched",
+   "record": "p1-184",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 129,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row28[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Amount. Row 28.",
+   "page": 1,
+   "box": [
+    1128.0,
+    2465.4,
+    1622.0,
+    2509.4
+   ],
+   "match": "matched",
+   "record": "p1-185",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 130,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row29[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Field code. Row 29.",
+   "page": 1,
+   "box": [
+    928.0,
+    2515.4,
+    1122.0,
+    2559.4
+   ],
+   "match": "matched",
+   "record": "p1-188",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 131,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row29[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Amount. Row 29.",
+   "page": 1,
+   "box": [
+    1128.0,
+    2515.4,
+    1622.0,
+    2559.4
+   ],
+   "match": "matched",
+   "record": "p1-189",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 132,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row30[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Field code. Row 30.",
+   "page": 1,
+   "box": [
+    928.0,
+    2565.4,
+    1122.0,
+    2609.4
+   ],
+   "match": "matched",
+   "record": "p1-192",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 133,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row30[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Amount. Row 30.",
+   "page": 1,
+   "box": [
+    1128.0,
+    2565.4,
+    1622.0,
+    2609.4
+   ],
+   "match": "matched",
+   "record": "p1-193",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 134,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row31[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Field code. Row 31.",
+   "page": 1,
+   "box": [
+    928.0,
+    2615.4,
+    1122.0,
+    2659.4
+   ],
+   "match": "matched",
+   "record": "p1-196",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 135,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row31[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Amount. Row 31.",
+   "page": 1,
+   "box": [
+    1128.0,
+    2615.4,
+    1622.0,
+    2659.4
+   ],
+   "match": "matched",
+   "record": "p1-197",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 136,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row32[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Field code. Row 32.",
+   "page": 1,
+   "box": [
+    928.0,
+    2665.4,
+    1122.0,
+    2709.4
+   ],
+   "match": "matched",
+   "record": "p1-200",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 137,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row32[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Amount. Row 32.",
+   "page": 1,
+   "box": [
+    1128.0,
+    2665.4,
+    1622.0,
+    2709.4
+   ],
+   "match": "matched",
+   "record": "p1-201",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 138,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row33[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Field code. Row 33.",
+   "page": 1,
+   "box": [
+    928.0,
+    2715.4,
+    1122.0,
+    2759.4
+   ],
+   "match": "matched",
+   "record": "p1-203",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 139,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table2[0].Row33[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Cost of sales. Amount. Row 33.",
+   "page": 1,
+   "box": [
+    1128.0,
+    2715.4,
+    1622.0,
+    2759.4
+   ],
+   "match": "matched",
+   "record": "p1-204",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 140,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row1[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Field Code. Row 1.",
+   "page": 1,
+   "box": [
+    1765.5,
+    1115.5,
+    1959.5,
+    1159.5
+   ],
+   "match": "matched",
+   "record": "p1-8",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 141,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row1[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Amount. Row 1.",
+   "page": 1,
+   "box": [
+    1965.5,
+    1115.5,
+    2459.5,
+    1159.5
+   ],
+   "match": "matched",
+   "record": "p1-9",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 142,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row2[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Field Code. Row 2.",
+   "page": 1,
+   "box": [
+    1765.5,
+    1165.5,
+    1959.5,
+    1209.5
+   ],
+   "match": "matched",
+   "record": "p1-10",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 143,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row2[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Amount. Row 2.",
+   "page": 1,
+   "box": [
+    1965.5,
+    1165.5,
+    2459.5,
+    1209.5
+   ],
+   "match": "matched",
+   "record": "p1-11",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 144,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row3[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Field Code. Row 3.",
+   "page": 1,
+   "box": [
+    1765.5,
+    1215.5,
+    1959.5,
+    1259.5
+   ],
+   "match": "matched",
+   "record": "p1-12",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 145,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row3[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Amount. Row 3.",
+   "page": 1,
+   "box": [
+    1965.5,
+    1215.5,
+    2459.5,
+    1259.5
+   ],
+   "match": "matched",
+   "record": "p1-13",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 146,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row4[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Field Code. Row 4.",
+   "page": 1,
+   "box": [
+    1765.5,
+    1265.5,
+    1959.5,
+    1309.5
+   ],
+   "match": "matched",
+   "record": "p1-14",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 147,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row4[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Amount. Row 4.",
+   "page": 1,
+   "box": [
+    1965.5,
+    1265.5,
+    2459.5,
+    1309.5
+   ],
+   "match": "matched",
+   "record": "p1-15",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 148,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row5[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Field Code. Row 5.",
+   "page": 1,
+   "box": [
+    1765.5,
+    1315.5,
+    1959.5,
+    1359.5
+   ],
+   "match": "matched",
+   "record": "p1-16",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 149,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row5[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Amount. Row 5.",
+   "page": 1,
+   "box": [
+    1965.5,
+    1315.5,
+    2459.5,
+    1359.5
+   ],
+   "match": "matched",
+   "record": "p1-17",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 150,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row6[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Field Code. Row 6.",
+   "page": 1,
+   "box": [
+    1765.5,
+    1365.5,
+    1959.5,
+    1409.5
+   ],
+   "match": "matched",
+   "record": "p1-18",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 151,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row6[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Amount. Row 6.",
+   "page": 1,
+   "box": [
+    1965.5,
+    1365.5,
+    2459.5,
+    1409.5
+   ],
+   "match": "matched",
+   "record": "p1-19",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 152,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row7[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Field Code. Row 7.",
+   "page": 1,
+   "box": [
+    1765.5,
+    1415.5,
+    1959.5,
+    1459.5
+   ],
+   "match": "matched",
+   "record": "p1-20",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 153,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row7[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Amount. Row 7.",
+   "page": 1,
+   "box": [
+    1965.5,
+    1415.5,
+    2459.5,
+    1459.5
+   ],
+   "match": "matched",
+   "record": "p1-21",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 154,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row8[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Field Code. Row 8.",
+   "page": 1,
+   "box": [
+    1765.5,
+    1465.5,
+    1959.5,
+    1509.5
+   ],
+   "match": "matched",
+   "record": "p1-22",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 155,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row8[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Amount. Row 8.",
+   "page": 1,
+   "box": [
+    1965.5,
+    1465.5,
+    2459.5,
+    1509.5
+   ],
+   "match": "matched",
+   "record": "p1-23",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 156,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row9[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Field Code. Row 9.",
+   "page": 1,
+   "box": [
+    1765.5,
+    1515.5,
+    1959.5,
+    1559.5
+   ],
+   "match": "matched",
+   "record": "p1-24",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 157,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row9[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Amount. Row 9.",
+   "page": 1,
+   "box": [
+    1965.5,
+    1515.5,
+    2459.5,
+    1559.5
+   ],
+   "match": "matched",
+   "record": "p1-25",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 158,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row10[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Field Code. Row 10.",
+   "page": 1,
+   "box": [
+    1765.5,
+    1565.5,
+    1959.5,
+    1609.5
+   ],
+   "match": "matched",
+   "record": "p1-26",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 159,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row10[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Amount. Row 10.",
+   "page": 1,
+   "box": [
+    1965.5,
+    1565.5,
+    2459.5,
+    1609.5
+   ],
+   "match": "matched",
+   "record": "p1-27",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 160,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row11[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Field Code. Row 11.",
+   "page": 1,
+   "box": [
+    1765.5,
+    1615.5,
+    1959.5,
+    1659.5
+   ],
+   "match": "matched",
+   "record": "p1-28",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 161,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row11[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Amount. Row 11.",
+   "page": 1,
+   "box": [
+    1965.5,
+    1615.5,
+    2459.5,
+    1659.5
+   ],
+   "match": "matched",
+   "record": "p1-29",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 162,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row12[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Field Code. Row 12.",
+   "page": 1,
+   "box": [
+    1765.5,
+    1665.5,
+    1959.5,
+    1709.5
+   ],
+   "match": "matched",
+   "record": "p1-30",
+   "iou": 0.862,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 163,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row12[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Amount. Row 12.",
+   "page": 1,
+   "box": [
+    1965.5,
+    1665.5,
+    2459.5,
+    1709.5
+   ],
+   "match": "matched",
+   "record": "p1-31",
+   "iou": 0.878,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 164,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row13[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Field Code. Row 13.",
+   "page": 1,
+   "box": [
+    1765.5,
+    1715.5,
+    1959.5,
+    1759.5
+   ],
+   "match": "matched",
+   "record": "p1-32",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 165,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row13[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Amount. Row 13.",
+   "page": 1,
+   "box": [
+    1965.5,
+    1715.5,
+    2459.5,
+    1759.5
+   ],
+   "match": "matched",
+   "record": "p1-33",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 166,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row14[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Field Code. Row 14.",
+   "page": 1,
+   "box": [
+    1765.5,
+    1765.5,
+    1959.5,
+    1809.4
+   ],
+   "match": "matched",
+   "record": "p1-34",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 167,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row14[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Amount. Row 14.",
+   "page": 1,
+   "box": [
+    1965.5,
+    1765.5,
+    2459.5,
+    1809.4
+   ],
+   "match": "matched",
+   "record": "p1-35",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 168,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row15[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Field Code. Row 15.",
+   "page": 1,
+   "box": [
+    1765.5,
+    1815.4,
+    1959.5,
+    1859.4
+   ],
+   "match": "matched",
+   "record": "p1-36",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 169,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row15[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Amount. Row 15.",
+   "page": 1,
+   "box": [
+    1965.5,
+    1815.4,
+    2459.5,
+    1859.4
+   ],
+   "match": "matched",
+   "record": "p1-37",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 170,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row16[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Field Code. Row 16.",
+   "page": 1,
+   "box": [
+    1765.5,
+    1865.4,
+    1959.5,
+    1909.4
+   ],
+   "match": "matched",
+   "record": "p1-38",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 171,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row16[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Amount. Row 16.",
+   "page": 1,
+   "box": [
+    1965.5,
+    1865.4,
+    2459.5,
+    1909.4
+   ],
+   "match": "matched",
+   "record": "p1-39",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 172,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row17[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Field Code. Row 17.",
+   "page": 1,
+   "box": [
+    1765.5,
+    1915.4,
+    1959.5,
+    1959.4
+   ],
+   "match": "matched",
+   "record": "p1-40",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 173,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row17[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Amount. Row 17.",
+   "page": 1,
+   "box": [
+    1965.5,
+    1915.4,
+    2459.5,
+    1959.4
+   ],
+   "match": "matched",
+   "record": "p1-41",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 174,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row18[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Field Code. Row 18.",
+   "page": 1,
+   "box": [
+    1765.5,
+    1965.4,
+    1959.5,
+    2009.4
+   ],
+   "match": "matched",
+   "record": "p1-42",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 175,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row18[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Amount. Row 18.",
+   "page": 1,
+   "box": [
+    1965.5,
+    1965.4,
+    2459.5,
+    2009.4
+   ],
+   "match": "matched",
+   "record": "p1-43",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 176,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row19[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Field Code. Row 19.",
+   "page": 1,
+   "box": [
+    1765.5,
+    2015.4,
+    1959.5,
+    2059.4
+   ],
+   "match": "matched",
+   "record": "p1-44",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 177,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row19[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Amount. Row 19.",
+   "page": 1,
+   "box": [
+    1965.5,
+    2015.4,
+    2459.5,
+    2059.4
+   ],
+   "match": "matched",
+   "record": "p1-45",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 178,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row20[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Field Code. Row 20.",
+   "page": 1,
+   "box": [
+    1765.5,
+    2065.4,
+    1959.5,
+    2109.4
+   ],
+   "match": "matched",
+   "record": "p1-46",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 179,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row20[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Amount. Row 20.",
+   "page": 1,
+   "box": [
+    1965.5,
+    2065.4,
+    2459.5,
+    2109.4
+   ],
+   "match": "matched",
+   "record": "p1-47",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 180,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row21[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Field Code. Row 21.",
+   "page": 1,
+   "box": [
+    1765.5,
+    2115.4,
+    1959.5,
+    2159.4
+   ],
+   "match": "matched",
+   "record": "p1-48",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 181,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row21[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Amount. Row 21.",
+   "page": 1,
+   "box": [
+    1965.5,
+    2115.4,
+    2459.5,
+    2159.4
+   ],
+   "match": "matched",
+   "record": "p1-49",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 182,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row22[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Field Code. Row 22.",
+   "page": 1,
+   "box": [
+    1765.5,
+    2165.4,
+    1959.5,
+    2209.4
+   ],
+   "match": "matched",
+   "record": "p1-50",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 183,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row22[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Amount. Row 22.",
+   "page": 1,
+   "box": [
+    1965.5,
+    2165.4,
+    2459.5,
+    2209.4
+   ],
+   "match": "matched",
+   "record": "p1-51",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 184,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row23[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Field Code. Row 23.",
+   "page": 1,
+   "box": [
+    1765.5,
+    2215.4,
+    1959.5,
+    2259.4
+   ],
+   "match": "matched",
+   "record": "p1-52",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 185,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row23[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Amount. Row 23.",
+   "page": 1,
+   "box": [
+    1965.5,
+    2215.4,
+    2459.5,
+    2259.4
+   ],
+   "match": "matched",
+   "record": "p1-53",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 186,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row24[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Field Code. Row 24.",
+   "page": 1,
+   "box": [
+    1765.5,
+    2265.4,
+    1959.5,
+    2309.4
+   ],
+   "match": "matched",
+   "record": "p1-54",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 187,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row24[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Amount. Row 24.",
+   "page": 1,
+   "box": [
+    1965.5,
+    2265.4,
+    2459.5,
+    2309.4
+   ],
+   "match": "matched",
+   "record": "p1-55",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 188,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row25[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Field Code. Row 25.",
+   "page": 1,
+   "box": [
+    1765.5,
+    2315.4,
+    1959.5,
+    2359.4
+   ],
+   "match": "matched",
+   "record": "p1-56",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 189,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row25[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Amount. Row 25.",
+   "page": 1,
+   "box": [
+    1965.5,
+    2315.4,
+    2459.5,
+    2359.4
+   ],
+   "match": "matched",
+   "record": "p1-57",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 190,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row26[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Field Code. Row 26.",
+   "page": 1,
+   "box": [
+    1765.5,
+    2365.4,
+    1959.5,
+    2409.4
+   ],
+   "match": "matched",
+   "record": "p1-58",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 191,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row26[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Amount. Row 26.",
+   "page": 1,
+   "box": [
+    1965.5,
+    2365.4,
+    2459.5,
+    2409.4
+   ],
+   "match": "matched",
+   "record": "p1-59",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 192,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row27[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Field Code. Row 27.",
+   "page": 1,
+   "box": [
+    1765.5,
+    2415.4,
+    1959.5,
+    2459.4
+   ],
+   "match": "matched",
+   "record": "p1-60",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 193,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row27[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Amount. Row 27.",
+   "page": 1,
+   "box": [
+    1965.5,
+    2415.4,
+    2459.5,
+    2459.4
+   ],
+   "match": "matched",
+   "record": "p1-61",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 194,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row28[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Field Code. Row 28.",
+   "page": 1,
+   "box": [
+    1765.5,
+    2465.4,
+    1959.5,
+    2509.4
+   ],
+   "match": "matched",
+   "record": "p1-62",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 195,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row28[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Amount. Row 28.",
+   "page": 1,
+   "box": [
+    1965.5,
+    2465.4,
+    2459.5,
+    2509.4
+   ],
+   "match": "matched",
+   "record": "p1-63",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 196,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row29[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Field Code. Row 29.",
+   "page": 1,
+   "box": [
+    1765.5,
+    2515.4,
+    1959.5,
+    2559.4
+   ],
+   "match": "matched",
+   "record": "p1-64",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 197,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row29[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Amount. Row 29.",
+   "page": 1,
+   "box": [
+    1965.5,
+    2515.4,
+    2459.5,
+    2559.4
+   ],
+   "match": "matched",
+   "record": "p1-65",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 198,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row30[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Field Code. Row 30.",
+   "page": 1,
+   "box": [
+    1765.5,
+    2565.4,
+    1959.5,
+    2609.4
+   ],
+   "match": "matched",
+   "record": "p1-66",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 199,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row30[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Amount. Row 30.",
+   "page": 1,
+   "box": [
+    1965.5,
+    2565.4,
+    2459.5,
+    2609.4
+   ],
+   "match": "matched",
+   "record": "p1-67",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 200,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row31[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Field Code. Row 31.",
+   "page": 1,
+   "box": [
+    1765.5,
+    2615.4,
+    1959.5,
+    2659.4
+   ],
+   "match": "matched",
+   "record": "p1-68",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 201,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row31[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Amount. Row 31.",
+   "page": 1,
+   "box": [
+    1965.5,
+    2615.4,
+    2459.5,
+    2659.4
+   ],
+   "match": "matched",
+   "record": "p1-69",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 202,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row32[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Field Code. Row 32.",
+   "page": 1,
+   "box": [
+    1765.5,
+    2665.4,
+    1959.5,
+    2709.4
+   ],
+   "match": "matched",
+   "record": "p1-70",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 203,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row32[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Non-farming expenses. Operating expenses. Amount. Row 32.",
+   "page": 1,
+   "box": [
+    1965.5,
+    2665.4,
+    2459.5,
+    2709.4
+   ],
+   "match": "matched",
+   "record": "p1-71",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 204,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row33[0].cell1[0].Footnote_2[0]",
+   "field_type": "Button",
+   "tooltip": "Footnote_2",
+   "page": 1,
+   "box": [
+    1775.0,
+    2712.4,
+    1925.0,
+    2762.4
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 205,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row33[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Field code 9368. Total non-farming expenses. Amount.",
+   "page": 1,
+   "box": [
+    1965.5,
+    2715.4,
+    2459.5,
+    2759.4
+   ],
+   "match": "matched",
+   "record": "p1-72",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 206,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row34[0].cell1[0].Footnote_2[0]",
+   "field_type": "Button",
+   "tooltip": "Footnote_2",
+   "page": 1,
+   "box": [
+    1775.0,
+    2762.4,
+    1925.0,
+    2812.4
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 207,
+   "field_name": "form1[0].Page1[0].Pg1_tables[0].Pg1_table3[0].Row34[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Field Code 9369. Net non-farming income. Amount.",
+   "page": 1,
+   "box": [
+    1965.5,
+    2765.4,
+    2459.5,
+    2809.4
+   ],
+   "match": "matched",
+   "record": "p1-73",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 208,
+   "field_name": "form1[0].#pageSet[1].Page1[1].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 2,
+   "box": [
+    2125.0,
+    12.5,
+    2462.5,
+    62.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 209,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table1[0].Row1[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Farming revenue. Field code. Row 1.",
+   "page": 2,
+   "box": [
+    90.5,
+    440.5,
+    284.5,
+    484.5
+   ],
+   "match": "matched",
+   "record": "p2-5",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 210,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table1[0].Row1[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Farming revenue. Amount. Row 1.",
+   "page": 2,
+   "box": [
+    290.5,
+    440.5,
+    784.5,
+    484.5
+   ],
+   "match": "matched",
+   "record": "p2-6",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 211,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table1[0].Row2[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Farming revenue. Field code. Row 2.",
+   "page": 2,
+   "box": [
+    90.5,
+    490.5,
+    284.5,
+    534.5
+   ],
+   "match": "matched",
+   "record": "p2-7",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 212,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table1[0].Row2[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Farming revenue. Amount. Row 2.",
+   "page": 2,
+   "box": [
+    290.5,
+    490.5,
+    784.5,
+    534.5
+   ],
+   "match": "matched",
+   "record": "p2-8",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 213,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table1[0].Row3[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Farming revenue. Field code. Row 3.",
+   "page": 2,
+   "box": [
+    90.5,
+    540.5,
+    284.5,
+    584.5
+   ],
+   "match": "matched",
+   "record": "p2-9",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 214,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table1[0].Row3[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Farming revenue. Amount. Row 3.",
+   "page": 2,
+   "box": [
+    290.5,
+    540.5,
+    784.5,
+    584.5
+   ],
+   "match": "matched",
+   "record": "p2-10",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 215,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table1[0].Row4[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Farming revenue. Field code. Row 4.",
+   "page": 2,
+   "box": [
+    90.5,
+    590.5,
+    284.5,
+    634.5
+   ],
+   "match": "matched",
+   "record": "p2-11",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 216,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table1[0].Row4[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Farming revenue. Amount. Row 4.",
+   "page": 2,
+   "box": [
+    290.5,
+    590.5,
+    784.5,
+    634.5
+   ],
+   "match": "matched",
+   "record": "p2-12",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 217,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table1[0].Row5[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Farming revenue. Field code. Row 5.",
+   "page": 2,
+   "box": [
+    90.5,
+    640.5,
+    284.5,
+    684.5
+   ],
+   "match": "matched",
+   "record": "p2-13",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 218,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table1[0].Row5[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Farming revenue. Amount. Row 5.",
+   "page": 2,
+   "box": [
+    290.5,
+    640.5,
+    784.5,
+    684.5
+   ],
+   "match": "matched",
+   "record": "p2-14",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 219,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table1[0].Row6[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Farming revenue. Field code. Row 6.",
+   "page": 2,
+   "box": [
+    90.5,
+    690.5,
+    284.5,
+    734.5
+   ],
+   "match": "matched",
+   "record": "p2-15",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 220,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table1[0].Row6[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Farming revenue. Amount. Row 6.",
+   "page": 2,
+   "box": [
+    290.5,
+    690.5,
+    784.5,
+    734.5
+   ],
+   "match": "matched",
+   "record": "p2-16",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 221,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table1[0].Row7[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Farming revenue. Field code. Row 7.",
+   "page": 2,
+   "box": [
+    90.5,
+    740.5,
+    284.5,
+    784.5
+   ],
+   "match": "matched",
+   "record": "p2-17",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 222,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table1[0].Row7[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Farming revenue. Amount. Row 7.",
+   "page": 2,
+   "box": [
+    290.5,
+    740.5,
+    784.5,
+    784.5
+   ],
+   "match": "matched",
+   "record": "p2-18",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 223,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table1[0].Row8[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Farming revenue. Field code. Row 8.",
+   "page": 2,
+   "box": [
+    90.5,
+    790.5,
+    284.5,
+    834.5
+   ],
+   "match": "matched",
+   "record": "p2-19",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 224,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table1[0].Row8[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Farming revenue. Amount. Row 8.",
+   "page": 2,
+   "box": [
+    290.5,
+    790.5,
+    784.5,
+    834.5
+   ],
+   "match": "matched",
+   "record": "p2-20",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 225,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table1[0].Row9[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Farming revenue. Field code. Row 9.",
+   "page": 2,
+   "box": [
+    90.5,
+    840.5,
+    284.5,
+    884.5
+   ],
+   "match": "matched",
+   "record": "p2-21",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 226,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table1[0].Row9[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Farming revenue. Amount. Row 9.",
+   "page": 2,
+   "box": [
+    290.5,
+    840.5,
+    784.5,
+    884.5
+   ],
+   "match": "matched",
+   "record": "p2-22",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 227,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table1[0].Row10[0].cell1[0].Footnote_1[0]",
+   "field_type": "Button",
+   "tooltip": "Footnote_1",
+   "page": 2,
+   "box": [
+    100.0,
+    887.5,
+    250.0,
+    937.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 228,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table1[0].Row10[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Field code 9659. Total farming revenue. Amount.",
+   "page": 2,
+   "box": [
+    290.5,
+    890.5,
+    784.5,
+    934.5
+   ],
+   "match": "matched",
+   "record": "p2-23",
+   "iou": 0.87,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 229,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table2[0].Row1[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Field Code. Row 1.",
+   "page": 2,
+   "box": [
+    90.5,
+    1240.5,
+    284.5,
+    1284.5
+   ],
+   "match": "matched",
+   "record": "p2-26",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 230,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table2[0].Row1[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Amount. Row 1.",
+   "page": 2,
+   "box": [
+    290.5,
+    1240.5,
+    784.5,
+    1284.5
+   ],
+   "match": "matched",
+   "record": "p2-27",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 231,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table2[0].Row2[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Field Code. Row 2.",
+   "page": 2,
+   "box": [
+    90.5,
+    1290.5,
+    284.5,
+    1334.5
+   ],
+   "match": "matched",
+   "record": "p2-28",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 232,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table2[0].Row2[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Amount. Row 2.",
+   "page": 2,
+   "box": [
+    290.5,
+    1290.5,
+    784.5,
+    1334.5
+   ],
+   "match": "matched",
+   "record": "p2-29",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 233,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table2[0].Row3[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Field Code. Row 3.",
+   "page": 2,
+   "box": [
+    90.5,
+    1340.5,
+    284.5,
+    1384.5
+   ],
+   "match": "matched",
+   "record": "p2-30",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 234,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table2[0].Row3[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Amount. Row 3.",
+   "page": 2,
+   "box": [
+    290.5,
+    1340.5,
+    784.5,
+    1384.5
+   ],
+   "match": "matched",
+   "record": "p2-31",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 235,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table2[0].Row4[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Field Code. Row 4.",
+   "page": 2,
+   "box": [
+    90.5,
+    1390.5,
+    284.5,
+    1434.5
+   ],
+   "match": "matched",
+   "record": "p2-32",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 236,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table2[0].Row4[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Amount. Row 4.",
+   "page": 2,
+   "box": [
+    290.5,
+    1390.5,
+    784.5,
+    1434.5
+   ],
+   "match": "matched",
+   "record": "p2-33",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 237,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table2[0].Row5[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Field Code. Row 5.",
+   "page": 2,
+   "box": [
+    90.5,
+    1440.5,
+    284.5,
+    1484.5
+   ],
+   "match": "matched",
+   "record": "p2-34",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 238,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table2[0].Row5[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Amount. Row 5.",
+   "page": 2,
+   "box": [
+    290.5,
+    1440.5,
+    784.5,
+    1484.5
+   ],
+   "match": "matched",
+   "record": "p2-35",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 239,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table2[0].Row6[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Field Code. Row 6.",
+   "page": 2,
+   "box": [
+    90.5,
+    1490.5,
+    284.5,
+    1534.5
+   ],
+   "match": "matched",
+   "record": "p2-36",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 240,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table2[0].Row6[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Amount. Row 6.",
+   "page": 2,
+   "box": [
+    290.5,
+    1490.5,
+    784.5,
+    1534.5
+   ],
+   "match": "matched",
+   "record": "p2-37",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 241,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row1[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Field Code. Row 1.",
+   "page": 2,
+   "box": [
+    928.0,
+    440.5,
+    1122.0,
+    484.5
+   ],
+   "match": "matched",
+   "record": "p2-38",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 242,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row1[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Amount. Row 1.",
+   "page": 2,
+   "box": [
+    1128.0,
+    440.5,
+    1622.0,
+    484.5
+   ],
+   "match": "matched",
+   "record": "p2-39",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 243,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row2[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Field Code. Row 2.",
+   "page": 2,
+   "box": [
+    928.0,
+    490.5,
+    1122.0,
+    534.5
+   ],
+   "match": "matched",
+   "record": "p2-40",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 244,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row2[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Amount. Row 2.",
+   "page": 2,
+   "box": [
+    1128.0,
+    490.5,
+    1622.0,
+    534.5
+   ],
+   "match": "matched",
+   "record": "p2-41",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 245,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row3[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Field Code. Row 3.",
+   "page": 2,
+   "box": [
+    928.0,
+    540.5,
+    1122.0,
+    584.5
+   ],
+   "match": "matched",
+   "record": "p2-42",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 246,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row3[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Amount. Row 3.",
+   "page": 2,
+   "box": [
+    1128.0,
+    540.5,
+    1622.0,
+    584.5
+   ],
+   "match": "matched",
+   "record": "p2-43",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 247,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row4[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Field Code. Row 4.",
+   "page": 2,
+   "box": [
+    928.0,
+    590.5,
+    1122.0,
+    634.5
+   ],
+   "match": "matched",
+   "record": "p2-44",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 248,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row4[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Amount. Row 4.",
+   "page": 2,
+   "box": [
+    1128.0,
+    590.5,
+    1622.0,
+    634.5
+   ],
+   "match": "matched",
+   "record": "p2-45",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 249,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row5[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Field Code. Row 5.",
+   "page": 2,
+   "box": [
+    928.0,
+    640.5,
+    1122.0,
+    684.5
+   ],
+   "match": "matched",
+   "record": "p2-46",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 250,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row5[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Amount. Row 5.",
+   "page": 2,
+   "box": [
+    1128.0,
+    640.5,
+    1622.0,
+    684.5
+   ],
+   "match": "matched",
+   "record": "p2-47",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 251,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row6[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Field Code. Row 6.",
+   "page": 2,
+   "box": [
+    928.0,
+    690.5,
+    1122.0,
+    734.5
+   ],
+   "match": "matched",
+   "record": "p2-48",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 252,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row6[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Amount. Row 6.",
+   "page": 2,
+   "box": [
+    1128.0,
+    690.5,
+    1622.0,
+    734.5
+   ],
+   "match": "matched",
+   "record": "p2-49",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 253,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row7[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Field Code. Row 7.",
+   "page": 2,
+   "box": [
+    928.0,
+    740.5,
+    1122.0,
+    784.5
+   ],
+   "match": "matched",
+   "record": "p2-50",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 254,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row7[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Amount. Row 7.",
+   "page": 2,
+   "box": [
+    1128.0,
+    740.5,
+    1622.0,
+    784.5
+   ],
+   "match": "matched",
+   "record": "p2-51",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 255,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row8[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Field Code. Row 8.",
+   "page": 2,
+   "box": [
+    928.0,
+    790.5,
+    1122.0,
+    834.5
+   ],
+   "match": "matched",
+   "record": "p2-52",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 256,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row8[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Amount. Row 8.",
+   "page": 2,
+   "box": [
+    1128.0,
+    790.5,
+    1622.0,
+    834.5
+   ],
+   "match": "matched",
+   "record": "p2-53",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 257,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row9[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Field Code. Row 9.",
+   "page": 2,
+   "box": [
+    928.0,
+    840.5,
+    1122.0,
+    884.5
+   ],
+   "match": "matched",
+   "record": "p2-54",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 258,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row9[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Amount. Row 9.",
+   "page": 2,
+   "box": [
+    1128.0,
+    840.5,
+    1622.0,
+    884.5
+   ],
+   "match": "matched",
+   "record": "p2-55",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 259,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row10[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Field Code. Row 10.",
+   "page": 2,
+   "box": [
+    928.0,
+    890.5,
+    1122.0,
+    934.5
+   ],
+   "match": "matched",
+   "record": "p2-56",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 260,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row10[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Amount. Row 10.",
+   "page": 2,
+   "box": [
+    1128.0,
+    890.5,
+    1622.0,
+    934.5
+   ],
+   "match": "matched",
+   "record": "p2-57",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 261,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row11[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Field Code. Row 11.",
+   "page": 2,
+   "box": [
+    928.0,
+    940.5,
+    1122.0,
+    984.5
+   ],
+   "match": "matched",
+   "record": "p2-58",
+   "iou": 0.862,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 262,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row11[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Amount. Row 11.",
+   "page": 2,
+   "box": [
+    1128.0,
+    940.5,
+    1622.0,
+    984.5
+   ],
+   "match": "matched",
+   "record": "p2-59",
+   "iou": 0.878,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 263,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row12[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Field Code. Row 12.",
+   "page": 2,
+   "box": [
+    928.0,
+    990.5,
+    1122.0,
+    1034.5
+   ],
+   "match": "matched",
+   "record": "p2-60",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 264,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row12[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Amount. Row 12.",
+   "page": 2,
+   "box": [
+    1128.0,
+    990.5,
+    1622.0,
+    1034.5
+   ],
+   "match": "matched",
+   "record": "p2-61",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 265,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row13[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Field Code. Row 13.",
+   "page": 2,
+   "box": [
+    928.0,
+    1040.5,
+    1122.0,
+    1084.4
+   ],
+   "match": "matched",
+   "record": "p2-62",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 266,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row13[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Amount. Row 13.",
+   "page": 2,
+   "box": [
+    1128.0,
+    1040.5,
+    1622.0,
+    1084.4
+   ],
+   "match": "matched",
+   "record": "p2-63",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 267,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row14[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Field Code. Row 14.",
+   "page": 2,
+   "box": [
+    928.0,
+    1090.4,
+    1122.0,
+    1134.4
+   ],
+   "match": "matched",
+   "record": "p2-64",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 268,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row14[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Amount. Row 14.",
+   "page": 2,
+   "box": [
+    1128.0,
+    1090.4,
+    1622.0,
+    1134.4
+   ],
+   "match": "matched",
+   "record": "p2-65",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 269,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row15[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Field Code. Row 15.",
+   "page": 2,
+   "box": [
+    928.0,
+    1140.4,
+    1122.0,
+    1184.4
+   ],
+   "match": "matched",
+   "record": "p2-66",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 270,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row15[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Amount. Row 15.",
+   "page": 2,
+   "box": [
+    1128.0,
+    1140.4,
+    1622.0,
+    1184.4
+   ],
+   "match": "matched",
+   "record": "p2-67",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 271,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row16[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Field Code. Row 16.",
+   "page": 2,
+   "box": [
+    928.0,
+    1190.4,
+    1122.0,
+    1234.4
+   ],
+   "match": "matched",
+   "record": "p2-68",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 272,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row16[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Amount. Row 16.",
+   "page": 2,
+   "box": [
+    1128.0,
+    1190.4,
+    1622.0,
+    1234.4
+   ],
+   "match": "matched",
+   "record": "p2-69",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 273,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row17[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Field Code. Row 17.",
+   "page": 2,
+   "box": [
+    928.0,
+    1240.4,
+    1122.0,
+    1284.4
+   ],
+   "match": "matched",
+   "record": "p2-70",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 274,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row17[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Amount. Row 17.",
+   "page": 2,
+   "box": [
+    1128.0,
+    1240.4,
+    1622.0,
+    1284.4
+   ],
+   "match": "matched",
+   "record": "p2-71",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 275,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row18[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Field Code. Row 18.",
+   "page": 2,
+   "box": [
+    928.0,
+    1290.4,
+    1122.0,
+    1334.4
+   ],
+   "match": "matched",
+   "record": "p2-72",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 276,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row18[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Amount. Row 18.",
+   "page": 2,
+   "box": [
+    1128.0,
+    1290.4,
+    1622.0,
+    1334.4
+   ],
+   "match": "matched",
+   "record": "p2-73",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 277,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row19[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Field Code. Row 19.",
+   "page": 2,
+   "box": [
+    928.0,
+    1340.4,
+    1122.0,
+    1384.4
+   ],
+   "match": "matched",
+   "record": "p2-74",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 278,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row19[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Farming expenses. Continued. Amount. Row 19.",
+   "page": 2,
+   "box": [
+    1128.0,
+    1340.4,
+    1622.0,
+    1384.4
+   ],
+   "match": "matched",
+   "record": "p2-75",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 279,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row20[0].cell1[0].Footnote_1[0]",
+   "field_type": "Button",
+   "tooltip": "Footnote_1",
+   "page": 2,
+   "box": [
+    937.5,
+    1387.4,
+    1087.5,
+    1437.4
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 280,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row20[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Field code 9898. Total farming expenses. Amount.",
+   "page": 2,
+   "box": [
+    1128.0,
+    1390.4,
+    1622.0,
+    1434.4
+   ],
+   "match": "matched",
+   "record": "p2-76",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 281,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row21[0].cell1[0].Footnote_1[0]",
+   "field_type": "Button",
+   "tooltip": "Footnote_1",
+   "page": 2,
+   "box": [
+    937.5,
+    1437.4,
+    1087.5,
+    1487.4
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 282,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row21[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Field code 9899. Net farm income. Amount.",
+   "page": 2,
+   "box": [
+    1128.0,
+    1440.4,
+    1622.0,
+    1484.4
+   ],
+   "match": "matched",
+   "record": "p2-77",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 283,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row22[0].cell1[0].Footnote_2[0]",
+   "field_type": "Button",
+   "tooltip": "Footnote_2",
+   "page": 2,
+   "box": [
+    937.5,
+    1487.4,
+    1087.5,
+    1537.4
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 284,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table3[0].Row22[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Field code 9970. Net income/loss before taxes and extraordinary items. Amount.",
+   "page": 2,
+   "box": [
+    1128.0,
+    1490.4,
+    1622.0,
+    1534.4
+   ],
+   "match": "matched",
+   "record": "p2-78",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 285,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table4[0].Row1[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Extraordinary items and income taxes. Field code. Row 1.",
+   "page": 2,
+   "box": [
+    1765.5,
+    437.1,
+    1959.5,
+    481.1
+   ],
+   "match": "matched",
+   "record": "p2-79",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 286,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table4[0].Row1[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Extraordinary items and income taxes. Amount. Row 1.",
+   "page": 2,
+   "box": [
+    1965.5,
+    437.1,
+    2459.5,
+    481.1
+   ],
+   "match": "matched",
+   "record": "p2-80",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 287,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table4[0].Row2[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Extraordinary items and income taxes. Field code. Row 2.",
+   "page": 2,
+   "box": [
+    1765.5,
+    487.1,
+    1959.5,
+    531.1
+   ],
+   "match": "matched",
+   "record": "p2-81",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 288,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table4[0].Row2[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Extraordinary items and income taxes. Amount. Row 2.",
+   "page": 2,
+   "box": [
+    1965.5,
+    487.1,
+    2459.5,
+    531.1
+   ],
+   "match": "matched",
+   "record": "p2-82",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 289,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table4[0].Row3[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Extraordinary items and income taxes. Field code. Row 3.",
+   "page": 2,
+   "box": [
+    1765.5,
+    537.1,
+    1959.5,
+    581.1
+   ],
+   "match": "matched",
+   "record": "p2-83",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 290,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table4[0].Row3[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Extraordinary items and income taxes. Amount. Row 3.",
+   "page": 2,
+   "box": [
+    1965.5,
+    537.1,
+    2459.5,
+    581.1
+   ],
+   "match": "matched",
+   "record": "p2-84",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 291,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table4[0].Row4[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Extraordinary items and income taxes. Field code. Row 4.",
+   "page": 2,
+   "box": [
+    1765.5,
+    587.1,
+    1959.5,
+    631.1
+   ],
+   "match": "matched",
+   "record": "p2-85",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 292,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table4[0].Row4[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Extraordinary items and income taxes. Amount. Row 4.",
+   "page": 2,
+   "box": [
+    1965.5,
+    587.1,
+    2459.5,
+    631.1
+   ],
+   "match": "matched",
+   "record": "p2-86",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 293,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table4[0].Row5[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Extraordinary items and income taxes. Field code. Row 5.",
+   "page": 2,
+   "box": [
+    1765.5,
+    637.1,
+    1959.5,
+    681.1
+   ],
+   "match": "matched",
+   "record": "p2-87",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 294,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table4[0].Row5[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Extraordinary items and income taxes. Amount. Row 5.",
+   "page": 2,
+   "box": [
+    1965.5,
+    637.1,
+    2459.5,
+    681.1
+   ],
+   "match": "matched",
+   "record": "p2-88",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 295,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table4[0].Row6[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Extraordinary items and income taxes. Field code. Row 6.",
+   "page": 2,
+   "box": [
+    1765.5,
+    687.1,
+    1959.5,
+    731.1
+   ],
+   "match": "matched",
+   "record": "p2-89",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 296,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table4[0].Row6[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Extraordinary items and income taxes. Amount. Row 6.",
+   "page": 2,
+   "box": [
+    1965.5,
+    687.1,
+    2459.5,
+    731.1
+   ],
+   "match": "matched",
+   "record": "p2-90",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 297,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table4[0].Row7[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Extraordinary items and income taxes. Field code. Row 7.",
+   "page": 2,
+   "box": [
+    1765.5,
+    737.1,
+    1959.5,
+    781.1
+   ],
+   "match": "matched",
+   "record": "p2-91",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 298,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table4[0].Row7[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Extraordinary items and income taxes. Amount. Row 7.",
+   "page": 2,
+   "box": [
+    1965.5,
+    737.1,
+    2459.5,
+    781.1
+   ],
+   "match": "matched",
+   "record": "p2-92",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 299,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table4[0].Row9[0].cell1[0].Footnote_2[0]",
+   "field_type": "Button",
+   "tooltip": "Footnote_2",
+   "page": 2,
+   "box": [
+    1775.0,
+    784.1,
+    1925.0,
+    834.1
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 300,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table4[0].Row9[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Field code 9999. Net income or loss after taxes and extraordinary items. Amount.",
+   "page": 2,
+   "box": [
+    1965.5,
+    787.1,
+    2459.5,
+    831.1
+   ],
+   "match": "matched",
+   "record": "p2-93",
+   "iou": 0.87,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 301,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table5[0].Row1[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "cell1",
+   "page": 2,
+   "box": [
+    1765.5,
+    1240.5,
+    1959.5,
+    1284.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p2-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 302,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table5[0].Row1[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Other comprehensive income. Field code. 7000. Amount. Row 1. ",
+   "page": 2,
+   "box": [
+    1965.5,
+    1240.5,
+    2459.5,
+    1284.5
+   ],
+   "match": "matched",
+   "record": "p2-95",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 303,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table5[0].Row2[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "cell1",
+   "page": 2,
+   "box": [
+    1765.5,
+    1290.5,
+    1959.5,
+    1334.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p2-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 304,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table5[0].Row2[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Other comprehensive income. Field code. 7002. Amount. Row 2. ",
+   "page": 2,
+   "box": [
+    1965.5,
+    1290.5,
+    2459.5,
+    1334.5
+   ],
+   "match": "matched",
+   "record": "p2-96",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 305,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table5[0].Row3[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "cell1",
+   "page": 2,
+   "box": [
+    1765.5,
+    1340.5,
+    1959.5,
+    1384.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p2-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 306,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table5[0].Row3[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Other comprehensive income. Field code. 7004. Amount. Row 3. ",
+   "page": 2,
+   "box": [
+    1965.5,
+    1340.5,
+    2459.5,
+    1384.5
+   ],
+   "match": "matched",
+   "record": "p2-97",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 307,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table5[0].Row4[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "cell1",
+   "page": 2,
+   "box": [
+    1765.5,
+    1390.5,
+    1959.5,
+    1434.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p2-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 308,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table5[0].Row4[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Other comprehensive income. Field code. 7006. Amount. Row 4. ",
+   "page": 2,
+   "box": [
+    1965.5,
+    1390.5,
+    2459.5,
+    1434.5
+   ],
+   "match": "matched",
+   "record": "p2-98",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 309,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table5[0].Row5[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "cell1",
+   "page": 2,
+   "box": [
+    1765.5,
+    1440.5,
+    1959.5,
+    1484.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p2-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 310,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table5[0].Row5[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Other comprehensive income. Field code. 7008. Amount. Row 5. ",
+   "page": 2,
+   "box": [
+    1965.5,
+    1440.5,
+    2459.5,
+    1484.5
+   ],
+   "match": "matched",
+   "record": "p2-99",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 311,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table5[0].Row6[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "cell1",
+   "page": 2,
+   "box": [
+    1765.5,
+    1490.5,
+    1959.5,
+    1534.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p2-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 312,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table5[0].Row6[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Other comprehensive income. Field code. 7010. Amount. Row 6. ",
+   "page": 2,
+   "box": [
+    1965.5,
+    1490.5,
+    2459.5,
+    1534.5
+   ],
+   "match": "matched",
+   "record": "p2-100",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 313,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table5[0].Row7[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "cell1",
+   "page": 2,
+   "box": [
+    1765.5,
+    1540.5,
+    1959.5,
+    1584.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p2-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 314,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table5[0].Row7[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Other comprehensive income. Field code. 7020. Amount. Row 7. ",
+   "page": 2,
+   "box": [
+    1965.5,
+    1540.5,
+    2459.5,
+    1584.5
+   ],
+   "match": "matched",
+   "record": "p2-101",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 315,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table5[0].Row8[0].cell1[0].Footnote_3[0]",
+   "field_type": "Button",
+   "tooltip": "Footnote_3",
+   "page": 2,
+   "box": [
+    1775.0,
+    1587.5,
+    1925.0,
+    1637.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 316,
+   "field_name": "form1[0].Page2[0].Pg2_Tables[0].Pg2_Table5[0].Row8[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Field code 9998. Total of other comprehensive income. Amount.",
+   "page": 2,
+   "box": [
+    1965.5,
+    1590.5,
+    2459.5,
+    1634.5
+   ],
+   "match": "matched",
+   "record": "p2-102",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 317,
+   "field_name": "form1[0].Page2[0].Pg2_Sch140[0].Pg2_Sch140_tables[0].Pg2_Sch140_Table1[0].Row1[0].cell1[0].Footnote_4[0]",
+   "field_type": "Button",
+   "tooltip": "Footnote_4",
+   "page": 2,
+   "box": [
+    87.5,
+    2362.5,
+    250.0,
+    2412.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 318,
+   "field_name": "form1[0].Page2[0].Pg2_Sch140[0].Pg2_Sch140_tables[0].Pg2_Sch140_Table1[0].Row1[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Field code 9970. Net income or loss before taxes and extraordinary items. Amount.",
+   "page": 2,
+   "box": [
+    290.5,
+    2365.5,
+    784.5,
+    2409.5
+   ],
+   "match": "matched",
+   "record": "p2-104",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 319,
+   "field_name": "form1[0].Page2[0].Pg2_Sch140[0].Pg2_Sch140_tables[0].Pg2_Sch140_Table2[0].Row1[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Extraordinary items and income taxes. Field code. Row 1.",
+   "page": 2,
+   "box": [
+    928.0,
+    2536.3,
+    1122.0,
+    2580.3
+   ],
+   "match": "matched",
+   "record": "p2-106",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 320,
+   "field_name": "form1[0].Page2[0].Pg2_Sch140[0].Pg2_Sch140_tables[0].Pg2_Sch140_Table2[0].Row1[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Extraordinary items and income taxes. Amount. Row 1.",
+   "page": 2,
+   "box": [
+    1128.0,
+    2536.3,
+    1622.0,
+    2580.3
+   ],
+   "match": "matched",
+   "record": "p2-107",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 321,
+   "field_name": "form1[0].Page2[0].Pg2_Sch140[0].Pg2_Sch140_tables[0].Pg2_Sch140_Table2[0].Row2[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Extraordinary items and income taxes. Field code. Row 2.",
+   "page": 2,
+   "box": [
+    928.0,
+    2586.3,
+    1122.0,
+    2630.3
+   ],
+   "match": "matched",
+   "record": "p2-108",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 322,
+   "field_name": "form1[0].Page2[0].Pg2_Sch140[0].Pg2_Sch140_tables[0].Pg2_Sch140_Table2[0].Row2[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Extraordinary items and income taxes. Amount. Row 2.",
+   "page": 2,
+   "box": [
+    1128.0,
+    2586.3,
+    1622.0,
+    2630.3
+   ],
+   "match": "matched",
+   "record": "p2-109",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 323,
+   "field_name": "form1[0].Page2[0].Pg2_Sch140[0].Pg2_Sch140_tables[0].Pg2_Sch140_Table2[0].Row3[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Extraordinary items and income taxes. Field code. Row 3.",
+   "page": 2,
+   "box": [
+    928.0,
+    2636.3,
+    1122.0,
+    2680.3
+   ],
+   "match": "matched",
+   "record": "p2-110",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 324,
+   "field_name": "form1[0].Page2[0].Pg2_Sch140[0].Pg2_Sch140_tables[0].Pg2_Sch140_Table2[0].Row3[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Extraordinary items and income taxes. Amount. Row 3.",
+   "page": 2,
+   "box": [
+    1128.0,
+    2636.3,
+    1622.0,
+    2680.3
+   ],
+   "match": "matched",
+   "record": "p2-111",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 325,
+   "field_name": "form1[0].Page2[0].Pg2_Sch140[0].Pg2_Sch140_tables[0].Pg2_Sch140_Table2[0].Row4[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Extraordinary items and income taxes. Field code. Row 4.",
+   "page": 2,
+   "box": [
+    928.0,
+    2686.3,
+    1122.0,
+    2730.3
+   ],
+   "match": "matched",
+   "record": "p2-112",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 326,
+   "field_name": "form1[0].Page2[0].Pg2_Sch140[0].Pg2_Sch140_tables[0].Pg2_Sch140_Table2[0].Row4[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Extraordinary items and income taxes. Amount. Row 4.",
+   "page": 2,
+   "box": [
+    1128.0,
+    2686.3,
+    1622.0,
+    2730.3
+   ],
+   "match": "matched",
+   "record": "p2-113",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 327,
+   "field_name": "form1[0].Page2[0].Pg2_Sch140[0].Pg2_Sch140_tables[0].Pg2_Sch140_Table2[0].Row5[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Extraordinary items and income taxes. Field code. Row 5.",
+   "page": 2,
+   "box": [
+    928.0,
+    2736.3,
+    1122.0,
+    2780.3
+   ],
+   "match": "matched",
+   "record": "p2-114",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 328,
+   "field_name": "form1[0].Page2[0].Pg2_Sch140[0].Pg2_Sch140_tables[0].Pg2_Sch140_Table2[0].Row5[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Extraordinary items and income taxes. Amount. Row 5.",
+   "page": 2,
+   "box": [
+    1128.0,
+    2736.3,
+    1622.0,
+    2780.3
+   ],
+   "match": "matched",
+   "record": "p2-115",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 329,
+   "field_name": "form1[0].Page2[0].Pg2_Sch140[0].Pg2_Sch140_tables[0].Pg2_Sch140_Table2[0].Row6[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Extraordinary items and income taxes. Field code. Row 6.",
+   "page": 2,
+   "box": [
+    928.0,
+    2786.3,
+    1122.0,
+    2830.3
+   ],
+   "match": "matched",
+   "record": "p2-116",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 330,
+   "field_name": "form1[0].Page2[0].Pg2_Sch140[0].Pg2_Sch140_tables[0].Pg2_Sch140_Table2[0].Row6[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Extraordinary items and income taxes. Amount. Row 6.",
+   "page": 2,
+   "box": [
+    1128.0,
+    2786.3,
+    1622.0,
+    2830.3
+   ],
+   "match": "matched",
+   "record": "p2-117",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 331,
+   "field_name": "form1[0].Page2[0].Pg2_Sch140[0].Pg2_Sch140_tables[0].Pg2_Sch140_Table2[0].Row7[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Extraordinary items and income taxes. Field code. Row 7.",
+   "page": 2,
+   "box": [
+    928.0,
+    2836.3,
+    1122.0,
+    2880.3
+   ],
+   "match": "matched",
+   "record": "p2-118",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 332,
+   "field_name": "form1[0].Page2[0].Pg2_Sch140[0].Pg2_Sch140_tables[0].Pg2_Sch140_Table2[0].Row7[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Extraordinary items and income taxes. Amount. Row 7.",
+   "page": 2,
+   "box": [
+    1128.0,
+    2836.3,
+    1622.0,
+    2880.3
+   ],
+   "match": "matched",
+   "record": "p2-119",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 333,
+   "field_name": "form1[0].Page2[0].Pg2_Sch140[0].Pg2_Sch140_tables[0].Pg2_Sch140_Table2[0].Row9[0].cell1[0].Footnote_4[0]",
+   "field_type": "Button",
+   "tooltip": "Footnote_4",
+   "page": 2,
+   "box": [
+    925.0,
+    2883.3,
+    1087.5,
+    2933.3
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 334,
+   "field_name": "form1[0].Page2[0].Pg2_Sch140[0].Pg2_Sch140_tables[0].Pg2_Sch140_Table2[0].Row9[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Field code 9999. Net income or loss after taxes and extraordinary items. Amount.",
+   "page": 2,
+   "box": [
+    1128.0,
+    2886.3,
+    1622.0,
+    2930.3
+   ],
+   "match": "matched",
+   "record": "p2-120",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 335,
+   "field_name": "form1[0].#pageSet[2].Page1[2].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 3,
+   "box": [
+    2125.0,
+    12.5,
+    2462.5,
+    62.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 336,
+   "field_name": "form1[0].#pageSet[3].Page1[3].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 4,
+   "box": [
+    2125.0,
+    12.5,
+    2462.5,
+    62.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  }
+ ],
+ "records_with_no_control": [
+  {
+   "record": "p1-1",
+   "page": 1,
+   "box": [
+    1137,
+    652.0,
+    2012,
+    712
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-2",
+   "page": 1,
+   "box": [
+    2100,
+    652.0,
+    2463,
+    712
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-3",
+   "page": 1,
+   "box": [
+    175,
+    652.0,
+    1137,
+    712
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-4",
+   "page": 1,
+   "box": [
+    87,
+    851,
+    788,
+    887
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-5",
+   "page": 1,
+   "box": [
+    86,
+    953,
+    789,
+    986
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-6",
+   "page": 1,
+   "box": [
+    924,
+    851,
+    1626,
+    887
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-7",
+   "page": 1,
+   "box": [
+    1762,
+    851,
+    2463,
+    887
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-0",
+   "page": 2,
+   "box": [
+    87,
+    152.0,
+    788,
+    212
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-1",
+   "page": 2,
+   "box": [
+    1762,
+    152.0,
+    2463,
+    212
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-2",
+   "page": 2,
+   "box": [
+    924,
+    172,
+    1626,
+    212
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-3",
+   "page": 2,
+   "box": [
+    86,
+    276,
+    789,
+    311
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-4",
+   "page": 2,
+   "box": [
+    924,
+    276,
+    1626,
+    311
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-24",
+   "page": 2,
+   "box": [
+    87,
+    952.0,
+    788,
+    1012
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-25",
+   "page": 2,
+   "box": [
+    86,
+    1076,
+    789,
+    1111
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-94",
+   "page": 2,
+   "box": [
+    1762,
+    952.0,
+    2463,
+    1012
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-103",
+   "page": 2,
+   "box": [
+    86,
+    2251.0,
+    789,
+    2311
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-105",
+   "page": 2,
+   "box": [
+    924,
+    2252.0,
+    1626,
+    2312
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p3-0",
+   "page": 3,
+   "box": [
+    85,
+    88.0,
+    152,
+    148
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p3-1",
+   "page": 3,
+   "box": [
+    435,
+    88.0,
+    2465,
+    148
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p3-2",
+   "page": 3,
+   "box": [
+    86,
+    258,
+    2464,
+    311
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p3-3",
+   "page": 3,
+   "box": [
+    85,
+    338.0,
+    152,
+    398
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p3-4",
+   "page": 3,
+   "box": [
+    760,
+    338.0,
+    2465,
+    398
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p3-5",
+   "page": 3,
+   "box": [
+    111,
+    591,
+    1189,
+    649
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p3-6",
+   "page": 3,
+   "box": [
+    86,
+    2488,
+    2464,
+    2536
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p4-0",
+   "page": 4,
+   "box": [
+    85,
+    88.0,
+    152,
+    148
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p4-1",
+   "page": 4,
+   "box": [
+    998,
+    88.0,
+    2465,
+    148
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p4-2",
+   "page": 4,
+   "box": [
+    111,
+    341,
+    1189,
+    399
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p4-3",
+   "page": 4,
+   "box": [
+    1361,
+    341,
+    2439,
+    399
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p4-4",
+   "page": 4,
+   "box": [
+    86,
+    1738,
+    2464,
+    1786
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p4-5",
+   "page": 4,
+   "box": [
+    111,
+    1814.0,
+    1189,
+    1874
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p4-6",
+   "page": 4,
+   "box": [
+    1361,
+    1814.0,
+    2439,
+    1874
+   ],
+   "kind": "text",
+   "confidence": "review"
+  }
+ ]
+}

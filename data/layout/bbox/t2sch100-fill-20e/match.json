@@ -1,0 +1,4239 @@
+{
+ "counts": {
+  "controls": 227,
+  "buttons": 6,
+  "matched": 218,
+  "unmatched": 3,
+  "matched_kind_agrees": 218,
+  "records": 231,
+  "records_with_no_control": 13,
+  "records_by_confidence": {
+   "sure": 220,
+   "likely": 0,
+   "review": 11
+  },
+  "sure_records_with_a_control": 218
+ },
+ "controls": [
+  {
+   "control_index": 0,
+   "field_name": "form1[0].#pageSet[0].Page1[0].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 1,
+   "box": [
+    2137.5,
+    12.5,
+    2475.0,
+    62.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 1,
+   "field_name": "form1[0].Page1[0].Info_sf[0].Info_inpt1-Name[0]",
+   "field_type": "Text",
+   "tooltip": "Corporation's name",
+   "page": 1,
+   "box": [
+    79.2,
+    387.5,
+    1420.8,
+    433.3
+   ],
+   "match": "matched",
+   "record": "p1-0",
+   "iou": 0.549,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 2,
+   "field_name": "form1[0].Page1[0].Info_sf[0].Info_inpt2-BN[0]",
+   "field_type": "Text",
+   "tooltip": "Business number. 9 digits, 2 letters, and 4 digits.",
+   "page": 1,
+   "box": [
+    1429.2,
+    387.5,
+    2070.8,
+    433.3
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 3,
+   "field_name": "form1[0].Page1[0].Info_sf[0].Info_grp-FYE[0].Info_grp_inpt3[0]",
+   "field_type": "Text",
+   "tooltip": "Tax year end date. Year 4 digits. Month 2 digits. Day 2 digits.",
+   "page": 1,
+   "box": [
+    2079.2,
+    387.5,
+    2470.8,
+    433.3
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 4,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row1[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 1.",
+   "page": 1,
+   "box": [
+    78.0,
+    840.5,
+    272.0,
+    884.5
+   ],
+   "match": "matched",
+   "record": "p1-4",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 5,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row1[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 1.",
+   "page": 1,
+   "box": [
+    278.0,
+    840.5,
+    772.0,
+    884.5
+   ],
+   "match": "matched",
+   "record": "p1-5",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 6,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row2[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 2.",
+   "page": 1,
+   "box": [
+    78.0,
+    890.5,
+    272.0,
+    934.5
+   ],
+   "match": "matched",
+   "record": "p1-8",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 7,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row2[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 2.",
+   "page": 1,
+   "box": [
+    278.0,
+    890.5,
+    772.0,
+    934.5
+   ],
+   "match": "matched",
+   "record": "p1-9",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 8,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row3[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 3.",
+   "page": 1,
+   "box": [
+    78.0,
+    940.5,
+    272.0,
+    984.5
+   ],
+   "match": "matched",
+   "record": "p1-12",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 9,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row3[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 3.",
+   "page": 1,
+   "box": [
+    278.0,
+    940.5,
+    772.0,
+    984.5
+   ],
+   "match": "matched",
+   "record": "p1-13",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 10,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row4[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 4.",
+   "page": 1,
+   "box": [
+    78.0,
+    990.5,
+    272.0,
+    1034.5
+   ],
+   "match": "matched",
+   "record": "p1-16",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 11,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row4[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 4.",
+   "page": 1,
+   "box": [
+    278.0,
+    990.5,
+    772.0,
+    1034.5
+   ],
+   "match": "matched",
+   "record": "p1-17",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 12,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row5[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 5.",
+   "page": 1,
+   "box": [
+    78.0,
+    1040.5,
+    272.0,
+    1084.5
+   ],
+   "match": "matched",
+   "record": "p1-20",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 13,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row5[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 5.",
+   "page": 1,
+   "box": [
+    278.0,
+    1040.5,
+    772.0,
+    1084.5
+   ],
+   "match": "matched",
+   "record": "p1-21",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 14,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row6[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 6.",
+   "page": 1,
+   "box": [
+    78.0,
+    1090.5,
+    272.0,
+    1134.5
+   ],
+   "match": "matched",
+   "record": "p1-24",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 15,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row6[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 6.",
+   "page": 1,
+   "box": [
+    278.0,
+    1090.5,
+    772.0,
+    1134.5
+   ],
+   "match": "matched",
+   "record": "p1-25",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 16,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row7[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 7.",
+   "page": 1,
+   "box": [
+    78.0,
+    1140.5,
+    272.0,
+    1184.5
+   ],
+   "match": "matched",
+   "record": "p1-28",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 17,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row7[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 7.",
+   "page": 1,
+   "box": [
+    278.0,
+    1140.5,
+    772.0,
+    1184.5
+   ],
+   "match": "matched",
+   "record": "p1-29",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 18,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row8[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 8.",
+   "page": 1,
+   "box": [
+    78.0,
+    1190.5,
+    272.0,
+    1234.5
+   ],
+   "match": "matched",
+   "record": "p1-32",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 19,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row8[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 8.",
+   "page": 1,
+   "box": [
+    278.0,
+    1190.5,
+    772.0,
+    1234.5
+   ],
+   "match": "matched",
+   "record": "p1-33",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 20,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row9[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 9.",
+   "page": 1,
+   "box": [
+    78.0,
+    1240.5,
+    272.0,
+    1284.5
+   ],
+   "match": "matched",
+   "record": "p1-36",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 21,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row9[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 9.",
+   "page": 1,
+   "box": [
+    278.0,
+    1240.5,
+    772.0,
+    1284.5
+   ],
+   "match": "matched",
+   "record": "p1-37",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 22,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row10[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 10.",
+   "page": 1,
+   "box": [
+    78.0,
+    1290.5,
+    272.0,
+    1334.5
+   ],
+   "match": "matched",
+   "record": "p1-40",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 23,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row10[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 10.",
+   "page": 1,
+   "box": [
+    278.0,
+    1290.5,
+    772.0,
+    1334.5
+   ],
+   "match": "matched",
+   "record": "p1-41",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 24,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row11[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 11.",
+   "page": 1,
+   "box": [
+    78.0,
+    1340.5,
+    272.0,
+    1384.5
+   ],
+   "match": "matched",
+   "record": "p1-44",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 25,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row11[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 11.",
+   "page": 1,
+   "box": [
+    278.0,
+    1340.5,
+    772.0,
+    1384.5
+   ],
+   "match": "matched",
+   "record": "p1-45",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 26,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row12[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 12.",
+   "page": 1,
+   "box": [
+    78.0,
+    1390.5,
+    272.0,
+    1434.5
+   ],
+   "match": "matched",
+   "record": "p1-48",
+   "iou": 0.862,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 27,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row12[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 12.",
+   "page": 1,
+   "box": [
+    278.0,
+    1390.5,
+    772.0,
+    1434.5
+   ],
+   "match": "matched",
+   "record": "p1-49",
+   "iou": 0.878,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 28,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row13[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 13.",
+   "page": 1,
+   "box": [
+    78.0,
+    1440.5,
+    272.0,
+    1484.5
+   ],
+   "match": "matched",
+   "record": "p1-52",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 29,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row13[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 13.",
+   "page": 1,
+   "box": [
+    278.0,
+    1440.5,
+    772.0,
+    1484.5
+   ],
+   "match": "matched",
+   "record": "p1-53",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 30,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row14[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 14.",
+   "page": 1,
+   "box": [
+    78.0,
+    1490.5,
+    272.0,
+    1534.4
+   ],
+   "match": "matched",
+   "record": "p1-56",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 31,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row14[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 14.",
+   "page": 1,
+   "box": [
+    278.0,
+    1490.5,
+    772.0,
+    1534.4
+   ],
+   "match": "matched",
+   "record": "p1-57",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 32,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row15[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 15.",
+   "page": 1,
+   "box": [
+    78.0,
+    1540.4,
+    272.0,
+    1584.4
+   ],
+   "match": "matched",
+   "record": "p1-60",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 33,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row15[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 15.",
+   "page": 1,
+   "box": [
+    278.0,
+    1540.4,
+    772.0,
+    1584.4
+   ],
+   "match": "matched",
+   "record": "p1-61",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 34,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row16[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 16.",
+   "page": 1,
+   "box": [
+    78.0,
+    1590.4,
+    272.0,
+    1634.4
+   ],
+   "match": "matched",
+   "record": "p1-64",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 35,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row16[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 16.",
+   "page": 1,
+   "box": [
+    278.0,
+    1590.4,
+    772.0,
+    1634.4
+   ],
+   "match": "matched",
+   "record": "p1-65",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 36,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row17[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 17.",
+   "page": 1,
+   "box": [
+    78.0,
+    1640.4,
+    272.0,
+    1684.4
+   ],
+   "match": "matched",
+   "record": "p1-68",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 37,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row17[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 17.",
+   "page": 1,
+   "box": [
+    278.0,
+    1640.4,
+    772.0,
+    1684.4
+   ],
+   "match": "matched",
+   "record": "p1-69",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 38,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row18[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 18.",
+   "page": 1,
+   "box": [
+    78.0,
+    1690.4,
+    272.0,
+    1734.4
+   ],
+   "match": "matched",
+   "record": "p1-72",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 39,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row18[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 18.",
+   "page": 1,
+   "box": [
+    278.0,
+    1690.4,
+    772.0,
+    1734.4
+   ],
+   "match": "matched",
+   "record": "p1-73",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 40,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row19[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 19.",
+   "page": 1,
+   "box": [
+    78.0,
+    1740.4,
+    272.0,
+    1784.4
+   ],
+   "match": "matched",
+   "record": "p1-76",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 41,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row19[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 19.",
+   "page": 1,
+   "box": [
+    278.0,
+    1740.4,
+    772.0,
+    1784.4
+   ],
+   "match": "matched",
+   "record": "p1-77",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 42,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row20[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 20.",
+   "page": 1,
+   "box": [
+    78.0,
+    1790.4,
+    272.0,
+    1834.4
+   ],
+   "match": "matched",
+   "record": "p1-80",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 43,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row20[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 20.",
+   "page": 1,
+   "box": [
+    278.0,
+    1790.4,
+    772.0,
+    1834.4
+   ],
+   "match": "matched",
+   "record": "p1-81",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 44,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row21[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 21.",
+   "page": 1,
+   "box": [
+    78.0,
+    1840.4,
+    272.0,
+    1884.4
+   ],
+   "match": "matched",
+   "record": "p1-84",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 45,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row21[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 21.",
+   "page": 1,
+   "box": [
+    278.0,
+    1840.4,
+    772.0,
+    1884.4
+   ],
+   "match": "matched",
+   "record": "p1-85",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 46,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row22[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 22.",
+   "page": 1,
+   "box": [
+    78.0,
+    1890.4,
+    272.0,
+    1934.4
+   ],
+   "match": "matched",
+   "record": "p1-88",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 47,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row22[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 22.",
+   "page": 1,
+   "box": [
+    278.0,
+    1890.4,
+    772.0,
+    1934.4
+   ],
+   "match": "matched",
+   "record": "p1-89",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 48,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row23[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 23.",
+   "page": 1,
+   "box": [
+    78.0,
+    1940.4,
+    272.0,
+    1984.4
+   ],
+   "match": "matched",
+   "record": "p1-92",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 49,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row23[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 23.",
+   "page": 1,
+   "box": [
+    278.0,
+    1940.4,
+    772.0,
+    1984.4
+   ],
+   "match": "matched",
+   "record": "p1-93",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 50,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row24[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 24.",
+   "page": 1,
+   "box": [
+    78.0,
+    1990.4,
+    272.0,
+    2034.4
+   ],
+   "match": "matched",
+   "record": "p1-96",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 51,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row24[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 24.",
+   "page": 1,
+   "box": [
+    278.0,
+    1990.4,
+    772.0,
+    2034.4
+   ],
+   "match": "matched",
+   "record": "p1-97",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 52,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row25[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 25.",
+   "page": 1,
+   "box": [
+    78.0,
+    2040.4,
+    272.0,
+    2084.4
+   ],
+   "match": "matched",
+   "record": "p1-100",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 53,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row25[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 25.",
+   "page": 1,
+   "box": [
+    278.0,
+    2040.4,
+    772.0,
+    2084.4
+   ],
+   "match": "matched",
+   "record": "p1-101",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 54,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row26[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 26.",
+   "page": 1,
+   "box": [
+    78.0,
+    2090.4,
+    272.0,
+    2134.4
+   ],
+   "match": "matched",
+   "record": "p1-104",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 55,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row26[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 26.",
+   "page": 1,
+   "box": [
+    278.0,
+    2090.4,
+    772.0,
+    2134.4
+   ],
+   "match": "matched",
+   "record": "p1-105",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 56,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row27[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 27.",
+   "page": 1,
+   "box": [
+    78.0,
+    2140.4,
+    272.0,
+    2184.4
+   ],
+   "match": "matched",
+   "record": "p1-108",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 57,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row27[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 27.",
+   "page": 1,
+   "box": [
+    278.0,
+    2140.4,
+    772.0,
+    2184.4
+   ],
+   "match": "matched",
+   "record": "p1-109",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 58,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row28[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 28.",
+   "page": 1,
+   "box": [
+    78.0,
+    2190.4,
+    272.0,
+    2234.4
+   ],
+   "match": "matched",
+   "record": "p1-112",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 59,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row28[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 28.",
+   "page": 1,
+   "box": [
+    278.0,
+    2190.4,
+    772.0,
+    2234.4
+   ],
+   "match": "matched",
+   "record": "p1-113",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 60,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row29[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 29.",
+   "page": 1,
+   "box": [
+    78.0,
+    2240.4,
+    272.0,
+    2284.4
+   ],
+   "match": "matched",
+   "record": "p1-116",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 61,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row29[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 29.",
+   "page": 1,
+   "box": [
+    278.0,
+    2240.4,
+    772.0,
+    2284.4
+   ],
+   "match": "matched",
+   "record": "p1-117",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 62,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row30[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 30.",
+   "page": 1,
+   "box": [
+    78.0,
+    2290.4,
+    272.0,
+    2334.4
+   ],
+   "match": "matched",
+   "record": "p1-120",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 63,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row30[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 30.",
+   "page": 1,
+   "box": [
+    278.0,
+    2290.4,
+    772.0,
+    2334.4
+   ],
+   "match": "matched",
+   "record": "p1-121",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 64,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row31[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 31.",
+   "page": 1,
+   "box": [
+    78.0,
+    2340.4,
+    272.0,
+    2384.4
+   ],
+   "match": "matched",
+   "record": "p1-124",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 65,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row31[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 31.",
+   "page": 1,
+   "box": [
+    278.0,
+    2340.4,
+    772.0,
+    2384.4
+   ],
+   "match": "matched",
+   "record": "p1-125",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 66,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row32[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 32.",
+   "page": 1,
+   "box": [
+    78.0,
+    2390.4,
+    272.0,
+    2434.4
+   ],
+   "match": "matched",
+   "record": "p1-128",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 67,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row32[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 32.",
+   "page": 1,
+   "box": [
+    278.0,
+    2390.4,
+    772.0,
+    2434.4
+   ],
+   "match": "matched",
+   "record": "p1-129",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 68,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row33[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 33.",
+   "page": 1,
+   "box": [
+    78.0,
+    2440.4,
+    272.0,
+    2484.4
+   ],
+   "match": "matched",
+   "record": "p1-132",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 69,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row33[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 33.",
+   "page": 1,
+   "box": [
+    278.0,
+    2440.4,
+    772.0,
+    2484.4
+   ],
+   "match": "matched",
+   "record": "p1-133",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 70,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row34[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 34.",
+   "page": 1,
+   "box": [
+    78.0,
+    2490.4,
+    272.0,
+    2534.4
+   ],
+   "match": "matched",
+   "record": "p1-136",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 71,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row34[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 34.",
+   "page": 1,
+   "box": [
+    278.0,
+    2490.4,
+    772.0,
+    2534.4
+   ],
+   "match": "matched",
+   "record": "p1-137",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 72,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row35[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 35.",
+   "page": 1,
+   "box": [
+    78.0,
+    2540.4,
+    272.0,
+    2584.4
+   ],
+   "match": "matched",
+   "record": "p1-140",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 73,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row35[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 35.",
+   "page": 1,
+   "box": [
+    278.0,
+    2540.4,
+    772.0,
+    2584.4
+   ],
+   "match": "matched",
+   "record": "p1-141",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 74,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row36[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 36.",
+   "page": 1,
+   "box": [
+    78.0,
+    2590.4,
+    272.0,
+    2634.4
+   ],
+   "match": "matched",
+   "record": "p1-144",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 75,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row36[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 36.",
+   "page": 1,
+   "box": [
+    278.0,
+    2590.4,
+    772.0,
+    2634.4
+   ],
+   "match": "matched",
+   "record": "p1-145",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 76,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row37[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 37.",
+   "page": 1,
+   "box": [
+    78.0,
+    2640.4,
+    272.0,
+    2684.4
+   ],
+   "match": "matched",
+   "record": "p1-148",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 77,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row37[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 37.",
+   "page": 1,
+   "box": [
+    278.0,
+    2640.4,
+    772.0,
+    2684.4
+   ],
+   "match": "matched",
+   "record": "p1-149",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 78,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row38[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 38.",
+   "page": 1,
+   "box": [
+    78.0,
+    2690.4,
+    272.0,
+    2734.3
+   ],
+   "match": "matched",
+   "record": "p1-152",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 79,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row38[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 38.",
+   "page": 1,
+   "box": [
+    278.0,
+    2690.4,
+    772.0,
+    2734.3
+   ],
+   "match": "matched",
+   "record": "p1-153",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 80,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row39[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Field code. Row 39.",
+   "page": 1,
+   "box": [
+    78.0,
+    2740.3,
+    272.0,
+    2784.3
+   ],
+   "match": "matched",
+   "record": "p1-156",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 81,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row39[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Assets. Amount. Row 39.",
+   "page": 1,
+   "box": [
+    278.0,
+    2740.3,
+    772.0,
+    2784.3
+   ],
+   "match": "matched",
+   "record": "p1-157",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 82,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row40[0].cell1[0].Footnote[0]",
+   "field_type": "Button",
+   "tooltip": "Footnote",
+   "page": 1,
+   "box": [
+    75.0,
+    2787.3,
+    225.0,
+    2837.3
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 83,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table1-Assets[0].P1_table1_row40[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Field code 2599. Amount.",
+   "page": 1,
+   "box": [
+    278.0,
+    2790.3,
+    772.0,
+    2834.3
+   ],
+   "match": "matched",
+   "record": "p1-160",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 84,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row1[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 1.",
+   "page": 1,
+   "box": [
+    928.0,
+    838.3,
+    1122.0,
+    882.3
+   ],
+   "match": "matched",
+   "record": "p1-6",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 85,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row1[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 1.",
+   "page": 1,
+   "box": [
+    1128.0,
+    838.3,
+    1622.0,
+    882.3
+   ],
+   "match": "matched",
+   "record": "p1-7",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 86,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row2[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 2.",
+   "page": 1,
+   "box": [
+    928.0,
+    888.3,
+    1122.0,
+    932.3
+   ],
+   "match": "matched",
+   "record": "p1-10",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 87,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row2[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 2.",
+   "page": 1,
+   "box": [
+    1128.0,
+    888.3,
+    1622.0,
+    932.3
+   ],
+   "match": "matched",
+   "record": "p1-11",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 88,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row3[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 3.",
+   "page": 1,
+   "box": [
+    928.0,
+    938.3,
+    1122.0,
+    982.3
+   ],
+   "match": "matched",
+   "record": "p1-14",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 89,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row3[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 3.",
+   "page": 1,
+   "box": [
+    1128.0,
+    938.3,
+    1622.0,
+    982.3
+   ],
+   "match": "matched",
+   "record": "p1-15",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 90,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row4[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 4.",
+   "page": 1,
+   "box": [
+    928.0,
+    988.3,
+    1122.0,
+    1032.3
+   ],
+   "match": "matched",
+   "record": "p1-18",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 91,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row4[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 4.",
+   "page": 1,
+   "box": [
+    1128.0,
+    988.3,
+    1622.0,
+    1032.3
+   ],
+   "match": "matched",
+   "record": "p1-19",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 92,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row5[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 5.",
+   "page": 1,
+   "box": [
+    928.0,
+    1038.3,
+    1122.0,
+    1082.3
+   ],
+   "match": "matched",
+   "record": "p1-22",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 93,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row5[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 5.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1038.3,
+    1622.0,
+    1082.3
+   ],
+   "match": "matched",
+   "record": "p1-23",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 94,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row6[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 6.",
+   "page": 1,
+   "box": [
+    928.0,
+    1088.3,
+    1122.0,
+    1132.3
+   ],
+   "match": "matched",
+   "record": "p1-26",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 95,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row6[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 6.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1088.3,
+    1622.0,
+    1132.3
+   ],
+   "match": "matched",
+   "record": "p1-27",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 96,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row7[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 7.",
+   "page": 1,
+   "box": [
+    928.0,
+    1138.3,
+    1122.0,
+    1182.3
+   ],
+   "match": "matched",
+   "record": "p1-30",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 97,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row7[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 7.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1138.3,
+    1622.0,
+    1182.3
+   ],
+   "match": "matched",
+   "record": "p1-31",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 98,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row8[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 8.",
+   "page": 1,
+   "box": [
+    928.0,
+    1188.3,
+    1122.0,
+    1232.3
+   ],
+   "match": "matched",
+   "record": "p1-34",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 99,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row8[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 8.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1188.3,
+    1622.0,
+    1232.3
+   ],
+   "match": "matched",
+   "record": "p1-35",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 100,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row9[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 9.",
+   "page": 1,
+   "box": [
+    928.0,
+    1238.3,
+    1122.0,
+    1282.3
+   ],
+   "match": "matched",
+   "record": "p1-38",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 101,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row9[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 9.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1238.3,
+    1622.0,
+    1282.3
+   ],
+   "match": "matched",
+   "record": "p1-39",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 102,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row10[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 10.",
+   "page": 1,
+   "box": [
+    928.0,
+    1288.3,
+    1122.0,
+    1332.3
+   ],
+   "match": "matched",
+   "record": "p1-42",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 103,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row10[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 10.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1288.3,
+    1622.0,
+    1332.3
+   ],
+   "match": "matched",
+   "record": "p1-43",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 104,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row11[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 11.",
+   "page": 1,
+   "box": [
+    928.0,
+    1338.3,
+    1122.0,
+    1382.2
+   ],
+   "match": "matched",
+   "record": "p1-46",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 105,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row11[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 11.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1338.3,
+    1622.0,
+    1382.2
+   ],
+   "match": "matched",
+   "record": "p1-47",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 106,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row12[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 12.",
+   "page": 1,
+   "box": [
+    928.0,
+    1388.2,
+    1122.0,
+    1432.2
+   ],
+   "match": "matched",
+   "record": "p1-50",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 107,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row12[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 12.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1388.2,
+    1622.0,
+    1432.2
+   ],
+   "match": "matched",
+   "record": "p1-51",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 108,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row13[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 13.",
+   "page": 1,
+   "box": [
+    928.0,
+    1438.2,
+    1122.0,
+    1482.2
+   ],
+   "match": "matched",
+   "record": "p1-54",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 109,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row13[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 13.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1438.2,
+    1622.0,
+    1482.2
+   ],
+   "match": "matched",
+   "record": "p1-55",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 110,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row14[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 14.",
+   "page": 1,
+   "box": [
+    928.0,
+    1488.2,
+    1122.0,
+    1532.2
+   ],
+   "match": "matched",
+   "record": "p1-58",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 111,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row14[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 14.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1488.2,
+    1622.0,
+    1532.2
+   ],
+   "match": "matched",
+   "record": "p1-59",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 112,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row15[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 15.",
+   "page": 1,
+   "box": [
+    928.0,
+    1538.2,
+    1122.0,
+    1582.2
+   ],
+   "match": "matched",
+   "record": "p1-62",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 113,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row15[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 15.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1538.2,
+    1622.0,
+    1582.2
+   ],
+   "match": "matched",
+   "record": "p1-63",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 114,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row16[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 16.",
+   "page": 1,
+   "box": [
+    928.0,
+    1588.2,
+    1122.0,
+    1632.2
+   ],
+   "match": "matched",
+   "record": "p1-66",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 115,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row16[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 16.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1588.2,
+    1622.0,
+    1632.2
+   ],
+   "match": "matched",
+   "record": "p1-67",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 116,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row17[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 17.",
+   "page": 1,
+   "box": [
+    928.0,
+    1638.2,
+    1122.0,
+    1682.2
+   ],
+   "match": "matched",
+   "record": "p1-70",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 117,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row17[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 17.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1638.2,
+    1622.0,
+    1682.2
+   ],
+   "match": "matched",
+   "record": "p1-71",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 118,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row18[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 18.",
+   "page": 1,
+   "box": [
+    928.0,
+    1688.2,
+    1122.0,
+    1732.2
+   ],
+   "match": "matched",
+   "record": "p1-74",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 119,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row18[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 18.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1688.2,
+    1622.0,
+    1732.2
+   ],
+   "match": "matched",
+   "record": "p1-75",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 120,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row19[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 19.",
+   "page": 1,
+   "box": [
+    928.0,
+    1738.2,
+    1122.0,
+    1782.2
+   ],
+   "match": "matched",
+   "record": "p1-78",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 121,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row19[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 19.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1738.2,
+    1622.0,
+    1782.2
+   ],
+   "match": "matched",
+   "record": "p1-79",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 122,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row20[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 20.",
+   "page": 1,
+   "box": [
+    928.0,
+    1788.2,
+    1122.0,
+    1832.2
+   ],
+   "match": "matched",
+   "record": "p1-82",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 123,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row20[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 20.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1788.2,
+    1622.0,
+    1832.2
+   ],
+   "match": "matched",
+   "record": "p1-83",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 124,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row21[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 21.",
+   "page": 1,
+   "box": [
+    928.0,
+    1838.2,
+    1122.0,
+    1882.2
+   ],
+   "match": "matched",
+   "record": "p1-86",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 125,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row21[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 21.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1838.2,
+    1622.0,
+    1882.2
+   ],
+   "match": "matched",
+   "record": "p1-87",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 126,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row22[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 22.",
+   "page": 1,
+   "box": [
+    928.0,
+    1888.2,
+    1122.0,
+    1932.2
+   ],
+   "match": "matched",
+   "record": "p1-90",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 127,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row22[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 22.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1888.2,
+    1622.0,
+    1932.2
+   ],
+   "match": "matched",
+   "record": "p1-91",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 128,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row23[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 23.",
+   "page": 1,
+   "box": [
+    928.0,
+    1938.2,
+    1122.0,
+    1982.2
+   ],
+   "match": "matched",
+   "record": "p1-94",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 129,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row23[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 23.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1938.2,
+    1622.0,
+    1982.2
+   ],
+   "match": "matched",
+   "record": "p1-95",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 130,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row24[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 24.",
+   "page": 1,
+   "box": [
+    928.0,
+    1988.2,
+    1122.0,
+    2032.2
+   ],
+   "match": "matched",
+   "record": "p1-98",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 131,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row24[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 24.",
+   "page": 1,
+   "box": [
+    1128.0,
+    1988.2,
+    1622.0,
+    2032.2
+   ],
+   "match": "matched",
+   "record": "p1-99",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 132,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row25[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 25.",
+   "page": 1,
+   "box": [
+    928.0,
+    2038.2,
+    1122.0,
+    2082.2
+   ],
+   "match": "matched",
+   "record": "p1-102",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 133,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row25[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 25.",
+   "page": 1,
+   "box": [
+    1128.0,
+    2038.2,
+    1622.0,
+    2082.2
+   ],
+   "match": "matched",
+   "record": "p1-103",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 134,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row26[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 26.",
+   "page": 1,
+   "box": [
+    928.0,
+    2088.2,
+    1122.0,
+    2132.2
+   ],
+   "match": "matched",
+   "record": "p1-106",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 135,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row26[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 26.",
+   "page": 1,
+   "box": [
+    1128.0,
+    2088.2,
+    1622.0,
+    2132.2
+   ],
+   "match": "matched",
+   "record": "p1-107",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 136,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row27[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 27.",
+   "page": 1,
+   "box": [
+    928.0,
+    2138.2,
+    1122.0,
+    2182.2
+   ],
+   "match": "matched",
+   "record": "p1-110",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 137,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row27[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 27.",
+   "page": 1,
+   "box": [
+    1128.0,
+    2138.2,
+    1622.0,
+    2182.2
+   ],
+   "match": "matched",
+   "record": "p1-111",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 138,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row28[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 28.",
+   "page": 1,
+   "box": [
+    928.0,
+    2188.2,
+    1122.0,
+    2232.2
+   ],
+   "match": "matched",
+   "record": "p1-114",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 139,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row28[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 28.",
+   "page": 1,
+   "box": [
+    1128.0,
+    2188.2,
+    1622.0,
+    2232.2
+   ],
+   "match": "matched",
+   "record": "p1-115",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 140,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row29[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 29.",
+   "page": 1,
+   "box": [
+    928.0,
+    2238.2,
+    1122.0,
+    2282.2
+   ],
+   "match": "matched",
+   "record": "p1-118",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 141,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row29[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 29.",
+   "page": 1,
+   "box": [
+    1128.0,
+    2238.2,
+    1622.0,
+    2282.2
+   ],
+   "match": "matched",
+   "record": "p1-119",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 142,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row30[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 30.",
+   "page": 1,
+   "box": [
+    928.0,
+    2288.2,
+    1122.0,
+    2332.2
+   ],
+   "match": "matched",
+   "record": "p1-122",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 143,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row30[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 30.",
+   "page": 1,
+   "box": [
+    1128.0,
+    2288.2,
+    1622.0,
+    2332.2
+   ],
+   "match": "matched",
+   "record": "p1-123",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 144,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row31[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 31.",
+   "page": 1,
+   "box": [
+    928.0,
+    2338.2,
+    1122.0,
+    2382.2
+   ],
+   "match": "matched",
+   "record": "p1-126",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 145,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row31[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 31.",
+   "page": 1,
+   "box": [
+    1128.0,
+    2338.2,
+    1622.0,
+    2382.2
+   ],
+   "match": "matched",
+   "record": "p1-127",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 146,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row32[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 32.",
+   "page": 1,
+   "box": [
+    928.0,
+    2388.2,
+    1122.0,
+    2432.2
+   ],
+   "match": "matched",
+   "record": "p1-130",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 147,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row32[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 32.",
+   "page": 1,
+   "box": [
+    1128.0,
+    2388.2,
+    1622.0,
+    2432.2
+   ],
+   "match": "matched",
+   "record": "p1-131",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 148,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row33[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 33.",
+   "page": 1,
+   "box": [
+    928.0,
+    2438.2,
+    1122.0,
+    2482.2
+   ],
+   "match": "matched",
+   "record": "p1-134",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 149,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row33[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 33.",
+   "page": 1,
+   "box": [
+    1128.0,
+    2438.2,
+    1622.0,
+    2482.2
+   ],
+   "match": "matched",
+   "record": "p1-135",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 150,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row34[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 34.",
+   "page": 1,
+   "box": [
+    928.0,
+    2488.2,
+    1122.0,
+    2532.2
+   ],
+   "match": "matched",
+   "record": "p1-138",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 151,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row34[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 34.",
+   "page": 1,
+   "box": [
+    1128.0,
+    2488.2,
+    1622.0,
+    2532.2
+   ],
+   "match": "matched",
+   "record": "p1-139",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 152,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row35[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 35.",
+   "page": 1,
+   "box": [
+    928.0,
+    2538.2,
+    1122.0,
+    2582.2
+   ],
+   "match": "matched",
+   "record": "p1-142",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 153,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row35[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 35.",
+   "page": 1,
+   "box": [
+    1128.0,
+    2538.2,
+    1622.0,
+    2582.2
+   ],
+   "match": "matched",
+   "record": "p1-143",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 154,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row36[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 36.",
+   "page": 1,
+   "box": [
+    928.0,
+    2588.2,
+    1122.0,
+    2632.1
+   ],
+   "match": "matched",
+   "record": "p1-146",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 155,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row36[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 36.",
+   "page": 1,
+   "box": [
+    1128.0,
+    2588.2,
+    1622.0,
+    2632.1
+   ],
+   "match": "matched",
+   "record": "p1-147",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 156,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row37[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 37.",
+   "page": 1,
+   "box": [
+    928.0,
+    2638.1,
+    1122.0,
+    2682.1
+   ],
+   "match": "matched",
+   "record": "p1-150",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 157,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row37[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 37.",
+   "page": 1,
+   "box": [
+    1128.0,
+    2638.1,
+    1622.0,
+    2682.1
+   ],
+   "match": "matched",
+   "record": "p1-151",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 158,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row38[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 38.",
+   "page": 1,
+   "box": [
+    928.0,
+    2688.1,
+    1122.0,
+    2732.1
+   ],
+   "match": "matched",
+   "record": "p1-154",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 159,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row38[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 38.",
+   "page": 1,
+   "box": [
+    1128.0,
+    2688.1,
+    1622.0,
+    2732.1
+   ],
+   "match": "matched",
+   "record": "p1-155",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 160,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row39[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Field code. Row 39.",
+   "page": 1,
+   "box": [
+    928.0,
+    2738.1,
+    1122.0,
+    2782.1
+   ],
+   "match": "matched",
+   "record": "p1-158",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 161,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row39[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Liabilities. Amount. Row 39.",
+   "page": 1,
+   "box": [
+    1128.0,
+    2738.1,
+    1622.0,
+    2782.1
+   ],
+   "match": "matched",
+   "record": "p1-159",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 162,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row40[0].cell1[0].Footnote[0]",
+   "field_type": "Button",
+   "tooltip": "Footnote",
+   "page": 1,
+   "box": [
+    925.0,
+    2785.1,
+    1075.0,
+    2835.1
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 163,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table2-Liabilities[0].P1_table2_row40[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Field code 3499. Amount.",
+   "page": 1,
+   "box": [
+    1128.0,
+    2788.1,
+    1622.0,
+    2832.1
+   ],
+   "match": "matched",
+   "record": "p1-161",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 164,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table3-ShareholderEquity[0].P1_table3_row1[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Shareholder equity. Field code. Row 1.",
+   "page": 1,
+   "box": [
+    1778.0,
+    840.5,
+    1972.0,
+    884.5
+   ],
+   "match": "matched",
+   "record": "p1-163",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 165,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table3-ShareholderEquity[0].P1_table3_row1[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Shareholder equity. Amount. Row 1.",
+   "page": 1,
+   "box": [
+    1978.0,
+    840.5,
+    2472.0,
+    884.5
+   ],
+   "match": "matched",
+   "record": "p1-164",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 166,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table3-ShareholderEquity[0].P1_table3_row2[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Shareholder equity. Field code. Row 2.",
+   "page": 1,
+   "box": [
+    1778.0,
+    890.5,
+    1972.0,
+    934.5
+   ],
+   "match": "matched",
+   "record": "p1-165",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 167,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table3-ShareholderEquity[0].P1_table3_row2[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Shareholder equity. Amount. Row 2.",
+   "page": 1,
+   "box": [
+    1978.0,
+    890.5,
+    2472.0,
+    934.5
+   ],
+   "match": "matched",
+   "record": "p1-166",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 168,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table3-ShareholderEquity[0].P1_table3_row3[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Shareholder equity. Field code. Row 3.",
+   "page": 1,
+   "box": [
+    1778.0,
+    940.5,
+    1972.0,
+    984.5
+   ],
+   "match": "matched",
+   "record": "p1-167",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 169,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table3-ShareholderEquity[0].P1_table3_row3[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Shareholder equity. Amount. Row 3.",
+   "page": 1,
+   "box": [
+    1978.0,
+    940.5,
+    2472.0,
+    984.5
+   ],
+   "match": "matched",
+   "record": "p1-168",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 170,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table3-ShareholderEquity[0].P1_table3_row4[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Shareholder equity. Field code. Row 4.",
+   "page": 1,
+   "box": [
+    1778.0,
+    990.5,
+    1972.0,
+    1034.5
+   ],
+   "match": "matched",
+   "record": "p1-169",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 171,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table3-ShareholderEquity[0].P1_table3_row4[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Shareholder equity. Amount. Row 4.",
+   "page": 1,
+   "box": [
+    1978.0,
+    990.5,
+    2472.0,
+    1034.5
+   ],
+   "match": "matched",
+   "record": "p1-170",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 172,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table3-ShareholderEquity[0].P1_table3_row5[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Shareholder equity. Field code. Row 5.",
+   "page": 1,
+   "box": [
+    1778.0,
+    1040.5,
+    1972.0,
+    1084.5
+   ],
+   "match": "matched",
+   "record": "p1-171",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 173,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table3-ShareholderEquity[0].P1_table3_row5[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Shareholder equity. Amount. Row 5.",
+   "page": 1,
+   "box": [
+    1978.0,
+    1040.5,
+    2472.0,
+    1084.5
+   ],
+   "match": "matched",
+   "record": "p1-172",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 174,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table3-ShareholderEquity[0].P1_table3_row6[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Shareholder equity. Field code. Row 6.",
+   "page": 1,
+   "box": [
+    1778.0,
+    1090.5,
+    1972.0,
+    1134.5
+   ],
+   "match": "matched",
+   "record": "p1-173",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 175,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table3-ShareholderEquity[0].P1_table3_row6[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Shareholder equity. Amount. Row 6.",
+   "page": 1,
+   "box": [
+    1978.0,
+    1090.5,
+    2472.0,
+    1134.5
+   ],
+   "match": "matched",
+   "record": "p1-174",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 176,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table3-ShareholderEquity[0].P1_table3_row7[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Shareholder equity. Field code. Row 7.",
+   "page": 1,
+   "box": [
+    1778.0,
+    1140.5,
+    1972.0,
+    1184.5
+   ],
+   "match": "matched",
+   "record": "p1-175",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 177,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table3-ShareholderEquity[0].P1_table3_row7[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Shareholder equity. Amount. Row 7.",
+   "page": 1,
+   "box": [
+    1978.0,
+    1140.5,
+    2472.0,
+    1184.5
+   ],
+   "match": "matched",
+   "record": "p1-176",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 178,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table3-ShareholderEquity[0].P1_table3_row8[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Shareholder equity. Field code. Row 8.",
+   "page": 1,
+   "box": [
+    1778.0,
+    1190.5,
+    1972.0,
+    1234.5
+   ],
+   "match": "matched",
+   "record": "p1-177",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 179,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table3-ShareholderEquity[0].P1_table3_row8[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Shareholder equity. Amount. Row 8.",
+   "page": 1,
+   "box": [
+    1978.0,
+    1190.5,
+    2472.0,
+    1234.5
+   ],
+   "match": "matched",
+   "record": "p1-178",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 180,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table3-ShareholderEquity[0].P1_table3_row9[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Shareholder equity. Field code. Row 9.",
+   "page": 1,
+   "box": [
+    1778.0,
+    1240.5,
+    1972.0,
+    1284.5
+   ],
+   "match": "matched",
+   "record": "p1-179",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 181,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table3-ShareholderEquity[0].P1_table3_row9[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Shareholder equity. Amount. Row 9.",
+   "page": 1,
+   "box": [
+    1978.0,
+    1240.5,
+    2472.0,
+    1284.5
+   ],
+   "match": "matched",
+   "record": "p1-180",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 182,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table3-ShareholderEquity[0].P1_table3_row10[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Shareholder equity. Field code. Row 10.",
+   "page": 1,
+   "box": [
+    1778.0,
+    1290.5,
+    1972.0,
+    1334.5
+   ],
+   "match": "matched",
+   "record": "p1-181",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 183,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table3-ShareholderEquity[0].P1_table3_row10[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Shareholder equity. Amount. Row 10.",
+   "page": 1,
+   "box": [
+    1978.0,
+    1290.5,
+    2472.0,
+    1334.5
+   ],
+   "match": "matched",
+   "record": "p1-182",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 184,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table3-ShareholderEquity[0].P1_table3_row11[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Shareholder equity. Field code. Row 11.",
+   "page": 1,
+   "box": [
+    1778.0,
+    1340.5,
+    1972.0,
+    1384.5
+   ],
+   "match": "matched",
+   "record": "p1-183",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 185,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table3-ShareholderEquity[0].P1_table3_row11[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Shareholder equity. Amount. Row 11.",
+   "page": 1,
+   "box": [
+    1978.0,
+    1340.5,
+    2472.0,
+    1384.5
+   ],
+   "match": "matched",
+   "record": "p1-184",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 186,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table3-ShareholderEquity[0].P1_table3_row12[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Shareholder equity. Field code. Row 12.",
+   "page": 1,
+   "box": [
+    1778.0,
+    1390.5,
+    1972.0,
+    1434.5
+   ],
+   "match": "matched",
+   "record": "p1-185",
+   "iou": 0.862,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 187,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table3-ShareholderEquity[0].P1_table3_row12[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Shareholder equity. Amount. Row 12.",
+   "page": 1,
+   "box": [
+    1978.0,
+    1390.5,
+    2472.0,
+    1434.5
+   ],
+   "match": "matched",
+   "record": "p1-186",
+   "iou": 0.878,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 188,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table3-ShareholderEquity[0].P1_table3_row13[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Shareholder equity. Field code. Row 13.",
+   "page": 1,
+   "box": [
+    1778.0,
+    1440.5,
+    1972.0,
+    1484.5
+   ],
+   "match": "matched",
+   "record": "p1-187",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 189,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table3-ShareholderEquity[0].P1_table3_row13[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Shareholder equity. Amount. Row 13.",
+   "page": 1,
+   "box": [
+    1978.0,
+    1440.5,
+    2472.0,
+    1484.5
+   ],
+   "match": "matched",
+   "record": "p1-188",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 190,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table3-ShareholderEquity[0].P1_table3_row14[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Shareholder equity. Field code. Row 14.",
+   "page": 1,
+   "box": [
+    1778.0,
+    1490.5,
+    1972.0,
+    1534.4
+   ],
+   "match": "matched",
+   "record": "p1-189",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 191,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table3-ShareholderEquity[0].P1_table3_row14[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Shareholder equity. Amount. Row 14.",
+   "page": 1,
+   "box": [
+    1978.0,
+    1490.5,
+    2472.0,
+    1534.4
+   ],
+   "match": "matched",
+   "record": "p1-190",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 192,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table3-ShareholderEquity[0].P1_table3_row15[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Shareholder equity. Field code. Row 15.",
+   "page": 1,
+   "box": [
+    1778.0,
+    1540.4,
+    1972.0,
+    1584.4
+   ],
+   "match": "matched",
+   "record": "p1-191",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 193,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table3-ShareholderEquity[0].P1_table3_row15[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Shareholder equity. Amount. Row 15.",
+   "page": 1,
+   "box": [
+    1978.0,
+    1540.4,
+    2472.0,
+    1584.4
+   ],
+   "match": "matched",
+   "record": "p1-192",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 194,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table3-ShareholderEquity[0].P1_table3_row16[0].cell1[0].Footnote[0]",
+   "field_type": "Button",
+   "tooltip": "Footnote",
+   "page": 1,
+   "box": [
+    1775.0,
+    1587.4,
+    1925.0,
+    1637.4
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 195,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table3-ShareholderEquity[0].P1_table3_row16[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Field code 3620. Amount.",
+   "page": 1,
+   "box": [
+    1978.0,
+    1590.4,
+    2472.0,
+    1634.4
+   ],
+   "match": "matched",
+   "record": "p1-193",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 196,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table3-ShareholderEquity[0].P1_table3_row17[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Field code 3640.",
+   "page": 1,
+   "box": [
+    1780.9,
+    1643.3,
+    1969.1,
+    1681.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 197,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table3-ShareholderEquity[0].P1_table3_row17[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Field code 3640. Amount.",
+   "page": 1,
+   "box": [
+    1978.0,
+    1640.4,
+    2472.0,
+    1684.4
+   ],
+   "match": "matched",
+   "record": "p1-194",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 198,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table4-RetainedEarnings[0].P1_table4_row1[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Retained earnings. Field code. Row 1.",
+   "page": 1,
+   "box": [
+    1778.0,
+    2140.5,
+    1972.0,
+    2184.5
+   ],
+   "match": "matched",
+   "record": "p1-195",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 199,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table4-RetainedEarnings[0].P1_table4_row1[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Retained earnings. Amount. Row 1.",
+   "page": 1,
+   "box": [
+    1978.0,
+    2140.5,
+    2472.0,
+    2184.5
+   ],
+   "match": "matched",
+   "record": "p1-196",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 200,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table4-RetainedEarnings[0].P1_table4_row2[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Retained earnings. Field code. Row 2.",
+   "page": 1,
+   "box": [
+    1778.0,
+    2190.5,
+    1972.0,
+    2234.5
+   ],
+   "match": "matched",
+   "record": "p1-197",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 201,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table4-RetainedEarnings[0].P1_table4_row2[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Retained earnings. Amount. Row 2.",
+   "page": 1,
+   "box": [
+    1978.0,
+    2190.5,
+    2472.0,
+    2234.5
+   ],
+   "match": "matched",
+   "record": "p1-198",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 202,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table4-RetainedEarnings[0].P1_table4_row3[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Retained earnings. Field code. Row 3.",
+   "page": 1,
+   "box": [
+    1778.0,
+    2240.5,
+    1972.0,
+    2284.5
+   ],
+   "match": "matched",
+   "record": "p1-199",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 203,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table4-RetainedEarnings[0].P1_table4_row3[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Retained earnings. Amount. Row 3.",
+   "page": 1,
+   "box": [
+    1978.0,
+    2240.5,
+    2472.0,
+    2284.5
+   ],
+   "match": "matched",
+   "record": "p1-200",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 204,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table4-RetainedEarnings[0].P1_table4_row4[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Retained earnings. Field code. Row 4.",
+   "page": 1,
+   "box": [
+    1778.0,
+    2290.5,
+    1972.0,
+    2334.5
+   ],
+   "match": "matched",
+   "record": "p1-201",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 205,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table4-RetainedEarnings[0].P1_table4_row4[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Retained earnings. Amount. Row 4.",
+   "page": 1,
+   "box": [
+    1978.0,
+    2290.5,
+    2472.0,
+    2334.5
+   ],
+   "match": "matched",
+   "record": "p1-202",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 206,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table4-RetainedEarnings[0].P1_table4_row5[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Retained earnings. Field code. Row 5.",
+   "page": 1,
+   "box": [
+    1778.0,
+    2340.5,
+    1972.0,
+    2384.5
+   ],
+   "match": "matched",
+   "record": "p1-203",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 207,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table4-RetainedEarnings[0].P1_table4_row5[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Retained earnings. Amount. Row 5.",
+   "page": 1,
+   "box": [
+    1978.0,
+    2340.5,
+    2472.0,
+    2384.5
+   ],
+   "match": "matched",
+   "record": "p1-204",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 208,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table4-RetainedEarnings[0].P1_table4_row6[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Retained earnings. Field code. Row 6.",
+   "page": 1,
+   "box": [
+    1778.0,
+    2390.5,
+    1972.0,
+    2434.5
+   ],
+   "match": "matched",
+   "record": "p1-205",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 209,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table4-RetainedEarnings[0].P1_table4_row6[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Retained earnings. Amount. Row 6.",
+   "page": 1,
+   "box": [
+    1978.0,
+    2390.5,
+    2472.0,
+    2434.5
+   ],
+   "match": "matched",
+   "record": "p1-206",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 210,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table4-RetainedEarnings[0].P1_table4_row7[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Retained earnings. Field code. Row 7.",
+   "page": 1,
+   "box": [
+    1778.0,
+    2440.5,
+    1972.0,
+    2484.5
+   ],
+   "match": "matched",
+   "record": "p1-207",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 211,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table4-RetainedEarnings[0].P1_table4_row7[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Retained earnings. Amount. Row 7.",
+   "page": 1,
+   "box": [
+    1978.0,
+    2440.5,
+    2472.0,
+    2484.5
+   ],
+   "match": "matched",
+   "record": "p1-208",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 212,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table4-RetainedEarnings[0].P1_table4_row8[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Retained earnings. Field code. Row 8.",
+   "page": 1,
+   "box": [
+    1778.0,
+    2490.5,
+    1972.0,
+    2534.5
+   ],
+   "match": "matched",
+   "record": "p1-209",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 213,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table4-RetainedEarnings[0].P1_table4_row8[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Retained earnings. Amount. Row 8.",
+   "page": 1,
+   "box": [
+    1978.0,
+    2490.5,
+    2472.0,
+    2534.5
+   ],
+   "match": "matched",
+   "record": "p1-210",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 214,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table4-RetainedEarnings[0].P1_table4_row9[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Retained earnings. Field code. Row 9.",
+   "page": 1,
+   "box": [
+    1778.0,
+    2540.5,
+    1972.0,
+    2584.5
+   ],
+   "match": "matched",
+   "record": "p1-211",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 215,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table4-RetainedEarnings[0].P1_table4_row9[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Retained earnings. Amount. Row 9.",
+   "page": 1,
+   "box": [
+    1978.0,
+    2540.5,
+    2472.0,
+    2584.5
+   ],
+   "match": "matched",
+   "record": "p1-212",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 216,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table4-RetainedEarnings[0].P1_table4_row10[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Retained earnings. Field code. Row 10.",
+   "page": 1,
+   "box": [
+    1778.0,
+    2590.5,
+    1972.0,
+    2634.5
+   ],
+   "match": "matched",
+   "record": "p1-213",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 217,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table4-RetainedEarnings[0].P1_table4_row10[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Retained earnings. Amount. Row 10.",
+   "page": 1,
+   "box": [
+    1978.0,
+    2590.5,
+    2472.0,
+    2634.5
+   ],
+   "match": "matched",
+   "record": "p1-214",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 218,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table4-RetainedEarnings[0].P1_table4_row11[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Retained earnings. Field code. Row 11.",
+   "page": 1,
+   "box": [
+    1778.0,
+    2640.5,
+    1972.0,
+    2684.5
+   ],
+   "match": "matched",
+   "record": "p1-215",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 219,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table4-RetainedEarnings[0].P1_table4_row11[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Retained earnings. Amount. Row 11.",
+   "page": 1,
+   "box": [
+    1978.0,
+    2640.5,
+    2472.0,
+    2684.5
+   ],
+   "match": "matched",
+   "record": "p1-216",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 220,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table4-RetainedEarnings[0].P1_table4_row12[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Retained earnings. Field code. Row 12.",
+   "page": 1,
+   "box": [
+    1778.0,
+    2690.5,
+    1972.0,
+    2734.5
+   ],
+   "match": "matched",
+   "record": "p1-217",
+   "iou": 0.854,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 221,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table4-RetainedEarnings[0].P1_table4_row12[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Retained earnings. Amount. Row 12.",
+   "page": 1,
+   "box": [
+    1978.0,
+    2690.5,
+    2472.0,
+    2734.5
+   ],
+   "match": "matched",
+   "record": "p1-218",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 222,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table4-RetainedEarnings[0].P1_table4_row13[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Retained earnings. Field code. Row 13.",
+   "page": 1,
+   "box": [
+    1778.0,
+    2740.5,
+    1972.0,
+    2784.5
+   ],
+   "match": "matched",
+   "record": "p1-219",
+   "iou": 0.862,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 223,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table4-RetainedEarnings[0].P1_table4_row13[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Retained earnings. Amount. Row 13.",
+   "page": 1,
+   "box": [
+    1978.0,
+    2740.5,
+    2472.0,
+    2784.5
+   ],
+   "match": "matched",
+   "record": "p1-220",
+   "iou": 0.878,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 224,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table4-RetainedEarnings[0].P1_table4_row14[0].cell1[0].Footnote[0]",
+   "field_type": "Button",
+   "tooltip": "Footnote",
+   "page": 1,
+   "box": [
+    1775.0,
+    2787.5,
+    1925.0,
+    2837.4
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 225,
+   "field_name": "form1[0].Page1[0].P1_sf[0].P1_table4-RetainedEarnings[0].P1_table4_row14[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Field code 3849. Amount.",
+   "page": 1,
+   "box": [
+    1978.0,
+    2790.5,
+    2472.0,
+    2834.5
+   ],
+   "match": "matched",
+   "record": "p1-221",
+   "iou": 0.869,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 226,
+   "field_name": "form1[0].#pageSet[1].Page1[1].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 2,
+   "box": [
+    2137.5,
+    12.5,
+    2475.0,
+    62.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  }
+ ],
+ "records_with_no_control": [
+  {
+   "record": "p1-1",
+   "page": 1,
+   "box": [
+    924,
+    576.0,
+    1626,
+    636
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-2",
+   "page": 1,
+   "box": [
+    1774,
+    576.0,
+    2476,
+    636
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-3",
+   "page": 1,
+   "box": [
+    74,
+    595,
+    776,
+    636
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-162",
+   "page": 1,
+   "box": [
+    1774,
+    1876.0,
+    2476,
+    1936
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-0",
+   "page": 2,
+   "box": [
+    73,
+    50.0,
+    140,
+    110
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-1",
+   "page": 2,
+   "box": [
+    748,
+    55,
+    2477,
+    110
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-2",
+   "page": 2,
+   "box": [
+    1336,
+    226.0,
+    2451,
+    286
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-3",
+   "page": 2,
+   "box": [
+    99,
+    232,
+    1214,
+    286
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-4",
+   "page": 2,
+   "box": [
+    1336,
+    876,
+    2451,
+    924
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-5",
+   "page": 2,
+   "box": [
+    99,
+    976,
+    1214,
+    1024
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-6",
+   "page": 2,
+   "box": [
+    1336,
+    1414,
+    2451,
+    1461
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-7",
+   "page": 2,
+   "box": [
+    1336,
+    1951,
+    2451,
+    1999
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-8",
+   "page": 2,
+   "box": [
+    99,
+    2063,
+    1214,
+    2111
+   ],
+   "kind": "text",
+   "confidence": "review"
+  }
+ ]
+}

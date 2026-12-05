@@ -1,0 +1,526 @@
+{
+ "page": 5,
+ "fields": [
+  {
+   "id": "p5-0",
+   "page": 5,
+   "box": [
+    74,
+    88.0,
+    140,
+    148
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p5-1",
+   "page": 5,
+   "box": [
+    1298,
+    107,
+    2477,
+    148
+   ],
+   "kind": "text",
+   "label": "Part 7 I Foreign exploration and development expenses",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Part 7 Foreign exploration and development expenses I",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p5-2",
+   "page": 5,
+   "box": [
+    1574,
+    239.0,
+    2426,
+    299
+   ],
+   "kind": "text",
+   "label": "exploration and development expenses, complete Part 8.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Part 7 Foreign exploration and development expenses I",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p5-3",
+   "page": 5,
+   "box": [
+    100.0,
+    300.0,
+    1575.0,
+    362.1
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Part 7 Foreign exploration and development expenses I",
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-4",
+   "page": 5,
+   "box": [
+    1575.0,
+    424.8,
+    2000.0,
+    487.3
+   ],
+   "kind": "text",
+   "label": "Add: amount transferred on amalgamation or windup of subsidiary 17",
+   "line_number": "500",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Part 7 Foreign exploration and development expenses I",
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "510 555 Add: amount transferred amalgamation windup of subsidiary 17 on or",
+    "column_header": "Regular expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-5",
+   "page": 5,
+   "box": [
+    2000.0,
+    424.8,
+    2425.0,
+    487.3
+   ],
+   "kind": "text",
+   "label": "Add: amount transferred on amalgamation or windup of subsidiary 17 510",
+   "line_number": "510",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Part 7 Foreign exploration and development expenses I",
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "510 555 Add: amount transferred amalgamation windup of subsidiary 17 on or",
+    "column_header": "Successor expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-6",
+   "page": 5,
+   "box": [
+    2000.0,
+    487.3,
+    2425.0,
+    550.0
+   ],
+   "kind": "text",
+   "label": "Add: amount transferred other than on amalgamation or windup of subsidiary",
+   "line_number": "555",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 7 Foreign exploration and development expenses I",
+   "table": {
+    "row": 3,
+    "column": 2,
+    "row_label": "Add: amount transferred other than on amalgamation or windup of subsidiary",
+    "column_header": "Successor expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-7",
+   "page": 5,
+   "box": [
+    1575.0,
+    550.0,
+    2000.0,
+    612.5
+   ],
+   "kind": "text",
+   "label": "Deduct: other deductions or transfers",
+   "line_number": "560",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Part 7 Foreign exploration and development expenses I",
+   "table": {
+    "row": 4,
+    "column": 1,
+    "row_label": "515 565 Deduct: other deductions transfers or",
+    "column_header": "Regular expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-8",
+   "page": 5,
+   "box": [
+    2000.0,
+    550.0,
+    2425.0,
+    612.5
+   ],
+   "kind": "text",
+   "label": "Deduct: other deductions or transfers 515",
+   "line_number": "515",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Part 7 Foreign exploration and development expenses I",
+   "table": {
+    "row": 4,
+    "column": 2,
+    "row_label": "515 565 Deduct: other deductions transfers or",
+    "column_header": "Successor expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-9",
+   "page": 5,
+   "box": [
+    1575.0,
+    612.5,
+    2000.0,
+    674.8
+   ],
+   "kind": "text",
+   "label": "Amount available 18",
+   "line_number": "515",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 7 Foreign exploration and development expenses I",
+   "table": {
+    "row": 5,
+    "column": 1,
+    "row_label": "Amount available 18",
+    "column_header": "Regular expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-10",
+   "page": 5,
+   "box": [
+    1638,
+    676.0,
+    1999,
+    736
+   ],
+   "kind": "text",
+   "label": "Deduct: current-year claim under subsections 66(4) and 66.7(2) 19 520",
+   "line_number": "520",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 7 Foreign exploration and development expenses I",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p5-11",
+   "page": 5,
+   "box": [
+    2063,
+    676.0,
+    2426,
+    736
+   ],
+   "kind": "text",
+   "label": "Deduct: current-year claim under subsections 66(4) and 66.7(2) 19 520 570",
+   "line_number": "570",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 7 Foreign exploration and development expenses I",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p5-12",
+   "page": 5,
+   "box": [
+    99,
+    1539.0,
+    1638,
+    1599
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1574,
+   "comb": [],
+   "confidence": "review",
+   "section": "Part 7 Foreign exploration and development expenses I",
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-13",
+   "page": 5,
+   "box": [
+    2061,
+    1689.0,
+    2364,
+    1749
+   ],
+   "kind": "text",
+   "label": "Claim for the year under subsection 66(4) for foreign exploration and development expenses (from line 520)",
+   "line_number": "580",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 7 Foreign exploration and development expenses I",
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Claim for the year under subsection 66(4) for foreign exploration and development expenses (from line 520)",
+    "column_header": "7A"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-14",
+   "page": 5,
+   "box": [
+    2061,
+    1751.0,
+    2364,
+    1811
+   ],
+   "kind": "text",
+   "label": "Claim for the year under subsection 66.7(2) for foreign exploration and development expenses (from line 570)",
+   "line_number": "580",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 7 Foreign exploration and development expenses I",
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Claim for the year under subsection 66.7(2) for foreign exploration and development expenses (from line 570)",
+    "column_header": "7A"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-15",
+   "page": 5,
+   "box": [
+    2061,
+    1814.0,
+    2364,
+    1874
+   ],
+   "kind": "text",
+   "label": "Claim for the year under subsection 66(4) for specified foreign exploration and development expenses (amount Q from Part 8) -",
+   "line_number": "580",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 7 Foreign exploration and development expenses I",
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Claim for the under subsection 66(4) for specified foreign exploration and development (amount Q from Part 8) year expenses -",
+    "column_header": "7A"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-16",
+   "page": 5,
+   "box": [
+    2061,
+    1876.0,
+    2364,
+    1936
+   ],
+   "kind": "text",
+   "label": "Claim for the year under subsection 66.7(2) for specified foreign exploration and development expenses (amount R from Part 8)",
+   "line_number": "580",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 7 Foreign exploration and development expenses I",
+   "table": {
+    "row": 3,
+    "column": 1,
+    "row_label": "Claim for the under subsection 66.7(2) for specified foreign exploration and development (amount R from Part 8) year expenses",
+    "column_header": "7A"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-17",
+   "page": 5,
+   "box": [
+    2061,
+    1939.0,
+    2364,
+    1999
+   ],
+   "kind": "text",
+   "label": "Claim for the year under subsection 66.21(4) (amount S from Part 9)",
+   "line_number": "580",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 7 Foreign exploration and development expenses I",
+   "table": {
+    "row": 4,
+    "column": 1,
+    "row_label": "Claim for the under subsection 66.21(4) (amount S from Part 9) year",
+    "column_header": "7A"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-18",
+   "page": 5,
+   "box": [
+    2061,
+    2001,
+    2364,
+    2060
+   ],
+   "kind": "text",
+   "label": "Claim for the year under subsection 66.7(2.3) (amount T from Part 9) -",
+   "line_number": "580",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 7 Foreign exploration and development expenses I",
+   "table": {
+    "row": 5,
+    "column": 1,
+    "row_label": "Claim 9) for the year under subsection 66.7(2.3) (amount T from Part -",
+    "column_header": "7A"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-19",
+   "page": 5,
+   "box": [
+    2061,
+    2065,
+    2364,
+    2124
+   ],
+   "kind": "text",
+   "label": "Foreign exploration and development expenses and cumulative foreign resources expenses (total of amounts 7A to 7F)",
+   "line_number": "580",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 7 Foreign exploration and development expenses I",
+   "table": {
+    "row": 6,
+    "column": 1,
+    "row_label": "Foreign exploration and development and cumulative foreign (total of 7A 7F) expenses resources expenses amounts to Enter amount 7G line 345 of Schedule 1. on",
+    "column_header": "7A"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-20",
+   "page": 5,
+   "box": [
+    2061,
+    2072.0,
+    2364,
+    2132
+   ],
+   "kind": "text",
+   "label": "Foreign exploration and development expenses and cumulative foreign resources expenses (total of amounts 7A to 7F)",
+   "line_number": "580",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 7 Foreign exploration and development expenses I",
+   "table": {
+    "row": 6,
+    "column": 1,
+    "row_label": "Foreign exploration and development and cumulative foreign (total of 7A 7F) expenses resources expenses amounts to Enter amount 7G line 345 of Schedule 1. on",
+    "column_header": "7A"
+   },
+   "tick_label": null
+  }
+ ]
+}

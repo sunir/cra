@@ -80,9 +80,11 @@ uv run python -m cra_forms ingest-bbox-fields \
 ```
 
 The importer keeps the full per-page tree, labels, line numbers, letters,
-confidence and matches to the PDF's native controls. Every imported region
-stays review-required and non-writable; geometry and OCR labels do not establish
-tax meaning. The example handoff and [import contract](specs/bbox-intake-pipeline.md)
+character-comb dividers, confidence and matches to native PDF controls. It can
+read page geometry directly from an exact-hash PDF that is not catalogued yet;
+widget matches remain unverified until that PDF has catalogued widget records.
+Every imported region stays review-required and non-writable; geometry and OCR
+labels do not establish tax meaning. The example handoff and [import contract](specs/bbox-intake-pipeline.md)
 are included in the repository.
 
 On pages that contain raster images and little embedded text, intake runs English/French OCR when Tesseract and its language data are installed. OCR words keep their page coordinates and can help label nearby printed boxes; the resulting matches remain review-required. For example, intake a form and request static-box discovery with:

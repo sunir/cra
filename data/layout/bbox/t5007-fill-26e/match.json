@@ -1,0 +1,774 @@
+{
+ "counts": {
+  "controls": 33,
+  "buttons": 3,
+  "matched": 6,
+  "unmatched": 24,
+  "matched_kind_agrees": 6,
+  "records": 24,
+  "records_with_no_control": 18,
+  "records_by_confidence": {
+   "sure": 12,
+   "likely": 6,
+   "review": 6
+  },
+  "sure_records_with_a_control": 3
+ },
+ "controls": [
+  {
+   "control_index": 0,
+   "field_name": "form1[0].#pageSet[0].Page1[0].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 1,
+   "box": [
+    2145.0,
+    10.5,
+    2475.0,
+    70.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 1,
+   "field_name": "form1[0].Page1[0].Slip1[0].Year[0].Slip1Year[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Date. Year 4 digits.",
+   "page": 1,
+   "box": [
+    126.0,
+    401.9,
+    369.0,
+    442.4
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.316
+  },
+  {
+   "control_index": 2,
+   "field_name": "form1[0].Page1[0].Slip1[0].Box10[0].Slip1Box10[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Box 10. Workers' compensation benefits.",
+   "page": 1,
+   "box": [
+    381.0,
+    401.9,
+    879.0,
+    443.9
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-1",
+   "iou": 0.357
+  },
+  {
+   "control_index": 3,
+   "field_name": "form1[0].Page1[0].Slip1[0].Box14[0].Slip1Box14[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Box 11. Social assistance payments or provincial or territorial supplements.",
+   "page": 1,
+   "box": [
+    891.0,
+    401.9,
+    1419.0,
+    443.9
+   ],
+   "match": "matched",
+   "record": "p1-2",
+   "iou": 0.673,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 4,
+   "field_name": "form1[0].Page1[0].Slip1[0].Box12[0].Slip1Box12[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Box 12. Social insurance number. 9 digits.",
+   "page": 1,
+   "box": [
+    1431.0,
+    401.9,
+    1899.0,
+    442.4
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-3",
+   "iou": 0.335
+  },
+  {
+   "control_index": 5,
+   "field_name": "form1[0].Page1[0].Slip1[0].Box13[0].Slip1Box13[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Box 13. Report code.",
+   "page": 1,
+   "box": [
+    1911.0,
+    401.9,
+    2169.0,
+    442.4
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-4",
+   "iou": 0.303
+  },
+  {
+   "control_index": 6,
+   "field_name": "form1[0].Page1[0].Slip1[0].LastName[0].Slip1LastName[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Last name.",
+   "page": 1,
+   "box": [
+    126.0,
+    682.2,
+    684.0,
+    736.2
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-5",
+   "iou": 0.431
+  },
+  {
+   "control_index": 7,
+   "field_name": "form1[0].Page1[0].Slip1[0].FirstName[0].Slip1FirstName[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. First name.",
+   "page": 1,
+   "box": [
+    696.0,
+    682.2,
+    1140.0,
+    736.2
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-5",
+   "iou": 0.343
+  },
+  {
+   "control_index": 8,
+   "field_name": "form1[0].Page1[0].Slip1[0].Initial[0].Slip1Initial[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Initials.",
+   "page": 1,
+   "box": [
+    1152.0,
+    682.2,
+    1326.0,
+    736.2
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-5",
+   "iou": 0.135
+  },
+  {
+   "control_index": 9,
+   "field_name": "form1[0].Page1[0].Slip1[0].Slip1Address[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Recipient's address.",
+   "page": 1,
+   "box": [
+    126.0,
+    763.2,
+    1326.0,
+    976.2
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 10,
+   "field_name": "form1[0].Page1[0].Slip1[0].Slip1Business[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Payer's name and address.",
+   "page": 1,
+   "box": [
+    1374.0,
+    681.0,
+    2418.0,
+    993.0
+   ],
+   "match": "matched",
+   "record": "p1-6",
+   "iou": 0.756,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 11,
+   "field_name": "form1[0].Page1[0].Slip2[0].Year[0].Slip1Year[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Date. Year 4 digits.",
+   "page": 1,
+   "box": [
+    133.1,
+    1559.2,
+    376.1,
+    1599.7
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-7",
+   "iou": 0.316
+  },
+  {
+   "control_index": 12,
+   "field_name": "form1[0].Page1[0].Slip2[0].Box10[0].Slip1Box10[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Box 10. Workers' compensation benefits.",
+   "page": 1,
+   "box": [
+    388.1,
+    1559.2,
+    886.1,
+    1601.2
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-8",
+   "iou": 0.357
+  },
+  {
+   "control_index": 13,
+   "field_name": "form1[0].Page1[0].Slip2[0].Box14[0].Slip1Box14[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Box 11. Social assistance payments or provincial or territorial supplements.",
+   "page": 1,
+   "box": [
+    898.1,
+    1559.2,
+    1419.0,
+    1601.2
+   ],
+   "match": "matched",
+   "record": "p1-9",
+   "iou": 0.673,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 14,
+   "field_name": "form1[0].Page1[0].Slip2[0].Box12[0].Slip1Box12[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Box 12. Social insurance number. 9 digits.",
+   "page": 1,
+   "box": [
+    1431.0,
+    1559.2,
+    1899.0,
+    1599.7
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-10",
+   "iou": 0.338
+  },
+  {
+   "control_index": 15,
+   "field_name": "form1[0].Page1[0].Slip2[0].Box13[0].Slip1Box13[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Box 13. Report code.",
+   "page": 1,
+   "box": [
+    1911.0,
+    1559.2,
+    2169.0,
+    1599.7
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-11",
+   "iou": 0.303
+  },
+  {
+   "control_index": 16,
+   "field_name": "form1[0].Page1[0].Slip2[0].LastName[0].Slip1LastName[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Last name.",
+   "page": 1,
+   "box": [
+    133.1,
+    1842.6,
+    691.1,
+    1896.6
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-12",
+   "iou": 0.439
+  },
+  {
+   "control_index": 17,
+   "field_name": "form1[0].Page1[0].Slip2[0].FirstName[0].Slip1FirstName[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. First name.",
+   "page": 1,
+   "box": [
+    703.1,
+    1842.6,
+    1147.1,
+    1896.6
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-12",
+   "iou": 0.349
+  },
+  {
+   "control_index": 18,
+   "field_name": "form1[0].Page1[0].Slip2[0].Initial[0].Slip1Initial[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Initials.",
+   "page": 1,
+   "box": [
+    1159.1,
+    1842.6,
+    1333.1,
+    1896.6
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-12",
+   "iou": 0.137
+  },
+  {
+   "control_index": 19,
+   "field_name": "form1[0].Page1[0].Slip2[0].Slip1Address[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Recipient's address.",
+   "page": 1,
+   "box": [
+    133.1,
+    1923.6,
+    1333.1,
+    2136.6
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 20,
+   "field_name": "form1[0].Page1[0].Slip2[0].Slip1Business[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Payer's name and address.",
+   "page": 1,
+   "box": [
+    1381.1,
+    1841.4,
+    2425.1,
+    2153.4
+   ],
+   "match": "matched",
+   "record": "p1-13",
+   "iou": 0.756,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 21,
+   "field_name": "form1[0].Page1[0].Slip3[0].Year[0].Slip1Year[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 3. Date. Year 4 digits.",
+   "page": 1,
+   "box": [
+    133.1,
+    2754.1,
+    376.1,
+    2794.6
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-14",
+   "iou": 0.316
+  },
+  {
+   "control_index": 22,
+   "field_name": "form1[0].Page1[0].Slip3[0].Box10[0].Slip1Box10[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 3. Box 10. Workers' compensation benefits.",
+   "page": 1,
+   "box": [
+    388.1,
+    2754.1,
+    886.1,
+    2796.1
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-15",
+   "iou": 0.354
+  },
+  {
+   "control_index": 23,
+   "field_name": "form1[0].Page1[0].Slip3[0].Box14[0].Slip1Box14[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 3. Box 11. Social assistance payments or provincial or territorial supplements.",
+   "page": 1,
+   "box": [
+    898.1,
+    2754.1,
+    1419.0,
+    2796.1
+   ],
+   "match": "matched",
+   "record": "p1-16",
+   "iou": 0.673,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 24,
+   "field_name": "form1[0].Page1[0].Slip3[0].Box12[0].Slip1Box12[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 3. Box 12. Social insurance number. 9 digits.",
+   "page": 1,
+   "box": [
+    1431.0,
+    2754.1,
+    1899.0,
+    2794.6
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-17",
+   "iou": 0.332
+  },
+  {
+   "control_index": 25,
+   "field_name": "form1[0].Page1[0].Slip3[0].Box13[0].Slip1Box13[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 3. Box 13. Report code.",
+   "page": 1,
+   "box": [
+    1911.0,
+    2754.1,
+    2169.0,
+    2794.6
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-18",
+   "iou": 0.303
+  },
+  {
+   "control_index": 26,
+   "field_name": "form1[0].Page1[0].Slip3[0].LastName[0].Slip1LastName[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 3. Last name.",
+   "page": 1,
+   "box": [
+    133.1,
+    3037.4,
+    691.1,
+    3091.4
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-19",
+   "iou": 0.439
+  },
+  {
+   "control_index": 27,
+   "field_name": "form1[0].Page1[0].Slip3[0].FirstName[0].Slip1FirstName[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 3. First name.",
+   "page": 1,
+   "box": [
+    703.1,
+    3037.4,
+    1147.1,
+    3091.4
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-19",
+   "iou": 0.349
+  },
+  {
+   "control_index": 28,
+   "field_name": "form1[0].Page1[0].Slip3[0].Initial[0].Slip1Initial[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 3. Initials.",
+   "page": 1,
+   "box": [
+    1159.1,
+    3037.4,
+    1333.1,
+    3091.4
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-19",
+   "iou": 0.137
+  },
+  {
+   "control_index": 29,
+   "field_name": "form1[0].Page1[0].Slip3[0].Slip1Address[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 3. Recipient's address.",
+   "page": 1,
+   "box": [
+    133.1,
+    3118.5,
+    1333.1,
+    3331.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 30,
+   "field_name": "form1[0].Page1[0].Slip3[0].Slip1Business[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 3. Payer's name and address.",
+   "page": 1,
+   "box": [
+    1381.1,
+    3036.2,
+    2425.1,
+    3348.2
+   ],
+   "match": "matched",
+   "record": "p1-20",
+   "iou": 0.756,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 31,
+   "field_name": "form1[0].#pageSet[0].Page2[0].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 2,
+   "box": [
+    3420.0,
+    10.5,
+    3750.0,
+    70.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 32,
+   "field_name": "form1[0].#pageSet[0].Page2[0].Guide_EN[0]",
+   "field_type": "Button",
+   "tooltip": "T5007 Guide",
+   "page": 2,
+   "box": [
+    3795.0,
+    10.5,
+    4125.0,
+    70.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  }
+ ],
+ "records_with_no_control": [
+  {
+   "record": "p1-0",
+   "page": 1,
+   "box": [
+    120,
+    353,
+    375,
+    475
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-1",
+   "page": 1,
+   "box": [
+    375,
+    358,
+    885,
+    473
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-3",
+   "page": 1,
+   "box": [
+    1425,
+    353,
+    1905,
+    471
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-4",
+   "page": 1,
+   "box": [
+    1947,
+    353,
+    2148,
+    475
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-5",
+   "page": 1,
+   "box": [
+    124,
+    680,
+    1328,
+    738
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-7",
+   "page": 1,
+   "box": [
+    127,
+    1513,
+    382,
+    1635
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-8",
+   "page": 1,
+   "box": [
+    382,
+    1518,
+    892,
+    1633
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-10",
+   "page": 1,
+   "box": [
+    1425,
+    1514,
+    1905,
+    1631
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-11",
+   "page": 1,
+   "box": [
+    1947,
+    1513,
+    2148,
+    1635
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-12",
+   "page": 1,
+   "box": [
+    131,
+    1841,
+    1335,
+    1898
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-14",
+   "page": 1,
+   "box": [
+    127,
+    2708,
+    382,
+    2830
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-15",
+   "page": 1,
+   "box": [
+    382,
+    2713,
+    892,
+    2829
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-17",
+   "page": 1,
+   "box": [
+    1425,
+    2708,
+    1905,
+    2827
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-18",
+   "page": 1,
+   "box": [
+    1947,
+    2708,
+    2148,
+    2830
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-19",
+   "page": 1,
+   "box": [
+    131,
+    3036,
+    1335,
+    3093
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p2-0",
+   "page": 2,
+   "box": [
+    239,
+    154.2,
+    1850,
+    219
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-1",
+   "page": 2,
+   "box": [
+    239,
+    1204.2,
+    1850,
+    1269
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-2",
+   "page": 2,
+   "box": [
+    239,
+    2364.2,
+    1850,
+    2429
+   ],
+   "kind": "text",
+   "confidence": "review"
+  }
+ ]
+}

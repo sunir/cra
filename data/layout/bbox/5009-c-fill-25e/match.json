@@ -1,0 +1,3104 @@
+{
+ "counts": {
+  "controls": 116,
+  "buttons": 3,
+  "matched": 75,
+  "unmatched": 38,
+  "matched_kind_agrees": 75,
+  "records": 165,
+  "records_with_no_control": 90,
+  "records_by_confidence": {
+   "sure": 92,
+   "likely": 38,
+   "review": 35
+  },
+  "sure_records_with_a_control": 60
+ },
+ "controls": [
+  {
+   "control_index": 0,
+   "field_name": "form1[0].#pageSet[0].Page1[0].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 1,
+   "box": [
+    2050.0,
+    12.5,
+    2450.0,
+    75.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 1,
+   "field_name": "form1[0].Page1[0].Line1[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 1. Enter your taxable income from line 26000 of your return.",
+   "page": 1,
+   "box": [
+    2037.5,
+    512.5,
+    2375.0,
+    559.5
+   ],
+   "match": "matched",
+   "record": "p1-1",
+   "iou": 0.898,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 2,
+   "field_name": "form1[0].Page1[0].Chart1[0].Column1[0].Line2-C1[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 2. Line 1 is $60,000 or less. Amount from line 1.",
+   "page": 1,
+   "box": [
+    1237.5,
+    812.5,
+    1575.0,
+    859.5
+   ],
+   "match": "matched",
+   "record": "p1-8",
+   "iou": 0.926,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 3,
+   "field_name": "form1[0].Page1[0].Chart1[0].Column1[0].Line3-C1[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 3. Line 1 is $60,000 or less.",
+   "page": 1,
+   "box": [
+    1287.5,
+    875.0,
+    1575.0,
+    925.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-9",
+   "iou": 0.0
+  },
+  {
+   "control_index": 4,
+   "field_name": "form1[0].Page1[0].Chart1[0].Column1[0].Line4-C1[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 4. Line 1 is $60,000 or less. Line 2 minus line 3. Cannot be negative.",
+   "page": 1,
+   "box": [
+    1287.5,
+    937.5,
+    1575.0,
+    984.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-9",
+   "iou": 0.5
+  },
+  {
+   "control_index": 5,
+   "field_name": "form1[0].Page1[0].Chart1[0].Column1[0].Line5-C1[0].Percent[0]",
+   "field_type": "Text",
+   "tooltip": "Line 5. Line 1 is $60,000 or less.",
+   "page": 1,
+   "box": [
+    1287.5,
+    1000.0,
+    1575.0,
+    1050.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 6,
+   "field_name": "form1[0].Page1[0].Chart1[0].Column1[0].Line6-C1[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 6. Line 1 is $60,000 or less. Line 4 multiplied by the percentage from line 5.",
+   "page": 1,
+   "box": [
+    1287.5,
+    1062.5,
+    1575.0,
+    1109.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-11",
+   "iou": 0.5
+  },
+  {
+   "control_index": 7,
+   "field_name": "form1[0].Page1[0].Chart1[0].Column1[0].Line7-C1[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 7. Line 1 is $60,000 or less.",
+   "page": 1,
+   "box": [
+    1287.5,
+    1125.0,
+    1575.0,
+    1175.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-13",
+   "iou": 0.486
+  },
+  {
+   "control_index": 8,
+   "field_name": "form1[0].Page1[0].Chart1[0].Column1[0].Line8-C1[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 8. Line 1 is $60,000 or less. Alberta tax on taxable income. Line 6 plus line 7. If you completed lines 2 to 8 for a column above, enter the amount from line 8 on line 59 and continue on line 16.",
+   "page": 1,
+   "box": [
+    1287.5,
+    1190.5,
+    1575.0,
+    1284.5
+   ],
+   "match": "matched",
+   "record": "p1-14",
+   "iou": 0.753,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 9,
+   "field_name": "form1[0].Page1[0].Chart1[0].Column2[0].Line2-C2[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 2. Line 1 is more than $60,000 but not more than $151,234. Amount from line 1.",
+   "page": 1,
+   "box": [
+    1637.5,
+    812.5,
+    1975.0,
+    859.5
+   ],
+   "match": "matched",
+   "record": "p1-15",
+   "iou": 0.926,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 10,
+   "field_name": "form1[0].Page1[0].Chart1[0].Column2[0].Line3-C2[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 3. Line 1 is more than $60,000 but not more than $151,234.",
+   "page": 1,
+   "box": [
+    1687.5,
+    875.0,
+    1975.0,
+    925.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-16",
+   "iou": 0.26
+  },
+  {
+   "control_index": 11,
+   "field_name": "form1[0].Page1[0].Chart1[0].Column2[0].Line4-C2[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 4. Line 1 is more than $60,000 but not more than $151,234. Line 2 minus line 3. Cannot be negative.",
+   "page": 1,
+   "box": [
+    1687.5,
+    937.5,
+    1975.0,
+    984.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-17",
+   "iou": 0.5
+  },
+  {
+   "control_index": 12,
+   "field_name": "form1[0].Page1[0].Chart1[0].Column2[0].Line5-C2[0].Percent[0]",
+   "field_type": "Text",
+   "tooltip": "Line 5. Line 1 is more than $$60,000 but not more than $151,234.",
+   "page": 1,
+   "box": [
+    1687.5,
+    1000.0,
+    1975.0,
+    1050.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 13,
+   "field_name": "form1[0].Page1[0].Chart1[0].Column2[0].Line6-C2[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 6. Line 1 is more than $60,000 but not more than $151,234. Line 4 multiplied by the percentage from line 5.",
+   "page": 1,
+   "box": [
+    1687.5,
+    1062.5,
+    1975.0,
+    1109.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-19",
+   "iou": 0.5
+  },
+  {
+   "control_index": 14,
+   "field_name": "form1[0].Page1[0].Chart1[0].Column2[0].Line7-C2[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 7. Line 1 is more than $60,000 but not more than $151,234.",
+   "page": 1,
+   "box": [
+    1687.5,
+    1125.0,
+    1975.0,
+    1175.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-21",
+   "iou": 0.252
+  },
+  {
+   "control_index": 15,
+   "field_name": "form1[0].Page1[0].Chart1[0].Column2[0].Line8-C2[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 8. Line 1 is more than $60,000 but not more than $151,234. Alberta tax on taxable income. Line 6 plus line 7. If you completed lines 2 to 8 for a column above, enter the amount from line 8 on line 59 and continue on line 16.",
+   "page": 1,
+   "box": [
+    1687.5,
+    1190.5,
+    1975.0,
+    1284.5
+   ],
+   "match": "matched",
+   "record": "p1-22",
+   "iou": 0.753,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 16,
+   "field_name": "form1[0].Page1[0].Chart1[0].Column3[0].Line2-C3[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 2. Line 1 is more than $151,234 but not more than $181,481. Amount from line 1.",
+   "page": 1,
+   "box": [
+    2037.5,
+    812.5,
+    2375.0,
+    859.5
+   ],
+   "match": "matched",
+   "record": "p1-2",
+   "iou": 0.898,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 17,
+   "field_name": "form1[0].Page1[0].Chart1[0].Column3[0].Line3-C3[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 3. Line 1 is more than $151,234 but not more than $181,481.",
+   "page": 1,
+   "box": [
+    2087.5,
+    875.0,
+    2375.0,
+    925.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-3",
+   "iou": 0.247
+  },
+  {
+   "control_index": 18,
+   "field_name": "form1[0].Page1[0].Chart1[0].Column3[0].Line4-C3[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 4. Line 1 is more than $151,234 but not more than $181,481. Line 2 minus line 3. Cannot be negative.",
+   "page": 1,
+   "box": [
+    2087.5,
+    937.5,
+    2375.0,
+    984.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-4",
+   "iou": 0.253
+  },
+  {
+   "control_index": 19,
+   "field_name": "form1[0].Page1[0].Chart1[0].Column3[0].LIne5-C3[0].Percent[0]",
+   "field_type": "Text",
+   "tooltip": "Line 5. Line 1 is more than $151,234 but not more than $181,481.",
+   "page": 1,
+   "box": [
+    2087.5,
+    1000.0,
+    2375.0,
+    1050.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 20,
+   "field_name": "form1[0].Page1[0].Chart1[0].Column3[0].Line6-C3[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 6. Line 1 is more than $151,234 but not more than $181,481. Line 4 multiplied by the percentage from line 5.",
+   "page": 1,
+   "box": [
+    2087.5,
+    1062.5,
+    2375.0,
+    1109.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-5",
+   "iou": 0.253
+  },
+  {
+   "control_index": 21,
+   "field_name": "form1[0].Page1[0].Chart1[0].Column3[0].Line7-C3[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 7. Line 1 is more than $151,234 but not more than $181,481.",
+   "page": 1,
+   "box": [
+    2087.5,
+    1125.0,
+    2375.0,
+    1175.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-6",
+   "iou": 0.247
+  },
+  {
+   "control_index": 22,
+   "field_name": "form1[0].Page1[0].Chart1[0].Column3[0].Line8-C3[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 8. Line 1 is more than $151,234 but not more than $181,481. Alberta tax on taxable income. Line 6 plus line 7. If you completed lines 2 to 8 for a column above, enter the amount from line 8 on line 59 and continue on line 16.",
+   "page": 1,
+   "box": [
+    2087.5,
+    1190.5,
+    2375.0,
+    1284.5
+   ],
+   "match": "matched",
+   "record": "p1-7",
+   "iou": 0.826,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 23,
+   "field_name": "form1[0].Page1[0].Chart2[0].Column4[0].Line2-C4[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 9. Line 1 is more than $181,481 but not more than $241,974. Amount from line 1.",
+   "page": 1,
+   "box": [
+    1237.5,
+    1550.0,
+    1575.0,
+    1597.0
+   ],
+   "match": "matched",
+   "record": "p1-29",
+   "iou": 0.938,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 24,
+   "field_name": "form1[0].Page1[0].Chart2[0].Column4[0].Line3-C4[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 10. Line 1 is more than $181,481 but not more than $241,974.",
+   "page": 1,
+   "box": [
+    1287.5,
+    1612.5,
+    1575.0,
+    1662.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-30",
+   "iou": 0.257
+  },
+  {
+   "control_index": 25,
+   "field_name": "form1[0].Page1[0].Chart2[0].Column4[0].Line4-C4[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 11. Line 1 is more than $181,481 but not more than $241,974. Line 9 minus line 10. Cannot be negative.",
+   "page": 1,
+   "box": [
+    1287.5,
+    1675.0,
+    1575.0,
+    1722.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-31",
+   "iou": 0.5
+  },
+  {
+   "control_index": 26,
+   "field_name": "form1[0].Page1[0].Chart2[0].Column4[0].LIne5-C4[0].Percent[0]",
+   "field_type": "Text",
+   "tooltip": "Line 12. Line 1 is more than $181,481 but not more than $241,974.",
+   "page": 1,
+   "box": [
+    1287.5,
+    1737.5,
+    1575.0,
+    1787.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 27,
+   "field_name": "form1[0].Page1[0].Chart2[0].Column4[0].Line6-C4[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 13. Line 1 is more than $181,481 but not more than $241,974. Line 11 multiplied by the percentage from line 12.",
+   "page": 1,
+   "box": [
+    1287.5,
+    1800.0,
+    1575.0,
+    1847.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-33",
+   "iou": 0.5
+  },
+  {
+   "control_index": 28,
+   "field_name": "form1[0].Page1[0].Chart2[0].Column4[0].Line7-C4[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 14. Line 1 is more than $181,481 but not more than $241,974.",
+   "page": 1,
+   "box": [
+    1287.5,
+    1862.5,
+    1575.0,
+    1912.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-35",
+   "iou": 0.251
+  },
+  {
+   "control_index": 29,
+   "field_name": "form1[0].Page1[0].Chart2[0].Column4[0].Line8-C4[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 15. Line 1 is more than $181,481 but not more than $241,974. Alberta tax on taxable income. Line 13 plus line 14. If you completed lines 9 to 15 for a column above, enter the amount from line 15 on line 59 and continue on line 16.",
+   "page": 1,
+   "box": [
+    1287.5,
+    1928.0,
+    1575.0,
+    2022.0
+   ],
+   "match": "matched",
+   "record": "p1-36",
+   "iou": 0.754,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 30,
+   "field_name": "form1[0].Page1[0].Chart2[0].Column5[0].Line2-C5[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 9. Line 1 is more than $241,974 but not more than $362,961. Amount from line 1.",
+   "page": 1,
+   "box": [
+    1637.5,
+    1550.0,
+    1975.0,
+    1597.0
+   ],
+   "match": "matched",
+   "record": "p1-37",
+   "iou": 0.938,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 31,
+   "field_name": "form1[0].Page1[0].Chart2[0].Column5[0].Line3-C5[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 10. Line 1 is more than $241,974 but not more than $362,961.",
+   "page": 1,
+   "box": [
+    1687.5,
+    1612.5,
+    1975.0,
+    1662.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-38",
+   "iou": 0.257
+  },
+  {
+   "control_index": 32,
+   "field_name": "form1[0].Page1[0].Chart2[0].Column5[0].Line4-C5[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 11. Line 1 is more than $241,974 but not more than $362,961. Line 9 minus line 10. Cannot be negative.",
+   "page": 1,
+   "box": [
+    1687.5,
+    1675.0,
+    1975.0,
+    1722.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-39",
+   "iou": 0.5
+  },
+  {
+   "control_index": 33,
+   "field_name": "form1[0].Page1[0].Chart2[0].Column5[0].Line5-C5[0].Percent[0]",
+   "field_type": "Text",
+   "tooltip": "Line 12. Line 1 is more than $241,974 but not more than $362,961.",
+   "page": 1,
+   "box": [
+    1687.5,
+    1737.5,
+    1975.0,
+    1787.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 34,
+   "field_name": "form1[0].Page1[0].Chart2[0].Column5[0].Line6-C5[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 13. Line 1 is more than $241,974 but not more than $362,961. Line 11 multiplied by the percentage from line 12.",
+   "page": 1,
+   "box": [
+    1687.5,
+    1800.0,
+    1975.0,
+    1847.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-41",
+   "iou": 0.5
+  },
+  {
+   "control_index": 35,
+   "field_name": "form1[0].Page1[0].Chart2[0].Column5[0].Line7-C5[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 14. Line 1 is more than $241,974 but not more than $362,961.",
+   "page": 1,
+   "box": [
+    1687.5,
+    1862.5,
+    1975.0,
+    1912.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-43",
+   "iou": 0.251
+  },
+  {
+   "control_index": 36,
+   "field_name": "form1[0].Page1[0].Chart2[0].Column5[0].Line8-C5[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 15. Line 1 is more than $241,974 but not more than $362,961. Alberta tax on taxable income. Line 13 plus line 14. If you completed lines 9 to 15 for a column above, enter the amount from line 15 on line 59 and continue on line 16.",
+   "page": 1,
+   "box": [
+    1687.5,
+    1928.0,
+    1975.0,
+    2022.0
+   ],
+   "match": "matched",
+   "record": "p1-44",
+   "iou": 0.754,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 37,
+   "field_name": "form1[0].Page1[0].Chart2[0].Column6[0].Line2-C6[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 9. Line 1 is more than $362,961. Amount from line 1.",
+   "page": 1,
+   "box": [
+    2037.5,
+    1550.0,
+    2375.0,
+    1597.0
+   ],
+   "match": "matched",
+   "record": "p1-23",
+   "iou": 0.888,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 38,
+   "field_name": "form1[0].Page1[0].Chart2[0].Column6[0].Line3-C6[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 10. Line 1 is more than $362,961.",
+   "page": 1,
+   "box": [
+    2087.5,
+    1612.5,
+    2375.0,
+    1662.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-24",
+   "iou": 0.242
+  },
+  {
+   "control_index": 39,
+   "field_name": "form1[0].Page1[0].Chart2[0].Column6[0].Line4-C6[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 11. Line 1 is more than $362,961. Line 9 minus line 10. Cannot be negative.",
+   "page": 1,
+   "box": [
+    2087.5,
+    1675.0,
+    2375.0,
+    1722.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-25",
+   "iou": 0.255
+  },
+  {
+   "control_index": 40,
+   "field_name": "form1[0].Page1[0].Chart2[0].Column6[0].Line5-C6[0].Percent[0]",
+   "field_type": "Text",
+   "tooltip": "Line 12. Line 1 is more than $362,961.",
+   "page": 1,
+   "box": [
+    2087.5,
+    1737.5,
+    2375.0,
+    1787.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 41,
+   "field_name": "form1[0].Page1[0].Chart2[0].Column6[0].Line6-C6[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 13. Line 1 is more than $362,961. Line 11 multiplied by the percentage from line 12.",
+   "page": 1,
+   "box": [
+    2087.5,
+    1800.0,
+    2375.0,
+    1847.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-26",
+   "iou": 0.255
+  },
+  {
+   "control_index": 42,
+   "field_name": "form1[0].Page1[0].Chart2[0].Column6[0].Line7-C6[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 14. Line 1 is more than $362,961.",
+   "page": 1,
+   "box": [
+    2087.5,
+    1862.5,
+    2375.0,
+    1912.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-27",
+   "iou": 0.244
+  },
+  {
+   "control_index": 43,
+   "field_name": "form1[0].Page1[0].Chart2[0].Column6[0].Line8-C6[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 15. Line 1 is more than $362,961. Alberta tax on taxable income. Line 13 plus line 14. If you completed lines 9 to 15 for a column above, enter the amount from line 15 on line 59 and continue on line 16.",
+   "page": 1,
+   "box": [
+    2087.5,
+    1928.0,
+    2375.0,
+    2022.0
+   ],
+   "match": "matched",
+   "record": "p1-28",
+   "iou": 0.818,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 44,
+   "field_name": "form1[0].Page1[0].Line16[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 58040. Line 16. Basic personal amount. Claim $22,323.",
+   "page": 1,
+   "box": [
+    2037.5,
+    2250.0,
+    2375.0,
+    2297.0
+   ],
+   "match": "matched",
+   "record": "p1-58",
+   "iou": 0.939,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 45,
+   "field_name": "form1[0].Page1[0].Line17[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 58080. Line 17. Age amount. If you were born in 1960 or earlier. Use Worksheet AB428. Maximum $6,221.",
+   "page": 1,
+   "box": [
+    2087.5,
+    2312.5,
+    2375.0,
+    2359.5
+   ],
+   "match": "matched",
+   "record": "p1-59",
+   "iou": 0.502,
+   "confidence": "review",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 46,
+   "field_name": "form1[0].Page1[0].Spouse-Net-Income[0].Line18[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 18. Spouse or common-law partner amount. Base amount.",
+   "page": 1,
+   "box": [
+    1587.5,
+    2425.0,
+    1925.0,
+    2475.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-47",
+   "iou": 0.215
+  },
+  {
+   "control_index": 47,
+   "field_name": "form1[0].Page1[0].Spouse-Net-Income[0].Line19[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 19. Spouse or common-law partner amount. Your spouse's or common-law partner's net income from line 23600 of their return.",
+   "page": 1,
+   "box": [
+    1637.5,
+    2487.5,
+    1925.0,
+    2584.5
+   ],
+   "match": "matched",
+   "record": "p1-48",
+   "iou": 0.664,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 48,
+   "field_name": "form1[0].Page1[0].Spouse-Net-Income[0].Line20[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Line 58120. Spouse or common-law partner amount. Line 18 minus line 19. If negative, enter 0.",
+   "page": 1,
+   "box": [
+    1637.5,
+    2600.0,
+    1925.0,
+    2647.0
+   ],
+   "match": "matched",
+   "record": "p1-50",
+   "iou": 0.676,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 49,
+   "field_name": "form1[0].Page1[0].Spouse-Net-Income[0].Line20[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 20. Amount from Line 58120.",
+   "page": 1,
+   "box": [
+    2087.5,
+    2600.0,
+    2375.0,
+    2647.0
+   ],
+   "match": "matched",
+   "record": "p1-52",
+   "iou": 0.767,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 50,
+   "field_name": "form1[0].Page1[0].Eligible-Dependant[0].Line21[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 21. Amount for an eligible dependant. Base amount.",
+   "page": 1,
+   "box": [
+    1587.5,
+    2712.5,
+    1925.0,
+    2762.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-53",
+   "iou": 0.212
+  },
+  {
+   "control_index": 51,
+   "field_name": "form1[0].Page1[0].Eligible-Dependant[0].Line22[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 22. Amount for an eligible dependant. Your eligible dependant's net income from line 23600 of their return.",
+   "page": 1,
+   "box": [
+    1637.5,
+    2775.0,
+    1925.0,
+    2822.0
+   ],
+   "match": "matched",
+   "record": "p1-54",
+   "iou": 0.672,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 52,
+   "field_name": "form1[0].Page1[0].Eligible-Dependant[0].Line23[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Line 58160. Amount for an eligible dependant. Line 21 minus line 22. If negative, enter 0.",
+   "page": 1,
+   "box": [
+    1637.5,
+    2837.5,
+    1925.0,
+    2884.5
+   ],
+   "match": "matched",
+   "record": "p1-56",
+   "iou": 0.676,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 53,
+   "field_name": "form1[0].Page1[0].Eligible-Dependant[0].Line23[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 23. Amount from line 58160.",
+   "page": 1,
+   "box": [
+    2087.5,
+    2837.5,
+    2375.0,
+    2884.5
+   ],
+   "match": "matched",
+   "record": "p1-61",
+   "iou": 0.788,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 54,
+   "field_name": "form1[0].Page1[0].Line24[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 58200. Line 24. Amount for infirm dependants age 18 or older. Use Worksheet AB428.",
+   "page": 1,
+   "box": [
+    2087.5,
+    2900.0,
+    2375.0,
+    2947.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-62",
+   "iou": 0.499
+  },
+  {
+   "control_index": 55,
+   "field_name": "form1[0].Page1[0].Line25[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 25. Add lines 16, 17, 20, 23, and 24.",
+   "page": 1,
+   "box": [
+    2087.5,
+    2962.5,
+    2375.0,
+    3009.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-64",
+   "iou": 0.499
+  },
+  {
+   "control_index": 56,
+   "field_name": "form1[0].#pageSet[0].Page1[1].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 2,
+   "box": [
+    2050.0,
+    12.5,
+    2450.0,
+    75.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 57,
+   "field_name": "form1[0].Page2[0].Line26[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 26. Amount from line 25 of the previous page.",
+   "page": 2,
+   "box": [
+    2037.5,
+    225.0,
+    2375.0,
+    272.0
+   ],
+   "match": "matched",
+   "record": "p2-0",
+   "iou": 0.889,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 58,
+   "field_name": "form1[0].Page2[0].CPP-QPP[0].Line27[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 58240. Line 27. Canada Pension Plan or Quebec Pension Plan contributions. Amount from line 30800 of your return.",
+   "page": 2,
+   "box": [
+    1587.5,
+    300.0,
+    1925.0,
+    397.0
+   ],
+   "match": "matched",
+   "record": "p2-1",
+   "iou": 0.978,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 59,
+   "field_name": "form1[0].Page2[0].CPP-QPP[0].Line28[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 58280. Line 28. Canada Pension Plan or Quebec Pension Plan contributions. Amount from line 31000 of your return.",
+   "page": 2,
+   "box": [
+    1637.5,
+    412.5,
+    1925.0,
+    459.5
+   ],
+   "match": "matched",
+   "record": "p2-2",
+   "iou": 0.664,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 60,
+   "field_name": "form1[0].Page2[0].EI[0].Line29[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 58300. Line 29. Employment insurance premiums. Amount from line 31200 of your return.",
+   "page": 2,
+   "box": [
+    1637.5,
+    475.0,
+    1925.0,
+    572.0
+   ],
+   "match": "matched",
+   "record": "p2-4",
+   "iou": 0.645,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 61,
+   "field_name": "form1[0].Page2[0].EI[0].Line30[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 58305. Line 30. Employment insurance premiums. Amount from line 31217 of your return.",
+   "page": 2,
+   "box": [
+    1637.5,
+    587.5,
+    1925.0,
+    634.5
+   ],
+   "match": "matched",
+   "record": "p2-6",
+   "iou": 0.664,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 62,
+   "field_name": "form1[0].Page2[0].Line31[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 58330. Line 31. Adoption expenses.",
+   "page": 2,
+   "box": [
+    1637.5,
+    650.0,
+    1925.0,
+    697.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p2-8",
+   "iou": 0.256
+  },
+  {
+   "control_index": 63,
+   "field_name": "form1[0].Page2[0].Line32[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Line 32. Add lines 27 to 31. Instance 1.",
+   "page": 2,
+   "box": [
+    1637.5,
+    712.5,
+    1925.0,
+    759.5
+   ],
+   "match": "matched",
+   "record": "p2-9",
+   "iou": 0.672,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 64,
+   "field_name": "form1[0].Page2[0].Line32[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 32. Instance 2.",
+   "page": 2,
+   "box": [
+    2087.5,
+    712.5,
+    2375.0,
+    759.5
+   ],
+   "match": "matched",
+   "record": "p2-30",
+   "iou": 0.792,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 65,
+   "field_name": "form1[0].Page2[0].Line33[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 33. Line 26 plus line 32.",
+   "page": 2,
+   "box": [
+    2087.5,
+    775.0,
+    2375.0,
+    822.0
+   ],
+   "match": "matched",
+   "record": "p2-31",
+   "iou": 0.502,
+   "confidence": "review",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 66,
+   "field_name": "form1[0].Page2[0].Line34[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 58360. Line 34. Pension income amount. Maximum $1,719.",
+   "page": 2,
+   "box": [
+    2087.5,
+    837.5,
+    2375.0,
+    884.5
+   ],
+   "match": "matched",
+   "record": "p2-33",
+   "iou": 0.502,
+   "confidence": "review",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 67,
+   "field_name": "form1[0].Page2[0].Line35[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 58400. Line 35. Caregiver amount. Use Worksheet AB428.",
+   "page": 2,
+   "box": [
+    2087.5,
+    900.0,
+    2375.0,
+    947.0
+   ],
+   "match": "matched",
+   "record": "p2-35",
+   "iou": 0.502,
+   "confidence": "review",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 68,
+   "field_name": "form1[0].Page2[0].Line36[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 36. Add lines 33 to 35.",
+   "page": 2,
+   "box": [
+    2087.5,
+    962.5,
+    2375.0,
+    1009.5
+   ],
+   "match": "matched",
+   "record": "p2-37",
+   "iou": 0.502,
+   "confidence": "review",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 69,
+   "field_name": "form1[0].Page2[0].Line37[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 58440. Line 37. Disability amount for self. Claim $17,219 or, if you were under 18 years of age, use Worksheet AB428.",
+   "page": 2,
+   "box": [
+    2087.5,
+    1025.0,
+    2375.0,
+    1122.0
+   ],
+   "match": "matched",
+   "record": "p2-40",
+   "iou": 0.827,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 70,
+   "field_name": "form1[0].Page2[0].Line38[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 58480. Line 38. Disability amount transferred from a dependant. Use Worksheet AB428.",
+   "page": 2,
+   "box": [
+    2087.5,
+    1137.5,
+    2375.0,
+    1184.5
+   ],
+   "match": "matched",
+   "record": "p2-41",
+   "iou": 0.502,
+   "confidence": "review",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 71,
+   "field_name": "form1[0].Page2[0].Line39[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 39. Add lines 36 to 38.",
+   "page": 2,
+   "box": [
+    2087.5,
+    1200.0,
+    2375.0,
+    1247.0
+   ],
+   "match": "matched",
+   "record": "p2-43",
+   "iou": 0.502,
+   "confidence": "review",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 72,
+   "field_name": "form1[0].Page2[0].Line40[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 58520. Line 40. Interest paid on your student loans. Amount from line 31900 of your return.",
+   "page": 2,
+   "box": [
+    2087.5,
+    1262.5,
+    2375.0,
+    1309.5
+   ],
+   "match": "matched",
+   "record": "p2-45",
+   "iou": 0.502,
+   "confidence": "review",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 73,
+   "field_name": "form1[0].Page2[0].Line41[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 58560. Line 41. Your unused tuition and education amounts. Attach Schedule AB(S11).",
+   "page": 2,
+   "box": [
+    2087.5,
+    1325.0,
+    2375.0,
+    1372.0
+   ],
+   "match": "matched",
+   "record": "p2-47",
+   "iou": 0.502,
+   "confidence": "review",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 74,
+   "field_name": "form1[0].Page2[0].Line42[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 58640. Line 42. Amounts transferred from your spouse or common-law partner. Attach Schedule AB(S2).",
+   "page": 2,
+   "box": [
+    2087.5,
+    1387.5,
+    2375.0,
+    1434.5
+   ],
+   "match": "matched",
+   "record": "p2-49",
+   "iou": 0.502,
+   "confidence": "review",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 75,
+   "field_name": "form1[0].Page2[0].Line43[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 43. Add lines 39 to 42.",
+   "page": 2,
+   "box": [
+    2087.5,
+    1450.0,
+    2375.0,
+    1497.0
+   ],
+   "match": "matched",
+   "record": "p2-51",
+   "iou": 0.502,
+   "confidence": "review",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 76,
+   "field_name": "form1[0].Page2[0].Medical-Expenses[0].Line44[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 58689. Line 44. Medical expenses. Amount from line 33099 of your return.",
+   "page": 2,
+   "box": [
+    1587.5,
+    1562.5,
+    1925.0,
+    1609.5
+   ],
+   "match": "matched",
+   "record": "p2-12",
+   "iou": 0.912,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 77,
+   "field_name": "form1[0].Page2[0].Medical-Expenses[0].Line45[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 45. Medical expenses. Amount from line 23600 of your return.",
+   "page": 2,
+   "box": [
+    1137.5,
+    1625.0,
+    1475.0,
+    1672.0
+   ],
+   "match": "matched",
+   "record": "p2-13",
+   "iou": 0.775,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 78,
+   "field_name": "form1[0].Page2[0].Medical-Expenses[0].Line46[0].Percent[0]",
+   "field_type": "Text",
+   "tooltip": "Line 46. Medical expenses. Applicable rate.",
+   "page": 2,
+   "box": [
+    1187.5,
+    1687.5,
+    1475.0,
+    1737.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p2-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 79,
+   "field_name": "form1[0].Page2[0].Medical-Expenses[0].Line47[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 47. Medical expenses. Line 45 multiplied by the percentage from line 46.",
+   "page": 2,
+   "box": [
+    1187.5,
+    1750.0,
+    1475.0,
+    1797.0
+   ],
+   "match": "matched",
+   "record": "p2-15",
+   "iou": 0.672,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 80,
+   "field_name": "form1[0].Page2[0].Medical-Expenses[0].Line48[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 48. Medical expenses. Enter whichever is less. $2,884 or the amount from line 47.",
+   "page": 2,
+   "box": [
+    1637.5,
+    1812.5,
+    1925.0,
+    1859.5
+   ],
+   "match": "matched",
+   "record": "p2-17",
+   "iou": 0.804,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 81,
+   "field_name": "form1[0].Page2[0].Medical-Expenses[0].Line49[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 49. Medical expenses. Line 44 minus line 48. If negative, enter 0.",
+   "page": 2,
+   "box": [
+    1637.5,
+    1875.0,
+    1925.0,
+    1922.0
+   ],
+   "match": "matched",
+   "record": "p2-18",
+   "iou": 0.672,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 82,
+   "field_name": "form1[0].Page2[0].Line50[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 58729. Line 50. Allowable amount of medical expenses for other dependants. Use Worksheet AB428.",
+   "page": 2,
+   "box": [
+    1637.5,
+    1937.5,
+    1925.0,
+    2034.5
+   ],
+   "match": "matched",
+   "record": "p2-20",
+   "iou": 0.664,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 83,
+   "field_name": "form1[0].Page2[0].Line51[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Line 58769. Line 49 plus line 50.",
+   "page": 2,
+   "box": [
+    1637.5,
+    2050.0,
+    1925.0,
+    2097.0
+   ],
+   "match": "matched",
+   "record": "p2-22",
+   "iou": 0.676,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 84,
+   "field_name": "form1[0].Page2[0].Line51[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 51. Amount from line 58769.",
+   "page": 2,
+   "box": [
+    2087.5,
+    2050.0,
+    2375.0,
+    2097.0
+   ],
+   "match": "matched",
+   "record": "p2-24",
+   "iou": 0.788,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 85,
+   "field_name": "form1[0].Page2[0].Line52[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 58800. Line 52. Line 43 plus line 51.",
+   "page": 2,
+   "box": [
+    2087.5,
+    2112.5,
+    2375.0,
+    2159.5
+   ],
+   "match": "matched",
+   "record": "p2-25",
+   "iou": 0.676,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 86,
+   "field_name": "form1[0].Page2[0].Line53[0].Percent[0]",
+   "field_type": "Text",
+   "tooltip": "Line 53. Alberta non-refundable tax credit rate.",
+   "page": 2,
+   "box": [
+    2087.5,
+    2175.0,
+    2375.0,
+    2225.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p2-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 87,
+   "field_name": "form1[0].Page2[0].Line54[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 58840. Line 54. Line 52 multiplied by the percentage from line 53.",
+   "page": 2,
+   "box": [
+    2087.5,
+    2237.5,
+    2375.0,
+    2284.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p2-28",
+   "iou": 0.253
+  },
+  {
+   "control_index": 88,
+   "field_name": "form1[0].Page2[0].Donation-Gift[0].Line55[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Donations and gifts. Amount from line 13 of your federal Schedule 9.",
+   "page": 2,
+   "box": [
+    850.0,
+    2350.0,
+    1187.5,
+    2447.0
+   ],
+   "match": "matched",
+   "record": "p2-53",
+   "iou": 0.968,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 89,
+   "field_name": "form1[0].Page2[0].Donation-Gift[0].Line55[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 55. Donations and gifts. Amount from line 13 of your federal Schedule 9 multiplied by 60%.",
+   "page": 2,
+   "box": [
+    1587.5,
+    2350.0,
+    1925.0,
+    2447.0
+   ],
+   "match": "matched",
+   "record": "p2-57",
+   "iou": 0.968,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 90,
+   "field_name": "form1[0].Page2[0].Donation-Gift[0].Line56[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Donations and gifts. Amount from line 14 of your federal Schedule 9.",
+   "page": 2,
+   "box": [
+    850.0,
+    2462.5,
+    1187.5,
+    2559.5
+   ],
+   "match": "matched",
+   "record": "p2-55",
+   "iou": 0.964,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 91,
+   "field_name": "form1[0].Page2[0].Donation-Gift[0].Line56[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 56. Donations and gifts. Amount from line 14 of your federal Schedule 9 multiplied by 21%.",
+   "page": 2,
+   "box": [
+    1637.5,
+    2462.5,
+    1925.0,
+    2559.5
+   ],
+   "match": "matched",
+   "record": "p2-59",
+   "iou": 0.823,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 92,
+   "field_name": "form1[0].Page2[0].Line57[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Line 58969. Line 55 plus line 56.",
+   "page": 2,
+   "box": [
+    1637.5,
+    2575.0,
+    1925.0,
+    2622.0
+   ],
+   "match": "matched",
+   "record": "p2-60",
+   "iou": 0.502,
+   "confidence": "review",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 93,
+   "field_name": "form1[0].Page2[0].Line57[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 57. Amount from line 58969.",
+   "page": 2,
+   "box": [
+    2087.5,
+    2575.0,
+    2375.0,
+    2622.0
+   ],
+   "match": "matched",
+   "record": "p2-62",
+   "iou": 0.71,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 94,
+   "field_name": "form1[0].Page2[0].Line58[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 61500. Line 58. Alberta non-refundable tax credits. Line 54 plus line 57. Enter this amount on line 62.",
+   "page": 2,
+   "box": [
+    2087.5,
+    2640.5,
+    2375.0,
+    2734.5
+   ],
+   "match": "matched",
+   "record": "p2-64",
+   "iou": 0.883,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 95,
+   "field_name": "form1[0].#pageSet[0].Page1[2].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 3,
+   "box": [
+    2050.0,
+    12.5,
+    2450.0,
+    75.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 96,
+   "field_name": "form1[0].Page3[0].PartC[0].Line59[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 59. Alberta tax on taxable income from line 8 or line 15.",
+   "page": 3,
+   "box": [
+    2037.5,
+    225.0,
+    2375.0,
+    272.0
+   ],
+   "match": "matched",
+   "record": "p3-0",
+   "iou": 0.889,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 97,
+   "field_name": "form1[0].Page3[0].PartC[0].Line60[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 61510. Line 60. Alberta tax on split income. Complete Form T1206.",
+   "page": 3,
+   "box": [
+    2087.5,
+    287.5,
+    2375.0,
+    334.5
+   ],
+   "match": "matched",
+   "record": "p3-1",
+   "iou": 0.672,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 98,
+   "field_name": "form1[0].Page3[0].PartC[0].Line61[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 61. Line 59 plus line 60.",
+   "page": 3,
+   "box": [
+    2087.5,
+    350.0,
+    2375.0,
+    397.0
+   ],
+   "match": "matched",
+   "record": "p3-3",
+   "iou": 0.672,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 99,
+   "field_name": "form1[0].Page3[0].PartC[0].Line62[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 62. Alberta non-refundable tax credits from line 58.",
+   "page": 3,
+   "box": [
+    1587.5,
+    412.5,
+    1925.0,
+    459.5
+   ],
+   "match": "matched",
+   "record": "p3-26",
+   "iou": 0.619,
+   "confidence": "review",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 100,
+   "field_name": "form1[0].Page3[0].PartC[0].Line63[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 61520. Line 63. Alberta dividend tax credit. Use Worksheet AB428.",
+   "page": 3,
+   "box": [
+    1637.5,
+    475.0,
+    1925.0,
+    522.0
+   ],
+   "match": "matched",
+   "record": "p3-28",
+   "iou": 0.501,
+   "confidence": "review",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 101,
+   "field_name": "form1[0].Page3[0].PartC[0].Line64[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Alberta minimum tax carryover. Amount from line 40427 of your return.",
+   "page": 3,
+   "box": [
+    850.0,
+    587.5,
+    1187.5,
+    684.5
+   ],
+   "match": "matched",
+   "record": "p3-5",
+   "iou": 0.94,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 102,
+   "field_name": "form1[0].Page3[0].PartC[0].Line64[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 61540. Line 64. Alberta minimum tax carryover. Amount from line 40427 of your return multiplied by 35%.",
+   "page": 3,
+   "box": [
+    1637.5,
+    537.5,
+    1925.0,
+    684.5
+   ],
+   "match": "matched",
+   "record": "p3-31",
+   "iou": 0.975,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 103,
+   "field_name": "form1[0].Page3[0].PartC[0].Line65[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Line 65. Add lines 62 to 64. Instance 1.",
+   "page": 3,
+   "box": [
+    1637.5,
+    700.0,
+    1925.0,
+    747.0
+   ],
+   "match": "matched",
+   "record": "p3-32",
+   "iou": 0.501,
+   "confidence": "review",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 104,
+   "field_name": "form1[0].Page3[0].PartC[0].Line65[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 65. Instance 2.",
+   "page": 3,
+   "box": [
+    2087.5,
+    700.0,
+    2375.0,
+    747.0
+   ],
+   "match": "matched",
+   "record": "p3-6",
+   "iou": 0.788,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 105,
+   "field_name": "form1[0].Page3[0].PartC[0].Line66[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 66. Line 61 minus line 65. If negative, enter 0.",
+   "page": 3,
+   "box": [
+    2087.5,
+    762.5,
+    2375.0,
+    809.5
+   ],
+   "match": "matched",
+   "record": "p3-7",
+   "iou": 0.672,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 106,
+   "field_name": "form1[0].Page3[0].PartC[0].Line67[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Alberta additional tax for minimum tax purposes. Form T691. Line 1 minus line 2 of Part 7.",
+   "page": 3,
+   "box": [
+    1300.0,
+    875.0,
+    1637.5,
+    922.0
+   ],
+   "match": "matched",
+   "record": "p3-9",
+   "iou": 0.891,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 107,
+   "field_name": "form1[0].Page3[0].PartC[0].Line67[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 67. Alberta additional tax for minimum tax purposes. Form T691. Line 1 minus line 2 of Part 7 multiplied by 35%.",
+   "page": 3,
+   "box": [
+    2087.5,
+    825.0,
+    2375.0,
+    922.0
+   ],
+   "match": "matched",
+   "record": "p3-10",
+   "iou": 0.656,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 108,
+   "field_name": "form1[0].Page3[0].PartC[0].Line68[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 68. Line 66 plus line 67.",
+   "page": 3,
+   "box": [
+    2087.5,
+    937.5,
+    2375.0,
+    984.5
+   ],
+   "match": "matched",
+   "record": "p3-12",
+   "iou": 0.672,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 109,
+   "field_name": "form1[0].Page3[0].PartC[0].Line69[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 69. Provincial foreign tax credit. Complete Form T2036.",
+   "page": 3,
+   "box": [
+    2087.5,
+    1000.0,
+    2375.0,
+    1047.0
+   ],
+   "match": "matched",
+   "record": "p3-14",
+   "iou": 0.672,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 110,
+   "field_name": "form1[0].Page3[0].PartC[0].Line70[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 70. Line 68 minus line 69. If negative, enter 0.",
+   "page": 3,
+   "box": [
+    2087.5,
+    1062.5,
+    2375.0,
+    1109.5
+   ],
+   "match": "matched",
+   "record": "p3-16",
+   "iou": 0.672,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 111,
+   "field_name": "form1[0].Page3[0].PartC[0].Line71[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 60030. Line 71. Alberta political contributions made in 2025.",
+   "page": 3,
+   "box": [
+    1587.5,
+    1125.0,
+    1925.0,
+    1172.0
+   ],
+   "match": "matched",
+   "record": "p3-18",
+   "iou": 0.778,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 112,
+   "field_name": "form1[0].Page3[0].PartC[0].Line72[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 72. Alberta political contributions tax credit. Use Worksheet AB428. Maximum $1,000.",
+   "page": 3,
+   "box": [
+    2087.5,
+    1187.5,
+    2375.0,
+    1234.5
+   ],
+   "match": "matched",
+   "record": "p3-20",
+   "iou": 0.789,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 113,
+   "field_name": "form1[0].Page3[0].PartC[0].Line73[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 73. Line 70 minus line 72. If negative, enter 0.",
+   "page": 3,
+   "box": [
+    2087.5,
+    1250.0,
+    2375.0,
+    1297.0
+   ],
+   "match": "matched",
+   "record": "p3-21",
+   "iou": 0.672,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 114,
+   "field_name": "form1[0].Page3[0].PartC[0].Line74[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 61545. Line 74. Alberta supplemental tax credit. Use worksheet AB428.",
+   "page": 3,
+   "box": [
+    2087.5,
+    1312.5,
+    2375.0,
+    1359.5
+   ],
+   "match": "matched",
+   "record": "p3-23",
+   "iou": 0.672,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 115,
+   "field_name": "form1[0].Page3[0].PartC[0].Line75[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Line 75. Alberta tax. Line 73 minus line 74. If negative, enter 0. Enter this amount on line 42800 of your return.",
+   "page": 3,
+   "box": [
+    2087.5,
+    1378.0,
+    2375.0,
+    1472.0
+   ],
+   "match": "matched",
+   "record": "p3-25",
+   "iou": 0.818,
+   "confidence": "sure",
+   "kind_agrees": true
+  }
+ ],
+ "records_with_no_control": [
+  {
+   "record": "p1-0",
+   "page": 1,
+   "box": [
+    961,
+    229,
+    1609,
+    281
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-3",
+   "page": 1,
+   "box": [
+    2301,
+    875,
+    2375,
+    923
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-4",
+   "page": 1,
+   "box": [
+    2301,
+    938,
+    2375,
+    986
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-5",
+   "page": 1,
+   "box": [
+    2301,
+    1063,
+    2375,
+    1111
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-6",
+   "page": 1,
+   "box": [
+    2301,
+    1125,
+    2375,
+    1173
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-9",
+   "page": 1,
+   "box": [
+    1236.7,
+    925.0,
+    1500.0,
+    987.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-10",
+   "page": 1,
+   "box": [
+    1500.0,
+    938.0,
+    1576.0,
+    987.5
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-11",
+   "page": 1,
+   "box": [
+    1236.7,
+    1050.0,
+    1500.0,
+    1112.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-12",
+   "page": 1,
+   "box": [
+    1500.0,
+    1063.0,
+    1576.0,
+    1112.5
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-13",
+   "page": 1,
+   "box": [
+    1236.7,
+    1112.5,
+    1500.0,
+    1181.2
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-16",
+   "page": 1,
+   "box": [
+    1900.0,
+    875.0,
+    1976.0,
+    925.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-17",
+   "page": 1,
+   "box": [
+    1636.7,
+    925.0,
+    1900.0,
+    987.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-18",
+   "page": 1,
+   "box": [
+    1900.0,
+    938.0,
+    1976.0,
+    987.5
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-19",
+   "page": 1,
+   "box": [
+    1636.7,
+    1050.0,
+    1900.0,
+    1112.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-20",
+   "page": 1,
+   "box": [
+    1900.0,
+    1063.0,
+    1976.0,
+    1112.5
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-21",
+   "page": 1,
+   "box": [
+    1900.0,
+    1125.0,
+    1976.0,
+    1181.2
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-24",
+   "page": 1,
+   "box": [
+    2301,
+    1613,
+    2375,
+    1660
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-25",
+   "page": 1,
+   "box": [
+    2301,
+    1675,
+    2375,
+    1724
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-26",
+   "page": 1,
+   "box": [
+    2301,
+    1800,
+    2375,
+    1849
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-27",
+   "page": 1,
+   "box": [
+    2301,
+    1862,
+    2375,
+    1910
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-30",
+   "page": 1,
+   "box": [
+    1500.0,
+    1613.0,
+    1576.0,
+    1662.5
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-31",
+   "page": 1,
+   "box": [
+    1236.8,
+    1662.5,
+    1500.0,
+    1725.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-32",
+   "page": 1,
+   "box": [
+    1500.0,
+    1675.0,
+    1575.0,
+    1725.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-33",
+   "page": 1,
+   "box": [
+    1236.8,
+    1787.5,
+    1500.0,
+    1850.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-34",
+   "page": 1,
+   "box": [
+    1500.0,
+    1800.0,
+    1575.0,
+    1850.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-35",
+   "page": 1,
+   "box": [
+    1500.0,
+    1862.0,
+    1576.0,
+    1918.8
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-38",
+   "page": 1,
+   "box": [
+    1900.0,
+    1613.0,
+    1976.0,
+    1662.5
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-39",
+   "page": 1,
+   "box": [
+    1636.8,
+    1662.5,
+    1900.0,
+    1725.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-40",
+   "page": 1,
+   "box": [
+    1900.0,
+    1675.0,
+    1975.0,
+    1725.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-41",
+   "page": 1,
+   "box": [
+    1636.8,
+    1787.5,
+    1900.0,
+    1850.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-42",
+   "page": 1,
+   "box": [
+    1900.0,
+    1800.0,
+    1975.0,
+    1850.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-43",
+   "page": 1,
+   "box": [
+    1900.0,
+    1862.0,
+    1976.0,
+    1918.8
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-45",
+   "page": 1,
+   "box": [
+    1711,
+    2111.6,
+    1924,
+    2186
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-46",
+   "page": 1,
+   "box": [
+    2404,
+    2164,
+    2445,
+    2232
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-47",
+   "page": 1,
+   "box": [
+    1851,
+    2425,
+    1925,
+    2474
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-49",
+   "page": 1,
+   "box": [
+    1851,
+    2487,
+    1925,
+    2585
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-51",
+   "page": 1,
+   "box": [
+    1851,
+    2600,
+    1925,
+    2649
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-53",
+   "page": 1,
+   "box": [
+    1851,
+    2712,
+    1925,
+    2761
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-55",
+   "page": 1,
+   "box": [
+    1851,
+    2775,
+    1925,
+    2823
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-57",
+   "page": 1,
+   "box": [
+    1851,
+    2838,
+    1925,
+    2886
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-60",
+   "page": 1,
+   "box": [
+    2300.0,
+    2313.0,
+    2376.0,
+    2362.5
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-62",
+   "page": 1,
+   "box": [
+    2036.0,
+    2887.5,
+    2300.0,
+    2950.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-63",
+   "page": 1,
+   "box": [
+    2300.0,
+    2900.0,
+    2376.0,
+    2950.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-64",
+   "page": 1,
+   "box": [
+    2036.0,
+    2950.0,
+    2300.0,
+    3012.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-65",
+   "page": 1,
+   "box": [
+    2300.0,
+    2963.0,
+    2376.0,
+    3012.5
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-3",
+   "page": 2,
+   "box": [
+    1851,
+    413,
+    1925,
+    461
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p2-5",
+   "page": 2,
+   "box": [
+    1851,
+    475,
+    1925,
+    574
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p2-7",
+   "page": 2,
+   "box": [
+    1851,
+    588,
+    1925,
+    636
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p2-8",
+   "page": 2,
+   "box": [
+    1851,
+    650,
+    1925,
+    698
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p2-10",
+   "page": 2,
+   "box": [
+    1851,
+    713,
+    1925,
+    761
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p2-11",
+   "page": 2,
+   "box": [
+    2401,
+    1029,
+    2445,
+    1068
+   ],
+   "kind": "tick",
+   "confidence": "likely"
+  },
+  {
+   "record": "p2-14",
+   "page": 2,
+   "box": [
+    1401,
+    1625,
+    1475,
+    1674
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p2-16",
+   "page": 2,
+   "box": [
+    1401,
+    1750,
+    1475,
+    1799
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p2-19",
+   "page": 2,
+   "box": [
+    1851,
+    1875,
+    1925,
+    1924
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p2-21",
+   "page": 2,
+   "box": [
+    1851,
+    1938,
+    1925,
+    2035
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p2-23",
+   "page": 2,
+   "box": [
+    1851,
+    2050,
+    1925,
+    2099
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p2-26",
+   "page": 2,
+   "box": [
+    2301,
+    2112,
+    2375,
+    2161
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p2-27",
+   "page": 2,
+   "box": [
+    2050,
+    2238,
+    2074,
+    2286
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-28",
+   "page": 2,
+   "box": [
+    2301,
+    2238,
+    2375,
+    2286
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p2-29",
+   "page": 2,
+   "box": [
+    2401,
+    2641,
+    2445,
+    2680
+   ],
+   "kind": "tick",
+   "confidence": "likely"
+  },
+  {
+   "record": "p2-32",
+   "page": 2,
+   "box": [
+    2300.0,
+    775.0,
+    2375.0,
+    825.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-34",
+   "page": 2,
+   "box": [
+    2300.0,
+    837.0,
+    2375.0,
+    887.5
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-36",
+   "page": 2,
+   "box": [
+    2300.0,
+    900.0,
+    2376.0,
+    950.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-38",
+   "page": 2,
+   "box": [
+    2300.0,
+    963.0,
+    2376.0,
+    1012.5
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-39",
+   "page": 2,
+   "box": [
+    2038.0,
+    1012.5,
+    2300.0,
+    1125.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-42",
+   "page": 2,
+   "box": [
+    2300.0,
+    1137.0,
+    2376.0,
+    1187.5
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-44",
+   "page": 2,
+   "box": [
+    2300.0,
+    1200.0,
+    2375.0,
+    1250.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-46",
+   "page": 2,
+   "box": [
+    2300.0,
+    1263.0,
+    2376.0,
+    1312.5
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-48",
+   "page": 2,
+   "box": [
+    2300.0,
+    1325.0,
+    2375.0,
+    1375.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-50",
+   "page": 2,
+   "box": [
+    2300.0,
+    1388.0,
+    2376.0,
+    1437.5
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-52",
+   "page": 2,
+   "box": [
+    2300.0,
+    1450.0,
+    2375.0,
+    1500.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-54",
+   "page": 2,
+   "box": [
+    136.0,
+    2462.0,
+    850.0,
+    2562.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-56",
+   "page": 2,
+   "box": [
+    1188.0,
+    2462.0,
+    1476.0,
+    2562.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-58",
+   "page": 2,
+   "box": [
+    1588.0,
+    2450.0,
+    1850.0,
+    2562.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-61",
+   "page": 2,
+   "box": [
+    1850.0,
+    2575.0,
+    1925.0,
+    2625.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-63",
+   "page": 2,
+   "box": [
+    2037.5,
+    2631.2,
+    2088.0,
+    2737.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p3-2",
+   "page": 3,
+   "box": [
+    2301,
+    288,
+    2375,
+    335
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p3-4",
+   "page": 3,
+   "box": [
+    2301,
+    350,
+    2375,
+    399
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p3-8",
+   "page": 3,
+   "box": [
+    2301,
+    763,
+    2375,
+    811
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p3-11",
+   "page": 3,
+   "box": [
+    2301,
+    825,
+    2375,
+    923
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p3-13",
+   "page": 3,
+   "box": [
+    2301,
+    938,
+    2375,
+    986
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p3-15",
+   "page": 3,
+   "box": [
+    2301,
+    1000,
+    2375,
+    1048
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p3-17",
+   "page": 3,
+   "box": [
+    2301,
+    1063,
+    2375,
+    1111
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p3-19",
+   "page": 3,
+   "box": [
+    1851,
+    1125,
+    1925,
+    1174
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p3-22",
+   "page": 3,
+   "box": [
+    2301,
+    1250,
+    2375,
+    1299
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p3-24",
+   "page": 3,
+   "box": [
+    2301,
+    1313,
+    2375,
+    1360
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p3-27",
+   "page": 3,
+   "box": [
+    1850.0,
+    413.0,
+    1926.0,
+    462.5
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p3-29",
+   "page": 3,
+   "box": [
+    1850.0,
+    475.0,
+    1925,
+    525.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p3-30",
+   "page": 3,
+   "box": [
+    1587.5,
+    538.0,
+    1638.0,
+    687.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p3-33",
+   "page": 3,
+   "box": [
+    1850.0,
+    700.0,
+    1925.0,
+    750.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  }
+ ]
+}

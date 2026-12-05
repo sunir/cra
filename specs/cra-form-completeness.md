@@ -30,8 +30,8 @@ Each count is a unique CRA index form ID with evidence for that stage in the ind
 | PDF artifact fingerprint in generic intake | 1238 | 1241 | 1238 |
 | Raw PDF field candidates extracted | 1194 | 1195 | 1194 |
 | Raw field candidates with bbox | 1104 | 1106 | 1104 |
-| bbox field regions imported | 5 | 0 | 0 |
-| bbox page trees persisted | 5 | 0 | 0 |
+| bbox field regions imported | 41 | 0 | 0 |
+| bbox page trees persisted | 41 | 0 | 0 |
 | Localized description candidates | 1194 | 1195 | 1194 |
 | Written-rule text candidates | 1206 | 1198 | 1182 |
 | Normalized semantic fields persisted | 182 | 182 | 182 |

@@ -1,0 +1,3051 @@
+{
+ "counts": {
+  "controls": 148,
+  "buttons": 16,
+  "matched": 129,
+  "unmatched": 3,
+  "matched_kind_agrees": 129,
+  "records": 164,
+  "records_with_no_control": 35,
+  "records_by_confidence": {
+   "sure": 140,
+   "likely": 0,
+   "review": 24
+  },
+  "sure_records_with_a_control": 129
+ },
+ "controls": [
+  {
+   "control_index": 0,
+   "field_name": "form1[0].#pageSet[0].Page1[0].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 1,
+   "box": [
+    2137.5,
+    12.5,
+    2475.0,
+    62.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 1,
+   "field_name": "form1[0].Page1[0].Corp_Nm[0]",
+   "field_type": "Text",
+   "tooltip": "Corporation's name",
+   "page": 1,
+   "box": [
+    79.2,
+    387.5,
+    1483.3,
+    433.3
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-2",
+   "iou": 0.485
+  },
+  {
+   "control_index": 2,
+   "field_name": "form1[0].Page1[0].BN[0]",
+   "field_type": "Text",
+   "tooltip": "Business number. 9 digits, 2 letters, and 4 digits.",
+   "page": 1,
+   "box": [
+    1491.7,
+    387.5,
+    1970.8,
+    433.3
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 3,
+   "field_name": "form1[0].Page1[0].tax-yr-end[0].DateYYYYMMDD_Comb[0]",
+   "field_type": "Text",
+   "tooltip": "Tax year-end. Date. Year 4 digits. Month 2 digits. Day 2 digits.",
+   "page": 1,
+   "box": [
+    1979.2,
+    387.5,
+    2470.8,
+    433.3
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 4,
+   "field_name": "form1[0].Page1[0].Prt1[0].RadioButtonGroup-220[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup-220",
+   "page": 1,
+   "box": [
+    2000.0,
+    1295.8,
+    2050.0,
+    1345.8
+   ],
+   "match": "matched",
+   "record": "p1-5",
+   "iou": 0.993,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 5,
+   "field_name": "form1[0].Page1[0].Prt1[0].RadioButtonGroup-220[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup-220",
+   "page": 1,
+   "box": [
+    2212.5,
+    1295.8,
+    2262.5,
+    1345.8
+   ],
+   "match": "matched",
+   "record": "p1-7",
+   "iou": 0.973,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 6,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_hdrrow[0].cell1[0].Endnote1[0]",
+   "field_type": "Button",
+   "tooltip": "Endnote1",
+   "page": 1,
+   "box": [
+    212.5,
+    1737.5,
+    362.5,
+    1787.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 7,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_hdrrow[0].cell2[0].Endnote2[0]",
+   "field_type": "Button",
+   "tooltip": "Endnote2",
+   "page": 1,
+   "box": [
+    400.0,
+    1625.0,
+    550.0,
+    1675.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 8,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_hdrrow[0].cell3[0].Endnote3[0]",
+   "field_type": "Button",
+   "tooltip": "Endnote3",
+   "page": 1,
+   "box": [
+    687.5,
+    1587.5,
+    837.5,
+    1637.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 9,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row1[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Column 1. Line 100. Class number of eligible Yukon mining asset. Row 1. ",
+   "page": 1,
+   "box": [
+    141.7,
+    1941.7,
+    333.3,
+    1983.3
+   ],
+   "match": "matched",
+   "record": "p1-15",
+   "iou": 0.799,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 10,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row1[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Column 2. Line 105. Prescribed inclusion rate. Row 1.",
+   "page": 1,
+   "box": [
+    341.7,
+    1941.7,
+    545.8,
+    1983.3
+   ],
+   "match": "matched",
+   "record": "p1-16",
+   "iou": 0.801,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 11,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row1[0].cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Column 3. Line 108. Prescribed fraction. Row 1.",
+   "page": 1,
+   "box": [
+    554.2,
+    1941.7,
+    845.8,
+    1983.3
+   ],
+   "match": "matched",
+   "record": "p1-17",
+   "iou": 0.81,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 12,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row1[0].cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Column 4. Line 110. Undepreciated capital cost at the end of the year. Enter amount from line 220 of Schedule 8, Capital cost allowance, CCA, that relates to the eligible Yukon mining asset. Row 1.",
+   "page": 1,
+   "box": [
+    854.2,
+    1941.7,
+    1258.3,
+    1983.3
+   ],
+   "match": "matched",
+   "record": "p1-18",
+   "iou": 0.816,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 13,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row1[0].cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Column 5. Line 115. Capital cost allowance. Enter amount from line 217 of Schedule 8 that relates to the eligible Yukon mining asset. Row 1.",
+   "page": 1,
+   "box": [
+    1266.7,
+    1941.7,
+    1745.8,
+    1983.3
+   ],
+   "match": "matched",
+   "record": "p1-19",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 14,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row1[0].cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Column 6. Column 4 plus column 5. Row 1.",
+   "page": 1,
+   "box": [
+    1754.2,
+    1941.7,
+    2020.8,
+    1983.3
+   ],
+   "match": "matched",
+   "record": "p1-20",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 15,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row1[0].cell7[0]",
+   "field_type": "Text",
+   "tooltip": "Column 7. Line 120. Eligible Yukon undepreciated capital cost at the end of the year for eligible Yukon mining assets. Column 2 multiplied by column 3 multiplied by column 6. Row 1.",
+   "page": 1,
+   "box": [
+    2029.2,
+    1941.7,
+    2395.8,
+    1983.3
+   ],
+   "match": "matched",
+   "record": "p1-21",
+   "iou": 0.815,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 16,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row2[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Column 1. Line 100. Class number of eligible Yukon mining asset. Row 2.",
+   "page": 1,
+   "box": [
+    141.7,
+    1991.7,
+    333.3,
+    2033.3
+   ],
+   "match": "matched",
+   "record": "p1-22",
+   "iou": 0.799,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 17,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row2[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Column 2. Line 105. Prescribed inclusion rate. Row 2.",
+   "page": 1,
+   "box": [
+    341.7,
+    1991.7,
+    545.8,
+    2033.3
+   ],
+   "match": "matched",
+   "record": "p1-23",
+   "iou": 0.801,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 18,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row2[0].cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Column 3. Line 108. Prescribed fraction. Row 2.",
+   "page": 1,
+   "box": [
+    554.2,
+    1991.7,
+    845.8,
+    2033.3
+   ],
+   "match": "matched",
+   "record": "p1-24",
+   "iou": 0.81,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 19,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row2[0].cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Column 4. Line 110. Undepreciated capital cost at the end of the year. Enter amount from line 220 of Schedule 8, Capital cost allowance, CCA, that relates to the eligible Yukon mining asset. Row 2.",
+   "page": 1,
+   "box": [
+    854.2,
+    1991.7,
+    1258.3,
+    2033.3
+   ],
+   "match": "matched",
+   "record": "p1-25",
+   "iou": 0.816,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 20,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row2[0].cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Column 5. Line 115. Capital cost allowance. Enter amount from line 217 of Schedule 8 that relates to the eligible Yukon mining asset. Row 2.",
+   "page": 1,
+   "box": [
+    1266.7,
+    1991.7,
+    1745.8,
+    2033.3
+   ],
+   "match": "matched",
+   "record": "p1-26",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 21,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row2[0].cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Column 6. Column 4 plus column 5. Row 2.",
+   "page": 1,
+   "box": [
+    1754.2,
+    1991.7,
+    2020.8,
+    2033.3
+   ],
+   "match": "matched",
+   "record": "p1-27",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 22,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row2[0].cell7[0]",
+   "field_type": "Text",
+   "tooltip": "Column 7. Line 120. Eligible Yukon undepreciated capital cost at the end of the year for eligible Yukon mining assets. Column 2 multiplied by column 3 multiplied by column 6. Row 2.",
+   "page": 1,
+   "box": [
+    2029.2,
+    1991.7,
+    2395.8,
+    2033.3
+   ],
+   "match": "matched",
+   "record": "p1-28",
+   "iou": 0.815,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 23,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row3[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Column 1. Line 100. Class number of eligible Yukon mining asset. Row 3.",
+   "page": 1,
+   "box": [
+    141.7,
+    2041.7,
+    333.3,
+    2083.3
+   ],
+   "match": "matched",
+   "record": "p1-29",
+   "iou": 0.799,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 24,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row3[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Column 2. Line 105. Prescribed inclusion rate. Row 3.",
+   "page": 1,
+   "box": [
+    341.7,
+    2041.7,
+    545.8,
+    2083.3
+   ],
+   "match": "matched",
+   "record": "p1-30",
+   "iou": 0.801,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 25,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row3[0].cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Column 3. Line 108. Prescribed fraction. Row 3.",
+   "page": 1,
+   "box": [
+    554.2,
+    2041.7,
+    845.8,
+    2083.3
+   ],
+   "match": "matched",
+   "record": "p1-31",
+   "iou": 0.81,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 26,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row3[0].cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Column 4. Line 110. Undepreciated capital cost at the end of the year. Enter amount from line 220 of Schedule 8, Capital cost allowance, CCA, that relates to the eligible Yukon mining asset. Row 3.",
+   "page": 1,
+   "box": [
+    854.2,
+    2041.7,
+    1258.3,
+    2083.3
+   ],
+   "match": "matched",
+   "record": "p1-32",
+   "iou": 0.816,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 27,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row3[0].cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Column 5. Line 115. Capital cost allowance. Enter amount from line 217 of Schedule 8 that relates to the eligible Yukon mining asset. Row 3.",
+   "page": 1,
+   "box": [
+    1266.7,
+    2041.7,
+    1745.8,
+    2083.3
+   ],
+   "match": "matched",
+   "record": "p1-33",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 28,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row3[0].cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Column 6. Column 4 plus column 5. Row 3.",
+   "page": 1,
+   "box": [
+    1754.2,
+    2041.7,
+    2020.8,
+    2083.3
+   ],
+   "match": "matched",
+   "record": "p1-34",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 29,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row3[0].cell7[0]",
+   "field_type": "Text",
+   "tooltip": "Column 7. Line 120. Eligible Yukon undepreciated capital cost at the end of the year for eligible Yukon mining assets. Column 2 multiplied by column 3 multiplied by column 6. Row 3.",
+   "page": 1,
+   "box": [
+    2029.2,
+    2041.7,
+    2395.8,
+    2083.3
+   ],
+   "match": "matched",
+   "record": "p1-35",
+   "iou": 0.815,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 30,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row4[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Column 1. Line 100. Class number of eligible Yukon mining asset. Row 4.",
+   "page": 1,
+   "box": [
+    141.7,
+    2091.7,
+    333.3,
+    2133.3
+   ],
+   "match": "matched",
+   "record": "p1-36",
+   "iou": 0.799,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 31,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row4[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Column 2. Line 105. Prescribed inclusion rate. Row 4.",
+   "page": 1,
+   "box": [
+    341.7,
+    2091.7,
+    545.8,
+    2133.3
+   ],
+   "match": "matched",
+   "record": "p1-37",
+   "iou": 0.801,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 32,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row4[0].cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Column 3. Line 108. Prescribed fraction. Row 4.",
+   "page": 1,
+   "box": [
+    554.2,
+    2091.7,
+    845.8,
+    2133.3
+   ],
+   "match": "matched",
+   "record": "p1-38",
+   "iou": 0.81,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 33,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row4[0].cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Column 4. Line 110. Undepreciated capital cost at the end of the year. Enter amount from line 220 of Schedule 8, Capital cost allowance, CCA, that relates to the eligible Yukon mining asset. Row 4.",
+   "page": 1,
+   "box": [
+    854.2,
+    2091.7,
+    1258.3,
+    2133.3
+   ],
+   "match": "matched",
+   "record": "p1-39",
+   "iou": 0.816,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 34,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row4[0].cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Column 5. Line 115. Capital cost allowance. Enter amount from line 217 of Schedule 8 that relates to the eligible Yukon mining asset. Row 4.",
+   "page": 1,
+   "box": [
+    1266.7,
+    2091.7,
+    1745.8,
+    2133.3
+   ],
+   "match": "matched",
+   "record": "p1-40",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 35,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row4[0].cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Column 6. Column 4 plus column 5. Row 4.",
+   "page": 1,
+   "box": [
+    1754.2,
+    2091.7,
+    2020.8,
+    2133.3
+   ],
+   "match": "matched",
+   "record": "p1-41",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 36,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row4[0].cell7[0]",
+   "field_type": "Text",
+   "tooltip": "Column 7. Line 120. Eligible Yukon undepreciated capital cost at the end of the year for eligible Yukon mining assets. Column 2 multiplied by column 3 multiplied by column 6. Row 4.",
+   "page": 1,
+   "box": [
+    2029.2,
+    2091.7,
+    2395.8,
+    2133.3
+   ],
+   "match": "matched",
+   "record": "p1-42",
+   "iou": 0.815,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 37,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row5[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Column 1. Line 100. Class number of eligible Yukon mining asset. Row 5.",
+   "page": 1,
+   "box": [
+    141.7,
+    2141.7,
+    333.3,
+    2183.3
+   ],
+   "match": "matched",
+   "record": "p1-43",
+   "iou": 0.799,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 38,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row5[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Column 2. Line 105. Prescribed inclusion rate. Row 5.",
+   "page": 1,
+   "box": [
+    341.7,
+    2141.7,
+    545.8,
+    2183.3
+   ],
+   "match": "matched",
+   "record": "p1-44",
+   "iou": 0.801,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 39,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row5[0].cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Column 3. Line 108. Prescribed fraction. Row 5.",
+   "page": 1,
+   "box": [
+    554.2,
+    2141.7,
+    845.8,
+    2183.3
+   ],
+   "match": "matched",
+   "record": "p1-45",
+   "iou": 0.81,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 40,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row5[0].cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Column 4. Line 110. Undepreciated capital cost at the end of the year. Enter amount from line 220 of Schedule 8, Capital cost allowance, CCA, that relates to the eligible Yukon mining asset. Row 5.",
+   "page": 1,
+   "box": [
+    854.2,
+    2141.7,
+    1258.3,
+    2183.3
+   ],
+   "match": "matched",
+   "record": "p1-46",
+   "iou": 0.816,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 41,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row5[0].cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Column 5. Line 115. Capital cost allowance. Enter amount from line 217 of Schedule 8 that relates to the eligible Yukon mining asset. Row 5.",
+   "page": 1,
+   "box": [
+    1266.7,
+    2141.7,
+    1745.8,
+    2183.3
+   ],
+   "match": "matched",
+   "record": "p1-47",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 42,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row5[0].cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Column 6. Column 4 plus column 5. Row 5.",
+   "page": 1,
+   "box": [
+    1754.2,
+    2141.7,
+    2020.8,
+    2183.3
+   ],
+   "match": "matched",
+   "record": "p1-48",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 43,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row5[0].cell7[0]",
+   "field_type": "Text",
+   "tooltip": "Column 7. Line 120. Eligible Yukon undepreciated capital cost at the end of the year for eligible Yukon mining assets. Column 2 multiplied by column 3 multiplied by column 6. Row 5.",
+   "page": 1,
+   "box": [
+    2029.2,
+    2141.7,
+    2395.8,
+    2183.3
+   ],
+   "match": "matched",
+   "record": "p1-49",
+   "iou": 0.815,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 44,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row6[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Column 1. Line 100. Class number of eligible Yukon mining asset. Row 6.",
+   "page": 1,
+   "box": [
+    141.7,
+    2191.6,
+    333.3,
+    2233.3
+   ],
+   "match": "matched",
+   "record": "p1-50",
+   "iou": 0.799,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 45,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row6[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Column 2. Line 105. Prescribed inclusion rate. Row 6.",
+   "page": 1,
+   "box": [
+    341.7,
+    2191.6,
+    545.8,
+    2233.3
+   ],
+   "match": "matched",
+   "record": "p1-51",
+   "iou": 0.801,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 46,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row6[0].cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Column 3. Line 108. Prescribed fraction. Row 6.",
+   "page": 1,
+   "box": [
+    554.2,
+    2191.6,
+    845.8,
+    2233.3
+   ],
+   "match": "matched",
+   "record": "p1-52",
+   "iou": 0.81,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 47,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row6[0].cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Column 4. Line 110. Undepreciated capital cost at the end of the year. Enter amount from line 220 of Schedule 8, Capital cost allowance, CCA, that relates to the eligible Yukon mining asset. Row 6.",
+   "page": 1,
+   "box": [
+    854.2,
+    2191.6,
+    1258.3,
+    2233.3
+   ],
+   "match": "matched",
+   "record": "p1-53",
+   "iou": 0.816,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 48,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row6[0].cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Column 5. Line 115. Capital cost allowance. Enter amount from line 217 of Schedule 8 that relates to the eligible Yukon mining asset. Row 6.",
+   "page": 1,
+   "box": [
+    1266.7,
+    2191.6,
+    1745.8,
+    2233.3
+   ],
+   "match": "matched",
+   "record": "p1-54",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 49,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row6[0].cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Column 6. Column 4 plus column 5. Row 6.",
+   "page": 1,
+   "box": [
+    1754.2,
+    2191.6,
+    2020.8,
+    2233.3
+   ],
+   "match": "matched",
+   "record": "p1-55",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 50,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row6[0].cell7[0]",
+   "field_type": "Text",
+   "tooltip": "Column 7. Line 120. Eligible Yukon undepreciated capital cost at the end of the year for eligible Yukon mining assets. Column 2 multiplied by column 3 multiplied by column 6. Row 6.",
+   "page": 1,
+   "box": [
+    2029.2,
+    2191.6,
+    2395.8,
+    2233.3
+   ],
+   "match": "matched",
+   "record": "p1-56",
+   "iou": 0.815,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 51,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row7[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Column 1. Line 100. Class number of eligible Yukon mining asset. Row 7.",
+   "page": 1,
+   "box": [
+    141.7,
+    2241.6,
+    333.3,
+    2283.3
+   ],
+   "match": "matched",
+   "record": "p1-57",
+   "iou": 0.799,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 52,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row7[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Column 2. Line 105. Prescribed inclusion rate. Row 7.",
+   "page": 1,
+   "box": [
+    341.7,
+    2241.6,
+    545.8,
+    2283.3
+   ],
+   "match": "matched",
+   "record": "p1-58",
+   "iou": 0.801,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 53,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row7[0].cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Column 3. Line 108. Prescribed fraction. Row 7.",
+   "page": 1,
+   "box": [
+    554.2,
+    2241.6,
+    845.8,
+    2283.3
+   ],
+   "match": "matched",
+   "record": "p1-59",
+   "iou": 0.81,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 54,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row7[0].cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Column 4. Line 110. Undepreciated capital cost at the end of the year. Enter amount from line 220 of Schedule 8, Capital cost allowance, CCA, that relates to the eligible Yukon mining asset. Row 7.",
+   "page": 1,
+   "box": [
+    854.2,
+    2241.6,
+    1258.3,
+    2283.3
+   ],
+   "match": "matched",
+   "record": "p1-60",
+   "iou": 0.816,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 55,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row7[0].cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Column 5. Line 115. Capital cost allowance. Enter amount from line 217 of Schedule 8 that relates to the eligible Yukon mining asset. Row 7.",
+   "page": 1,
+   "box": [
+    1266.7,
+    2241.6,
+    1745.8,
+    2283.3
+   ],
+   "match": "matched",
+   "record": "p1-61",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 56,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row7[0].cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Column 6. Column 4 plus column 5. Row 7.",
+   "page": 1,
+   "box": [
+    1754.2,
+    2241.6,
+    2020.8,
+    2283.3
+   ],
+   "match": "matched",
+   "record": "p1-62",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 57,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row7[0].cell7[0]",
+   "field_type": "Text",
+   "tooltip": "Column 7. Line 120. Eligible Yukon undepreciated capital cost at the end of the year for eligible Yukon mining assets. Column 2 multiplied by column 3 multiplied by column 6. Row 7.",
+   "page": 1,
+   "box": [
+    2029.2,
+    2241.6,
+    2395.8,
+    2283.3
+   ],
+   "match": "matched",
+   "record": "p1-63",
+   "iou": 0.815,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 58,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row8[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Column 1. Line 100. Class number of eligible Yukon mining asset. Row 8.",
+   "page": 1,
+   "box": [
+    141.7,
+    2291.6,
+    333.3,
+    2333.3
+   ],
+   "match": "matched",
+   "record": "p1-64",
+   "iou": 0.799,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 59,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row8[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Column 2. Line 105. Prescribed inclusion rate. Row 8.",
+   "page": 1,
+   "box": [
+    341.7,
+    2291.6,
+    545.8,
+    2333.3
+   ],
+   "match": "matched",
+   "record": "p1-65",
+   "iou": 0.801,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 60,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row8[0].cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Column 3. Line 108. Prescribed fraction. Row 8.",
+   "page": 1,
+   "box": [
+    554.2,
+    2291.6,
+    845.8,
+    2333.3
+   ],
+   "match": "matched",
+   "record": "p1-66",
+   "iou": 0.81,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 61,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row8[0].cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Column 4. Line 110. Undepreciated capital cost at the end of the year. Enter amount from line 220 of Schedule 8, Capital cost allowance, CCA, that relates to the eligible Yukon mining asset. Row 8.",
+   "page": 1,
+   "box": [
+    854.2,
+    2291.6,
+    1258.3,
+    2333.3
+   ],
+   "match": "matched",
+   "record": "p1-67",
+   "iou": 0.816,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 62,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row8[0].cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Column 5. Line 115. Capital cost allowance. Enter amount from line 217 of Schedule 8 that relates to the eligible Yukon mining asset. Row 8.",
+   "page": 1,
+   "box": [
+    1266.7,
+    2291.6,
+    1745.8,
+    2333.3
+   ],
+   "match": "matched",
+   "record": "p1-68",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 63,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row8[0].cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Column 6. Column 4 plus column 5. Row 8.",
+   "page": 1,
+   "box": [
+    1754.2,
+    2291.6,
+    2020.8,
+    2333.3
+   ],
+   "match": "matched",
+   "record": "p1-69",
+   "iou": 0.808,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 64,
+   "field_name": "form1[0].Page1[0].Prt1[0].Table[0].Table_row8[0].cell7[0]",
+   "field_type": "Text",
+   "tooltip": "Column 7. Line 120. Eligible Yukon undepreciated capital cost at the end of the year for eligible Yukon mining assets. Column 2 multiplied by column 3 multiplied by column 6. Row 8.",
+   "page": 1,
+   "box": [
+    2029.2,
+    2291.6,
+    2395.8,
+    2333.3
+   ],
+   "match": "matched",
+   "record": "p1-70",
+   "iou": 0.815,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 65,
+   "field_name": "form1[0].Page1[0].Prt1[0].Total_inpt3[0]",
+   "field_type": "Text",
+   "tooltip": "Amount A. Total of column 7. Instance 1.",
+   "page": 1,
+   "box": [
+    2029.2,
+    2341.7,
+    2395.8,
+    2383.3
+   ],
+   "match": "matched",
+   "record": "p1-71",
+   "iou": 0.782,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 66,
+   "field_name": "form1[0].Page1[0].Prt1[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Amount A. Instance 2.",
+   "page": 1,
+   "box": [
+    266.7,
+    2462.5,
+    533.3,
+    2508.3
+   ],
+   "match": "matched",
+   "record": "p1-72",
+   "iou": 0.733,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 67,
+   "field_name": "form1[0].Page1[0].Prt1[0].Endnote4[0]",
+   "field_type": "Button",
+   "tooltip": "Endnote4",
+   "page": 1,
+   "box": [
+    1012.5,
+    2462.5,
+    1162.5,
+    2512.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 68,
+   "field_name": "form1[0].Page1[0].Prt1[0].Amount_BRF[0]",
+   "field_type": "Text",
+   "tooltip": "Line 130. Prescribed mining adjustment factor.",
+   "page": 1,
+   "box": [
+    1254.2,
+    2462.5,
+    1545.8,
+    2508.3
+   ],
+   "match": "matched",
+   "record": "p1-73",
+   "iou": 0.738,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 69,
+   "field_name": "form1[0].Page1[0].Prt1[0].Amount_B[0]",
+   "field_type": "Text",
+   "tooltip": "Amount B. Eligible Yukon mining undepreciated capital cost. Amount A multiplied by line 130.",
+   "page": 1,
+   "box": [
+    2104.2,
+    2462.5,
+    2395.8,
+    2508.3
+   ],
+   "match": "matched",
+   "record": "p1-74",
+   "iou": 0.738,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 70,
+   "field_name": "form1[0].Page1[0].amount_150[0].Endnote5[0]",
+   "field_type": "Button",
+   "tooltip": "Endnote5",
+   "page": 1,
+   "box": [
+    912.5,
+    2662.5,
+    1062.5,
+    2712.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 71,
+   "field_name": "form1[0].Page1[0].amount_150[0].Line_150[0]",
+   "field_type": "Text",
+   "tooltip": "Line 150. Eligible Yukon mining undepreciated capital cost allocated from partnerships.",
+   "page": 1,
+   "box": [
+    2104.2,
+    2650.0,
+    2395.8,
+    2695.8
+   ],
+   "match": "matched",
+   "record": "p1-78",
+   "iou": 0.738,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 72,
+   "field_name": "form1[0].Page1[0].Prt3[0].Numeric_Amt_C[0]",
+   "field_type": "Text",
+   "tooltip": "Amount C. Total eligible Yukon mining undepreciated capital cost. Amount B plus line 150. Instance 1.",
+   "page": 1,
+   "box": [
+    2104.2,
+    2825.0,
+    2395.8,
+    2870.8
+   ],
+   "match": "matched",
+   "record": "p1-82",
+   "iou": 0.738,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 73,
+   "field_name": "form1[0].Page1[0].Prt3[0].Endnote6[0]",
+   "field_type": "Button",
+   "tooltip": "Endnote6",
+   "page": 1,
+   "box": [
+    725.0,
+    2900.0,
+    875.0,
+    2950.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 74,
+   "field_name": "form1[0].Page1[0].Prt3[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Amount C. Instance 2.",
+   "page": 1,
+   "box": [
+    266.7,
+    2975.0,
+    545.8,
+    3020.8
+   ],
+   "match": "matched",
+   "record": "p1-84",
+   "iou": 0.735,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 75,
+   "field_name": "form1[0].Page1[0].Prt3[0].Endnote7[0]",
+   "field_type": "Button",
+   "tooltip": "Endnote7",
+   "page": 1,
+   "box": [
+    925.0,
+    2975.0,
+    1075.0,
+    3025.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 76,
+   "field_name": "form1[0].Page1[0].Prt3[0].Amount_BRF[0]",
+   "field_type": "Text",
+   "tooltip": "Line 175. Mining business rebate factor.",
+   "page": 1,
+   "box": [
+    1166.7,
+    2975.0,
+    1458.3,
+    3020.8
+   ],
+   "match": "matched",
+   "record": "p1-85",
+   "iou": 0.735,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 77,
+   "field_name": "form1[0].Page1[0].Prt3[0].Amount_D[0]",
+   "field_type": "Text",
+   "tooltip": "Amount D. Yukon mining business carbon price rebate. Amount C multiplied by line 175. Enter amount D on line 696 of Schedule 5, Tax Calculation Supplementary \u2013 Corporations.",
+   "page": 1,
+   "box": [
+    2104.2,
+    2975.0,
+    2395.8,
+    3020.8
+   ],
+   "match": "matched",
+   "record": "p1-86",
+   "iou": 0.738,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 78,
+   "field_name": "form1[0].#pageSet[0].Page1[1].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 2,
+   "box": [
+    2137.5,
+    12.5,
+    2475.0,
+    62.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 79,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_hdrrow[0].cell1[0].Endnote8[0]",
+   "field_type": "Button",
+   "tooltip": "Endnote8",
+   "page": 2,
+   "box": [
+    212.5,
+    525.0,
+    362.5,
+    575.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 80,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_hdrrow[0].cell2[0].Endnote9[0]",
+   "field_type": "Button",
+   "tooltip": "Endnote9",
+   "page": 2,
+   "box": [
+    400.0,
+    450.0,
+    550.0,
+    500.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 81,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_hdrrow[0].cell3[0].Endnote3[0]",
+   "field_type": "Button",
+   "tooltip": "Endnote3",
+   "page": 2,
+   "box": [
+    687.5,
+    412.5,
+    837.5,
+    462.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 82,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row1[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Column 1. Line 200. Class number of eligible Yukon asset. Row 1. ",
+   "page": 2,
+   "box": [
+    141.7,
+    766.7,
+    333.3,
+    808.3
+   ],
+   "match": "matched",
+   "record": "p2-6",
+   "iou": 0.799,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 83,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row1[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Column 2. Line 205. Prescribed inclusion rate. Row 1.",
+   "page": 2,
+   "box": [
+    341.7,
+    766.7,
+    545.8,
+    808.3
+   ],
+   "match": "matched",
+   "record": "p2-7",
+   "iou": 0.801,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 84,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row1[0].cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Column 3. Line 208. Prescribed fraction. Row 1.",
+   "page": 2,
+   "box": [
+    554.2,
+    766.7,
+    845.8,
+    808.3
+   ],
+   "match": "matched",
+   "record": "p2-8",
+   "iou": 0.81,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 85,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row1[0].cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Column 4. Line 210. Undepreciated capital cost at the end of the year. Enter amount from line 220 of Schedule 8 that relates to the eligible Yukon asset. Row 1.",
+   "page": 2,
+   "box": [
+    854.2,
+    766.7,
+    1258.3,
+    808.3
+   ],
+   "match": "matched",
+   "record": "p2-9",
+   "iou": 0.816,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 86,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row1[0].cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Column 5. Line 215. Capital cost allowance. Enter amount from line 217 of Schedule 8 that relates to the eligible Yukon asset. Row 1.",
+   "page": 2,
+   "box": [
+    1266.7,
+    766.7,
+    1745.8,
+    808.3
+   ],
+   "match": "matched",
+   "record": "p2-10",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 87,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row1[0].cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Column 6. Column 4 plus column 5. Row 1.",
+   "page": 2,
+   "box": [
+    1754.2,
+    766.7,
+    2095.8,
+    808.3
+   ],
+   "match": "matched",
+   "record": "p2-11",
+   "iou": 0.813,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 88,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row1[0].cell7[0]",
+   "field_type": "Text",
+   "tooltip": "Column 7. Line 220. Eligible Yukon undepreciated capital cost at the end of the year. Column 2 multiplied by column 3 multiplied by column 6. Row 1.",
+   "page": 2,
+   "box": [
+    2104.2,
+    766.7,
+    2395.8,
+    808.3
+   ],
+   "match": "matched",
+   "record": "p2-12",
+   "iou": 0.81,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 89,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row2[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Column 1. Line 200. Class number of eligible Yukon asset. Row 2. ",
+   "page": 2,
+   "box": [
+    141.7,
+    816.7,
+    333.3,
+    858.3
+   ],
+   "match": "matched",
+   "record": "p2-13",
+   "iou": 0.799,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 90,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row2[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Column 2. Line 205. Prescribed inclusion rate. Row 2.",
+   "page": 2,
+   "box": [
+    341.7,
+    816.7,
+    545.8,
+    858.3
+   ],
+   "match": "matched",
+   "record": "p2-14",
+   "iou": 0.801,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 91,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row2[0].cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Column 3. Line 208. Prescribed fraction. Row 2.",
+   "page": 2,
+   "box": [
+    554.2,
+    816.7,
+    845.8,
+    858.3
+   ],
+   "match": "matched",
+   "record": "p2-15",
+   "iou": 0.81,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 92,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row2[0].cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Column 4. Line 210. Undepreciated capital cost at the end of the year. Enter amount from line 220 of Schedule 8 that relates to the eligible Yukon asset. Row 2.",
+   "page": 2,
+   "box": [
+    854.2,
+    816.7,
+    1258.3,
+    858.3
+   ],
+   "match": "matched",
+   "record": "p2-16",
+   "iou": 0.816,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 93,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row2[0].cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Column 5. Line 215. Capital cost allowance. Enter amount from line 217 of Schedule 8 that relates to the eligible Yukon asset. Row 2.",
+   "page": 2,
+   "box": [
+    1266.7,
+    816.7,
+    1745.8,
+    858.3
+   ],
+   "match": "matched",
+   "record": "p2-17",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 94,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row2[0].cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Column 6. Column 4 plus column 5. Row 2.",
+   "page": 2,
+   "box": [
+    1754.2,
+    816.7,
+    2095.8,
+    858.3
+   ],
+   "match": "matched",
+   "record": "p2-18",
+   "iou": 0.813,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 95,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row2[0].cell7[0]",
+   "field_type": "Text",
+   "tooltip": "Column 7. Line 220. Eligible Yukon undepreciated capital cost at the end of the year. Column 2 multiplied by column 3 multiplied by column 6. Row 2.",
+   "page": 2,
+   "box": [
+    2104.2,
+    816.7,
+    2395.8,
+    858.3
+   ],
+   "match": "matched",
+   "record": "p2-19",
+   "iou": 0.81,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 96,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row3[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Column 1. Line 200. Class number of eligible Yukon asset. Row 3. ",
+   "page": 2,
+   "box": [
+    141.7,
+    866.7,
+    333.3,
+    908.3
+   ],
+   "match": "matched",
+   "record": "p2-20",
+   "iou": 0.799,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 97,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row3[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Column 2. Line 205. Prescribed inclusion rate. Row 3.",
+   "page": 2,
+   "box": [
+    341.7,
+    866.7,
+    545.8,
+    908.3
+   ],
+   "match": "matched",
+   "record": "p2-21",
+   "iou": 0.801,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 98,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row3[0].cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Column 3. Line 208. Prescribed fraction. Row 3.",
+   "page": 2,
+   "box": [
+    554.2,
+    866.7,
+    845.8,
+    908.3
+   ],
+   "match": "matched",
+   "record": "p2-22",
+   "iou": 0.81,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 99,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row3[0].cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Column 4. Line 210. Undepreciated capital cost at the end of the year. Enter amount from line 220 of Schedule 8 that relates to the eligible Yukon asset. Row 3.",
+   "page": 2,
+   "box": [
+    854.2,
+    866.7,
+    1258.3,
+    908.3
+   ],
+   "match": "matched",
+   "record": "p2-23",
+   "iou": 0.816,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 100,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row3[0].cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Column 5. Line 215. Capital cost allowance. Enter amount from line 217 of Schedule 8 that relates to the eligible Yukon asset. Row 3.",
+   "page": 2,
+   "box": [
+    1266.7,
+    866.7,
+    1745.8,
+    908.3
+   ],
+   "match": "matched",
+   "record": "p2-24",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 101,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row3[0].cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Column 6. Column 4 plus column 5. Row 3.",
+   "page": 2,
+   "box": [
+    1754.2,
+    866.7,
+    2095.8,
+    908.3
+   ],
+   "match": "matched",
+   "record": "p2-25",
+   "iou": 0.813,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 102,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row3[0].cell7[0]",
+   "field_type": "Text",
+   "tooltip": "Column 7. Line 220. Eligible Yukon undepreciated capital cost at the end of the year. Column 2 multiplied by column 3 multiplied by column 6. Row 3.",
+   "page": 2,
+   "box": [
+    2104.2,
+    866.7,
+    2395.8,
+    908.3
+   ],
+   "match": "matched",
+   "record": "p2-26",
+   "iou": 0.81,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 103,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row4[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Column 1. Line 200. Class number of eligible Yukon asset. Row 4. ",
+   "page": 2,
+   "box": [
+    141.7,
+    916.7,
+    333.3,
+    958.3
+   ],
+   "match": "matched",
+   "record": "p2-27",
+   "iou": 0.799,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 104,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row4[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Column 2. Line 205. Prescribed inclusion rate. Row 4.",
+   "page": 2,
+   "box": [
+    341.7,
+    916.7,
+    545.8,
+    958.3
+   ],
+   "match": "matched",
+   "record": "p2-28",
+   "iou": 0.801,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 105,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row4[0].cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Column 3. Line 208. Prescribed fraction. Row 4.",
+   "page": 2,
+   "box": [
+    554.2,
+    916.7,
+    845.8,
+    958.3
+   ],
+   "match": "matched",
+   "record": "p2-29",
+   "iou": 0.81,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 106,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row4[0].cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Column 4. Line 210. Undepreciated capital cost at the end of the year. Enter amount from line 220 of Schedule 8 that relates to the eligible Yukon asset. Row 4.",
+   "page": 2,
+   "box": [
+    854.2,
+    916.7,
+    1258.3,
+    958.3
+   ],
+   "match": "matched",
+   "record": "p2-30",
+   "iou": 0.816,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 107,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row4[0].cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Column 5. Line 215. Capital cost allowance. Enter amount from line 217 of Schedule 8 that relates to the eligible Yukon asset. Row 4.",
+   "page": 2,
+   "box": [
+    1266.7,
+    916.7,
+    1745.8,
+    958.3
+   ],
+   "match": "matched",
+   "record": "p2-31",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 108,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row4[0].cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Column 6. Column 4 plus column 5. Row 4.",
+   "page": 2,
+   "box": [
+    1754.2,
+    916.7,
+    2095.8,
+    958.3
+   ],
+   "match": "matched",
+   "record": "p2-32",
+   "iou": 0.813,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 109,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row4[0].cell7[0]",
+   "field_type": "Text",
+   "tooltip": "Column 7. Line 220. Eligible Yukon undepreciated capital cost at the end of the year. Column 2 multiplied by column 3 multiplied by column 6. Row 4.",
+   "page": 2,
+   "box": [
+    2104.2,
+    916.7,
+    2395.8,
+    958.3
+   ],
+   "match": "matched",
+   "record": "p2-33",
+   "iou": 0.81,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 110,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row5[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Column 1. Line 200. Class number of eligible Yukon asset. Row 5. ",
+   "page": 2,
+   "box": [
+    141.7,
+    966.7,
+    333.3,
+    1008.3
+   ],
+   "match": "matched",
+   "record": "p2-34",
+   "iou": 0.799,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 111,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row5[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Column 2. Line 205. Prescribed inclusion rate. Row 5.",
+   "page": 2,
+   "box": [
+    341.7,
+    966.7,
+    545.8,
+    1008.3
+   ],
+   "match": "matched",
+   "record": "p2-35",
+   "iou": 0.801,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 112,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row5[0].cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Column 3. Line 208. Prescribed fraction. Row 5.",
+   "page": 2,
+   "box": [
+    554.2,
+    966.7,
+    845.8,
+    1008.3
+   ],
+   "match": "matched",
+   "record": "p2-36",
+   "iou": 0.81,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 113,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row5[0].cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Column 4. Line 210. Undepreciated capital cost at the end of the year. Enter amount from line 220 of Schedule 8 that relates to the eligible Yukon asset. Row 5.",
+   "page": 2,
+   "box": [
+    854.2,
+    966.7,
+    1258.3,
+    1008.3
+   ],
+   "match": "matched",
+   "record": "p2-37",
+   "iou": 0.816,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 114,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row5[0].cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Column 5. Line 215. Capital cost allowance. Enter amount from line 217 of Schedule 8 that relates to the eligible Yukon asset. Row 5.",
+   "page": 2,
+   "box": [
+    1266.7,
+    966.7,
+    1745.8,
+    1008.3
+   ],
+   "match": "matched",
+   "record": "p2-38",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 115,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row5[0].cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Column 6. Column 4 plus column 5. Row 5.",
+   "page": 2,
+   "box": [
+    1754.2,
+    966.7,
+    2095.8,
+    1008.3
+   ],
+   "match": "matched",
+   "record": "p2-39",
+   "iou": 0.813,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 116,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row5[0].cell7[0]",
+   "field_type": "Text",
+   "tooltip": "Column 7. Line 220. Eligible Yukon undepreciated capital cost at the end of the year. Column 2 multiplied by column 3 multiplied by column 6. Row 5.",
+   "page": 2,
+   "box": [
+    2104.2,
+    966.7,
+    2395.8,
+    1008.3
+   ],
+   "match": "matched",
+   "record": "p2-40",
+   "iou": 0.81,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 117,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row6[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Column 1. Line 200. Class number of eligible Yukon asset. Row 6. ",
+   "page": 2,
+   "box": [
+    141.7,
+    1016.7,
+    333.3,
+    1058.3
+   ],
+   "match": "matched",
+   "record": "p2-41",
+   "iou": 0.799,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 118,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row6[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Column 2. Line 205. Prescribed inclusion rate. Row 6.",
+   "page": 2,
+   "box": [
+    341.7,
+    1016.7,
+    545.8,
+    1058.3
+   ],
+   "match": "matched",
+   "record": "p2-42",
+   "iou": 0.801,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 119,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row6[0].cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Column 3. Line 208. Prescribed fraction. Row 6.",
+   "page": 2,
+   "box": [
+    554.2,
+    1016.7,
+    845.8,
+    1058.3
+   ],
+   "match": "matched",
+   "record": "p2-43",
+   "iou": 0.81,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 120,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row6[0].cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Column 4. Line 210. Undepreciated capital cost at the end of the year. Enter amount from line 220 of Schedule 8 that relates to the eligible Yukon asset. Row 6.",
+   "page": 2,
+   "box": [
+    854.2,
+    1016.7,
+    1258.3,
+    1058.3
+   ],
+   "match": "matched",
+   "record": "p2-44",
+   "iou": 0.816,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 121,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row6[0].cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Column 5. Line 215. Capital cost allowance. Enter amount from line 217 of Schedule 8 that relates to the eligible Yukon asset. Row 6.",
+   "page": 2,
+   "box": [
+    1266.7,
+    1016.7,
+    1745.8,
+    1058.3
+   ],
+   "match": "matched",
+   "record": "p2-45",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 122,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row6[0].cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Column 6. Column 4 plus column 5. Row 6.",
+   "page": 2,
+   "box": [
+    1754.2,
+    1016.7,
+    2095.8,
+    1058.3
+   ],
+   "match": "matched",
+   "record": "p2-46",
+   "iou": 0.813,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 123,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row6[0].cell7[0]",
+   "field_type": "Text",
+   "tooltip": "Column 7. Line 220. Eligible Yukon undepreciated capital cost at the end of the year. Column 2 multiplied by column 3 multiplied by column 6. Row 6.",
+   "page": 2,
+   "box": [
+    2104.2,
+    1016.7,
+    2395.8,
+    1058.3
+   ],
+   "match": "matched",
+   "record": "p2-47",
+   "iou": 0.81,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 124,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row7[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Column 1. Line 200. Class number of eligible Yukon asset. Row 7. ",
+   "page": 2,
+   "box": [
+    141.7,
+    1066.6,
+    333.3,
+    1108.3
+   ],
+   "match": "matched",
+   "record": "p2-48",
+   "iou": 0.799,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 125,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row7[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Column 2. Line 205. Prescribed inclusion rate. Row 7.",
+   "page": 2,
+   "box": [
+    341.7,
+    1066.6,
+    545.8,
+    1108.3
+   ],
+   "match": "matched",
+   "record": "p2-49",
+   "iou": 0.801,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 126,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row7[0].cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Column 3. Line 208. Prescribed fraction. Row 7.",
+   "page": 2,
+   "box": [
+    554.2,
+    1066.6,
+    845.8,
+    1108.3
+   ],
+   "match": "matched",
+   "record": "p2-50",
+   "iou": 0.81,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 127,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row7[0].cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Column 4. Line 210. Undepreciated capital cost at the end of the year. Enter amount from line 220 of Schedule 8 that relates to the eligible Yukon asset. Row 7.",
+   "page": 2,
+   "box": [
+    854.2,
+    1066.6,
+    1258.3,
+    1108.3
+   ],
+   "match": "matched",
+   "record": "p2-51",
+   "iou": 0.816,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 128,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row7[0].cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Column 5. Line 215. Capital cost allowance. Enter amount from line 217 of Schedule 8 that relates to the eligible Yukon asset. Row 7.",
+   "page": 2,
+   "box": [
+    1266.7,
+    1066.6,
+    1745.8,
+    1108.3
+   ],
+   "match": "matched",
+   "record": "p2-52",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 129,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row7[0].cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Column 6. Column 4 plus column 5. Row 7.",
+   "page": 2,
+   "box": [
+    1754.2,
+    1066.6,
+    2095.8,
+    1108.3
+   ],
+   "match": "matched",
+   "record": "p2-53",
+   "iou": 0.813,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 130,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row7[0].cell7[0]",
+   "field_type": "Text",
+   "tooltip": "Column 7. Line 220. Eligible Yukon undepreciated capital cost at the end of the year. Column 2 multiplied by column 3 multiplied by column 6. Row 7.",
+   "page": 2,
+   "box": [
+    2104.2,
+    1066.6,
+    2395.8,
+    1108.3
+   ],
+   "match": "matched",
+   "record": "p2-54",
+   "iou": 0.81,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 131,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row8[0].cell1[0]",
+   "field_type": "Text",
+   "tooltip": "Column 1. Line 200. Class number of eligible Yukon asset. Row 8. ",
+   "page": 2,
+   "box": [
+    141.7,
+    1116.6,
+    333.3,
+    1158.3
+   ],
+   "match": "matched",
+   "record": "p2-55",
+   "iou": 0.799,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 132,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row8[0].cell2[0]",
+   "field_type": "Text",
+   "tooltip": "Column 2. Line 205. Prescribed inclusion rate. Row 8.",
+   "page": 2,
+   "box": [
+    341.7,
+    1116.6,
+    545.8,
+    1158.3
+   ],
+   "match": "matched",
+   "record": "p2-56",
+   "iou": 0.801,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 133,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row8[0].cell3[0]",
+   "field_type": "Text",
+   "tooltip": "Column 3. Line 208. Prescribed fraction. Row 8.",
+   "page": 2,
+   "box": [
+    554.2,
+    1116.6,
+    845.8,
+    1158.3
+   ],
+   "match": "matched",
+   "record": "p2-57",
+   "iou": 0.81,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 134,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row8[0].cell4[0]",
+   "field_type": "Text",
+   "tooltip": "Column 4. Line 210. Undepreciated capital cost at the end of the year. Enter amount from line 220 of Schedule 8 that relates to the eligible Yukon asset. Row 8.",
+   "page": 2,
+   "box": [
+    854.2,
+    1116.6,
+    1258.3,
+    1158.3
+   ],
+   "match": "matched",
+   "record": "p2-58",
+   "iou": 0.816,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 135,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row8[0].cell5[0]",
+   "field_type": "Text",
+   "tooltip": "Column 5. Line 215. Capital cost allowance. Enter amount from line 217 of Schedule 8 that relates to the eligible Yukon asset. Row 8.",
+   "page": 2,
+   "box": [
+    1266.7,
+    1116.6,
+    1745.8,
+    1158.3
+   ],
+   "match": "matched",
+   "record": "p2-59",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 136,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row8[0].cell6[0]",
+   "field_type": "Text",
+   "tooltip": "Column 6. Column 4 plus column 5. Row 8.",
+   "page": 2,
+   "box": [
+    1754.2,
+    1116.6,
+    2095.8,
+    1158.3
+   ],
+   "match": "matched",
+   "record": "p2-60",
+   "iou": 0.813,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 137,
+   "field_name": "form1[0].Page2[0].Prt4[0].Part4_sf[0].Table[0].Table_row8[0].cell7[0]",
+   "field_type": "Text",
+   "tooltip": "Column 7. Line 220. Eligible Yukon undepreciated capital cost at the end of the year. Column 2 multiplied by column 3 multiplied by column 6. Row 8.",
+   "page": 2,
+   "box": [
+    2104.2,
+    1116.6,
+    2395.8,
+    1158.3
+   ],
+   "match": "matched",
+   "record": "p2-61",
+   "iou": 0.81,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 138,
+   "field_name": "form1[0].Page2[0].Prt4[0].Total_inpt3[0]",
+   "field_type": "Text",
+   "tooltip": "Amount E. Total of column 7. ",
+   "page": 2,
+   "box": [
+    2104.2,
+    1166.7,
+    2395.8,
+    1208.3
+   ],
+   "match": "matched",
+   "record": "p2-62",
+   "iou": 0.777,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 139,
+   "field_name": "form1[0].Page2[0].Prt_5[0].Endnote10[0]",
+   "field_type": "Button",
+   "tooltip": "Endnote10",
+   "page": 2,
+   "box": [
+    800.0,
+    1437.5,
+    950.0,
+    1487.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 140,
+   "field_name": "form1[0].Page2[0].Prt_5[0].Line_320[0]",
+   "field_type": "Text",
+   "tooltip": "Line 320. Eligible Yukon undepreciated capital cost allocated from partnerships. ",
+   "page": 2,
+   "box": [
+    2104.2,
+    1425.0,
+    2395.8,
+    1470.8
+   ],
+   "match": "matched",
+   "record": "p2-65",
+   "iou": 0.738,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 141,
+   "field_name": "form1[0].Page2[0].Prt6[0].Amt_F[0].Numeric_Amt_F[0]",
+   "field_type": "Text",
+   "tooltip": "Amount F. Total eligible Yukon undepreciated capital cost. Amount E plus line 320. Instance 1.",
+   "page": 2,
+   "box": [
+    2104.2,
+    1650.0,
+    2395.8,
+    1695.8
+   ],
+   "match": "matched",
+   "record": "p2-69",
+   "iou": 0.738,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 142,
+   "field_name": "form1[0].Page2[0].Prt6[0].Endnote6[0]",
+   "field_type": "Button",
+   "tooltip": "Endnote6",
+   "page": 2,
+   "box": [
+    712.5,
+    1737.5,
+    862.5,
+    1787.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 143,
+   "field_name": "form1[0].Page2[0].Prt6[0].Amnt_G[0].inpt_I[0]",
+   "field_type": "Text",
+   "tooltip": "Amount F. Instance 2.",
+   "page": 2,
+   "box": [
+    266.7,
+    1812.5,
+    558.3,
+    1858.3
+   ],
+   "match": "matched",
+   "record": "p2-71",
+   "iou": 0.735,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 144,
+   "field_name": "form1[0].Page2[0].Prt6[0].Amnt_G[0].Endnote11[0]",
+   "field_type": "Button",
+   "tooltip": "Endnote11",
+   "page": 2,
+   "box": [
+    987.5,
+    1812.5,
+    1137.5,
+    1862.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 145,
+   "field_name": "form1[0].Page2[0].Prt6[0].Amnt_G[0].ln_500_inpt[0]",
+   "field_type": "Text",
+   "tooltip": "Line 500. General business rebate factor.",
+   "page": 2,
+   "box": [
+    1229.2,
+    1812.5,
+    1520.8,
+    1858.3
+   ],
+   "match": "matched",
+   "record": "p2-72",
+   "iou": 0.738,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 146,
+   "field_name": "form1[0].Page2[0].Prt6[0].Amnt_G[0].inpt_G[0]",
+   "field_type": "Text",
+   "tooltip": "Amount G. Yukon general business carbon price rebate. Amount F multiplied by line 500. Enter amount G on line 699 of Schedule 5.",
+   "page": 2,
+   "box": [
+    2104.2,
+    1812.5,
+    2395.8,
+    1858.3
+   ],
+   "match": "matched",
+   "record": "p2-73",
+   "iou": 0.738,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 147,
+   "field_name": "form1[0].#pageSet[0].Page1[2].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 3,
+   "box": [
+    2137.5,
+    12.5,
+    2475.0,
+    62.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  }
+ ],
+ "records_with_no_control": [
+  {
+   "record": "p1-0",
+   "page": 1,
+   "box": [
+    224,
+    21,
+    448,
+    55
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-1",
+   "page": 1,
+   "box": [
+    495,
+    21,
+    1408,
+    55
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-2",
+   "page": 1,
+   "box": [
+    75,
+    343,
+    1487,
+    437
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-3",
+   "page": 1,
+   "box": [
+    73,
+    1188.0,
+    2477,
+    1248
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-4",
+   "page": 1,
+   "box": [
+    1999,
+    1252,
+    2051,
+    1295
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-6",
+   "page": 1,
+   "box": [
+    2211,
+    1252,
+    2264,
+    1295
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-8",
+   "page": 1,
+   "box": [
+    550.0,
+    1634.5,
+    850.0,
+    1710.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-9",
+   "page": 1,
+   "box": [
+    1750.0,
+    1634.5,
+    2025.0,
+    1710.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-10",
+   "page": 1,
+   "box": [
+    337.5,
+    1710.0,
+    550.0,
+    1869.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-11",
+   "page": 1,
+   "box": [
+    550.0,
+    1710.0,
+    850.0,
+    1869.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-12",
+   "page": 1,
+   "box": [
+    1262.5,
+    1710.0,
+    1750.0,
+    1869.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-13",
+   "page": 1,
+   "box": [
+    1750.0,
+    1710.0,
+    2025.0,
+    1869.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-14",
+   "page": 1,
+   "box": [
+    1750.0,
+    1869.0,
+    2025.0,
+    1937.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-75",
+   "page": 1,
+   "box": [
+    2099,
+    2460.0,
+    2401,
+    2520
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-76",
+   "page": 1,
+   "box": [
+    73,
+    2539,
+    152,
+    2585
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-77",
+   "page": 1,
+   "box": [
+    1435,
+    2539,
+    2477,
+    2585
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-79",
+   "page": 1,
+   "box": [
+    2099,
+    2647.0,
+    2401,
+    2707
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-80",
+   "page": 1,
+   "box": [
+    73,
+    2739,
+    152,
+    2785
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-81",
+   "page": 1,
+   "box": [
+    1210,
+    2739,
+    2477,
+    2785
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-83",
+   "page": 1,
+   "box": [
+    2099,
+    2822.0,
+    2401,
+    2882
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-87",
+   "page": 1,
+   "box": [
+    2099,
+    2972.0,
+    2401,
+    3032
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-0",
+   "page": 2,
+   "box": [
+    73,
+    125.0,
+    140,
+    185
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-1",
+   "page": 2,
+   "box": [
+    1223,
+    147,
+    2477,
+    185
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-2",
+   "page": 2,
+   "box": [
+    136,
+    269,
+    2401,
+    310
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-3",
+   "page": 2,
+   "box": [
+    550.0,
+    459.0,
+    850.0,
+    692.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-4",
+   "page": 2,
+   "box": [
+    1750.0,
+    459.0,
+    2100.0,
+    692.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-5",
+   "page": 2,
+   "box": [
+    1750.0,
+    692.5,
+    2100.0,
+    762.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-63",
+   "page": 2,
+   "box": [
+    73,
+    1288.0,
+    152,
+    1348
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-64",
+   "page": 2,
+   "box": [
+    1285,
+    1288.0,
+    2477,
+    1348
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-66",
+   "page": 2,
+   "box": [
+    2099,
+    1422.0,
+    2401,
+    1482
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-67",
+   "page": 2,
+   "box": [
+    73,
+    1538.0,
+    152,
+    1598
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-68",
+   "page": 2,
+   "box": [
+    1223,
+    1538.0,
+    2477,
+    1598
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-70",
+   "page": 2,
+   "box": [
+    2099,
+    1647.0,
+    2401,
+    1707
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-74",
+   "page": 2,
+   "box": [
+    2099,
+    1810.0,
+    2401,
+    1870
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p3-0",
+   "page": 3,
+   "box": [
+    73,
+    63.0,
+    2477,
+    123
+   ],
+   "kind": "text",
+   "confidence": "review"
+  }
+ ]
+}

@@ -4,7 +4,7 @@
   "experiment": {
     "project": "P6",
     "hypothesis": "bbox field records and page trees can be imported and matched to CRA-native PDF controls with code-only geometry, without an LLM",
-    "result": "The CRA importer loaded four final full-form OCR handoffs plus a checkbox-heavy T1 Schedule 6 sample. T2 and Schedule 1 development handoffs matched 334/346 and 143/145 fillable controls. Current T1 General package (bbox 29e3d54, tuned after blank-form review) matches 258/278 controls; its original 186/278 result was a genuine first blind read while on bbox held-out check, and all later T1 General results are tuned. T1 Schedule 6 development sample matched 65/82 controls (all 12 checkboxes and 53/62 text controls); T2203 imported 2,948 regions across 106 pages."
+    "result": "The CRA importer loaded four final full-form OCR handoffs plus a checkbox-heavy T1 Schedule 6 sample. T2 and Schedule 1 development handoffs matched 334/346 and 143/145 fillable controls. Current T1 General package (bbox 29e3d54, tuned after blank-form review) matches 258/278 controls; its original 186/278 result was a genuine first blind read while on bbox held-out check, and all later T1 General results are tuned. T1 Schedule 6 development sample matched 65/82 controls (all 12 checkboxes and 53/62 text controls); T2203 imported 2,948 regions across 106 pages. A 40-form dev-half batch was also imported (bbox 29e3d54, OCR 060c0d4): 6,475 handoff records across 153 pages; 6,472 valid candidates were stored and 3 zero-width T4 records retained as rejections. Thirty-six source PDFs had catalog artifact rows; four exact-hash PDFs were accepted directly and their bbox-reported widget links remain unverified. The four uncatalogued sources were joined to the bilingual form index by filename/form identity where available: T5008, T5SUM, T4 2026, and local T2202 2025. Their layout candidates now appear in the all-form ledger; only the T2202 source URL remains unresolved against the pinned index snapshot."
   },
   "method": {
     "geometry": "same-page maximum one-to-one bipartite matching",
@@ -454,5 +454,48 @@
         "lines 42100/42120"
       ]
     }
-  ]
+  ],
+  "dev40_batch": {
+    "manifest": "data/layout/bbox/DEV40_MANIFEST.json",
+    "manifest_sha256": "dd653cd944b4e87dc46153d4b4dd032dd29e608783c38b0aafd0ab266a097ad1",
+    "bbox_split": "dev (bbox tuned on these forms; not held-out evidence)",
+    "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+    "ocr_version": "1.0.0+060c0d4",
+    "package_count": 40,
+    "page_count": 153,
+    "record_count": 6475,
+    "confidence_counts": {
+      "sure": 4985,
+      "likely": 572,
+      "review": 918
+    },
+    "native_controls_including_buttons": 5551,
+    "native_buttons": 364,
+    "fillable_controls": 5187,
+    "bbox_reported_matched_controls": 4685,
+    "bbox_reported_unmatched_controls": 502,
+    "catalogued_pdf_artifacts": 36,
+    "uncatalogued_pdf_artifacts": 4,
+    "catalogued_verified_matched_controls": 4487,
+    "uncatalogued_unverified_reported_matches": 198,
+    "uncatalogued_controls": {
+      "total": 266,
+      "buttons": 8,
+      "fillable": 258,
+      "reported_matched": 198,
+      "reported_unmatched": 60
+    },
+    "import_status": "all page fields and trees imported; every candidate remains review_required and non-writable",
+    "limitations": "Four exact-hash PDFs had no catalog artifact/widget rows. The original bbox manifest omitted their form identities. CRA joined filenames to the bilingual form index snapshot and recorded IDs/titles/available URLs in data/layout/bbox/manifest.json; the 2025 T2202 artifact is not among that snapshot's direct PDF URLs. Page geometry was read directly from each PDF, and bbox-reported native matches remain unverified.",
+    "uncatalogued_form_ids": [
+      "T5008",
+      "T5SUM",
+      "T4 (2026 edition)",
+      "T2202 (2025 local edition)"
+    ],
+    "ledger_form_ids_with_imported_bbox": 41,
+    "valid_imported_candidate_count": 6472,
+    "rejected_candidate_count": 3,
+    "rejection_note": "Three zero-width records on T4 25e/26e page 2 were retained in import reports as rejected geometry."
+  }
 }

@@ -1,0 +1,334 @@
+{
+ "page": 2,
+ "fields": [
+  {
+   "id": "p2-0",
+   "page": 2,
+   "box": [
+    2301,
+    600,
+    2375,
+    649
+   ],
+   "kind": "text",
+   "label": "Maximum insurable earnings 65,700/00",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": "Total El insurable earnings",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p2-1",
+   "page": 2,
+   "box": [
+    2036,
+    685.6,
+    2376,
+    760
+   ],
+   "kind": "text",
+   "label": "54780 \u2014",
+   "line_number": "54780",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Total El insurable earnings",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p2-2",
+   "page": 2,
+   "box": [
+    2301,
+    663,
+    2375,
+    760
+   ],
+   "kind": "text",
+   "label": "amount from box 14 unless box 28 shows that the T4 earnings are El-exempt) (3) 54780 \u2014",
+   "line_number": "54780",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": "Total El insurable earnings",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p2-3",
+   "page": 2,
+   "box": [
+    2035,
+    765,
+    2377,
+    824
+   ],
+   "kind": "text",
+   "label": "Line 5 minus line 6 (if negative, enter \"O\")",
+   "line_number": "54780",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Total El insurable earnings",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p2-4",
+   "page": 2,
+   "box": [
+    2301,
+    775,
+    2375,
+    824
+   ],
+   "kind": "text",
+   "label": "Line 5 minus line 6 (if negative, enter \"O\")",
+   "line_number": "54780",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": "Total El insurable earnings",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p2-5",
+   "page": 2,
+   "box": [
+    2038,
+    865,
+    2374,
+    912
+   ],
+   "kind": "text",
+   "label": "Enter whichever is less: amount from line 4 or line 7.",
+   "line_number": "54780",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": 2300,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Total El insurable earnings",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p2-6",
+   "page": 2,
+   "box": [
+    2035,
+    973.6,
+    2377,
+    1048
+   ],
+   "kind": "text",
+   "label": "El premiums payable on self-employment and other eligible earnings",
+   "line_number": "54780",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "El premiums payable self-employment and other eligible earnings on",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p2-7",
+   "page": 2,
+   "box": [
+    2037.5,
+    1050.0,
+    2375.0,
+    1150.0
+   ],
+   "kind": "text",
+   "label": "Amount Residents from of a line province 8 or territory other than Quebec: X 1.64% (maximum $1,077.48)",
+   "line_number": "54780",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "El premiums payable self-employment and other eligible earnings on",
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-8",
+   "page": 2,
+   "box": [
+    2037.5,
+    1175.0,
+    2375.0,
+    1275.0
+   ],
+   "kind": "text",
+   "label": "Amount Residents from of Quebec: line 8 1.31% (maximum $860.67)",
+   "line_number": "54780",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "comb": [],
+   "confidence": "sure",
+   "section": "El premiums payable self-employment and other eligible earnings on",
+   "table": {
+    "row": 2,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-9",
+   "page": 2,
+   "box": [
+    802,
+    1102,
+    1136,
+    1150
+   ],
+   "kind": "text",
+   "label": "Amount from line 8",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1062,
+   "comb": [],
+   "confidence": "sure",
+   "section": "El premiums payable self-employment and other eligible earnings on",
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Amount from line 8",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-10",
+   "page": 2,
+   "box": [
+    2404,
+    1102,
+    2445,
+    1150
+   ],
+   "kind": "tick",
+   "label": "Amount from line 8 X 1.64% (maximum $1,077.48)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": "El premiums payable self-employment and other eligible earnings on",
+   "table": {
+    "row": 0,
+    "column": 6,
+    "row_label": "Amount from line 8",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-11",
+   "page": 2,
+   "box": [
+    2404,
+    1178,
+    2445,
+    1211
+   ],
+   "kind": "tick",
+   "label": "Residents of Quebec:",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "likely",
+   "section": "El premiums payable self-employment and other eligible earnings on",
+   "table": {
+    "row": 1,
+    "column": 6,
+    "row_label": "Residents of Quebec:",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-12",
+   "page": 2,
+   "box": [
+    802,
+    1227,
+    1136,
+    1275
+   ],
+   "kind": "text",
+   "label": "Amount from line 8",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1062,
+   "comb": [],
+   "confidence": "sure",
+   "section": "El premiums payable self-employment and other eligible earnings on",
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Amount from line 8",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-13",
+   "page": 2,
+   "box": [
+    1150,
+    1227,
+    1173,
+    1275
+   ],
+   "kind": "text",
+   "label": "Amount from line 8",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "El premiums payable self-employment and other eligible earnings on",
+   "table": {
+    "row": 2,
+    "column": 3,
+    "row_label": "Amount from line 8",
+    "column_header": "X"
+   },
+   "tick_label": null
+  }
+ ]
+}

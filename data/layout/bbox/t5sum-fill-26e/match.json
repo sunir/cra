@@ -1,0 +1,989 @@
+{
+ "counts": {
+  "controls": 35,
+  "buttons": 2,
+  "matched": 31,
+  "unmatched": 2,
+  "matched_kind_agrees": 26,
+  "records": 60,
+  "records_with_no_control": 29,
+  "records_by_confidence": {
+   "sure": 19,
+   "likely": 20,
+   "review": 21
+  },
+  "sure_records_with_a_control": 11
+ },
+ "controls": [
+  {
+   "control_index": 0,
+   "field_name": "form1[0].#pageSet[0].Page1[0].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 1,
+   "box": [
+    2145.0,
+    10.5,
+    2475.0,
+    70.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 1,
+   "field_name": "form1[0].Page1[0].InformationDate[0].Date[0]",
+   "field_type": "Text",
+   "tooltip": "Information return for the year ended December 31. Date. Year 4 digits.",
+   "page": 1,
+   "box": [
+    1175.6,
+    441.3,
+    1415.6,
+    489.3
+   ],
+   "match": "matched",
+   "record": "p1-0",
+   "iou": 0.902,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 2,
+   "field_name": "form1[0].Page1[0].AccountNumber[0].BusinessNumber_Comb_Contiguous_EN[0].BusinessNumber[0]",
+   "field_type": "Text",
+   "tooltip": "Program account number. 9 digits. 2 letters. 4 digits.",
+   "page": 1,
+   "box": [
+    655.5,
+    535.0,
+    1408.7,
+    576.6
+   ],
+   "match": "matched",
+   "record": "p1-1",
+   "iou": 0.778,
+   "confidence": "review",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 3,
+   "field_name": "form1[0].Page1[0].Additional[0].Additional_CheckBox[0]",
+   "field_type": "CheckBox",
+   "tooltip": "If this is an additional T5 Summary, check this box.",
+   "page": 1,
+   "box": [
+    1241.8,
+    625.0,
+    1291.8,
+    675.0
+   ],
+   "match": "matched",
+   "record": "p1-2",
+   "iou": 0.991,
+   "confidence": "likely",
+   "kind_agrees": false
+  },
+  {
+   "control_index": 4,
+   "field_name": "form1[0].Page1[0].ContactInfo[0].Name[0].Name[0]",
+   "field_type": "Text",
+   "tooltip": "Name.",
+   "page": 1,
+   "box": [
+    141.0,
+    840.9,
+    1617.0,
+    879.9
+   ],
+   "match": "matched",
+   "record": "p1-3",
+   "iou": 0.759,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 5,
+   "field_name": "form1[0].Page1[0].ContactInfo[0].Address[0].Address1[0]",
+   "field_type": "Text",
+   "tooltip": "Address. Instance 1.",
+   "page": 1,
+   "box": [
+    141.0,
+    939.9,
+    1617.0,
+    978.9
+   ],
+   "match": "matched",
+   "record": "p1-4",
+   "iou": 0.759,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 6,
+   "field_name": "form1[0].Page1[0].ContactInfo[0].Address[0].Address2[0]",
+   "field_type": "Text",
+   "tooltip": "Address. Instance 2.",
+   "page": 1,
+   "box": [
+    141.0,
+    1009.3,
+    1617.0,
+    1048.3
+   ],
+   "match": "matched",
+   "record": "p1-7",
+   "iou": 0.759,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 7,
+   "field_name": "form1[0].Page1[0].ContactInfo[0].City[0].City[0]",
+   "field_type": "Text",
+   "tooltip": "City.",
+   "page": 1,
+   "box": [
+    141.0,
+    1108.3,
+    894.0,
+    1147.3
+   ],
+   "match": "matched",
+   "record": "p1-8",
+   "iou": 0.753,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 8,
+   "field_name": "form1[0].Page1[0].ContactInfo[0].Province[0].Province[0]",
+   "field_type": "Text",
+   "tooltip": "Province/Territory.",
+   "page": 1,
+   "box": [
+    981.0,
+    1108.3,
+    1164.0,
+    1147.3
+   ],
+   "match": "matched",
+   "record": "p1-9",
+   "iou": 0.718,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 9,
+   "field_name": "form1[0].Page1[0].ContactInfo[0].PostalCode[0].PostalCode[0]",
+   "field_type": "Text",
+   "tooltip": "Postal code. 6 characters.",
+   "page": 1,
+   "box": [
+    1254.0,
+    1108.3,
+    1617.0,
+    1147.3
+   ],
+   "match": "matched",
+   "record": "p1-10",
+   "iou": 0.74,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 10,
+   "field_name": "form1[0].Page1[0].Information[0].Filing_CheckBox[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Have you filed a T5 information return before? Yes.",
+   "page": 1,
+   "box": [
+    671.7,
+    1218.6,
+    723.8,
+    1270.7
+   ],
+   "match": "matched",
+   "record": "p1-11",
+   "iou": 0.975,
+   "confidence": "likely",
+   "kind_agrees": false
+  },
+  {
+   "control_index": 11,
+   "field_name": "form1[0].Page1[0].Information[0].Filing_CheckBox[1]",
+   "field_type": "CheckBox",
+   "tooltip": "Have you filed a T5 information return before? No.",
+   "page": 1,
+   "box": [
+    769.5,
+    1218.6,
+    821.6,
+    1270.7
+   ],
+   "match": "matched",
+   "record": "p1-12",
+   "iou": 0.968,
+   "confidence": "likely",
+   "kind_agrees": false
+  },
+  {
+   "control_index": 12,
+   "field_name": "form1[0].Page1[0].Language[0].Language_CheckBox[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Indicate your choice of language for correspondence. English.",
+   "page": 1,
+   "box": [
+    1429.9,
+    1218.6,
+    1482.0,
+    1270.7
+   ],
+   "match": "matched",
+   "record": "p1-13",
+   "iou": 0.984,
+   "confidence": "likely",
+   "kind_agrees": false
+  },
+  {
+   "control_index": 13,
+   "field_name": "form1[0].Page1[0].Language[0].Language_CheckBox[1]",
+   "field_type": "CheckBox",
+   "tooltip": "Indicate your choice of language for correspondence. French.",
+   "page": 1,
+   "box": [
+    1551.4,
+    1218.6,
+    1603.5,
+    1270.7
+   ],
+   "match": "matched",
+   "record": "p1-14",
+   "iou": 0.968,
+   "confidence": "likely",
+   "kind_agrees": false
+  },
+  {
+   "control_index": 14,
+   "field_name": "form1[0].Page1[0].T5_Slips[0].Line10[0].Line10[0]",
+   "field_type": "Text",
+   "tooltip": "Line 10. Actual amount of dividends other than eligible dividends.",
+   "page": 1,
+   "box": [
+    1283.2,
+    1509.0,
+    1811.2,
+    1548.0
+   ],
+   "match": "matched",
+   "record": "p1-21",
+   "iou": 0.748,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 15,
+   "field_name": "form1[0].Page1[0].T5_Slips[0].Line11[0].Line11[0]",
+   "field_type": "Text",
+   "tooltip": "Line 11. Taxable amount of dividends other than eligible dividends.",
+   "page": 1,
+   "box": [
+    1283.2,
+    1604.1,
+    1811.2,
+    1643.1
+   ],
+   "match": "matched",
+   "record": "p1-24",
+   "iou": 0.748,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 16,
+   "field_name": "form1[0].Page1[0].T5_Slips[0].Line12[0].Line12[0]",
+   "field_type": "Text",
+   "tooltip": "Line 12. Dividend tax credit for dividends other than eligible dividends.",
+   "page": 1,
+   "box": [
+    1283.2,
+    1703.1,
+    1811.2,
+    1742.1
+   ],
+   "match": "matched",
+   "record": "p1-27",
+   "iou": 0.748,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 17,
+   "field_name": "form1[0].Page1[0].T5_Slips[0].Line13[0].Line13[0]",
+   "field_type": "Text",
+   "tooltip": "Line 13. Interest from Canadian sources.",
+   "page": 1,
+   "box": [
+    1283.2,
+    1803.6,
+    1811.2,
+    1842.6
+   ],
+   "match": "matched",
+   "record": "p1-44",
+   "iou": 0.748,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 18,
+   "field_name": "form1[0].Page1[0].T5_Slips[0].Line14[0].Line14[0]",
+   "field_type": "Text",
+   "tooltip": "Line 14. Other income from Canadian sources.",
+   "page": 1,
+   "box": [
+    1283.2,
+    1854.6,
+    1811.2,
+    1893.6
+   ],
+   "match": "matched",
+   "record": "p1-45",
+   "iou": 0.748,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 19,
+   "field_name": "form1[0].Page1[0].T5_Slips[0].Line15[0].Line15[0]",
+   "field_type": "Text",
+   "tooltip": "Line 15. Foreign income.",
+   "page": 1,
+   "box": [
+    1283.2,
+    1905.6,
+    1811.2,
+    1944.6
+   ],
+   "match": "matched",
+   "record": "p1-46",
+   "iou": 0.748,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 20,
+   "field_name": "form1[0].Page1[0].T5_Slips[0].Line16[0].Line16[0]",
+   "field_type": "Text",
+   "tooltip": "Line 16. Foreign tax paid.",
+   "page": 1,
+   "box": [
+    1283.2,
+    1956.6,
+    1811.2,
+    1995.6
+   ],
+   "match": "matched",
+   "record": "p1-47",
+   "iou": 0.748,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 21,
+   "field_name": "form1[0].Page1[0].T5_Slips[0].Line17[0].Line17[0]",
+   "field_type": "Text",
+   "tooltip": "Line 17. Royalties from Canadian sources.",
+   "page": 1,
+   "box": [
+    1283.2,
+    2007.6,
+    1811.2,
+    2046.6
+   ],
+   "match": "matched",
+   "record": "p1-48",
+   "iou": 0.748,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 22,
+   "field_name": "form1[0].Page1[0].T5_Slips[0].Line18[0].Line18[0]",
+   "field_type": "Text",
+   "tooltip": "Line 18. Capital gains dividends.",
+   "page": 1,
+   "box": [
+    1283.2,
+    2058.6,
+    1811.2,
+    2097.6
+   ],
+   "match": "matched",
+   "record": "p1-49",
+   "iou": 0.748,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 23,
+   "field_name": "form1[0].Page1[0].T5_Slips[0].Line19[0].Line19[0]",
+   "field_type": "Text",
+   "tooltip": "Line 19. Accrued income: Annuities.",
+   "page": 1,
+   "box": [
+    1283.2,
+    2109.6,
+    1811.2,
+    2148.6
+   ],
+   "match": "matched",
+   "record": "p1-50",
+   "iou": 0.748,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 24,
+   "field_name": "form1[0].Page1[0].T5_Slips[0].Line24[0].Line24[0]",
+   "field_type": "Text",
+   "tooltip": "Line 24. Actual amount of eligible dividends.",
+   "page": 1,
+   "box": [
+    1283.2,
+    2181.6,
+    1811.2,
+    2220.6
+   ],
+   "match": "matched",
+   "record": "p1-51",
+   "iou": 0.748,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 25,
+   "field_name": "form1[0].Page1[0].T5_Slips[0].Line25[0].Line25[0]",
+   "field_type": "Text",
+   "tooltip": "Line 25. Taxable amount of eligible dividends.",
+   "page": 1,
+   "box": [
+    1283.2,
+    2255.1,
+    1811.2,
+    2294.1
+   ],
+   "match": "matched",
+   "record": "p1-52",
+   "iou": 0.748,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 26,
+   "field_name": "form1[0].Page1[0].T5_Slips[0].Line26[0].Line26[0]",
+   "field_type": "Text",
+   "tooltip": "Line 26. Dividend tax credit for eligible dividends.",
+   "page": 1,
+   "box": [
+    1283.2,
+    2330.1,
+    1811.2,
+    2369.1
+   ],
+   "match": "matched",
+   "record": "p1-53",
+   "iou": 0.748,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 27,
+   "field_name": "form1[0].Page1[0].T5_Slips[0].Line32[0].Line32[0]",
+   "field_type": "Text",
+   "tooltip": "Line 32. Unclaimed amounts \u2013 Dividends and interest.",
+   "page": 1,
+   "box": [
+    1043.3,
+    2437.9,
+    1571.3,
+    2476.9
+   ],
+   "match": "matched",
+   "record": "p1-32",
+   "iou": 0.748,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 28,
+   "field_name": "form1[0].Page1[0].T5_Slips[0].Line33[0].Line33[0]",
+   "field_type": "Text",
+   "tooltip": "Line 33. Tax deducted from unclaimed amounts.",
+   "page": 1,
+   "box": [
+    1043.3,
+    2518.4,
+    1571.3,
+    2557.4
+   ],
+   "match": "matched",
+   "record": "p1-33",
+   "iou": 0.748,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 29,
+   "field_name": "form1[0].Page1[0].T5_Slips[0].Line31[0].Line31[0]",
+   "field_type": "Text",
+   "tooltip": "Line 31. Total number of T5 slips filed.",
+   "page": 1,
+   "box": [
+    1880.2,
+    2601.5,
+    2303.2,
+    2640.5
+   ],
+   "match": "matched",
+   "record": "p1-39",
+   "iou": 0.758,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 30,
+   "field_name": "form1[0].Page1[0].ContactPerson[0].Line41[0].Line41[0]",
+   "field_type": "Text",
+   "tooltip": "Contact Person. Line 41. Name.",
+   "page": 1,
+   "box": [
+    208.5,
+    2796.1,
+    961.5,
+    2835.0
+   ],
+   "match": "matched",
+   "record": "p1-40",
+   "iou": 0.754,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 31,
+   "field_name": "form1[0].Page1[0].ContactPerson[0].Line42[0].Line42[0]",
+   "field_type": "Text",
+   "tooltip": "Contact Person. Line 42. Telephone number. 10 digits.",
+   "page": 1,
+   "box": [
+    1221.8,
+    2796.1,
+    1749.8,
+    2835.0
+   ],
+   "match": "matched",
+   "record": "p1-41",
+   "iou": 0.748,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 32,
+   "field_name": "form1[0].Page1[0].Certification[0].Position[0].Position[0]",
+   "field_type": "Text",
+   "tooltip": "Certification. Position or office.",
+   "page": 1,
+   "box": [
+    1102.6,
+    3061.2,
+    1995.9,
+    3122.1
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-43",
+   "iou": 0.305
+  },
+  {
+   "control_index": 33,
+   "field_name": "form1[0].Page1[0].Certification[0].CertificationDate[0]",
+   "field_type": "Text",
+   "tooltip": "Certification. Date. Year 4 digits. Month 2 digits. Day 2 digits.",
+   "page": 1,
+   "box": [
+    2034.9,
+    3061.2,
+    2295.9,
+    3122.1
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-43",
+   "iou": 0.097
+  },
+  {
+   "control_index": 34,
+   "field_name": "form1[0].#pageSet[0].Page1[1].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 2,
+   "box": [
+    2145.0,
+    10.5,
+    2475.0,
+    70.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  }
+ ],
+ "records_with_no_control": [
+  {
+   "record": "p1-5",
+   "page": 1,
+   "box": [
+    1663,
+    900.2,
+    2333,
+    953
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-6",
+   "page": 1,
+   "box": [
+    1665,
+    954,
+    2331,
+    1330
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-15",
+   "page": 1,
+   "box": [
+    1430,
+    1257,
+    1482,
+    1318
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-16",
+   "page": 1,
+   "box": [
+    1551,
+    1257,
+    1603,
+    1318
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-17",
+   "page": 1,
+   "box": [
+    765,
+    1331,
+    2331,
+    1380
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-18",
+   "page": 1,
+   "box": [
+    1831,
+    1382,
+    2331,
+    1422
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-19",
+   "page": 1,
+   "box": [
+    1209,
+    1449.2,
+    1271,
+    1502
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-20",
+   "page": 1,
+   "box": [
+    1276,
+    1449.2,
+    1818,
+    1502
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-22",
+   "page": 1,
+   "box": [
+    1209,
+    1555,
+    1271,
+    1597
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-23",
+   "page": 1,
+   "box": [
+    1276,
+    1555,
+    1818,
+    1597
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-25",
+   "page": 1,
+   "box": [
+    1209,
+    1650,
+    1271,
+    1696
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-26",
+   "page": 1,
+   "box": [
+    1276,
+    1650,
+    1818,
+    1696
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-28",
+   "page": 1,
+   "box": [
+    1209,
+    1749,
+    1271,
+    1797
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-29",
+   "page": 1,
+   "box": [
+    1276,
+    1749,
+    1818,
+    1797
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-30",
+   "page": 1,
+   "box": [
+    969,
+    2378.2,
+    1031,
+    2431
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-31",
+   "page": 1,
+   "box": [
+    1036,
+    2378.2,
+    1578,
+    2431
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-34",
+   "page": 1,
+   "box": [
+    1841,
+    2076.2,
+    2263,
+    2129
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-35",
+   "page": 1,
+   "box": [
+    1841,
+    2226.2,
+    2085,
+    2279
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-36",
+   "page": 1,
+   "box": [
+    1831,
+    2384.2,
+    2331,
+    2437
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-37",
+   "page": 1,
+   "box": [
+    1804,
+    2541.2,
+    1866,
+    2594
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-38",
+   "page": 1,
+   "box": [
+    1873,
+    2541.2,
+    2310,
+    2594
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-42",
+   "page": 1,
+   "box": [
+    570,
+    2865,
+    2332,
+    2906
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-43",
+   "page": 1,
+   "box": [
+    115,
+    3077.2,
+    2332,
+    3130
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-54",
+   "page": 1,
+   "box": [
+    1902.0,
+    2130.5,
+    2262.0,
+    2222.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-55",
+   "page": 1,
+   "box": [
+    1842.0,
+    2182.0,
+    1902.0,
+    2222.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-56",
+   "page": 1,
+   "box": [
+    1902.0,
+    2280.5,
+    1964.0,
+    2372.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-57",
+   "page": 1,
+   "box": [
+    1964.0,
+    2280.5,
+    2024.0,
+    2372.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-58",
+   "page": 1,
+   "box": [
+    2024.0,
+    2280.5,
+    2084.0,
+    2372.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-59",
+   "page": 1,
+   "box": [
+    1842.0,
+    2332.0,
+    1902.0,
+    2372.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  }
+ ]
+}

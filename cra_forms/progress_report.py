@@ -331,8 +331,9 @@ def _combined_generic_intake_metrics(
 
 def _bbox_layout_metrics_by_form(
     databases: tuple[sqlite3.Connection, ...],
+    manifest_path: Path | None = None,
 ) -> dict[tuple[str, str], dict[str, int]]:
-    """Aggregate bbox imports across the broad and focused form catalogs."""
+    """Aggregate bbox imports, including exact-PDF records without catalog rows."""
     seen: dict[tuple[str, str], set[str]] = defaultdict(set)
     metrics: dict[tuple[str, str], dict[str, int]] = {}
     for db in databases:
@@ -360,6 +361,21 @@ def _bbox_layout_metrics_by_form(
                     "SELECT count(*) FROM bbox_page_layouts WHERE source_sha256=? "
                     "AND extractor_version='bbox-render-fields-v1'", (sha256,),
                 ).fetchone()[0])
+    if manifest_path is not None and manifest_path.exists():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        for form in manifest.get("forms", []):
+            form_id, language, sha256 = form.get("form_id"), form.get("language"), form.get("source_sha256")
+            if not form_id or language not in {"en", "fr"} or not sha256:
+                continue
+            key = (form_id, language)
+            if sha256 in seen[key]:
+                continue
+            seen[key].add(sha256)
+            item = metrics.setdefault(key, {"candidates": 0, "page_trees": 0})
+            item["candidates"] += int(form.get("imported_candidate_count", form.get("field_count", 0)))
+            item["page_trees"] += sum(
+                name.endswith(".tree.json") for name in form.get("record_files", [])
+            )
     return metrics
 
 
@@ -600,6 +616,7 @@ def build_inventory(
     intake_report_path: Path | None = None,
     supplemental_database_paths: tuple[Path, ...] = (),
     generic_e2e_coverage_path: Path | None = None,
+    bbox_manifest_path: Path | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     index = json.loads(index_path.read_text(encoding="utf-8"))
     report = json.loads(report_path.read_text(encoding="utf-8"))
@@ -625,7 +642,7 @@ def build_inventory(
     else:
         generic_metrics = _generic_intake_metrics_by_form(intake_db)
     rows: list[dict[str, Any]] = []
-    bbox_metrics = _bbox_layout_metrics_by_form((db, *supplemental_dbs))
+    bbox_metrics = _bbox_layout_metrics_by_form((db, *supplemental_dbs), bbox_manifest_path)
     for entry in index["entries"]:
         form_id = entry["form_id"]
         title_en = entry["languages"]["en"]["title"]

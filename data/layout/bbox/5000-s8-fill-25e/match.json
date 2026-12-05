@@ -1,0 +1,5136 @@
+{
+ "counts": {
+  "controls": 212,
+  "buttons": 13,
+  "matched": 190,
+  "unmatched": 9,
+  "matched_kind_agrees": 190,
+  "records": 303,
+  "records_with_no_control": 113,
+  "records_by_confidence": {
+   "sure": 197,
+   "likely": 71,
+   "review": 35
+  },
+  "sure_records_with_a_control": 176
+ },
+ "controls": [
+  {
+   "control_index": 0,
+   "field_name": "form1[0].#pageSet[0].Page1[0].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 1,
+   "box": [
+    2050.0,
+    12.5,
+    2450.0,
+    75.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 1,
+   "field_name": "form1[0].#pageSet[0].Page1[1].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 2,
+   "box": [
+    2050.0,
+    12.5,
+    2450.0,
+    75.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 2,
+   "field_name": "form1[0].Page2[0].Part1[0].Election-Evocation[0].Line50372[0].Month_grp[0].Stop-Month[0]",
+   "field_type": "Text",
+   "tooltip": "Part 1. Line 50372. I elect to stop contributing to the Canada Pension Plan on my self-employment earnings on the first day of the month entered on line 50372. Month. 2 digits.",
+   "page": 2,
+   "box": [
+    2078.0,
+    2390.5,
+    2222.0,
+    2434.5
+   ],
+   "match": "matched",
+   "record": "p2-2",
+   "iou": 0.745,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 3,
+   "field_name": "form1[0].Page2[0].Part1[0].Election-Evocation[0].Line50374[0].Month_grp[0].Revoke-Month[0]",
+   "field_type": "Text",
+   "tooltip": "Part 1. Line 50374. I want to revoke an election made in a previous year to stop contributing to the Canada Pension Plan on my self-employment earnings and resume contributing to the Canada Pension Plan on the first day of the month entered on line 50374. Month. 2 digits.",
+   "page": 2,
+   "box": [
+    2078.0,
+    2553.0,
+    2222.0,
+    2597.0
+   ],
+   "match": "matched",
+   "record": "p2-6",
+   "iou": 0.731,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 4,
+   "field_name": "form1[0].#pageSet[0].Page1[2].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 3,
+   "box": [
+    2050.0,
+    12.5,
+    2450.0,
+    75.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 5,
+   "field_name": "form1[0].Page3[0].Part2[0].LineA[0].Number[0]",
+   "field_type": "Text",
+   "tooltip": "Part 2. Line A. Enter the number of months that Canada Pension Plan applied in 2025.",
+   "page": 3,
+   "box": [
+    2040.4,
+    1414.8,
+    2146.9,
+    1458.8
+   ],
+   "match": "matched",
+   "record": "p3-0",
+   "iou": 0.829,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 6,
+   "field_name": "form1[0].Page3[0].Part2[0].LineB[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 2. Line B. Your maximum pensionable earnings for 2025. Maximum $71,300.",
+   "page": 3,
+   "box": [
+    2037.4,
+    2574.3,
+    2374.9,
+    2621.3
+   ],
+   "match": "matched",
+   "record": "p3-6",
+   "iou": 0.902,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 7,
+   "field_name": "form1[0].Page3[0].Part2[0].LineC[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 2. Line C. Your maximum amount subject to second additional contributions for 2025. Maximum $9,900.",
+   "page": 3,
+   "box": [
+    2037.4,
+    2661.8,
+    2374.9,
+    2708.8
+   ],
+   "match": "matched",
+   "record": "p3-7",
+   "iou": 0.883,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 8,
+   "field_name": "form1[0].Page3[0].Part2[0].LineD[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 2. Line D. Your additional maximum pensionable earnings for 2025. Maximum $81,200.",
+   "page": 3,
+   "box": [
+    2037.4,
+    2749.3,
+    2374.9,
+    2796.3
+   ],
+   "match": "matched",
+   "record": "p3-8",
+   "iou": 0.902,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 9,
+   "field_name": "form1[0].Page3[0].Part2[0].LineE[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 2. Line E. Your maximum basic exemption for 2025. Maximum $3,500.",
+   "page": 3,
+   "box": [
+    2037.4,
+    2836.8,
+    2374.9,
+    2883.8
+   ],
+   "match": "matched",
+   "record": "p3-10",
+   "iou": 0.883,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 10,
+   "field_name": "form1[0].#pageSet[0].Page1[3].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 4,
+   "box": [
+    2050.0,
+    12.5,
+    2450.0,
+    75.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 11,
+   "field_name": "form1[0].Page4[0].Part3[0].Line1[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3. Line 50339. Line 1. Total Canada Pension Plan pensionable earnings from box 26 of all your T4 slips. If box 26 is blank, enter the amount from box 14. Maximum $81,200 per slip.",
+   "page": 4,
+   "box": [
+    2037.4,
+    249.3,
+    2374.9,
+    346.3
+   ],
+   "match": "matched",
+   "record": "p4-0",
+   "iou": 0.949,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 12,
+   "field_name": "form1[0].Page4[0].Part3[0].Line2[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3. Line 2. Enter whichever is less. Amount from line D of Part 2 or line 1. Instance 1. ",
+   "page": 4,
+   "box": [
+    1587.4,
+    386.8,
+    1924.9,
+    433.8
+   ],
+   "match": "matched",
+   "record": "p4-1",
+   "iou": 0.883,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 13,
+   "field_name": "form1[0].Page4[0].Part3[0].Line2[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3. Line 2. Instance 2.",
+   "page": 4,
+   "box": [
+    2037.4,
+    386.8,
+    2374.9,
+    433.8
+   ],
+   "match": "matched",
+   "record": "p4-2",
+   "iou": 0.883,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 14,
+   "field_name": "form1[0].Page4[0].Part3[0].Line3[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3. Line 3. Amount from line B of Part 2.",
+   "page": 4,
+   "box": [
+    1637.3,
+    449.3,
+    1924.9,
+    496.3
+   ],
+   "match": "matched",
+   "record": "p4-3",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 15,
+   "field_name": "form1[0].Page4[0].Part3[0].Line4[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3. Line 4. Earnings subject to second additional contributions. Line 2 minus line 3. If negative, enter 0. Instance 1.",
+   "page": 4,
+   "box": [
+    1637.3,
+    511.8,
+    1924.9,
+    608.8
+   ],
+   "match": "matched",
+   "record": "p4-5",
+   "iou": 0.64,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 16,
+   "field_name": "form1[0].Page4[0].Part3[0].Line4[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3. Line 4. Instance 2.",
+   "page": 4,
+   "box": [
+    2087.3,
+    511.8,
+    2374.9,
+    608.8
+   ],
+   "match": "matched",
+   "record": "p4-7",
+   "iou": 0.815,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 17,
+   "field_name": "form1[0].Page4[0].Part3[0].Line5[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3. Line 5. Line 2 minus line 4. If negative, enter 0.",
+   "page": 4,
+   "box": [
+    2087.3,
+    624.3,
+    2374.9,
+    671.3
+   ],
+   "match": "matched",
+   "record": "p4-8",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 18,
+   "field_name": "form1[0].Page4[0].Part3[0].Line6[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3. Line 6. Amount from line E of Part 2.",
+   "page": 4,
+   "box": [
+    2087.3,
+    686.8,
+    2374.9,
+    733.8
+   ],
+   "match": "matched",
+   "record": "p4-10",
+   "iou": 0.662,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 19,
+   "field_name": "form1[0].Page4[0].Part3[0].Line7[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3. Line 7. Earnings subject to base and first additional contributions. Line 5 minus line 6. If negative, enter 0. Maximum $67,800.",
+   "page": 4,
+   "box": [
+    2087.3,
+    749.3,
+    2374.9,
+    846.3
+   ],
+   "match": "matched",
+   "record": "p4-12",
+   "iou": 0.647,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 20,
+   "field_name": "form1[0].Page4[0].Part3[0].Line8[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3. Line 50340. Line 8. Total actual base and first additional contributions on Canada Pension Plan pensionable earnings from box 16 of all your T4 slips.",
+   "page": 4,
+   "box": [
+    2037.4,
+    886.8,
+    2374.9,
+    983.8
+   ],
+   "match": "matched",
+   "record": "p4-14",
+   "iou": 0.974,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 21,
+   "field_name": "form1[0].Page4[0].Part3[0].Line9[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3. Amount from line 8.",
+   "page": 4,
+   "box": [
+    1137.4,
+    1049.3,
+    1474.9,
+    1096.3
+   ],
+   "match": "matched",
+   "record": "p4-15",
+   "iou": 0.901,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 22,
+   "field_name": "form1[0].Page4[0].Part3[0].Line9[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3. Line 9. Actual base contributions on Canada Pension Plan pensionable earnings. Amount from line 8 multiplied by 83.1933%.",
+   "page": 4,
+   "box": [
+    2087.3,
+    999.3,
+    2374.9,
+    1096.3
+   ],
+   "match": "matched",
+   "record": "p4-16",
+   "iou": 0.659,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 23,
+   "field_name": "form1[0].Page4[0].Part3[0].Line10[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3. Line 10. Actual first additional contributions on Canada Pension Plan pensionable earnings. Line 8 minus line 9.",
+   "page": 4,
+   "box": [
+    2087.3,
+    1111.8,
+    2374.9,
+    1208.8
+   ],
+   "match": "matched",
+   "record": "p4-18",
+   "iou": 0.637,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 24,
+   "field_name": "form1[0].Page4[0].Part3[0].Line11[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3. Amount from line 7. Instance 1.",
+   "page": 4,
+   "box": [
+    962.4,
+    1299.3,
+    1299.8,
+    1346.3
+   ],
+   "match": "matched",
+   "record": "p4-20",
+   "iou": 0.934,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 25,
+   "field_name": "form1[0].Page4[0].Part3[0].Line11[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3. Line 11. Required base contributions on Canada Pension Plan pensionable earnings. Amount from line 7 multiplied by 4.95%. Maximum $3,356.10.",
+   "page": 4,
+   "box": [
+    2037.4,
+    1249.3,
+    2374.9,
+    1346.3
+   ],
+   "match": "matched",
+   "record": "p4-39",
+   "iou": 0.969,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 26,
+   "field_name": "form1[0].Page4[0].Part3[0].Line12[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3. Amount from line 7. Instance 2.",
+   "page": 4,
+   "box": [
+    962.4,
+    1411.8,
+    1299.8,
+    1458.8
+   ],
+   "match": "matched",
+   "record": "p4-21",
+   "iou": 0.925,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 27,
+   "field_name": "form1[0].Page4[0].Part3[0].Line12[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3. Line 12. Required first additional contributions on Canada Pension Plan pensionable earnings. Amount from line 7 multiplied by 1%. Maximum $678.00.",
+   "page": 4,
+   "box": [
+    2087.3,
+    1361.8,
+    2374.9,
+    1458.8
+   ],
+   "match": "matched",
+   "record": "p4-41",
+   "iou": 0.822,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 28,
+   "field_name": "form1[0].Page4[0].Part3[0].Line13[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3. Line 13. Required base and first additional contributions on pensionable earnings. Line 11 plus line 12.",
+   "page": 4,
+   "box": [
+    2087.3,
+    1474.3,
+    2374.9,
+    1571.3
+   ],
+   "match": "matched",
+   "record": "p4-43",
+   "iou": 0.825,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 29,
+   "field_name": "form1[0].Page4[0].Part3[0].Line14[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3. Line 14. Amount from line 9.",
+   "page": 4,
+   "box": [
+    2037.4,
+    1612.5,
+    2374.9,
+    1659.5
+   ],
+   "match": "matched",
+   "record": "p4-22",
+   "iou": 0.898,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 30,
+   "field_name": "form1[0].Page4[0].Part3[0].Line15[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3. Line 15. Amount from line 11.",
+   "page": 4,
+   "box": [
+    2087.3,
+    1675.0,
+    2374.9,
+    1722.0
+   ],
+   "match": "matched",
+   "record": "p4-23",
+   "iou": 0.67,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 31,
+   "field_name": "form1[0].Page4[0].Part3[0].Line16[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3. Line 16. Line 14 minus line 15. If negative, show in brackets.",
+   "page": 4,
+   "box": [
+    2087.3,
+    1737.5,
+    2374.9,
+    1784.5
+   ],
+   "match": "matched",
+   "record": "p4-25",
+   "iou": 0.67,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 32,
+   "field_name": "form1[0].Page4[0].Part3[0].Line17[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3. Line 17. Amount from line 10.",
+   "page": 4,
+   "box": [
+    1587.4,
+    1800.0,
+    1924.9,
+    1847.0
+   ],
+   "match": "matched",
+   "record": "p4-27",
+   "iou": 0.773,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 33,
+   "field_name": "form1[0].Page4[0].Part3[0].Line18[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3. Line 18. Amount from line 12.",
+   "page": 4,
+   "box": [
+    1637.3,
+    1862.5,
+    1924.9,
+    1909.5
+   ],
+   "match": "matched",
+   "record": "p4-29",
+   "iou": 0.67,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 34,
+   "field_name": "form1[0].Page4[0].Part3[0].Line19[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3. Line 19. Line 17 minus line 18. If negative, show in brackets. Instance 1.",
+   "page": 4,
+   "box": [
+    1637.3,
+    1925.0,
+    1924.9,
+    1972.0
+   ],
+   "match": "matched",
+   "record": "p4-31",
+   "iou": 0.67,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 35,
+   "field_name": "form1[0].Page4[0].Part3[0].Line19[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3. Line 19. Instance 2.",
+   "page": 4,
+   "box": [
+    2087.3,
+    1925.0,
+    2374.9,
+    1972.0
+   ],
+   "match": "matched",
+   "record": "p4-44",
+   "iou": 0.795,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 36,
+   "field_name": "form1[0].Page4[0].Part3[0].Line20[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3. Line 20. Line 16 plus line 19. If negative, show in brackets.",
+   "page": 4,
+   "box": [
+    2087.3,
+    1987.5,
+    2374.9,
+    2034.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p4-45",
+   "iou": 0.499
+  },
+  {
+   "control_index": 37,
+   "field_name": "form1[0].Page4[0].Part3[0].Line21[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3. Line 50341. Line 21. Total actual second additional contributions on Canada Pension Plan pensionable earnings from box 16A of all your T4 slips.",
+   "page": 4,
+   "box": [
+    1587.5,
+    2063.2,
+    1925.0,
+    2160.2
+   ],
+   "match": "matched",
+   "record": "p4-33",
+   "iou": 0.978,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 38,
+   "field_name": "form1[0].Page4[0].Part3[0].Line22[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3. Amount from line 4.",
+   "page": 4,
+   "box": [
+    562.5,
+    2225.7,
+    900.0,
+    2272.7
+   ],
+   "match": "matched",
+   "record": "p4-34",
+   "iou": 0.878,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 39,
+   "field_name": "form1[0].Page4[0].Part3[0].Line22[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3. Line 22. Required second additional contributions on Canada Pension Plan pensionable earnings. Amount from line 4 multiplied by 4%. Maximum $396.00.",
+   "page": 4,
+   "box": [
+    1637.5,
+    2175.7,
+    1925.0,
+    2272.7
+   ],
+   "match": "matched",
+   "record": "p4-35",
+   "iou": 0.652,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 40,
+   "field_name": "form1[0].Page4[0].Part3[0].Line23[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3. Line 23. Line 21 minus line 22. If negative, show in brackets. Instance 1.",
+   "page": 4,
+   "box": [
+    1637.3,
+    2288.2,
+    1924.9,
+    2335.2
+   ],
+   "match": "matched",
+   "record": "p4-37",
+   "iou": 0.67,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 41,
+   "field_name": "form1[0].Page4[0].Part3[0].Line23[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3. Line 23. Instance 2.",
+   "page": 4,
+   "box": [
+    2087.3,
+    2288.2,
+    2374.9,
+    2335.2
+   ],
+   "match": "matched",
+   "record": "p4-47",
+   "iou": 0.797,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 42,
+   "field_name": "form1[0].Page4[0].Part3[0].Line24[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3. Line 24. Line 20 plus line 23. If negative, show in brackets.",
+   "page": 4,
+   "box": [
+    2087.3,
+    2350.7,
+    2374.9,
+    2397.7
+   ],
+   "match": "unmatched",
+   "nearest_record": "p4-48",
+   "iou": 0.496
+  },
+  {
+   "control_index": 43,
+   "field_name": "form1[0].#pageSet[0].Page1[4].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 5,
+   "box": [
+    2050.0,
+    12.5,
+    2450.0,
+    75.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 44,
+   "field_name": "form1[0].Page5[0].Part3_Cont[0].Line25[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3a. Line 25. Base Canada Pension Plan contributions through employment income. Enter the amount from line 15. Enter this amount, in dollars and cents, on line 30800 of your return and line 58240 of your Form 428.",
+   "page": 5,
+   "box": [
+    2037.4,
+    853.0,
+    2374.9,
+    997.0
+   ],
+   "match": "matched",
+   "record": "p5-1",
+   "iou": 0.969,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 45,
+   "field_name": "form1[0].Page5[0].Part3_Cont[0].Line26[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3a. Line 26. Amount from line 18.",
+   "page": 5,
+   "box": [
+    2037.4,
+    1037.5,
+    2374.9,
+    1084.5
+   ],
+   "match": "matched",
+   "record": "p5-10",
+   "iou": 0.927,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 46,
+   "field_name": "form1[0].Page5[0].Part3_Cont[0].Line27[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3a. Line 27. Amount from line 22, if any.",
+   "page": 5,
+   "box": [
+    2087.3,
+    1100.0,
+    2374.9,
+    1147.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p5-11",
+   "iou": 0.463
+  },
+  {
+   "control_index": 47,
+   "field_name": "form1[0].Page5[0].Part3_Cont[0].Line28[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3a. Line 28. Deduction for Canada Pension Plan enhanced contributions on employment income. Line 26 plus line 27. Enter this amount, in dollars and cents, on line 22215 of your return.",
+   "page": 5,
+   "box": [
+    2087.3,
+    1165.5,
+    2374.9,
+    1309.5
+   ],
+   "match": "matched",
+   "record": "p5-13",
+   "iou": 0.784,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 48,
+   "field_name": "form1[0].Page5[0].Part3_Cont[0].Line29[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3a. Line 29. Canada Pension Plan overpayment. Enter the amount from line 24. Enter this amount, in dollars and cents, on line 44800 of your return.",
+   "page": 5,
+   "box": [
+    2037.4,
+    1353.0,
+    2374.9,
+    1447.0
+   ],
+   "match": "matched",
+   "record": "p5-2",
+   "iou": 0.955,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 49,
+   "field_name": "form1[0].Page5[0].Part3_Cont[0].Line30[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3b. Line 30. If line 16 is positive or \"0\", enter the amount from line 15 at line 30 and line 36, and continue at line 37. If not, enter the amount from line 14 and continue at line 31.",
+   "page": 5,
+   "box": [
+    2037.4,
+    1566.2,
+    2374.9,
+    1660.2
+   ],
+   "match": "matched",
+   "record": "p5-3",
+   "iou": 0.95,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 50,
+   "field_name": "form1[0].Page5[0].Part3_Cont[0].Line31[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3b. Line 31. If line 16 is negative, enter the amount from line 16 as a positive amount.",
+   "page": 5,
+   "box": [
+    1587.5,
+    1750.0,
+    1925.0,
+    1797.0
+   ],
+   "match": "matched",
+   "record": "p5-4",
+   "iou": 0.891,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 51,
+   "field_name": "form1[0].Page5[0].Part3_Cont[0].Line32[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3b. Line 32. If line 16 is negative and line 19 is positive, enter whichever is less, amount from line 19 or line 31. If not, enter \"0\". Instance 1.",
+   "page": 5,
+   "box": [
+    1637.7,
+    1812.5,
+    1925.2,
+    1909.5
+   ],
+   "match": "matched",
+   "record": "p5-5",
+   "iou": 0.664,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 52,
+   "field_name": "form1[0].Page5[0].Part3_Cont[0].Line32[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3b. Line 32. Instance 2.",
+   "page": 5,
+   "box": [
+    2087.6,
+    1812.5,
+    2375.2,
+    1909.5
+   ],
+   "match": "matched",
+   "record": "p5-7",
+   "iou": 0.815,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 53,
+   "field_name": "form1[0].Page5[0].Part3_Cont[0].Line33[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3b. Line 33. Line 31 minus line 32.",
+   "page": 5,
+   "box": [
+    1637.3,
+    1925.0,
+    1924.8,
+    1972.0
+   ],
+   "match": "matched",
+   "record": "p5-8",
+   "iou": 0.67,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 54,
+   "field_name": "form1[0].Page5[0].Part3_Cont[0].Line34[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3b. Line 34. Line 30 plus line 32.",
+   "page": 5,
+   "box": [
+    2087.3,
+    1987.5,
+    2374.8,
+    2034.5
+   ],
+   "match": "matched",
+   "record": "p5-14",
+   "iou": 0.793,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 55,
+   "field_name": "form1[0].Page5[0].Part3_Cont[0].Line35[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3b. Line 35. If line 23 and line 33 are both positive, enter whichever is less. If not, enter 0.",
+   "page": 5,
+   "box": [
+    2087.3,
+    2053.0,
+    2374.8,
+    2097.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p5-15",
+   "iou": 0.438
+  },
+  {
+   "control_index": 56,
+   "field_name": "form1[0].Page5[0].Part3_Cont[0].Line36[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3b. Line 36. Base Canada Pension Plan contributions through employment income. Line 34 plus line 35. Enter this amount, in dollars and cents, on line 30800 of your return and line 58240 of your Form 428.",
+   "page": 5,
+   "box": [
+    2087.3,
+    2112.5,
+    2374.8,
+    2259.5
+   ],
+   "match": "matched",
+   "record": "p5-17",
+   "iou": 0.8,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 57,
+   "field_name": "form1[0].#pageSet[0].Page1[5].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 6,
+   "box": [
+    2050.0,
+    12.5,
+    2450.0,
+    75.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 58,
+   "field_name": "form1[0].Page6[0].Part3[0].Line37[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3b. Line 37. If line 19 is positive or 0, enter the amount from line 18 at line 37 and line 43, and continue at line 44. If not, enter the amount from line 17 and continue at line 38.",
+   "page": 6,
+   "box": [
+    2037.5,
+    262.5,
+    2375.0,
+    359.5
+   ],
+   "match": "matched",
+   "record": "p6-0",
+   "iou": 0.937,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 59,
+   "field_name": "form1[0].Page6[0].Part3[0].Line38[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3b. Line 38. If line 19 is negative. Enter the amount from line 19 as a positive amount.",
+   "page": 6,
+   "box": [
+    1587.5,
+    425.0,
+    1925.0,
+    472.0
+   ],
+   "match": "matched",
+   "record": "p6-1",
+   "iou": 0.889,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 60,
+   "field_name": "form1[0].Page6[0].Part3[0].Line39[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3b. Line 39. If line 16 is positive, enter whichever is less, amount from line 16 or line 38. If not, enter 0. Instance 1.",
+   "page": 6,
+   "box": [
+    1637.5,
+    486.8,
+    1925.0,
+    583.8
+   ],
+   "match": "matched",
+   "record": "p6-2",
+   "iou": 0.652,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 61,
+   "field_name": "form1[0].Page6[0].Part3[0].Line39[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3b. Line 39. Instance 2.",
+   "page": 6,
+   "box": [
+    2087.5,
+    486.8,
+    2375.0,
+    583.8
+   ],
+   "match": "matched",
+   "record": "p6-4",
+   "iou": 0.81,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 62,
+   "field_name": "form1[0].Page6[0].Part3[0].Line40[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3b. Line 40. Line 38 minus line 39.",
+   "page": 6,
+   "box": [
+    1637.5,
+    600.0,
+    1925.0,
+    647.0
+   ],
+   "match": "matched",
+   "record": "p6-5",
+   "iou": 0.658,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 63,
+   "field_name": "form1[0].Page6[0].Part3[0].Line41[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3b. Line 41. Line 37 plus line 39.",
+   "page": 6,
+   "box": [
+    2087.5,
+    662.5,
+    2375.0,
+    709.5
+   ],
+   "match": "matched",
+   "record": "p6-9",
+   "iou": 0.785,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 64,
+   "field_name": "form1[0].Page6[0].Part3[0].Line42[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3b. Line 42. If line 23 and line 40 are both positive, enter whichever is less, amount from line 40 or the result of line 23 minus line 35. If not, enter 0.",
+   "page": 6,
+   "box": [
+    2087.5,
+    725.0,
+    2375.0,
+    822.0
+   ],
+   "match": "matched",
+   "record": "p6-11",
+   "iou": 0.825,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 65,
+   "field_name": "form1[0].Page6[0].Part3[0].Line43[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3b. Line 43. Line 41 plus line 42.",
+   "page": 6,
+   "box": [
+    2087.5,
+    837.5,
+    2375.0,
+    884.5
+   ],
+   "match": "matched",
+   "record": "p6-12",
+   "iou": 0.5,
+   "confidence": "review",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 66,
+   "field_name": "form1[0].Page6[0].Part3[0].Line44[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3b. Line 44. If line 23 is positive or 0, enter the amount from line 22 on line 44 and line 47, and continue at line 48. If not, enter the amount from line 21 and continue at line 45.",
+   "page": 6,
+   "box": [
+    1587.5,
+    950.7,
+    1925.0,
+    1047.7
+   ],
+   "match": "matched",
+   "record": "p6-7",
+   "iou": 0.935,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 67,
+   "field_name": "form1[0].Page6[0].Part3[0].Line45[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3b. Line 45. If line 23 is negative. Enter the amount from line 23 as a positive amount.",
+   "page": 6,
+   "box": [
+    1137.5,
+    1163.2,
+    1475.0,
+    1210.2
+   ],
+   "match": "matched",
+   "record": "p6-8",
+   "iou": 0.9,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 68,
+   "field_name": "form1[0].Page6[0].Part3[0].Line46[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3b. Line 46. If line 20 is positive, enter whichever is less, amount from line 20 or line 45. If not, enter 0.",
+   "page": 6,
+   "box": [
+    1637.5,
+    1225.7,
+    1925.0,
+    1322.7
+   ],
+   "match": "matched",
+   "record": "p6-14",
+   "iou": 0.821,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 69,
+   "field_name": "form1[0].Page6[0].Part3[0].Line47[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3b. Line 47. Line 44 plus line 46. Instance 1.",
+   "page": 6,
+   "box": [
+    1637.5,
+    1338.2,
+    1925.0,
+    1385.2
+   ],
+   "match": "matched",
+   "record": "p6-15",
+   "iou": 0.504,
+   "confidence": "review",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 70,
+   "field_name": "form1[0].Page6[0].Part3[0].Line47[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3b. Line 47. Instance 2.",
+   "page": 6,
+   "box": [
+    2087.5,
+    1338.2,
+    2375.0,
+    1385.2
+   ],
+   "match": "matched",
+   "record": "p6-17",
+   "iou": 0.689,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 71,
+   "field_name": "form1[0].Page6[0].Part3[0].Line48[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 3b. Line 48. Deduction for Canada Pension Plan enhanced contributions on employment income. Line 43 plus line 47. Enter this amount, in dollars and cents, on line 22215 of your return.",
+   "page": 6,
+   "box": [
+    2087.5,
+    1403.7,
+    2375.0,
+    1547.7
+   ],
+   "match": "matched",
+   "record": "p6-18",
+   "iou": 0.792,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 72,
+   "field_name": "form1[0].Page6[0].Part4[0].Line1[0].Note1[0]",
+   "field_type": "Button",
+   "tooltip": "Note1",
+   "page": 6,
+   "box": [
+    862.5,
+    1800.0,
+    1012.5,
+    1850.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 73,
+   "field_name": "form1[0].Page6[0].Part4[0].Line1[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 4. Line 1. Pensionable net self-employment earnings. Amount from line 12200 of your return plus line 27 of your return.",
+   "page": 6,
+   "box": [
+    2037.5,
+    1800.0,
+    2375.0,
+    1897.0
+   ],
+   "match": "matched",
+   "record": "p6-19",
+   "iou": 0.968,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 74,
+   "field_name": "form1[0].Page6[0].Part4[0].Line2[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 4. Line 50373. Line 2. Employment earnings not shown on a T4 slip that you are electing to pay additional Canada Pension Plan contributions on. Complete Form CPT20.",
+   "page": 6,
+   "box": [
+    2087.5,
+    1912.5,
+    2375.0,
+    2009.5
+   ],
+   "match": "matched",
+   "record": "p6-21",
+   "iou": 0.821,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 75,
+   "field_name": "form1[0].Page6[0].Part4[0].Line3[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 4. Line 3. Canada Pension Plan pensionable earnings. Line 1 plus line 2. If negative, enter 0.",
+   "page": 6,
+   "box": [
+    2087.5,
+    2025.0,
+    2375.0,
+    2122.0
+   ],
+   "match": "matched",
+   "record": "p6-23",
+   "iou": 0.825,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 76,
+   "field_name": "form1[0].Page6[0].Part4[0].Line4[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 4. Line 4. Enter whichever is less, amount from line D of Part 2 or line 3. Instance 1.",
+   "page": 6,
+   "box": [
+    1587.5,
+    2162.5,
+    1925.0,
+    2209.5
+   ],
+   "match": "matched",
+   "record": "p6-24",
+   "iou": 0.909,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 77,
+   "field_name": "form1[0].Page6[0].Part4[0].Line4[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 4. Line 4. Instance 2.",
+   "page": 6,
+   "box": [
+    2037.5,
+    2162.5,
+    2375.0,
+    2209.5
+   ],
+   "match": "matched",
+   "record": "p6-25",
+   "iou": 0.909,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 78,
+   "field_name": "form1[0].Page6[0].Part4[0].Line5[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 4. Line 5. Amount from line B of Part 2.",
+   "page": 6,
+   "box": [
+    1637.5,
+    2225.0,
+    1925.0,
+    2272.0
+   ],
+   "match": "matched",
+   "record": "p6-26",
+   "iou": 0.672,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 79,
+   "field_name": "form1[0].Page6[0].Part4[0].Line6[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 4. Line 6. Earnings subject to second additional contributions. Line 4 minus line 5. If negative, enter 0. Instance 1.",
+   "page": 6,
+   "box": [
+    1637.5,
+    2287.5,
+    1925.0,
+    2384.5
+   ],
+   "match": "matched",
+   "record": "p6-28",
+   "iou": 0.65,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 80,
+   "field_name": "form1[0].Page6[0].Part4[0].Line6[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 4. Line 6. Instance 2.",
+   "page": 6,
+   "box": [
+    2087.5,
+    2287.5,
+    2375.0,
+    2384.5
+   ],
+   "match": "matched",
+   "record": "p6-30",
+   "iou": 0.826,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 81,
+   "field_name": "form1[0].Page6[0].Part4[0].Line7[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 4. Line 7. Line 4 minus line 6. If negative, enter 0.",
+   "page": 6,
+   "box": [
+    2087.5,
+    2400.0,
+    2375.0,
+    2447.0
+   ],
+   "match": "matched",
+   "record": "p6-31",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 82,
+   "field_name": "form1[0].Page6[0].Part4[0].Line8[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 4. Line 8. Amount from line E of Part 2.",
+   "page": 6,
+   "box": [
+    2087.5,
+    2462.5,
+    2375.0,
+    2509.5
+   ],
+   "match": "matched",
+   "record": "p6-33",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 83,
+   "field_name": "form1[0].Page6[0].Part4[0].Line9[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 4. Line 9. Earnings subject to base and first additional contributions. Line 7 minus line 8. If negative, enter 0. Maximum $67,800.",
+   "page": 6,
+   "box": [
+    2087.5,
+    2525.0,
+    2375.0,
+    2622.0
+   ],
+   "match": "matched",
+   "record": "p6-35",
+   "iou": 0.643,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 84,
+   "field_name": "form1[0].#pageSet[0].Page1[6].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 7,
+   "box": [
+    2050.0,
+    12.5,
+    2450.0,
+    75.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 85,
+   "field_name": "form1[0].Page7[0].Part4[0].Line10[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 4. Amount from line 9.",
+   "page": 7,
+   "box": [
+    800.0,
+    512.5,
+    1137.5,
+    559.5
+   ],
+   "match": "matched",
+   "record": "p7-0",
+   "iou": 0.933,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 86,
+   "field_name": "form1[0].Page7[0].Part4[0].Line10[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Part 4. Line 10. Required base contributions on Canada Pension Plan pensionable earnings. Amount from line 9 multiplied by 9.9%. Maximum $6,712.20.",
+   "page": 7,
+   "box": [
+    2037.5,
+    462.5,
+    2375.0,
+    559.5
+   ],
+   "match": "matched",
+   "record": "p7-1",
+   "iou": 0.95,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 87,
+   "field_name": "form1[0].Page7[0].Part4[0].Line11[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 4. Amount from line 9. Instance 2.",
+   "page": 7,
+   "box": [
+    525.0,
+    625.0,
+    862.5,
+    672.0
+   ],
+   "match": "matched",
+   "record": "p7-2",
+   "iou": 0.891,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 88,
+   "field_name": "form1[0].Page7[0].Part4[0].Line11[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Part 4. Line 11. Required first additional contributions on Canada Pension Plan pensionable earnings. Amount from line 9 multiplied by 2%. Maximum $1,356.00.",
+   "page": 7,
+   "box": [
+    1587.5,
+    575.0,
+    1925.0,
+    672.0
+   ],
+   "match": "matched",
+   "record": "p7-3",
+   "iou": 0.727,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 89,
+   "field_name": "form1[0].Page7[0].Part4[0].Line12[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 4. Amount from line 6.",
+   "page": 7,
+   "box": [
+    525.0,
+    737.5,
+    862.5,
+    784.5
+   ],
+   "match": "matched",
+   "record": "p7-5",
+   "iou": 0.91,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 90,
+   "field_name": "form1[0].Page7[0].Part4[0].Line12[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Part 4. Line 12. Required second additional contributions on Canada Pension Plan pensionable earnings. Amount from line 6 multiplied by 8%. Maximum $792.00.",
+   "page": 7,
+   "box": [
+    1637.5,
+    687.5,
+    1925.0,
+    784.5
+   ],
+   "match": "matched",
+   "record": "p7-6",
+   "iou": 0.665,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 91,
+   "field_name": "form1[0].Page7[0].Part4[0].Line13[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 4. Line 13. Line 11 plus line 12. Instance 1.",
+   "page": 7,
+   "box": [
+    1637.5,
+    800.0,
+    1925.0,
+    847.0
+   ],
+   "match": "matched",
+   "record": "p7-8",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 92,
+   "field_name": "form1[0].Page7[0].Part4[0].Line13[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 4. Line 13. Instance 2.",
+   "page": 7,
+   "box": [
+    2087.5,
+    800.0,
+    2375.0,
+    847.0
+   ],
+   "match": "matched",
+   "record": "p7-11",
+   "iou": 0.711,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 93,
+   "field_name": "form1[0].Page7[0].Part4[0].Line14[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 4. Line 14. Canada pension plan contributions payable on self-employment income and other earnings. Line 10 plus line 13. Enter this amount, in dollars and cents, on line 42100 of your return.",
+   "page": 7,
+   "box": [
+    2087.5,
+    865.5,
+    2375.0,
+    1009.5
+   ],
+   "match": "matched",
+   "record": "p7-12",
+   "iou": 0.785,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 94,
+   "field_name": "form1[0].Page7[0].Part4[0].Line15[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 4. Amount from line 10.",
+   "page": 7,
+   "box": [
+    1137.5,
+    1150.0,
+    1475.0,
+    1197.0
+   ],
+   "match": "matched",
+   "record": "p7-10",
+   "iou": 0.891,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 95,
+   "field_name": "form1[0].Page7[0].Part4[0].Line15[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Part 4. Line 15. Base Canada Pension Plan contributions on self-employment income and other earnings. Enter the result of the following calculation, in dollars and cents, on line 31000 of your return. Amount from line 10 multiplied by 50%.",
+   "page": 7,
+   "box": [
+    2037.5,
+    1053.0,
+    2375.0,
+    1197.0
+   ],
+   "match": "matched",
+   "record": "p7-13",
+   "iou": 0.96,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 96,
+   "field_name": "form1[0].Page7[0].Part4[0].Line16[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 4. Line 16. Amount from line 13.",
+   "page": 7,
+   "box": [
+    2087.5,
+    1212.5,
+    2375.0,
+    1259.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p7-14",
+   "iou": 0.463
+  },
+  {
+   "control_index": 97,
+   "field_name": "form1[0].Page7[0].Part4[0].Line17[0].amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 4. Line 17. Deduction for Canada Pension Plan contributions on self-employment income and other earnings. Line 15 plus line 16. Enter this amount, in dollars and cents, on line 22200 of your return.",
+   "page": 7,
+   "box": [
+    2087.5,
+    1278.0,
+    2375.0,
+    1422.0
+   ],
+   "match": "matched",
+   "record": "p7-16",
+   "iou": 0.785,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 98,
+   "field_name": "form1[0].Page7[0].Part5[0].Line1[0].Note2[0]",
+   "field_type": "Button",
+   "tooltip": "Note2",
+   "page": 7,
+   "box": [
+    875.2,
+    1700.0,
+    1025.2,
+    1750.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 99,
+   "field_name": "form1[0].Page7[0].Part5[0].Line1[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 1. Pensionable net self-employment earnings. Amount from line 12200 of your return plus line 27 of your return.",
+   "page": 7,
+   "box": [
+    2037.5,
+    1700.0,
+    2375.0,
+    1797.0
+   ],
+   "match": "matched",
+   "record": "p7-17",
+   "iou": 0.969,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 100,
+   "field_name": "form1[0].Page7[0].Part5[0].Line2[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 50373. Line 2. Employment earnings not shown on a T4 slip that you are electing to pay additional Canada Pension Plan contributions on. Complete Form CPT20.",
+   "page": 7,
+   "box": [
+    2087.5,
+    1812.5,
+    2375.0,
+    1909.5
+   ],
+   "match": "matched",
+   "record": "p7-19",
+   "iou": 0.821,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 101,
+   "field_name": "form1[0].Page7[0].Part5[0].Line3[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 50399. Line 3. Employment earnings shown on a T4 slip that you are electing to pay additional Canada Pension Plan contributions on. Complete Form CPT20.",
+   "page": 7,
+   "box": [
+    2087.5,
+    1925.0,
+    2375.0,
+    2022.0
+   ],
+   "match": "matched",
+   "record": "p7-21",
+   "iou": 0.825,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 102,
+   "field_name": "form1[0].Page7[0].Part5[0].Line4[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 4. Add lines 1 to 3.",
+   "page": 7,
+   "box": [
+    2087.3,
+    2037.5,
+    2374.9,
+    2084.5
+   ],
+   "match": "matched",
+   "record": "p7-22",
+   "iou": 0.508,
+   "confidence": "review",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 103,
+   "field_name": "form1[0].Page7[0].Part5[0].Line5[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 5. Total actual base and first additional contributions from line 8 of Part 3.",
+   "page": 7,
+   "box": [
+    2037.5,
+    2125.0,
+    2375.0,
+    2172.0
+   ],
+   "match": "matched",
+   "record": "p7-24",
+   "iou": 0.891,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 104,
+   "field_name": "form1[0].Page7[0].Part5[0].Line6[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 6. Enter the amount from line 20 of Part 3 if positive. If not, enter \"0\".",
+   "page": 7,
+   "box": [
+    2087.5,
+    2188.2,
+    2375.0,
+    2235.2
+   ],
+   "match": "matched",
+   "record": "p7-25",
+   "iou": 0.774,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 105,
+   "field_name": "form1[0].Page7[0].Part5[0].Line7[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 7. Line 5 minus line 6.",
+   "page": 7,
+   "box": [
+    2087.5,
+    2250.7,
+    2375.0,
+    2297.7
+   ],
+   "match": "matched",
+   "record": "p7-27",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 106,
+   "field_name": "form1[0].Page7[0].Part5[0].Line8[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 8. Enter the amount from line 20 of Part 3 as a positive amount.",
+   "page": 7,
+   "box": [
+    1587.5,
+    2462.5,
+    1925.0,
+    2509.5
+   ],
+   "match": "matched",
+   "record": "p7-29",
+   "iou": 0.91,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 107,
+   "field_name": "form1[0].Page7[0].Part5[0].Line9[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 9. Enter whichever is less, amount from line 23 of Part 3 or line 8.",
+   "page": 7,
+   "box": [
+    2087.5,
+    2525.7,
+    2375.0,
+    2572.7
+   ],
+   "match": "matched",
+   "record": "p7-30",
+   "iou": 0.786,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 108,
+   "field_name": "form1[0].Page7[0].Part5[0].Line10[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 10. Line 7 plus line 9.",
+   "page": 7,
+   "box": [
+    2087.5,
+    2588.2,
+    2375.0,
+    2635.2
+   ],
+   "match": "matched",
+   "record": "p7-31",
+   "iou": 0.506,
+   "confidence": "review",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 109,
+   "field_name": "form1[0].#pageSet[0].Page1[7].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 8,
+   "box": [
+    2050.0,
+    12.5,
+    2450.0,
+    75.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 110,
+   "field_name": "form1[0].Page8[0].Part5[0].Line11[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 11. Total actual second additional contributions from line 21 of Part 3.",
+   "page": 8,
+   "box": [
+    2037.5,
+    337.5,
+    2375.0,
+    384.5
+   ],
+   "match": "matched",
+   "record": "p8-0",
+   "iou": 0.895,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 111,
+   "field_name": "form1[0].Page8[0].Part5[0].Line12[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 12. Enter the amount from line 23 of Part 3 if positive. If not, enter 0.",
+   "page": 8,
+   "box": [
+    2087.6,
+    399.3,
+    2375.1,
+    446.3
+   ],
+   "match": "matched",
+   "record": "p8-1",
+   "iou": 0.687,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 112,
+   "field_name": "form1[0].Page8[0].Part5[0].Line13[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 13. Line 11 minus line 12.",
+   "page": 8,
+   "box": [
+    2087.6,
+    461.8,
+    2375.1,
+    508.8
+   ],
+   "match": "matched",
+   "record": "p8-3",
+   "iou": 0.66,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 113,
+   "field_name": "form1[0].Page8[0].Part5[0].Line14[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 14. Enter the amount from line 23 of Part 3 as a positive amount.",
+   "page": 8,
+   "box": [
+    1587.5,
+    675.0,
+    1925.0,
+    722.0
+   ],
+   "match": "matched",
+   "record": "p8-5",
+   "iou": 0.891,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 114,
+   "field_name": "form1[0].Page8[0].Part5[0].Line15[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 15. Enter whichever is less, amount from line 20 of Part 3 or line 14.",
+   "page": 8,
+   "box": [
+    2087.5,
+    737.5,
+    2375.0,
+    784.5
+   ],
+   "match": "matched",
+   "record": "p8-46",
+   "iou": 0.789,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 115,
+   "field_name": "form1[0].Page8[0].Part5[0].Line16[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 16. Line 13 plus line 15.",
+   "page": 8,
+   "box": [
+    2087.5,
+    800.0,
+    2375.0,
+    847.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p8-47",
+   "iou": 0.499
+  },
+  {
+   "control_index": 116,
+   "field_name": "form1[0].Page8[0].Part5[0].Line17[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 17. Amount from line B of Part 2.",
+   "page": 8,
+   "box": [
+    2037.7,
+    887.5,
+    2375.2,
+    934.5
+   ],
+   "match": "matched",
+   "record": "p8-6",
+   "iou": 0.893,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 117,
+   "field_name": "form1[0].Page8[0].Part5[0].Line18[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 18. Amount from line E of Part 2.",
+   "page": 8,
+   "box": [
+    2087.7,
+    950.0,
+    2375.2,
+    997.0
+   ],
+   "match": "matched",
+   "record": "p8-7",
+   "iou": 0.676,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 118,
+   "field_name": "form1[0].Page8[0].Part5[0].Line19[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 19. Line 17 minus line 18. If negative, enter 0. Maximum $67,800.",
+   "page": 8,
+   "box": [
+    2087.7,
+    1012.5,
+    2375.2,
+    1059.5
+   ],
+   "match": "matched",
+   "record": "p8-9",
+   "iou": 0.676,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 119,
+   "field_name": "form1[0].Page8[0].Part5[0].Line20[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Amount from line 10.",
+   "page": 8,
+   "box": [
+    1137.7,
+    1075.0,
+    1475.2,
+    1122.0
+   ],
+   "match": "matched",
+   "record": "p8-50",
+   "iou": 0.938,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 120,
+   "field_name": "form1[0].Page8[0].Part5[0].Line20[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 20. Amount from line 10 multiplied by 16.80672.",
+   "page": 8,
+   "box": [
+    2087.7,
+    1075.0,
+    2375.2,
+    1122.0
+   ],
+   "match": "matched",
+   "record": "p8-11",
+   "iou": 0.676,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 121,
+   "field_name": "form1[0].Page8[0].Part5[0].Line21[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 21. Line 19 minus line 20. If negative, enter 0.",
+   "page": 8,
+   "box": [
+    2087.7,
+    1137.5,
+    2375.2,
+    1184.5
+   ],
+   "match": "matched",
+   "record": "p8-13",
+   "iou": 0.676,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 122,
+   "field_name": "form1[0].Page8[0].Part5[0].Line22[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 22. Enter whichever is less, amount from line 4 or line 21.",
+   "page": 8,
+   "box": [
+    2037.7,
+    1225.0,
+    2375.2,
+    1272.0
+   ],
+   "match": "matched",
+   "record": "p8-15",
+   "iou": 0.889,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 123,
+   "field_name": "form1[0].Page8[0].Part5[0].Line23[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 23. Amount from line 18.",
+   "page": 8,
+   "box": [
+    1587.7,
+    1425.0,
+    1925.2,
+    1472.0
+   ],
+   "match": "matched",
+   "record": "p8-16",
+   "iou": 0.889,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 124,
+   "field_name": "form1[0].Page8[0].Part5[0].Line24[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 24. Amount from line 1 of Part 3.",
+   "page": 8,
+   "box": [
+    1637.6,
+    1487.5,
+    1925.2,
+    1534.5
+   ],
+   "match": "matched",
+   "record": "p8-17",
+   "iou": 0.676,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 125,
+   "field_name": "form1[0].Page8[0].Part5[0].Line25[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 25. Line 23 minus line 24. If negative, enter 0 on lines 25 and 29, and continue at line 30.",
+   "page": 8,
+   "box": [
+    1637.6,
+    1550.0,
+    1925.2,
+    1647.0
+   ],
+   "match": "matched",
+   "record": "p8-19",
+   "iou": 0.645,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 126,
+   "field_name": "form1[0].Page8[0].Part5[0].Line26[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 26. Amount from line 4.",
+   "page": 8,
+   "box": [
+    1137.7,
+    1662.5,
+    1475.2,
+    1709.5
+   ],
+   "match": "matched",
+   "record": "p8-21",
+   "iou": 0.876,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 127,
+   "field_name": "form1[0].Page8[0].Part5[0].Line27[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 27. Amount from line 19.",
+   "page": 8,
+   "box": [
+    1187.6,
+    1725.0,
+    1475.2,
+    1772.0
+   ],
+   "match": "matched",
+   "record": "p8-22",
+   "iou": 0.676,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 128,
+   "field_name": "form1[0].Page8[0].Part5[0].Line28[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 28. Line 26 minus line 27. If negative, enter 0. Instance 1.",
+   "page": 8,
+   "box": [
+    1187.6,
+    1787.5,
+    1475.2,
+    1834.5
+   ],
+   "match": "matched",
+   "record": "p8-24",
+   "iou": 0.676,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 129,
+   "field_name": "form1[0].Page8[0].Part5[0].Line28[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 28. Instance 2.",
+   "page": 8,
+   "box": [
+    1637.6,
+    1787.5,
+    1925.2,
+    1834.5
+   ],
+   "match": "matched",
+   "record": "p8-26",
+   "iou": 0.803,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 130,
+   "field_name": "form1[0].Page8[0].Part5[0].Line29[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 29. Line 25 minus line 28. If negative, enter 0. Instance 1.",
+   "page": 8,
+   "box": [
+    1637.6,
+    1850.0,
+    1925.2,
+    1897.0
+   ],
+   "match": "matched",
+   "record": "p8-27",
+   "iou": 0.676,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 131,
+   "field_name": "form1[0].Page8[0].Part5[0].Line29[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 29. Instance 2.",
+   "page": 8,
+   "box": [
+    2087.6,
+    1850.0,
+    2375.2,
+    1897.0
+   ],
+   "match": "matched",
+   "record": "p8-29",
+   "iou": 0.787,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 132,
+   "field_name": "form1[0].Page8[0].Part5[0].Line30[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 30. Self-employment income and other earnings subject to base and first additional contributions. Line 22 minus line 29. If negative, enter 0.",
+   "page": 8,
+   "box": [
+    2087.6,
+    1912.5,
+    2375.2,
+    2009.5
+   ],
+   "match": "matched",
+   "record": "p8-30",
+   "iou": 0.652,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 133,
+   "field_name": "form1[0].Page8[0].Part5[0].Line31[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 31. Amount from line 4.",
+   "page": 8,
+   "box": [
+    1587.5,
+    2050.0,
+    1925.0,
+    2097.0
+   ],
+   "match": "matched",
+   "record": "p8-51",
+   "iou": 0.939,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 134,
+   "field_name": "form1[0].Page8[0].Part5[0].Line32[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 32. Amount from line 2 of Part 3.",
+   "page": 8,
+   "box": [
+    1637.5,
+    2112.5,
+    1925.0,
+    2159.5
+   ],
+   "match": "matched",
+   "record": "p8-52",
+   "iou": 0.5,
+   "confidence": "review",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 135,
+   "field_name": "form1[0].Page8[0].Part5[0].Line33[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 33. Line 31 plus line 32.",
+   "page": 8,
+   "box": [
+    1637.5,
+    2175.0,
+    1925.0,
+    2222.0
+   ],
+   "match": "matched",
+   "record": "p8-54",
+   "iou": 0.5,
+   "confidence": "review",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 136,
+   "field_name": "form1[0].Page8[0].Part5[0].Line34[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 34. Amount from line C of Part 2.",
+   "page": 8,
+   "box": [
+    1587.5,
+    2387.5,
+    1925.0,
+    2434.5
+   ],
+   "match": "matched",
+   "record": "p8-32",
+   "iou": 0.895,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 137,
+   "field_name": "form1[0].Page8[0].Part5[0].Line35[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Amount from line 16.",
+   "page": 8,
+   "box": [
+    800.0,
+    2450.0,
+    1137.5,
+    2497.0
+   ],
+   "match": "matched",
+   "record": "p8-56",
+   "iou": 0.936,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 138,
+   "field_name": "form1[0].Page8[0].Part5[0].Line35[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 35. Amount from line 16 divided by 4%.",
+   "page": 8,
+   "box": [
+    1637.5,
+    2450.0,
+    1925.0,
+    2497.0
+   ],
+   "match": "matched",
+   "record": "p8-33",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 139,
+   "field_name": "form1[0].Page8[0].Part5[0].Line36[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 36. Line 34 minus line 35.",
+   "page": 8,
+   "box": [
+    1637.5,
+    2512.5,
+    1925.0,
+    2559.5
+   ],
+   "match": "matched",
+   "record": "p8-35",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 140,
+   "field_name": "form1[0].Page8[0].Part5[0].Line37[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 37. Amount from line 4.",
+   "page": 8,
+   "box": [
+    1587.5,
+    2600.0,
+    1925.0,
+    2647.0
+   ],
+   "match": "matched",
+   "record": "p8-37",
+   "iou": 0.889,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 141,
+   "field_name": "form1[0].Page8[0].Part5[0].Line38[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 38. Amount from line 25, if any.",
+   "page": 8,
+   "box": [
+    1637.5,
+    2662.5,
+    1925.0,
+    2709.5
+   ],
+   "match": "matched",
+   "record": "p8-38",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 142,
+   "field_name": "form1[0].Page8[0].Part5[0].Line39[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 39. Line 37 minus line 38.",
+   "page": 8,
+   "box": [
+    1637.5,
+    2725.0,
+    1925.0,
+    2772.0
+   ],
+   "match": "matched",
+   "record": "p8-40",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 143,
+   "field_name": "form1[0].Page8[0].Part5[0].Line40[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 40. Amount from line 30.",
+   "page": 8,
+   "box": [
+    1637.5,
+    2787.5,
+    1925.0,
+    2834.5
+   ],
+   "match": "matched",
+   "record": "p8-42",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 144,
+   "field_name": "form1[0].Page8[0].Part5[0].Line41[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 41. Line 39 minus line 40.",
+   "page": 8,
+   "box": [
+    1637.5,
+    2850.0,
+    1925.0,
+    2897.0
+   ],
+   "match": "matched",
+   "record": "p8-44",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 145,
+   "field_name": "form1[0].#pageSet[0].Page1[8].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 9,
+   "box": [
+    2050.0,
+    12.5,
+    2450.0,
+    75.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 146,
+   "field_name": "form1[0].Page9[0].Part5_Cont[0].Line42[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 42. Self-employment income and other earnings subject to second additional contributions. Enter whichever is less, amount from line 36 or line 41.",
+   "page": 9,
+   "box": [
+    2037.5,
+    337.5,
+    2375.0,
+    434.5
+   ],
+   "match": "matched",
+   "record": "p9-0",
+   "iou": 0.937,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 147,
+   "field_name": "form1[0].Page9[0].Part5_Cont[0].Line43[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Amount from line 30. Instance 1.",
+   "page": 9,
+   "box": [
+    800.0,
+    800.0,
+    1137.5,
+    847.0
+   ],
+   "match": "matched",
+   "record": "p9-1",
+   "iou": 0.936,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 148,
+   "field_name": "form1[0].Page9[0].Part5_Cont[0].Line43[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 43. Amount from line 30 multiplied by 9.9%. Maximum $6,712.20.",
+   "page": 9,
+   "box": [
+    2037.5,
+    750.0,
+    2375.0,
+    847.0
+   ],
+   "match": "matched",
+   "record": "p9-2",
+   "iou": 0.938,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 149,
+   "field_name": "form1[0].Page9[0].Part5_Cont[0].Line44[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Amount from line 30. Instance 2.",
+   "page": 9,
+   "box": [
+    550.0,
+    912.5,
+    887.5,
+    959.5
+   ],
+   "match": "matched",
+   "record": "p9-3",
+   "iou": 0.91,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 150,
+   "field_name": "form1[0].Page9[0].Part5_Cont[0].Line44[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 44. Amount from line 30 multiplied by 2%. Maximum $1,356.00.",
+   "page": 9,
+   "box": [
+    1587.5,
+    862.5,
+    1925.0,
+    959.5
+   ],
+   "match": "matched",
+   "record": "p9-4",
+   "iou": 0.736,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 151,
+   "field_name": "form1[0].Page9[0].Part5_Cont[0].Line45[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Amount from line 42.",
+   "page": 9,
+   "box": [
+    550.0,
+    1025.0,
+    887.5,
+    1072.0
+   ],
+   "match": "matched",
+   "record": "p9-6",
+   "iou": 0.891,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 152,
+   "field_name": "form1[0].Page9[0].Part5_Cont[0].Line45[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 45. Amount from line 42 multiplied by 8%. Maximum $792.00.",
+   "page": 9,
+   "box": [
+    1637.5,
+    975.0,
+    1925.0,
+    1072.0
+   ],
+   "match": "matched",
+   "record": "p9-7",
+   "iou": 0.658,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 153,
+   "field_name": "form1[0].Page9[0].Part5_Cont[0].Line46[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 46. Line 44 plus line 45. Instance 1.",
+   "page": 9,
+   "box": [
+    1637.5,
+    1087.5,
+    1925.0,
+    1134.5
+   ],
+   "match": "matched",
+   "record": "p9-9",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 154,
+   "field_name": "form1[0].Page9[0].Part5_Cont[0].Line46[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 46. Instance 2.",
+   "page": 9,
+   "box": [
+    2087.5,
+    1087.5,
+    2375.0,
+    1134.5
+   ],
+   "match": "matched",
+   "record": "p9-11",
+   "iou": 0.836,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 155,
+   "field_name": "form1[0].Page9[0].Part5_Cont[0].Line47[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 47. Line 43 plus line 46.",
+   "page": 9,
+   "box": [
+    2087.5,
+    1150.0,
+    2375.0,
+    1197.0
+   ],
+   "match": "matched",
+   "record": "p9-12",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 156,
+   "field_name": "form1[0].Page9[0].Part5_Cont[0].Line48[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Amount from line 24 of Part 3, if positive.",
+   "page": 9,
+   "box": [
+    1137.5,
+    1212.5,
+    1475.0,
+    1259.5
+   ],
+   "match": "matched",
+   "record": "p9-14",
+   "iou": 0.876,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 157,
+   "field_name": "form1[0].Page9[0].Part5_Cont[0].Line48[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 48. Amount from line 24 of Part 3, if positive, multiplied by 2.",
+   "page": 9,
+   "box": [
+    2087.5,
+    1212.5,
+    2375.0,
+    1259.5
+   ],
+   "match": "matched",
+   "record": "p9-15",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 158,
+   "field_name": "form1[0].Page9[0].Part5_Cont[0].Line49[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 49. Canada Pension Plan contributions payable on self-employment income and other earnings. Line 47 minus line 48. If positive, enter the amount, in dollars and cents, on line 42100 of your return and continue at line 51. If negative, show in brackets and continue at line 50.",
+   "page": 9,
+   "box": [
+    2087.5,
+    1278.0,
+    2375.0,
+    1422.0
+   ],
+   "match": "matched",
+   "record": "p9-17",
+   "iou": 0.83,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 159,
+   "field_name": "form1[0].Page9[0].Part5_Cont[0].Line50[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Amount from line 49 entered as a positive amount.",
+   "page": 9,
+   "box": [
+    1137.5,
+    1562.5,
+    1475.0,
+    1609.5
+   ],
+   "match": "matched",
+   "record": "p9-19",
+   "iou": 0.957,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 160,
+   "field_name": "form1[0].Page9[0].Part5_Cont[0].Line50[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 50. Canada Pension Plan overpayment. Enter the result of the following calculation, in dollars and cents, on line 44800 of your return. Amount from line 49 entered as a positive amount, multiplied by 50%.",
+   "page": 9,
+   "box": [
+    2037.5,
+    1465.5,
+    2375.0,
+    1609.5
+   ],
+   "match": "matched",
+   "record": "p9-18",
+   "iou": 0.972,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 161,
+   "field_name": "form1[0].Page9[0].Part5_Cont[0].Line51[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 51. If line 16 of Part 3 is positive or 0, enter the amount from line 11 of Part 3 at lines 51 and 57, and continue at line 58. If not, enter the amount from line 9 of Part 3 and continue at line 52.",
+   "page": 9,
+   "box": [
+    2037.5,
+    1653.0,
+    2375.0,
+    1747.0
+   ],
+   "match": "matched",
+   "record": "p9-20",
+   "iou": 0.947,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 162,
+   "field_name": "form1[0].Page9[0].Part5_Cont[0].Line52[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 52. If line 16 of Part 3 is negative, enter the amount from line 16 of Part 3 as a positive amount.",
+   "page": 9,
+   "box": [
+    1587.5,
+    1825.0,
+    1925.0,
+    1872.0
+   ],
+   "match": "matched",
+   "record": "p9-21",
+   "iou": 0.891,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 163,
+   "field_name": "form1[0].Page9[0].Part5_Cont[0].Line53[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 53. If line 16 of Part 3 is negative and line 19 of Part 3 is positive, enter whichever is less, amount from line 19 of Part 3 or line 52. If not, enter 0. Instance 1.",
+   "page": 9,
+   "box": [
+    1637.5,
+    1887.5,
+    1925.0,
+    2034.5
+   ],
+   "match": "matched",
+   "record": "p9-22",
+   "iou": 0.985,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 164,
+   "field_name": "form1[0].Page9[0].Part5_Cont[0].Line53[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 53. Instance 2.",
+   "page": 9,
+   "box": [
+    2087.5,
+    1887.5,
+    2375.0,
+    2034.5
+   ],
+   "match": "matched",
+   "record": "p9-23",
+   "iou": 0.978,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 165,
+   "field_name": "form1[0].Page9[0].Part5_Cont[0].Line54[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 54. Line 52 minus line 53.",
+   "page": 9,
+   "box": [
+    1637.5,
+    2050.0,
+    1925.0,
+    2097.0
+   ],
+   "match": "matched",
+   "record": "p9-24",
+   "iou": 0.67,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 166,
+   "field_name": "form1[0].Page9[0].Part5_Cont[0].Line55[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 55. Line 51 plus line 53.",
+   "page": 9,
+   "box": [
+    2087.5,
+    2112.5,
+    2375.0,
+    2159.5
+   ],
+   "match": "matched",
+   "record": "p9-26",
+   "iou": 0.794,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 167,
+   "field_name": "form1[0].Page9[0].Part5_Cont[0].Line56[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 56. If line 23 of Part 3 and line 54 are both positive, enter whichever is less. If not, enter 0.",
+   "page": 9,
+   "box": [
+    2087.5,
+    2178.0,
+    2375.0,
+    2222.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p9-27",
+   "iou": 0.438
+  },
+  {
+   "control_index": 168,
+   "field_name": "form1[0].Page9[0].Part5_Cont[0].Line57[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 57. Base Canada Pension Plan contributions through employment income. Line 55 plus line 56. Enter this amount, in dollars and cents, on line 30800 of your return.",
+   "page": 9,
+   "box": [
+    2087.5,
+    2240.5,
+    2375.0,
+    2384.5
+   ],
+   "match": "matched",
+   "record": "p9-30",
+   "iou": 0.921,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 169,
+   "field_name": "form1[0].#pageSet[0].Page1[9].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 10,
+   "box": [
+    2050.0,
+    12.5,
+    2450.0,
+    75.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 170,
+   "field_name": "form1[0].Page10[0].Part5_Cont[0].Line58[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 58. If line 19 of Part 3 is positive or \"0\", enter the amount from line 12 of Part 3 at line 58 and line 64, and continue at line 65. If not, enter the amount from line 10 of Part 3 and continue at line 59.",
+   "page": 10,
+   "box": [
+    2037.5,
+    337.5,
+    2375.0,
+    434.5
+   ],
+   "match": "matched",
+   "record": "p10-0",
+   "iou": 0.937,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 171,
+   "field_name": "form1[0].Page10[0].Part5_Cont[0].Line59[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 59. If line 19 of Part 3 is negative, enter the amount from line 19 of Part 3 as a positive amount.",
+   "page": 10,
+   "box": [
+    1587.5,
+    512.5,
+    1925.0,
+    559.5
+   ],
+   "match": "matched",
+   "record": "p10-1",
+   "iou": 0.898,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 172,
+   "field_name": "form1[0].Page10[0].Part5_Cont[0].Line60[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 60. If line 16 of Part 3 is positive, enter whichever is less, amount from line 16 of Part 3 or line 59. If not, enter 0. Instance 1.",
+   "page": 10,
+   "box": [
+    1637.5,
+    574.3,
+    1925.0,
+    671.3
+   ],
+   "match": "matched",
+   "record": "p10-2",
+   "iou": 0.659,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 173,
+   "field_name": "form1[0].Page10[0].Part5_Cont[0].Line60[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 60. Instance 2.",
+   "page": 10,
+   "box": [
+    2087.5,
+    574.3,
+    2375.0,
+    671.3
+   ],
+   "match": "matched",
+   "record": "p10-4",
+   "iou": 0.817,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 174,
+   "field_name": "form1[0].Page10[0].Part5_Cont[0].Line61[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 61. Line 59 minus line 60.",
+   "page": 10,
+   "box": [
+    1637.5,
+    687.5,
+    1925.0,
+    734.5
+   ],
+   "match": "matched",
+   "record": "p10-5",
+   "iou": 0.658,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 175,
+   "field_name": "form1[0].Page10[0].Part5_Cont[0].Line62[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 62. Line 58 plus line 60.",
+   "page": 10,
+   "box": [
+    2087.5,
+    750.0,
+    2375.0,
+    797.0
+   ],
+   "match": "matched",
+   "record": "p10-24",
+   "iou": 0.793,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 176,
+   "field_name": "form1[0].Page10[0].Part5_Cont[0].Line63[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 63. If line 23 of Part 3 and line 61 are both positive, enter whichever is less, amount from line 61 or the result of line 23 of Part 3 minus line 56. If not, enter 0.",
+   "page": 10,
+   "box": [
+    2087.5,
+    812.5,
+    2375.0,
+    909.5
+   ],
+   "match": "matched",
+   "record": "p10-26",
+   "iou": 0.821,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 177,
+   "field_name": "form1[0].Page10[0].Part5_Cont[0].Line64[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 64. Line 62 plus line 63.",
+   "page": 10,
+   "box": [
+    2087.5,
+    925.0,
+    2375.0,
+    972.0
+   ],
+   "match": "matched",
+   "record": "p10-27",
+   "iou": 0.5,
+   "confidence": "review",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 178,
+   "field_name": "form1[0].Page10[0].Part5_Cont[0].Line65[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 65. If line 23 of Part 3 is positive or 0, enter the amount from line 22 of Part 3 on line 65 and line 68, and continue at line 69. If not, enter the amount from line 21 of Part 3 and continue at line 66.",
+   "page": 10,
+   "box": [
+    1587.5,
+    1062.5,
+    1925.0,
+    1159.5
+   ],
+   "match": "matched",
+   "record": "p10-7",
+   "iou": 0.95,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 179,
+   "field_name": "form1[0].Page10[0].Part5_Cont[0].Line66[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 66. If line 23 of Part 3 is negative, enter the amount from line 23 of Part 3 as a positive amount.",
+   "page": 10,
+   "box": [
+    1137.5,
+    1287.5,
+    1475.0,
+    1334.5
+   ],
+   "match": "matched",
+   "record": "p10-8",
+   "iou": 0.91,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 180,
+   "field_name": "form1[0].Page10[0].Part5_Cont[0].Line67[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 67. If line 20 of Part 3 is positive, enter whichever is less, amount from line 20 of Part 3 or line 66. If not, enter 0.",
+   "page": 10,
+   "box": [
+    1637.5,
+    1350.0,
+    1925.0,
+    1447.0
+   ],
+   "match": "matched",
+   "record": "p10-29",
+   "iou": 0.825,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 181,
+   "field_name": "form1[0].Page10[0].Part5_Cont[0].Line68[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 68. Line 65 plus line 67. Instance 1.",
+   "page": 10,
+   "box": [
+    1637.5,
+    1462.5,
+    1925.0,
+    1509.5
+   ],
+   "match": "matched",
+   "record": "p10-30",
+   "iou": 0.5,
+   "confidence": "review",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 182,
+   "field_name": "form1[0].Page10[0].Part5_Cont[0].Line68[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 68. Instance 2.",
+   "page": 10,
+   "box": [
+    2087.5,
+    1462.5,
+    2375.0,
+    1509.5
+   ],
+   "match": "matched",
+   "record": "p10-32",
+   "iou": 0.704,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 183,
+   "field_name": "form1[0].Page10[0].Part5_Cont[0].Line69[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 69. Deduction for Canada Pension Plan enhanced contributions on employment income. Line 64 plus line 68. Enter this amount, in dollars and cents, on line 22215 of your return.",
+   "page": 10,
+   "box": [
+    2087.5,
+    1528.0,
+    2375.0,
+    1672.0
+   ],
+   "match": "matched",
+   "record": "p10-33",
+   "iou": 0.785,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 184,
+   "field_name": "form1[0].Page10[0].Part5_Cont[0].Line70[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Amount from line 43.",
+   "page": 10,
+   "box": [
+    1137.7,
+    1812.5,
+    1475.2,
+    1859.5
+   ],
+   "match": "matched",
+   "record": "p10-34",
+   "iou": 0.909,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 185,
+   "field_name": "form1[0].Page10[0].Part5_Cont[0].Line70[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 70. Base Canada Pension Plan contributions through self-employment income and other earnings. Enter the result of the following calculation, in dollars and cents, on line 31000 of your return. Amount from line 43 multiplied by 50%.",
+   "page": 10,
+   "box": [
+    2037.7,
+    1715.5,
+    2375.2,
+    1859.5
+   ],
+   "match": "matched",
+   "record": "p10-9",
+   "iou": 0.972,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 186,
+   "field_name": "form1[0].Page10[0].Part5_Cont[0].Line71[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Amount from line 44.",
+   "page": 10,
+   "box": [
+    1137.7,
+    1875.0,
+    1475.2,
+    1922.0
+   ],
+   "match": "matched",
+   "record": "p10-35",
+   "iou": 0.939,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 187,
+   "field_name": "form1[0].Page10[0].Part5_Cont[0].Line71[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 71. Amount from line 44 multiplied by 50%.",
+   "page": 10,
+   "box": [
+    2087.7,
+    1875.0,
+    2375.2,
+    1922.0
+   ],
+   "match": "matched",
+   "record": "p10-10",
+   "iou": 0.685,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 188,
+   "field_name": "form1[0].Page10[0].Part5_Cont[0].Line72[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 72. Line 70 plus line 71.",
+   "page": 10,
+   "box": [
+    2087.7,
+    1937.5,
+    2375.2,
+    1984.5
+   ],
+   "match": "matched",
+   "record": "p10-12",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 189,
+   "field_name": "form1[0].Page10[0].Part5_Cont[0].Line73[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 73. Enter the amount from line 24 of Part 3 if positive. If not, enter 0.",
+   "page": 10,
+   "box": [
+    2087.7,
+    2000.0,
+    2375.2,
+    2047.0
+   ],
+   "match": "matched",
+   "record": "p10-14",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 190,
+   "field_name": "form1[0].Page10[0].Part5_Cont[0].Line74[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 74. Line 72 minus line 73. If negative, show in brackets.",
+   "page": 10,
+   "box": [
+    2087.7,
+    2062.5,
+    2375.2,
+    2109.5
+   ],
+   "match": "matched",
+   "record": "p10-16",
+   "iou": 0.672,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 191,
+   "field_name": "form1[0].Page10[0].Part5_Cont[0].Line75[0].AmountA[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Amount A. Enter whichever is less. Amount from line 72 or line 73.",
+   "page": 10,
+   "box": [
+    1137.7,
+    2150.0,
+    1475.2,
+    2247.0
+   ],
+   "match": "matched",
+   "record": "p10-18",
+   "iou": 0.938,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 192,
+   "field_name": "form1[0].Page10[0].Part5_Cont[0].Line75[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 75. Amount A multiplied by 83.1933%.",
+   "page": 10,
+   "box": [
+    2037.7,
+    2200.0,
+    2375.2,
+    2247.0
+   ],
+   "match": "matched",
+   "record": "p10-19",
+   "iou": 0.889,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 193,
+   "field_name": "form1[0].Page10[0].Part5_Cont[0].Line76[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 76. Amount from line 75.",
+   "page": 10,
+   "box": [
+    1187.7,
+    2262.5,
+    1475.2,
+    2309.5
+   ],
+   "match": "matched",
+   "record": "p10-20",
+   "iou": 0.674,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 194,
+   "field_name": "form1[0].Page10[0].Part5_Cont[0].Line77[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 77. Amount A minus line 76.",
+   "page": 10,
+   "box": [
+    1187.7,
+    2325.0,
+    1475.2,
+    2372.0
+   ],
+   "match": "matched",
+   "record": "p10-22",
+   "iou": 0.672,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 195,
+   "field_name": "form1[0].#pageSet[0].Page1[10].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 11,
+   "box": [
+    2050.0,
+    12.5,
+    2450.0,
+    75.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 196,
+   "field_name": "form1[0].Page11[0].Part5-Cont[0].Line79[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 78. Amount from line 70.",
+   "page": 11,
+   "box": [
+    1587.1,
+    337.7,
+    1924.6,
+    384.7
+   ],
+   "match": "matched",
+   "record": "p11-0",
+   "iou": 0.88,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 197,
+   "field_name": "form1[0].Page11[0].Part5-Cont[0].Line80[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 79. Amount from line 75.",
+   "page": 11,
+   "box": [
+    1637.1,
+    400.2,
+    1924.6,
+    447.2
+   ],
+   "match": "matched",
+   "record": "p11-1",
+   "iou": 0.672,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 198,
+   "field_name": "form1[0].Page11[0].Part5-Cont[0].Line81[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 80. Line 78 minus line 79. Instance 1.",
+   "page": 11,
+   "box": [
+    1637.1,
+    462.7,
+    1924.6,
+    509.7
+   ],
+   "match": "matched",
+   "record": "p11-3",
+   "iou": 0.658,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 199,
+   "field_name": "form1[0].Page11[0].Part5-Cont[0].Line81[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 80. Instance 2.",
+   "page": 11,
+   "box": [
+    2037.2,
+    462.7,
+    2374.7,
+    509.7
+   ],
+   "match": "matched",
+   "record": "p11-15",
+   "iou": 0.922,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 200,
+   "field_name": "form1[0].Page11[0].Part5-Cont[0].Line82[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 81. Amount from line 71. Instance 1.",
+   "page": 11,
+   "box": [
+    1587.1,
+    525.2,
+    1924.6,
+    572.2
+   ],
+   "match": "matched",
+   "record": "p11-5",
+   "iou": 0.773,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 201,
+   "field_name": "form1[0].Page11[0].Part5-Cont[0].Line82[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 81. Instance 2.",
+   "page": 11,
+   "box": [
+    2087.2,
+    525.2,
+    2374.8,
+    572.2
+   ],
+   "match": "matched",
+   "record": "p11-16",
+   "iou": 0.504,
+   "confidence": "review",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 202,
+   "field_name": "form1[0].Page11[0].Part5-Cont[0].Line83[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 82. Amount from line 77.",
+   "page": 11,
+   "box": [
+    1637.1,
+    587.7,
+    1924.6,
+    634.7
+   ],
+   "match": "matched",
+   "record": "p11-7",
+   "iou": 0.66,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 203,
+   "field_name": "form1[0].Page11[0].Part5-Cont[0].Line84[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 83. Line 81 minus line 82. Instance 1.",
+   "page": 11,
+   "box": [
+    1637.1,
+    650.2,
+    1924.6,
+    697.2
+   ],
+   "match": "unmatched",
+   "nearest_record": "p11-9",
+   "iou": 0.253
+  },
+  {
+   "control_index": 204,
+   "field_name": "form1[0].Page11[0].Part5-Cont[0].Line84[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 83. Instance 2.",
+   "page": 11,
+   "box": [
+    2087.1,
+    650.2,
+    2374.6,
+    697.2
+   ],
+   "match": "matched",
+   "record": "p11-18",
+   "iou": 0.793,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 205,
+   "field_name": "form1[0].Page11[0].Part5-Cont[0].Line85[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Amount from line 45.",
+   "page": 11,
+   "box": [
+    1137.1,
+    712.7,
+    1474.6,
+    759.7
+   ],
+   "match": "matched",
+   "record": "p11-10",
+   "iou": 0.946,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 206,
+   "field_name": "form1[0].Page11[0].Part5-Cont[0].Line85[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 84. Amount from line 45 multiplied by 50%.",
+   "page": 11,
+   "box": [
+    2087.1,
+    712.7,
+    2374.6,
+    759.7
+   ],
+   "match": "unmatched",
+   "nearest_record": "p11-19",
+   "iou": 0.496
+  },
+  {
+   "control_index": 207,
+   "field_name": "form1[0].Page11[0].Part5-Cont[0].Line86[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 85. Amount from line 84.",
+   "page": 11,
+   "box": [
+    1587.1,
+    775.2,
+    1924.6,
+    822.2
+   ],
+   "match": "matched",
+   "record": "p11-11",
+   "iou": 0.879,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 208,
+   "field_name": "form1[0].Page11[0].Part5-Cont[0].Line87[0].Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 86. If line 74 is negative, enter it as a positive amount. If line 74 is positive or 0, enter the amount from line 85 on line 87 and continue at line 88.",
+   "page": 11,
+   "box": [
+    1637.1,
+    837.7,
+    1924.6,
+    984.7
+   ],
+   "match": "matched",
+   "record": "p11-12",
+   "iou": 0.978,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 209,
+   "field_name": "form1[0].Page11[0].Part5-Cont[0].Line88[0].Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 87. Line 85 minus line 86. If negative, enter 0. Instance 1.",
+   "page": 11,
+   "box": [
+    1637.1,
+    1000.2,
+    1924.6,
+    1047.2
+   ],
+   "match": "matched",
+   "record": "p11-13",
+   "iou": 0.67,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 210,
+   "field_name": "form1[0].Page11[0].Part5-Cont[0].Line88[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 87. Instance 2.",
+   "page": 11,
+   "box": [
+    2087.1,
+    1000.2,
+    2374.6,
+    1047.2
+   ],
+   "match": "matched",
+   "record": "p11-21",
+   "iou": 0.688,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 211,
+   "field_name": "form1[0].Page11[0].Part5-Cont[0].Line89[0].Amount[0]",
+   "field_type": "Text",
+   "tooltip": "Part 5. Line 88. Deduction for Canada Pension Plan enhanced contributions on self-employment income and other earnings. Add lines 80, 81, 83, 84, and 87. Enter this amount, in dollars and cents, on line 22200 of your return.",
+   "page": 11,
+   "box": [
+    2087.1,
+    1065.7,
+    2374.6,
+    1209.7
+   ],
+   "match": "matched",
+   "record": "p11-22",
+   "iou": 0.791,
+   "confidence": "sure",
+   "kind_agrees": true
+  }
+ ],
+ "records_with_no_control": [
+  {
+   "record": "p2-0",
+   "page": 2,
+   "box": [
+    1928,
+    2261.6,
+    2032,
+    2336
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-1",
+   "page": 2,
+   "box": [
+    2074,
+    2261.6,
+    2226,
+    2336
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-3",
+   "page": 2,
+   "box": [
+    1928,
+    2439,
+    2032,
+    2499
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-4",
+   "page": 2,
+   "box": [
+    2074,
+    2439,
+    2226,
+    2499
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-5",
+   "page": 2,
+   "box": [
+    1928,
+    2501,
+    2032,
+    2542
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p3-1",
+   "page": 3,
+   "box": [
+    150.0,
+    1523,
+    387.0,
+    1587.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p3-2",
+   "page": 3,
+   "box": [
+    387.0,
+    1523,
+    887.0,
+    1587.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p3-3",
+   "page": 3,
+   "box": [
+    1441,
+    1523,
+    1833,
+    1587.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p3-4",
+   "page": 3,
+   "box": [
+    1887.0,
+    1523,
+    2400.0,
+    1587.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p3-5",
+   "page": 3,
+   "box": [
+    150.0,
+    2149.0,
+    387.0,
+    2199.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p3-9",
+   "page": 3,
+   "box": [
+    2402,
+    2751,
+    2425,
+    2799
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p4-4",
+   "page": 4,
+   "box": [
+    1851,
+    449,
+    1925,
+    497
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p4-6",
+   "page": 4,
+   "box": [
+    1851,
+    512,
+    1925,
+    611
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p4-9",
+   "page": 4,
+   "box": [
+    2301,
+    624,
+    2375,
+    673
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p4-11",
+   "page": 4,
+   "box": [
+    2301,
+    687,
+    2375,
+    735
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p4-13",
+   "page": 4,
+   "box": [
+    2301,
+    749,
+    2375,
+    848
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p4-17",
+   "page": 4,
+   "box": [
+    2301,
+    999,
+    2375,
+    1097
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p4-19",
+   "page": 4,
+   "box": [
+    2301,
+    1112,
+    2375,
+    1211
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p4-24",
+   "page": 4,
+   "box": [
+    2301,
+    1675,
+    2375,
+    1723
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p4-26",
+   "page": 4,
+   "box": [
+    2301,
+    1737,
+    2375,
+    1786
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p4-28",
+   "page": 4,
+   "box": [
+    1851,
+    1800,
+    1925,
+    1849
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p4-30",
+   "page": 4,
+   "box": [
+    1851,
+    1862,
+    1925,
+    1910
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p4-32",
+   "page": 4,
+   "box": [
+    1851,
+    1925,
+    1925,
+    1974
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p4-36",
+   "page": 4,
+   "box": [
+    1851,
+    2176,
+    1925,
+    2274
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p4-38",
+   "page": 4,
+   "box": [
+    1851,
+    2288,
+    1925,
+    2337
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p4-40",
+   "page": 4,
+   "box": [
+    2037.0,
+    1349.0,
+    2300.0,
+    1462.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p4-42",
+   "page": 4,
+   "box": [
+    2037.0,
+    1462.0,
+    2300.0,
+    1574.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p4-45",
+   "page": 4,
+   "box": [
+    2036.0,
+    1975.0,
+    2300.0,
+    2037.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p4-46",
+   "page": 4,
+   "box": [
+    2300.0,
+    1988.0,
+    2375,
+    2037.5
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p4-48",
+   "page": 4,
+   "box": [
+    2036.0,
+    2338.0,
+    2300.0,
+    2401.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p4-49",
+   "page": 4,
+   "box": [
+    2300.0,
+    2351.0,
+    2373.0,
+    2401.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p5-0",
+   "page": 5,
+   "box": [
+    2035,
+    773.6,
+    2377,
+    848
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p5-6",
+   "page": 5,
+   "box": [
+    1851,
+    1813,
+    1925,
+    1910
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p5-9",
+   "page": 5,
+   "box": [
+    1851,
+    1925,
+    1925,
+    1974
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p5-11",
+   "page": 5,
+   "box": [
+    2036.8,
+    1087.5,
+    2300.0,
+    1156.2
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p5-12",
+   "page": 5,
+   "box": [
+    2300.0,
+    1100.0,
+    2375,
+    1156.2
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p5-15",
+   "page": 5,
+   "box": [
+    2037.0,
+    2037.5,
+    2300.0,
+    2106.2
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p5-16",
+   "page": 5,
+   "box": [
+    2300.0,
+    2050.0,
+    2375,
+    2106.2
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p6-3",
+   "page": 6,
+   "box": [
+    1851,
+    487,
+    1925,
+    585
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p6-6",
+   "page": 6,
+   "box": [
+    1851,
+    600,
+    1925,
+    649
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p6-10",
+   "page": 6,
+   "box": [
+    2037.0,
+    712.5,
+    2300.0,
+    825.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p6-13",
+   "page": 6,
+   "box": [
+    2300.0,
+    837.0,
+    2372.5,
+    887.5
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p6-16",
+   "page": 6,
+   "box": [
+    1850.0,
+    1338.0,
+    1925.0,
+    1388.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p6-20",
+   "page": 6,
+   "box": [
+    2037.0,
+    1900.0,
+    2300.0,
+    2012.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p6-22",
+   "page": 6,
+   "box": [
+    2037.0,
+    2012.5,
+    2300.0,
+    2125.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p6-27",
+   "page": 6,
+   "box": [
+    1851,
+    2225,
+    1925,
+    2273
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p6-29",
+   "page": 6,
+   "box": [
+    1851,
+    2287,
+    1925,
+    2386
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p6-32",
+   "page": 6,
+   "box": [
+    2301,
+    2400,
+    2375,
+    2449
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p6-34",
+   "page": 6,
+   "box": [
+    2301,
+    2462,
+    2375,
+    2510
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p6-36",
+   "page": 6,
+   "box": [
+    2301,
+    2525,
+    2375,
+    2624
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p7-4",
+   "page": 7,
+   "box": [
+    1851,
+    575,
+    1925,
+    674
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p7-7",
+   "page": 7,
+   "box": [
+    1851,
+    687,
+    1925,
+    785
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p7-9",
+   "page": 7,
+   "box": [
+    1851,
+    800,
+    1925,
+    849
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p7-14",
+   "page": 7,
+   "box": [
+    2037.5,
+    1200.0,
+    2300.0,
+    1268.8
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p7-15",
+   "page": 7,
+   "box": [
+    2300.0,
+    1212.0,
+    2375.5,
+    1268.8
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p7-18",
+   "page": 7,
+   "box": [
+    2037.0,
+    1800.0,
+    2303.5,
+    1912.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p7-20",
+   "page": 7,
+   "box": [
+    2037.0,
+    1912.5,
+    2303.5,
+    2025.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p7-23",
+   "page": 7,
+   "box": [
+    2303.0,
+    2037.0,
+    2375.0,
+    2087.5
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p7-26",
+   "page": 7,
+   "box": [
+    2305,
+    2188,
+    2375,
+    2236
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p7-28",
+   "page": 7,
+   "box": [
+    2305,
+    2251,
+    2375,
+    2300
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p7-32",
+   "page": 7,
+   "box": [
+    2304.0,
+    2588.0,
+    2375.0,
+    2638.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p8-2",
+   "page": 8,
+   "box": [
+    2301,
+    399,
+    2375,
+    447
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p8-4",
+   "page": 8,
+   "box": [
+    2301,
+    462,
+    2375,
+    511
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p8-8",
+   "page": 8,
+   "box": [
+    2301,
+    950,
+    2375,
+    998
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p8-10",
+   "page": 8,
+   "box": [
+    2301,
+    1013,
+    2375,
+    1061
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p8-12",
+   "page": 8,
+   "box": [
+    2301,
+    1075,
+    2375,
+    1123
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p8-14",
+   "page": 8,
+   "box": [
+    2301,
+    1137,
+    2375,
+    1186
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p8-18",
+   "page": 8,
+   "box": [
+    1851,
+    1487,
+    1925,
+    1535
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p8-20",
+   "page": 8,
+   "box": [
+    1851,
+    1550,
+    1925,
+    1649
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p8-23",
+   "page": 8,
+   "box": [
+    1401,
+    1725,
+    1475,
+    1773
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p8-25",
+   "page": 8,
+   "box": [
+    1401,
+    1787,
+    1475,
+    1836
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p8-28",
+   "page": 8,
+   "box": [
+    1851,
+    1850,
+    1925,
+    1899
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p8-31",
+   "page": 8,
+   "box": [
+    2301,
+    1913,
+    2375,
+    2011
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p8-34",
+   "page": 8,
+   "box": [
+    1851,
+    2450,
+    1925,
+    2498
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p8-36",
+   "page": 8,
+   "box": [
+    1851,
+    2513,
+    1925,
+    2561
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p8-39",
+   "page": 8,
+   "box": [
+    1851,
+    2663,
+    1925,
+    2710
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p8-41",
+   "page": 8,
+   "box": [
+    1851,
+    2725,
+    1925,
+    2774
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p8-43",
+   "page": 8,
+   "box": [
+    1851,
+    2788,
+    1925,
+    2835
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p8-45",
+   "page": 8,
+   "box": [
+    1851,
+    2850,
+    1925,
+    2899
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p8-47",
+   "page": 8,
+   "box": [
+    2036.0,
+    787.5,
+    2300.0,
+    850.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p8-48",
+   "page": 8,
+   "box": [
+    2300.0,
+    800.0,
+    2375.0,
+    850.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p8-49",
+   "page": 8,
+   "box": [
+    1138.0,
+    1013,
+    1475.0,
+    1062.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p8-53",
+   "page": 8,
+   "box": [
+    1850.0,
+    2113.0,
+    1925.5,
+    2162.5
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p8-55",
+   "page": 8,
+   "box": [
+    1850.0,
+    2175.0,
+    1925.0,
+    2225.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p9-5",
+   "page": 9,
+   "box": [
+    1851,
+    863,
+    1925,
+    961
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p9-8",
+   "page": 9,
+   "box": [
+    1851,
+    975,
+    1925,
+    1073
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p9-10",
+   "page": 9,
+   "box": [
+    1851,
+    1088,
+    1925,
+    1136
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p9-13",
+   "page": 9,
+   "box": [
+    2301,
+    1150,
+    2375,
+    1199
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p9-16",
+   "page": 9,
+   "box": [
+    2301,
+    1212,
+    2375,
+    1260
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p9-25",
+   "page": 9,
+   "box": [
+    1851,
+    2050,
+    1925,
+    2099
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p9-27",
+   "page": 9,
+   "box": [
+    2037.5,
+    2162.5,
+    2300.0,
+    2231.2
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p9-28",
+   "page": 9,
+   "box": [
+    2300.0,
+    2175.0,
+    2373.5,
+    2231.2
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p9-29",
+   "page": 9,
+   "box": [
+    2037.5,
+    2231.2,
+    2087.5,
+    2387.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p10-3",
+   "page": 10,
+   "box": [
+    1851,
+    574,
+    1925,
+    672
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p10-6",
+   "page": 10,
+   "box": [
+    1851,
+    688,
+    1925,
+    736
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p10-11",
+   "page": 10,
+   "box": [
+    2301,
+    1875,
+    2375,
+    1923
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p10-13",
+   "page": 10,
+   "box": [
+    2301,
+    1938,
+    2375,
+    1986
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p10-15",
+   "page": 10,
+   "box": [
+    2301,
+    2000,
+    2375,
+    2048
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p10-17",
+   "page": 10,
+   "box": [
+    2301,
+    2063,
+    2375,
+    2111
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p10-21",
+   "page": 10,
+   "box": [
+    1401,
+    2263,
+    1475,
+    2310
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p10-23",
+   "page": 10,
+   "box": [
+    1401,
+    2325,
+    1475,
+    2374
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p10-25",
+   "page": 10,
+   "box": [
+    2037.0,
+    800.0,
+    2300.0,
+    912.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p10-28",
+   "page": 10,
+   "box": [
+    2300.0,
+    925.0,
+    2372.5,
+    975.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p10-31",
+   "page": 10,
+   "box": [
+    1850.0,
+    1463.0,
+    1925.5,
+    1512.5
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p11-2",
+   "page": 11,
+   "box": [
+    1851,
+    400,
+    1925,
+    448
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p11-4",
+   "page": 11,
+   "box": [
+    1851,
+    463,
+    1925,
+    512
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p11-6",
+   "page": 11,
+   "box": [
+    1851,
+    525,
+    1925,
+    574
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p11-8",
+   "page": 11,
+   "box": [
+    1851,
+    588,
+    1925,
+    636
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p11-9",
+   "page": 11,
+   "box": [
+    1851,
+    650,
+    1925,
+    699
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p11-14",
+   "page": 11,
+   "box": [
+    1851,
+    1000,
+    1925,
+    1049
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p11-17",
+   "page": 11,
+   "box": [
+    2300.0,
+    525.0,
+    2372.5,
+    575.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p11-19",
+   "page": 11,
+   "box": [
+    2036.0,
+    700.0,
+    2299.5,
+    763.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p11-20",
+   "page": 11,
+   "box": [
+    2299.5,
+    713.0,
+    2372.5,
+    763.0
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  }
+ ]
+}

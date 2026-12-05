@@ -1,0 +1,2403 @@
+{
+ "counts": {
+  "controls": 86,
+  "buttons": 2,
+  "matched": 72,
+  "unmatched": 12,
+  "matched_kind_agrees": 66,
+  "records": 144,
+  "records_with_no_control": 72,
+  "records_by_confidence": {
+   "sure": 64,
+   "likely": 26,
+   "review": 54
+  },
+  "sure_records_with_a_control": 58
+ },
+ "controls": [
+  {
+   "control_index": 0,
+   "field_name": "form1[0].#pageSet[0].Page1[0].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 1,
+   "box": [
+    2145.0,
+    10.5,
+    2475.0,
+    70.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 1,
+   "field_name": "form1[0].Page1[0].Slip1[0].EmployersName[0].Slip1EmployersName[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Employer's name",
+   "page": 1,
+   "box": [
+    204.0,
+    129.0,
+    1041.0,
+    381.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-5",
+   "iou": 0.161
+  },
+  {
+   "control_index": 2,
+   "field_name": "form1[0].Page1[0].Slip1[0].Year[0].Slip1Year[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Date. Year 4 digits.",
+   "page": 1,
+   "box": [
+    1228.5,
+    156.0,
+    1456.5,
+    219.0
+   ],
+   "match": "matched",
+   "record": "p1-0",
+   "iou": 0.801,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 3,
+   "field_name": "form1[0].Page1[0].Slip1[0].EmployersAccount[0].Slip1Box54[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Box 54. Employer's account number.",
+   "page": 1,
+   "box": [
+    246.0,
+    461.3,
+    1059.0,
+    509.3
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 4,
+   "field_name": "form1[0].Page1[0].Slip1[0].Box12[0].Slip1Box12[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Box 12. Social insurance number. 9 digits.",
+   "page": 1,
+   "box": [
+    246.0,
+    611.7,
+    744.0,
+    674.7
+   ],
+   "match": "matched",
+   "record": "p1-16",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 5,
+   "field_name": "form1[0].Page1[0].Slip1[0].Box28[0].CPP_CheckBox[0].Slip1CPP[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Slip 1. Box 28. Exempt. Canada Pension Plan/Quebec Pension Plan.",
+   "page": 1,
+   "box": [
+    860.0,
+    612.0,
+    922.5,
+    674.5
+   ],
+   "match": "matched",
+   "record": "p1-18",
+   "iou": 0.805,
+   "confidence": "sure",
+   "kind_agrees": false
+  },
+  {
+   "control_index": 6,
+   "field_name": "form1[0].Page1[0].Slip1[0].Box28[0].EI_CheckBox[0].Slip1EI[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Slip 1. Box 28. Exempt. Employment Insurance.",
+   "page": 1,
+   "box": [
+    950.0,
+    612.0,
+    1012.5,
+    674.5
+   ],
+   "match": "matched",
+   "record": "p1-20",
+   "iou": 0.805,
+   "confidence": "sure",
+   "kind_agrees": false
+  },
+  {
+   "control_index": 7,
+   "field_name": "form1[0].Page1[0].Slip1[0].Box28[0].PPIP_CheckBox[0].Slip1PPIP[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Slip 1. Box 28. Exempt. Provincial Parental Insurance Plan.",
+   "page": 1,
+   "box": [
+    1040.0,
+    612.0,
+    1102.5,
+    674.5
+   ],
+   "match": "matched",
+   "record": "p1-22",
+   "iou": 0.805,
+   "confidence": "sure",
+   "kind_agrees": false
+  },
+  {
+   "control_index": 8,
+   "field_name": "form1[0].Page1[0].Slip1[0].Box45[0].DropDownList[0]",
+   "field_type": "ComboBox",
+   "tooltip": "Slip 1. Box 45. Employer - offered dental benefits. ",
+   "page": 1,
+   "box": [
+    1211.7,
+    361.5,
+    1323.3,
+    428.1
+   ],
+   "match": "matched",
+   "record": "p1-6",
+   "iou": 0.827,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 9,
+   "field_name": "form1[0].Page1[0].Slip1[0].Box10[0].Slip1Box10[0]",
+   "field_type": "ComboBox",
+   "tooltip": "Slip 1. Box 10. Province of employment.",
+   "page": 1,
+   "box": [
+    1213.5,
+    512.7,
+    1321.5,
+    575.7
+   ],
+   "match": "matched",
+   "record": "p1-13",
+   "iou": 0.756,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 10,
+   "field_name": "form1[0].Page1[0].Slip1[0].Box29[0].Slip1Box29[0]",
+   "field_type": "ComboBox",
+   "tooltip": "Slip 1. Box 29. Employment code.",
+   "page": 1,
+   "box": [
+    1213.5,
+    666.9,
+    1321.5,
+    729.9
+   ],
+   "match": "matched",
+   "record": "p1-26",
+   "iou": 0.756,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 11,
+   "field_name": "form1[0].Page1[0].Slip1[0].Box14[0].Slip1Box14[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Box 14. Employment income.",
+   "page": 1,
+   "box": [
+    1468.1,
+    309.3,
+    1808.6,
+    372.3
+   ],
+   "match": "matched",
+   "record": "p1-1",
+   "iou": 0.658,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 12,
+   "field_name": "form1[0].Page1[0].Slip1[0].Box22[0].Slip1Box22[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Box 22. Income tax deducted.",
+   "page": 1,
+   "box": [
+    1978.5,
+    309.3,
+    2364.0,
+    372.3
+   ],
+   "match": "matched",
+   "record": "p1-3",
+   "iou": 0.675,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 13,
+   "field_name": "form1[0].Page1[0].Slip1[0].Box16[0].Slip1Box16[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Box 16. Employee's Canada Pension Plan contributions \u2013 see over.",
+   "page": 1,
+   "box": [
+    1468.5,
+    450.1,
+    1809.0,
+    513.1
+   ],
+   "match": "matched",
+   "record": "p1-9",
+   "iou": 0.658,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 14,
+   "field_name": "form1[0].Page1[0].Slip1[0].Box17[0].Slip1Box17[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Box 17. Employee's Quebec Pension Plan contributions \u2013 see over. ",
+   "page": 1,
+   "box": [
+    2023.1,
+    450.9,
+    2363.6,
+    513.9
+   ],
+   "match": "matched",
+   "record": "p1-11",
+   "iou": 0.658,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 15,
+   "field_name": "form1[0].Page1[0].Slip1[0].Box16A[0].Slip1Box16A[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Box 16A. Employee's second Canada Pension Plan contributions \u2013 see over. ",
+   "page": 1,
+   "box": [
+    1468.5,
+    606.2,
+    1809.0,
+    669.2
+   ],
+   "match": "matched",
+   "record": "p1-28",
+   "iou": 0.658,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 16,
+   "field_name": "form1[0].Page1[0].Slip1[0].Box17A[0].Slip1Box17A[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Box 17A. Employee's second Quebec Pension Plan contributions  \u2013 see over. ",
+   "page": 1,
+   "box": [
+    2023.1,
+    606.2,
+    2363.6,
+    669.2
+   ],
+   "match": "matched",
+   "record": "p1-32",
+   "iou": 0.658,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 17,
+   "field_name": "form1[0].Page1[0].Slip1[0].Box24[0].Slip1Box24[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Box 24. Employment Insurance insurable earnings.",
+   "page": 1,
+   "box": [
+    1469.0,
+    741.3,
+    1809.5,
+    804.3
+   ],
+   "match": "matched",
+   "record": "p1-30",
+   "iou": 0.658,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 18,
+   "field_name": "form1[0].Page1[0].Slip1[0].Box26[0].Slip1Box26[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Box 26. Canada Pension Plan/Quebec Pension Plan pensionable earnings.",
+   "page": 1,
+   "box": [
+    2023.5,
+    739.9,
+    2364.0,
+    802.9
+   ],
+   "match": "matched",
+   "record": "p1-34",
+   "iou": 0.658,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 19,
+   "field_name": "form1[0].Page1[0].Slip1[0].Box18[0].Slip1Box18[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Box 18. Employee's Employment Insurance premiums.",
+   "page": 1,
+   "box": [
+    1468.5,
+    872.9,
+    1809.0,
+    935.9
+   ],
+   "match": "matched",
+   "record": "p1-37",
+   "iou": 0.658,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 20,
+   "field_name": "form1[0].Page1[0].Slip1[0].Box44[0].Slip1Box44[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Box 44. Union dues",
+   "page": 1,
+   "box": [
+    2023.5,
+    872.9,
+    2364.0,
+    935.9
+   ],
+   "match": "matched",
+   "record": "p1-39",
+   "iou": 0.658,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 21,
+   "field_name": "form1[0].Page1[0].Slip1[0].Box20[0].Slip1Box20[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Box 20. Registered Pension Plan contributions.",
+   "page": 1,
+   "box": [
+    1468.5,
+    1007.6,
+    1809.0,
+    1070.6
+   ],
+   "match": "matched",
+   "record": "p1-41",
+   "iou": 0.658,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 22,
+   "field_name": "form1[0].Page1[0].Slip1[0].Box46[0].Slip1Box46[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Box 46. Charitable donations.",
+   "page": 1,
+   "box": [
+    2023.5,
+    1007.6,
+    2364.0,
+    1070.6
+   ],
+   "match": "matched",
+   "record": "p1-43",
+   "iou": 0.658,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 23,
+   "field_name": "form1[0].Page1[0].Slip1[0].Box52[0].Slip1Box52[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Box 52. Pension adjustment.",
+   "page": 1,
+   "box": [
+    1468.5,
+    1142.2,
+    1809.0,
+    1205.2
+   ],
+   "match": "matched",
+   "record": "p1-45",
+   "iou": 0.658,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 24,
+   "field_name": "form1[0].Page1[0].Slip1[0].Box50[0].Slip1Box50[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Box 50. Registered Pension Plan or Deferred Profit Sharing Plan registration number.",
+   "page": 1,
+   "box": [
+    2023.5,
+    1142.2,
+    2446.5,
+    1205.2
+   ],
+   "match": "matched",
+   "record": "p1-47",
+   "iou": 0.817,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 25,
+   "field_name": "form1[0].Page1[0].Slip1[0].Box55[0].Slip1Box55[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Box 55. Employee's Provincial Parental Insurance Plan premiums \u2013 see over.",
+   "page": 1,
+   "box": [
+    1468.5,
+    1279.9,
+    1809.0,
+    1342.9
+   ],
+   "match": "matched",
+   "record": "p1-52",
+   "iou": 0.658,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 26,
+   "field_name": "form1[0].Page1[0].Slip1[0].Box56[0].Slip1Box56[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Box 56. Provincial Parental Insurance Plan insurable earnings.",
+   "page": 1,
+   "box": [
+    2023.5,
+    1279.9,
+    2364.0,
+    1342.9
+   ],
+   "match": "matched",
+   "record": "p1-54",
+   "iou": 0.658,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 27,
+   "field_name": "form1[0].Page1[0].Slip1[0].Employee[0].LastName[0].Slip1LastName[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Last name (in capital letters)",
+   "page": 1,
+   "box": [
+    246.0,
+    868.6,
+    816.0,
+    931.6
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-36",
+   "iou": 0.465
+  },
+  {
+   "control_index": 28,
+   "field_name": "form1[0].Page1[0].Slip1[0].Employee[0].FirstName[0].Slip1FirstName[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. First name",
+   "page": 1,
+   "box": [
+    828.0,
+    868.6,
+    1218.0,
+    931.6
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-36",
+   "iou": 0.318
+  },
+  {
+   "control_index": 29,
+   "field_name": "form1[0].Page1[0].Slip1[0].Employee[0].Initial[0].Slip1Initial[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Initial",
+   "page": 1,
+   "box": [
+    1230.0,
+    868.6,
+    1308.0,
+    931.6
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-36",
+   "iou": 0.064
+  },
+  {
+   "control_index": 30,
+   "field_name": "form1[0].Page1[0].Slip1[0].Employee[0].Slip1Address[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Employee's address",
+   "page": 1,
+   "box": [
+    198.0,
+    1014.4,
+    1354.5,
+    1272.4
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 31,
+   "field_name": "form1[0].Page1[0].Slip1[0].OtherInformation[0].Box1[0].Slip1Box1[0]",
+   "field_type": "ComboBox",
+   "tooltip": "Slip 1. Other information. Box. Instance 1.",
+   "page": 1,
+   "box": [
+    463.5,
+    1413.8,
+    571.5,
+    1476.8
+   ],
+   "match": "matched",
+   "record": "p1-56",
+   "iou": 0.762,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 32,
+   "field_name": "form1[0].Page1[0].Slip1[0].OtherInformation[0].Amount1[0].Slip1Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Other information. Amount. Instance 1.",
+   "page": 1,
+   "box": [
+    613.5,
+    1413.8,
+    997.5,
+    1476.8
+   ],
+   "match": "matched",
+   "record": "p1-57",
+   "iou": 0.673,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 33,
+   "field_name": "form1[0].Page1[0].Slip1[0].OtherInformation[0].Box2[0].Slip1Box2[0]",
+   "field_type": "ComboBox",
+   "tooltip": "Slip 1. Other information. Box. Instance 2.",
+   "page": 1,
+   "box": [
+    1146.0,
+    1413.8,
+    1254.0,
+    1476.8
+   ],
+   "match": "matched",
+   "record": "p1-58",
+   "iou": 0.756,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 34,
+   "field_name": "form1[0].Page1[0].Slip1[0].OtherInformation[0].Amount2[0].Slip1Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Other information. Amount. Instance 2.",
+   "page": 1,
+   "box": [
+    1296.0,
+    1413.8,
+    1680.0,
+    1476.8
+   ],
+   "match": "matched",
+   "record": "p1-59",
+   "iou": 0.675,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 35,
+   "field_name": "form1[0].Page1[0].Slip1[0].OtherInformation[0].Box3[0].Slip1Box3[0]",
+   "field_type": "ComboBox",
+   "tooltip": "Slip 1. Other information. Box. Instance 3.",
+   "page": 1,
+   "box": [
+    1828.5,
+    1413.8,
+    1936.5,
+    1476.8
+   ],
+   "match": "matched",
+   "record": "p1-60",
+   "iou": 0.762,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 36,
+   "field_name": "form1[0].Page1[0].Slip1[0].OtherInformation[0].Amount3[0].Slip1Amount3[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Other information. Amount. Instance 3.",
+   "page": 1,
+   "box": [
+    1978.5,
+    1413.8,
+    2364.0,
+    1476.8
+   ],
+   "match": "matched",
+   "record": "p1-61",
+   "iou": 0.676,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 37,
+   "field_name": "form1[0].Page1[0].Slip1[0].OtherInformation[0].Box4[0].Slip1Box4[0]",
+   "field_type": "ComboBox",
+   "tooltip": "Slip 1. Other information. Box. Instance 4.",
+   "page": 1,
+   "box": [
+    463.5,
+    1526.9,
+    571.5,
+    1589.9
+   ],
+   "match": "matched",
+   "record": "p1-65",
+   "iou": 0.762,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 38,
+   "field_name": "form1[0].Page1[0].Slip1[0].OtherInformation[0].Amount4[0].Slip1Amount4[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Other information. Amount. Instance 4.",
+   "page": 1,
+   "box": [
+    613.5,
+    1526.9,
+    997.5,
+    1589.9
+   ],
+   "match": "matched",
+   "record": "p1-66",
+   "iou": 0.673,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 39,
+   "field_name": "form1[0].Page1[0].Slip1[0].OtherInformation[0].Box5[0].Slip1Box5[0]",
+   "field_type": "ComboBox",
+   "tooltip": "Slip 1. Other information. Box. Instance 5.",
+   "page": 1,
+   "box": [
+    1146.0,
+    1526.9,
+    1254.0,
+    1589.9
+   ],
+   "match": "matched",
+   "record": "p1-67",
+   "iou": 0.756,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 40,
+   "field_name": "form1[0].Page1[0].Slip1[0].OtherInformation[0].Amount5[0].Slip1Amount5[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Other information. Amount. Instance 5.",
+   "page": 1,
+   "box": [
+    1296.0,
+    1526.9,
+    1680.0,
+    1589.9
+   ],
+   "match": "matched",
+   "record": "p1-68",
+   "iou": 0.675,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 41,
+   "field_name": "form1[0].Page1[0].Slip1[0].OtherInformation[0].Box6[0].Slip1Box6[0]",
+   "field_type": "ComboBox",
+   "tooltip": "Slip 1. Other information. Box. Instance 6.",
+   "page": 1,
+   "box": [
+    1828.5,
+    1526.9,
+    1936.5,
+    1589.9
+   ],
+   "match": "matched",
+   "record": "p1-69",
+   "iou": 0.762,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 42,
+   "field_name": "form1[0].Page1[0].Slip1[0].OtherInformation[0].Amount6[0].Slip1Amount6[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 1. Other information. Amount. Instance 6.",
+   "page": 1,
+   "box": [
+    1978.5,
+    1526.9,
+    2364.0,
+    1589.9
+   ],
+   "match": "matched",
+   "record": "p1-70",
+   "iou": 0.676,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 43,
+   "field_name": "form1[0].Page1[0].Slip2[0].EmployersName[0].Slip1EmployersName[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Employer's name",
+   "page": 1,
+   "box": [
+    204.0,
+    1743.0,
+    1041.0,
+    1995.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-76",
+   "iou": 0.161
+  },
+  {
+   "control_index": 44,
+   "field_name": "form1[0].Page1[0].Slip2[0].Year[0].Slip1Year[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Date. Year 4 digits.",
+   "page": 1,
+   "box": [
+    1228.5,
+    1770.0,
+    1456.5,
+    1833.0
+   ],
+   "match": "matched",
+   "record": "p1-71",
+   "iou": 0.801,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 45,
+   "field_name": "form1[0].Page1[0].Slip2[0].EmployersAccount[0].Slip1Box54[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Box 54. Employer's account number.",
+   "page": 1,
+   "box": [
+    246.0,
+    2075.3,
+    1059.0,
+    2123.3
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 46,
+   "field_name": "form1[0].Page1[0].Slip2[0].Box12[0].Slip1Box12[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Box 12. Social insurance number. 9 digits.",
+   "page": 1,
+   "box": [
+    246.0,
+    2225.7,
+    744.0,
+    2288.7
+   ],
+   "match": "matched",
+   "record": "p1-87",
+   "iou": 0.82,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 47,
+   "field_name": "form1[0].Page1[0].Slip2[0].Box28[0].CPP_CheckBox[0].Slip1CPP[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Slip 2. Box 28. Exempt. Canada Pension Plan/Quebec Pension Plan.",
+   "page": 1,
+   "box": [
+    860.0,
+    2226.0,
+    922.5,
+    2288.5
+   ],
+   "match": "matched",
+   "record": "p1-89",
+   "iou": 0.805,
+   "confidence": "sure",
+   "kind_agrees": false
+  },
+  {
+   "control_index": 48,
+   "field_name": "form1[0].Page1[0].Slip2[0].Box28[0].EI_CheckBox[0].Slip1EI[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Slip 2. Box 28. Exempt. Employment Insurance.",
+   "page": 1,
+   "box": [
+    950.0,
+    2226.0,
+    1012.5,
+    2288.5
+   ],
+   "match": "matched",
+   "record": "p1-91",
+   "iou": 0.805,
+   "confidence": "sure",
+   "kind_agrees": false
+  },
+  {
+   "control_index": 49,
+   "field_name": "form1[0].Page1[0].Slip2[0].Box28[0].PPIP_CheckBox[0].Slip1PPIP[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Slip 2. Box 28. Exempt. Provincial Parental Insurance Plan.",
+   "page": 1,
+   "box": [
+    1040.0,
+    2226.0,
+    1102.5,
+    2288.5
+   ],
+   "match": "matched",
+   "record": "p1-93",
+   "iou": 0.805,
+   "confidence": "sure",
+   "kind_agrees": false
+  },
+  {
+   "control_index": 50,
+   "field_name": "form1[0].Page1[0].Slip2[0].Employee[0].LastName[0].Slip1LastName[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Last name (in capital letters)",
+   "page": 1,
+   "box": [
+    247.1,
+    2492.0,
+    817.1,
+    2555.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-97",
+   "iou": 0.459
+  },
+  {
+   "control_index": 51,
+   "field_name": "form1[0].Page1[0].Slip2[0].Employee[0].FirstName[0].Slip1FirstName[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. First name",
+   "page": 1,
+   "box": [
+    829.1,
+    2492.0,
+    1219.1,
+    2555.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-97",
+   "iou": 0.314
+  },
+  {
+   "control_index": 52,
+   "field_name": "form1[0].Page1[0].Slip2[0].Employee[0].Initial[0].Slip1Initial[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Initial",
+   "page": 1,
+   "box": [
+    1231.1,
+    2492.0,
+    1309.1,
+    2555.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-97",
+   "iou": 0.063
+  },
+  {
+   "control_index": 53,
+   "field_name": "form1[0].Page1[0].Slip2[0].Employee[0].Slip1Address[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Employee's address",
+   "page": 1,
+   "box": [
+    199.1,
+    2628.5,
+    1355.6,
+    2886.5
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 54,
+   "field_name": "form1[0].Page1[0].Slip2[0].Box45[0].DropDownList[0]",
+   "field_type": "ComboBox",
+   "tooltip": "Slip 2. Box 45. Employer - offered dental benefits. ",
+   "page": 1,
+   "box": [
+    1211.7,
+    1977.7,
+    1323.3,
+    2044.4
+   ],
+   "match": "matched",
+   "record": "p1-77",
+   "iou": 0.827,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 55,
+   "field_name": "form1[0].Page1[0].Slip2[0].Box10[0].Slip1Box10[0]",
+   "field_type": "ComboBox",
+   "tooltip": "Slip 2. Box 10. Province of employment.",
+   "page": 1,
+   "box": [
+    1213.5,
+    2127.6,
+    1321.5,
+    2190.6
+   ],
+   "match": "matched",
+   "record": "p1-84",
+   "iou": 0.756,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 56,
+   "field_name": "form1[0].Page1[0].Slip2[0].Box29[0].Slip1Box29[0]",
+   "field_type": "ComboBox",
+   "tooltip": "Slip 2. Box 29. Employment code.",
+   "page": 1,
+   "box": [
+    1213.5,
+    2281.8,
+    1321.5,
+    2344.8
+   ],
+   "match": "matched",
+   "record": "p1-98",
+   "iou": 0.756,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 57,
+   "field_name": "form1[0].Page1[0].Slip2[0].Box14[0].Slip1Box14[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Box 14. Employment income.",
+   "page": 1,
+   "box": [
+    1468.5,
+    1924.8,
+    1809.0,
+    1987.8
+   ],
+   "match": "matched",
+   "record": "p1-74",
+   "iou": 0.658,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 58,
+   "field_name": "form1[0].Page1[0].Slip2[0].Box22[0].Slip1Box22[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Box 22. Income tax deducted.",
+   "page": 1,
+   "box": [
+    1978.5,
+    1924.2,
+    2364.0,
+    1987.2
+   ],
+   "match": "matched",
+   "record": "p1-72",
+   "iou": 0.675,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 59,
+   "field_name": "form1[0].Page1[0].Slip2[0].Box16[0].Slip1Box16[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Box 16. Employee's Canada Pension Plan contributions \u2013 see over.",
+   "page": 1,
+   "box": [
+    1468.5,
+    2065.0,
+    1809.0,
+    2128.0
+   ],
+   "match": "matched",
+   "record": "p1-80",
+   "iou": 0.658,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 60,
+   "field_name": "form1[0].Page1[0].Slip2[0].Box17[0].Slip1Box17[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Box 17. Employee's Quebec Pension Plan contributions \u2013 see over. ",
+   "page": 1,
+   "box": [
+    2023.1,
+    2065.8,
+    2363.6,
+    2128.8
+   ],
+   "match": "matched",
+   "record": "p1-82",
+   "iou": 0.658,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 61,
+   "field_name": "form1[0].Page1[0].Slip2[0].Box16A[0].Slip1Box16A[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Box 16A. Employee's second Canada Pension Plan contributions \u2013 see over. ",
+   "page": 1,
+   "box": [
+    1468.5,
+    2221.1,
+    1809.0,
+    2284.1
+   ],
+   "match": "matched",
+   "record": "p1-100",
+   "iou": 0.658,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 62,
+   "field_name": "form1[0].Page1[0].Slip2[0].Box17A[0].Slip1Box17A[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Box 17A. Employee's second Quebec Pension Plan contributions  \u2013 see over. ",
+   "page": 1,
+   "box": [
+    2023.1,
+    2221.1,
+    2363.6,
+    2284.1
+   ],
+   "match": "matched",
+   "record": "p1-106",
+   "iou": 0.658,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 63,
+   "field_name": "form1[0].Page1[0].Slip2[0].Box24[0].Slip1Box24[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Box 24. Employment Insurance insurable earnings.",
+   "page": 1,
+   "box": [
+    1469.0,
+    2356.3,
+    1809.5,
+    2419.3
+   ],
+   "match": "matched",
+   "record": "p1-102",
+   "iou": 0.658,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 64,
+   "field_name": "form1[0].Page1[0].Slip2[0].Box26[0].Slip1Box26[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Box 26. Canada Pension Plan/Quebec Pension Plan pensionable earnings.",
+   "page": 1,
+   "box": [
+    2023.5,
+    2354.8,
+    2364.0,
+    2417.8
+   ],
+   "match": "matched",
+   "record": "p1-108",
+   "iou": 0.658,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 65,
+   "field_name": "form1[0].Page1[0].Slip2[0].Box18[0].Slip1Box18[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Box 18. Employee's Employment Insurance premiums.",
+   "page": 1,
+   "box": [
+    1468.5,
+    2487.8,
+    1809.0,
+    2550.8
+   ],
+   "match": "matched",
+   "record": "p1-104",
+   "iou": 0.658,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 66,
+   "field_name": "form1[0].Page1[0].Slip2[0].Box44[0].Slip1Box44[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Box 44. Union dues",
+   "page": 1,
+   "box": [
+    2023.5,
+    2487.8,
+    2364.0,
+    2550.8
+   ],
+   "match": "matched",
+   "record": "p1-110",
+   "iou": 0.658,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 67,
+   "field_name": "form1[0].Page1[0].Slip2[0].Box20[0].Slip1Box20[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Box 20. Registered Pension Plan contributions.",
+   "page": 1,
+   "box": [
+    1468.5,
+    2622.5,
+    1809.0,
+    2685.5
+   ],
+   "match": "matched",
+   "record": "p1-112",
+   "iou": 0.658,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 68,
+   "field_name": "form1[0].Page1[0].Slip2[0].Box46[0].Slip1Box46[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Box 46. Charitable donations.",
+   "page": 1,
+   "box": [
+    2023.5,
+    2622.5,
+    2364.0,
+    2685.5
+   ],
+   "match": "matched",
+   "record": "p1-114",
+   "iou": 0.658,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 69,
+   "field_name": "form1[0].Page1[0].Slip2[0].Box52[0].Slip1Box52[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Box 52. Pension adjustment.",
+   "page": 1,
+   "box": [
+    1468.5,
+    2757.1,
+    1809.0,
+    2820.1
+   ],
+   "match": "matched",
+   "record": "p1-116",
+   "iou": 0.658,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 70,
+   "field_name": "form1[0].Page1[0].Slip2[0].Box50[0].Slip1Box50[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Box 50. Registered Pension Plan or Deferred Profit Sharing Plan registration number.",
+   "page": 1,
+   "box": [
+    2023.5,
+    2757.1,
+    2446.5,
+    2820.1
+   ],
+   "match": "matched",
+   "record": "p1-118",
+   "iou": 0.817,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 71,
+   "field_name": "form1[0].Page1[0].Slip2[0].Box55[0].Slip1Box55[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Box 55. Employee's Provincial Parental Insurance Plan premiums \u2013 see over.",
+   "page": 1,
+   "box": [
+    1468.5,
+    2894.8,
+    1809.0,
+    2957.8
+   ],
+   "match": "matched",
+   "record": "p1-123",
+   "iou": 0.658,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 72,
+   "field_name": "form1[0].Page1[0].Slip2[0].Box56[0].Slip1Box56[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Box 56. Provincial Parental Insurance Plan insurable earnings.",
+   "page": 1,
+   "box": [
+    2023.5,
+    2894.8,
+    2364.0,
+    2957.8
+   ],
+   "match": "matched",
+   "record": "p1-125",
+   "iou": 0.658,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 73,
+   "field_name": "form1[0].Page1[0].Slip2[0].OtherInformation[0].Box1[0].Slip1Box1[0]",
+   "field_type": "ComboBox",
+   "tooltip": "Slip 2. Other information. Box. Instance 1.",
+   "page": 1,
+   "box": [
+    463.5,
+    3028.4,
+    571.5,
+    3091.4
+   ],
+   "match": "matched",
+   "record": "p1-127",
+   "iou": 0.762,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 74,
+   "field_name": "form1[0].Page1[0].Slip2[0].OtherInformation[0].Amount1[0].Slip1Amount1[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Other information. Amount. Instance 1.",
+   "page": 1,
+   "box": [
+    613.5,
+    3028.4,
+    997.5,
+    3091.4
+   ],
+   "match": "matched",
+   "record": "p1-128",
+   "iou": 0.673,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 75,
+   "field_name": "form1[0].Page1[0].Slip2[0].OtherInformation[0].Box2[0].Slip1Box2[0]",
+   "field_type": "ComboBox",
+   "tooltip": "Slip 2. Other information. Box. Instance 2.",
+   "page": 1,
+   "box": [
+    1146.0,
+    3028.4,
+    1254.0,
+    3091.4
+   ],
+   "match": "matched",
+   "record": "p1-129",
+   "iou": 0.756,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 76,
+   "field_name": "form1[0].Page1[0].Slip2[0].OtherInformation[0].Amount2[0].Slip1Amount2[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Other information. Amount. Instance 2.",
+   "page": 1,
+   "box": [
+    1296.0,
+    3028.4,
+    1680.0,
+    3091.4
+   ],
+   "match": "matched",
+   "record": "p1-130",
+   "iou": 0.675,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 77,
+   "field_name": "form1[0].Page1[0].Slip2[0].OtherInformation[0].Box3[0].Slip1Box3[0]",
+   "field_type": "ComboBox",
+   "tooltip": "Slip 2. Other information. Box. Instance 3.",
+   "page": 1,
+   "box": [
+    1828.5,
+    3028.4,
+    1936.5,
+    3091.4
+   ],
+   "match": "matched",
+   "record": "p1-131",
+   "iou": 0.762,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 78,
+   "field_name": "form1[0].Page1[0].Slip2[0].OtherInformation[0].Amount3[0].Slip1Amount3[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Other information. Amount. Instance 3.",
+   "page": 1,
+   "box": [
+    1978.5,
+    3028.4,
+    2364.0,
+    3091.4
+   ],
+   "match": "matched",
+   "record": "p1-132",
+   "iou": 0.676,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 79,
+   "field_name": "form1[0].Page1[0].Slip2[0].OtherInformation[0].Box4[0].Slip1Box4[0]",
+   "field_type": "ComboBox",
+   "tooltip": "Slip 2. Other information. Box. Instance 4.",
+   "page": 1,
+   "box": [
+    463.5,
+    3141.6,
+    571.5,
+    3204.6
+   ],
+   "match": "matched",
+   "record": "p1-136",
+   "iou": 0.762,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 80,
+   "field_name": "form1[0].Page1[0].Slip2[0].OtherInformation[0].Amount4[0].Slip1Amount4[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Other information. Amount. Instance 4.",
+   "page": 1,
+   "box": [
+    613.5,
+    3141.6,
+    997.5,
+    3204.6
+   ],
+   "match": "matched",
+   "record": "p1-137",
+   "iou": 0.673,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 81,
+   "field_name": "form1[0].Page1[0].Slip2[0].OtherInformation[0].Box5[0].Slip1Box5[0]",
+   "field_type": "ComboBox",
+   "tooltip": "Slip 2. Other information. Box. Instance 5.",
+   "page": 1,
+   "box": [
+    1146.0,
+    3141.6,
+    1254.0,
+    3204.6
+   ],
+   "match": "matched",
+   "record": "p1-138",
+   "iou": 0.756,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 82,
+   "field_name": "form1[0].Page1[0].Slip2[0].OtherInformation[0].Amount5[0].Slip1Amount5[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Other information. Amount. Instance 5.",
+   "page": 1,
+   "box": [
+    1296.0,
+    3141.6,
+    1680.0,
+    3204.6
+   ],
+   "match": "matched",
+   "record": "p1-139",
+   "iou": 0.675,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 83,
+   "field_name": "form1[0].Page1[0].Slip2[0].OtherInformation[0].Box6[0].Slip1Box6[0]",
+   "field_type": "ComboBox",
+   "tooltip": "Slip 2. Other information. Box. Instance 6.",
+   "page": 1,
+   "box": [
+    1828.5,
+    3141.6,
+    1936.5,
+    3204.6
+   ],
+   "match": "matched",
+   "record": "p1-140",
+   "iou": 0.762,
+   "confidence": "likely",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 84,
+   "field_name": "form1[0].Page1[0].Slip2[0].OtherInformation[0].Amount6[0].Slip1Amount6[0]",
+   "field_type": "Text",
+   "tooltip": "Slip 2. Other information. Amount. Instance 6.",
+   "page": 1,
+   "box": [
+    1978.5,
+    3141.6,
+    2364.0,
+    3204.6
+   ],
+   "match": "matched",
+   "record": "p1-141",
+   "iou": 0.676,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 85,
+   "field_name": "form1[0].#pageSet[0].Page1[1].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 2,
+   "box": [
+    2145.0,
+    10.5,
+    2475.0,
+    70.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  }
+ ],
+ "records_with_no_control": [
+  {
+   "record": "p1-2",
+   "page": 1,
+   "box": [
+    1402.0,
+    353.0,
+    1462.0,
+    378.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-4",
+   "page": 1,
+   "box": [
+    1912.5,
+    353.0,
+    1972.5,
+    378.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-5",
+   "page": 1,
+   "box": [
+    178,
+    339.4,
+    1067,
+    385
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-7",
+   "page": 1,
+   "box": [
+    1147.5,
+    407.0,
+    1207.5,
+    432.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-8",
+   "page": 1,
+   "box": [
+    180.0,
+    465.0,
+    240.0,
+    515.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-10",
+   "page": 1,
+   "box": [
+    1402.5,
+    494.0,
+    1462.5,
+    519.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-12",
+   "page": 1,
+   "box": [
+    1957.0,
+    495.0,
+    2017.0,
+    520.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-14",
+   "page": 1,
+   "box": [
+    1147.5,
+    557.0,
+    1207.5,
+    582.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-15",
+   "page": 1,
+   "box": [
+    112,
+    672,
+    142,
+    697
+   ],
+   "kind": "tick",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-17",
+   "page": 1,
+   "box": [
+    180.0,
+    656.0,
+    240.0,
+    681.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-19",
+   "page": 1,
+   "box": [
+    922.5,
+    606.0,
+    952.5,
+    643.0
+   ],
+   "kind": "tick",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-21",
+   "page": 1,
+   "box": [
+    1012.5,
+    606.0,
+    1042.5,
+    643.0
+   ],
+   "kind": "tick",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-23",
+   "page": 1,
+   "box": [
+    922.5,
+    643.0,
+    952.5,
+    681.0
+   ],
+   "kind": "tick",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-24",
+   "page": 1,
+   "box": [
+    1012.5,
+    643.0,
+    1042.5,
+    681.0
+   ],
+   "kind": "tick",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-25",
+   "page": 1,
+   "box": [
+    802.5,
+    656.0,
+    862.5,
+    681.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-27",
+   "page": 1,
+   "box": [
+    1147.5,
+    711.0,
+    1207.5,
+    736.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-29",
+   "page": 1,
+   "box": [
+    1402.0,
+    650.0,
+    1462.5,
+    675.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-31",
+   "page": 1,
+   "box": [
+    1403.0,
+    785.0,
+    1463.0,
+    810.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-33",
+   "page": 1,
+   "box": [
+    1957.0,
+    650.0,
+    2017.0,
+    675.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-35",
+   "page": 1,
+   "box": [
+    1957.5,
+    784.0,
+    2017.5,
+    809.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-36",
+   "page": 1,
+   "box": [
+    241,
+    864,
+    1313,
+    936
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-38",
+   "page": 1,
+   "box": [
+    1402.5,
+    917.0,
+    1462.5,
+    942.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-40",
+   "page": 1,
+   "box": [
+    1957.5,
+    917.0,
+    2017.5,
+    942.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-42",
+   "page": 1,
+   "box": [
+    1402.5,
+    1052.0,
+    1462.5,
+    1077.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-44",
+   "page": 1,
+   "box": [
+    1957.5,
+    1052.0,
+    2017.5,
+    1077.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-46",
+   "page": 1,
+   "box": [
+    1402.5,
+    1186.0,
+    1462.5,
+    1211.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-48",
+   "page": 1,
+   "box": [
+    1957.5,
+    1186.0,
+    2017.5,
+    1211.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-49",
+   "page": 1,
+   "box": [
+    112,
+    1218,
+    142,
+    1243
+   ],
+   "kind": "tick",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-50",
+   "page": 1,
+   "box": [
+    112,
+    1246,
+    142,
+    1271
+   ],
+   "kind": "tick",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-51",
+   "page": 1,
+   "box": [
+    178,
+    1283.4,
+    1375,
+    1329
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-53",
+   "page": 1,
+   "box": [
+    1402.5,
+    1324.0,
+    1462.5,
+    1349.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-55",
+   "page": 1,
+   "box": [
+    1957.5,
+    1324.0,
+    2017.5,
+    1349.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-62",
+   "page": 1,
+   "box": [
+    955,
+    1493,
+    1087,
+    1523
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-63",
+   "page": 1,
+   "box": [
+    1638,
+    1493,
+    1768,
+    1523
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-64",
+   "page": 1,
+   "box": [
+    2322,
+    1493,
+    2452,
+    1523
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-73",
+   "page": 1,
+   "box": [
+    1912.5,
+    1968.0,
+    1972.5,
+    1993.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-75",
+   "page": 1,
+   "box": [
+    1402.5,
+    1968.8,
+    1462.5,
+    1993.8
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-76",
+   "page": 1,
+   "box": [
+    178,
+    1953.4,
+    1067,
+    1999
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-78",
+   "page": 1,
+   "box": [
+    1147.5,
+    2024.0,
+    1207.5,
+    2049.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-79",
+   "page": 1,
+   "box": [
+    180.0,
+    2079.0,
+    240.0,
+    2129.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-81",
+   "page": 1,
+   "box": [
+    1402.5,
+    2109.0,
+    1462.5,
+    2134.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-83",
+   "page": 1,
+   "box": [
+    1957.0,
+    2110.0,
+    2017.0,
+    2135.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-85",
+   "page": 1,
+   "box": [
+    1147.5,
+    2172.0,
+    1207.5,
+    2197.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-86",
+   "page": 1,
+   "box": [
+    112,
+    2286,
+    142,
+    2311
+   ],
+   "kind": "tick",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-88",
+   "page": 1,
+   "box": [
+    180.0,
+    2270.0,
+    240.0,
+    2295.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-90",
+   "page": 1,
+   "box": [
+    922.5,
+    2220.0,
+    952.5,
+    2257.0
+   ],
+   "kind": "tick",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-92",
+   "page": 1,
+   "box": [
+    1012.5,
+    2220.0,
+    1042.5,
+    2257.0
+   ],
+   "kind": "tick",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-94",
+   "page": 1,
+   "box": [
+    922.5,
+    2257.0,
+    952.5,
+    2295.0
+   ],
+   "kind": "tick",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-95",
+   "page": 1,
+   "box": [
+    1012.5,
+    2257.0,
+    1042.5,
+    2295.0
+   ],
+   "kind": "tick",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-96",
+   "page": 1,
+   "box": [
+    802.5,
+    2270.0,
+    862.5,
+    2295.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-97",
+   "page": 1,
+   "box": [
+    242,
+    2487,
+    1314,
+    2560
+   ],
+   "kind": "text",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-99",
+   "page": 1,
+   "box": [
+    1147.5,
+    2326.0,
+    1207.5,
+    2351.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-101",
+   "page": 1,
+   "box": [
+    1402.0,
+    2265.0,
+    1462.5,
+    2290.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-103",
+   "page": 1,
+   "box": [
+    1403.0,
+    2400.0,
+    1463.0,
+    2425.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-105",
+   "page": 1,
+   "box": [
+    1402.5,
+    2532.0,
+    1462.5,
+    2557.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-107",
+   "page": 1,
+   "box": [
+    1957.0,
+    2265.0,
+    2017.0,
+    2290.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-109",
+   "page": 1,
+   "box": [
+    1957.5,
+    2399.0,
+    2017.5,
+    2424.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-111",
+   "page": 1,
+   "box": [
+    1957.5,
+    2532.0,
+    2017.5,
+    2557.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-113",
+   "page": 1,
+   "box": [
+    1402.5,
+    2666.5,
+    1462.5,
+    2691.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-115",
+   "page": 1,
+   "box": [
+    1957.5,
+    2666.5,
+    2017.5,
+    2691.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-117",
+   "page": 1,
+   "box": [
+    1402.5,
+    2801.0,
+    1462.5,
+    2826.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-119",
+   "page": 1,
+   "box": [
+    1957.5,
+    2801.0,
+    2017.5,
+    2826.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-120",
+   "page": 1,
+   "box": [
+    112,
+    2832,
+    142,
+    2857
+   ],
+   "kind": "tick",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-121",
+   "page": 1,
+   "box": [
+    112,
+    2861,
+    142,
+    2886
+   ],
+   "kind": "tick",
+   "confidence": "likely"
+  },
+  {
+   "record": "p1-122",
+   "page": 1,
+   "box": [
+    179,
+    2897.4,
+    1376,
+    2943
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-124",
+   "page": 1,
+   "box": [
+    1402.5,
+    2939.0,
+    1462.5,
+    2964.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-126",
+   "page": 1,
+   "box": [
+    1957.5,
+    2939.0,
+    2017.5,
+    2964.0
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-133",
+   "page": 1,
+   "box": [
+    955,
+    3107,
+    1087,
+    3138
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-134",
+   "page": 1,
+   "box": [
+    1638,
+    3107,
+    1768,
+    3138
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-135",
+   "page": 1,
+   "box": [
+    2322,
+    3107,
+    2452,
+    3138
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-0",
+   "page": 2,
+   "box": [
+    106,
+    1243,
+    106,
+    1275
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-1",
+   "page": 2,
+   "box": [
+    1517,
+    1501,
+    2406,
+    1530
+   ],
+   "kind": "text",
+   "confidence": "review"
+  }
+ ]
+}

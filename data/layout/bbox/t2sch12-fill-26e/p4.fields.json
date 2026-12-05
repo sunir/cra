@@ -1,0 +1,776 @@
+{
+ "page": 4,
+ "fields": [
+  {
+   "id": "p4-0",
+   "page": 4,
+   "box": [
+    74,
+    125.0,
+    140,
+    185
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p4-1",
+   "page": 4,
+   "box": [
+    1373,
+    125.0,
+    2477,
+    185
+   ],
+   "kind": "text",
+   "label": "Part 6 - - Cumulative Canadian oil and gas property expenses",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p4-2",
+   "page": 4,
+   "box": [
+    100.0,
+    212.5,
+    1575.0,
+    275.0
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-3",
+   "page": 4,
+   "box": [
+    1575.0,
+    337.5,
+    2000.0,
+    400.0
+   ],
+   "kind": "text",
+   "label": "Add: current-year expenses",
+   "line_number": "400",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "405 Add: current-year expenses",
+    "column_header": "Regular expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-4",
+   "page": 4,
+   "box": [
+    2000.0,
+    337.5,
+    2425.0,
+    400.0
+   ],
+   "kind": "text",
+   "label": "Add: current-year expenses 405",
+   "line_number": "405",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "405 Add: current-year expenses",
+    "column_header": "Successor expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-5",
+   "page": 4,
+   "box": [
+    1575.0,
+    400.0,
+    2000.0,
+    462.5
+   ],
+   "kind": "text",
+   "label": "Add: amount transferred on amalgamation or windup of subsidiary 12",
+   "line_number": "405",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 3,
+    "column": 1,
+    "row_label": "410 455 Add: amount transferred amalgamation windup of subsidiary 12 on or",
+    "column_header": "Regular expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-6",
+   "page": 4,
+   "box": [
+    2000.0,
+    400.0,
+    2425.0,
+    462.5
+   ],
+   "kind": "text",
+   "label": "Add: amount transferred on amalgamation or windup of subsidiary 12 410",
+   "line_number": "410",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 3,
+    "column": 2,
+    "row_label": "410 455 Add: amount transferred amalgamation windup of subsidiary 12 on or",
+    "column_header": "Successor expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-7",
+   "page": 4,
+   "box": [
+    1575.0,
+    462.5,
+    2000.0,
+    525.0
+   ],
+   "kind": "text",
+   "label": "Add: amount transferred other than on amalgamation or windup of subsidiary",
+   "line_number": "410",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 4,
+    "column": 1,
+    "row_label": "Add: amount transferred other than on amalgamation or windup of subsidiary",
+    "column_header": "Regular expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-8",
+   "page": 4,
+   "box": [
+    1575.0,
+    525.0,
+    2000.0,
+    586.8
+   ],
+   "kind": "text",
+   "label": "Add: other additions",
+   "line_number": "460",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 5,
+    "column": 1,
+    "row_label": "415 Add: other additions",
+    "column_header": "Regular expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-9",
+   "page": 4,
+   "box": [
+    2000.0,
+    525.0,
+    2425.0,
+    586.8
+   ],
+   "kind": "text",
+   "label": "Add: other additions 415",
+   "line_number": "415",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 5,
+    "column": 2,
+    "row_label": "415 Add: other additions",
+    "column_header": "Successor expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-10",
+   "page": 4,
+   "box": [
+    1575.0,
+    586.8,
+    2000.0,
+    650.0
+   ],
+   "kind": "text",
+   "label": "Deduct: receivable on disposition of Canadian oil and gas property 420",
+   "line_number": "420",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 6,
+    "column": 1,
+    "row_label": "420 470 Deduct: receivable disposition of Canadian oil and property on gas",
+    "column_header": "Regular expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-11",
+   "page": 4,
+   "box": [
+    2000.0,
+    586.8,
+    2425.0,
+    650.0
+   ],
+   "kind": "text",
+   "label": "Deduct: receivable on disposition of Canadian oil and gas property 420 470",
+   "line_number": "470",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 6,
+    "column": 2,
+    "row_label": "420 470 Deduct: receivable disposition of Canadian oil and property on gas",
+    "column_header": "Successor expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-12",
+   "page": 4,
+   "box": [
+    1575.0,
+    650.0,
+    2000.0,
+    711.8
+   ],
+   "kind": "text",
+   "label": "Deduct: government assistance and grants",
+   "line_number": "470",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 7,
+    "column": 1,
+    "row_label": "425 Deduct: government assistance and grants",
+    "column_header": "Regular expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-13",
+   "page": 4,
+   "box": [
+    2000.0,
+    650.0,
+    2425.0,
+    711.8
+   ],
+   "kind": "text",
+   "label": "Deduct: government assistance and grants 425",
+   "line_number": "425",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 7,
+    "column": 2,
+    "row_label": "425 Deduct: government assistance and grants",
+    "column_header": "Successor expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-14",
+   "page": 4,
+   "box": [
+    2000.0,
+    900.0,
+    2425.0,
+    987.5
+   ],
+   "kind": "text",
+   "label": "Accelerated (included in current-year Canadian oil expenses) and gas property 14 expenses (ACOGPE) incurred during the tax year 446",
+   "line_number": "446",
+   "line_number_from": "same line, left",
+   "letter": "K",
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 10,
+    "column": 2,
+    "row_label": "Accelerated Canadian oil and (ACOGPE) incurred during the 446 gas property expenses tax year (included in current-year expenses) 14",
+    "column_header": "Successor expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-15",
+   "page": 4,
+   "box": [
+    2000.0,
+    987.5,
+    2425.0,
+    1050.0
+   ],
+   "kind": "text",
+   "label": "Total current-year additions (total of lines 405 and 415) 447",
+   "line_number": "447",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 11,
+    "column": 2,
+    "row_label": "447 Total current-year additions (total of lines 405 and 415)",
+    "column_header": "Successor expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-16",
+   "page": 4,
+   "box": [
+    2000.0,
+    1050.0,
+    2425.0,
+    1112.5
+   ],
+   "kind": "text",
+   "label": "Additions other than ACOGPE (line 447 minus line 446) L",
+   "line_number": "447",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 12,
+    "column": 2,
+    "row_label": "Additions other than ACOGPE (line 447 minus line 446)",
+    "column_header": "Successor expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-17",
+   "page": 4,
+   "box": [
+    2000.0,
+    1112.5,
+    2425.0,
+    1175.0
+   ],
+   "kind": "text",
+   "label": "Total current-year deductions (total of lines 420, 425 and 440) 451",
+   "line_number": "451",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 13,
+    "column": 2,
+    "row_label": "451 Total current-year deductions (total of lines 420, 425 and 440)",
+    "column_header": "Successor expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-18",
+   "page": 4,
+   "box": [
+    2000.0,
+    1175.0,
+    2425.0,
+    1262.5
+   ],
+   "kind": "text",
+   "label": "Total negative current-year enter \"0\") deductions less additions other than ACOGPE (line 451 minus amount L, if M",
+   "line_number": "451",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 14,
+    "column": 2,
+    "row_label": "Total deductions less additions other than ACOGPE (line 451 minus L, if current-year amount negative enter \"0\")",
+    "column_header": "Successor expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-19",
+   "page": 4,
+   "box": [
+    2000.0,
+    1262.5,
+    2425.0,
+    1325.0
+   ],
+   "kind": "text",
+   "label": "Adjusted ACOGPE (line 446 minus amount M, if negative enter \"0\") N",
+   "line_number": "446",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 15,
+    "column": 2,
+    "row_label": "Adjusted ACOGPE (line 446 minus M, if negative \"0\") amount enter",
+    "column_header": "Successor expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-20",
+   "page": 4,
+   "box": [
+    2000.0,
+    1325.0,
+    2425.0,
+    1412.5
+   ],
+   "kind": "text",
+   "label": "(included Reaccelerated in current-year Canadian expenses) oil and gas 15 property expenses (RCOGPE) incurred during the tax year 453",
+   "line_number": "453",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 16,
+    "column": 2,
+    "row_label": "Reaccelerated Canadian oil and (RCOGPE) incurred during the 453 gas property expenses tax year (included in expenses) 15 current-year",
+    "column_header": "Successor expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-21",
+   "page": 4,
+   "box": [
+    2000.0,
+    1412.5,
+    2425.0,
+    1475.0
+   ],
+   "kind": "text",
+   "label": "Additions other than RCOGPE (line 447 minus line 453) DD",
+   "line_number": "447",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 17,
+    "column": 2,
+    "row_label": "Additions other than RCOGPE (line 447 minus line 453)",
+    "column_header": "Successor expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-22",
+   "page": 4,
+   "box": [
+    2000.0,
+    1475.0,
+    2425.0,
+    1562.5
+   ],
+   "kind": "text",
+   "label": "Total negative current-year enter \"0\") deductions less additions other than RCOGPE (line 451 minus amount DD, if EE",
+   "line_number": "451",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 18,
+    "column": 2,
+    "row_label": "Total current-year deductions less additions other than RCOGPE (line 451 minus amount DD, if \"0\") negative enter",
+    "column_header": "Successor expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-23",
+   "page": 4,
+   "box": [
+    2000.0,
+    1562.5,
+    2425.0,
+    1625.0
+   ],
+   "kind": "text",
+   "label": "Adjusted RCOGPE (line 453 minus amount EE) FF",
+   "line_number": "453",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 19,
+    "column": 2,
+    "row_label": "Adjusted RCOGPE (line 453 minus amount EE)",
+    "column_header": "Successor expenses"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-24",
+   "page": 4,
+   "box": [
+    1638,
+    1626.0,
+    1999,
+    1686
+   ],
+   "kind": "text",
+   "label": "Deduct: current-year claim under subsections 66.4(2) and 66.7(5) 16 445",
+   "line_number": "445",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Deduct: current-year claim under subsections 66.4(2) and 66.7(5) 16",
+    "column_header": "445"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-25",
+   "page": 4,
+   "box": [
+    2063,
+    1626.0,
+    2426,
+    1686
+   ],
+   "kind": "text",
+   "label": "Deduct: current-year claim under subsections 66.4(2) and 66.7(5) 16 445 495",
+   "line_number": "495",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "Deduct: current-year claim under subsections 66.4(2) and 66.7(5) 16",
+    "column_header": "495"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-26",
+   "page": 4,
+   "box": [
+    2061,
+    1789.0,
+    2364,
+    1849
+   ],
+   "kind": "text",
+   "label": "Claim for the year under subsection 66.4(2) (from line 445)",
+   "line_number": "499",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p4-27",
+   "page": 4,
+   "box": [
+    2061,
+    1851,
+    2364,
+    1910
+   ],
+   "kind": "text",
+   "label": "Claim for the year under subsection 66.7(5) (from line 495) -",
+   "line_number": "499",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p4-28",
+   "page": 4,
+   "box": [
+    2061,
+    1915,
+    2364,
+    1974
+   ],
+   "kind": "text",
+   "label": "Canadian oil and gas property expenses (amount 6A plus amount 6B)",
+   "line_number": "499",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p4-29",
+   "page": 4,
+   "box": [
+    2061,
+    1922.0,
+    2364,
+    1982
+   ],
+   "kind": "text",
+   "label": "Canadian oil and gas property expenses (amount 6A plus amount 6B)",
+   "line_number": "499",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p4-30",
+   "page": 4,
+   "box": [
+    74,
+    2831,
+    2476,
+    2874
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  }
+ ]
+}

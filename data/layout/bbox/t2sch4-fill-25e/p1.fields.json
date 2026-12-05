@@ -1,0 +1,864 @@
+{
+ "page": 1,
+ "fields": [
+  {
+   "id": "p1-0",
+   "page": 1,
+   "box": [
+    75,
+    391,
+    1525,
+    475
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-1",
+   "page": 1,
+   "box": [
+    73,
+    1088.0,
+    2477,
+    1148
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-2",
+   "page": 1,
+   "box": [
+    2099,
+    1226.0,
+    2401,
+    1286
+   ],
+   "kind": "text",
+   "label": "Net income (loss) for income tax purposes -",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 1 Non-capital losses I",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-3",
+   "page": 1,
+   "box": [
+    1699,
+    1301.0,
+    2001,
+    1361
+   ],
+   "kind": "text",
+   "label": "RIFE deducted in the year under paragraph 111(1)(a.1) (enter as a positive amount)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 1 Non-capital losses I",
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "RIFE deducted in the under paragraph 111(1)(a.1) (enter positive amount) year as a",
+    "column_header": "1B"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-4",
+   "page": 1,
+   "box": [
+    1699,
+    1376.0,
+    2001,
+    1436
+   ],
+   "kind": "text",
+   "label": "Net capital losses deducted in the year (enter as a positive amount) -",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 1 Non-capital losses I",
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Net capital losses deducted in the (enter positive amount) year as a -",
+    "column_header": "1B"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-5",
+   "page": 1,
+   "box": [
+    1699,
+    1451.0,
+    2001,
+    1511
+   ],
+   "kind": "text",
+   "label": "Taxable dividends deductible under section 112 or subsections 113(1) or 138(6)",
+   "line_number": "112",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 1 Non-capital losses I",
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Taxable dividends deductible under section 112 subsections 113(1) 138(6) or or",
+    "column_header": "1B"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-6",
+   "page": 1,
+   "box": [
+    1699,
+    1526.0,
+    2001,
+    1586
+   ],
+   "kind": "text",
+   "label": "Amount of Part VI.1 tax deductible under paragraph 110(1)(k) :",
+   "line_number": "112",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 1 Non-capital losses I",
+   "table": {
+    "row": 3,
+    "column": 1,
+    "row_label": "110(1)(k) Amount of Part VI.1 tax deductible under paragraph :",
+    "column_header": "1B"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-7",
+   "page": 1,
+   "box": [
+    1699,
+    1601.0,
+    2001,
+    1661
+   ],
+   "kind": "text",
+   "label": "Amount deductible as prospector's and grubstaker's shares - Paragraph 110(1)(d.2)",
+   "line_number": "112",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 1 Non-capital losses I",
+   "table": {
+    "row": 4,
+    "column": 1,
+    "row_label": "110(1)(d.2) Amount deductible as prospector's and grubstaker's shares Paragraph -",
+    "column_header": "1B"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-8",
+   "page": 1,
+   "box": [
+    1699,
+    1675.0,
+    2001,
+    1735
+   ],
+   "kind": "text",
+   "label": "Employer deduction for non-qualified securities = Paragraph 110(1)(e)",
+   "line_number": "112",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 1 Non-capital losses I",
+   "table": {
+    "row": 5,
+    "column": 1,
+    "row_label": "Employer deduction for non-qualified securities Paragraph 110(1)(e) = Subtotal (total of",
+    "column_header": "1B"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-9",
+   "page": 1,
+   "box": [
+    1699,
+    1751.0,
+    2001,
+    1811
+   ],
+   "kind": "text",
+   "label": "amounts 1B to 1G)",
+   "line_number": "112",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 1 Non-capital losses I",
+   "table": {
+    "row": 5,
+    "column": 1,
+    "row_label": "Employer deduction for non-qualified securities Paragraph 110(1)(e) = Subtotal (total of",
+    "column_header": "1B"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-10",
+   "page": 1,
+   "box": [
+    1699,
+    1760.0,
+    2001,
+    1820
+   ],
+   "kind": "text",
+   "label": "amounts 1B to 1G)",
+   "line_number": "112",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 1 Non-capital losses I",
+   "table": {
+    "row": 5,
+    "column": 1,
+    "row_label": "Employer deduction for non-qualified securities Paragraph 110(1)(e) = Subtotal (total of",
+    "column_header": "1B"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-11",
+   "page": 1,
+   "box": [
+    2099,
+    1750.0,
+    2401,
+    1810
+   ],
+   "kind": "text",
+   "label": "amounts 1B to 1G)",
+   "line_number": "112",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 1 Non-capital losses I",
+   "table": {
+    "row": 5,
+    "column": 1,
+    "row_label": "Employer deduction for non-qualified securities Paragraph 110(1)(e) = Subtotal (total of",
+    "column_header": "1B"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-12",
+   "page": 1,
+   "box": [
+    2099,
+    1826.0,
+    2401,
+    1886
+   ],
+   "kind": "text",
+   "label": "Subtotal (amount 1A minus amount 1H; if positive, enter \"0\")",
+   "line_number": "112",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 1 Non-capital losses I",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-13",
+   "page": 1,
+   "box": [
+    2099,
+    1900.0,
+    2401,
+    1960
+   ],
+   "kind": "text",
+   "label": "Section 110.5 or subparagraph 115(1)(a)(vii) = Addition for foreign tax deductions",
+   "line_number": "112",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 1 Non-capital losses I",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-14",
+   "page": 1,
+   "box": [
+    2099,
+    1976.0,
+    2401,
+    2036
+   ],
+   "kind": "text",
+   "label": "Subtotal (amount 11 minus amount 1J)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 1 Non-capital losses I",
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Subtotal (amount 11 minus amount 1J)",
+    "column_header": "1K"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-15",
+   "page": 1,
+   "box": [
+    2099,
+    1985.0,
+    2401,
+    2045
+   ],
+   "kind": "text",
+   "label": "Subtotal (amount 11 minus amount 1J)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 1 Non-capital losses I",
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Subtotal (amount 11 minus amount 1J)",
+    "column_header": "1K"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-16",
+   "page": 1,
+   "box": [
+    2099,
+    2075.0,
+    2401,
+    2135
+   ],
+   "kind": "text",
+   "label": "the Current-year farm loss) farm loss (the lesser of: the net loss from farming or fishing included in income and the non-capital loss before deducting",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 1 Non-capital losses I",
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Current-year farm loss (the lesser of: the loss from farming fishing included in and the non-capital loss before deducting net or income the farm loss)",
+    "column_header": "1K"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-17",
+   "page": 1,
+   "box": [
+    2099,
+    2151.0,
+    2401,
+    2211
+   ],
+   "kind": "text",
+   "label": "Current-year non-capital loss (amount 1K plus amount 1L, if positive enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 1 Non-capital losses I",
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Current-year non-capital loss 1K plus 1L, if positive \"0\") (amount amount enter",
+    "column_header": "1K"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-18",
+   "page": 1,
+   "box": [
+    2099,
+    2160.0,
+    2401,
+    2220
+   ],
+   "kind": "text",
+   "label": "Current-year non-capital loss (amount 1K plus amount 1L, if positive enter \"0\")",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 1 Non-capital losses I",
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Current-year non-capital loss 1K plus 1L, if positive \"0\") (amount amount enter",
+    "column_header": "1K"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-19",
+   "page": 1,
+   "box": [
+    1699,
+    2326.0,
+    2001,
+    2386
+   ],
+   "kind": "text",
+   "label": "Non-capital losses at the end of the previous tax year",
+   "line_number": "110",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 1 Non-capital losses I",
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Non-capital losses the end of the previous at tax year",
+    "column_header": "1N"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-20",
+   "page": 1,
+   "box": [
+    2099,
+    2326.0,
+    2401,
+    2393
+   ],
+   "kind": "text",
+   "label": "Non-capital losses at the end of the previous tax year 1N",
+   "line_number": "110",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Part 1 Non-capital losses I",
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "Non-capital losses the end of the previous at tax year",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-21",
+   "page": 1,
+   "box": [
+    1699,
+    2400.0,
+    2001,
+    2460
+   ],
+   "kind": "text",
+   "label": "Non-capital loss expired 1 100",
+   "line_number": "100",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 1 Non-capital losses I",
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Non-capital loss expired 1",
+    "column_header": "1N"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-22",
+   "page": 1,
+   "box": [
+    2099,
+    2400.0,
+    2401,
+    2471
+   ],
+   "kind": "text",
+   "label": "Non-capital loss expired 1 100",
+   "line_number": "100",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Part 1 Non-capital losses I",
+   "table": {
+    "row": 1,
+    "column": 2,
+    "row_label": "Non-capital loss expired 1",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-23",
+   "page": 1,
+   "box": [
+    1699,
+    2476.0,
+    2001,
+    2536
+   ],
+   "kind": "text",
+   "label": "Non-capital losses at the beginning of the tax year (amount 1N minus line 100) 102",
+   "line_number": "102",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 1 Non-capital losses I",
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Non-capital losses at the beginning of the tax (amount 1N minus line 100) year",
+    "column_header": "1N"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-24",
+   "page": 1,
+   "box": [
+    1699,
+    2485.0,
+    2001,
+    2545
+   ],
+   "kind": "text",
+   "label": "Non-capital losses at the beginning of the tax year (amount 1N minus line 100) 102",
+   "line_number": "102",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 1 Non-capital losses I",
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Non-capital losses at the beginning of the tax (amount 1N minus line 100) year",
+    "column_header": "1N"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-25",
+   "page": 1,
+   "box": [
+    2099,
+    2476.0,
+    2401,
+    2536
+   ],
+   "kind": "text",
+   "label": "Non-capital losses at the beginning of the tax year (amount 1N minus line 100) 102",
+   "line_number": "102",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 1 Non-capital losses I",
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "Non-capital losses at the beginning of the tax (amount 1N minus line 100) year",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-26",
+   "page": 1,
+   "box": [
+    1699,
+    2601.0,
+    2001,
+    2661
+   ],
+   "kind": "text",
+   "label": "corporation Non-capital losses transferred on an amalgamation or on the wind-up of a subsidiary - 2 105",
+   "line_number": "105",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 1 Non-capital losses I",
+   "table": {
+    "row": 3,
+    "column": 1,
+    "row_label": "2 Non-capital losses transferred on an amalgamation or on the wind-up of a subsidiary - corporation",
+    "column_header": "1N"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-27",
+   "page": 1,
+   "box": [
+    2099,
+    2587,
+    2401,
+    2668
+   ],
+   "kind": "text",
+   "label": "corporation Non-capital losses transferred on an amalgamation or on the wind-up of a subsidiary - 2 105",
+   "line_number": "105",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Part 1 Non-capital losses I",
+   "table": {
+    "row": 3,
+    "column": 2,
+    "row_label": "2 Non-capital losses transferred on an amalgamation or on the wind-up of a subsidiary - corporation",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-28",
+   "page": 1,
+   "box": [
+    1699,
+    2664,
+    2001,
+    2723
+   ],
+   "kind": "text",
+   "label": "Current-year non-capital loss (from amount 1M) : 110",
+   "line_number": "110",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 1 Non-capital losses I",
+   "table": {
+    "row": 4,
+    "column": 1,
+    "row_label": "Current-year (from 1M) non-capital loss amount :",
+    "column_header": "1N"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-29",
+   "page": 1,
+   "box": [
+    2099,
+    2664,
+    2401,
+    2731
+   ],
+   "kind": "text",
+   "label": "Current-year non-capital loss (from amount 1M) : 110",
+   "line_number": "110",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": "Part 1 Non-capital losses I",
+   "table": {
+    "row": 4,
+    "column": 2,
+    "row_label": "Current-year (from 1M) non-capital loss amount :",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-30",
+   "page": 1,
+   "box": [
+    1699,
+    2739.0,
+    2001,
+    2799
+   ],
+   "kind": "text",
+   "label": "Subtotal (line 105 plus line 110)",
+   "line_number": "105",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 1 Non-capital losses I",
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Subtotal (line 105 plus line 110)"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-31",
+   "page": 1,
+   "box": [
+    1699,
+    2747.0,
+    2001,
+    2807
+   ],
+   "kind": "text",
+   "label": "Subtotal (line 105 plus line 110)",
+   "line_number": "105",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 1 Non-capital losses I",
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Subtotal (line 105 plus line 110)"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-32",
+   "page": 1,
+   "box": [
+    2099,
+    2738.0,
+    2401,
+    2798
+   ],
+   "kind": "text",
+   "label": "Subtotal (line 105 plus line 110)",
+   "line_number": "105",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 1 Non-capital losses I",
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Subtotal (line 105 plus line 110)",
+    "column_header": "10"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-33",
+   "page": 1,
+   "box": [
+    2099,
+    2814.0,
+    2401,
+    2874
+   ],
+   "kind": "text",
+   "label": "Subtotal (line 102 plus amount 10)",
+   "line_number": "102",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": "Part 1 Non-capital losses I",
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Subtotal (line 10) 102 plus amount",
+    "column_header": "10"
+   },
+   "tick_label": null
+  }
+ ]
+}

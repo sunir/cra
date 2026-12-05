@@ -1,0 +1,1010 @@
+{
+ "page": 2,
+ "fields": [
+  {
+   "id": "p2-0",
+   "page": 2,
+   "box": [
+    85,
+    175.0,
+    152,
+    235
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p2-1",
+   "page": 2,
+   "box": [
+    1023,
+    175.0,
+    2465,
+    235
+   ],
+   "kind": "text",
+   "label": "Part 2 Newfoundland and Labrador (NL)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p2-2",
+   "page": 2,
+   "box": [
+    2074,
+    351.0,
+    2376,
+    411
+   ],
+   "kind": "text",
+   "label": "Gross farming expenses from line 100",
+   "line_number": "100",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p2-3",
+   "page": 2,
+   "box": [
+    1686,
+    676.0,
+    1989,
+    736
+   ],
+   "kind": "text",
+   "label": "Supplementary Gross revenue attributable = Corporations) to NL - (line 143 from T2 SCH 5, Tax Calculation",
+   "line_number": "143",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Gross attributable NL (line 143 from T2 SCH 5, Tax Calculation revenue to Supplementary Corporations) = -",
+    "column_header": "2B"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-4",
+   "page": 2,
+   "box": [
+    2074,
+    674,
+    2426,
+    743
+   ],
+   "kind": "text",
+   "label": "Supplementary Gross revenue attributable = Corporations) to NL - (line 143 from T2 SCH 5, Tax Calculation 2B",
+   "line_number": "143",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "Gross attributable NL (line 143 from T2 SCH 5, Tax Calculation revenue to Supplementary Corporations) = -",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-5",
+   "page": 2,
+   "box": [
+    1686,
+    763.0,
+    1989,
+    823
+   ],
+   "kind": "text",
+   "label": "Total gross revenue (line 169 from T2 SCH 5) -",
+   "line_number": "169",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Total (line 169 from T2 SCH 5) gross revenue -",
+    "column_header": "2B"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-6",
+   "page": 2,
+   "box": [
+    2074,
+    763.0,
+    2426,
+    832
+   ],
+   "kind": "text",
+   "label": "Total gross revenue (line 169 from T2 SCH 5) - 2C",
+   "line_number": "169",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 2,
+    "row_label": "Total (line 169 from T2 SCH 5) gross revenue -",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-7",
+   "page": 2,
+   "box": [
+    1686,
+    851.0,
+    1989,
+    920
+   ],
+   "kind": "text",
+   "label": "Proportion of gross revenue earned in NL (amount 2B divided by amount 2C).",
+   "line_number": "143",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Proportion of earned in NL (amount 2B divided by amount 2C). gross revenue",
+    "column_header": "2B"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-8",
+   "page": 2,
+   "box": [
+    2074,
+    851.0,
+    2376,
+    911
+   ],
+   "kind": "text",
+   "label": "Proportion of gross revenue earned in NL (amount 2B divided by amount 2C).",
+   "line_number": "143",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "Proportion of earned in NL (amount 2B divided by amount 2C). gross revenue",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-9",
+   "page": 2,
+   "box": [
+    1686,
+    939.0,
+    1989,
+    999
+   ],
+   "kind": "text",
+   "label": "Salaries and wages paid in NL (line 103 from T2 SCH 5).",
+   "line_number": "103",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 3,
+    "column": 1,
+    "row_label": "Salaries and paid in NL (line 103 from T2 SCH 5). wages",
+    "column_header": "2B"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-10",
+   "page": 2,
+   "box": [
+    2074,
+    939.0,
+    2426,
+    1007
+   ],
+   "kind": "text",
+   "label": "Salaries and wages paid in NL (line 103 from T2 SCH 5). 2E",
+   "line_number": "103",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 3,
+    "column": 2,
+    "row_label": "Salaries and paid in NL (line 103 from T2 SCH 5). wages",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-11",
+   "page": 2,
+   "box": [
+    1686,
+    1025.0,
+    1989,
+    1085
+   ],
+   "kind": "text",
+   "label": "Total salaries and wages paid (line 129 from T2 SCH 5) -",
+   "line_number": "129",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 4,
+    "column": 1,
+    "row_label": "Total salaries and paid (line 129 from T2 SCH 5) wages -",
+    "column_header": "2B"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-12",
+   "page": 2,
+   "box": [
+    2074,
+    1025.0,
+    2426,
+    1094
+   ],
+   "kind": "text",
+   "label": "Total salaries and wages paid (line 129 from T2 SCH 5) - 2F",
+   "line_number": "129",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 4,
+    "column": 2,
+    "row_label": "Total salaries and paid (line 129 from T2 SCH 5) wages -",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-13",
+   "page": 2,
+   "box": [
+    1686,
+    1114.0,
+    1989,
+    1182
+   ],
+   "kind": "text",
+   "label": "Proportion of salaries and wages paid in NL (amount 2E divided by amount 2F)",
+   "line_number": "103",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 5,
+    "column": 1,
+    "row_label": "Proportion of salaries and wages paid in NL (amount 2E divided by amount 2F)",
+    "column_header": "2B"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-14",
+   "page": 2,
+   "box": [
+    2074,
+    1113.0,
+    2376,
+    1173
+   ],
+   "kind": "text",
+   "label": "Proportion of salaries and wages paid in NL (amount 2E divided by amount 2F)",
+   "line_number": "103",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 5,
+    "column": 2,
+    "row_label": "Proportion of salaries and wages paid in NL (amount 2E divided by amount 2F)",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-15",
+   "page": 2,
+   "box": [
+    2074,
+    1201.0,
+    2376,
+    1261
+   ],
+   "kind": "text",
+   "label": "Relevant proportion of eligible farming expenses for NL (amount 2D plus amount 2G, multiplied by 0.5) See note 3.",
+   "line_number": "129",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 6,
+    "column": 2,
+    "row_label": "(amount 2G, Relevant proportion of eligible farming expenses for NL 2D plus amount multiplied",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-16",
+   "page": 2,
+   "box": [
+    2075,
+    1210.0,
+    2375,
+    1270
+   ],
+   "kind": "text",
+   "label": "Relevant proportion of eligible farming expenses for NL (amount 2D plus amount 2G, multiplied by 0.5) See note 3.",
+   "line_number": "129",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 6,
+    "column": 2,
+    "row_label": "(amount 2G, Relevant proportion of eligible farming expenses for NL 2D plus amount multiplied",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-17",
+   "page": 2,
+   "box": [
+    2074,
+    1289.0,
+    2376,
+    1349
+   ],
+   "kind": "text",
+   "label": "Eligible farming expenses allocated to NL (line 100 multiplied by amount 2H) -",
+   "line_number": "100",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Eligible farming expenses allocated to NL (line 100 multiplied by amount 2H) -",
+    "column_header": "21"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-18",
+   "page": 2,
+   "box": [
+    2075,
+    1297.0,
+    2375,
+    1357
+   ],
+   "kind": "text",
+   "label": "Eligible farming expenses allocated to NL (line 100 multiplied by amount 2H) -",
+   "line_number": "100",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Eligible farming expenses allocated to NL (line 100 multiplied by amount 2H) -",
+    "column_header": "21"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-19",
+   "page": 2,
+   "box": [
+    2074,
+    1801.0,
+    2376,
+    1861
+   ],
+   "kind": "text",
+   "label": "Gross farming expenses from line 100",
+   "line_number": "100",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Gross farming expenses from line 100",
+    "column_header": "21"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-20",
+   "page": 2,
+   "box": [
+    86,
+    1456,
+    2464,
+    1499
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p2-21",
+   "page": 2,
+   "box": [
+    85,
+    1625.0,
+    152,
+    1685
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p2-22",
+   "page": 2,
+   "box": [
+    885,
+    1625.0,
+    2465,
+    1685
+   ],
+   "kind": "text",
+   "label": "Part 3 Prince Edward Island (PE)",
+   "line_number": "100",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p2-23",
+   "page": 2,
+   "box": [
+    1686,
+    2126.0,
+    1989,
+    2186
+   ],
+   "kind": "text",
+   "label": "Gross Supplementary revenue attributable - - Corporations) to PE - (line 145 from T2 SCH 5, Tax Calculation",
+   "line_number": "145",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Gross revenue attributable to PE (line 145 from T2 SCH 5, Tax Calculation Supplementary Corporations) - - -",
+    "column_header": "3B"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-24",
+   "page": 2,
+   "box": [
+    2074,
+    2124,
+    2426,
+    2193
+   ],
+   "kind": "text",
+   "label": "Gross Supplementary revenue attributable - - Corporations) to PE - (line 145 from T2 SCH 5, Tax Calculation 3B",
+   "line_number": "145",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "Gross revenue attributable to PE (line 145 from T2 SCH 5, Tax Calculation Supplementary Corporations) - - -",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-25",
+   "page": 2,
+   "box": [
+    1686,
+    2213.0,
+    1989,
+    2273
+   ],
+   "kind": "text",
+   "label": "Total gross revenue (line 169 from T2 SCH 5) :",
+   "line_number": "169",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Total (line 169 from T2 SCH 5) gross revenue :",
+    "column_header": "3B"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-26",
+   "page": 2,
+   "box": [
+    2074,
+    2213.0,
+    2426,
+    2282
+   ],
+   "kind": "text",
+   "label": "Total gross revenue (line 169 from T2 SCH 5) : 3C",
+   "line_number": "169",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 2,
+    "row_label": "Total (line 169 from T2 SCH 5) gross revenue :",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-27",
+   "page": 2,
+   "box": [
+    1686,
+    2301.0,
+    1989,
+    2370
+   ],
+   "kind": "text",
+   "label": "Proportion of gross revenue earned in PE (amount 3B divided by amount 3C).",
+   "line_number": "145",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Proportion of earned in PE (amount 3B divided by amount 3C). gross revenue",
+    "column_header": "3B"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-28",
+   "page": 2,
+   "box": [
+    2074,
+    2301.0,
+    2376,
+    2361
+   ],
+   "kind": "text",
+   "label": "Proportion of gross revenue earned in PE (amount 3B divided by amount 3C).",
+   "line_number": "145",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "Proportion of earned in PE (amount 3B divided by amount 3C). gross revenue",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-29",
+   "page": 2,
+   "box": [
+    1686,
+    2389.0,
+    1989,
+    2449
+   ],
+   "kind": "text",
+   "label": "Salaries and wages paid in PE (line 105 from T2 SCH 5)",
+   "line_number": "105",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 3,
+    "column": 1,
+    "row_label": "Salaries and paid in PE (line 105 from T2 SCH 5) wages",
+    "column_header": "3B"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-30",
+   "page": 2,
+   "box": [
+    2074,
+    2389.0,
+    2426,
+    2457
+   ],
+   "kind": "text",
+   "label": "Salaries and wages paid in PE (line 105 from T2 SCH 5) 3E",
+   "line_number": "105",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 3,
+    "column": 2,
+    "row_label": "Salaries and paid in PE (line 105 from T2 SCH 5) wages",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-31",
+   "page": 2,
+   "box": [
+    1686,
+    2475.0,
+    1989,
+    2535
+   ],
+   "kind": "text",
+   "label": "Total salaries and wages paid (line 129 from T2 SCH 5) -",
+   "line_number": "129",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 4,
+    "column": 1,
+    "row_label": "Total salaries and paid (line 129 from T2 SCH 5) wages -",
+    "column_header": "3B"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-32",
+   "page": 2,
+   "box": [
+    2074,
+    2475.0,
+    2426,
+    2544
+   ],
+   "kind": "text",
+   "label": "Total salaries and wages paid (line 129 from T2 SCH 5) - 3F",
+   "line_number": "129",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 4,
+    "column": 2,
+    "row_label": "Total salaries and paid (line 129 from T2 SCH 5) wages -",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-33",
+   "page": 2,
+   "box": [
+    1686,
+    2564.0,
+    1989,
+    2632
+   ],
+   "kind": "text",
+   "label": "Proportion of salaries and wages paid in PE (amount 3E divided by amount 3F)",
+   "line_number": "105",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 5,
+    "column": 1,
+    "row_label": "Proportion of salaries and paid in PE (amount 3E divided by amount 3F) wages",
+    "column_header": "3B"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-34",
+   "page": 2,
+   "box": [
+    2074,
+    2563.0,
+    2376,
+    2623
+   ],
+   "kind": "text",
+   "label": "Proportion of salaries and wages paid in PE (amount 3E divided by amount 3F)",
+   "line_number": "105",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 5,
+    "column": 2,
+    "row_label": "Proportion of salaries and paid in PE (amount 3E divided by amount 3F) wages",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-35",
+   "page": 2,
+   "box": [
+    2074,
+    2651.0,
+    2376,
+    2711
+   ],
+   "kind": "text",
+   "label": "Relevant proportion of eligible farming expenses for PE (amount 3D plus amount 3G, multiplied by 0.5) See note 4",
+   "line_number": "129",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Relevant proportion of eligible farming for PE (amount 3D plus amount 3G, multiplied by 0.5) See note 4 expenses",
+    "column_header": "3H"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-36",
+   "page": 2,
+   "box": [
+    2075,
+    2660.0,
+    2375,
+    2720
+   ],
+   "kind": "text",
+   "label": "Relevant proportion of eligible farming expenses for PE (amount 3D plus amount 3G, multiplied by 0.5) See note 4",
+   "line_number": "129",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Relevant proportion of eligible farming for PE (amount 3D plus amount 3G, multiplied by 0.5) See note 4 expenses",
+    "column_header": "3H"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-37",
+   "page": 2,
+   "box": [
+    2074,
+    2739.0,
+    2376,
+    2799
+   ],
+   "kind": "text",
+   "label": "Eligible farming expenses allocated to PE (line 100 multiplied by amount 3H) -",
+   "line_number": "100",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Eligible farming allocated to PE (line 100 multiplied by amount 3H) expenses -",
+    "column_header": "3H"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-38",
+   "page": 2,
+   "box": [
+    2075,
+    2747.0,
+    2375,
+    2807
+   ],
+   "kind": "text",
+   "label": "Eligible farming expenses allocated to PE (line 100 multiplied by amount 3H) -",
+   "line_number": "100",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Eligible farming allocated to PE (line 100 multiplied by amount 3H) expenses -",
+    "column_header": "3H"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-39",
+   "page": 2,
+   "box": [
+    86,
+    2906,
+    2464,
+    2949
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  }
+ ]
+}
