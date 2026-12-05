@@ -90,9 +90,15 @@ def test_bbox_import_persists_candidates_as_non_writable(tmp_path):
             "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (digest, 0, 612, 792, 0, "", "not_extracted", 0, 0, 612, 792, 0, 0, 612, 792),
         )
+        con.execute(
+            "INSERT INTO widgets(sha256,widget_index,field_name,field_type,page_index,x0,y0,x1,y1,"
+            "canonical_x0,canonical_y0,canonical_x1,canonical_y1) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (digest, 0, "line001", "/Tx", 0, 24, 730, 120, 744, 24, 48, 120, 62),
+        )
     result = import_bbox_field_report(database, pdf, report_path)
     assert result["candidate_count"] == 2
     assert result["confidence_counts"] == {"sure": 1, "likely": 0, "review": 1}
+    assert result["native_match_counts"]["matched"] == 1
     with sqlite3.connect(database) as con:
         rows = con.execute(
             "SELECT x0,y0,x1,y1,review_status,writable,candidate_json "
@@ -100,7 +106,9 @@ def test_bbox_import_persists_candidates_as_non_writable(tmp_path):
         ).fetchall()
     assert len(rows) == 2
     assert all(row[4] == "review_required" and row[5] == 0 for row in rows)
-    assert json.loads(rows[0][6])["confidence"] in {"sure", "review"}
+    text_candidate = json.loads(rows[0][6])
+    assert text_candidate["confidence"] == "sure"
+    assert text_candidate["native_controls"][0]["field_name"] == "line001"
 
 
 def test_bbox_import_rejects_unpinned_source(tmp_path):

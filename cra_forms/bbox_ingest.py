@@ -105,6 +105,79 @@ def _normalize_report(
     return normalized, rejected
 
 
+def _link_native_widgets(
+    connection: sqlite3.Connection,
+    source_sha: str,
+    candidates: list[tuple[int, dict[str, Any]]],
+) -> tuple[dict[str, list[dict[str, Any]]], dict[str, Any] | None]:
+    """Create a deterministic one-to-one geometry link when bbox supplied none."""
+    widget_rows = connection.execute(
+        "SELECT widget_index,field_name,field_type,page_index,canonical_x0,canonical_y0,"
+        "canonical_x1,canonical_y1 FROM widgets WHERE sha256=? ORDER BY widget_index", (source_sha,),
+    ).fetchall()
+    if not widget_rows:
+        return {}, None
+    widgets = [{
+        "widget_index": row["widget_index"], "field_name": row["field_name"],
+        "field_type": row["field_type"], "page_index": row["page_index"],
+        "bbox": tuple(row[key] for key in ("canonical_x0", "canonical_y0", "canonical_x1", "canonical_y1")),
+    } for row in widget_rows]
+    edges: list[list[tuple[int, float]]] = []
+    for page_index, candidate in candidates:
+        box = candidate["bbox"]
+        matches = []
+        for widget_index, widget in enumerate(widgets):
+            if widget["page_index"] != page_index:
+                continue
+            target = widget["bbox"]
+            width = max(0.0, min(box[2], target[2]) - max(box[0], target[0]))
+            height = max(0.0, min(box[3], target[3]) - max(box[1], target[1]))
+            intersection = width * height
+            area_a = (box[2] - box[0]) * (box[3] - box[1])
+            area_b = (target[2] - target[0]) * (target[3] - target[1])
+            union = area_a + area_b - intersection
+            iou = intersection / union if union > 0 else 0.0
+            if iou >= 0.5:
+                matches.append((widget_index, iou))
+        edges.append(sorted(matches, key=lambda item: (-item[1], item[0])))
+    owner: dict[int, int] = {}
+
+    def augment(candidate_index: int, seen: set[int]) -> bool:
+        for widget_index, _iou in edges[candidate_index]:
+            if widget_index in seen:
+                continue
+            seen.add(widget_index)
+            if widget_index not in owner or augment(owner[widget_index], seen):
+                owner[widget_index] = candidate_index
+                return True
+        return False
+
+    for candidate_index in range(len(candidates)):
+        augment(candidate_index, set())
+    by_candidate: dict[str, list[dict[str, Any]]] = {}
+    controls: list[dict[str, Any]] = []
+    taken: set[int] = set()
+    for widget_index, candidate_index in sorted(owner.items()):
+        widget, (page_index, candidate) = widgets[widget_index], candidates[candidate_index]
+        iou = next(value for index, value in edges[candidate_index] if index == widget_index)
+        link = {"widget_index": widget["widget_index"], "field_name": widget["field_name"],
+                "field_type": widget["field_type"], "iou": round(iou, 4), "method": "same-page-iou>=0.5"}
+        key = candidate.get("bbox_record_id") or candidate["candidate_id"]
+        by_candidate.setdefault(key, []).append(link)
+        controls.append({"control_index": widget["widget_index"], "field_name": widget["field_name"],
+                         "field_type": widget["field_type"], "page": page_index + 1,
+                         "match": "matched", "record": key, "iou": round(iou, 4)})
+        taken.add(candidate_index)
+    for widget_index, widget in enumerate(widgets):
+        if widget_index not in owner:
+            controls.append({"control_index": widget["widget_index"], "field_name": widget["field_name"],
+                             "field_type": widget["field_type"], "page": widget["page_index"] + 1,
+                             "match": "unmatched"})
+    counts = {"controls": len(widgets), "matched": len(owner), "unmatched": len(widgets) - len(owner),
+              "records": len(candidates), "records_with_no_control": len(candidates) - len(taken)}
+    return by_candidate, {"counts": counts, "controls": controls}
+
+
 def import_bbox_field_report(
     database: str | Path,
     pdf_path: str | Path,
@@ -205,10 +278,15 @@ def _import_bbox_report(
         if len(page_rows) != artifact["page_count"]:
             raise ValueError("catalog page geometry is incomplete for this PDF")
         candidates, rejected = _normalize_report(report, page_rows, native_matches)
+        if match_report is None and native_matches is None:
+            native_matches, match_report = _link_native_widgets(con, source_sha, candidates)
+            for _page_index, candidate in candidates:
+                key = candidate.get("bbox_record_id") or candidate["candidate_id"]
+                candidate["native_controls"] = native_matches.get(key, [])
         if trees and len(trees) != len(page_rows):
             raise ValueError("bbox handoff page trees do not cover every source page")
         if match_report:
-            if (provenance or {}).get("source_sha256") != source_sha:
+            if provenance is not None and provenance.get("source_sha256") != source_sha:
                 raise ValueError("bbox match report is not pinned to the supplied PDF")
             for page_no, tree in (trees or {}).items():
                 if not isinstance(tree, dict):

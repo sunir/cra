@@ -97,7 +97,13 @@
         "sure": 148
       },
       "rejected_candidate_count": 0,
-      "native_match_counts": null,
+      "native_match_counts": {
+        "controls": 149,
+        "matched": 143,
+        "records": 160,
+        "records_with_no_control": 17,
+        "unmatched": 6
+      },
       "geometry_score": {
         "schema": "cra.bbox-widget-score/1",
         "source_sha256": "d439f64ad3477ed2f6bead8a67f2401942bd881fb3b224222f5a9d93de010514",

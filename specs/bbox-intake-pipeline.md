@@ -12,7 +12,8 @@ and `pN.tree.json` per page. Provenance pins the source SHA-256, DPI coordinate
 convention, bbox/OCR revisions and invocation. `match.json` links detected
 regions to native XFA or AcroForm controls by same-page intersection-over-union
 (IoU). These native widget links remain the fill/read targets for interactive
-PDFs.
+PDFs. If a handoff lacks `match.json`, CRA generates a deterministic maximum
+one-to-one same-page IoU link from its already-catalogued widget geometry.
 
 Run the CRA importer after producing the handoff:
 
