@@ -3,8 +3,8 @@
   "date": "2026-12-05",
   "experiment": {
     "project": "P6",
-    "hypothesis": "bbox sure-tier value rectangles can be imported and linked to CRA-native controls with code-only geometry matching at IoU >= 0.5",
-    "result": "T2 matched 334/368 total widgets (334/346 fillable); Schedule 1 matched 143/149 widgets."
+    "hypothesis": "bbox field records and page trees can be imported and matched to CRA-native PDF controls with code-only geometry, without an LLM",
+    "result": "On unseen T1 General 5000-R, bbox matched 186/278 fillable controls and linked 137/205 sure-tier regions; T2 and Schedule 1 development results were 334/346 and 143/145."
   },
   "method": {
     "geometry": "same-page maximum one-to-one bipartite matching",
@@ -18,6 +18,11 @@
       "form": "t2-fill-26e",
       "source_pdf": "data/sources/t2/t2-fill-26e.pdf",
       "source_sha256": "0b242d7ea6f05b532dcb6718d8a7946981b212aa598b679064171a02ba94aaa1",
+      "bbox_split": "dev",
+      "bbox_version": "7561055d33ef3f3e2f63d0d6a763e314c0b0aec4 2026-12-05 00:52:32 -0500",
+      "ocr_version": "1.0.0+92d1a3c",
+      "ocr_mixed": false,
+      "page_count": 9,
       "imported_candidate_count": 442,
       "imported_page_tree_count": 9,
       "confidence_counts": {
@@ -26,6 +31,21 @@
         "sure": 397
       },
       "rejected_candidate_count": 0,
+      "bbox_handoff_match_counts": {
+        "controls": 368,
+        "buttons": 22,
+        "matched": 334,
+        "unmatched": 12,
+        "matched_kind_agrees": 330,
+        "records": 442,
+        "records_with_no_control": 108,
+        "records_by_confidence": {
+          "sure": 397,
+          "likely": 0,
+          "review": 45
+        },
+        "sure_records_with_a_control": 334
+      },
       "native_match_counts": {
         "buttons": 22,
         "controls": 368,
@@ -89,20 +109,48 @@
       "form": "t2sch1-fill-25e",
       "source_pdf": "data/sources/t2-schedules/t2sch1-fill-25e.pdf",
       "source_sha256": "d439f64ad3477ed2f6bead8a67f2401942bd881fb3b224222f5a9d93de010514",
+      "bbox_split": "dev",
+      "bbox_version": "7561055d33ef3f3e2f63d0d6a763e314c0b0aec4 2026-12-05 00:52:32 -0500",
+      "ocr_version": "1.0.0+92d1a3c",
+      "ocr_mixed": false,
+      "page_count": 4,
       "imported_candidate_count": 160,
-      "imported_page_tree_count": 0,
+      "imported_page_tree_count": 4,
       "confidence_counts": {
         "likely": 0,
         "review": 12,
         "sure": 148
       },
       "rejected_candidate_count": 0,
-      "native_match_counts": {
+      "bbox_handoff_match_counts": {
         "controls": 149,
+        "buttons": 4,
         "matched": 143,
+        "unmatched": 2,
+        "matched_kind_agrees": 143,
         "records": 160,
         "records_with_no_control": 17,
-        "unmatched": 6
+        "records_by_confidence": {
+          "sure": 148,
+          "likely": 0,
+          "review": 12
+        },
+        "sure_records_with_a_control": 143
+      },
+      "native_match_counts": {
+        "buttons": 4,
+        "controls": 149,
+        "matched": 143,
+        "matched_kind_agrees": 143,
+        "records": 160,
+        "records_by_confidence": {
+          "likely": 0,
+          "review": 12,
+          "sure": 148
+        },
+        "records_with_no_control": 17,
+        "sure_records_with_a_control": 143,
+        "unmatched": 2
       },
       "geometry_score": {
         "schema": "cra.bbox-widget-score/1",
@@ -149,6 +197,97 @@
       "writable": false
     },
     {
+      "form": "5000-r-fill-25e",
+      "source_pdf": "data/sources/t1-national/5000-r-fill-25e.pdf",
+      "source_sha256": "7ae0da92bce93773648c3ff52da87e2d37b4aab467503cf9d99ef0034239c591",
+      "bbox_split": "unseen (not in bbox split; reported blind)",
+      "bbox_version": "7561055d33ef3f3e2f63d0d6a763e314c0b0aec4 2026-12-05 00:52:32 -0500",
+      "ocr_version": "1.0.0+92d1a3c",
+      "ocr_mixed": false,
+      "page_count": 8,
+      "imported_candidate_count": 406,
+      "imported_page_tree_count": 8,
+      "confidence_counts": {
+        "likely": 110,
+        "review": 91,
+        "sure": 205
+      },
+      "rejected_candidate_count": 0,
+      "bbox_handoff_match_counts": {
+        "controls": 286,
+        "buttons": 8,
+        "matched": 186,
+        "unmatched": 92,
+        "matched_kind_agrees": 186,
+        "records": 406,
+        "records_with_no_control": 220,
+        "records_by_confidence": {
+          "sure": 205,
+          "likely": 110,
+          "review": 91
+        },
+        "sure_records_with_a_control": 137
+      },
+      "native_match_counts": {
+        "buttons": 8,
+        "controls": 286,
+        "matched": 186,
+        "matched_kind_agrees": 186,
+        "records": 406,
+        "records_by_confidence": {
+          "likely": 110,
+          "review": 91,
+          "sure": 205
+        },
+        "records_with_no_control": 220,
+        "sure_records_with_a_control": 137,
+        "unmatched": 92
+      },
+      "geometry_score": {
+        "schema": "cra.bbox-widget-score/1",
+        "source_sha256": "7ae0da92bce93773648c3ff52da87e2d37b4aab467503cf9d99ef0034239c591",
+        "extractor_version": "bbox-render-fields-v1",
+        "criterion": "same page, maximum one-to-one IoU",
+        "iou_threshold": 0.5,
+        "counts": {
+          "sure": {
+            "candidate_count": 205,
+            "matched_candidates": 138,
+            "native_widget_count": 286,
+            "matched_native_widgets": 138,
+            "candidate_precision": 0.673171,
+            "widget_recall": 0.482517
+          },
+          "likely": {
+            "candidate_count": 110,
+            "matched_candidates": 47,
+            "native_widget_count": 286,
+            "matched_native_widgets": 47,
+            "candidate_precision": 0.427273,
+            "widget_recall": 0.164336
+          },
+          "review": {
+            "candidate_count": 91,
+            "matched_candidates": 6,
+            "native_widget_count": 286,
+            "matched_native_widgets": 6,
+            "candidate_precision": 0.065934,
+            "widget_recall": 0.020979
+          },
+          "all": {
+            "candidate_count": 406,
+            "matched_candidates": 186,
+            "native_widget_count": 286,
+            "matched_native_widgets": 186,
+            "candidate_precision": 0.458128,
+            "widget_recall": 0.65035
+          }
+        }
+      },
+      "review_status": "review_required",
+      "writable": false
+    },
+    {
       "form": "t2203-25e",
       "source_pdf": "data/sources/t1-t2203/t2203-25e.pdf",
       "source_sha256": "a78d849d0dfe286e7b9750acf8bfccc494c9e59ae3e1d9415c64e379c8d7c48d",
@@ -163,14 +302,17 @@
       "native_match_counts": null,
       "geometry_score": null,
       "review_status": "review_required",
-      "writable": false
+      "writable": false,
+      "status": "superseded_provisional_mixed_ocr_replacement_pending",
+      "ocr_mixed": true
     }
   ],
   "limitations": [
-    "T2 is bbox dev/tuning data, not blind validation.",
-    "Schedule 1 starter has no blind-split provenance.",
-    "T2203 is print-only and has no native widgets for accuracy scoring.",
-    "Geometry agreement does not verify tax meaning, bilingual text, OCR correctness, or fill/readback behavior.",
+    "T2 and T2 Schedule 1 were used to tune bbox and are development data.",
+    "T1 General 5000-R is one blind form only and is not a general performance estimate; bbox recorded the initial score before tuning on it.",
+    "The blind T1 bbox handoff linked 137/205 sure-tier records (66.8%); an independent sure-only maximum matching assigns 138/205 (67.3%) due to different assignment among overlapping regions.",
+    "T2203 starter is mixed-OCR provisional, has no native widgets, and is excluded from current accuracy evidence.",
+    "Geometry agreement does not verify tax meaning, bilingual text, OCR correctness, rules, or fill/readback behavior.",
     "All imported records remain review-required and non-writable."
   ]
 }

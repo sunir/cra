@@ -1,0 +1,960 @@
+{
+ "page": 8,
+ "fields": [
+  {
+   "id": "p8-0",
+   "page": 8,
+   "box": [
+    1474,
+    193.6,
+    1590,
+    268
+   ],
+   "kind": "text",
+   "label": "Enter the amount from line 148 of the previous page.",
+   "line_number": "148",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-1",
+   "page": 8,
+   "box": [
+    2038,
+    215,
+    2374,
+    262
+   ],
+   "kind": "text",
+   "label": "Enter the amount from line 148 of the previous page.",
+   "line_number": "148",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": 2300,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-2",
+   "page": 8,
+   "box": [
+    1587,
+    271,
+    1850,
+    319
+   ],
+   "kind": "text",
+   "label": "Total income tax deducted (amounts from all Canadian slips) 43700",
+   "line_number": "148",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "Total (amounts from all Canadian slips) income tax deducted",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-3",
+   "page": 8,
+   "box": [
+    1587,
+    319,
+    1850,
+    375
+   ],
+   "kind": "text",
+   "label": "Refundable Quebec abatement 44000",
+   "line_number": "148",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 2,
+    "row_label": "Refundable Quebec abatement",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-4",
+   "page": 8,
+   "box": [
+    1587,
+    375,
+    1850,
+    431
+   ],
+   "kind": "text",
+   "label": "CPP or QPP overpayment 44800",
+   "line_number": "148",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "CPP QPP or overpayment",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-5",
+   "page": 8,
+   "box": [
+    1587,
+    431,
+    1850,
+    487
+   ],
+   "kind": "text",
+   "label": "Employment insurance (EI) overpayment 45000",
+   "line_number": "148",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 3,
+    "column": 2,
+    "row_label": "Employment insurance (EI) overpayment",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-6",
+   "page": 8,
+   "box": [
+    1587,
+    544,
+    1850,
+    600
+   ],
+   "kind": "text",
+   "label": "Canada workers benefit (CWB) (complete Schedule 6) 45300",
+   "line_number": "148",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 5,
+    "column": 2,
+    "row_label": "Canada (CWB) (complete Schedule 6) workers benefit",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-7",
+   "page": 8,
+   "box": [
+    1587,
+    600,
+    1850,
+    656
+   ],
+   "kind": "text",
+   "label": "Canada training credit (CTC) (complete Schedule 11) 45350",
+   "line_number": "148",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 6,
+    "column": 2,
+    "row_label": "Canada training credit (CTC) (complete Schedule 11)",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-8",
+   "page": 8,
+   "box": [
+    1474,
+    657,
+    1588,
+    711
+   ],
+   "kind": "text",
+   "label": "Multigenerational home renovation tax credit (MHRTC)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 7,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Total (amounts from all Canadian slips) income tax deducted"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-9",
+   "page": 8,
+   "box": [
+    1587,
+    657,
+    1850,
+    712
+   ],
+   "kind": "text",
+   "label": "Multigenerational home renovation tax credit (MHRTC)",
+   "line_number": "148",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 7,
+    "column": 2,
+    "row_label": "Multigenerational home renovation tax credit (MHRTC)",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-10",
+   "page": 8,
+   "box": [
+    1936,
+    657,
+    2018,
+    712
+   ],
+   "kind": "text",
+   "label": "Multigenerational home renovation tax credit (MHRTC)",
+   "line_number": "156",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 7,
+    "column": 3,
+    "row_label": "Multigenerational home renovation tax credit (MHRTC)",
+    "column_header": "150"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-11",
+   "page": 8,
+   "box": [
+    1587,
+    763,
+    1850,
+    819
+   ],
+   "kind": "text",
+   "label": "Refund of investment tax credit (complete Form T2038(IND)) 45400",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 9,
+    "column": 2,
+    "row_label": "Refund of investment tax credit (complete Form T2038(IND))",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-12",
+   "page": 8,
+   "box": [
+    1587,
+    819,
+    1850,
+    875
+   ],
+   "kind": "text",
+   "label": "Part XII.2 tax credit (box 38 of all T3 slips and box 209 of all T5013 slips) 45600",
+   "line_number": "209",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 10,
+    "column": 2,
+    "row_label": "Part XII.2 tax credit (box 38 of all T3 slips and box 209 of all T5013 slips)",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-13",
+   "page": 8,
+   "box": [
+    1587,
+    875,
+    1850,
+    931
+   ],
+   "kind": "text",
+   "label": "Employee and partner GST/HST rebate (complete Form GST370) 45700",
+   "line_number": "209",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 11,
+    "column": 2,
+    "row_label": "Employee and partner GST/HST rebate (complete Form GST370)",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-14",
+   "page": 8,
+   "box": [
+    1474,
+    932,
+    1588,
+    986
+   ],
+   "kind": "text",
+   "label": "Eligible educator school supply tax credit",
+   "line_number": "209",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-15",
+   "page": 8,
+   "box": [
+    937,
+    989,
+    1273,
+    1037
+   ],
+   "kind": "text",
+   "label": "Supplies expenses (maximum $1,000) 46800",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1200,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-16",
+   "page": 8,
+   "box": [
+    1587,
+    1038,
+    1850,
+    1094
+   ],
+   "kind": "text",
+   "label": "Canadian journalism labour tax credit (box 236 of all T5013 slips) 47555",
+   "line_number": "236",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "Canadian journalism labour credit (box 236 of all T5013 slips) tax",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-17",
+   "page": 8,
+   "box": [
+    1587,
+    1094,
+    1850,
+    1150
+   ],
+   "kind": "text",
+   "label": "Return of fuel charge proceeds to farmers tax credit (complete Form T2043) 47556",
+   "line_number": "236",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 2,
+    "row_label": "Return of fuel charge proceeds to farmers tax credit (complete Form T2043)",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-18",
+   "page": 8,
+   "box": [
+    1587,
+    1150,
+    1850,
+    1206
+   ],
+   "kind": "text",
+   "label": "Tax paid by instalments 47600",
+   "line_number": "236",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "Tax paid by instalments",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-19",
+   "page": 8,
+   "box": [
+    1587,
+    1206,
+    1850,
+    1261
+   ],
+   "kind": "text",
+   "label": "Provincial or territorial credits (complete Form 479, if it applies) 47900",
+   "line_number": "236",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 3,
+    "column": 2,
+    "row_label": "Provincial territorial credits (complete Form 479, if it applies) or",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-20",
+   "page": 8,
+   "box": [
+    1587,
+    1264,
+    1923,
+    1319
+   ],
+   "kind": "text",
+   "label": "Add lines 150 to 165. Total credits 48200",
+   "line_number": "150",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": 1850,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-21",
+   "page": 8,
+   "box": [
+    662,
+    1533,
+    925,
+    1581
+   ],
+   "kind": "text",
+   "label": "Refund 48400",
+   "line_number": "166",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "likely",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-22",
+   "page": 8,
+   "box": [
+    352,
+    1946,
+    1236,
+    1994
+   ],
+   "kind": "text",
+   "label": "Sign here",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "likely",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-23",
+   "page": 8,
+   "box": [
+    2035,
+    1398.6,
+    2377,
+    1473
+   ],
+   "kind": "text",
+   "label": "Refund or balance owing",
+   "line_number": "165",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-24",
+   "page": 8,
+   "box": [
+    1974,
+    1533,
+    2237,
+    1581
+   ],
+   "kind": "text",
+   "label": "Balance owing 48500",
+   "line_number": "165",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "likely",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-25",
+   "page": 8,
+   "box": [
+    2074,
+    1909,
+    2118,
+    1953
+   ],
+   "kind": "tick",
+   "label": "1",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "Was fee charged? a",
+    "column_header": "1 Yes 2"
+   },
+   "tick_label": "Yes"
+  },
+  {
+   "id": "p8-26",
+   "page": 8,
+   "box": [
+    2274,
+    1909,
+    2318,
+    1953
+   ],
+   "kind": "tick",
+   "label": "1 Yes 2",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "Was fee charged? a",
+    "column_header": "1 Yes 2"
+   },
+   "tick_label": "No"
+  },
+  {
+   "id": "p8-27",
+   "page": 8,
+   "box": [
+    2024.0,
+    1981.0,
+    2325.0,
+    2031.0
+   ],
+   "kind": "text",
+   "label": "48900",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": null,
+    "column_header": "1 Yes 2"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-28",
+   "page": 8,
+   "box": [
+    588,
+    3050,
+    662,
+    3100
+   ],
+   "kind": "text",
+   "label": "48700",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "likely",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-29",
+   "page": 8,
+   "box": [
+    813,
+    3050,
+    887,
+    3100
+   ],
+   "kind": "text",
+   "label": "488001",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "likely",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-30",
+   "page": 8,
+   "box": [
+    911,
+    3014,
+    1051,
+    3074
+   ],
+   "kind": "text",
+   "label": "488001",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-31",
+   "page": 8,
+   "box": [
+    911,
+    3076,
+    1051,
+    3136
+   ],
+   "kind": "text",
+   "label": "488001",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-32",
+   "page": 8,
+   "box": [
+    1061,
+    3014,
+    1364,
+    3074
+   ],
+   "kind": "text",
+   "label": "488001",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-33",
+   "page": 8,
+   "box": [
+    1061,
+    3076,
+    1364,
+    3136
+   ],
+   "kind": "text",
+   "label": "488001",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-34",
+   "page": 8,
+   "box": [
+    1436,
+    3014,
+    1576,
+    3074
+   ],
+   "kind": "text",
+   "label": "Do not use 48700 488001",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-35",
+   "page": 8,
+   "box": [
+    1586,
+    3014,
+    1889,
+    3074
+   ],
+   "kind": "text",
+   "label": "Do not use 48700 488001",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-36",
+   "page": 8,
+   "box": [
+    2111,
+    3014,
+    2414,
+    3074
+   ],
+   "kind": "text",
+   "label": "48600",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-37",
+   "page": 8,
+   "box": [
+    1436,
+    3076,
+    1576,
+    3136
+   ],
+   "kind": "text",
+   "label": "this area. 48700 488001",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-38",
+   "page": 8,
+   "box": [
+    1586,
+    3076,
+    1889,
+    3136
+   ],
+   "kind": "text",
+   "label": "this area. 48700 488001",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-39",
+   "page": 8,
+   "box": [
+    1964,
+    3089,
+    2099,
+    3136
+   ],
+   "kind": "text",
+   "label": "this area. 48700 488001",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "likely",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-40",
+   "page": 8,
+   "box": [
+    2114,
+    3089,
+    2336,
+    3136
+   ],
+   "kind": "text",
+   "label": "this area. 48700 488001",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2261,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-41",
+   "page": 8,
+   "box": [
+    2339,
+    3089,
+    2411,
+    3136
+   ],
+   "kind": "text",
+   "label": "this area. 48700 488001",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "likely",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-42",
+   "page": 8,
+   "box": [
+    2110,
+    3090,
+    2415,
+    3135
+   ],
+   "kind": "text",
+   "label": "this area. 48700 488001",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  }
+ ]
+}

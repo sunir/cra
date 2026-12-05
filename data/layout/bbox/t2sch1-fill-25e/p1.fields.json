@@ -1,0 +1,920 @@
+{
+ "page": 1,
+ "fields": [
+  {
+   "id": "p1-0",
+   "page": 1,
+   "box": [
+    88,
+    364,
+    1475,
+    475
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-1",
+   "page": 1,
+   "box": [
+    86,
+    725.0,
+    2464,
+    785
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-2",
+   "page": 1,
+   "box": [
+    1936,
+    814.0,
+    2239,
+    874
+   ],
+   "kind": "text",
+   "label": "Net income (loss) after taxes and extraordinary items from line 9999 of Schedule 125",
+   "line_number": "125",
+   "line_number_from": "same line, left",
+   "letter": "A",
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-3",
+   "page": 1,
+   "box": [
+    1499,
+    939.0,
+    1801,
+    999
+   ],
+   "kind": "text",
+   "label": "Provision for income taxes I current - 101",
+   "line_number": "101",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Provision for income taxes current I -",
+    "column_header": "101"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-4",
+   "page": 1,
+   "box": [
+    1499,
+    1001.0,
+    1801,
+    1061
+   ],
+   "kind": "text",
+   "label": "Provision for income taxes = deferred - 102",
+   "line_number": "102",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Provision for income taxes deferred = -",
+    "column_header": "101"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-5",
+   "page": 1,
+   "box": [
+    1499,
+    1064.0,
+    1801,
+    1124
+   ],
+   "kind": "text",
+   "label": "Interest and penalties on taxes 103",
+   "line_number": "103",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Interest and penalties on taxes",
+    "column_header": "101"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-6",
+   "page": 1,
+   "box": [
+    1499,
+    1126.0,
+    1801,
+    1186
+   ],
+   "kind": "text",
+   "label": "Amortization of tangible assets 104",
+   "line_number": "104",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": {
+    "row": 3,
+    "column": 1,
+    "row_label": "Amortization of tangible assets",
+    "column_header": "101"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-7",
+   "page": 1,
+   "box": [
+    1499,
+    1189.0,
+    1801,
+    1249
+   ],
+   "kind": "text",
+   "label": "Amortization of natural resource assets 105",
+   "line_number": "105",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": {
+    "row": 4,
+    "column": 1,
+    "row_label": "Amortization of natural assets resource",
+    "column_header": "101"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-8",
+   "page": 1,
+   "box": [
+    1499,
+    1251.0,
+    1801,
+    1311
+   ],
+   "kind": "text",
+   "label": "Amortization of intangible assets 106",
+   "line_number": "106",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": {
+    "row": 5,
+    "column": 1,
+    "row_label": "Amortization of intangible assets",
+    "column_header": "101"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-9",
+   "page": 1,
+   "box": [
+    1499,
+    1314.0,
+    1801,
+    1374
+   ],
+   "kind": "text",
+   "label": "Recapture of capital cost allowance from Schedule 8 107",
+   "line_number": "107",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": {
+    "row": 6,
+    "column": 1,
+    "row_label": "Recapture of capital cost allowance from Schedule 8",
+    "column_header": "101"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-10",
+   "page": 1,
+   "box": [
+    1499,
+    1376.0,
+    1801,
+    1436
+   ],
+   "kind": "text",
+   "label": "Loss in equity of subsidiaries and affiliates - 110",
+   "line_number": "110",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": {
+    "row": 7,
+    "column": 1,
+    "row_label": "Loss in equity of subsidiaries and affiliates -",
+    "column_header": "101"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-11",
+   "page": 1,
+   "box": [
+    1499,
+    1439.0,
+    1801,
+    1499
+   ],
+   "kind": "text",
+   "label": "Loss on disposal of assets 111",
+   "line_number": "111",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": {
+    "row": 8,
+    "column": 1,
+    "row_label": "Loss disposal of on assets",
+    "column_header": "101"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-12",
+   "page": 1,
+   "box": [
+    1499,
+    1501.0,
+    1801,
+    1561
+   ],
+   "kind": "text",
+   "label": "Charitable donations and gifts from Schedule 2 112",
+   "line_number": "112",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": {
+    "row": 9,
+    "column": 1,
+    "row_label": "Charitable donations and gifts from Schedule 2",
+    "column_header": "101"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-13",
+   "page": 1,
+   "box": [
+    1499,
+    1564.0,
+    1801,
+    1624
+   ],
+   "kind": "text",
+   "label": "Taxable capital gains from Schedule 6 113",
+   "line_number": "113",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": {
+    "row": 10,
+    "column": 1,
+    "row_label": "Taxable capital gains from Schedule 6",
+    "column_header": "101"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-14",
+   "page": 1,
+   "box": [
+    1499,
+    1626.0,
+    1801,
+    1686
+   ],
+   "kind": "text",
+   "label": "Political contributions 114",
+   "line_number": "114",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": {
+    "row": 11,
+    "column": 1,
+    "row_label": "Political contributions",
+    "column_header": "101"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-15",
+   "page": 1,
+   "box": [
+    1499,
+    1689.0,
+    1801,
+    1749
+   ],
+   "kind": "text",
+   "label": "Holdbacks 115",
+   "line_number": "115",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": {
+    "row": 12,
+    "column": 1,
+    "row_label": "Holdbacks",
+    "column_header": "101"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-16",
+   "page": 1,
+   "box": [
+    1499,
+    1751.0,
+    1801,
+    1811
+   ],
+   "kind": "text",
+   "label": "Deferred and prepaid expenses 116",
+   "line_number": "116",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": {
+    "row": 13,
+    "column": 1,
+    "row_label": "Deferred and prepaid expenses",
+    "column_header": "101"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-17",
+   "page": 1,
+   "box": [
+    1499,
+    1814.0,
+    1801,
+    1874
+   ],
+   "kind": "text",
+   "label": "Depreciation in inventory I- end of year - 117",
+   "line_number": "117",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": {
+    "row": 14,
+    "column": 1,
+    "row_label": "Depreciation in inventory end of year I- -",
+    "column_header": "101"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-18",
+   "page": 1,
+   "box": [
+    1499,
+    1876.0,
+    1801,
+    1936
+   ],
+   "kind": "text",
+   "label": "Scientific research expenditures deducted per financial statements 118",
+   "line_number": "118",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": {
+    "row": 15,
+    "column": 1,
+    "row_label": "Scientific research expenditures deducted financial statements per",
+    "column_header": "101"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-19",
+   "page": 1,
+   "box": [
+    1499,
+    1939.0,
+    1801,
+    1999
+   ],
+   "kind": "text",
+   "label": "Capitalized interest 119",
+   "line_number": "119",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": {
+    "row": 16,
+    "column": 1,
+    "row_label": "Capitalized interest",
+    "column_header": "101"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-20",
+   "page": 1,
+   "box": [
+    1499,
+    2001.0,
+    1801,
+    2061
+   ],
+   "kind": "text",
+   "label": "Non-deductible club dues and fees - 120",
+   "line_number": "120",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": {
+    "row": 17,
+    "column": 1,
+    "row_label": "Non-deductible club dues and fees -",
+    "column_header": "101"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-21",
+   "page": 1,
+   "box": [
+    1499,
+    2064.0,
+    1801,
+    2124
+   ],
+   "kind": "text",
+   "label": "Non-deductible meals and entertainment expenses 121",
+   "line_number": "121",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": {
+    "row": 18,
+    "column": 1,
+    "row_label": "meals and Non-deductible entertainment expenses",
+    "column_header": "101"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-22",
+   "page": 1,
+   "box": [
+    1499,
+    2126.0,
+    1801,
+    2186
+   ],
+   "kind": "text",
+   "label": "Non-deductible automobile expenses - 122",
+   "line_number": "122",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": {
+    "row": 19,
+    "column": 1,
+    "row_label": "Non-deductible automobile expenses -",
+    "column_header": "101"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-23",
+   "page": 1,
+   "box": [
+    1499,
+    2189.0,
+    1801,
+    2249
+   ],
+   "kind": "text",
+   "label": "Non-deductible life insurance premiums - 123",
+   "line_number": "123",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": {
+    "row": 20,
+    "column": 1,
+    "row_label": "Non-deductible life insurance premiums -",
+    "column_header": "101"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-24",
+   "page": 1,
+   "box": [
+    1499,
+    2251.0,
+    1801,
+    2311
+   ],
+   "kind": "text",
+   "label": "Non-deductible company pension plans - 124",
+   "line_number": "124",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": {
+    "row": 21,
+    "column": 1,
+    "row_label": "Non-deductible pension plans company -",
+    "column_header": "101"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-25",
+   "page": 1,
+   "box": [
+    1499,
+    2314.0,
+    1801,
+    2374
+   ],
+   "kind": "text",
+   "label": "Other reserves on lines 270 and 275 from Schedule 13 125",
+   "line_number": "125",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": {
+    "row": 22,
+    "column": 1,
+    "row_label": "Other reserves on lines 270 and 275 from Schedule 13",
+    "column_header": "101"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-26",
+   "page": 1,
+   "box": [
+    1499,
+    2376.0,
+    1801,
+    2436
+   ],
+   "kind": "text",
+   "label": "Reserves from financial statements = balance at the end of the year - 126",
+   "line_number": "126",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": {
+    "row": 23,
+    "column": 1,
+    "row_label": "Reserves from financial statements balance at the end of the year = -",
+    "column_header": "101"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-27",
+   "page": 1,
+   "box": [
+    1499,
+    2439.0,
+    1801,
+    2499
+   ],
+   "kind": "text",
+   "label": "Soft costs on construction and renovation of buildings 127",
+   "line_number": "127",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": {
+    "row": 24,
+    "column": 1,
+    "row_label": "Soft construction and of buildings costs on renovation",
+    "column_header": "101"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-28",
+   "page": 1,
+   "box": [
+    1499,
+    2501.0,
+    1801,
+    2561
+   ],
+   "kind": "text",
+   "label": "Non-deductible fines and penalties under section 67.6 128",
+   "line_number": "128",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": {
+    "row": 25,
+    "column": 1,
+    "row_label": "Non-deductible fines and penalties under section 67.6",
+    "column_header": "101"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-29",
+   "page": 1,
+   "box": [
+    1499,
+    2564.0,
+    1801,
+    2624
+   ],
+   "kind": "text",
+   "label": "Income or loss for tax purposes = partnerships 129",
+   "line_number": "129",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": {
+    "row": 26,
+    "column": 1,
+    "row_label": "Income loss for tax partnerships or purposes =",
+    "column_header": "101"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-30",
+   "page": 1,
+   "box": [
+    1499,
+    2626.0,
+    1801,
+    2686
+   ],
+   "kind": "text",
+   "label": "Amounts calculated under section 34.2 from Schedule 73 130",
+   "line_number": "130",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": {
+    "row": 27,
+    "column": 1,
+    "row_label": "Amounts calculated under section 34.2 from Schedule 73",
+    "column_header": "101"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-31",
+   "page": 1,
+   "box": [
+    1499,
+    2689.0,
+    1801,
+    2749
+   ],
+   "kind": "text",
+   "label": "Income shortfall adjustment and additional amount from Schedule 73 131",
+   "line_number": "131",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": {
+    "row": 28,
+    "column": 1,
+    "row_label": "Schedule Income shortfall adjustment and additional amount from 73",
+    "column_header": "101"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-32",
+   "page": 1,
+   "box": [
+    1499,
+    2751.0,
+    1801,
+    2811
+   ],
+   "kind": "text",
+   "label": "Income or loss for tax purposes \u2014 joint ventures 132",
+   "line_number": "132",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": {
+    "row": 29,
+    "column": 1,
+    "row_label": "Income loss for joint or tax purposes ventures \u2014",
+    "column_header": "101"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-33",
+   "page": 1,
+   "box": [
+    1499,
+    2814,
+    1801,
+    2873
+   ],
+   "kind": "text",
+   "label": "Amount D on page 3 199",
+   "line_number": "199",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": {
+    "row": 30,
+    "column": 1,
+    "row_label": "Amount D 3 on page",
+    "column_header": "101"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-34",
+   "page": 1,
+   "box": [
+    1936,
+    2888.0,
+    2239,
+    2948
+   ],
+   "kind": "text",
+   "label": "Total (lines 101 to 199) 500",
+   "line_number": "500",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-35",
+   "page": 1,
+   "box": [
+    1499,
+    2889.0,
+    1801,
+    2949
+   ],
+   "kind": "text",
+   "label": "Total (lines 101 to 199) 500",
+   "line_number": "500",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-36",
+   "page": 1,
+   "box": [
+    1499,
+    2897.0,
+    1801,
+    2957
+   ],
+   "kind": "text",
+   "label": "Total (lines 101 to 199) 500",
+   "line_number": "500",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-37",
+   "page": 1,
+   "box": [
+    86,
+    2959,
+    2464,
+    3011
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": "Net Income (Loss) for Income Tax Purposes (2023 and later tax years)",
+   "table": null,
+   "tick_label": null
+  }
+ ]
+}

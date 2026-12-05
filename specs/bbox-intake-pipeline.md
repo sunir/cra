@@ -47,37 +47,44 @@ them; bbox cannot see invisible controls.
 
 ## Current evidence
 
-The tracked sample handoff is for English T2 2026. It contains 9 full page
-trees and 442 regions (397 `sure`, 45 `review`). bbox classifies 368 PDF controls:
-22 push buttons, 346 fillable controls. Its handoff matches 334 of the 346
-fillable controls at IoU >= 0.5, and 330 matches agree on text-versus-tick kind.
-T2 was in bbox's tuning split, so these are development results, not blind
-validation.
+The current single-build handoffs are English T2 2026, T2 Schedule 1 2025, and
+T1 General 5000-R 2025. Their full page trees, field regions, PDF widget matches
+and OCR/bbox provenance are tracked under `data/layout/bbox/`.
 
-The CRA-side maximum one-to-one geometry scorer independently compares imported
-regions to the catalog's native widget rectangles:
-
-| Form edition | Confidence tier | Candidate regions | Matched at IoU >= 0.5 | Native widgets | Candidate precision | Widget recall |
+| Form edition | bbox split | Regions (sure / total) | Fillable native controls | Matched controls | Sure-tier linked regions | Matches with correct kind |
 |---|---|---:|---:|---:|---:|---:|
-| T2 2026 | sure | 397 | 334 | 368 | 84.1% | 90.8% |
-| T2 Schedule 1 2025 | sure | 148 | 143 | 149 | 96.6% | 96.0% |
+| T2 2026 | dev/tuned | 397 / 442 | 346 | 334 (96.5%) | 334 / 397 (84.1%) | 330 / 334 |
+| T2 Schedule 1 2025 | dev/tuned | 148 / 160 | 145 | 143 (98.6%) | 143 / 148 (96.6%) | 143 / 143 |
+| T1 General 5000-R 2025 | unseen/blind | 205 / 406 | 278 | 186 (66.9%) | 137 / 205 (66.8%) | 186 / 186 |
 
-The T2 native-widget denominator includes 22 push buttons, which are not
-fillable. Among the 346 fillable controls, the bbox handoff matches 334 (96.5%).
-The Schedule 1 result uses bbox's starter field records; its provenance does not
-declare a blind split. The experiment details and PDF hashes are in
+T2 and Schedule 1 are tuning data; they do not count as blind validation. The
+T1 General handoff was in none of bbox's development or held-out splits. This is
+the first blind result on a full T1 return: 186 of 278 fillable controls are
+matched, and 137 of its 205 `sure` regions match controls. bbox has recorded
+this initial score before tuning on it. This one-form blind result is not a
+general performance estimate.
+
+An independent CRA-side maximum one-to-one IoU scorer is also recorded in the
+evidence file. For T1 General, it matches 138/205 `sure` regions when scoring
+that tier alone, and 186/406 regions across all tiers. The tier-only count can
+differ by one from bbox's whole-form assignment because the two scoring passes
+make different assignments around overlapping regions.
+
+T2203 has no native widget fields to score. The older starter output yields
+3,117 valid candidates from 3,120 records across 106 pages; three zero-width
+records are recorded as rejected. Its OCR mixed builds, so it is marked
+provisional and awaits the frozen-OCR replacement handoff. The mixed build is
+not counted as current evidence.
+
+The experiment details, native PDF hashes, independent scores and reported
+handoff counts are in
 [`bbox-native-widget-overlap-2026-12-05.json`](evidence/bbox-native-widget-overlap-2026-12-05.json).
-
-T2203 has no native widget fields to score. Its starter output yields 3,117
-valid candidates from 3,120 records across 106 pages; three zero-width records
-are recorded as rejected. This count is not an accuracy measure. The T2203
-starter does not yet include the full page-tree/control-match handoff.
 
 ## Remaining work
 
 The import stage works without an LLM, but full-form readiness still needs
 bilingual descriptions, semantic identity mapping, reviewer approval, and
-field-level read/fill tests. The bbox handoff currently covers T2 English; it
-does not provide French counterparts. The complete `pdf -> OCR/upright -> bbox
+field-level read/fill tests. Current bbox handoffs cover T2, T2 Schedule 1 and
+T1 General in English; there are no French counterparts yet. The complete `pdf -> OCR/upright -> bbox
 -> SQLite` workflow also depends on the external rendering and layout tools;
 the CRA command consumes their handoff and does not launch those tools itself.

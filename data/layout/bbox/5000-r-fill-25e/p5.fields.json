@@ -1,0 +1,1415 @@
+{
+ "page": 5,
+ "fields": [
+  {
+   "id": "p5-0",
+   "page": 5,
+   "box": [
+    1474,
+    193.6,
+    1590,
+    268
+   ],
+   "kind": "text",
+   "label": "Enter the amount from line 56 of the previous page.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p5-1",
+   "page": 5,
+   "box": [
+    2038,
+    215,
+    2374,
+    262
+   ],
+   "kind": "text",
+   "label": "Enter the amount from line 56 of the previous page.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p5-2",
+   "page": 5,
+   "box": [
+    1587,
+    271,
+    1923,
+    319
+   ],
+   "kind": "text",
+   "label": "Canadian Armed Forces personnel and police deduction (box 43 of all T4 slips) 24400",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1850,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p5-3",
+   "page": 5,
+   "box": [
+    1474,
+    320,
+    1588,
+    373
+   ],
+   "kind": "text",
+   "label": "Security options deductions",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Security options deductions",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-4",
+   "page": 5,
+   "box": [
+    1951,
+    320,
+    1995,
+    373
+   ],
+   "kind": "tick",
+   "label": "Security options deductions",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "Security options deductions",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-5",
+   "page": 5,
+   "box": [
+    1474,
+    426,
+    1588,
+    480
+   ],
+   "kind": "text",
+   "label": "Other payments deduction (enter the amount from line 14700 if you did",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Other payments deduction (enter the amount from line 14700 if did you",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-6",
+   "page": 5,
+   "box": [
+    1951,
+    426,
+    1995,
+    480
+   ],
+   "kind": "tick",
+   "label": "Other payments deduction (enter the amount from line 14700 if you did",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "Other payments deduction (enter the amount from line 14700 if did you",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-7",
+   "page": 5,
+   "box": [
+    1474,
+    701,
+    1588,
+    755
+   ],
+   "kind": "text",
+   "label": "Capital gains deduction for qualifying ousiness transfers or",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p5-8",
+   "page": 5,
+   "box": [
+    1587,
+    863,
+    1850,
+    919
+   ],
+   "kind": "text",
+   "label": "Northern residents deductions (complete Form T2222) 25500",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 2,
+    "row_label": "Northern residents deductions (complete Form T2222)",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-9",
+   "page": 5,
+   "box": [
+    1587,
+    919,
+    1850,
+    974
+   ],
+   "kind": "text",
+   "label": "Additional deductions (specify): 25600",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "likely",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "Additional deductions (specify):",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-10",
+   "page": 5,
+   "box": [
+    1587,
+    976,
+    1923,
+    1031
+   ],
+   "kind": "text",
+   "label": "Add lines 58 to 67. 25700",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1850,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p5-11",
+   "page": 5,
+   "box": [
+    1924,
+    984,
+    2040,
+    1039
+   ],
+   "kind": "text",
+   "label": "Add lines 58 to 67. 25700",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p5-12",
+   "page": 5,
+   "box": [
+    2036,
+    984,
+    2376,
+    1029
+   ],
+   "kind": "text",
+   "label": "\u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p5-13",
+   "page": 5,
+   "box": [
+    2300,
+    983,
+    2374,
+    1030
+   ],
+   "kind": "text",
+   "label": "Add lines 58 to 67. 25700 \u2014",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "likely",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p5-14",
+   "page": 5,
+   "box": [
+    587.0,
+    1540.0,
+    925.5,
+    1589.5
+   ],
+   "kind": "text",
+   "label": "Amount from line 26000",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 850.0,
+   "confidence": "sure",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Amount from line 26000",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-15",
+   "page": 5,
+   "box": [
+    925.1,
+    1540.0,
+    949.8,
+    1589.5
+   ],
+   "kind": "text",
+   "label": "Amount from line 26000",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 0,
+    "column": 3,
+    "row_label": "Amount from line 26000",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-16",
+   "page": 5,
+   "box": [
+    949.5,
+    1540.0,
+    1288.5,
+    1589.5
+   ],
+   "kind": "text",
+   "label": "Amount from line 26000",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1212.5,
+   "confidence": "sure",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 0,
+    "column": 4,
+    "row_label": "Amount from line 26000",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-17",
+   "page": 5,
+   "box": [
+    1288.1,
+    1540.0,
+    1312.2,
+    1589.5
+   ],
+   "kind": "text",
+   "label": "Amount from line 26000",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 0,
+    "column": 6,
+    "row_label": "Amount from line 26000",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-18",
+   "page": 5,
+   "box": [
+    1312.0,
+    1540.0,
+    1650.5,
+    1589.5
+   ],
+   "kind": "text",
+   "label": "Amount from line 26000",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1575.0,
+   "confidence": "sure",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 0,
+    "column": 7,
+    "row_label": "Amount from line 26000",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-19",
+   "page": 5,
+   "box": [
+    1650.2,
+    1540.0,
+    1674.8,
+    1589.5
+   ],
+   "kind": "text",
+   "label": "Amount from line 26000",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 0,
+    "column": 9,
+    "row_label": "Amount from line 26000",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-20",
+   "page": 5,
+   "box": [
+    1674.5,
+    1540.0,
+    2013.5,
+    1589.5
+   ],
+   "kind": "text",
+   "label": "Amount from line 26000",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1937.5,
+   "confidence": "sure",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 0,
+    "column": 10,
+    "row_label": "Amount from line 26000",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-21",
+   "page": 5,
+   "box": [
+    2013.1,
+    1540.0,
+    2037.2,
+    1589.5
+   ],
+   "kind": "text",
+   "label": "Amount from line 26000",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 0,
+    "column": 12,
+    "row_label": "Amount from line 26000",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-22",
+   "page": 5,
+   "box": [
+    2037.0,
+    1540.0,
+    2375.5,
+    1589.5
+   ],
+   "kind": "text",
+   "label": "Amount from line 26000",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "confidence": "sure",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 0,
+    "column": 13,
+    "row_label": "Amount from line 26000",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-23",
+   "page": 5,
+   "box": [
+    925.1,
+    1589.5,
+    949.8,
+    1646.0
+   ],
+   "kind": "text",
+   "label": "Line 70 minus line 71 \u2014 0l00",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 1,
+    "column": 3,
+    "row_label": "Line 70 minus line 71",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-24",
+   "page": 5,
+   "box": [
+    1212.5,
+    1589.5,
+    1312.2,
+    1646.0
+   ],
+   "kind": "text",
+   "label": "Line 70 minus line 71 \u2014 0l00 \u2014 57,375100",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1288.1,
+   "confidence": "sure",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 1,
+    "column": 5,
+    "row_label": "Line 70 minus line 71",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-25",
+   "page": 5,
+   "box": [
+    1575.0,
+    1589.5,
+    1674.8,
+    1646.0
+   ],
+   "kind": "text",
+   "label": "Line 70 minus line 71 \u2014 0l00 \u2014 57,375100 \u2014 114,750.00",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1650.2,
+   "confidence": "sure",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 1,
+    "column": 8,
+    "row_label": "Line 70 minus line 71",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-26",
+   "page": 5,
+   "box": [
+    1937.5,
+    1589.5,
+    2037.2,
+    1646.0
+   ],
+   "kind": "text",
+   "label": "Line 70 minus line 71 \u2014 0l00 \u2014 57,375100 \u2014 114,750.00 \u2014 177,88200",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2013.1,
+   "confidence": "sure",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 1,
+    "column": 11,
+    "row_label": "Line 70 minus line 71",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-27",
+   "page": 5,
+   "box": [
+    2300.0,
+    1589.5,
+    2375.2,
+    1646.0
+   ],
+   "kind": "text",
+   "label": "Line 70 minus line 71 \u2014 0l00 \u2014 57,375100 \u2014 114,750.00 \u2014 177,88200 \u2014 253,414,00",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 1,
+    "column": 14,
+    "row_label": "Line 70 minus line 71",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-28",
+   "page": 5,
+   "box": [
+    587.2,
+    1646.0,
+    925.0,
+    1702.0
+   ],
+   "kind": "text",
+   "label": "(cannot be negative)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 850.0,
+   "confidence": "sure",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "(cannot be negative)",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-29",
+   "page": 5,
+   "box": [
+    925.1,
+    1646.0,
+    949.8,
+    1702.0
+   ],
+   "kind": "text",
+   "label": "(cannot be negative)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 2,
+    "column": 3,
+    "row_label": "(cannot be negative)",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-30",
+   "page": 5,
+   "box": [
+    949.8,
+    1646.0,
+    1288.0,
+    1702.0
+   ],
+   "kind": "text",
+   "label": "(cannot be negative)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1212.5,
+   "confidence": "sure",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 2,
+    "column": 4,
+    "row_label": "(cannot be negative)",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-31",
+   "page": 5,
+   "box": [
+    1288.1,
+    1646.0,
+    1312.2,
+    1702.0
+   ],
+   "kind": "text",
+   "label": "(cannot be negative)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 2,
+    "column": 6,
+    "row_label": "(cannot be negative)",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-32",
+   "page": 5,
+   "box": [
+    1312.2,
+    1646.0,
+    1650.0,
+    1702.0
+   ],
+   "kind": "text",
+   "label": "(cannot be negative)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1575.0,
+   "confidence": "sure",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 2,
+    "column": 7,
+    "row_label": "(cannot be negative)",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-33",
+   "page": 5,
+   "box": [
+    1650.2,
+    1646.0,
+    1674.8,
+    1702.0
+   ],
+   "kind": "text",
+   "label": "(cannot be negative)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 2,
+    "column": 9,
+    "row_label": "(cannot be negative)",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-34",
+   "page": 5,
+   "box": [
+    1674.8,
+    1646.0,
+    2013.0,
+    1702.0
+   ],
+   "kind": "text",
+   "label": "(cannot be negative)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1937.5,
+   "confidence": "sure",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 2,
+    "column": 10,
+    "row_label": "(cannot be negative)",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-35",
+   "page": 5,
+   "box": [
+    2013.1,
+    1646.0,
+    2037.2,
+    1702.0
+   ],
+   "kind": "text",
+   "label": "(cannot be negative)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 2,
+    "column": 12,
+    "row_label": "(cannot be negative)",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-36",
+   "page": 5,
+   "box": [
+    2037.2,
+    1646.0,
+    2375.0,
+    1702.0
+   ],
+   "kind": "text",
+   "label": "(cannot be negative)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "confidence": "sure",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 2,
+    "column": 13,
+    "row_label": "(cannot be negative)",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-37",
+   "page": 5,
+   "box": [
+    99.0,
+    1702.0,
+    587.2,
+    1758.0
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 3,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Amount from line 26000"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-38",
+   "page": 5,
+   "box": [
+    99.0,
+    1758.0,
+    587.2,
+    1814.5
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 4,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Amount from line 26000"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-39",
+   "page": 5,
+   "box": [
+    587.2,
+    1758.0,
+    925.0,
+    1814.5
+   ],
+   "kind": "text",
+   "label": "percentage from line 73",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 850.0,
+   "confidence": "sure",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 4,
+    "column": 1,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-40",
+   "page": 5,
+   "box": [
+    925.1,
+    1758.0,
+    1288.1,
+    1814.5
+   ],
+   "kind": "text",
+   "label": "percentage from line 73",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1212.5,
+   "confidence": "sure",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 4,
+    "column": 3,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-41",
+   "page": 5,
+   "box": [
+    949.7,
+    1758.0,
+    1212.5,
+    1814.5
+   ],
+   "kind": "text",
+   "label": "percentage from line 73",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 4,
+    "column": 4,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-42",
+   "page": 5,
+   "box": [
+    1288.1,
+    1758.0,
+    1650.2,
+    1814.5
+   ],
+   "kind": "text",
+   "label": "percentage from line 73",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1575.0,
+   "confidence": "sure",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 4,
+    "column": 6,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-43",
+   "page": 5,
+   "box": [
+    1312.2,
+    1758.0,
+    1575.0,
+    1814.5
+   ],
+   "kind": "text",
+   "label": "percentage from line 73",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 4,
+    "column": 7,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-44",
+   "page": 5,
+   "box": [
+    1650.2,
+    1758.0,
+    2013.1,
+    1814.5
+   ],
+   "kind": "text",
+   "label": "percentage from line 73",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 1937.5,
+   "confidence": "sure",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 4,
+    "column": 9,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-45",
+   "page": 5,
+   "box": [
+    1674.7,
+    1758.0,
+    1937.5,
+    1814.5
+   ],
+   "kind": "text",
+   "label": "percentage from line 73",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 4,
+    "column": 10,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-46",
+   "page": 5,
+   "box": [
+    2013.1,
+    1758.0,
+    2375.2,
+    1814.5
+   ],
+   "kind": "text",
+   "label": "percentage from line 73",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": 2300.0,
+   "confidence": "sure",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 4,
+    "column": 12,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-47",
+   "page": 5,
+   "box": [
+    2037.2,
+    1758.0,
+    2300.0,
+    1814.5
+   ],
+   "kind": "text",
+   "label": "percentage from line 73",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 4,
+    "column": 13,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-48",
+   "page": 5,
+   "box": [
+    2300.0,
+    1814.5,
+    2375.2,
+    1977.0
+   ],
+   "kind": "text",
+   "label": "taxable Line Federal 74 plus income tax on line 75 0l00 T 8,319/38 20,081.25 36,495157 58,399185",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 5,
+    "column": 14,
+    "row_label": "Line 74 plus line 75 Federal tax on taxable income",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-49",
+   "page": 5,
+   "box": [
+    1924,
+    2245.6,
+    2038,
+    2320
+   ],
+   "kind": "text",
+   "label": "If the amount on line 23600 is $253,414 or more, enter $14,538.",
+   "line_number": "119",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Step 5 Federal tax I",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p5-50",
+   "page": 5,
+   "box": [
+    2037,
+    2273,
+    2373,
+    2371
+   ],
+   "kind": "text",
+   "label": "30000",
+   "line_number": "119",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": 2300,
+   "confidence": "sure",
+   "section": "Step 5 Federal tax I",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p5-51",
+   "page": 5,
+   "box": [
+    2037,
+    2371,
+    2300,
+    2427
+   ],
+   "kind": "text",
+   "label": "Age amount (if you were born in 1960 or earlier) (use Federal Worksheet) (maximum $9,028) 30100",
+   "line_number": "119",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "likely",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 0,
+    "column": 3,
+    "row_label": "Age amount (if you born in 1960 or earlier) (use Federal Worksheet) were",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-52",
+   "page": 5,
+   "box": [
+    1589,
+    2427,
+    1910,
+    2483
+   ],
+   "kind": "text",
+   "label": "Spouse or common-law partner amount (complete Schedule 5)",
+   "line_number": "119",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Spouse common-law partner amount (complete Schedule 5) or",
+    "column_header": "(maximum $9,028)"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-53",
+   "page": 5,
+   "box": [
+    2037,
+    2427,
+    2300,
+    2483
+   ],
+   "kind": "text",
+   "label": "Spouse or common-law partner amount (complete Schedule 5) 30300",
+   "line_number": "119",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "likely",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 1,
+    "column": 3,
+    "row_label": "Spouse common-law partner amount (complete Schedule 5) or",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-54",
+   "page": 5,
+   "box": [
+    1924,
+    2541,
+    2038,
+    2595
+   ],
+   "kind": "text",
+   "label": "Canada caregiver amount for spouse or common-law partner, or eligible dependant age 18 or older",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Canada caregiver for common-law eligible dependant 18 older amount spouse or partner, or age or",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-55",
+   "page": 5,
+   "box": [
+    2401,
+    2541,
+    2438,
+    2595
+   ],
+   "kind": "text",
+   "label": "Canada caregiver amount for spouse or common-law partner, or eligible dependant age 18 or older",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": "Step 5 Federal tax I",
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "Canada caregiver for common-law eligible dependant 18 older amount spouse or partner, or age or",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p5-56",
+   "page": 5,
+   "box": [
+    2037,
+    2646,
+    2300,
+    2702
+   ],
+   "kind": "text",
+   "label": "Canada caregiver amount for other infirm dependants age 18 or older (complete Schedule 5) 30450",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "likely",
+   "section": "Step 5 Federal tax I",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p5-57",
+   "page": 5,
+   "box": [
+    1924,
+    2703,
+    2038,
+    2757
+   ],
+   "kind": "text",
+   "label": "Canada caregiver amount for infirm children under 18 years of age (see Schedule 5)",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": "Step 5 Federal tax I",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p5-58",
+   "page": 5,
+   "box": [
+    2035,
+    2810,
+    2377,
+    2863
+   ],
+   "kind": "text",
+   "label": "Add lines 77 to 83.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Step 5 Federal tax I",
+   "table": null,
+   "tick_label": null
+  }
+ ]
+}

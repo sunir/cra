@@ -1,11 +1,13 @@
 {
   "schema": "cra.bbox-source-manifest/1",
-  "coordinates": "300 DPI page pixels, top-left, crop-relative; CRA imports to page top-left PDF points",
-  "import_status": "review_required, non-writable",
+  "coordinates": "300 DPI crop-relative page pixels, top-left origin; PDF points = px*72/300",
+  "import_status": "all candidates remain review_required and non-writable",
   "forms": [
     {
       "form": "t2-fill-26e",
-      "pdf": "data/sources/t2/t2-fill-26e.pdf",
+      "status": "current",
+      "source_pdf": "data/sources/t2/t2-fill-26e.pdf",
+      "source_sha256": "0b242d7ea6f05b532dcb6718d8a7946981b212aa598b679064171a02ba94aaa1",
       "record_dir": "t2-fill-26e",
       "record_files": [
         "PROVENANCE.json",
@@ -29,60 +31,221 @@
         "p9.fields.json",
         "p9.tree.json"
       ],
-      "provenance_file": "t2-fill-26e/PROVENANCE.json",
-      "pdf_sha256": "0b242d7ea6f05b532dcb6718d8a7946981b212aa598b679064171a02ba94aaa1",
       "record_sha256": {
-        "t2-fill-26e/PROVENANCE.json": "43358c8775a6db8b25412200db4f00222250a251773fb9913ff0d0b08f2f8fef",
-        "t2-fill-26e/match.json": "3a39d7ad13c129c79d71f16a5b782bebcf8181048e024099b0c2aa629bdf454c",
-        "t2-fill-26e/p1.fields.json": "4bfbcc47ea6d2163e7482968cb976117c8ec544408c762a6a83f3d95e97060e7",
-        "t2-fill-26e/p1.tree.json": "3ee5a2d346048e4f47b6f3aa9af5f5ed8320840e1770177929e1edeaac46b5d3",
-        "t2-fill-26e/p2.fields.json": "d7c95bcc93fbae4f5392a98d25948113cb2fb9a480e61764ccc2063778502a34",
-        "t2-fill-26e/p2.tree.json": "f6bb69c9ce29ec83dbd37b798a93d34e3cfda31f349d49068f34a5b5557623a9",
-        "t2-fill-26e/p3.fields.json": "d47532ce83796fc008bbf8c70410f0aa0936a73a98b5f378db483f86f4202d2b",
-        "t2-fill-26e/p3.tree.json": "15bb4a9b99da95ce1ba08502ac3b4d1d3f3ab8a4ef8aa8c9b7b9c2d058dd7586",
-        "t2-fill-26e/p4.fields.json": "2c06d8084133042782789fac4f7fb2c0c83d5428a9aa462f9289b9989852ea97",
-        "t2-fill-26e/p4.tree.json": "55577ce31603a991891a07fcfd818d8a7b6adc500620b59d1bb3f8807babeda1",
-        "t2-fill-26e/p5.fields.json": "eebaac0fa37348856b912cb54297283dc5ed59ea060e7bb0be79f4a9b484a345",
-        "t2-fill-26e/p5.tree.json": "c98866e35b0dc40089c563d656a82603449e4345aa898a2771a853eeace1dcdc",
-        "t2-fill-26e/p6.fields.json": "7db41f0df01a264b9d95e56db574351363919ec7ebb1ca3cb398208f90de64f1",
-        "t2-fill-26e/p6.tree.json": "8bad638a86f846512aa1f2ff85a6ee38d8f66b8ae814b3a938f62821e66af28e",
-        "t2-fill-26e/p7.fields.json": "6120a351bec48bb17433348e75b390bab97d1f2fc35d66a445a509d95fa31377",
-        "t2-fill-26e/p7.tree.json": "7ed976ac91476621cc91b1e7f92cbfcbde9083b3dae4922952fb6bfd0cd4c791",
-        "t2-fill-26e/p8.fields.json": "2bd37f9ce6c7896316f5822f11d107fba304754a53a5184e2f6587f3e8162a4a",
-        "t2-fill-26e/p8.tree.json": "69ded74475bf60f1e8177dee096f60f8a503e9771fd02b2f30380e2ce2231c18",
-        "t2-fill-26e/p9.fields.json": "7599049d1e68454d34c2a0734ba7e3cc76352bf25b15458a46b39286a7fedc8f",
-        "t2-fill-26e/p9.tree.json": "557fa4e976b31a01fd7fcf3ebb928fd9671e794dd9ba03a8e5651e964ccfe7c0"
+        "p5.fields.json": "eebaac0fa37348856b912cb54297283dc5ed59ea060e7bb0be79f4a9b484a345",
+        "p8.tree.json": "69ded74475bf60f1e8177dee096f60f8a503e9771fd02b2f30380e2ce2231c18",
+        "match.json": "3a39d7ad13c129c79d71f16a5b782bebcf8181048e024099b0c2aa629bdf454c",
+        "PROVENANCE.json": "079bf550c71a78f109380d028b91bff36e79cd294d058008258df6c0826aaa54",
+        "p7.tree.json": "7ed976ac91476621cc91b1e7f92cbfcbde9083b3dae4922952fb6bfd0cd4c791",
+        "p2.fields.json": "d7c95bcc93fbae4f5392a98d25948113cb2fb9a480e61764ccc2063778502a34",
+        "p5.tree.json": "c98866e35b0dc40089c563d656a82603449e4345aa898a2771a853eeace1dcdc",
+        "p6.fields.json": "7db41f0df01a264b9d95e56db574351363919ec7ebb1ca3cb398208f90de64f1",
+        "p8.fields.json": "2bd37f9ce6c7896316f5822f11d107fba304754a53a5184e2f6587f3e8162a4a",
+        "p9.fields.json": "7599049d1e68454d34c2a0734ba7e3cc76352bf25b15458a46b39286a7fedc8f",
+        "p4.fields.json": "2c06d8084133042782789fac4f7fb2c0c83d5428a9aa462f9289b9989852ea97",
+        "p3.fields.json": "d47532ce83796fc008bbf8c70410f0aa0936a73a98b5f378db483f86f4202d2b",
+        "p9.tree.json": "557fa4e976b31a01fd7fcf3ebb928fd9671e794dd9ba03a8e5651e964ccfe7c0",
+        "p2.tree.json": "f6bb69c9ce29ec83dbd37b798a93d34e3cfda31f349d49068f34a5b5557623a9",
+        "p1.fields.json": "4bfbcc47ea6d2163e7482968cb976117c8ec544408c762a6a83f3d95e97060e7",
+        "p1.tree.json": "3ee5a2d346048e4f47b6f3aa9af5f5ed8320840e1770177929e1edeaac46b5d3",
+        "p6.tree.json": "8bad638a86f846512aa1f2ff85a6ee38d8f66b8ae814b3a938f62821e66af28e",
+        "p7.fields.json": "6120a351bec48bb17433348e75b390bab97d1f2fc35d66a445a509d95fa31377",
+        "p4.tree.json": "55577ce31603a991891a07fcfd818d8a7b6adc500620b59d1bb3f8807babeda1",
+        "p3.tree.json": "15bb4a9b99da95ce1ba08502ac3b4d1d3f3ab8a4ef8aa8c9b7b9c2d058dd7586"
       },
-      "bbox_version": "7561055d33ef3f3e2f63d0d6a763e314c0b0aec4",
-      "ocr_version": "db717e419f18356299b1a61cc7ac045efc381046"
+      "page_count": 9,
+      "field_count": 442,
+      "confidence_counts": {
+        "sure": 397,
+        "likely": 0,
+        "review": 45
+      },
+      "bbox_version": "7561055d33ef3f3e2f63d0d6a763e314c0b0aec4 2026-12-05 00:52:32 -0500",
+      "ocr_version": "1.0.0+92d1a3c",
+      "ocr_mixed": false,
+      "bbox_split": "dev",
+      "bbox_split_meaning": "bbox used this form to tune; not a blind result",
+      "native_match_counts": {
+        "controls": 368,
+        "buttons": 22,
+        "matched": 334,
+        "unmatched": 12,
+        "matched_kind_agrees": 330,
+        "records": 442,
+        "records_with_no_control": 108,
+        "records_by_confidence": {
+          "sure": 397,
+          "likely": 0,
+          "review": 45
+        },
+        "sure_records_with_a_control": 334
+      }
     },
     {
       "form": "t2sch1-fill-25e",
-      "pdf": "data/sources/t2-schedules/t2sch1-fill-25e.pdf",
-      "record_dir": null,
+      "status": "current",
+      "source_pdf": "data/sources/t2-schedules/t2sch1-fill-25e.pdf",
+      "source_sha256": "d439f64ad3477ed2f6bead8a67f2401942bd881fb3b224222f5a9d93de010514",
+      "record_dir": "t2sch1-fill-25e",
       "record_files": [
-        "t2sch1-fill-25e.fields.json"
+        "PROVENANCE.json",
+        "match.json",
+        "p1.fields.json",
+        "p1.tree.json",
+        "p2.fields.json",
+        "p2.tree.json",
+        "p3.fields.json",
+        "p3.tree.json",
+        "p4.fields.json",
+        "p4.tree.json"
       ],
-      "provenance_file": "CONTRACT.md",
-      "pdf_sha256": "d439f64ad3477ed2f6bead8a67f2401942bd881fb3b224222f5a9d93de010514",
       "record_sha256": {
-        "t2sch1-fill-25e.fields.json": "29eed0e2038aadde7a354f8c3882edb5fbf910a0999316b043fda6d457baff32"
+        "match.json": "83cf698ec3093055f65b6a2e7151cacf7cf60627d98dddc192b47bc2fc889a26",
+        "PROVENANCE.json": "d9348ba8a555c93308967654cc219b63b001dc9fe8061b3f102eaff0302afc86",
+        "p2.fields.json": "4104d473cbe25b3c3663fe14570cb6902413fa7e0515920a28e938874a238483",
+        "p4.fields.json": "c49e19cb1cbcadd90c7f953ef755b57d2c22748b82a4fac50e14fde29fcd8900",
+        "p3.fields.json": "e554f6563edff4b7d28b9195cf2d94db20cca285455453817babafb207523d19",
+        "p2.tree.json": "62cbc406338d0afa7f9bb487db6ab0926442c40b8299c51cc52919023ce9d112",
+        "p1.fields.json": "527a57e406c4d132a0aaa457788abec7449302c932429b09bb58c82cffc87064",
+        "p1.tree.json": "d5d4145a30a1426a1a41a152696bad9853103abd421acf75fd4232b8015bfdd7",
+        "p4.tree.json": "6484136eb502f7889ef162cd90f0af07b47238edf438eaf2042e7d7b6cce8023",
+        "p3.tree.json": "99d7040718c45e29bedc1eb7d4be6f48f3020e3c2f7d1f0a4e557e864d673272"
       },
-      "bbox_version": "not pinned in starter payload; see CONTRACT.md"
+      "page_count": 4,
+      "field_count": 160,
+      "confidence_counts": {
+        "sure": 148,
+        "likely": 0,
+        "review": 12
+      },
+      "bbox_version": "7561055d33ef3f3e2f63d0d6a763e314c0b0aec4 2026-12-05 00:52:32 -0500",
+      "ocr_version": "1.0.0+92d1a3c",
+      "ocr_mixed": false,
+      "bbox_split": "dev",
+      "bbox_split_meaning": "bbox used this form to tune; not a blind result",
+      "native_match_counts": {
+        "controls": 149,
+        "buttons": 4,
+        "matched": 143,
+        "unmatched": 2,
+        "matched_kind_agrees": 143,
+        "records": 160,
+        "records_with_no_control": 17,
+        "records_by_confidence": {
+          "sure": 148,
+          "likely": 0,
+          "review": 12
+        },
+        "sure_records_with_a_control": 143
+      }
+    },
+    {
+      "form": "5000-r-fill-25e",
+      "status": "current",
+      "source_pdf": "data/sources/t1-national/5000-r-fill-25e.pdf",
+      "source_sha256": "7ae0da92bce93773648c3ff52da87e2d37b4aab467503cf9d99ef0034239c591",
+      "record_dir": "5000-r-fill-25e",
+      "record_files": [
+        "PROVENANCE.json",
+        "match.json",
+        "p1.fields.json",
+        "p1.tree.json",
+        "p2.fields.json",
+        "p2.tree.json",
+        "p3.fields.json",
+        "p3.tree.json",
+        "p4.fields.json",
+        "p4.tree.json",
+        "p5.fields.json",
+        "p5.tree.json",
+        "p6.fields.json",
+        "p6.tree.json",
+        "p7.fields.json",
+        "p7.tree.json",
+        "p8.fields.json",
+        "p8.tree.json"
+      ],
+      "record_sha256": {
+        "p5.fields.json": "9285d91911fd1108d918d5aa784a9e7947f868dfbdffc318969078eb4b1f2f34",
+        "p8.tree.json": "790b08a74ec8d7b1ab4eb41f6123850192ea7b1fb5913ba2c75c5ee1868bc99e",
+        "match.json": "f1307a044ae8a4c7d54377be80540e536a3f9278b3d8ded10629a4bbe101b9db",
+        "PROVENANCE.json": "1753ec03036b74736530f29cc4f917d9a19f81b03a608f9aac16e784f2692a2d",
+        "p7.tree.json": "8e8bd8231620eed39fed3ac786f90146c696905349ee8b405927e06950d6bf8e",
+        "p2.fields.json": "8d2d02bc2557cee0fc5d264fbe1084f8f99358a90d8e7623845a556de773eebe",
+        "p5.tree.json": "b54c60334cc6198689e926f593e6d66f739a4991517e3934e0be20580ebfa333",
+        "p6.fields.json": "efa26e3cb2ade399732697930afa6cd4fbabed8acbe6ead7631e62e8e42990ea",
+        "p8.fields.json": "f63afa050accf7f14c624c70ce30bb27426dd54bbd9ae767f3f22d3cc6637db1",
+        "p4.fields.json": "f2501ea95884d4b470322b90b6a8d73a59e909ea6c3363f5bfdf9a5e171e2ead",
+        "p3.fields.json": "721edf4871d76475aa5286e2121d878be42784745558fdb974955d3410f69f21",
+        "p2.tree.json": "b7f75a89440f5ade99bad94b72731dd639f74962fb50f8b778c7af57a97cc76b",
+        "p1.fields.json": "c8dfaa43d0fa603f3e950e376a5006901d5958327b05de66416fb56670f37bfe",
+        "p1.tree.json": "8e10c8193f40dac78af1bdb9a02498bae8c863d8f8cb49e3baefa51623cc3628",
+        "p6.tree.json": "01c7982f55ff8d576858463e919f5aab44f2143fa1cf8aee043b345559771868",
+        "p7.fields.json": "0ee8d3ba36e273086e7a7940fd5f94be9ea5d80041af54bbd1be096154cc8798",
+        "p4.tree.json": "9819a96ae45c9d1f9e0c13d91016fc73ebaa42f08f7e5044fe913cd33b11fa39",
+        "p3.tree.json": "8e843fd618784f528f100d1b393d1425460f4485415c66a7c5716a83ce898520"
+      },
+      "page_count": 8,
+      "field_count": 406,
+      "confidence_counts": {
+        "sure": 205,
+        "likely": 110,
+        "review": 91
+      },
+      "bbox_version": "7561055d33ef3f3e2f63d0d6a763e314c0b0aec4 2026-12-05 00:52:32 -0500",
+      "ocr_version": "1.0.0+92d1a3c",
+      "ocr_mixed": false,
+      "bbox_split": "unseen",
+      "bbox_split_meaning": "unseen",
+      "native_match_counts": {
+        "controls": 286,
+        "buttons": 8,
+        "matched": 186,
+        "unmatched": 92,
+        "matched_kind_agrees": 186,
+        "records": 406,
+        "records_with_no_control": 220,
+        "records_by_confidence": {
+          "sure": 205,
+          "likely": 110,
+          "review": 91
+        },
+        "sure_records_with_a_control": 137
+      }
     },
     {
       "form": "t2203-25e",
-      "pdf": "data/sources/t1-t2203/t2203-25e.pdf",
-      "record_dir": null,
+      "status": "superseded_provisional_mixed_ocr_replacement_pending",
+      "source_pdf": "data/sources/t1-t2203/t2203-25e.pdf",
+      "source_sha256": "a78d849d0dfe286e7b9750acf8bfccc494c9e59ae3e1d9415c64e379c8d7c48d",
       "record_files": [
         "t2203-25e.fields.json"
       ],
-      "provenance_file": "CONTRACT.md",
-      "pdf_sha256": "a78d849d0dfe286e7b9750acf8bfccc494c9e59ae3e1d9415c64e379c8d7c48d",
       "record_sha256": {
         "t2203-25e.fields.json": "bd2aa38e57896a7c6c338d4a06a83a1f5f92c8090a2606810791f5fd4fdd6ba6"
       },
-      "bbox_version": "not pinned in starter payload; see CONTRACT.md"
+      "page_count": 106,
+      "field_count": 3120,
+      "confidence_counts": {
+        "sure": 2291,
+        "likely": 453,
+        "review": 376
+      },
+      "bbox_version": "7be5745 (starter)",
+      "ocr_version": "mixed 0f7dfa68 / f1e9d601 (bbox message %31)",
+      "ocr_mixed": true,
+      "note": "Three zero-width candidates are excluded by CRA importer; await frozen-OCR handoff."
+    },
+    {
+      "form": "t2sch1-fill-25e-starter",
+      "status": "superseded_provisional",
+      "record_files": [
+        "t2sch1-fill-25e.starter-provisional.json"
+      ],
+      "record_sha256": {
+        "t2sch1-fill-25e.starter-provisional.json": "4baa9fa18c120994fefd41188781bf1091e1e2a6b1673e5acaafe45c5e60f98a"
+      },
+      "note": "Replaced by current single-build package in t2sch1-fill-25e/."
     }
   ]
 }

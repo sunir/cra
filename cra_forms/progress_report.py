@@ -329,6 +329,40 @@ def _combined_generic_intake_metrics(
     return result
 
 
+def _bbox_layout_metrics_by_form(
+    databases: tuple[sqlite3.Connection, ...],
+) -> dict[tuple[str, str], dict[str, int]]:
+    """Aggregate bbox imports across the broad and focused form catalogs."""
+    seen: dict[tuple[str, str], set[str]] = defaultdict(set)
+    metrics: dict[tuple[str, str], dict[str, int]] = {}
+    for db in databases:
+        tables = {row[0] for row in db.execute(
+            "SELECT name FROM sqlite_master WHERE type='table'"
+        )}
+        if not {"static_layout_runs", "artifacts", "editions"} <= tables:
+            continue
+        has_trees = "bbox_page_layouts" in tables
+        query = (
+            "SELECT e.form_id,a.language,a.sha256,r.candidate_count "
+            "FROM static_layout_runs r JOIN artifacts a ON a.sha256=r.source_sha256 "
+            "JOIN editions e ON e.edition_id=a.edition_id "
+            "WHERE r.extractor_version='bbox-render-fields-v1'"
+        )
+        for form_id, language, sha256, candidate_count in db.execute(query):
+            key = (form_id, language)
+            if sha256 in seen[key]:
+                continue
+            seen[key].add(sha256)
+            item = metrics.setdefault(key, {"candidates": 0, "page_trees": 0})
+            item["candidates"] += int(candidate_count)
+            if has_trees:
+                item["page_trees"] += int(db.execute(
+                    "SELECT count(*) FROM bbox_page_layouts WHERE source_sha256=? "
+                    "AND extractor_version='bbox-render-fields-v1'", (sha256,),
+                ).fetchone()[0])
+    return metrics
+
+
 def _stage_coverage(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Count indexed form IDs present at each pipeline stage, by language."""
     stages: list[tuple[str, Any]] = [
@@ -540,27 +574,6 @@ def _form_metrics(
         counts[f"ocr_status_{lang}"] for lang in ("en", "fr")
     )
     intake_metrics = _metrics_for_form(intake_db or db, form_id, generic_metrics)
-    catalog_tables = {row[0] for row in db.execute(
-        "SELECT name FROM sqlite_master WHERE type='table'"
-    )}
-    if "static_layout_runs" in catalog_tables:
-        for lang in ("en", "fr"):
-            shas = [a["sha256"] for a in languages[lang]]
-            if not shas:
-                continue
-            marks = ",".join("?" for _ in shas)
-            intake_metrics[f"bbox_layout_candidates_{lang}"] = _query_one(
-                db, f"SELECT coalesce(sum(candidate_count),0) FROM static_layout_runs "
-                f"WHERE source_sha256 IN ({marks}) AND extractor_version='bbox-render-fields-v1'", tuple(shas),
-            )
-            if "bbox_page_layouts" in catalog_tables:
-                intake_metrics[f"bbox_page_trees_{lang}"] = _query_one(
-                    db, f"SELECT count(*) FROM bbox_page_layouts WHERE source_sha256 IN ({marks}) "
-                    "AND extractor_version='bbox-render-fields-v1'", tuple(shas),
-                )
-            intake_metrics[f"raw_static_geometry_candidates_{lang}"] += intake_metrics[
-                f"bbox_layout_candidates_{lang}"
-            ]
     for lang in ("en", "fr"):
         counts[f"pdf_source_urls_{lang}"] = sorted({
             *counts[f"pdf_source_urls_{lang}"],
@@ -612,6 +625,7 @@ def build_inventory(
     else:
         generic_metrics = _generic_intake_metrics_by_form(intake_db)
     rows: list[dict[str, Any]] = []
+    bbox_metrics = _bbox_layout_metrics_by_form((db, *supplemental_dbs))
     for entry in index["entries"]:
         form_id = entry["form_id"]
         title_en = entry["languages"]["en"]["title"]
@@ -621,6 +635,12 @@ def build_inventory(
             db, form_id, cat, intake_db, generic_metrics,
             catalog_dbs.get(form_id),
         )
+        for language in ("en", "fr"):
+            imported = bbox_metrics.get((form_id, language), {})
+            candidate_count = imported.get("candidates", 0)
+            metrics[f"bbox_layout_candidates_{language}"] = candidate_count
+            metrics[f"bbox_page_trees_{language}"] = imported.get("page_trees", 0)
+            metrics[f"raw_static_geometry_candidates_{language}"] += candidate_count
         rows.append({
             "form_id": form_id, "target_objective": objective, "objective_basis": basis,
             "title_en": title_en, "title_fr": entry["languages"]["fr"]["title"],

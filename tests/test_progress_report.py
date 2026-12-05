@@ -58,6 +58,41 @@ def test_semantic_bbox_count_requires_geometry_bound_to_the_semantic_field():
     db.close()
 
 
+def test_bbox_layout_inventory_merges_catalogs_without_double_counting_hashes():
+    catalogs = [sqlite3.connect(":memory:") for _ in range(2)]
+    for db in catalogs:
+        db.executescript("""
+            CREATE TABLE editions(edition_id TEXT, form_id TEXT);
+            CREATE TABLE artifacts(sha256 TEXT, edition_id TEXT, language TEXT);
+            CREATE TABLE static_layout_runs(source_sha256 TEXT, extractor_version TEXT, candidate_count INTEGER);
+            CREATE TABLE bbox_page_layouts(source_sha256 TEXT, extractor_version TEXT);
+        """)
+    catalogs[0].executescript("""
+        INSERT INTO editions VALUES ('main-ed','T2');
+        INSERT INTO artifacts VALUES ('sha-main','main-ed','en');
+        INSERT INTO static_layout_runs VALUES ('sha-main','bbox-render-fields-v1',5);
+        INSERT INTO bbox_page_layouts VALUES ('sha-main','bbox-render-fields-v1');
+        INSERT INTO bbox_page_layouts VALUES ('sha-main','bbox-render-fields-v1');
+    """)
+    catalogs[1].executescript("""
+        INSERT INTO editions VALUES ('same-ed','T2'),('fr-ed','T2');
+        INSERT INTO artifacts VALUES ('sha-main','same-ed','en'),('sha-fr','fr-ed','fr');
+        INSERT INTO static_layout_runs VALUES
+            ('sha-main','bbox-render-fields-v1',5),('sha-fr','bbox-render-fields-v1',7);
+        INSERT INTO bbox_page_layouts VALUES ('sha-main','bbox-render-fields-v1');
+        INSERT INTO bbox_page_layouts VALUES ('sha-fr','bbox-render-fields-v1');
+        INSERT INTO bbox_page_layouts VALUES ('sha-fr','bbox-render-fields-v1');
+        INSERT INTO bbox_page_layouts VALUES ('sha-fr','bbox-render-fields-v1');
+    """)
+
+    metrics = progress_report._bbox_layout_metrics_by_form(tuple(catalogs))
+
+    assert metrics[('T2','en')] == {"candidates": 5, "page_trees": 2}
+    assert metrics[('T2','fr')] == {"candidates": 7, "page_trees": 3}
+    for db in catalogs:
+        db.close()
+
+
 def test_progress_report_groups_registered_savings_and_tax_objectives():
     assert classify_objective("T2SCH100", "Schedule 100", "T2")[0] == "T2"
     assert classify_objective("RC725", "Notice of assessment", None)[0] == "NOAs and tax-account records"

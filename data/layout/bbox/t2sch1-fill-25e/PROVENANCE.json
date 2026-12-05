@@ -1,0 +1,28 @@
+{
+ "source_pdf": "t2sch1-fill-25e.pdf",
+ "source_sha256": "d439f64ad3477ed2f6bead8a67f2401942bd881fb3b224222f5a9d93de010514",
+ "split": "dev",
+ "split_meaning": "bbox used this form to tune; not a blind result",
+ "bbox_version": "7561055d33ef3f3e2f63d0d6a763e314c0b0aec4 2026-12-05 00:52:32 -0500",
+ "ocr_version": "1.0.0+92d1a3c",
+ "ocr_builds": [
+  "1.0.0+92d1a3c"
+ ],
+ "ocr_build_by_page": {
+  "1": "1.0.0+92d1a3c",
+  "2": "1.0.0+92d1a3c",
+  "3": "1.0.0+92d1a3c",
+  "4": "1.0.0+92d1a3c"
+ },
+ "ocr_mixed": false,
+ "coordinates": "page pixels at 300 dpi, top-left origin, crop-relative like your display_bbox; points = px * 72 / 300",
+ "invocation": [
+  "pdf FORM.pdf page N to png -o pN.png --dpi 300",
+  "ocr pN.png to bbox > pN.doc.json",
+  "bbox pN.doc.json render tree to json > pN.tree.json",
+  "bbox pN.doc.json render fields > pN.fields.json",
+  "tmp/cra/handoff.py (bbox repo) matches records to description.json controls, IoU >= 0.5 on the same page"
+ ],
+ "made": "2026-12-05T02:05:24-05:00",
+ "status_rule": "every record is a candidate (sure) or review_required (likely, review); none is an approved mapping"
+}

@@ -1,0 +1,525 @@
+{
+ "page": 2,
+ "fields": [
+  {
+   "id": "p2-0",
+   "page": 2,
+   "box": [
+    86,
+    115,
+    2464,
+    160
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p2-1",
+   "page": 2,
+   "box": [
+    1936,
+    201.0,
+    2239,
+    261
+   ],
+   "kind": "text",
+   "label": "Amount A plus line 500",
+   "line_number": "500",
+   "line_number_from": "same line, left",
+   "letter": "B",
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p2-2",
+   "page": 2,
+   "box": [
+    1499,
+    326.0,
+    1801,
+    386
+   ],
+   "kind": "text",
+   "label": "Gain on disposal of assets per financial statements 401",
+   "line_number": "401",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Gain disposal of financial on assets per statements",
+    "column_header": "401"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-3",
+   "page": 2,
+   "box": [
+    1499,
+    414.0,
+    1801,
+    474
+   ],
+   "kind": "text",
+   "label": "Non-taxable dividends under section 83 from Schedule 3 402",
+   "line_number": "402",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Non-taxable dividends under section 83 from Schedule 3",
+    "column_header": "401"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-4",
+   "page": 2,
+   "box": [
+    1499,
+    501.0,
+    1801,
+    561
+   ],
+   "kind": "text",
+   "label": "Capital cost allowance from Schedule 8 403",
+   "line_number": "403",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Capital cost allowance from Schedule 8",
+    "column_header": "401"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-5",
+   "page": 2,
+   "box": [
+    1499,
+    589.0,
+    1801,
+    649
+   ],
+   "kind": "text",
+   "label": "Terminal loss from Schedule 8 404",
+   "line_number": "404",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 3,
+    "column": 1,
+    "row_label": "Terminal loss from Schedule 8",
+    "column_header": "401"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-6",
+   "page": 2,
+   "box": [
+    1499,
+    676.0,
+    1801,
+    736
+   ],
+   "kind": "text",
+   "label": "Allowable business investment loss from Schedule 6 406",
+   "line_number": "406",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 4,
+    "column": 1,
+    "row_label": "Allowable business investment loss from Schedule 6",
+    "column_header": "401"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-7",
+   "page": 2,
+   "box": [
+    1499,
+    764.0,
+    1801,
+    824
+   ],
+   "kind": "text",
+   "label": "Foreign non-business tax deduction under subsection 20(12) 407",
+   "line_number": "407",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 5,
+    "column": 1,
+    "row_label": "Foreign non-business tax deduction under subsection 20(12)",
+    "column_header": "401"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-8",
+   "page": 2,
+   "box": [
+    1499,
+    851.0,
+    1801,
+    911
+   ],
+   "kind": "text",
+   "label": "Holdbacks - 408",
+   "line_number": "408",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 6,
+    "column": 1,
+    "row_label": "Holdbacks -",
+    "column_header": "401"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-9",
+   "page": 2,
+   "box": [
+    1499,
+    939.0,
+    1801,
+    999
+   ],
+   "kind": "text",
+   "label": "Deferred and prepaid expenses 409",
+   "line_number": "409",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 7,
+    "column": 1,
+    "row_label": "Deferred and prepaid expenses",
+    "column_header": "401"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-10",
+   "page": 2,
+   "box": [
+    1499,
+    1026.0,
+    1801,
+    1086
+   ],
+   "kind": "text",
+   "label": "Depreciation in inventory = end of prior year - 410",
+   "line_number": "410",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 8,
+    "column": 1,
+    "row_label": "Depreciation in inventory end of prior = year -",
+    "column_header": "401"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-11",
+   "page": 2,
+   "box": [
+    1499,
+    1114.0,
+    1801,
+    1174
+   ],
+   "kind": "text",
+   "label": "SR&ED expenditures claimed in the year on line 460 from Form T661 411",
+   "line_number": "411",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 9,
+    "column": 1,
+    "row_label": "SR&ED expenditures claimed in the year on line 460 from Form T661",
+    "column_header": "401"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-12",
+   "page": 2,
+   "box": [
+    1499,
+    1201.0,
+    1801,
+    1261
+   ],
+   "kind": "text",
+   "label": "Other reserves on line 280 from Schedule 13 - 413",
+   "line_number": "413",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 10,
+    "column": 1,
+    "row_label": "Other line 280 from Schedule 13 reserves on -",
+    "column_header": "401"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-13",
+   "page": 2,
+   "box": [
+    1499,
+    1289.0,
+    1801,
+    1349
+   ],
+   "kind": "text",
+   "label": "Reserves from financial statements = balance at the beginning of the year 414",
+   "line_number": "414",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 11,
+    "column": 1,
+    "row_label": "Reserves from financial statements balance at the beginning of the year =",
+    "column_header": "401"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-14",
+   "page": 2,
+   "box": [
+    1499,
+    1376.0,
+    1801,
+    1436
+   ],
+   "kind": "text",
+   "label": "Patronage dividend deduction from Schedule 16 416",
+   "line_number": "416",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 12,
+    "column": 1,
+    "row_label": "Patronage dividend deduction from Schedule 16",
+    "column_header": "401"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-15",
+   "page": 2,
+   "box": [
+    1499,
+    1464.0,
+    1801,
+    1524
+   ],
+   "kind": "text",
+   "label": "Contributions to deferred income plans from Schedule 15 417",
+   "line_number": "417",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 13,
+    "column": 1,
+    "row_label": "Contributions to deferred income plans from Schedule 15",
+    "column_header": "401"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-16",
+   "page": 2,
+   "box": [
+    1499,
+    1551.0,
+    1801,
+    1611
+   ],
+   "kind": "text",
+   "label": "Incorporation expenses under paragraph 20(1)(b) 418",
+   "line_number": "418",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 14,
+    "column": 1,
+    "row_label": "Incorporation under paragraph 20(1)(b) expenses",
+    "column_header": "401"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-17",
+   "page": 2,
+   "box": [
+    1499,
+    1638.0,
+    1801,
+    1698
+   ],
+   "kind": "text",
+   "label": "Amount E on page 4 499",
+   "line_number": "499",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 15,
+    "column": 1,
+    "row_label": "Amount E 4 on page",
+    "column_header": "401"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-18",
+   "page": 2,
+   "box": [
+    1499,
+    1739.0,
+    1801,
+    1799
+   ],
+   "kind": "text",
+   "label": "Total (lines 401 to 499) 510",
+   "line_number": "510",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p2-19",
+   "page": 2,
+   "box": [
+    1499,
+    1747.0,
+    1801,
+    1807
+   ],
+   "kind": "text",
+   "label": "Total (lines 401 to 499) 510",
+   "line_number": "510",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p2-20",
+   "page": 2,
+   "box": [
+    1936,
+    1738.0,
+    2239,
+    1798
+   ],
+   "kind": "text",
+   "label": "Total (lines 401 to 499) 510",
+   "line_number": "510",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p2-21",
+   "page": 2,
+   "box": [
+    1936,
+    1839.0,
+    2239,
+    1907
+   ],
+   "kind": "text",
+   "label": "Net income (loss) for income tax purposes (amount B minus line 510)",
+   "line_number": "510",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  }
+ ]
+}
