@@ -41,7 +41,7 @@
         "p9.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "f58b8a48c1c1901eb6cc27fcee6e2bf477ff56d62b3d3a2826667034f944b3d2",
+        "PROVENANCE.json": "c1b1927ff41fc6f7b3d6c5d75e3dda5bfdcc2d5ad4b8023f929616321127a355",
         "match.json": "db1ffd8e7e63f448b80d6aeb4c920e644032cae592a0dd04a7a07324b70796ec",
         "p1.fields.json": "053ca3dba37b6cb4259178f5f6e3ded7c68e23a2066756c11d4468b8553b8756",
         "p2.fields.json": "ed36e5314e15dc1e2062525f8347c4b70835cd036378c3b21f169798d8c8a023",
@@ -69,7 +69,7 @@
         "likely": 0,
         "review": 46
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -122,7 +122,7 @@
         "p4.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "4ff0e0eb8ab9c9599f0739516666fb3374a194fdd01a96d61ffd774a46dff370",
+        "PROVENANCE.json": "b23f96d5cdc52aa329a3755c8110f824e1f23b13c93252e0d7f2b4b6fd8d2be2",
         "match.json": "83cf698ec3093055f65b6a2e7151cacf7cf60627d98dddc192b47bc2fc889a26",
         "p1.fields.json": "42895c4baa6fa245aab24d996b4154c5d4abedd972c84d6b40518e20c9b6083f",
         "p2.fields.json": "8fc3dd18242dbda96071d054f1931312745d234f218153b5bd7119d7e6817da7",
@@ -140,7 +140,7 @@
         "likely": 0,
         "review": 12
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -192,7 +192,7 @@
         "p8.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "7c9c5e81516ad68701d72a989ce0ee9484ce5a65383e67b06fa89bac166bbc5c",
+        "PROVENANCE.json": "d032b5292c9bcb23a9fdb4aeca6fb854b848ca7e29ddbf6093b043ce44dfd050",
         "match.json": "ba1120c35ad10873f969683b98f2489e531e15aa1c325bee67a40e69d50f85de",
         "p1.fields.json": "bab3f3b486ddbe86786df29f263440317b6893b22632856f11eeca5917c90874",
         "p2.fields.json": "136c025025874cf71051ed4946a37b0357cad81b794654752b43b860d22ff409",
@@ -218,28 +218,30 @@
         "likely": 145,
         "review": 61
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "tuned-after-blank",
       "bbox_split_meaning": "first read blind (2026-12-05, bbox 7561055); bbox tuned on it since",
       "native_match_counts": {
-        "controls": 286,
         "buttons": 8,
+        "controls": 286,
         "matched": 258,
-        "unmatched": 20,
         "matched_kind_agrees": 258,
         "records": 392,
-        "records_with_no_control": 134,
         "records_by_confidence": {
-          "sure": 186,
           "likely": 145,
-          "review": 61
+          "review": 61,
+          "sure": 186
         },
-        "sure_records_with_a_control": 141
+        "records_with_no_control": 134,
+        "sure_records_with_a_control": 141,
+        "unmatched": 20
       },
       "imported_candidate_count": 392,
-      "rejected_candidate_count": 0
+      "rejected_candidate_count": 0,
+      "bbox_reported_native_match_counts_unverified": null,
+      "catalog_artifact_present": true
     },
     {
       "form": "t2203-25e",
@@ -463,7 +465,7 @@
         "p106.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "94e100d37d847c86d0d00aac3f7cb98fe86f89f972e206cae897bf1d8bb16105",
+        "PROVENANCE.json": "671b455014a9387afe732f4b7b20588e147851147a4714efcf27be2901b6bbc1",
         "match.json": "e6fb5af2dfb976a3b5867237757e698fede74d39913685f93728b193f0b9ab78",
         "p1.fields.json": "0300214776ff0a4da87185bd84d885ea48512c70694d32178810db330baa0ec3",
         "p2.fields.json": "f17a4872bd28e587389a0a870c02a4967c92320d685f0a7063466f5af0ada6fa",
@@ -685,7 +687,7 @@
         "likely": 265,
         "review": 354
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "note": "Three zero-width candidates are excluded by CRA importer; await frozen-OCR handoff.",
@@ -693,22 +695,24 @@
       "bbox_split": "unseen",
       "bbox_split_meaning": "in no bbox split; bbox never tuned on it",
       "native_match_counts": {
-        "controls": 0,
         "buttons": 0,
+        "controls": 0,
         "matched": 0,
-        "unmatched": 0,
         "matched_kind_agrees": 0,
         "records": 2948,
-        "records_with_no_control": 2948,
         "records_by_confidence": {
-          "sure": 2329,
           "likely": 265,
-          "review": 354
+          "review": 354,
+          "sure": 2329
         },
-        "sure_records_with_a_control": 0
+        "records_with_no_control": 2948,
+        "sure_records_with_a_control": 0,
+        "unmatched": 0
       },
       "imported_candidate_count": 2948,
-      "rejected_candidate_count": 0
+      "rejected_candidate_count": 0,
+      "bbox_reported_native_match_counts_unverified": null,
+      "catalog_artifact_present": true
     },
     {
       "form": "t2sch1-fill-25e-starter",
@@ -751,7 +755,7 @@
         "p5.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "fb5216879f9c50aacace916766f92d66e66278b05e356dd25fe4ef2d2d6e5eab",
+        "PROVENANCE.json": "073827e8d7e35c1f27291b2ab43808c874b0eae9f87e156c77f7a1b63b3feef9",
         "match.json": "e4a9133b67673458d70223a107e4740a502ed9708ee2e730491ba75f7fee5166",
         "p1.fields.json": "0300214776ff0a4da87185bd84d885ea48512c70694d32178810db330baa0ec3",
         "p2.fields.json": "f7934324704317f536bea4651456074b7e0af9cf1c36f53474176f74d8a8c1ed",
@@ -771,7 +775,7 @@
         "likely": 27,
         "review": 14
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -830,7 +834,7 @@
         "p7.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "f0622997217cb1c1eb22f669de5c8ec29819ceeae572fc80c2c43c307ef43783",
+        "PROVENANCE.json": "a3ff69851bf3adb606929d09d09a06f73f12a60d50ecfdc422d5bc552cf9aff1",
         "match.json": "3e2862a3fb8fc9eaad6ddecbe70899a5782686e64ca8e6ccac6e36c7320ca4d9",
         "p1.fields.json": "6c6c6963959774fddc66ef1b26a90436a318f8e8aef645bcf4e8f2d04b8aabcd",
         "p2.fields.json": "c0549f1b840f45ed8b232c3d87cb777d37d8e6104b81bc1583d6a230d2b395b7",
@@ -854,7 +858,7 @@
         "likely": 0,
         "review": 54
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -907,7 +911,7 @@
         "p4.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "0dfd73afb8b10b01cd47751aea2bac2dcaf770d57c6d41a33e80944abb619cf8",
+        "PROVENANCE.json": "eb6dc14f240dd85c3f125288fdaa392ed4e8a30ecc3dd33680e90e16213c98fc",
         "match.json": "58237f236e824f8c5f2f1421aea55a07cd62562835d415a47dc437f800afc7ba",
         "p1.fields.json": "c11beae8bf47b11541a6eb44d16275adf1c74aea5386c6c00ab4ec92072d85b5",
         "p2.fields.json": "ca085beed541c52ce24684a2940534de237b602c1a4b5c78a8f08152686d62b6",
@@ -925,7 +929,7 @@
         "likely": 0,
         "review": 6
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -978,7 +982,7 @@
         "p4.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "12f7cf49e71dd35df4ae531f14665184226456ab24b0537779d6dcf06b9e9c31",
+        "PROVENANCE.json": "af2b5823376598385790c6b4c06caa5588a8b5c5c6028dcfbb6176b2b5b2c40c",
         "match.json": "65df3435d568072e8d71e06cd442e46196279724ba911203d6af70ff53177848",
         "p1.fields.json": "fba62e6247528ed5e7f26ed69b90b76f0b2be100216f8ee047037ae1ee371752",
         "p2.fields.json": "4aefe4d4f02bc42a78692b4aab1ae384d435df72ecf315a372b9dbfc8bb18074",
@@ -996,7 +1000,7 @@
         "likely": 82,
         "review": 33
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -1045,7 +1049,7 @@
         "p2.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "11f83e811f2619df08a3b484292397dbf12e334d8ed5608498109288a6c5680c",
+        "PROVENANCE.json": "a10f618ffe62f6b37fdf80b31fedb714a4a7cd0acae29def106a2dfac82a1639",
         "match.json": "4397b99e077fe11a33849b388cba037e046f5213fa91710ca48f32f7d910d7d1",
         "p1.fields.json": "c942279fdca1b82af3c71249cdc77198648ab7b9f13213e1cd5487b02f6cac30",
         "p2.fields.json": "b9b78461546a55ffda477efd3286d5c5c59aadeff11f26b215ca2818b061268c",
@@ -1059,7 +1063,7 @@
         "likely": 54,
         "review": 4
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -1123,7 +1127,7 @@
         "p9.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "092f86416f73c1f8032d33519062b8a65b35299d5d25be39b903a3518faa2f96",
+        "PROVENANCE.json": "56a1253b6633d91fd3a04b9a723cfefc8d43d5fe6dee83d5a611e24bc87d642f",
         "match.json": "3e609eada9cf4a8700a443905babcf4ebff5e9b174282e4b0938e881c661a9fb",
         "p1.fields.json": "b7d6416cdd3313f964991d9745c66a772e4bb004ff77b8f559093c7c9771f8bd",
         "p2.fields.json": "702c6040f14389a82a088f69544c5118a8e70ae089ff5979a98f5b3895b16444",
@@ -1151,7 +1155,7 @@
         "likely": 0,
         "review": 79
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -1200,7 +1204,7 @@
         "p2.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "731d6765e3dc33113ac89045934ab07780a0ff22064868dfcc23e338055d03ac",
+        "PROVENANCE.json": "b40a43b9a4c31bdff5ebb17b95a52b49cb68c22cbcc2fd61fcf1cf70066b28d7",
         "match.json": "07bf8df079075c01855e356ba2d02bb5c3d714f2a0e867a22a196b37727bf22f",
         "p1.fields.json": "54487875ea7ba0df6f098111b687ea1c435e3b186a749e44ea0eb36be50cc83e",
         "p2.fields.json": "dc5cc4600ee92450598aec5683c4c7f6716940d9e2c7e6c41b9c387ee97b2559",
@@ -1214,7 +1218,7 @@
         "likely": 4,
         "review": 9
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -1261,7 +1265,7 @@
         "p1.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "903626b520594c6abf97c534caed1a920fc5bc7c8e36ab3b957314143c15658e",
+        "PROVENANCE.json": "835b3da77f567ce650730bcdd5ec005408bcc9cc12159d026c1c46a16c0461f7",
         "match.json": "dc793d14d706b0ca7de4c16b5a230150623fdecbf2f5baef0a8748f67fc4cb8c",
         "p1.fields.json": "4ad9f0a28fc0116cb35b38f19c729644d00ed3a3eb624005d8a47f456a1c93d7",
         "p1.tree.json": "6dafe9a6bd804ad7c34cc813313875c0df0916f04bb6d3dd042fbd825dcea9e7"
@@ -1273,7 +1277,7 @@
         "likely": 0,
         "review": 9
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -1326,7 +1330,7 @@
         "p4.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "834b727207082e4a2afada9360e4c652c2aa57a9a7fc9c8a4bda67135bb9cdf9",
+        "PROVENANCE.json": "0a3c18677959569608953aa96c1d024458520cbe1136ec5658df2dcc88772e56",
         "match.json": "0e63a84320c8042da016694f627a7ae377c1a846f9ba0bca44421c07114f02f9",
         "p1.fields.json": "3b6cd06dfb092d8211845f2c60f1e6cb1bba091a98ccc0538a2c40fa76335a92",
         "p2.fields.json": "74094f03149368616a12aa69b1ad913dcd313e561bb2caf623076e9f567e6d6d",
@@ -1344,7 +1348,7 @@
         "likely": 0,
         "review": 21
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -1411,7 +1415,7 @@
         "p11.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "e33394223e1f27fa084160b3ccc7806f8a078f31d1777826b645a26201831a23",
+        "PROVENANCE.json": "232d6374d4890751bf943b88c3a833f8b73a77fbffe0335cfafd8ca60ce0eea0",
         "match.json": "b7512441c449c3eb61eebce478d5abf0210ff29b9b3c561eeb0baa8724edf223",
         "p1.fields.json": "0300214776ff0a4da87185bd84d885ea48512c70694d32178810db330baa0ec3",
         "p2.fields.json": "95b237166911e93f94348f71269306eeda103dc38f57ddc849b189c5a76631ee",
@@ -1443,7 +1447,7 @@
         "likely": 71,
         "review": 35
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -1504,7 +1508,7 @@
         "p8.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "7402c865e60a260a08c04190d861d06c1a00c7ea5cf8e275874a44c494f9eaf3",
+        "PROVENANCE.json": "7e64a20acf63a77b3a1163e768af88668bf0ec4d58d447008ef52055f1f9ed06",
         "match.json": "a3af22c72ed943c4053f833065729bb1be31c4d84e0401e2bb08c4a6daa7b030",
         "p1.fields.json": "c7678bfe4f00ca2b4de0b0b87d027035d86a1dd4648ada8932e2050aa5a06149",
         "p2.fields.json": "2cfd2719ee012b520f0ac5fd084cb3359d6f350fa0558e7b97de6917a33d136c",
@@ -1530,7 +1534,7 @@
         "likely": 6,
         "review": 39
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -1579,7 +1583,7 @@
         "p2.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "21c1a64f99b378874c006063114c9ba6c4ae4f8164c2484ea587280322c14bed",
+        "PROVENANCE.json": "1f7281234c41997265841990c89d46954dc22723fe8347392109165c990af3b5",
         "match.json": "47f863e3bed2de35eb19bf3636c2619af5ca5e40c62de0c386cbf268eddfce81",
         "p1.fields.json": "946e62be664cdded2d1219fd4cc3ce0d51e6c59f7cd20c3babd2bae664bc572b",
         "p2.fields.json": "3edadf121671798f8a77068bae6e214f3ed5779d5e2db87c831368302141df0c",
@@ -1593,7 +1597,7 @@
         "likely": 20,
         "review": 21
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -1643,7 +1647,7 @@
         "p2.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "ecbc0dc20eb7f96d07601c951233f69c72d0a4b35398542343739a92cc5ed207",
+        "PROVENANCE.json": "f639406a05bff40fcd45c07de1e0ae896e781f50f08e7df5667690d6ff038452",
         "match.json": "835bd0e90ea1d10e9f067789ecc87159c5dab27fbf903cb3e1f066ee32bfcf12",
         "p1.fields.json": "5921d87b339f0f00a07c2b3f81cb002e9f96279e4e026e00668d4e4c1bc73186",
         "p2.fields.json": "d1b9453420c63c01cf27d91a6f683609c3c1cbfde8169b153a8361e2b9494a76",
@@ -1657,7 +1661,7 @@
         "likely": 6,
         "review": 6
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -1704,7 +1708,7 @@
         "p1.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "3b914d63f8d901899f45d236a128e52301d238e89d5f37dfb7c778973ff9606e",
+        "PROVENANCE.json": "68f749013001cc1e0438f2b9f1effed276629d223c4d37af843b308f903d63e7",
         "match.json": "f042525b1ee12d3e4b6d34d513bd2fb638513c99a3e41c86ccc3030f3389e004",
         "p1.fields.json": "f3a066cca5cfbf4bf7f414700027e23356646f54db8a17b97cef68ddc0456a6d",
         "p1.tree.json": "411b7f2f7070beb6003ce634489509a91c18f91e1b9e49a9bf8becd659696964"
@@ -1716,7 +1720,7 @@
         "likely": 4,
         "review": 0
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -1769,7 +1773,7 @@
         "p4.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "d7f7993b256e595c81a72cd209a883a476716d06ff6772ebcbe132e93baa025b",
+        "PROVENANCE.json": "fe01fdbd0532c15952b436127c5505ba429e1a44009cddbd9eaf4b434b9ea6ad",
         "match.json": "433d9b83070f6e07122c1a8bf6c0ee946de3fa075f50c5d19072c87a0692340a",
         "p1.fields.json": "3e6aee9619cf04de82e1fed46e117bcda9a03f91858a097e45e267d892b1d2a2",
         "p2.fields.json": "6794a8184177f7042dec7dfc9c0afe13355b744ed60183ba1e34f2ee7bc1d392",
@@ -1787,7 +1791,7 @@
         "likely": 0,
         "review": 22
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -1838,7 +1842,7 @@
         "p3.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "4dc9583a767707b64a6f7070834c414cdab16de0e73a5f0615e8b7b0db0bccf6",
+        "PROVENANCE.json": "c55bae456c27fb600d9d6e171354abed3f8ef58d3a546bd7b84f13d532226ca9",
         "match.json": "a831ef0de8670666c8670caf90ab2e589675fdf099d1d7a5fd172e63a36e068c",
         "p1.fields.json": "d5f1e1b33b6cdbf59eb767b7ac32ed624b3b5fa3c7bed31f168e5f58bde3d4cb",
         "p2.fields.json": "a34bf1227b51531ff0261838cba14eb878b425e0bcb72b089f3b899fa92c258f",
@@ -1854,7 +1858,7 @@
         "likely": 38,
         "review": 35
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -1903,21 +1907,21 @@
         "p2.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "9f23770e102d6e62d8eb7791b994c833ac94e60dda060f2b3462631ba26420b6",
-        "match.json": "f7cf460feb31ed2729c8627ccce6f8758489eb7c1d0266cf1cf2960fc4bf81d3",
+        "PROVENANCE.json": "e5c27434502143fcfb57b4638f0c177463bf819ca7bec486cd0f9262270240c3",
+        "match.json": "9dcdb3e361dbb253882d7aab292eec828b85d0f5af1514411326a8c14926991d",
         "p1.fields.json": "fc8d5de3d4fa97f12da2ac0201fddc1a873d2fb07077adb3fd70b7a774e9e310",
-        "p2.fields.json": "c1efd546fe16a8fcae03376f07ac3be001822893e82c254ace224bbe42d8a0c3",
+        "p2.fields.json": "1530858f472d28ba66f5f8ada2e96ac923c32b0d1bda8989dee9e537b63152e2",
         "p1.tree.json": "e6c5d0e55d3f8cd915dc200feec7d6a695c4d148484d650c827439103cb6c9db",
         "p2.tree.json": "4885dec6db0ed2bd99efe4a962836e2ad2af0a6b50d2e0988f754d50e39f1d25"
       },
       "page_count": 2,
-      "field_count": 144,
+      "field_count": 142,
       "confidence_counts": {
         "sure": 64,
         "likely": 24,
-        "review": 56
+        "review": 54
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -1927,20 +1931,20 @@
         "controls": 86,
         "matched": 72,
         "matched_kind_agrees": 66,
-        "records": 144,
+        "records": 142,
         "records_by_confidence": {
           "likely": 24,
-          "review": 56,
+          "review": 54,
           "sure": 64
         },
-        "records_with_no_control": 72,
+        "records_with_no_control": 70,
         "sure_records_with_a_control": 58,
         "unmatched": 12
       },
       "bbox_reported_native_match_counts_unverified": null,
       "status_note": null,
       "imported_candidate_count": 142,
-      "rejected_candidate_count": 2
+      "rejected_candidate_count": 0
     },
     {
       "form": "5006-s2-fill-25e",
@@ -1964,7 +1968,7 @@
         "p1.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "94c286cc59cfadfda32c3560b2b77c50fccb63f4184cdddda0fa007977c4a9b6",
+        "PROVENANCE.json": "97a285a3fb598948a10d27587c592d35fb716b4a5b223c877b2ae9ad9f87e28d",
         "match.json": "3a2e5cc0355421e50e09d8b595f595a3b8d421b18844f9edaee9352b8ed5ee8d",
         "p1.fields.json": "11007c82b7bd0d185964a012b06ed5b728d6edcfb36eb45b04063f1216222393",
         "p1.tree.json": "778e58ff4d22276af14e307a289eb694d9722cf4f4a67ea4f797f6e60e809d3f"
@@ -1976,7 +1980,7 @@
         "likely": 9,
         "review": 0
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -2025,7 +2029,7 @@
         "p2.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "2e2c834855bee3197e0643bec9d175c51a342972ec93dffad6cac6698be2eb8f",
+        "PROVENANCE.json": "a885e5d01cb011f23a98853f6fea02b06cde563aea2fe38ccc37ac45b94af30e",
         "match.json": "ae1f74e57a633d1c2a6d5e2cf47fc3bbe5c0bb977565f8ffca2a840b8c14b48b",
         "p1.fields.json": "03cdd173c0606e2ac354fb90697b28acd6de508a1bae6f6032bd2e3e5d185bec",
         "p2.fields.json": "3edadf121671798f8a77068bae6e214f3ed5779d5e2db87c831368302141df0c",
@@ -2039,7 +2043,7 @@
         "likely": 78,
         "review": 29
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -2089,21 +2093,21 @@
         "p2.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "7dddaf787651747126dfec01461e2b5a4deb3a3b52c49d8e0348f20d8a6ed7bd",
-        "match.json": "f1fde0d361e8c48ea7058eaaa17c43bc42545c41f06a148afd8f6aa810ab06bd",
+        "PROVENANCE.json": "7f54816a26817b585ef7cf4dd663e4736926134c3c779b0d9beb223845bd2e2d",
+        "match.json": "f04c72636446985c20ddc2db7ba29cb7ef54bdafa0e9ef7ee36a4b1b2d4d6573",
         "p1.fields.json": "1f59822b9e98b773cac1cc386105357575c07220df7eee479ca5616674df014e",
-        "p2.fields.json": "82f8b20385e7e65adfb7b5baba3b3e73333c2766359ece4a2c91f21d487a7664",
+        "p2.fields.json": "468322c641e696d070f1c49510d99ce3b2403d1e02eb1105c889230f4e29f7d1",
         "p1.tree.json": "7b3d3907459c4778c5da9b2ae9ffdc319861129420a57db8c5f0c0169c743e20",
         "p2.tree.json": "6f4e9e6c1bbd3046e623e2fe4efa8b23756ba3ac8b3dec57c1e95dff3b5634ff"
       },
       "page_count": 2,
-      "field_count": 144,
+      "field_count": 143,
       "confidence_counts": {
         "sure": 64,
         "likely": 26,
-        "review": 54
+        "review": 53
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -2114,20 +2118,20 @@
         "controls": 86,
         "matched": 72,
         "matched_kind_agrees": 66,
-        "records": 144,
+        "records": 143,
         "records_by_confidence": {
           "likely": 26,
-          "review": 54,
+          "review": 53,
           "sure": 64
         },
-        "records_with_no_control": 72,
+        "records_with_no_control": 71,
         "sure_records_with_a_control": 58,
         "unmatched": 12
       },
       "status_note": "Imported from exact hash-pinned PDF; bbox native widget links remain unverified because this PDF has no catalog widget record.",
       "identity_source": "CRA English forms-by-number index snapshot 2026-10-31; matched by form-number filename.",
       "imported_candidate_count": 143,
-      "rejected_candidate_count": 1
+      "rejected_candidate_count": 0
     },
     {
       "form": "t2sch56-fill-24e",
@@ -2151,7 +2155,7 @@
         "p1.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "dd7a64078a8288a0909ff99d6bf5db56f2a132bbd3100dc966d8c398b97d50c5",
+        "PROVENANCE.json": "522c0813ec72ecc6835172b09f9179191197aaf366376dc92cdffa0cb4f28af3",
         "match.json": "753f668df23f27f5c00cf6307f17eb4a69d31e78eb8d929c245323e3bda134e1",
         "p1.fields.json": "81db69fdb419db55950686ae8cacfd7ade6428a26a3570421be4280f38f399dc",
         "p1.tree.json": "eb2f564308f497d9b32fca5eca277a9de2a4523be575c20598dce09958597251"
@@ -2163,7 +2167,7 @@
         "likely": 0,
         "review": 0
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -2212,7 +2216,7 @@
         "p2.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "65daf8abad1ce34d2a2f01df1261336c33be4901d74651b870aae04fe4b68898",
+        "PROVENANCE.json": "8b0b4acab07c25c770166b4764f5eb099f9bacaa5b1d1ab5f66d1e5c5a0de39a",
         "match.json": "80949cff224c4084c6d79dbadc1d51e26a05bcc972243756c98c9d0c263d3646",
         "p1.fields.json": "12a2096d68cb59005897613d51041580008739f0aad5206cae1ce08a3df95087",
         "p2.fields.json": "b1331b6dccaa352d04c3010536f2032459c1010b95c5db72b47b9137a5ec43f2",
@@ -2226,7 +2230,7 @@
         "likely": 0,
         "review": 11
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -2273,7 +2277,7 @@
         "p1.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "b7a439080b6b36298455abe71117ef6c5c7aba4f0a5a9c46386b0b33c01faf30",
+        "PROVENANCE.json": "59ddfc29db1d2e1695f3eb60fab5f27ce5ae13244f230edf4e23475d41412154",
         "match.json": "4738b7ed941eca5862f0b0d8248fc0521a666cd5107afb8b7cf4051734edcd7c",
         "p1.fields.json": "ce410c655e90ef7fe8bf14965a331e75e7de7ddf8d7a4d0dc7645e93d4315dda",
         "p1.tree.json": "71cb3355cc2730107aecdddd359770b64ba409ea756c38deb79c832dc9edbd09"
@@ -2285,7 +2289,7 @@
         "likely": 0,
         "review": 4
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -2334,7 +2338,7 @@
         "p2.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "8ae987e0aef58944bf8ef2ae69d515cecf29362364c790cf137e798fa6a97c81",
+        "PROVENANCE.json": "bb1696a48aa1039b810c7eb30feb7cb82095ca5eff593c450f8249b4ec208523",
         "match.json": "eb32965f8078a231b3ee94430c807b4ed92f77243b06fa8717033876426292d0",
         "p1.fields.json": "19b7b7b9a9feb6387b040ef34d9555208ba843bf0a432d6a1271f6af5965b072",
         "p2.fields.json": "3edadf121671798f8a77068bae6e214f3ed5779d5e2db87c831368302141df0c",
@@ -2348,7 +2352,7 @@
         "likely": 20,
         "review": 1
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -2398,7 +2402,7 @@
         "p2.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "998fb0e971d8148f3bc8372ddb945a2df9c8bcb04fb8233aeb7794f4f898503b",
+        "PROVENANCE.json": "3060243c72a8099a9f371d74d2efadf4989a1b54301024a4e5bbeda33bc9ab2c",
         "match.json": "78f312c3aad0fb95d6225e898545c6d4bb252e413925a47e974c7d45ab19805c",
         "p1.fields.json": "e1bda3817624c1a9cca647ddeefb384ec120db8fff0a06bfe31f90b9c8dc79e0",
         "p2.fields.json": "f75fa4900bfed44ec576ac6ad34dd9752e698d387dbbbc79e88eaca9a7a87b0b",
@@ -2412,7 +2416,7 @@
         "likely": 17,
         "review": 10
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -2461,7 +2465,7 @@
         "p2.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "d821b60a6313abf9e4890b81091f782d4f5acaa3f7cda7dacf1e85aa33a7fe2a",
+        "PROVENANCE.json": "faeaf4d345a2a98c0d430dd45b02b0d454dfe03ff6d6c0d8435abf46bacfcf7a",
         "match.json": "f16e3a508c4963cf8e875b646d934c6825b59bcb2681f643958c8543b040f651",
         "p1.fields.json": "89b13ad5cb67ebfb13001c6ef68603140aceccae3fac7c2ea3f51675b6d74711",
         "p2.fields.json": "637a6ac51a5d1f2ecf53153e54fd638efd1b758fe836db17db3dc46c4ce47f99",
@@ -2475,7 +2479,7 @@
         "likely": 32,
         "review": 46
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -2534,7 +2538,7 @@
         "p6.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "8bc756f8eb0f44abe2f975ef444f7650f9c244bdcade4af0cd9604883eeb4eaa",
+        "PROVENANCE.json": "3f1a58df2781c55b996fd992edb6f9203558a1484ef855f511277a062f01f819",
         "match.json": "143a0d23df2f419943939eafc18c03a00971c18497de589f6ffee500e4edc6bc",
         "p1.fields.json": "0a18c16a2e0e16c01a2301b8e8965aa706a405a827c1387d2fba2fc8b578c58f",
         "p2.fields.json": "66321c3a64bf365627cbe06e6368d39862b9bb0bc5d520488e9da633894c8713",
@@ -2556,7 +2560,7 @@
         "likely": 0,
         "review": 5
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -2605,7 +2609,7 @@
         "p2.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "ef368ea4ac1e9d1832162521ca8212232f44f821d92cf777fb6da77519d7ecf3",
+        "PROVENANCE.json": "d3818cca5e40efe128c306a24a29a1278f89373a7a1d4a40825456277393acfd",
         "match.json": "c39fdca7ed8afdcf450bb51cb6ca50d5dcc186419fa909d3e55c3148de9645b0",
         "p1.fields.json": "d250e83dbb078b19f705e580cf266b2357a72aeced37423f8298c937cfb48663",
         "p2.fields.json": "0eded30311e632e33e81daefb792a3fed3d5af7ba30f6f763672650a7b483eff",
@@ -2619,7 +2623,7 @@
         "likely": 2,
         "review": 12
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -2666,7 +2670,7 @@
         "p1.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "5a0808b551bdf7b256b98df6f411a5e681e3c9b32497998b6b57b8be9e6b57d6",
+        "PROVENANCE.json": "4180ad26efd83402e038c4e3d950b8bdf5d01c38ce312dbfdddd8dbdd2e79042",
         "match.json": "dbcac6f3e80c3ff492671b4e5cd12847e7a0881641bd1f4f2d4d7b9fd450400c",
         "p1.fields.json": "d3a58a8b74c485eb4fcb6cc845a39faf6ce42b624ad979b9711980b6f129e29a",
         "p1.tree.json": "34058ea58d0eb975dd79097034dd3c097c4f378e0ff5f6979339b906845896db"
@@ -2678,7 +2682,7 @@
         "likely": 0,
         "review": 7
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -2731,7 +2735,7 @@
         "p4.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "441fc246303dc14cf19e63e94e4b4bbf5b107e00239458f8a4e4d3dd6799dbd9",
+        "PROVENANCE.json": "1d263d7e9f4d9afd60aeae865f3d8064a65954105121687d628c552d7558d929",
         "match.json": "8f36814fb945cdfdffe278a8eeb3ac9d8dfa05c4964b60241f6c263edfeb85d6",
         "p1.fields.json": "d517483b21d60f7a5a0ef5ab34f90a1eb053c6a6fdda0a0d780b0ec9b2a8d479",
         "p2.fields.json": "e95252f50566c93d916570cc6c95a7e927d1e4902cd30082bff45fc28c47ccbf",
@@ -2749,7 +2753,7 @@
         "likely": 0,
         "review": 23
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -2796,7 +2800,7 @@
         "p1.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "2f1223f6a1d940d7f7bddca98735c7979b6203ab27fa900513b2d14d73116c6d",
+        "PROVENANCE.json": "aa1022df18e152b795e2ebffb041f30a97cd101feeb240b3ad7610ed87122224",
         "match.json": "5c8a704e9a60a392e07cce9da7c8fbf7f3e1246991c92dcca58daf926b028f4c",
         "p1.fields.json": "ede9f950e5c82ee2f8ec238e830c8483bace306bc62c72c86d270afe646d0228",
         "p1.tree.json": "807be507d053ba254293fd346fe0a5fae19d90ffb9adbb44aecda67f013920cd"
@@ -2808,7 +2812,7 @@
         "likely": 11,
         "review": 0
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -2871,7 +2875,7 @@
         "p9.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "ba371dcc3be8f196f936b98114229537cbb797fad1d17cb816326262d5d56300",
+        "PROVENANCE.json": "6fa4718ae9a1d306bf29549d6025ee7d3ee6d96e37a2367c58f4b726ce28c427",
         "match.json": "9ef77778b4059261cc46a88285a605a513e7884b56baceec008b0bcddab5bcf8",
         "p1.fields.json": "5de4419b06eb7410f8d29dc488fc80b93f4664c8451350dd12f246a1affb65e4",
         "p2.fields.json": "673917baaaf4969625c2756d8beb15b2b354b5496612d654d67ac31be352ad74",
@@ -2899,7 +2903,7 @@
         "likely": 0,
         "review": 32
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -2950,7 +2954,7 @@
         "p3.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "9fd656de451b8f7924c5f861f031a77a6e2d1912e3b6d100be8fa8f4ab50e995",
+        "PROVENANCE.json": "40d262c03be49e5e473801ffb66dc6d7806e4dbb9ab91a1716f59e18f2825db1",
         "match.json": "9fe9cb643e9a0b7f48413aa556029d37794e89d8e44872c1b67f63ddefe65db2",
         "p1.fields.json": "bcf9eaeccfeb69ccfd0eabe0e4f29534c18e83358c9748609d076e3082d90722",
         "p2.fields.json": "be85090d5036b1b277970e4326d09dd50cf71a4c70b3a8dd5733a8513ad42c37",
@@ -2966,7 +2970,7 @@
         "likely": 0,
         "review": 24
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -3026,7 +3030,7 @@
         "p7.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "d859d77e1234bde513bb09bfb7ddf35f10fdbcfef517b5e0a4882ee26f6e82e5",
+        "PROVENANCE.json": "4c0abb291a9cb9d45b53336d94ffbfff202daa14f0db4c21e6b787313245c3a6",
         "match.json": "87d75e00cf2296c64d4d733a8948d68125cdae2c0cd54824157cd895036edda9",
         "p1.fields.json": "bb493e0a01a7be014460b43dda37dfd5e75a8895bceaa17014f9bc2b7da0b811",
         "p2.fields.json": "7591560d2651d1f5079bc9c37373dbe8050a0ec186a2149e1246c1fd4d2ecaae",
@@ -3050,7 +3054,7 @@
         "likely": 0,
         "review": 28
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -3099,7 +3103,7 @@
         "p2.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "3a0d970c51ee99c2d4774c9ac467635e3248a0f39a6ecfcf8f422803da21db9f",
+        "PROVENANCE.json": "68c658c79fbbcb049366d99bb79ee37909f1800cdbe60d7f19637c46f441e5ad",
         "match.json": "866c54f5aa6fff46517f381707cfdad61955e546223e356e788175ccf9d90f79",
         "p1.fields.json": "60519da13cc46803be983dbb5f08054564ad54a4c6808d473b95804ba5e2c564",
         "p2.fields.json": "7d03553963e006337a7dc4dd689cbbc1b568b0fd8b1a1be049a13fde2901ce7e",
@@ -3113,7 +3117,7 @@
         "likely": 30,
         "review": 39
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -3162,7 +3166,7 @@
         "p2.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "4459736319656164fe73e482f4a962870268068e2e5bf9911c527b95f4480659",
+        "PROVENANCE.json": "12151da24ae944a61ead21c5365cf709e5be767f0cec79e8c4de6f7189fb4082",
         "match.json": "e48dc22abe89bcbe6120f6127f63e8bfc5c481e27cd92fc6ce8e62872076de6e",
         "p1.fields.json": "47cb1e558b5227df4c8cd223334874acbfc0c6dde07c6e5ea2977f37914867ff",
         "p2.fields.json": "0547d9e62d5709dc8c76d9660c3d4636b44b93877f58365a68045bd02fdd70a9",
@@ -3176,7 +3180,7 @@
         "likely": 6,
         "review": 4
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -3249,7 +3253,7 @@
         "p14.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "081924361f26ac8d35cb9904e3c2bd6837402cf10e33b3a4308a881705ddab9f",
+        "PROVENANCE.json": "3981e936962ce06e612d972d0c1d78a480f466801ff5d8adb06ee8ab5a1fa598",
         "match.json": "963e0fb33b54cd5bf45e4986b471b29192b713c87fa5ad9c68bc1278fa8d63de",
         "p1.fields.json": "0c5e6d73dd986224d2132a541dbd44bc95a7ab38005b769ceb7b23df88521b40",
         "p2.fields.json": "13726cd4d15dd10781987fb1b1abfd735c3b62d253ea8743ce3f82b97c63048c",
@@ -3287,7 +3291,7 @@
         "likely": 1,
         "review": 77
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -3338,7 +3342,7 @@
         "p3.tree.json"
       ],
       "record_sha256": {
-        "PROVENANCE.json": "f2537e521531e2de9194ac23bfcf1c0d4231fea907939ef3b23c39b2425c11f1",
+        "PROVENANCE.json": "f2c985f0b8865d0ad9f6b02b3c935ed66435d33c48fff8995e12a7c7f082ffe7",
         "match.json": "76af678c352da6f8c056f166857d26412428ab22759ba7c74cdaacea4af43b9f",
         "p1.fields.json": "2b5edd78fb5588ecc2e6e8795d72ab786a767dfd4485e23efc187dc00a4dbb60",
         "p2.fields.json": "077a68b38441349b5eefd02277bb29249b17d5be5777565bc664fafbea446cdd",
@@ -3354,7 +3358,7 @@
         "likely": 4,
         "review": 11
       },
-      "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+      "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
       "ocr_version": "1.0.0+060c0d4",
       "ocr_mixed": false,
       "bbox_split": "dev",
@@ -3381,5 +3385,5 @@
     }
   ],
   "dev40_manifest": "DEV40_MANIFEST.json",
-  "dev40_manifest_sha256": "dd653cd944b4e87dc46153d4b4dd032dd29e608783c38b0aafd0ab266a097ad1"
+  "dev40_manifest_sha256": "65b17ab59a95755f614a6f58268843b70a755f85a29efcb55241c2df5a9609ee"
 }

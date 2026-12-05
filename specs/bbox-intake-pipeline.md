@@ -56,13 +56,13 @@ them; bbox cannot see invisible controls.
 The focused evidence table below shows five representative handoffs: English T2
 2026, T2 Schedule 1 2025, T1 General 5000-R 2025, print-only T2203 2025, and
 checkbox-heavy T1 Schedule 6 2025. The separate 40-form development batch also
-uses bbox revision `29e3d54` and OCR build `060c0d4` on every page. Field regions,
+uses bbox revision `e98e731` and OCR build `060c0d4` on every page. Field regions,
 full page trees, PDF widget matches, and provenance are tracked under
 `data/layout/bbox/`.
 
 | Form edition | bbox split | Regions (sure / total) | Fillable native controls | Matched controls | Sure-tier linked regions | Matches with correct kind |
 |---|---|---:|---:|---:|---:|---:|
-| T2 2026 | dev/tuned | 397 / 442 | 346 | 334 (96.5%) | 334 / 397 (84.1%) | 330 / 334 |
+| T2 2026 | dev/tuned | 396 / 442 | 346 | 334 (96.5%) | 334 / 396 (84.3%) | 330 / 334 |
 | T2 Schedule 1 2025 | dev/tuned | 148 / 160 | 145 | 143 (98.6%) | 143 / 148 (96.6%) | 143 / 143 |
 | T1 General 5000-R 2025, original blind handoff | held-out check at first score; now retired | 205 / 406 | 278 | 186 (66.9%) | 137 / 205 (66.8%) | 186 / 186 |
 | T1 Schedule 6 5000-S6 2025 | dev/tuned | 63 / 104 | 74 text + 8 checkbox | 65 (all 12 checkboxes; 53/62 text) | 56 / 63 (88.9%) | 65 / 65 |
@@ -81,7 +81,8 @@ and the independent original blind score are recorded in the evidence JSON.
 ### Forty-form development batch
 
 bbox supplied a reproducible development batch covering 40 forms. CRA imported
-all **6,475 handoff records and 153 page trees**: 6,472 valid candidates stored, with three zero-width T4 boxes retained as rejection evidence. The batch reports 4,685 of
+all **6,472 handoff records and 153 page trees**; bbox removed three zero-width
+T4 page-edge slivers before delivery, so there were no rejected records. The batch reports 4,685 of
 5,187 fillable controls matched; 36 PDFs had exact catalog artifact/widget
 records, allowing CRA to verify 4,487 matches. Four PDFs had no catalog artifact
 rows, and their original bbox manifest lacked form identity. Their exact hashes

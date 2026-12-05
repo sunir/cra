@@ -5,12 +5,12 @@
   "matched": 72,
   "unmatched": 12,
   "matched_kind_agrees": 66,
-  "records": 144,
-  "records_with_no_control": 72,
+  "records": 142,
+  "records_with_no_control": 70,
   "records_by_confidence": {
    "sure": 64,
    "likely": 24,
-   "review": 56
+   "review": 54
   },
   "sure_records_with_a_control": 58
  },
@@ -2355,18 +2355,6 @@
    "record": "p2-0",
    "page": 2,
    "box": [
-    107,
-    1244,
-    107,
-    1275
-   ],
-   "kind": "text",
-   "confidence": "review"
-  },
-  {
-   "record": "p2-1",
-   "page": 2,
-   "box": [
     1568,
     1503,
     2406,
@@ -2376,19 +2364,7 @@
    "confidence": "review"
   },
   {
-   "record": "p2-2",
-   "page": 2,
-   "box": [
-    107,
-    2865,
-    107,
-    2897
-   ],
-   "kind": "text",
-   "confidence": "review"
-  },
-  {
-   "record": "p2-3",
+   "record": "p2-1",
    "page": 2,
    "box": [
     1663,

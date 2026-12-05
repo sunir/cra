@@ -5,12 +5,12 @@
   "matched": 72,
   "unmatched": 12,
   "matched_kind_agrees": 66,
-  "records": 144,
-  "records_with_no_control": 72,
+  "records": 143,
+  "records_with_no_control": 71,
   "records_by_confidence": {
    "sure": 64,
    "likely": 26,
-   "review": 54
+   "review": 53
   },
   "sure_records_with_a_control": 58
  },
@@ -2377,18 +2377,6 @@
   },
   {
    "record": "p2-0",
-   "page": 2,
-   "box": [
-    106,
-    1243,
-    106,
-    1275
-   ],
-   "kind": "text",
-   "confidence": "review"
-  },
-  {
-   "record": "p2-1",
    "page": 2,
    "box": [
     1517,

@@ -3,7 +3,7 @@
  "source_sha256": "cbcc28efae68b352a1f821d6193f5c9db04247514bb40a283fd5917ce0efd2e4",
  "split": "dev",
  "split_meaning": "bbox used this form to tune; not a blind result",
- "bbox_version": "29e3d54248a7b953a3f59cb6ce7cf7ee3526b228 2026-12-05 06:33:01 -0500",
+ "bbox_version": "e98e7317808cc0bd8ce0b2fb029b4f67c02ba057 2026-12-05 08:53:46 -0500",
  "ocr_version": "1.0.0+060c0d4",
  "ocr_builds": [
   "1.0.0+060c0d4"
@@ -21,6 +21,6 @@
   "bbox pN.doc.json render fields > pN.fields.json",
   "tmp/cra/handoff.py (bbox repo) matches records to description.json controls, IoU >= 0.5 on the same page"
  ],
- "made": "2026-12-05T07:55:38-05:00",
+ "made": "2026-12-05T08:57:25-05:00",
  "status_rule": "every record is a candidate (sure) or review_required (likely, review); none is an approved mapping"
 }
