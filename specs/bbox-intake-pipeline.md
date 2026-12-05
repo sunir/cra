@@ -48,7 +48,7 @@ them; bbox cannot see invisible controls.
 ## Current evidence
 
 The current handoffs are English T2 2026, T2 Schedule 1 2025, T1 General
-5000-R 2025, and print-only T2203 2025. All four use bbox revision `9e5a0d0`
+5000-R 2025, and print-only T2203 2025. All four use bbox revision `e6c389f`
 and the same OCR build (`1.0.0+92d1a3c`) on every page. Field regions, full page trees,
 PDF widget matches, and provenance are tracked under `data/layout/bbox/`.
 
@@ -62,8 +62,9 @@ T2 and Schedule 1 are tuning data; they do not count as blind validation. The
 initial T1 handoff was in none of bbox's development or held-out splits when it
 was first scored: 186 of 278 fillable controls matched and 137 of 205 `sure`
 regions matched. bbox then examined a blank T1 and tuned the detector. The current
-package has 391 regions (207 sure, 109 likely, 75 review) and matches 198 of 278
-controls; 140 of 207 sure regions link. Treat the current score as a tuned
+package has 395 regions (210 sure, 109 likely, 76 review) and matches 207 of 278
+controls; 146 of 210 sure regions link. This improved from 198/278 on the prior
+package. Treat the current score as a tuned
 diagnostic, not a blind result or general performance estimate. Package history
 and the independent original blind score are recorded in the evidence JSON.
 

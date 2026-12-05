@@ -568,6 +568,48 @@
    "id": "p8-23",
    "page": 8,
    "box": [
+    498.5,
+    2046,
+    1239,
+    2120
+   ],
+   "kind": "text",
+   "label": "Telephone number:",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-24",
+   "page": 8,
+   "box": [
+    237.5,
+    2108,
+    1239,
+    2182
+   ],
+   "kind": "text",
+   "label": "Date:",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-25",
+   "page": 8,
+   "box": [
     2035,
     1398.6,
     2377,
@@ -586,7 +628,7 @@
    "tick_label": null
   },
   {
-   "id": "p8-24",
+   "id": "p8-26",
    "page": 8,
    "box": [
     1974,
@@ -607,7 +649,49 @@
    "tick_label": null
   },
   {
-   "id": "p8-25",
+   "id": "p8-27",
+   "page": 8,
+   "box": [
+    1784.5,
+    2046,
+    2414,
+    2120
+   ],
+   "kind": "text",
+   "label": "Name of tax professional:",
+   "line_number": "48400",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-28",
+   "page": 8,
+   "box": [
+    1673.5,
+    2108,
+    2414,
+    2182
+   ],
+   "kind": "text",
+   "label": "Telephone number:",
+   "line_number": "48400",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "review",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-29",
    "page": 8,
    "box": [
     2074,
@@ -633,7 +717,7 @@
    "tick_label": "Yes"
   },
   {
-   "id": "p8-26",
+   "id": "p8-30",
    "page": 8,
    "box": [
     2274,
@@ -659,7 +743,7 @@
    "tick_label": "No"
   },
   {
-   "id": "p8-27",
+   "id": "p8-31",
    "page": 8,
    "box": [
     2024.0,
@@ -685,7 +769,7 @@
    "tick_label": null
   },
   {
-   "id": "p8-28",
+   "id": "p8-32",
    "page": 8,
    "box": [
     588,
@@ -706,7 +790,7 @@
    "tick_label": null
   },
   {
-   "id": "p8-29",
+   "id": "p8-33",
    "page": 8,
    "box": [
     813,
@@ -727,91 +811,91 @@
    "tick_label": null
   },
   {
-   "id": "p8-30",
-   "page": 8,
-   "box": [
-    911,
-    3014,
-    1051,
-    3074
-   ],
-   "kind": "text",
-   "label": "488001",
-   "line_number": "48700",
-   "line_number_from": "same line, left",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": null,
-   "table": null,
-   "tick_label": null
-  },
-  {
-   "id": "p8-31",
-   "page": 8,
-   "box": [
-    911,
-    3076,
-    1051,
-    3136
-   ],
-   "kind": "text",
-   "label": "488001",
-   "line_number": "48700",
-   "line_number_from": "same line, left",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": null,
-   "table": null,
-   "tick_label": null
-  },
-  {
-   "id": "p8-32",
-   "page": 8,
-   "box": [
-    1061,
-    3014,
-    1364,
-    3074
-   ],
-   "kind": "text",
-   "label": "488001",
-   "line_number": "48700",
-   "line_number_from": "same line, left",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": null,
-   "table": null,
-   "tick_label": null
-  },
-  {
-   "id": "p8-33",
-   "page": 8,
-   "box": [
-    1061,
-    3076,
-    1364,
-    3136
-   ],
-   "kind": "text",
-   "label": "488001",
-   "line_number": "48700",
-   "line_number_from": "same line, left",
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": null,
-   "table": null,
-   "tick_label": null
-  },
-  {
    "id": "p8-34",
+   "page": 8,
+   "box": [
+    911,
+    3014,
+    1051,
+    3074
+   ],
+   "kind": "text",
+   "label": "488001",
+   "line_number": "48700",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-35",
+   "page": 8,
+   "box": [
+    911,
+    3076,
+    1051,
+    3136
+   ],
+   "kind": "text",
+   "label": "488001",
+   "line_number": "48700",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-36",
+   "page": 8,
+   "box": [
+    1061,
+    3014,
+    1364,
+    3074
+   ],
+   "kind": "text",
+   "label": "488001",
+   "line_number": "48700",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-37",
+   "page": 8,
+   "box": [
+    1061,
+    3076,
+    1364,
+    3136
+   ],
+   "kind": "text",
+   "label": "488001",
+   "line_number": "48700",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "comb": [],
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-38",
    "page": 8,
    "box": [
     1436,
@@ -832,7 +916,7 @@
    "tick_label": null
   },
   {
-   "id": "p8-35",
+   "id": "p8-39",
    "page": 8,
    "box": [
     1586,
@@ -853,7 +937,7 @@
    "tick_label": null
   },
   {
-   "id": "p8-36",
+   "id": "p8-40",
    "page": 8,
    "box": [
     2111,
@@ -874,7 +958,7 @@
    "tick_label": null
   },
   {
-   "id": "p8-37",
+   "id": "p8-41",
    "page": 8,
    "box": [
     1436,
@@ -895,7 +979,7 @@
    "tick_label": null
   },
   {
-   "id": "p8-38",
+   "id": "p8-42",
    "page": 8,
    "box": [
     1586,
@@ -916,7 +1000,7 @@
    "tick_label": null
   },
   {
-   "id": "p8-39",
+   "id": "p8-43",
    "page": 8,
    "box": [
     1964,
@@ -937,7 +1021,7 @@
    "tick_label": null
   },
   {
-   "id": "p8-40",
+   "id": "p8-44",
    "page": 8,
    "box": [
     2114,
@@ -958,7 +1042,7 @@
    "tick_label": null
   },
   {
-   "id": "p8-41",
+   "id": "p8-45",
    "page": 8,
    "box": [
     2339,
@@ -979,7 +1063,7 @@
    "tick_label": null
   },
   {
-   "id": "p8-42",
+   "id": "p8-46",
    "page": 8,
    "box": [
     2110,
