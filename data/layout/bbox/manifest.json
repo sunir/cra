@@ -1,0 +1,88 @@
+{
+  "schema": "cra.bbox-source-manifest/1",
+  "coordinates": "300 DPI page pixels, top-left, crop-relative; CRA imports to page top-left PDF points",
+  "import_status": "review_required, non-writable",
+  "forms": [
+    {
+      "form": "t2-fill-26e",
+      "pdf": "data/sources/t2/t2-fill-26e.pdf",
+      "record_dir": "t2-fill-26e",
+      "record_files": [
+        "PROVENANCE.json",
+        "match.json",
+        "p1.fields.json",
+        "p1.tree.json",
+        "p2.fields.json",
+        "p2.tree.json",
+        "p3.fields.json",
+        "p3.tree.json",
+        "p4.fields.json",
+        "p4.tree.json",
+        "p5.fields.json",
+        "p5.tree.json",
+        "p6.fields.json",
+        "p6.tree.json",
+        "p7.fields.json",
+        "p7.tree.json",
+        "p8.fields.json",
+        "p8.tree.json",
+        "p9.fields.json",
+        "p9.tree.json"
+      ],
+      "provenance_file": "t2-fill-26e/PROVENANCE.json",
+      "pdf_sha256": "0b242d7ea6f05b532dcb6718d8a7946981b212aa598b679064171a02ba94aaa1",
+      "record_sha256": {
+        "t2-fill-26e/PROVENANCE.json": "43358c8775a6db8b25412200db4f00222250a251773fb9913ff0d0b08f2f8fef",
+        "t2-fill-26e/match.json": "3a39d7ad13c129c79d71f16a5b782bebcf8181048e024099b0c2aa629bdf454c",
+        "t2-fill-26e/p1.fields.json": "4bfbcc47ea6d2163e7482968cb976117c8ec544408c762a6a83f3d95e97060e7",
+        "t2-fill-26e/p1.tree.json": "3ee5a2d346048e4f47b6f3aa9af5f5ed8320840e1770177929e1edeaac46b5d3",
+        "t2-fill-26e/p2.fields.json": "d7c95bcc93fbae4f5392a98d25948113cb2fb9a480e61764ccc2063778502a34",
+        "t2-fill-26e/p2.tree.json": "f6bb69c9ce29ec83dbd37b798a93d34e3cfda31f349d49068f34a5b5557623a9",
+        "t2-fill-26e/p3.fields.json": "d47532ce83796fc008bbf8c70410f0aa0936a73a98b5f378db483f86f4202d2b",
+        "t2-fill-26e/p3.tree.json": "15bb4a9b99da95ce1ba08502ac3b4d1d3f3ab8a4ef8aa8c9b7b9c2d058dd7586",
+        "t2-fill-26e/p4.fields.json": "2c06d8084133042782789fac4f7fb2c0c83d5428a9aa462f9289b9989852ea97",
+        "t2-fill-26e/p4.tree.json": "55577ce31603a991891a07fcfd818d8a7b6adc500620b59d1bb3f8807babeda1",
+        "t2-fill-26e/p5.fields.json": "eebaac0fa37348856b912cb54297283dc5ed59ea060e7bb0be79f4a9b484a345",
+        "t2-fill-26e/p5.tree.json": "c98866e35b0dc40089c563d656a82603449e4345aa898a2771a853eeace1dcdc",
+        "t2-fill-26e/p6.fields.json": "7db41f0df01a264b9d95e56db574351363919ec7ebb1ca3cb398208f90de64f1",
+        "t2-fill-26e/p6.tree.json": "8bad638a86f846512aa1f2ff85a6ee38d8f66b8ae814b3a938f62821e66af28e",
+        "t2-fill-26e/p7.fields.json": "6120a351bec48bb17433348e75b390bab97d1f2fc35d66a445a509d95fa31377",
+        "t2-fill-26e/p7.tree.json": "7ed976ac91476621cc91b1e7f92cbfcbde9083b3dae4922952fb6bfd0cd4c791",
+        "t2-fill-26e/p8.fields.json": "2bd37f9ce6c7896316f5822f11d107fba304754a53a5184e2f6587f3e8162a4a",
+        "t2-fill-26e/p8.tree.json": "69ded74475bf60f1e8177dee096f60f8a503e9771fd02b2f30380e2ce2231c18",
+        "t2-fill-26e/p9.fields.json": "7599049d1e68454d34c2a0734ba7e3cc76352bf25b15458a46b39286a7fedc8f",
+        "t2-fill-26e/p9.tree.json": "557fa4e976b31a01fd7fcf3ebb928fd9671e794dd9ba03a8e5651e964ccfe7c0"
+      },
+      "bbox_version": "7561055d33ef3f3e2f63d0d6a763e314c0b0aec4",
+      "ocr_version": "db717e419f18356299b1a61cc7ac045efc381046"
+    },
+    {
+      "form": "t2sch1-fill-25e",
+      "pdf": "data/sources/t2-schedules/t2sch1-fill-25e.pdf",
+      "record_dir": null,
+      "record_files": [
+        "t2sch1-fill-25e.fields.json"
+      ],
+      "provenance_file": "CONTRACT.md",
+      "pdf_sha256": "d439f64ad3477ed2f6bead8a67f2401942bd881fb3b224222f5a9d93de010514",
+      "record_sha256": {
+        "t2sch1-fill-25e.fields.json": "29eed0e2038aadde7a354f8c3882edb5fbf910a0999316b043fda6d457baff32"
+      },
+      "bbox_version": "not pinned in starter payload; see CONTRACT.md"
+    },
+    {
+      "form": "t2203-25e",
+      "pdf": "data/sources/t1-t2203/t2203-25e.pdf",
+      "record_dir": null,
+      "record_files": [
+        "t2203-25e.fields.json"
+      ],
+      "provenance_file": "CONTRACT.md",
+      "pdf_sha256": "a78d849d0dfe286e7b9750acf8bfccc494c9e59ae3e1d9415c64e379c8d7c48d",
+      "record_sha256": {
+        "t2203-25e.fields.json": "bd2aa38e57896a7c6c338d4a06a83a1f5f92c8090a2606810791f5fd4fdd6ba6"
+      },
+      "bbox_version": "not pinned in starter payload; see CONTRACT.md"
+    }
+  ]
+}

@@ -119,6 +119,8 @@ def _empty_generic_intake_metrics() -> dict[str, Any]:
         metrics[f"raw_field_candidates_{language}"] = 0
         metrics[f"raw_fields_with_geometry_{language}"] = 0
         metrics[f"raw_static_geometry_candidates_{language}"] = 0
+        metrics[f"bbox_layout_candidates_{language}"] = 0
+        metrics[f"bbox_page_trees_{language}"] = 0
         metrics[f"raw_localized_descriptions_{language}"] = 0
         metrics[f"raw_pdf_rule_candidates_{language}"] = 0
         metrics[f"landing_rule_candidates_{language}"] = 0
@@ -338,6 +340,8 @@ def _stage_coverage(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
         ("PDF artifact fingerprint in generic intake", lambda row, lang: int(row[f"raw_pdf_artifacts_{lang}"]) > 0),
         ("Raw PDF field candidates extracted", lambda row, lang: int(row[f"raw_field_candidates_{lang}"]) > 0),
         ("Raw field candidates with bbox", lambda row, lang: int(row[f"raw_fields_with_geometry_{lang}"]) > 0),
+        ("bbox field regions imported", lambda row, lang: int(row[f"bbox_layout_candidates_{lang}"]) > 0),
+        ("bbox page trees persisted", lambda row, lang: int(row[f"bbox_page_trees_{lang}"]) > 0),
         ("Localized description candidates", lambda row, lang: int(row[f"raw_localized_descriptions_{lang}"]) > 0),
         ("Written-rule text candidates", lambda row, lang: (
             int(row[f"raw_pdf_rule_candidates_{lang}"]) > 0
@@ -536,6 +540,27 @@ def _form_metrics(
         counts[f"ocr_status_{lang}"] for lang in ("en", "fr")
     )
     intake_metrics = _metrics_for_form(intake_db or db, form_id, generic_metrics)
+    catalog_tables = {row[0] for row in db.execute(
+        "SELECT name FROM sqlite_master WHERE type='table'"
+    )}
+    if "static_layout_runs" in catalog_tables:
+        for lang in ("en", "fr"):
+            shas = [a["sha256"] for a in languages[lang]]
+            if not shas:
+                continue
+            marks = ",".join("?" for _ in shas)
+            intake_metrics[f"bbox_layout_candidates_{lang}"] = _query_one(
+                db, f"SELECT coalesce(sum(candidate_count),0) FROM static_layout_runs "
+                f"WHERE source_sha256 IN ({marks}) AND extractor_version='bbox-render-fields-v1'", tuple(shas),
+            )
+            if "bbox_page_layouts" in catalog_tables:
+                intake_metrics[f"bbox_page_trees_{lang}"] = _query_one(
+                    db, f"SELECT count(*) FROM bbox_page_layouts WHERE source_sha256 IN ({marks}) "
+                    "AND extractor_version='bbox-render-fields-v1'", tuple(shas),
+                )
+            intake_metrics[f"raw_static_geometry_candidates_{lang}"] += intake_metrics[
+                f"bbox_layout_candidates_{lang}"
+            ]
     for lang in ("en", "fr"):
         counts[f"pdf_source_urls_{lang}"] = sorted({
             *counts[f"pdf_source_urls_{lang}"],
@@ -774,7 +799,7 @@ def write_inventory(rows: list[dict[str, Any]], summary: dict[str, Any], csv_pat
         group = [row for row in rows if row["target_objective"] == objective]
         detail.extend([
             f"## {objective} ({len(group)} indexed IDs; {sum(r['catalogued'] == 'yes' for r in group)} catalogued)", "",
-            "| Form ID | PDF downloads EN | PDF downloads FR | CRA title (EN) | CRA title (FR) | Purpose candidate EN/FR | Index status | Catalogued | Discovery status EN/FR | Generic status EN/FR | Generic candidate E2E test | Generic E2E fields EN/FR | PDF.js E2E fields EN/FR | Raw PDFs EN/FR | Raw fields EN/FR | Raw fields with geometry EN/FR | Static geometry candidates EN/FR | Semantic fields EN/FR | Static fields EN/FR | Bboxes EN/FR | Read EN/FR | Fill EN/FR | OCR EN | OCR FR | GIFI codes | GIFI schedule labels EN/FR | GIFI guide descriptions EN/FR | Executable logic | PDF rules EN/FR | Landing rules EN/FR | Written rules EN/FR |",
+            "| Form ID | PDF downloads EN | PDF downloads FR | CRA title (EN) | CRA title (FR) | Purpose candidate EN/FR | Index status | Catalogued | Discovery status EN/FR | Generic status EN/FR | Generic candidate E2E test | Generic E2E fields EN/FR | PDF.js E2E fields EN/FR | Raw PDFs EN/FR | Raw fields EN/FR | Raw fields with geometry EN/FR | Static geometry candidates EN/FR | bbox proposals EN/FR | bbox page trees EN/FR | Semantic fields EN/FR | Static fields EN/FR | Bboxes EN/FR | Read EN/FR | Fill EN/FR | OCR EN | OCR FR | GIFI codes | GIFI schedule labels EN/FR | GIFI guide descriptions EN/FR | Executable logic | PDF rules EN/FR | Landing rules EN/FR | Written rules EN/FR |",
             "|---|---|---|---|---|---|---|---:|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|",
         ])
         for row in group:
@@ -819,6 +844,8 @@ def write_inventory(rows: list[dict[str, Any]], summary: dict[str, Any], csv_pat
             raw_fields = f"{row['raw_field_candidates_en']}/{row['raw_field_candidates_fr']}"
             raw_bbox = f"{row['raw_fields_with_geometry_en']}/{row['raw_fields_with_geometry_fr']}"
             raw_static = f"{row['raw_static_geometry_candidates_en']}/{row['raw_static_geometry_candidates_fr']}"
+            bbox_candidates = f"{row['bbox_layout_candidates_en']}/{row['bbox_layout_candidates_fr']}"
+            bbox_trees = f"{row['bbox_page_trees_en']}/{row['bbox_page_trees_fr']}"
             pdf_rules = f"{row['raw_pdf_rule_candidates_en']}/{row['raw_pdf_rule_candidates_fr']}"
             landing_rules = f"{row['landing_rule_candidates_en']}/{row['landing_rule_candidates_fr']}"
             ocr_en = row["ocr_status_en"].replace("|", "\\|")
@@ -826,7 +853,7 @@ def write_inventory(rows: list[dict[str, Any]], summary: dict[str, Any], csv_pat
             gifi_labels = f"{row['gifi_schedule_labels_en']}/{row['gifi_schedule_labels_fr']}"
             gifi_guide = f"{row['gifi_guide_descriptions_en']}/{row['gifi_guide_descriptions_fr']}"
             detail.append(
-                f"| {form_link} | {pdf_links['en']} | {pdf_links['fr']} | {name_en} | {name_fr} | {purposes} | {row['index_status_en']} | {row['catalogued']} | {raw_status} | {generic_status} | {generic_test} | {generic_roundtrip} | {generic_appearance} | {raw_pdfs} | {raw_fields} | {raw_bbox} | {raw_static} | {semantic} | {static} | "
+                f"| {form_link} | {pdf_links['en']} | {pdf_links['fr']} | {name_en} | {name_fr} | {purposes} | {row['index_status_en']} | {row['catalogued']} | {raw_status} | {generic_status} | {generic_test} | {generic_roundtrip} | {generic_appearance} | {raw_pdfs} | {raw_fields} | {raw_bbox} | {raw_static} | {bbox_candidates} | {bbox_trees} | {semantic} | {static} | "
                 f"{bboxes} | {read} | {fill} | {ocr_en} | {ocr_fr} | {row['gifi_code_count']} | {gifi_labels} | {gifi_guide} | {row['executable_rules']} | {pdf_rules} | {landing_rules} | {rules} |"
             )
         detail.append("")

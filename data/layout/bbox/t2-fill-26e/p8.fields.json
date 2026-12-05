@@ -1,0 +1,1045 @@
+{
+ "page": 8,
+ "fields": [
+  {
+   "id": "p8-0",
+   "page": 8,
+   "box": [
+    85,
+    100.0,
+    152,
+    160
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-1",
+   "page": 8,
+   "box": [
+    2086,
+    189.0,
+    2389,
+    249
+   ],
+   "kind": "text",
+   "label": "Base amount Part - I tax = Taxable income (from line 360 on page 3) multiplied by 38% 550",
+   "line_number": "550",
+   "line_number_from": "same line, left",
+   "letter": "A",
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Part tax",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-2",
+   "page": 8,
+   "box": [
+    1474,
+    339.0,
+    1776,
+    399
+   ],
+   "kind": "text",
+   "label": "Taxable income from a personal services business 555",
+   "line_number": "555",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Part tax",
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "Taxable income from personal services business a",
+    "column_header": "X 5%"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-3",
+   "page": 8,
+   "box": [
+    2086,
+    339.0,
+    2389,
+    399
+   ],
+   "kind": "text",
+   "label": "Taxable income from a personal services business 555 X 5% 560",
+   "line_number": "560",
+   "line_number_from": "same line, left",
+   "letter": "B",
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Part tax",
+   "table": {
+    "row": 0,
+    "column": 4,
+    "row_label": "Taxable income from personal services business a",
+    "column_header": "B"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-4",
+   "page": 8,
+   "box": [
+    1378,
+    451.0,
+    1446,
+    511
+   ],
+   "kind": "text",
+   "label": "Additional tax on banks and life insurers from Schedule 68",
+   "line_number": "555",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": "Part tax",
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Additional tax banks and life insurers from Schedule 68 on",
+    "column_header": "555"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-5",
+   "page": 8,
+   "box": [
+    1474,
+    451.0,
+    1885,
+    511
+   ],
+   "kind": "text",
+   "label": "Additional tax on banks and life insurers from Schedule 68",
+   "line_number": "555",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": "Part tax",
+   "table": {
+    "row": 1,
+    "column": 2,
+    "row_label": "Additional tax banks and life insurers from Schedule 68 on",
+    "column_header": "X 5%"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-6",
+   "page": 8,
+   "box": [
+    2086,
+    451.0,
+    2389,
+    511
+   ],
+   "kind": "text",
+   "label": "Additional tax on banks and life insurers from Schedule 68 565",
+   "line_number": "565",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Part tax",
+   "table": {
+    "row": 1,
+    "column": 4,
+    "row_label": "Additional tax banks and life insurers from Schedule 68 on",
+    "column_header": "B"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-7",
+   "page": 8,
+   "box": [
+    1378,
+    514.0,
+    1446,
+    574
+   ],
+   "kind": "text",
+   "label": "Total labour requirements addition to tax.",
+   "line_number": "555",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": "Part tax",
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Total labour requirements addition to tax.",
+    "column_header": "555"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-8",
+   "page": 8,
+   "box": [
+    1474,
+    514.0,
+    1885,
+    574
+   ],
+   "kind": "text",
+   "label": "Total labour requirements addition to tax.",
+   "line_number": "555",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": "Part tax",
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "Total labour requirements addition to tax.",
+    "column_header": "X 5%"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-9",
+   "page": 8,
+   "box": [
+    2086,
+    514.0,
+    2389,
+    574
+   ],
+   "kind": "text",
+   "label": "Total labour requirements addition to tax. 580",
+   "line_number": "580",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Part tax",
+   "table": {
+    "row": 2,
+    "column": 4,
+    "row_label": "Total labour requirements addition to tax.",
+    "column_header": "B"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-10",
+   "page": 8,
+   "box": [
+    1378,
+    576.0,
+    1446,
+    645
+   ],
+   "kind": "text",
+   "label": "Recapture of investment tax credit from Schedule 31",
+   "line_number": "555",
+   "line_number_from": "column header",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": "Part tax",
+   "table": {
+    "row": 3,
+    "column": 1,
+    "row_label": "Recapture of investment tax credit from Schedule 31",
+    "column_header": "555"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-11",
+   "page": 8,
+   "box": [
+    1474,
+    576.0,
+    1885,
+    645
+   ],
+   "kind": "text",
+   "label": "Recapture of investment tax credit from Schedule 31",
+   "line_number": "555",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": "Part tax",
+   "table": {
+    "row": 3,
+    "column": 2,
+    "row_label": "Recapture of investment tax credit from Schedule 31",
+    "column_header": "X 5%"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-12",
+   "page": 8,
+   "box": [
+    2086,
+    576.0,
+    2389,
+    636
+   ],
+   "kind": "text",
+   "label": "Recapture of investment tax credit from Schedule 31 602",
+   "line_number": "602",
+   "line_number_from": "same line, left",
+   "letter": "E",
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Part tax",
+   "table": {
+    "row": 3,
+    "column": 4,
+    "row_label": "Recapture of investment tax credit from Schedule 31",
+    "column_header": "B"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-13",
+   "page": 8,
+   "box": [
+    1624,
+    776.0,
+    1926,
+    836
+   ],
+   "kind": "text",
+   "label": "Aggregate investment income from line 440 on page 6",
+   "line_number": "440",
+   "line_number_from": "same line, left",
+   "letter": "F",
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Part tax",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-14",
+   "page": 8,
+   "box": [
+    1624,
+    785.0,
+    1926,
+    845
+   ],
+   "kind": "text",
+   "label": "Aggregate investment income from line 440 on page 6",
+   "line_number": "440",
+   "line_number_from": "same line, left",
+   "letter": "F",
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Part tax",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-15",
+   "page": 8,
+   "box": [
+    1199,
+    864.0,
+    1501,
+    924
+   ],
+   "kind": "text",
+   "label": "Taxable income from line 360 on page 3",
+   "line_number": "360",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Part tax",
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Taxable income from line 360 on page 3 Deduct:",
+    "column_header": "5"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-16",
+   "page": 8,
+   "box": [
+    1199,
+    1000.0,
+    1501,
+    1060
+   ],
+   "kind": "text",
+   "label": "Amount is the least* from line 400, 405, 410, or 428 on page 4, whichever",
+   "line_number": "428",
+   "line_number_from": "same line, left",
+   "letter": "H",
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Part tax",
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Amount from line 400, 405, 410, 428 4, whichever or on page is the least* (amount G Net amount minus amount",
+    "column_header": "5"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-17",
+   "page": 8,
+   "box": [
+    1199,
+    1076.0,
+    1501,
+    1136
+   ],
+   "kind": "text",
+   "label": "H)",
+   "line_number": "428",
+   "line_number_from": "list heading",
+   "letter": "H",
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Part tax",
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Amount from line 400, 405, 410, 428 4, whichever or on page is the least* (amount G Net amount minus amount",
+    "column_header": "5"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-18",
+   "page": 8,
+   "box": [
+    1199,
+    1085.0,
+    1501,
+    1145
+   ],
+   "kind": "text",
+   "label": "H)",
+   "line_number": "428",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Part tax",
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Amount from line 400, 405, 410, 428 4, whichever or on page is the least* (amount G Net amount minus amount",
+    "column_header": "5"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-19",
+   "page": 8,
+   "box": [
+    1624,
+    1076.0,
+    1926,
+    1136
+   ],
+   "kind": "text",
+   "label": "H)",
+   "line_number": "428",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Part tax",
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Amount from line 400, 405, 410, 428 4, whichever or on page is the least* (amount G Net amount minus amount",
+    "column_header": "5"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-20",
+   "page": 8,
+   "box": [
+    1624,
+    1085.0,
+    1926,
+    1145
+   ],
+   "kind": "text",
+   "label": "H)",
+   "line_number": "428",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Part tax",
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Amount from line 400, 405, 410, 428 4, whichever or on page is the least* (amount G Net amount minus amount",
+    "column_header": "5"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-21",
+   "page": 8,
+   "box": [
+    2086,
+    1200.0,
+    2389,
+    1260
+   ],
+   "kind": "text",
+   "label": "Refundable tax on CCPC's or substantive CCPC's investment income I 10 2/3% of whichever is less: amount F or amount I I 604",
+   "line_number": "604",
+   "line_number_from": "same line, left",
+   "letter": "U",
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Part tax",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-22",
+   "page": 8,
+   "box": [
+    2086,
+    1276.0,
+    2389,
+    1336
+   ],
+   "kind": "text",
+   "label": "Subtotal (add amounts A to E and J)",
+   "line_number": "604",
+   "line_number_from": "list heading",
+   "letter": "K",
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Part tax",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-23",
+   "page": 8,
+   "box": [
+    1624,
+    1376.0,
+    1926,
+    1436
+   ],
+   "kind": "text",
+   "label": "Small business deduction from line 430 on page 4",
+   "line_number": "430",
+   "line_number_from": "same line, left",
+   "letter": "L",
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Part tax",
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Small business deduction from line 430 4 on page",
+    "column_header": "L"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-24",
+   "page": 8,
+   "box": [
+    1624,
+    1439,
+    1926,
+    1486
+   ],
+   "kind": "text",
+   "label": "Federal tax abatement 608",
+   "line_number": "608",
+   "line_number_from": "same line, left",
+   "letter": "L",
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Part tax",
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Federal tax abatement",
+    "column_header": "L"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-25",
+   "page": 8,
+   "box": [
+    1624,
+    1514.0,
+    1926,
+    1574
+   ],
+   "kind": "text",
+   "label": "deduction Manufacturing from and Schedule processing 27 profits deduction and zero-emission technology manufacturing 616",
+   "line_number": "616",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Part tax",
+   "table": {
+    "row": 2,
+    "column": 1,
+    "row_label": "Manufacturing and processing profits deduction and zero-emission technology manufacturing deduction from Schedule 27",
+    "column_header": "L"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-26",
+   "page": 8,
+   "box": [
+    1624,
+    1689.0,
+    1926,
+    1749
+   ],
+   "kind": "text",
+   "label": "Federal foreign non-business income tax credit from Schedule 21 - 632",
+   "line_number": "632",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Part tax",
+   "table": {
+    "row": 3,
+    "column": 1,
+    "row_label": "Federal foreign non-business income tax credit from Schedule 21 -",
+    "column_header": "L"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-27",
+   "page": 8,
+   "box": [
+    1624,
+    1751,
+    1926,
+    1799
+   ],
+   "kind": "text",
+   "label": "Federal foreign business income tax credit from Schedule 21 636",
+   "line_number": "636",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Part tax",
+   "table": {
+    "row": 4,
+    "column": 1,
+    "row_label": "Federal foreign business income tax credit from Schedule 21",
+    "column_header": "L"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-28",
+   "page": 8,
+   "box": [
+    1624,
+    1801,
+    1926,
+    1849
+   ],
+   "kind": "text",
+   "label": "General tax reduction for CCPCS from amount I I on page 5 638",
+   "line_number": "638",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Part tax",
+   "table": {
+    "row": 5,
+    "column": 1,
+    "row_label": "General tax reduction for CCPCS from amount I 5 on page I",
+    "column_header": "L"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-29",
+   "page": 8,
+   "box": [
+    1624,
+    1851,
+    1926,
+    1899
+   ],
+   "kind": "text",
+   "label": "General tax reduction from amount P on page 5 639",
+   "line_number": "639",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Part tax",
+   "table": {
+    "row": 6,
+    "column": 1,
+    "row_label": "General reduction from P tax amount on page 5",
+    "column_header": "L"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-30",
+   "page": 8,
+   "box": [
+    1624,
+    1901,
+    1926,
+    1949
+   ],
+   "kind": "text",
+   "label": "Federal logging tax credit from Schedule 21 640",
+   "line_number": "640",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Part tax",
+   "table": {
+    "row": 7,
+    "column": 1,
+    "row_label": "Federal logging tax credit from Schedule 21",
+    "column_header": "L"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-31",
+   "page": 8,
+   "box": [
+    1624,
+    1951,
+    1926,
+    1999
+   ],
+   "kind": "text",
+   "label": "Eligible Canadian bank deduction under section 125.21 641",
+   "line_number": "641",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Part tax",
+   "table": {
+    "row": 8,
+    "column": 1,
+    "row_label": "Eligible Canadian bank deduction under section 125.21",
+    "column_header": "L"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-32",
+   "page": 8,
+   "box": [
+    1624,
+    2001,
+    1926,
+    2049
+   ],
+   "kind": "text",
+   "label": "Federal qualifying environmental trust tax credit - 648",
+   "line_number": "648",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Part tax",
+   "table": {
+    "row": 9,
+    "column": 1,
+    "row_label": "Federal qualifying environmental credit trust tax -",
+    "column_header": "L"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-33",
+   "page": 8,
+   "box": [
+    1624,
+    2051,
+    1926,
+    2098
+   ],
+   "kind": "text",
+   "label": "Investment tax credit from Schedule 31 652",
+   "line_number": "652",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Part tax",
+   "table": {
+    "row": 10,
+    "column": 1,
+    "row_label": "Schedule Investment tax credit from 31",
+    "column_header": "L"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p8-34",
+   "page": 8,
+   "box": [
+    1624,
+    1576,
+    1926,
+    1624
+   ],
+   "kind": "text",
+   "label": "Investment corporation deduction - 620",
+   "line_number": "620",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Part tax",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-35",
+   "page": 8,
+   "box": [
+    961,
+    1626.0,
+    1264,
+    1686
+   ],
+   "kind": "text",
+   "label": "Taxed capital gains 624",
+   "line_number": "624",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Part tax",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-36",
+   "page": 8,
+   "box": [
+    1624,
+    2102,
+    1926,
+    2149
+   ],
+   "kind": "text",
+   "label": "Subtotal",
+   "line_number": "652",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Part tax",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-37",
+   "page": 8,
+   "box": [
+    1624,
+    2102,
+    1926,
+    2157
+   ],
+   "kind": "text",
+   "label": "Subtotal",
+   "line_number": "652",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Part tax",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-38",
+   "page": 8,
+   "box": [
+    2099,
+    2088.0,
+    2401,
+    2148
+   ],
+   "kind": "text",
+   "label": "Subtotal",
+   "line_number": "652",
+   "line_number_from": "same line, left",
+   "letter": "M",
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Part tax",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-39",
+   "page": 8,
+   "box": [
+    2099,
+    2164.0,
+    2401,
+    2224
+   ],
+   "kind": "text",
+   "label": "Part I tax payable I- Amount K minus amount M",
+   "line_number": "652",
+   "line_number_from": "list heading",
+   "letter": "N",
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Part tax",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-40",
+   "page": 8,
+   "box": [
+    2099,
+    2172.0,
+    2401,
+    2232
+   ],
+   "kind": "text",
+   "label": "Part I tax payable I- Amount K minus amount M",
+   "line_number": "652",
+   "line_number_from": "list heading",
+   "letter": "N",
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Part tax",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-41",
+   "page": 8,
+   "box": [
+    86,
+    2389.0,
+    2464,
+    2449
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": "Part tax",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-42",
+   "page": 8,
+   "box": [
+    85,
+    2475.0,
+    152,
+    2535
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-43",
+   "page": 8,
+   "box": [
+    485,
+    2475.0,
+    2465,
+    2535
+   ],
+   "kind": "text",
+   "label": "Privacy notice",
+   "line_number": "700",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p8-44",
+   "page": 8,
+   "box": [
+    86,
+    2803,
+    2464,
+    2861
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  }
+ ]
+}

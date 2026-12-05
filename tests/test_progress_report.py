@@ -272,6 +272,8 @@ def test_inventory_builder_counts_raw_bilingual_intake_without_approving_semanti
     }
     assert stages["Raw PDF field candidates extracted"]["both_languages"] == 1
     assert stages["Raw field candidates with bbox"]["both_languages"] == 1
+    assert stages["bbox field regions imported"]["both_languages"] == 0
+    assert stages["bbox page trees persisted"]["both_languages"] == 0
     assert stages["Normalized semantic fields persisted"]["both_languages"] == 0
     assert stages["Read-supported mapped scope"]["both_languages"] == 0
     assert stages["Fill-supported mapped scope"]["both_languages"] == 0
@@ -305,10 +307,13 @@ def test_inventory_builder_counts_raw_bilingual_intake_without_approving_semanti
         "generic_roundtrip_status_en", "generic_roundtrip_status_fr",
         "generic_appearance_status_en", "generic_appearance_status_fr",
         "generic_e2e_test_file", "generic_e2e_test_name",
+        "bbox_layout_candidates_en", "bbox_layout_candidates_fr",
+        "bbox_page_trees_en", "bbox_page_trees_fr",
     } <= columns
     markdown = markdown_path.with_name("coverage-forms.md").read_text()
     assert "| Form ID |" in markdown and "| GIFI codes |" in markdown
     assert "PDF downloads EN" in markdown
+    assert "bbox proposals EN/FR" in markdown
     assert "https://www.canada.ca/content/dam/cra-arc/t183-en.pdf" in markdown
     summary_markdown = markdown_path.read_text()
     assert "## Forms reaching each pipeline stage" in summary_markdown

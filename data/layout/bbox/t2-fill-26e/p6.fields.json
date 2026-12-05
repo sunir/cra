@@ -1,0 +1,480 @@
+{
+ "page": 6,
+ "fields": [
+  {
+   "id": "p6-0",
+   "page": 6,
+   "box": [
+    98,
+    75.0,
+    150,
+    135
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p6-1",
+   "page": 6,
+   "box": [
+    755,
+    308.0,
+    1070,
+    368
+   ],
+   "kind": "text",
+   "label": "from Aggregate Schedule investment 7 income 440",
+   "line_number": "440",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p6-2",
+   "page": 6,
+   "box": [
+    2092,
+    308.0,
+    2408,
+    368
+   ],
+   "kind": "text",
+   "label": "from Aggregate Schedule investment 7 income 440 X 30 2/3% =",
+   "line_number": "440",
+   "line_number_from": "same line, left",
+   "letter": "A",
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p6-3",
+   "page": 6,
+   "box": [
+    1511,
+    395.0,
+    1833,
+    455
+   ],
+   "kind": "text",
+   "label": "Foreign non-business income tax credit from line 632 on page 8.",
+   "line_number": "632",
+   "line_number_from": "same line, left",
+   "letter": "B",
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p6-4",
+   "page": 6,
+   "box": [
+    755,
+    483.0,
+    1070,
+    543
+   ],
+   "kind": "text",
+   "label": "from Foreign Schedule investment 7 income 445",
+   "line_number": "445",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p6-5",
+   "page": 6,
+   "box": [
+    1511,
+    482.0,
+    1839,
+    542
+   ],
+   "kind": "text",
+   "label": "from Foreign Schedule investment 7 income 445 X 8% i",
+   "line_number": "445",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p6-6",
+   "page": 6,
+   "box": [
+    1511,
+    546,
+    1839,
+    605
+   ],
+   "kind": "text",
+   "label": "Subtotal (amount B minus amount C) (if negative, enter \"0\")",
+   "line_number": "632",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p6-7",
+   "page": 6,
+   "box": [
+    2086,
+    544.0,
+    2414,
+    604
+   ],
+   "kind": "text",
+   "label": "Subtotal (amount B minus amount C) (if negative, enter \"0\")",
+   "line_number": "632",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p6-8",
+   "page": 6,
+   "box": [
+    2086,
+    633.0,
+    2414,
+    693
+   ],
+   "kind": "text",
+   "label": "Amount A minus amount D (if negative, enter \"0\").",
+   "line_number": "632",
+   "line_number_from": "list heading",
+   "letter": "I",
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p6-9",
+   "page": 6,
+   "box": [
+    1511,
+    745.0,
+    1833,
+    805
+   ],
+   "kind": "text",
+   "label": "Taxable income from line 360 on page 3",
+   "line_number": "360",
+   "line_number_from": "same line, left",
+   "letter": "F",
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p6-10",
+   "page": 6,
+   "box": [
+    1105,
+    920.0,
+    1420,
+    980
+   ],
+   "kind": "text",
+   "label": "whichever Amount from is the line least 400, * 405, 410, or 428 on page 4,",
+   "line_number": "428",
+   "line_number_from": "same line, left",
+   "letter": "G",
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p6-11",
+   "page": 6,
+   "box": [
+    555,
+    1058.0,
+    820,
+    1118
+   ],
+   "kind": "text",
+   "label": "line income 632 tax on credit page 8 from -",
+   "line_number": "632",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p6-12",
+   "page": 6,
+   "box": [
+    1105,
+    1058.0,
+    1420,
+    1118
+   ],
+   "kind": "text",
+   "label": "line income 632 tax on credit page 8 from - X 75/29",
+   "line_number": "632",
+   "line_number_from": "same line, left",
+   "letter": "H",
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p6-13",
+   "page": 6,
+   "box": [
+    555,
+    1208.0,
+    820,
+    1268
+   ],
+   "kind": "text",
+   "label": "on page 8",
+   "line_number": "636",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p6-14",
+   "page": 6,
+   "box": [
+    1099,
+    1207.0,
+    1420,
+    1267
+   ],
+   "kind": "text",
+   "label": "X 4",
+   "line_number": "636",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p6-15",
+   "page": 6,
+   "box": [
+    1099,
+    1295.0,
+    1420,
+    1355
+   ],
+   "kind": "text",
+   "label": "Subtotal (add amounts G to I)",
+   "line_number": "428",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p6-16",
+   "page": 6,
+   "box": [
+    1511,
+    1294.0,
+    1833,
+    1354
+   ],
+   "kind": "text",
+   "label": "Subtotal (add amounts G to I)",
+   "line_number": "428",
+   "line_number_from": "list heading",
+   "letter": "J",
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p6-17",
+   "page": 6,
+   "box": [
+    1511,
+    1408.0,
+    1833,
+    1468
+   ],
+   "kind": "text",
+   "label": "Subtotal (amount F minus amount J)",
+   "line_number": "636",
+   "line_number_from": "list heading",
+   "letter": "K",
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p6-18",
+   "page": 6,
+   "box": [
+    2086,
+    1408.0,
+    2414,
+    1468
+   ],
+   "kind": "text",
+   "label": "Subtotal (amount F minus amount J) K - X 30 2/3% =l",
+   "line_number": "636",
+   "line_number_from": "list heading",
+   "letter": "L",
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p6-19",
+   "page": 6,
+   "box": [
+    1999,
+    1520.0,
+    2063,
+    1583
+   ],
+   "kind": "text",
+   "label": "Part - tax payable minus investment tax credit refund (line 700 minus line 780 from page 9)",
+   "line_number": "780",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Part tax payable minus investment tax credit refund (line 700 minus line 780 from 9) page -",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p6-20",
+   "page": 6,
+   "box": [
+    2086,
+    1520.0,
+    2414,
+    1580
+   ],
+   "kind": "text",
+   "label": "Part - tax payable minus investment tax credit refund (line 700 minus line 780 from page 9)",
+   "line_number": "780",
+   "line_number_from": "same line, left",
+   "letter": "M",
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "Part tax payable minus investment tax credit refund (line 700 minus line 780 from 9) page -",
+    "column_header": "M"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p6-21",
+   "page": 6,
+   "box": [
+    2086,
+    1620.0,
+    2414,
+    1680
+   ],
+   "kind": "text",
+   "label": "Refundable portion of Part I - tax - - Amount E, L, or M, whichever is the least - 450",
+   "line_number": "450",
+   "line_number_from": "same line, left",
+   "letter": "N",
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 2,
+    "row_label": "Refundable portion of Part I Amount E, L, M, whichever is the least tax or - - - -",
+    "column_header": "M"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p6-22",
+   "page": 6,
+   "box": [
+    99,
+    1826.0,
+    2476,
+    1886
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  }
+ ]
+}

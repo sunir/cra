@@ -1,0 +1,1515 @@
+{
+ "page": 1,
+ "fields": [
+  {
+   "id": "p1-0",
+   "page": 1,
+   "box": [
+    1953,
+    155,
+    2019,
+    270
+   ],
+   "kind": "text",
+   "label": "T2 Corporation (2025 and later Income tax Tax years) Return",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "T2 Corporation Income Tax Return (2025 and later tax years)",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-1",
+   "page": 1,
+   "box": [
+    2025,
+    270,
+    2464,
+    311
+   ],
+   "kind": "text",
+   "label": "This form serves as a federal, provincial, and territorial corporation income tax return, unless the corporation is located in",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 2,
+    "row_label": "This form federal, provincial, and territorial corporation income tax return, unless the corporation is located in serves as a Quebec Alberta. If the corporation is located in of these provinces, have to file separate provincial or one you a T2SHORT, corporation return. A shorter version of the return, the is available for eligible corporations. All legislative references on this return are to the federal Income Tax Act and Income Tax Regulations. This return may contain changes that had become law the time of publication. not yet at Send (GIFI), one completed copy of this return, including schedules and the General Index of Financial Information to your",
+    "column_header": "Code 2501 Protected B when completed"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-2",
+   "page": 1,
+   "box": [
+    1949,
+    526.0,
+    2464,
+    586
+   ],
+   "kind": "text",
+   "label": "tax centre. You have to file the return within six months after the end of the corporation's tax year.",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-3",
+   "page": 1,
+   "box": [
+    85,
+    625.0,
+    152,
+    685
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-4",
+   "page": 1,
+   "box": [
+    460,
+    631,
+    2465,
+    685
+   ],
+   "kind": "text",
+   "label": "Identification",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-5",
+   "page": 1,
+   "box": [
+    199,
+    820,
+    1201,
+    874
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": "002",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Corporation's name"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-6",
+   "page": 1,
+   "box": [
+    199,
+    876,
+    1201,
+    924
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": "002",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 0,
+    "row_label": null,
+    "column_header": "Corporation's name"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-7",
+   "page": 1,
+   "box": [
+    1424,
+    919,
+    1726,
+    974
+   ],
+   "kind": "text",
+   "label": "Address of head office 060",
+   "line_number": "060",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-8",
+   "page": 1,
+   "box": [
+    2074,
+    919,
+    2376,
+    974
+   ],
+   "kind": "text",
+   "label": "Address of head office 060 061",
+   "line_number": "061",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-9",
+   "page": 1,
+   "box": [
+    203,
+    1114.0,
+    1197,
+    1174
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": "011",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-10",
+   "page": 1,
+   "box": [
+    913,
+    1015,
+    962,
+    1065
+   ],
+   "kind": "tick",
+   "label": "Yes",
+   "line_number": "010",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": "Yes"
+  },
+  {
+   "id": "p1-11",
+   "page": 1,
+   "box": [
+    1150,
+    1015,
+    1200,
+    1065
+   ],
+   "kind": "tick",
+   "label": "No",
+   "line_number": "010",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": "No"
+  },
+  {
+   "id": "p1-12",
+   "page": 1,
+   "box": [
+    203,
+    1176,
+    1197,
+    1224
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": "012",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-13",
+   "page": 1,
+   "box": [
+    199,
+    1270,
+    675,
+    1324
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": "015",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-14",
+   "page": 1,
+   "box": [
+    750,
+    1268,
+    1201,
+    1324
+   ],
+   "kind": "text",
+   "label": "015 City 016",
+   "line_number": "016",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-15",
+   "page": 1,
+   "box": [
+    175,
+    1370,
+    675,
+    1424
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": "017",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-16",
+   "page": 1,
+   "box": [
+    2163,
+    1352,
+    2212,
+    1402
+   ],
+   "kind": "tick",
+   "label": "017 Country (other than Canada) 018 Postal or ZIP code tax subsection year-end 249(3.1)? according to 066 Yes",
+   "line_number": "066",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": "Yes"
+  },
+  {
+   "id": "p1-17",
+   "page": 1,
+   "box": [
+    2388,
+    1352,
+    2437,
+    1402
+   ],
+   "kind": "tick",
+   "label": "017 Country (other than Canada) 018 Postal or ZIP code tax subsection year-end 249(3.1)? according to 066 Yes No",
+   "line_number": "066",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": "No"
+  },
+  {
+   "id": "p1-18",
+   "page": 1,
+   "box": [
+    913,
+    1515,
+    962,
+    1565
+   ],
+   "kind": "tick",
+   "label": "last Has time this address the CRA changed was notified? since the 020 Yes",
+   "line_number": "020",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": "Yes"
+  },
+  {
+   "id": "p1-19",
+   "page": 1,
+   "box": [
+    1150,
+    1515,
+    1200,
+    1565
+   ],
+   "kind": "tick",
+   "label": "No",
+   "line_number": "020",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": "No"
+  },
+  {
+   "id": "p1-20",
+   "page": 1,
+   "box": [
+    2163,
+    1490,
+    2212,
+    1540
+   ],
+   "kind": "tick",
+   "label": "Yes",
+   "line_number": "067",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": "Yes"
+  },
+  {
+   "id": "p1-21",
+   "page": 1,
+   "box": [
+    2388,
+    1490,
+    2437,
+    1540
+   ],
+   "kind": "tick",
+   "label": "No",
+   "line_number": "067",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": "No"
+  },
+  {
+   "id": "p1-22",
+   "page": 1,
+   "box": [
+    203,
+    1676,
+    1197,
+    1724
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": "022",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-23",
+   "page": 1,
+   "box": [
+    2161,
+    1564,
+    2214,
+    1601
+   ],
+   "kind": "text",
+   "label": "If yes, complete lines 021 to 028. Is this the first year of filing after:",
+   "line_number": "021",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-24",
+   "page": 1,
+   "box": [
+    2163,
+    1602,
+    2212,
+    1652
+   ],
+   "kind": "tick",
+   "label": "Yes",
+   "line_number": "070",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": "Yes"
+  },
+  {
+   "id": "p1-25",
+   "page": 1,
+   "box": [
+    2163,
+    1652,
+    2212,
+    1702
+   ],
+   "kind": "tick",
+   "label": "Yes",
+   "line_number": "071",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": "Yes"
+  },
+  {
+   "id": "p1-26",
+   "page": 1,
+   "box": [
+    2386,
+    1564,
+    2439,
+    1601
+   ],
+   "kind": "text",
+   "label": "If yes, complete lines 021 to 028. Is this the first year of filing after:",
+   "line_number": "021",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-27",
+   "page": 1,
+   "box": [
+    2388,
+    1602,
+    2437,
+    1652
+   ],
+   "kind": "tick",
+   "label": "No",
+   "line_number": "070",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": "No"
+  },
+  {
+   "id": "p1-28",
+   "page": 1,
+   "box": [
+    2388,
+    1652,
+    2437,
+    1702
+   ],
+   "kind": "tick",
+   "label": "No",
+   "line_number": "071",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": "No"
+  },
+  {
+   "id": "p1-29",
+   "page": 1,
+   "box": [
+    203,
+    1726,
+    1197,
+    1774
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": "023",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-30",
+   "page": 1,
+   "box": [
+    199,
+    1820,
+    675,
+    1874
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": "025",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-31",
+   "page": 1,
+   "box": [
+    175,
+    1920,
+    675,
+    1974
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": "027",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-32",
+   "page": 1,
+   "box": [
+    750,
+    1818,
+    1201,
+    1874
+   ],
+   "kind": "text",
+   "label": "025 City 026",
+   "line_number": "026",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-33",
+   "page": 1,
+   "box": [
+    2163,
+    1840,
+    2212,
+    1890
+   ],
+   "kind": "tick",
+   "label": "Yes",
+   "line_number": "072",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": "Yes"
+  },
+  {
+   "id": "p1-34",
+   "page": 1,
+   "box": [
+    2388,
+    1840,
+    2437,
+    1890
+   ],
+   "kind": "tick",
+   "label": "No",
+   "line_number": "072",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": "No"
+  },
+  {
+   "id": "p1-35",
+   "page": 1,
+   "box": [
+    2163,
+    1990,
+    2212,
+    2040
+   ],
+   "kind": "tick",
+   "label": "Location of books and records (if different from head office address) amalgamation? Is this the final tax year before 076 Yes",
+   "line_number": "076",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": "Yes"
+  },
+  {
+   "id": "p1-36",
+   "page": 1,
+   "box": [
+    2388,
+    1990,
+    2437,
+    2040
+   ],
+   "kind": "tick",
+   "label": "Location of books and records (if different from head office address) amalgamation? Is this the final tax year before 076 Yes No",
+   "line_number": "076",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": "No"
+  },
+  {
+   "id": "p1-37",
+   "page": 1,
+   "box": [
+    913,
+    2065,
+    962,
+    2115
+   ],
+   "kind": "tick",
+   "label": "last Has time this address the CRA changed was notified? since the 030 Yes",
+   "line_number": "030",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": "Yes"
+  },
+  {
+   "id": "p1-38",
+   "page": 1,
+   "box": [
+    1138,
+    2065,
+    1187,
+    2115
+   ],
+   "kind": "tick",
+   "label": "last Has time this address the CRA changed was notified? since the 030 Yes No",
+   "line_number": "030",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": "No"
+  },
+  {
+   "id": "p1-39",
+   "page": 1,
+   "box": [
+    2163,
+    2090,
+    2212,
+    2140
+   ],
+   "kind": "tick",
+   "label": "Yes",
+   "line_number": "078",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": "Yes"
+  },
+  {
+   "id": "p1-40",
+   "page": 1,
+   "box": [
+    2388,
+    2090,
+    2437,
+    2140
+   ],
+   "kind": "tick",
+   "label": "No",
+   "line_number": "078",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": "No"
+  },
+  {
+   "id": "p1-41",
+   "page": 1,
+   "box": [
+    203,
+    2182,
+    1197,
+    2236
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": "031",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-42",
+   "page": 1,
+   "box": [
+    203,
+    2239,
+    1197,
+    2286
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": "032",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-43",
+   "page": 1,
+   "box": [
+    2028,
+    2214.0,
+    2447,
+    2274
+   ],
+   "kind": "text",
+   "label": "032 031 currency section 261, used state the functional 079",
+   "line_number": "079",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-44",
+   "page": 1,
+   "box": [
+    199,
+    2332,
+    675,
+    2386
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": "035",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-45",
+   "page": 1,
+   "box": [
+    750,
+    2331,
+    1201,
+    2386
+   ],
+   "kind": "text",
+   "label": "035 City 036",
+   "line_number": "036",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-46",
+   "page": 1,
+   "box": [
+    2163,
+    2327,
+    2212,
+    2377
+   ],
+   "kind": "tick",
+   "label": "Yes",
+   "line_number": "080",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": "Yes"
+  },
+  {
+   "id": "p1-47",
+   "page": 1,
+   "box": [
+    2388,
+    2327,
+    2437,
+    2377
+   ],
+   "kind": "tick",
+   "label": "No",
+   "line_number": "080",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": "No"
+  },
+  {
+   "id": "p1-48",
+   "page": 1,
+   "box": [
+    175,
+    2432,
+    675,
+    2486
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": "037",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-49",
+   "page": 1,
+   "box": [
+    750,
+    2426.0,
+    1226,
+    2486
+   ],
+   "kind": "text",
+   "label": "037 Country (other Canada) 038",
+   "line_number": "038",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-50",
+   "page": 1,
+   "box": [
+    1366,
+    2476.0,
+    2464,
+    2536
+   ],
+   "kind": "text",
+   "label": "040 Type of corporation at the end of the tax year (tick one) 081",
+   "line_number": "081",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-51",
+   "page": 1,
+   "box": [
+    138,
+    2575,
+    187,
+    2625
+   ],
+   "kind": "tick",
+   "label": "",
+   "line_number": "040",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": "1 Canadian-controlled private corporation (CCPC)"
+  },
+  {
+   "id": "p1-52",
+   "page": 1,
+   "box": [
+    138,
+    2638,
+    187,
+    2687
+   ],
+   "kind": "tick",
+   "label": "",
+   "line_number": "040",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": "2 Other private corporation"
+  },
+  {
+   "id": "p1-53",
+   "page": 1,
+   "box": [
+    138,
+    2700,
+    187,
+    2750
+   ],
+   "kind": "tick",
+   "label": "",
+   "line_number": "040",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": "3 Public corporation"
+  },
+  {
+   "id": "p1-54",
+   "page": 1,
+   "box": [
+    2163,
+    2615,
+    2212,
+    2665
+   ],
+   "kind": "tick",
+   "label": "Yes",
+   "line_number": "082",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": "Yes"
+  },
+  {
+   "id": "p1-55",
+   "page": 1,
+   "box": [
+    2388,
+    2615,
+    2437,
+    2665
+   ],
+   "kind": "tick",
+   "label": "No",
+   "line_number": "082",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": "No"
+  },
+  {
+   "id": "p1-56",
+   "page": 1,
+   "box": [
+    138,
+    2763,
+    187,
+    2812
+   ],
+   "kind": "tick",
+   "label": "",
+   "line_number": "040",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": "4 Corporation controlled by a public corporation"
+  },
+  {
+   "id": "p1-57",
+   "page": 1,
+   "box": [
+    138,
+    2825,
+    187,
+    2875
+   ],
+   "kind": "tick",
+   "label": "",
+   "line_number": "040",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 0,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": "5 Other corporation (specify)"
+  },
+  {
+   "id": "p1-58",
+   "page": 1,
+   "box": [
+    641,
+    2814.0,
+    1197,
+    2874
+   ],
+   "kind": "text",
+   "label": "5 Other corporation (specify)",
+   "line_number": "040",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": null,
+    "column_header": "4 Corporation controlled by public corporation a"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-59",
+   "page": 1,
+   "box": [
+    1388,
+    2850,
+    1437,
+    2900
+   ],
+   "kind": "tick",
+   "label": "5 Other corporation (specify) 085",
+   "line_number": "085",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": "1"
+  },
+  {
+   "id": "p1-60",
+   "page": 1,
+   "box": [
+    799,
+    2944,
+    1101,
+    2999
+   ],
+   "kind": "text",
+   "label": "effective during the date tax of year, the provide change the 043",
+   "line_number": "043",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-61",
+   "page": 1,
+   "box": [
+    1388,
+    2900,
+    1437,
+    2950
+   ],
+   "kind": "tick",
+   "label": "during If the type the of tax corporation year, provide changed the Year Month Day",
+   "line_number": "085",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": "2 Exempt under paragraph 149(1)()"
+  },
+  {
+   "id": "p1-62",
+   "page": 1,
+   "box": [
+    1388,
+    2950,
+    1437,
+    3000
+   ],
+   "kind": "tick",
+   "label": "effective during the date tax of year, the provide change the 043",
+   "line_number": "043",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": "4 Exempt under other paragraphs of section 149"
+  },
+  {
+   "id": "p1-63",
+   "page": 1,
+   "box": [
+    162,
+    3014.0,
+    875,
+    3074
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-64",
+   "page": 1,
+   "box": [
+    1712,
+    3014.0,
+    2464,
+    3074
+   ],
+   "kind": "text",
+   "label": "Do not use this area",
+   "line_number": "085",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-65",
+   "page": 1,
+   "box": [
+    162,
+    3076,
+    875,
+    3124
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": "095",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-66",
+   "page": 1,
+   "box": [
+    950,
+    3076,
+    1637,
+    3124
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": "096",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-67",
+   "page": 1,
+   "box": [
+    1712,
+    3076,
+    2464,
+    3124
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": "898",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p1-68",
+   "page": 1,
+   "box": [
+    2162.5,
+    1102.0,
+    2212.5,
+    1152.0
+   ],
+   "kind": "tick",
+   "label": "Yes",
+   "line_number": "063",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Yes",
+    "column_header": null
+   },
+   "tick_label": "Yes"
+  },
+  {
+   "id": "p1-69",
+   "page": 1,
+   "box": [
+    2387.5,
+    1102.0,
+    2437.5,
+    1152.0
+   ],
+   "kind": "tick",
+   "label": "Yes No",
+   "line_number": "063",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 0,
+    "column": 3,
+    "row_label": "Yes",
+    "column_header": null
+   },
+   "tick_label": "No"
+  },
+  {
+   "id": "p1-70",
+   "page": 1,
+   "box": [
+    2381.2,
+    1152.0,
+    2437.5,
+    1262.5
+   ],
+   "kind": "text",
+   "label": "Year Month Day",
+   "line_number": "065",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 3,
+    "row_label": null,
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p1-71",
+   "page": 1,
+   "box": [
+    2381.2,
+    1162.5,
+    2437.5,
+    1262.5
+   ],
+   "kind": "text",
+   "label": "Year Month Day",
+   "line_number": "065",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 3,
+    "row_label": "Year Month Day",
+    "column_header": null
+   },
+   "tick_label": null
+  }
+ ]
+}

@@ -1,0 +1,7851 @@
+{
+ "counts": {
+  "controls": 368,
+  "buttons": 22,
+  "matched": 334,
+  "unmatched": 12,
+  "matched_kind_agrees": 330,
+  "records": 442,
+  "records_with_no_control": 108,
+  "records_by_confidence": {
+   "sure": 397,
+   "likely": 0,
+   "review": 45
+  },
+  "sure_records_with_a_control": 334
+ },
+ "controls": [
+  {
+   "control_index": 0,
+   "field_name": "form1[0].#pageSet[0].Page1[0].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 1,
+   "box": [
+    2125.0,
+    12.5,
+    2462.5,
+    62.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 1,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].BusinessNumber_Comb_NoCaption_Adv_EN[0].BusinessNumber_RC1[0]",
+   "field_type": "Text",
+   "tooltip": "Line 001. First 9 digits of the business number. ",
+   "page": 1,
+   "box": [
+    1104.2,
+    704.2,
+    1545.8,
+    745.8
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 2,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].BusinessNumber_Comb_NoCaption_Adv_EN[0].BusinessNumber_RC[0]",
+   "field_type": "Text",
+   "tooltip": "BusinessNumber_RC",
+   "page": 1,
+   "box": [
+    1552.1,
+    704.2,
+    1645.8,
+    745.8
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 3,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].BusinessNumber_Comb_NoCaption_Adv_EN[0].BusinessNumber_RC2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 001. Last 4 digits of the business number.",
+   "page": 1,
+   "box": [
+    1654.2,
+    704.2,
+    1845.8,
+    745.8
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 4,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Left_sub[0].Field_002_line1[0]",
+   "field_type": "Text",
+   "tooltip": "Line 002. Corporation's name line 1. ",
+   "page": 1,
+   "box": [
+    200.0,
+    829.2,
+    1200.0,
+    875.0
+   ],
+   "match": "matched",
+   "record": "p1-5",
+   "iou": 0.814,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 5,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Left_sub[0].Field_002_line2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 002. Corporation's name line 2.",
+   "page": 1,
+   "box": [
+    200.0,
+    879.2,
+    1200.0,
+    925.0
+   ],
+   "match": "matched",
+   "record": "p1-6",
+   "iou": 0.913,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 6,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Left_sub[0].RadioButtonGroup_010[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_010",
+   "page": 1,
+   "box": [
+    912.5,
+    1014.6,
+    962.5,
+    1064.6
+   ],
+   "match": "matched",
+   "record": "p1-10",
+   "iou": 0.963,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 7,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Left_sub[0].RadioButtonGroup_010[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_010",
+   "page": 1,
+   "box": [
+    1150.0,
+    1014.6,
+    1200.0,
+    1064.6
+   ],
+   "match": "matched",
+   "record": "p1-11",
+   "iou": 0.982,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 8,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Left_sub[0].Field_011[0]",
+   "field_type": "Text",
+   "tooltip": "Line 011. Address of head office. ",
+   "page": 1,
+   "box": [
+    204.2,
+    1129.2,
+    1195.8,
+    1175.0
+   ],
+   "match": "matched",
+   "record": "p1-9",
+   "iou": 0.734,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 9,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Left_sub[0].Field_012[0]",
+   "field_type": "Text",
+   "tooltip": "Line 012. Address of head office.",
+   "page": 1,
+   "box": [
+    204.2,
+    1179.2,
+    1195.8,
+    1225.0
+   ],
+   "match": "matched",
+   "record": "p1-12",
+   "iou": 0.913,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 10,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Left_sub[0].Field_015[0]",
+   "field_type": "Text",
+   "tooltip": "Line 015. City.",
+   "page": 1,
+   "box": [
+    204.2,
+    1279.2,
+    633.3,
+    1325.0
+   ],
+   "match": "matched",
+   "record": "p1-13",
+   "iou": 0.737,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 11,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Left_sub[0].Field_016[0]",
+   "field_type": "ComboBox",
+   "tooltip": "Line 016. Select your province, territory, or state from the drop down menu. If it's not listed please type it in manually.",
+   "page": 1,
+   "box": [
+    779.2,
+    1275.0,
+    1195.8,
+    1320.8
+   ],
+   "match": "matched",
+   "record": "p1-14",
+   "iou": 0.756,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 12,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Left_sub[0].Field_017[0]",
+   "field_type": "Text",
+   "tooltip": "Line 017. Country other than Canada. ",
+   "page": 1,
+   "box": [
+    204.2,
+    1379.2,
+    633.3,
+    1425.0
+   ],
+   "match": "matched",
+   "record": "p1-15",
+   "iou": 0.702,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 13,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Left_sub[0].PostalCode_ZIP[0]",
+   "field_type": "Text",
+   "tooltip": "Line 018. Postal code, 6 characters or ZIP code, 5 digits.",
+   "page": 1,
+   "box": [
+    779.2,
+    1375.0,
+    1195.8,
+    1420.8
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 14,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Left_sub[0].RadioButtonGroup_020[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_020",
+   "page": 1,
+   "box": [
+    912.5,
+    1514.6,
+    962.5,
+    1564.6
+   ],
+   "match": "matched",
+   "record": "p1-18",
+   "iou": 0.964,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 15,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Left_sub[0].RadioButtonGroup_020[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_020",
+   "page": 1,
+   "box": [
+    1150.0,
+    1514.6,
+    1200.0,
+    1564.6
+   ],
+   "match": "matched",
+   "record": "p1-19",
+   "iou": 0.983,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 16,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Left_sub[0].Field_021[0]",
+   "field_type": "Text",
+   "tooltip": "Line 021. Mailing address if different from head office address. Care of. ",
+   "page": 1,
+   "box": [
+    266.7,
+    1629.2,
+    1195.8,
+    1675.0
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 17,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Left_sub[0].Field_022[0]",
+   "field_type": "Text",
+   "tooltip": "Line 022. Mailing address. If different from head office address.",
+   "page": 1,
+   "box": [
+    204.2,
+    1679.2,
+    1195.8,
+    1725.0
+   ],
+   "match": "matched",
+   "record": "p1-22",
+   "iou": 0.913,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 18,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Left_sub[0].Field_023[0]",
+   "field_type": "Text",
+   "tooltip": "Line 023. Mailing address. If different from head office address. ",
+   "page": 1,
+   "box": [
+    204.2,
+    1729.2,
+    1195.8,
+    1775.0
+   ],
+   "match": "matched",
+   "record": "p1-29",
+   "iou": 0.913,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 19,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Left_sub[0].Field_025[0]",
+   "field_type": "Text",
+   "tooltip": "Line 025. City.",
+   "page": 1,
+   "box": [
+    204.2,
+    1829.2,
+    633.3,
+    1875.0
+   ],
+   "match": "matched",
+   "record": "p1-30",
+   "iou": 0.737,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 20,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Left_sub[0].Field_026[0]",
+   "field_type": "ComboBox",
+   "tooltip": "Line 026. Select your province, territory, or state from the drop down menu. If it's not listed please type it in manually.",
+   "page": 1,
+   "box": [
+    779.2,
+    1825.0,
+    1195.8,
+    1870.8
+   ],
+   "match": "matched",
+   "record": "p1-32",
+   "iou": 0.756,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 21,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Left_sub[0].Field_027[0]",
+   "field_type": "Text",
+   "tooltip": "Line 027. Country other than Canada.",
+   "page": 1,
+   "box": [
+    204.2,
+    1929.2,
+    633.3,
+    1975.0
+   ],
+   "match": "matched",
+   "record": "p1-31",
+   "iou": 0.702,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 22,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Left_sub[0].Text_028[0]",
+   "field_type": "Text",
+   "tooltip": "Line 028. Postal code, 6 characters or ZIP code, 5 digits.",
+   "page": 1,
+   "box": [
+    779.2,
+    1925.0,
+    1195.8,
+    1970.8
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 23,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Left_sub[0].RadioButtonGroup_030[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_030",
+   "page": 1,
+   "box": [
+    912.5,
+    2064.6,
+    962.5,
+    2114.6
+   ],
+   "match": "matched",
+   "record": "p1-37",
+   "iou": 0.963,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 24,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Left_sub[0].RadioButtonGroup_030[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_030",
+   "page": 1,
+   "box": [
+    1137.5,
+    2064.6,
+    1187.5,
+    2114.6
+   ],
+   "match": "matched",
+   "record": "p1-38",
+   "iou": 0.963,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 25,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Left_sub[0].Field_031[0]",
+   "field_type": "Text",
+   "tooltip": "Line 031. Location of books and records. If different from head office address. ",
+   "page": 1,
+   "box": [
+    204.2,
+    2191.7,
+    1195.8,
+    2237.5
+   ],
+   "match": "matched",
+   "record": "p1-41",
+   "iou": 0.797,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 26,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Left_sub[0].Field_032[0]",
+   "field_type": "Text",
+   "tooltip": "Line 032. Location of books and records. If different from head office address.",
+   "page": 1,
+   "box": [
+    204.2,
+    2241.7,
+    1195.8,
+    2287.5
+   ],
+   "match": "matched",
+   "record": "p1-42",
+   "iou": 0.912,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 27,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Left_sub[0].Field_035[0]",
+   "field_type": "Text",
+   "tooltip": "Line 035. City.",
+   "page": 1,
+   "box": [
+    204.2,
+    2341.7,
+    633.3,
+    2387.5
+   ],
+   "match": "matched",
+   "record": "p1-44",
+   "iou": 0.722,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 28,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Left_sub[0].Field_036[0]",
+   "field_type": "ComboBox",
+   "tooltip": "Line 036. Select your province, territory, or state from the drop down menu. If it's not listed please type it in manually.",
+   "page": 1,
+   "box": [
+    779.2,
+    2337.5,
+    1195.8,
+    2383.3
+   ],
+   "match": "matched",
+   "record": "p1-45",
+   "iou": 0.77,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 29,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Left_sub[0].Field_037[0]",
+   "field_type": "Text",
+   "tooltip": "Line 037. Country other than Canada.",
+   "page": 1,
+   "box": [
+    204.2,
+    2441.7,
+    633.3,
+    2487.5
+   ],
+   "match": "matched",
+   "record": "p1-48",
+   "iou": 0.689,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 30,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Left_sub[0].Text_038[0]",
+   "field_type": "Text",
+   "tooltip": "Line 038. Postal code, 6 characters or ZIP code, 5 digits.",
+   "page": 1,
+   "box": [
+    779.2,
+    2437.5,
+    1195.8,
+    2483.3
+   ],
+   "match": "matched",
+   "record": "p1-49",
+   "iou": 0.669,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 31,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Left_sub[0].RadioButtonGroup_040[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_040",
+   "page": 1,
+   "box": [
+    137.5,
+    2575.0,
+    187.5,
+    2625.0
+   ],
+   "match": "matched",
+   "record": "p1-51",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 32,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Left_sub[0].RadioButtonGroup_040[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_040",
+   "page": 1,
+   "box": [
+    137.5,
+    2637.5,
+    187.5,
+    2687.5
+   ],
+   "match": "matched",
+   "record": "p1-52",
+   "iou": 0.96,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 33,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Left_sub[0].RadioButtonGroup_040[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_040",
+   "page": 1,
+   "box": [
+    137.5,
+    2700.0,
+    187.5,
+    2750.0
+   ],
+   "match": "matched",
+   "record": "p1-53",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 34,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Left_sub[0].RadioButtonGroup_040[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_040",
+   "page": 1,
+   "box": [
+    137.5,
+    2762.5,
+    187.5,
+    2812.5
+   ],
+   "match": "matched",
+   "record": "p1-56",
+   "iou": 0.96,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 35,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Left_sub[0].RadioButtonGroup_040[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_040",
+   "page": 1,
+   "box": [
+    137.5,
+    2825.0,
+    187.5,
+    2875.0
+   ],
+   "match": "matched",
+   "record": "p1-57",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 36,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Left_sub[0].Field_040_option5[0]",
+   "field_type": "Text",
+   "tooltip": "Line 040. Type of corporation at the end of the tax year. Type 5. Other corporation. Specify.",
+   "page": 1,
+   "box": [
+    641.7,
+    2829.2,
+    1195.8,
+    2875.0
+   ],
+   "match": "matched",
+   "record": "p1-58",
+   "iou": 0.733,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 37,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Left_sub[0].DateYYYYMMDD_043[0]",
+   "field_type": "Text",
+   "tooltip": "Line 043. If the type of corporation changed during the tax year, provide the effective date of the change. Year 4 digits. Month 2 digits. Day 2 digits.",
+   "page": 1,
+   "box": [
+    804.2,
+    2950.0,
+    1095.8,
+    2995.8
+   ],
+   "match": "matched",
+   "record": "p1-60",
+   "iou": 0.805,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 38,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Right_sun[0].FromToDates_BordersAll_Adv_EN[0].FromDate[0]",
+   "field_type": "Text",
+   "tooltip": "Line 060. To which tax year does this return apply? Tax year start. Year 4 digits. Month 2 digits. Day 2 digits.",
+   "page": 1,
+   "box": [
+    1429.2,
+    925.0,
+    1720.8,
+    970.8
+   ],
+   "match": "matched",
+   "record": "p1-7",
+   "iou": 0.805,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 39,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Right_sun[0].FromToDates_BordersAll_Adv_EN[0].ToDate[0]",
+   "field_type": "Text",
+   "tooltip": "Line 061. To which tax year does this return apply? Tax year-end. Year 4 digits. Month 2 digits. Day 2 digits.",
+   "page": 1,
+   "box": [
+    2079.2,
+    925.0,
+    2370.8,
+    970.8
+   ],
+   "match": "matched",
+   "record": "p1-8",
+   "iou": 0.805,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 40,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Right_sun[0].RadioButtonGroup_063[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_063",
+   "page": 1,
+   "box": [
+    2162.5,
+    1102.1,
+    2212.5,
+    1152.1
+   ],
+   "match": "matched",
+   "record": "p1-68",
+   "iou": 0.997,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 41,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Right_sun[0].RadioButtonGroup_063[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_063",
+   "page": 1,
+   "box": [
+    2387.5,
+    1102.1,
+    2437.5,
+    1152.1
+   ],
+   "match": "matched",
+   "record": "p1-69",
+   "iou": 0.997,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 42,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Right_sun[0].DateYYYYMMDD_065[0]",
+   "field_type": "Text",
+   "tooltip": "Line 065. If yes, provide the date control was acquired. Year 4 digits. Month 2 digits. Day 2 digits.",
+   "page": 1,
+   "box": [
+    2079.2,
+    1212.5,
+    2370.8,
+    1258.3
+   ],
+   "match": "unmatched",
+   "nearest_record": "p1-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 43,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Right_sun[0].RadioButtonGroup_066[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_066",
+   "page": 1,
+   "box": [
+    2162.5,
+    1352.1,
+    2212.5,
+    1402.1
+   ],
+   "match": "matched",
+   "record": "p1-16",
+   "iou": 0.977,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 44,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Right_sun[0].RadioButtonGroup_066[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_066",
+   "page": 1,
+   "box": [
+    2387.5,
+    1352.1,
+    2437.5,
+    1402.1
+   ],
+   "match": "matched",
+   "record": "p1-17",
+   "iou": 0.977,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 45,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Right_sun[0].RadioButtonGroup_067[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_067",
+   "page": 1,
+   "box": [
+    2162.5,
+    1489.6,
+    2212.5,
+    1539.6
+   ],
+   "match": "matched",
+   "record": "p1-20",
+   "iou": 0.963,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 46,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Right_sun[0].RadioButtonGroup_067[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_067",
+   "page": 1,
+   "box": [
+    2387.5,
+    1489.6,
+    2437.5,
+    1539.6
+   ],
+   "match": "matched",
+   "record": "p1-21",
+   "iou": 0.963,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 47,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Right_sun[0].RadioButtonGroup_070[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_070",
+   "page": 1,
+   "box": [
+    2162.5,
+    1602.1,
+    2212.5,
+    1652.1
+   ],
+   "match": "matched",
+   "record": "p1-24",
+   "iou": 0.977,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 48,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Right_sun[0].RadioButtonGroup_070[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_070",
+   "page": 1,
+   "box": [
+    2387.5,
+    1602.1,
+    2437.5,
+    1652.1
+   ],
+   "match": "matched",
+   "record": "p1-27",
+   "iou": 0.977,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 49,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Right_sun[0].RadioButtonGroup_071[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_071",
+   "page": 1,
+   "box": [
+    2162.5,
+    1652.1,
+    2212.5,
+    1702.1
+   ],
+   "match": "matched",
+   "record": "p1-25",
+   "iou": 0.977,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 50,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Right_sun[0].RadioButtonGroup_071[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_071",
+   "page": 1,
+   "box": [
+    2387.5,
+    1652.1,
+    2437.5,
+    1702.1
+   ],
+   "match": "matched",
+   "record": "p1-28",
+   "iou": 0.977,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 51,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Right_sun[0].RadioButtonGroup_072[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_072",
+   "page": 1,
+   "box": [
+    2162.5,
+    1839.6,
+    2212.5,
+    1889.6
+   ],
+   "match": "matched",
+   "record": "p1-33",
+   "iou": 0.963,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 52,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Right_sun[0].RadioButtonGroup_072[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_072",
+   "page": 1,
+   "box": [
+    2387.5,
+    1839.6,
+    2437.5,
+    1889.6
+   ],
+   "match": "matched",
+   "record": "p1-34",
+   "iou": 0.963,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 53,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Right_sun[0].RadioButtonGroup_076[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_076",
+   "page": 1,
+   "box": [
+    2162.5,
+    1989.6,
+    2212.5,
+    2039.6
+   ],
+   "match": "matched",
+   "record": "p1-35",
+   "iou": 0.963,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 54,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Right_sun[0].RadioButtonGroup_076[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_076",
+   "page": 1,
+   "box": [
+    2387.5,
+    1989.6,
+    2437.5,
+    2039.6
+   ],
+   "match": "matched",
+   "record": "p1-36",
+   "iou": 0.963,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 55,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Right_sun[0].RadioButtonGroup_078[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_078",
+   "page": 1,
+   "box": [
+    2162.5,
+    2089.6,
+    2212.5,
+    2139.6
+   ],
+   "match": "matched",
+   "record": "p1-39",
+   "iou": 0.963,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 56,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Right_sun[0].RadioButtonGroup_078[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_078",
+   "page": 1,
+   "box": [
+    2387.5,
+    2089.6,
+    2437.5,
+    2139.6
+   ],
+   "match": "matched",
+   "record": "p1-40",
+   "iou": 0.963,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 57,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Right_sun[0].Field_079[0]",
+   "field_type": "Text",
+   "tooltip": "Line 079. If an election was made under section 261, state the functional currency used.",
+   "page": 1,
+   "box": [
+    2029.2,
+    2229.2,
+    2445.8,
+    2275.0
+   ],
+   "match": "matched",
+   "record": "p1-43",
+   "iou": 0.731,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 58,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Right_sun[0].RadioButtonGroup_080[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_080",
+   "page": 1,
+   "box": [
+    2162.5,
+    2327.1,
+    2212.5,
+    2377.1
+   ],
+   "match": "matched",
+   "record": "p1-46",
+   "iou": 0.977,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 59,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Right_sun[0].RadioButtonGroup_080[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_080",
+   "page": 1,
+   "box": [
+    2387.5,
+    2327.1,
+    2437.5,
+    2377.1
+   ],
+   "match": "matched",
+   "record": "p1-47",
+   "iou": 0.977,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 60,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Right_sun[0].Field_081[0]",
+   "field_type": "Text",
+   "tooltip": "Line 081. If corporation is not a resident of Canada, give the country of residence and complete and attach Schedule 97.",
+   "page": 1,
+   "box": [
+    1366.7,
+    2491.7,
+    2458.3,
+    2537.5
+   ],
+   "match": "matched",
+   "record": "p1-50",
+   "iou": 0.717,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 61,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Right_sun[0].RadioButtonGroup_082[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_082",
+   "page": 1,
+   "box": [
+    2162.5,
+    2614.6,
+    2212.5,
+    2664.6
+   ],
+   "match": "matched",
+   "record": "p1-54",
+   "iou": 0.963,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 62,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Right_sun[0].RadioButtonGroup_082[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_082",
+   "page": 1,
+   "box": [
+    2387.5,
+    2614.6,
+    2437.5,
+    2664.6
+   ],
+   "match": "matched",
+   "record": "p1-55",
+   "iou": 0.963,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 63,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Right_sun[0].RadioButtonGroup_085[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_085",
+   "page": 1,
+   "box": [
+    1387.5,
+    2850.0,
+    1437.5,
+    2900.0
+   ],
+   "match": "matched",
+   "record": "p1-59",
+   "iou": 0.979,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 64,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Right_sun[0].RadioButtonGroup_085[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_085",
+   "page": 1,
+   "box": [
+    1387.5,
+    2900.0,
+    1437.5,
+    2950.0
+   ],
+   "match": "matched",
+   "record": "p1-61",
+   "iou": 0.979,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 65,
+   "field_name": "form1[0].Page1[0].ID_Sub[0].Right_sun[0].RadioButtonGroup_085[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_085",
+   "page": 1,
+   "box": [
+    1387.5,
+    2950.0,
+    1437.5,
+    3000.0
+   ],
+   "match": "matched",
+   "record": "p1-62",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 66,
+   "field_name": "form1[0].#pageSet[0].Page1[1].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 2,
+   "box": [
+    2125.0,
+    12.5,
+    2462.5,
+    62.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 67,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_150[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 150. Is the corporation related to any other corporations? Yes. Attach Schedule 9.",
+   "page": 2,
+   "box": [
+    2200.0,
+    337.5,
+    2250.0,
+    387.5
+   ],
+   "match": "matched",
+   "record": "p2-1",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 68,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_160[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 160. Is the corporation an associated Canadian-controlled private corporation? Yes. Attach Schedule 23.",
+   "page": 2,
+   "box": [
+    2200.0,
+    387.5,
+    2250.0,
+    437.5
+   ],
+   "match": "matched",
+   "record": "p2-2",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 69,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_161[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 161. Is the corporation an associated Canadian-controlled private corporation that is claiming the expenditure limit? Yes. Attach Schedule 49.",
+   "page": 2,
+   "box": [
+    2200.0,
+    437.5,
+    2250.0,
+    487.5
+   ],
+   "match": "matched",
+   "record": "p2-3",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 70,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_151[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 151. Does the corporation have any non-resident shareholders who own voting shares? Yes. Attach Schedule 19.",
+   "page": 2,
+   "box": [
+    2200.0,
+    487.5,
+    2250.0,
+    537.5
+   ],
+   "match": "matched",
+   "record": "p2-4",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 71,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_162[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 162. Has the corporation had any transactions, including section 85 transfers, with its shareholders, officers, or employees, other than transactions in the ordinary course of business? Exclude non-arm's length transactions with non-residents. Yes. Attach Schedule 11.",
+   "page": 2,
+   "box": [
+    2200.0,
+    587.5,
+    2250.0,
+    637.5
+   ],
+   "match": "matched",
+   "record": "p2-6",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 72,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_163[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 163. If you answered yes to the above question, and the transaction was between corporations not dealing at arm's length, were all or substantially all of the assets of the transferor disposed of to the transferee? Yes. Attach Schedule 44.",
+   "page": 2,
+   "box": [
+    2200.0,
+    687.5,
+    2250.0,
+    737.5
+   ],
+   "match": "matched",
+   "record": "p2-8",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 73,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_164[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 164. Has the corporation paid any royalties, management fees, or other similar payments to residents of Canada? Yes. Attach Schedule 14.",
+   "page": 2,
+   "box": [
+    2200.0,
+    737.5,
+    2250.0,
+    787.5
+   ],
+   "match": "matched",
+   "record": "p2-9",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 74,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_165[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 165. Is the corporation claiming a deduction for payments to a type of employee benefit plan? Yes. Attach Schedule 15.",
+   "page": 2,
+   "box": [
+    2200.0,
+    787.5,
+    2250.0,
+    837.5
+   ],
+   "match": "matched",
+   "record": "p2-10",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 75,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_166[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 166. Is the corporation claiming a loss or deduction from a tax shelter? Yes. Attach Form T5004.",
+   "page": 2,
+   "box": [
+    2200.0,
+    837.5,
+    2250.0,
+    887.5
+   ],
+   "match": "matched",
+   "record": "p2-11",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 76,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_167[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 167. Is the corporation a member of a partnership for which a partnership account number has been assigned? Yes. Attach Form T5013. ",
+   "page": 2,
+   "box": [
+    2200.0,
+    887.5,
+    2250.0,
+    937.5
+   ],
+   "match": "matched",
+   "record": "p2-12",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 77,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_168[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 168. Did the corporation, a foreign affiliate controlled by the corporation, or any other corporation or trust that did not deal at arm's length with the corporation have a beneficial interest in a non-resident discretionary trust? Without reference to section 94. Yes. Attach Schedule 22. ",
+   "page": 2,
+   "box": [
+    2200.0,
+    987.5,
+    2250.0,
+    1037.5
+   ],
+   "match": "matched",
+   "record": "p2-14",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 78,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_169[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 169. Did the corporation own any shares in one or more foreign affiliates in the tax year? Yes. Attach Schedule 25. ",
+   "page": 2,
+   "box": [
+    2200.0,
+    1037.5,
+    2250.0,
+    1087.5
+   ],
+   "match": "matched",
+   "record": "p2-15",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 79,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_170[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 170. Has the corporation made any payments to non-residents of Canada under subsections 202(1) and/or 105(1) of the Income Tax Regulations? Yes. Attach Schedule 29.",
+   "page": 2,
+   "box": [
+    2200.0,
+    1125.0,
+    2250.0,
+    1175.0
+   ],
+   "match": "matched",
+   "record": "p2-17",
+   "iou": 0.999,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 80,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_171[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 171. Did the corporation have a total amount over CAN$1 million of reportable transactions with non-arm's length non-residents? Yes. Attach Form T106. ",
+   "page": 2,
+   "box": [
+    2200.0,
+    1175.0,
+    2250.0,
+    1225.0
+   ],
+   "match": "matched",
+   "record": "p2-18",
+   "iou": 0.999,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 81,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_173[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 173. For private corporations. Does the corporation have any shareholders who own 10% or more of the corporation's common and/or preferred shares? Yes. Attach Schedule 50. ",
+   "page": 2,
+   "box": [
+    2200.0,
+    1275.0,
+    2250.0,
+    1325.0
+   ],
+   "match": "matched",
+   "record": "p2-20",
+   "iou": 0.999,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 82,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_172[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 172. Has the corporation made payments to, or received amounts from, a retirement compensation plan arrangement during the year? Yes. ",
+   "page": 2,
+   "box": [
+    2200.0,
+    1325.0,
+    2250.0,
+    1375.0
+   ],
+   "match": "matched",
+   "record": "p2-22",
+   "iou": 0.999,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 83,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_180[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 180. Does the corporation earn income from one or more Internet web pages or websites? Yes. Attach Schedule 88. ",
+   "page": 2,
+   "box": [
+    2200.0,
+    1375.0,
+    2250.0,
+    1425.0
+   ],
+   "match": "matched",
+   "record": "p2-24",
+   "iou": 1.0,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 84,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_201[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 201. Is the net income/loss shown on the financial statements different from the net income/loss for income tax purposes? Yes. Attach Schedule 1. ",
+   "page": 2,
+   "box": [
+    2200.0,
+    1425.0,
+    2250.0,
+    1475.0
+   ],
+   "match": "matched",
+   "record": "p2-25",
+   "iou": 0.999,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 85,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_202[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 202. Has the corporation made any charitable donations; gifts of cultural or ecological property; or gifts of medicine? Yes. Attach Schedule 2. ",
+   "page": 2,
+   "box": [
+    2200.0,
+    1475.0,
+    2250.0,
+    1525.0
+   ],
+   "match": "matched",
+   "record": "p2-26",
+   "iou": 0.999,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 86,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_203[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 203. Has the corporation received any dividends or paid any taxable dividends for purposes of the dividend refund? Yes. Attach Schedule 3. ",
+   "page": 2,
+   "box": [
+    2200.0,
+    1525.0,
+    2250.0,
+    1575.0
+   ],
+   "match": "matched",
+   "record": "p2-27",
+   "iou": 1.0,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 87,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_204[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 204. Is the corporation claiming any type of losses? Yes. Attach Schedule 4. ",
+   "page": 2,
+   "box": [
+    2200.0,
+    1575.0,
+    2250.0,
+    1625.0
+   ],
+   "match": "matched",
+   "record": "p2-28",
+   "iou": 0.999,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 88,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_205[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 205. Is the corporation claiming a provincial or territorial tax credit or does it have a permanent establishment in more than one jurisdiction? Yes. Attach Schedule 5. ",
+   "page": 2,
+   "box": [
+    2200.0,
+    1675.0,
+    2250.0,
+    1725.0
+   ],
+   "match": "matched",
+   "record": "p2-30",
+   "iou": 1.0,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 89,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_206[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 206. Has the corporation realized any capital gains or incurred any capital losses during the tax year? Yes. Attach Schedule 6. ",
+   "page": 2,
+   "box": [
+    2200.0,
+    1725.0,
+    2250.0,
+    1775.0
+   ],
+   "match": "matched",
+   "record": "p2-31",
+   "iou": 0.999,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 90,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_207[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 207. i) Is the corporation a CCPC and reporting a) income or loss from property, other than dividends deductible on line 320 of the T2 return, b) income from a partnership, c) income from a foreign business, d) income from a personal services business, e) income referred to in clause 125(1)(a)(i)(C) or 125(1)(a)(i)(B), f) aggregate investment income as defined in subsection 129(4), or g) an amount assigned to it under subsection 125(3.2) or 125(8); or ii) Is the corporation a member of a partnership and assigning its specified partnership business limit to a designated member under subsection 125(8)? Yes. Attach Schedule 7. ",
+   "page": 2,
+   "box": [
+    2200.0,
+    1962.5,
+    2250.0,
+    2012.5
+   ],
+   "match": "matched",
+   "record": "p2-32",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 91,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_208[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 208. Does the corporation have any property that is eligible for capital cost allowance? Yes. Attach Schedule 8. ",
+   "page": 2,
+   "box": [
+    2200.0,
+    2012.5,
+    2250.0,
+    2062.5
+   ],
+   "match": "matched",
+   "record": "p2-33",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 92,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_212[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 212. Does the corporation have any resource-related deductions? Yes. Attach Schedule 12.",
+   "page": 2,
+   "box": [
+    2200.0,
+    2062.5,
+    2250.0,
+    2112.5
+   ],
+   "match": "matched",
+   "record": "p2-34",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 93,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_213[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 213. Is the corporation claiming deductible reserves? Yes. Attach Schedule 13. ",
+   "page": 2,
+   "box": [
+    2200.0,
+    2112.5,
+    2250.0,
+    2162.5
+   ],
+   "match": "matched",
+   "record": "p2-35",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 94,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_216[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 216. Is the corporation claiming a patronage dividend deduction? Yes. Attach Schedule 16. ",
+   "page": 2,
+   "box": [
+    2200.0,
+    2162.5,
+    2250.0,
+    2212.5
+   ],
+   "match": "matched",
+   "record": "p2-36",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 95,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_217[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 217. Is the corporation a credit union claiming a deduction for allocations in proportion to borrowing or a provincial credit union tax reduction? Yes. Attach Schedule 17. ",
+   "page": 2,
+   "box": [
+    2200.0,
+    2212.5,
+    2250.0,
+    2262.5
+   ],
+   "match": "matched",
+   "record": "p2-37",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 96,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_218[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 218. Is the corporation an investment corporation or a mutual fund corporation? Yes. Attach Schedule 18. ",
+   "page": 2,
+   "box": [
+    2200.0,
+    2262.5,
+    2250.0,
+    2312.5
+   ],
+   "match": "matched",
+   "record": "p2-38",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 97,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_220[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 220. Is the corporation carrying on business in Canada as a non-resident corporation? Yes. Attach Schedule 20. ",
+   "page": 2,
+   "box": [
+    2200.0,
+    2312.5,
+    2250.0,
+    2362.5
+   ],
+   "match": "matched",
+   "record": "p2-39",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 98,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_221[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 221. Is the corporation claiming any federal, provincial, or territorial foreign tax credits, or any federal logging tax credits? Yes. Attach Schedule 21. ",
+   "page": 2,
+   "box": [
+    2200.0,
+    2362.5,
+    2250.0,
+    2412.5
+   ],
+   "match": "matched",
+   "record": "p2-40",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 99,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_227[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 227. Does the corporation have any Canadian manufacturing and processing profits or zero-emission technology manufacturing profits? Yes. Attach Schedule 27. ",
+   "page": 2,
+   "box": [
+    2200.0,
+    2412.5,
+    2250.0,
+    2462.5
+   ],
+   "match": "matched",
+   "record": "p2-41",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 100,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_231[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 231. Is the corporation claiming an investment tax credit? Yes. Attach Schedule 31. ",
+   "page": 2,
+   "box": [
+    2200.0,
+    2462.5,
+    2250.0,
+    2512.5
+   ],
+   "match": "matched",
+   "record": "p2-42",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 101,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_232[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 232. Is the corporation claiming any scientific research and experimental development expenditures? Yes. Attach Form T661. ",
+   "page": 2,
+   "box": [
+    2200.0,
+    2512.5,
+    2250.0,
+    2562.5
+   ],
+   "match": "matched",
+   "record": "p2-43",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 102,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_233[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 233. Is the total taxable capital employed in Canada of the corporation and its related corporations over $10,000,000? Yes. Attach schedule 33, 34, or 35.",
+   "page": 2,
+   "box": [
+    2200.0,
+    2562.5,
+    2250.0,
+    2612.5
+   ],
+   "match": "matched",
+   "record": "p2-44",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 103,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_234[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 234. Is the total taxable capital employed in Canada of the corporation and its associated corporations over $10,000,000? Yes. ",
+   "page": 2,
+   "box": [
+    2200.0,
+    2612.5,
+    2250.0,
+    2662.5
+   ],
+   "match": "matched",
+   "record": "p2-45",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 104,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_238[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 238. Is the corporation subject to gross Part 6 tax on capital of financial institutions? Yes. Attach Schedule 38. ",
+   "page": 2,
+   "box": [
+    2200.0,
+    2662.5,
+    2250.0,
+    2712.5
+   ],
+   "match": "matched",
+   "record": "p2-47",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 105,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_242[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 242. Is the corporation claiming a Part 1 tax credit? Yes. Attach Schedule 42. ",
+   "page": 2,
+   "box": [
+    2200.0,
+    2712.5,
+    2250.0,
+    2762.5
+   ],
+   "match": "matched",
+   "record": "p2-48",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 106,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_243[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 243. Is the corporation subject to Part 4.1 tax on dividends received on taxable preferred shares or Part 6.1 tax on dividends paid? Yes. Attach Schedule 43. ",
+   "page": 2,
+   "box": [
+    2200.0,
+    2762.5,
+    2250.0,
+    2812.5
+   ],
+   "match": "matched",
+   "record": "p2-49",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 107,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_244[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 244. Is the corporation agreeing to a transfer of the liability for Part 6.1 tax? Yes. Attach Schedule 45. ",
+   "page": 2,
+   "box": [
+    2200.0,
+    2812.5,
+    2250.0,
+    2862.5
+   ],
+   "match": "matched",
+   "record": "p2-50",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 108,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_250[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 250. For financial institutions. Is the corporation a member of a related group of financial institutions with one or more members subject to gross Part 6 tax? Yes. Attach Schedule 39. ",
+   "page": 2,
+   "box": [
+    2200.0,
+    2900.0,
+    2250.0,
+    2950.0
+   ],
+   "match": "matched",
+   "record": "p2-52",
+   "iou": 0.999,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 109,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_253[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 253. Is the corporation claiming a Canadian film or video production tax credit? Yes. Attach Form T1131.",
+   "page": 2,
+   "box": [
+    2200.0,
+    2950.0,
+    2250.0,
+    3000.0
+   ],
+   "match": "matched",
+   "record": "p2-53",
+   "iou": 1.0,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 110,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_254[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 254. Is the corporation claiming a film or video production services tax credit? Yes. Attach Form T1177. ",
+   "page": 2,
+   "box": [
+    2200.0,
+    3000.0,
+    2250.0,
+    3050.0
+   ],
+   "match": "matched",
+   "record": "p2-54",
+   "iou": 0.999,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 111,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_272[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 272. Is the corporation claiming a Canadian journalism labour tax credit? Yes. Attach Schedule 58. ",
+   "page": 2,
+   "box": [
+    2200.0,
+    3050.0,
+    2250.0,
+    3100.0
+   ],
+   "match": "matched",
+   "record": "p2-55",
+   "iou": 0.999,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 112,
+   "field_name": "form1[0].Page2[0].Attachements_sub[0].CheckBox_255[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 255. Is the corporation subject to Part 13.1 tax? Show your calculations on a sheet that you identify as Schedule 92. Yes. Attach Schedule 92. ",
+   "page": 2,
+   "box": [
+    2200.0,
+    3100.0,
+    2250.0,
+    3150.0
+   ],
+   "match": "matched",
+   "record": "p2-56",
+   "iou": 1.0,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 113,
+   "field_name": "form1[0].#pageSet[0].Page1[2].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 3,
+   "box": [
+    2125.0,
+    12.5,
+    2462.5,
+    62.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 114,
+   "field_name": "form1[0].Page3[0].Attachements_cont_sub[0].CheckBox_271[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 271. Did the corporation have any foreign affiliates in the tax year? Yes. Attach Form T1134. ",
+   "page": 3,
+   "box": [
+    2200.0,
+    150.0,
+    2250.0,
+    200.0
+   ],
+   "match": "matched",
+   "record": "p3-1",
+   "iou": 0.999,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 115,
+   "field_name": "form1[0].Page3[0].Attachements_cont_sub[0].CheckBox_259[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 259. If the corporation is a resident of Canada, did the corporation own or hold specified foreign property where the total cost amount of all such property, at any time in the year, was more than CAN$100,000? Yes. Attach Form T1135. ",
+   "page": 3,
+   "box": [
+    2200.0,
+    237.5,
+    2250.0,
+    287.5
+   ],
+   "match": "matched",
+   "record": "p3-3",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 116,
+   "field_name": "form1[0].Page3[0].Attachements_cont_sub[0].CheckBox_260[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 260. Did the corporation transfer or loan property to a non-resident trust? Yes. Attach Form T1141. ",
+   "page": 3,
+   "box": [
+    2200.0,
+    287.5,
+    2250.0,
+    337.5
+   ],
+   "match": "matched",
+   "record": "p3-4",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 117,
+   "field_name": "form1[0].Page3[0].Attachements_cont_sub[0].CheckBox_261[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 261. Did the corporation receive a distribution from or was it indebted to a non-resident trust in the year? Yes. Attach Form T1142. ",
+   "page": 3,
+   "box": [
+    2200.0,
+    337.5,
+    2250.0,
+    387.5
+   ],
+   "match": "matched",
+   "record": "p3-5",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 118,
+   "field_name": "form1[0].Page3[0].Attachements_cont_sub[0].CheckBox_262[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 262. Has the corporation entered into an agreement to allocate assistance for scientific research and experimental development carried out in Canada? Yes. Attach Form T1145. ",
+   "page": 3,
+   "box": [
+    2200.0,
+    387.5,
+    2250.0,
+    437.5
+   ],
+   "match": "matched",
+   "record": "p3-6",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 119,
+   "field_name": "form1[0].Page3[0].Attachements_cont_sub[0].CheckBox_263[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 263. Has the corporation entered into an agreement to transfer qualified expenditures incurred in respect of scientific research and experimental development contracts? Yes. Attach Form T1146. ",
+   "page": 3,
+   "box": [
+    2200.0,
+    437.5,
+    2250.0,
+    487.5
+   ],
+   "match": "matched",
+   "record": "p3-7",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 120,
+   "field_name": "form1[0].Page3[0].Attachements_cont_sub[0].CheckBox_264[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 264. Has the corporation entered into an agreement with other associated corporations for salary or wages of specified employees for scientific research and experimental development? Yes. Attach Form T1174. ",
+   "page": 3,
+   "box": [
+    2200.0,
+    525.0,
+    2250.0,
+    575.0
+   ],
+   "match": "matched",
+   "record": "p3-8",
+   "iou": 0.559,
+   "confidence": "sure",
+   "kind_agrees": false
+  },
+  {
+   "control_index": 121,
+   "field_name": "form1[0].Page3[0].Attachements_cont_sub[0].CheckBox_265[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 265. Did the corporation pay taxable dividends, other than capital gains dividends, in the tax year? Yes. Attach Schedule 55. ",
+   "page": 3,
+   "box": [
+    2200.0,
+    575.0,
+    2250.0,
+    625.0
+   ],
+   "match": "matched",
+   "record": "p3-9",
+   "iou": 0.999,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 122,
+   "field_name": "form1[0].Page3[0].Attachements_cont_sub[0].CheckBox_266[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 266. Has the corporation made an election under subsection 89(11) not to be a Canadian-controlled private corporation? Yes. Attach Form T2002. ",
+   "page": 3,
+   "box": [
+    2200.0,
+    625.0,
+    2250.0,
+    675.0
+   ],
+   "match": "matched",
+   "record": "p3-10",
+   "iou": 1.0,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 123,
+   "field_name": "form1[0].Page3[0].Attachements_cont_sub[0].CheckBox_267[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 267. Has the corporation revoked any previous election made under subsection 89(11)? Yes. Attach Form T2002. ",
+   "page": 3,
+   "box": [
+    2200.0,
+    675.0,
+    2250.0,
+    725.0
+   ],
+   "match": "matched",
+   "record": "p3-11",
+   "iou": 0.999,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 124,
+   "field_name": "form1[0].Page3[0].Attachements_cont_sub[0].CheckBox_268[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 268. Did the corporation, Canadian-controlled private corporation or deposit insurance corporation, pay eligible dividends, or did its general rate income pool change in the tax year? Yes. Attach Schedule 53.",
+   "page": 3,
+   "box": [
+    2200.0,
+    762.5,
+    2250.0,
+    812.5
+   ],
+   "match": "matched",
+   "record": "p3-13",
+   "iou": 0.98,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 125,
+   "field_name": "form1[0].Page3[0].Attachements_cont_sub[0].CheckBox_269[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 269. Did the corporation, other than a Canadian-controlled private corporation or deposit insurance corporation, pay eligible dividends, or did its low rate income pool change in the tax year? Yes. Attach Schedule 54. ",
+   "page": 3,
+   "box": [
+    2200.0,
+    850.0,
+    2250.0,
+    900.0
+   ],
+   "match": "matched",
+   "record": "p3-15",
+   "iou": 1.0,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 126,
+   "field_name": "form1[0].Page3[0].Attachements_cont_sub[0].CheckBox_273[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 273. Is the corporation claiming a return of fuel charge proceeds to farmers tax credit? Yes. Attach Schedule 63. ",
+   "page": 3,
+   "box": [
+    2200.0,
+    900.0,
+    2250.0,
+    950.0
+   ],
+   "match": "matched",
+   "record": "p3-16",
+   "iou": 0.999,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 127,
+   "field_name": "form1[0].Page3[0].Attachements_cont_sub[0].CheckBox_274[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 274. Are you an employer reporting a non-qualified security agreement under subsection 110(1.9)? Yes. Attach Schedule 59. ",
+   "page": 3,
+   "box": [
+    2200.0,
+    950.0,
+    2250.0,
+    1000.0
+   ],
+   "match": "matched",
+   "record": "p3-17",
+   "iou": 0.999,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 128,
+   "field_name": "form1[0].Page3[0].Attachements_cont_sub[0].CheckBox_276[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 276. Is the corporation subject to the additional 1.5% tax on banks and life insurers? Yes. Attach Schedule 68. ",
+   "page": 3,
+   "box": [
+    2200.0,
+    1000.0,
+    2250.0,
+    1050.0
+   ],
+   "match": "matched",
+   "record": "p3-18",
+   "iou": 1.0,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 129,
+   "field_name": "form1[0].Page3[0].Attachements_cont_sub[0].CheckBox_277[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 277. Is the corporation a covered entity that redeemed, acquired or cancelled equity of the corporation in the tax year? Yes. Attach Schedule 56. ",
+   "page": 3,
+   "box": [
+    2200.0,
+    1050.0,
+    2250.0,
+    1100.0
+   ],
+   "match": "matched",
+   "record": "p3-19",
+   "iou": 0.999,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 130,
+   "field_name": "form1[0].Page3[0].Attachements_cont_sub[0].CheckBox_278[0]",
+   "field_type": "CheckBox",
+   "tooltip": "Line 278. Is the corporation subject to the excessive interest and financing expenses limitation, EIFEL, rules contained primarily in sections 18.2 and 18.21, or is it a party to any election under the EIFEL rules? Yes. Attach Schedule 130.",
+   "page": 3,
+   "box": [
+    2200.0,
+    1137.5,
+    2250.0,
+    1187.5
+   ],
+   "match": "matched",
+   "record": "p3-20",
+   "iou": 0.55,
+   "confidence": "sure",
+   "kind_agrees": false
+  },
+  {
+   "control_index": 131,
+   "field_name": "form1[0].Page3[0].Additionnal_info_sub[0].RadioButtonGroup_270[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_270",
+   "page": 3,
+   "box": [
+    2150.0,
+    1277.1,
+    2200.0,
+    1327.1
+   ],
+   "match": "matched",
+   "record": "p3-23",
+   "iou": 0.997,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 132,
+   "field_name": "form1[0].Page3[0].Additionnal_info_sub[0].RadioButtonGroup_270[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_270",
+   "page": 3,
+   "box": [
+    2387.5,
+    1277.1,
+    2437.5,
+    1327.1
+   ],
+   "match": "matched",
+   "record": "p3-24",
+   "iou": 0.977,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 133,
+   "field_name": "form1[0].Page3[0].Additionnal_info_sub[0].RadioButtonGroup_280[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_280",
+   "page": 3,
+   "box": [
+    2150.0,
+    1327.1,
+    2200.0,
+    1377.1
+   ],
+   "match": "matched",
+   "record": "p3-25",
+   "iou": 0.996,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 134,
+   "field_name": "form1[0].Page3[0].Additionnal_info_sub[0].RadioButtonGroup_280[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_280",
+   "page": 3,
+   "box": [
+    2387.5,
+    1327.1,
+    2437.5,
+    1377.1
+   ],
+   "match": "matched",
+   "record": "p3-26",
+   "iou": 0.977,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 135,
+   "field_name": "form1[0].Page3[0].Additionnal_info_sub[0].RadioButtonGroup_290[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_290",
+   "page": 3,
+   "box": [
+    2150.0,
+    1377.1,
+    2200.0,
+    1427.1
+   ],
+   "match": "matched",
+   "record": "p3-27",
+   "iou": 0.996,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 136,
+   "field_name": "form1[0].Page3[0].Additionnal_info_sub[0].RadioButtonGroup_290[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_290",
+   "page": 3,
+   "box": [
+    2387.5,
+    1377.1,
+    2437.5,
+    1427.1
+   ],
+   "match": "matched",
+   "record": "p3-28",
+   "iou": 0.977,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 137,
+   "field_name": "form1[0].Page3[0].Additionnal_info_sub[0].Field_284[0]",
+   "field_type": "Text",
+   "tooltip": "Line 284. Specify the principal product mined, manufactured, sold, constructed, or service provided. First in importance.",
+   "page": 3,
+   "box": [
+    1029.2,
+    1466.7,
+    2120.8,
+    1512.5
+   ],
+   "match": "matched",
+   "record": "p3-29",
+   "iou": 0.719,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 138,
+   "field_name": "form1[0].Page3[0].Additionnal_info_sub[0].Percentage_285[0].Numeric_Percent_Underlined1[0]",
+   "field_type": "Text",
+   "tooltip": "Line 285. Enter the approximate percentage of the total revenue that line 284 product or service represents.",
+   "page": 3,
+   "box": [
+    2254.2,
+    1466.7,
+    2383.3,
+    1508.3
+   ],
+   "match": "matched",
+   "record": "p3-30",
+   "iou": 0.641,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 139,
+   "field_name": "form1[0].Page3[0].Additionnal_info_sub[0].Field_286[0]",
+   "field_type": "Text",
+   "tooltip": "Line 286. Specify the principal product mined, manufactured, sold, constructed, or service provided. Second in importance.",
+   "page": 3,
+   "box": [
+    1029.2,
+    1516.7,
+    2120.8,
+    1562.5
+   ],
+   "match": "matched",
+   "record": "p3-31",
+   "iou": 0.912,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 140,
+   "field_name": "form1[0].Page3[0].Additionnal_info_sub[0].Percentage_287[0].Numeric_Percent_Underlined2[0]",
+   "field_type": "Text",
+   "tooltip": "Line 287. Enter the approximate percentage of the total revenue that line 286 product or service represents.",
+   "page": 3,
+   "box": [
+    2254.2,
+    1516.7,
+    2383.3,
+    1558.3
+   ],
+   "match": "matched",
+   "record": "p3-33",
+   "iou": 0.818,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 141,
+   "field_name": "form1[0].Page3[0].Additionnal_info_sub[0].Field_288[0]",
+   "field_type": "Text",
+   "tooltip": "Line 288. Specify the principal product mined, manufactured, sold, constructed, or service provided. Third in importance.",
+   "page": 3,
+   "box": [
+    1029.2,
+    1566.7,
+    2120.8,
+    1612.5
+   ],
+   "match": "matched",
+   "record": "p3-32",
+   "iou": 0.912,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 142,
+   "field_name": "form1[0].Page3[0].Additionnal_info_sub[0].Percentage_289[0].Numeric_Percent_Underlined3[0]",
+   "field_type": "Text",
+   "tooltip": "Line 289. Enter the approximate percentage of the total revenue that line 288 product or service represents.",
+   "page": 3,
+   "box": [
+    2254.2,
+    1566.7,
+    2383.3,
+    1608.3
+   ],
+   "match": "matched",
+   "record": "p3-34",
+   "iou": 0.818,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 143,
+   "field_name": "form1[0].Page3[0].Additionnal_info_sub[0].RadioButtonGroup_291[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_291",
+   "page": 3,
+   "box": [
+    2150.0,
+    1627.1,
+    2200.0,
+    1677.1
+   ],
+   "match": "matched",
+   "record": "p3-35",
+   "iou": 0.996,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 144,
+   "field_name": "form1[0].Page3[0].Additionnal_info_sub[0].RadioButtonGroup_291[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_291",
+   "page": 3,
+   "box": [
+    2387.5,
+    1627.1,
+    2437.5,
+    1677.1
+   ],
+   "match": "matched",
+   "record": "p3-36",
+   "iou": 0.977,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 145,
+   "field_name": "form1[0].Page3[0].Additionnal_info_sub[0].RadioButtonGroup_292[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_292",
+   "page": 3,
+   "box": [
+    2150.0,
+    1677.1,
+    2200.0,
+    1727.1
+   ],
+   "match": "matched",
+   "record": "p3-37",
+   "iou": 0.996,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 146,
+   "field_name": "form1[0].Page3[0].Additionnal_info_sub[0].RadioButtonGroup_292[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_292",
+   "page": 3,
+   "box": [
+    2387.5,
+    1677.1,
+    2437.5,
+    1727.1
+   ],
+   "match": "matched",
+   "record": "p3-38",
+   "iou": 0.977,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 147,
+   "field_name": "form1[0].Page3[0].Additionnal_info_sub[0].RadioButtonGroup_293[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_293",
+   "page": 3,
+   "box": [
+    2150.0,
+    1727.1,
+    2200.0,
+    1777.1
+   ],
+   "match": "matched",
+   "record": "p3-39",
+   "iou": 0.997,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 148,
+   "field_name": "form1[0].Page3[0].Additionnal_info_sub[0].RadioButtonGroup_293[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_293",
+   "page": 3,
+   "box": [
+    2387.5,
+    1727.1,
+    2437.5,
+    1777.1
+   ],
+   "match": "matched",
+   "record": "p3-40",
+   "iou": 0.977,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 149,
+   "field_name": "form1[0].Page3[0].Additionnal_info_sub[0].DateYYYYMMDD_294[0]",
+   "field_type": "Text",
+   "tooltip": "Line 294. If the corporation was eligible to remit instalments on a quarterly basis for part of the tax year, provide the date the corporation ceased to be eligible. Year 4 digits. Month 2 digits. Day 2 digits.",
+   "page": 3,
+   "box": [
+    2054.2,
+    1850.0,
+    2345.8,
+    1895.8
+   ],
+   "match": "unmatched",
+   "nearest_record": "p3-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 150,
+   "field_name": "form1[0].Page3[0].Additionnal_info_sub[0].RadioButtonGroup_295[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_295",
+   "page": 3,
+   "box": [
+    2150.0,
+    1914.6,
+    2200.0,
+    1964.6
+   ],
+   "match": "matched",
+   "record": "p3-41",
+   "iou": 0.983,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 151,
+   "field_name": "form1[0].Page3[0].Additionnal_info_sub[0].RadioButtonGroup_295[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_295",
+   "page": 3,
+   "box": [
+    2387.5,
+    1914.6,
+    2437.5,
+    1964.6
+   ],
+   "match": "matched",
+   "record": "p3-42",
+   "iou": 0.964,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 152,
+   "field_name": "form1[0].Page3[0].Tax_income_sub[0].Amount_300[0]",
+   "field_type": "Text",
+   "tooltip": "Line 300. Amount A. Net income or loss for income tax purposes from Schedule 1, financial statements, or General Index of Financial Information.",
+   "page": 3,
+   "box": [
+    2091.7,
+    2054.2,
+    2383.3,
+    2095.8
+   ],
+   "match": "matched",
+   "record": "p3-44",
+   "iou": 0.668,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 153,
+   "field_name": "form1[0].Page3[0].Tax_income_sub[0].Amount_311[0]",
+   "field_type": "Text",
+   "tooltip": "Line 311. Charitable donations from Schedule 2.",
+   "page": 3,
+   "box": [
+    1666.7,
+    2154.2,
+    1958.3,
+    2195.8
+   ],
+   "match": "matched",
+   "record": "p3-45",
+   "iou": 0.668,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 154,
+   "field_name": "form1[0].Page3[0].Tax_income_sub[0].Amount_312[0]",
+   "field_type": "Text",
+   "tooltip": "Line 313. Cultural gifts from Schedule 2.",
+   "page": 3,
+   "box": [
+    1666.7,
+    2204.2,
+    1958.3,
+    2245.8
+   ],
+   "match": "matched",
+   "record": "p3-46",
+   "iou": 0.836,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 155,
+   "field_name": "form1[0].Page3[0].Tax_income_sub[0].Amount_313[0]",
+   "field_type": "Text",
+   "tooltip": "Line 314. Ecological gifts from Schedule 2.",
+   "page": 3,
+   "box": [
+    1666.7,
+    2254.2,
+    1958.3,
+    2295.8
+   ],
+   "match": "matched",
+   "record": "p3-47",
+   "iou": 0.836,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 156,
+   "field_name": "form1[0].Page3[0].Tax_income_sub[0].Amount_320[0]",
+   "field_type": "Text",
+   "tooltip": "Line 320. Taxable dividends deductible under section 112 or 113, or subsection 138(6) from Schedule 3.",
+   "page": 3,
+   "box": [
+    1666.7,
+    2341.7,
+    1958.3,
+    2383.3
+   ],
+   "match": "matched",
+   "record": "p3-48",
+   "iou": 0.668,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 157,
+   "field_name": "form1[0].Page3[0].Tax_income_sub[0].Footnote1[0]",
+   "field_type": "Button",
+   "tooltip": "Footnote1",
+   "page": 3,
+   "box": [
+    425.0,
+    2400.0,
+    575.0,
+    2450.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 158,
+   "field_name": "form1[0].Page3[0].Tax_income_sub[0].Amount_325[0]",
+   "field_type": "Text",
+   "tooltip": "Line 325. Part 6.1 tax deduction.",
+   "page": 3,
+   "box": [
+    1666.7,
+    2391.7,
+    1958.3,
+    2433.3
+   ],
+   "match": "matched",
+   "record": "p3-49",
+   "iou": 0.853,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 159,
+   "field_name": "form1[0].Page3[0].Tax_income_sub[0].Amount_331[0]",
+   "field_type": "Text",
+   "tooltip": "Line 331. Non-capital losses of previous tax years from Schedule 4.",
+   "page": 3,
+   "box": [
+    1666.7,
+    2441.7,
+    1958.3,
+    2483.3
+   ],
+   "match": "matched",
+   "record": "p3-50",
+   "iou": 0.853,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 160,
+   "field_name": "form1[0].Page3[0].Tax_income_sub[0].Amount_332[0]",
+   "field_type": "Text",
+   "tooltip": "Line 332. Net capital losses of previous tax years from Schedule 4.",
+   "page": 3,
+   "box": [
+    1666.7,
+    2491.7,
+    1958.3,
+    2533.3
+   ],
+   "match": "matched",
+   "record": "p3-51",
+   "iou": 0.853,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 161,
+   "field_name": "form1[0].Page3[0].Tax_income_sub[0].Amount_333[0]",
+   "field_type": "Text",
+   "tooltip": "Line 333. Restricted farm losses of previous tax years from Schedule 4.",
+   "page": 3,
+   "box": [
+    1666.7,
+    2541.7,
+    1958.3,
+    2583.3
+   ],
+   "match": "matched",
+   "record": "p3-52",
+   "iou": 0.853,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 162,
+   "field_name": "form1[0].Page3[0].Tax_income_sub[0].Amount_334[0]",
+   "field_type": "Text",
+   "tooltip": "Line 334. Farm losses of previous tax years from Schedule 4.",
+   "page": 3,
+   "box": [
+    1666.7,
+    2591.7,
+    1958.3,
+    2633.3
+   ],
+   "match": "matched",
+   "record": "p3-53",
+   "iou": 0.853,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 163,
+   "field_name": "form1[0].Page3[0].Tax_income_sub[0].Amount_335[0]",
+   "field_type": "Text",
+   "tooltip": "Line 335. Limited partnership losses of previous tax years from Schedule 4.",
+   "page": 3,
+   "box": [
+    1666.7,
+    2641.7,
+    1958.3,
+    2683.3
+   ],
+   "match": "matched",
+   "record": "p3-54",
+   "iou": 0.853,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 164,
+   "field_name": "form1[0].Page3[0].Tax_income_sub[0].Amount_336[0]",
+   "field_type": "Text",
+   "tooltip": "Line 336. Restricted interest and financing expenses from Schedule 4.",
+   "page": 3,
+   "box": [
+    1666.7,
+    2691.7,
+    1958.3,
+    2733.3
+   ],
+   "match": "matched",
+   "record": "p3-55",
+   "iou": 0.853,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 165,
+   "field_name": "form1[0].Page3[0].Tax_income_sub[0].Amount_340[0]",
+   "field_type": "Text",
+   "tooltip": "Line 340. Taxable capital gains or taxable dividends allocated from a central credit union.",
+   "page": 3,
+   "box": [
+    1666.7,
+    2741.7,
+    1958.3,
+    2783.3
+   ],
+   "match": "matched",
+   "record": "p3-56",
+   "iou": 0.853,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 166,
+   "field_name": "form1[0].Page3[0].Tax_income_sub[0].Amount_350[0]",
+   "field_type": "Text",
+   "tooltip": "Line 350. Prospector's and grubstaker's shares.",
+   "page": 3,
+   "box": [
+    1666.7,
+    2791.7,
+    1958.3,
+    2833.3
+   ],
+   "match": "matched",
+   "record": "p3-57",
+   "iou": 0.853,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 167,
+   "field_name": "form1[0].Page3[0].Tax_income_sub[0].Amount_352[0]",
+   "field_type": "Text",
+   "tooltip": "Line 352. Employer deduction for non-qualified securities.",
+   "page": 3,
+   "box": [
+    1666.7,
+    2841.7,
+    1958.3,
+    2883.3
+   ],
+   "match": "matched",
+   "record": "p3-58",
+   "iou": 0.872,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 168,
+   "field_name": "form1[0].Page3[0].Tax_income_sub[0].Amount_B1[0]",
+   "field_type": "Text",
+   "tooltip": "Amount B. Subtotal. Add lines 311, 313, 314, 320, 325, 331, 332, 333, 334, 335, 336, 340, 350, and 352. Instance 1.",
+   "page": 3,
+   "box": [
+    1666.7,
+    2891.7,
+    1958.3,
+    2933.3
+   ],
+   "match": "matched",
+   "record": "p3-60",
+   "iou": 0.872,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 169,
+   "field_name": "form1[0].Page3[0].Tax_income_sub[0].Amount_B2[0]",
+   "field_type": "Text",
+   "tooltip": "Amount B. Subtotal. Instance 2.",
+   "page": 3,
+   "box": [
+    2091.7,
+    2891.7,
+    2383.3,
+    2933.3
+   ],
+   "match": "matched",
+   "record": "p3-62",
+   "iou": 0.668,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 170,
+   "field_name": "form1[0].Page3[0].Tax_income_sub[0].Amount_C[0]",
+   "field_type": "Text",
+   "tooltip": "Amount C. Subtotal. Amount A minus amount B. If negative, enter 0.",
+   "page": 3,
+   "box": [
+    2091.7,
+    2954.2,
+    2383.3,
+    2995.8
+   ],
+   "match": "matched",
+   "record": "p3-64",
+   "iou": 0.68,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 171,
+   "field_name": "form1[0].Page3[0].Tax_income_sub[0].Amount_355[0]",
+   "field_type": "Text",
+   "tooltip": "Line 355. Amount D. Section 110.5 additions or subparagraph 115(1)(a)(vii) additions.",
+   "page": 3,
+   "box": [
+    2091.7,
+    3004.2,
+    2383.3,
+    3045.8
+   ],
+   "match": "matched",
+   "record": "p3-65",
+   "iou": 0.853,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 172,
+   "field_name": "form1[0].Page3[0].Tax_income_sub[0].Amount_360[0]",
+   "field_type": "Text",
+   "tooltip": "Line 360. Taxable income. Amount C plus amount D.",
+   "page": 3,
+   "box": [
+    2091.7,
+    3054.2,
+    2383.3,
+    3095.8
+   ],
+   "match": "matched",
+   "record": "p3-66",
+   "iou": 0.853,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 173,
+   "field_name": "form1[0].#pageSet[0].Page1[3].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 4,
+   "box": [
+    2125.0,
+    12.5,
+    2462.5,
+    62.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 174,
+   "field_name": "form1[0].Page4[0].Small_bus_deduct_sub[0].Amount_400[0]",
+   "field_type": "Text",
+   "tooltip": "Line 400. Amount A. Income eligible for the small business deduction from Schedule 7.",
+   "page": 4,
+   "box": [
+    2091.7,
+    266.7,
+    2383.3,
+    308.3
+   ],
+   "match": "matched",
+   "record": "p4-1",
+   "iou": 0.668,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 175,
+   "field_name": "form1[0].Page4[0].Small_bus_deduct_sub[0].Footnote1[0]",
+   "field_type": "Button",
+   "tooltip": "Footnote1",
+   "page": 4,
+   "box": [
+    1237.5,
+    325.0,
+    1387.5,
+    375.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 176,
+   "field_name": "form1[0].Page4[0].Small_bus_deduct_sub[0].Footnote2[0]",
+   "field_type": "Button",
+   "tooltip": "Footnote2",
+   "page": 4,
+   "box": [
+    175.0,
+    362.5,
+    325.0,
+    412.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 177,
+   "field_name": "form1[0].Page4[0].Small_bus_deduct_sub[0].Amount_405[0]",
+   "field_type": "Text",
+   "tooltip": "Line 405. Amount B. Taxable income from line 360 on page 3, minus one hundred twenty-eighths of the amount on line 632 on page 8, minus 4 times the amount on line 636 on page 8, and minus any amount that, because of federal law, is exempt from Part 1 tax.",
+   "page": 4,
+   "box": [
+    2091.7,
+    354.2,
+    2383.3,
+    395.8
+   ],
+   "match": "matched",
+   "record": "p4-2",
+   "iou": 0.668,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 178,
+   "field_name": "form1[0].Page4[0].Small_bus_deduct_sub[0].Note1[0]",
+   "field_type": "Button",
+   "tooltip": "Note1",
+   "page": 4,
+   "box": [
+    425.0,
+    412.5,
+    575.0,
+    462.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 179,
+   "field_name": "form1[0].Page4[0].Small_bus_deduct_sub[0].Note2[0]",
+   "field_type": "Button",
+   "tooltip": "Note2",
+   "page": 4,
+   "box": [
+    575.0,
+    412.5,
+    725.0,
+    462.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 180,
+   "field_name": "form1[0].Page4[0].Small_bus_deduct_sub[0].Amount_410[0]",
+   "field_type": "Text",
+   "tooltip": "Line 410. Amount C. Business limit see notes 1 and 2 below. Instance 1.",
+   "page": 4,
+   "box": [
+    2091.7,
+    404.2,
+    2383.3,
+    445.8
+   ],
+   "match": "matched",
+   "record": "p4-3",
+   "iou": 0.836,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 181,
+   "field_name": "form1[0].Page4[0].Small_bus_deduct_sub[0].Amount_C2[0]",
+   "field_type": "Text",
+   "tooltip": "Amount C. Amount from line 410. Instance 2.",
+   "page": 4,
+   "box": [
+    354.2,
+    866.7,
+    645.8,
+    908.3
+   ],
+   "match": "matched",
+   "record": "p4-4",
+   "iou": 0.671,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 182,
+   "field_name": "form1[0].Page4[0].Small_bus_deduct_sub[0].Footnote3[0]",
+   "field_type": "Button",
+   "tooltip": "Footnote3",
+   "page": 4,
+   "box": [
+    712.5,
+    862.5,
+    862.5,
+    912.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 183,
+   "field_name": "form1[0].Page4[0].Small_bus_deduct_sub[0].Amount_D[0]",
+   "field_type": "Text",
+   "tooltip": "Line 415. Amount D.",
+   "page": 4,
+   "box": [
+    854.2,
+    866.7,
+    1145.8,
+    908.3
+   ],
+   "match": "unmatched",
+   "nearest_record": "p4-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 184,
+   "field_name": "form1[0].Page4[0].Small_bus_deduct_sub[0].Amount_E[0]",
+   "field_type": "Text",
+   "tooltip": "Amount E. Amount C multiplied by the result of amount D divided by 90,000.",
+   "page": 4,
+   "box": [
+    2091.7,
+    866.7,
+    2383.3,
+    908.3
+   ],
+   "match": "matched",
+   "record": "p4-5",
+   "iou": 0.668,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 185,
+   "field_name": "form1[0].Page4[0].Small_bus_deduct_sub[0].Footnote4[0]",
+   "field_type": "Button",
+   "tooltip": "Footnote4",
+   "page": 4,
+   "box": [
+    962.5,
+    1050.0,
+    1112.5,
+    1100.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 186,
+   "field_name": "form1[0].Page4[0].Small_bus_deduct_sub[0].Amount_417[0]",
+   "field_type": "Text",
+   "tooltip": "Line 417. Adjusted aggregate investment income from Schedule 7.",
+   "page": 4,
+   "box": [
+    1454.2,
+    1041.7,
+    1745.8,
+    1083.3
+   ],
+   "match": "matched",
+   "record": "p4-6",
+   "iou": 0.671,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 187,
+   "field_name": "form1[0].Page4[0].Small_bus_deduct_sub[0].Amount_F1[0]",
+   "field_type": "Text",
+   "tooltip": "Amount F. Line 417 minus 50,000. Instance 1.",
+   "page": 4,
+   "box": [
+    2091.7,
+    1041.7,
+    2383.3,
+    1083.3
+   ],
+   "match": "matched",
+   "record": "p4-7",
+   "iou": 0.668,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 188,
+   "field_name": "form1[0].Page4[0].Small_bus_deduct_sub[0].Amount_C3[0]",
+   "field_type": "Text",
+   "tooltip": "Amount C. Amount from line 410. Instance 3.",
+   "page": 4,
+   "box": [
+    354.2,
+    1129.2,
+    645.8,
+    1170.8
+   ],
+   "match": "matched",
+   "record": "p4-8",
+   "iou": 0.671,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 189,
+   "field_name": "form1[0].Page4[0].Small_bus_deduct_sub[0].Amount_F2[0]",
+   "field_type": "Text",
+   "tooltip": "Amount F. Instance 2.",
+   "page": 4,
+   "box": [
+    904.2,
+    1129.2,
+    1195.8,
+    1170.8
+   ],
+   "match": "matched",
+   "record": "p4-9",
+   "iou": 0.671,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 190,
+   "field_name": "form1[0].Page4[0].Small_bus_deduct_sub[0].Amount_G[0]",
+   "field_type": "Text",
+   "tooltip": "Amount G. Amount C divided by 100,000. The result is multiplied by amount F.",
+   "page": 4,
+   "box": [
+    2091.7,
+    1129.2,
+    2383.3,
+    1170.8
+   ],
+   "match": "matched",
+   "record": "p4-10",
+   "iou": 0.668,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 191,
+   "field_name": "form1[0].Page4[0].Small_bus_deduct_sub[0].Amount_422[0]",
+   "field_type": "Text",
+   "tooltip": "Line 422. Amount H. The greater of amount E and amount G.",
+   "page": 4,
+   "box": [
+    2091.7,
+    1204.2,
+    2383.3,
+    1245.8
+   ],
+   "match": "matched",
+   "record": "p4-11",
+   "iou": 0.668,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 192,
+   "field_name": "form1[0].Page4[0].Small_bus_deduct_sub[0].Amount_426[0]",
+   "field_type": "Text",
+   "tooltip": "Line 426. Amount I. Reduced business limit. Amount C minus amount H. If negative, enter 0.",
+   "page": 4,
+   "box": [
+    2091.7,
+    1329.2,
+    2383.3,
+    1370.8
+   ],
+   "match": "matched",
+   "record": "p4-12",
+   "iou": 0.668,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 193,
+   "field_name": "form1[0].Page4[0].Small_bus_deduct_sub[0].Amount_J[0]",
+   "field_type": "Text",
+   "tooltip": "Amount J. Business limit the CCPC assigns under subsection 125(3.2). From line 515 below.",
+   "page": 4,
+   "box": [
+    2091.7,
+    1391.7,
+    2383.3,
+    1433.3
+   ],
+   "match": "matched",
+   "record": "p4-13",
+   "iou": 0.68,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 194,
+   "field_name": "form1[0].Page4[0].Small_bus_deduct_sub[0].Amount_428[0]",
+   "field_type": "Text",
+   "tooltip": "Line 428. Amount K. Reduced business limit after assignment. Amount I minus amount J.",
+   "page": 4,
+   "box": [
+    2091.7,
+    1454.2,
+    2383.3,
+    1495.8
+   ],
+   "match": "matched",
+   "record": "p4-14",
+   "iou": 0.68,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 195,
+   "field_name": "form1[0].Page4[0].Small_bus_deduct_sub[0].Amount_ABCK[0]",
+   "field_type": "Text",
+   "tooltip": "Amount A, B, C, or K, whichever is the least.",
+   "page": 4,
+   "box": [
+    1429.2,
+    1516.7,
+    1720.8,
+    1558.3
+   ],
+   "match": "matched",
+   "record": "p4-15",
+   "iou": 0.671,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 196,
+   "field_name": "form1[0].Page4[0].Small_bus_deduct_sub[0].Amount_430[0]",
+   "field_type": "Text",
+   "tooltip": "Line 430. Small business deduction. Amount A, B, C, or K, whichever is the least. Multiplied by 19%. Enter amount from line 430 at amount L on page 8. ",
+   "page": 4,
+   "box": [
+    2091.7,
+    1516.7,
+    2383.3,
+    1558.3
+   ],
+   "match": "matched",
+   "record": "p4-16",
+   "iou": 0.853,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 197,
+   "field_name": "form1[0].#pageSet[0].Page1[4].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 5,
+   "box": [
+    2125.0,
+    12.5,
+    2462.5,
+    62.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 198,
+   "field_name": "form1[0].Page5[0].Small_Bus_Ded_Suite[0].Table_pt2[0].HeaderRow[0].Sub_M[0].Note3[0]",
+   "field_type": "Button",
+   "tooltip": "Note3",
+   "page": 5,
+   "box": [
+    900.0,
+    462.5,
+    1050.0,
+    512.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 199,
+   "field_name": "form1[0].Page5[0].Small_Bus_Ded_Suite[0].Table_pt2[0].HeaderRow[0].Sub_N[0].Note4[0]",
+   "field_type": "Button",
+   "tooltip": "Note4",
+   "page": 5,
+   "box": [
+    1412.5,
+    425.0,
+    1562.5,
+    475.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 200,
+   "field_name": "form1[0].Page5[0].Small_Bus_Ded_Suite[0].Table_pt2[0].Row1[0].Business_Number[0]",
+   "field_type": "Text",
+   "tooltip": "Line 490. Column L. Business number of the corporation receiving the assigned amount. 9 digits, 2 letters, and 4 digits. Row 1.",
+   "page": 5,
+   "box": [
+    166.7,
+    625.0,
+    658.3,
+    670.8
+   ],
+   "match": "matched",
+   "record": "p5-2",
+   "iou": 0.901,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 201,
+   "field_name": "form1[0].Page5[0].Small_Bus_Ded_Suite[0].Table_pt2[0].Row1[0].Assigned_Income[0]",
+   "field_type": "Text",
+   "tooltip": "Line 500. Column M. Income paid under clause 125(1)(a)(i)(B) to the corporation identified in column L. Row 1",
+   "page": 5,
+   "box": [
+    666.7,
+    629.2,
+    1158.3,
+    670.8
+   ],
+   "match": "matched",
+   "record": "p5-3",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 202,
+   "field_name": "form1[0].Page5[0].Small_Bus_Ded_Suite[0].Table_pt2[0].Row1[0].Assigned_Limit[0]",
+   "field_type": "Text",
+   "tooltip": "Line 505. Column N. Business limit assigned to corporation identified in column L. Row 1.",
+   "page": 5,
+   "box": [
+    1166.7,
+    629.2,
+    1658.3,
+    670.8
+   ],
+   "match": "matched",
+   "record": "p5-4",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 203,
+   "field_name": "form1[0].Page5[0].Small_Bus_Ded_Suite[0].Table_pt2[0].Row2[0].Business_Number[0]",
+   "field_type": "Text",
+   "tooltip": "Line 490. Column L. Business number of the corporation receiving the assigned amount. 9 digits, 2 letters, and 4 digits. Row 2.",
+   "page": 5,
+   "box": [
+    166.7,
+    675.0,
+    658.3,
+    720.8
+   ],
+   "match": "matched",
+   "record": "p5-5",
+   "iou": 0.901,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 204,
+   "field_name": "form1[0].Page5[0].Small_Bus_Ded_Suite[0].Table_pt2[0].Row2[0].Assigned_Income[0]",
+   "field_type": "Text",
+   "tooltip": "Line 500. Column M. Income paid under clause 125(1)(a)(i)(B) to the corporation identified in column L. Row 2.",
+   "page": 5,
+   "box": [
+    666.7,
+    679.2,
+    1158.3,
+    720.8
+   ],
+   "match": "matched",
+   "record": "p5-6",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 205,
+   "field_name": "form1[0].Page5[0].Small_Bus_Ded_Suite[0].Table_pt2[0].Row2[0].Assigned_Limit[0]",
+   "field_type": "Text",
+   "tooltip": "Line 505. Column N. Business limit assigned to corporation identified in column L. Row 2.",
+   "page": 5,
+   "box": [
+    1166.7,
+    679.2,
+    1658.3,
+    720.8
+   ],
+   "match": "matched",
+   "record": "p5-7",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 206,
+   "field_name": "form1[0].Page5[0].Small_Bus_Ded_Suite[0].Table_pt2[0].Row3[0].Business_Number[0]",
+   "field_type": "Text",
+   "tooltip": "Line 490. Column L. Business number of the corporation receiving the assigned amount. 9 digits, 2 letters, and 4 digits. Row 3.",
+   "page": 5,
+   "box": [
+    166.7,
+    729.2,
+    658.3,
+    770.8
+   ],
+   "match": "matched",
+   "record": "p5-8",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 207,
+   "field_name": "form1[0].Page5[0].Small_Bus_Ded_Suite[0].Table_pt2[0].Row3[0].Assigned_Income[0]",
+   "field_type": "Text",
+   "tooltip": "Line 500. Column M. Income paid under clause 125(1)(a)(i)(B) to the corporation identified in column L. Row 3.",
+   "page": 5,
+   "box": [
+    666.7,
+    729.2,
+    1158.3,
+    770.8
+   ],
+   "match": "matched",
+   "record": "p5-9",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 208,
+   "field_name": "form1[0].Page5[0].Small_Bus_Ded_Suite[0].Table_pt2[0].Row3[0].Assigned_Limit[0]",
+   "field_type": "Text",
+   "tooltip": "Line 505. Column N. Business limit assigned to corporation identified in column L. Row 3.",
+   "page": 5,
+   "box": [
+    1166.7,
+    729.2,
+    1658.3,
+    770.8
+   ],
+   "match": "matched",
+   "record": "p5-10",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 209,
+   "field_name": "form1[0].Page5[0].Small_Bus_Ded_Suite[0].Table_pt2[0].Row4[0].Business_Number[0]",
+   "field_type": "Text",
+   "tooltip": "Line 490. Column L. Business number of the corporation receiving the assigned amount. 9 digits, 2 letters, and 4 digits. Row 4.",
+   "page": 5,
+   "box": [
+    166.7,
+    779.2,
+    658.3,
+    820.8
+   ],
+   "match": "matched",
+   "record": "p5-11",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 210,
+   "field_name": "form1[0].Page5[0].Small_Bus_Ded_Suite[0].Table_pt2[0].Row4[0].Assigned_Income[0]",
+   "field_type": "Text",
+   "tooltip": "Line 500. Column M. Income paid under clause 125(1)(a)(i)(B) to the corporation identified in column L. Row 4.",
+   "page": 5,
+   "box": [
+    666.7,
+    779.2,
+    1158.3,
+    820.8
+   ],
+   "match": "matched",
+   "record": "p5-12",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 211,
+   "field_name": "form1[0].Page5[0].Small_Bus_Ded_Suite[0].Table_pt2[0].Row4[0].Assigned_Limit[0]",
+   "field_type": "Text",
+   "tooltip": "Line 505. Column N. Business limit assigned to corporation identified in column L. Row 4.",
+   "page": 5,
+   "box": [
+    1166.7,
+    779.2,
+    1658.3,
+    820.8
+   ],
+   "match": "matched",
+   "record": "p5-13",
+   "iou": 0.819,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 212,
+   "field_name": "form1[0].Page5[0].Small_Bus_Ded_Suite[0].Amount_510[0]",
+   "field_type": "Text",
+   "tooltip": "Line 510. Total of column M.",
+   "page": 5,
+   "box": [
+    866.7,
+    841.7,
+    1158.3,
+    883.3
+   ],
+   "match": "matched",
+   "record": "p5-14",
+   "iou": 0.68,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 213,
+   "field_name": "form1[0].Page5[0].Small_Bus_Ded_Suite[0].Amount_515[0]",
+   "field_type": "Text",
+   "tooltip": "Line 515. Total of column N.",
+   "page": 5,
+   "box": [
+    1366.7,
+    841.7,
+    1658.3,
+    883.3
+   ],
+   "match": "matched",
+   "record": "p5-16",
+   "iou": 0.68,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 214,
+   "field_name": "form1[0].Page5[0].Gen_tax_red_sub[0].Amount_A[0]",
+   "field_type": "Text",
+   "tooltip": "Amount A. Taxable income from line 360 on page 3.",
+   "page": 5,
+   "box": [
+    2091.7,
+    1641.7,
+    2383.3,
+    1683.3
+   ],
+   "match": "matched",
+   "record": "p5-19",
+   "iou": 0.668,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 215,
+   "field_name": "form1[0].Page5[0].Gen_tax_red_sub[0].Amount_B[0]",
+   "field_type": "Text",
+   "tooltip": "Amount B. Lesser of amounts 9B and 9H from Part 9 of Schedule 27.",
+   "page": 5,
+   "box": [
+    1591.7,
+    1741.7,
+    1883.3,
+    1783.3
+   ],
+   "match": "matched",
+   "record": "p5-20",
+   "iou": 0.668,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 216,
+   "field_name": "form1[0].Page5[0].Gen_tax_red_sub[0].Amount_C[0]",
+   "field_type": "Text",
+   "tooltip": "Amount C. Amount 13K from Part 13 of Schedule 27.",
+   "page": 5,
+   "box": [
+    1591.7,
+    1791.7,
+    1883.3,
+    1833.3
+   ],
+   "match": "matched",
+   "record": "p5-21",
+   "iou": 0.853,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 217,
+   "field_name": "form1[0].Page5[0].Gen_tax_red_sub[0].Amount_432[0]",
+   "field_type": "Text",
+   "tooltip": "Line 432. Amount D. Personal services business income.",
+   "page": 5,
+   "box": [
+    1591.7,
+    1841.7,
+    1883.3,
+    1883.3
+   ],
+   "match": "matched",
+   "record": "p5-22",
+   "iou": 0.853,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 218,
+   "field_name": "form1[0].Page5[0].Gen_tax_red_sub[0].Footnote1[0]",
+   "field_type": "Button",
+   "tooltip": "Footnote1",
+   "page": 5,
+   "box": [
+    1125.0,
+    1900.0,
+    1275.0,
+    1950.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 219,
+   "field_name": "form1[0].Page5[0].Gen_tax_red_sub[0].Amount_E[0]",
+   "field_type": "Text",
+   "tooltip": "Amount E. Amount from line 400, 405, 410, or 428 on page 4, whichever is the least. ",
+   "page": 5,
+   "box": [
+    1591.7,
+    1891.7,
+    1883.3,
+    1933.3
+   ],
+   "match": "matched",
+   "record": "p5-24",
+   "iou": 0.853,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 220,
+   "field_name": "form1[0].Page5[0].Gen_tax_red_sub[0].Footnote2[0]",
+   "field_type": "Button",
+   "tooltip": "Footnote2",
+   "page": 5,
+   "box": [
+    862.5,
+    1950.0,
+    1012.5,
+    2000.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 221,
+   "field_name": "form1[0].Page5[0].Gen_tax_red_sub[0].Amount_F[0]",
+   "field_type": "Text",
+   "tooltip": "Amount F. Aggregate investment income from line 440 on page 6.",
+   "page": 5,
+   "box": [
+    1591.7,
+    1941.7,
+    1883.3,
+    1983.3
+   ],
+   "match": "matched",
+   "record": "p5-25",
+   "iou": 0.872,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 222,
+   "field_name": "form1[0].Page5[0].Gen_tax_red_sub[0].Amount_G1[0]",
+   "field_type": "Text",
+   "tooltip": "Amount G. Subtotal. Add amounts B to F. Instance 1.",
+   "page": 5,
+   "box": [
+    1591.7,
+    2016.7,
+    1883.3,
+    2058.3
+   ],
+   "match": "matched",
+   "record": "p5-26",
+   "iou": 0.668,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 223,
+   "field_name": "form1[0].Page5[0].Gen_tax_red_sub[0].Amount_G2[0]",
+   "field_type": "Text",
+   "tooltip": "Amount G. Subtotal. Instance 2.",
+   "page": 5,
+   "box": [
+    2104.2,
+    2016.7,
+    2395.8,
+    2058.3
+   ],
+   "match": "matched",
+   "record": "p5-28",
+   "iou": 0.671,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 224,
+   "field_name": "form1[0].Page5[0].Gen_tax_red_sub[0].Amount_H[0]",
+   "field_type": "Text",
+   "tooltip": "Amount H. Amount A minus amount G. If negative, enter 0.",
+   "page": 5,
+   "box": [
+    2104.2,
+    2091.7,
+    2395.8,
+    2133.3
+   ],
+   "match": "matched",
+   "record": "p5-29",
+   "iou": 0.671,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 225,
+   "field_name": "form1[0].Page5[0].Gen_tax_red_sub[0].Amount_I[0]",
+   "field_type": "Text",
+   "tooltip": "Amount I. General tax reduction for Canadian-controlled private corporations. Amount H multiplied by 13%. Enter amount I on line 638 on page 8.",
+   "page": 5,
+   "box": [
+    2104.2,
+    2166.7,
+    2395.8,
+    2208.3
+   ],
+   "match": "matched",
+   "record": "p5-31",
+   "iou": 0.671,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 226,
+   "field_name": "form1[0].Page5[0].Tax_Reduction_sub[0].Amount_J[0]",
+   "field_type": "Text",
+   "tooltip": "Amount J. Taxable income from line 360 on page 3.",
+   "page": 5,
+   "box": [
+    2104.2,
+    2616.7,
+    2395.8,
+    2658.3
+   ],
+   "match": "matched",
+   "record": "p5-36",
+   "iou": 0.671,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 227,
+   "field_name": "form1[0].Page5[0].Tax_Reduction_sub[0].Amount_K[0]",
+   "field_type": "Text",
+   "tooltip": "Amount K. Lesser of amounts 9B and 9H from Part 9 of Schedule 27.",
+   "page": 5,
+   "box": [
+    1591.7,
+    2691.7,
+    1883.3,
+    2733.3
+   ],
+   "match": "matched",
+   "record": "p5-37",
+   "iou": 0.668,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 228,
+   "field_name": "form1[0].Page5[0].Tax_Reduction_sub[0].Amount_L[0]",
+   "field_type": "Text",
+   "tooltip": "Amount L. Amount 13K from Part 13 of Schedule 27.",
+   "page": 5,
+   "box": [
+    1591.7,
+    2741.7,
+    1883.3,
+    2783.3
+   ],
+   "match": "matched",
+   "record": "p5-38",
+   "iou": 0.853,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 229,
+   "field_name": "form1[0].Page5[0].Tax_Reduction_sub[0].Amount_434[0]",
+   "field_type": "Text",
+   "tooltip": "Line 434. Amount M. Personal services business income.",
+   "page": 5,
+   "box": [
+    1591.7,
+    2791.7,
+    1883.3,
+    2833.3
+   ],
+   "match": "matched",
+   "record": "p5-39",
+   "iou": 0.853,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 230,
+   "field_name": "form1[0].Page5[0].Tax_Reduction_sub[0].Amount_N1[0]",
+   "field_type": "Text",
+   "tooltip": "Amount N. Subtotal. Add amounts K to M. Instance 1.",
+   "page": 5,
+   "box": [
+    1591.7,
+    2866.7,
+    1883.3,
+    2908.3
+   ],
+   "match": "matched",
+   "record": "p5-40",
+   "iou": 0.581,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 231,
+   "field_name": "form1[0].Page5[0].Tax_Reduction_sub[0].Amount_N2[0]",
+   "field_type": "Text",
+   "tooltip": "Amount N. Subtotal. Instance 2.",
+   "page": 5,
+   "box": [
+    2104.2,
+    2866.7,
+    2395.8,
+    2908.3
+   ],
+   "match": "matched",
+   "record": "p5-41",
+   "iou": 0.671,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 232,
+   "field_name": "form1[0].Page5[0].Tax_Reduction_sub[0].Amount_O[0]",
+   "field_type": "Text",
+   "tooltip": "Amount O. Amount J minus amount N. If negative, enter 0.",
+   "page": 5,
+   "box": [
+    2104.2,
+    2954.2,
+    2395.8,
+    2995.8
+   ],
+   "match": "matched",
+   "record": "p5-42",
+   "iou": 0.592,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 233,
+   "field_name": "form1[0].Page5[0].Tax_Reduction_sub[0].Amount_P[0]",
+   "field_type": "Text",
+   "tooltip": "Amount P. General tax reduction. Amount O multiplied by 13%. Enter amount P on line 639 on page 8. ",
+   "page": 5,
+   "box": [
+    2104.2,
+    3029.2,
+    2395.8,
+    3070.8
+   ],
+   "match": "matched",
+   "record": "p5-43",
+   "iou": 0.671,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 234,
+   "field_name": "form1[0].#pageSet[0].Page1[5].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 6,
+   "box": [
+    2125.0,
+    12.5,
+    2462.5,
+    62.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 235,
+   "field_name": "form1[0].Page6[0].Refundable_Portion_sub[0].Amount_440[0]",
+   "field_type": "Text",
+   "tooltip": "Line 440. Aggregate investment income from Schedule 7.",
+   "page": 6,
+   "box": [
+    756.0,
+    318.5,
+    1069.0,
+    369.0
+   ],
+   "match": "matched",
+   "record": "p6-1",
+   "iou": 0.806,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 236,
+   "field_name": "form1[0].Page6[0].Refundable_Portion_sub[0].Amount_A[0]",
+   "field_type": "Text",
+   "tooltip": "Amount A. Line 440 multiplied by 30 and two-thirds %.",
+   "page": 6,
+   "box": [
+    2093.5,
+    318.5,
+    2406.5,
+    369.0
+   ],
+   "match": "matched",
+   "record": "p6-2",
+   "iou": 0.804,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 237,
+   "field_name": "form1[0].Page6[0].Refundable_Portion_sub[0].Amount_B[0]",
+   "field_type": "Text",
+   "tooltip": "Amount B. Foreign non-business income tax credit from line 632 on page 8.",
+   "page": 6,
+   "box": [
+    1512.5,
+    406.0,
+    1831.5,
+    456.5
+   ],
+   "match": "matched",
+   "record": "p6-3",
+   "iou": 0.789,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 238,
+   "field_name": "form1[0].Page6[0].Refundable_Portion_sub[0].Amount_445[0]",
+   "field_type": "Text",
+   "tooltip": "Line 445. Foreign investment income from Schedule 7.",
+   "page": 6,
+   "box": [
+    756.0,
+    493.5,
+    1069.0,
+    544.0
+   ],
+   "match": "matched",
+   "record": "p6-4",
+   "iou": 0.806,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 239,
+   "field_name": "form1[0].Page6[0].Refundable_Portion_sub[0].Amount_C[0]",
+   "field_type": "Text",
+   "tooltip": "Amount C. Line 445 multiplied by 8%.",
+   "page": 6,
+   "box": [
+    1512.5,
+    493.5,
+    1837.5,
+    544.0
+   ],
+   "match": "matched",
+   "record": "p6-5",
+   "iou": 0.775,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 240,
+   "field_name": "form1[0].Page6[0].Refundable_Portion_sub[0].Amount_D1[0]",
+   "field_type": "Text",
+   "tooltip": "Amount D. Subtotal. Amount B minus amount C. If negative enter 0. Instance 1.",
+   "page": 6,
+   "box": [
+    1512.5,
+    556.0,
+    1837.5,
+    606.5
+   ],
+   "match": "matched",
+   "record": "p6-6",
+   "iou": 0.803,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 241,
+   "field_name": "form1[0].Page6[0].Refundable_Portion_sub[0].Amount_D2[0]",
+   "field_type": "Text",
+   "tooltip": "Amount D. Subtotal. Instance 2.",
+   "page": 6,
+   "box": [
+    2087.5,
+    556.0,
+    2412.5,
+    606.5
+   ],
+   "match": "matched",
+   "record": "p6-7",
+   "iou": 0.761,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 242,
+   "field_name": "form1[0].Page6[0].Refundable_Portion_sub[0].Amount_E[0]",
+   "field_type": "Text",
+   "tooltip": "Amount E. Amount A minus amount D. If negative, enter 0.",
+   "page": 6,
+   "box": [
+    2087.5,
+    643.5,
+    2412.5,
+    694.0
+   ],
+   "match": "matched",
+   "record": "p6-8",
+   "iou": 0.804,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 243,
+   "field_name": "form1[0].Page6[0].Refundable_Portion_sub[0].Amount_F[0]",
+   "field_type": "Text",
+   "tooltip": "Amount F. Taxable income from line 360 on page 3.",
+   "page": 6,
+   "box": [
+    1512.5,
+    756.0,
+    1831.5,
+    806.5
+   ],
+   "match": "matched",
+   "record": "p6-9",
+   "iou": 0.789,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 244,
+   "field_name": "form1[0].Page6[0].Refundable_Portion_sub[0].Footnote1[0]",
+   "field_type": "Button",
+   "tooltip": "Footnote1",
+   "page": 6,
+   "box": [
+    437.5,
+    925.0,
+    587.5,
+    975.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 245,
+   "field_name": "form1[0].Page6[0].Refundable_Portion_sub[0].Amount_G[0]",
+   "field_type": "Text",
+   "tooltip": "Amount G. Amount from line 400, 405, 410, or 428 on page 4, whichever is the least.",
+   "page": 6,
+   "box": [
+    1106.0,
+    931.0,
+    1419.0,
+    981.5
+   ],
+   "match": "matched",
+   "record": "p6-10",
+   "iou": 0.792,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 246,
+   "field_name": "form1[0].Page6[0].Refundable_Portion_sub[0].Amount_632[0]",
+   "field_type": "Text",
+   "tooltip": "Foreign non-business income tax credit from line 632 on page 8.",
+   "page": 6,
+   "box": [
+    556.0,
+    1068.5,
+    819.0,
+    1119.0
+   ],
+   "match": "matched",
+   "record": "p6-11",
+   "iou": 0.805,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 247,
+   "field_name": "form1[0].Page6[0].Refundable_Portion_sub[0].Amount_H[0]",
+   "field_type": "Text",
+   "tooltip": "Amount H. Foreign non-business income tax credit from line 632 on page 8, multiplied by 75, divided by 29. ",
+   "page": 6,
+   "box": [
+    1106.0,
+    1068.5,
+    1419.0,
+    1119.0
+   ],
+   "match": "matched",
+   "record": "p6-12",
+   "iou": 0.806,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 248,
+   "field_name": "form1[0].Page6[0].Refundable_Portion_sub[0].Amount_636[0]",
+   "field_type": "Text",
+   "tooltip": "Foreign business income tax credit from line 636 on page 8.",
+   "page": 6,
+   "box": [
+    556.0,
+    1218.5,
+    819.0,
+    1269.0
+   ],
+   "match": "matched",
+   "record": "p6-13",
+   "iou": 0.805,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 249,
+   "field_name": "form1[0].Page6[0].Refundable_Portion_sub[0].Amount_I[0]",
+   "field_type": "Text",
+   "tooltip": "Amount I. Foreign business income tax credit from line 636 on page 8 multiplied by 4.",
+   "page": 6,
+   "box": [
+    1100.0,
+    1218.5,
+    1419.0,
+    1269.0
+   ],
+   "match": "matched",
+   "record": "p6-14",
+   "iou": 0.777,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 250,
+   "field_name": "form1[0].Page6[0].Refundable_Portion_sub[0].Amount_J1[0]",
+   "field_type": "Text",
+   "tooltip": "Amount J. Subtotal. Add amounts G to I. Instance 1.",
+   "page": 6,
+   "box": [
+    1100.0,
+    1306.0,
+    1419.0,
+    1356.5
+   ],
+   "match": "matched",
+   "record": "p6-15",
+   "iou": 0.792,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 251,
+   "field_name": "form1[0].Page6[0].Refundable_Portion_sub[0].Amount_J2[0]",
+   "field_type": "Text",
+   "tooltip": "Amount J. Subtotal. Instance 2.",
+   "page": 6,
+   "box": [
+    1512.5,
+    1306.0,
+    1831.5,
+    1356.5
+   ],
+   "match": "matched",
+   "record": "p6-16",
+   "iou": 0.761,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 252,
+   "field_name": "form1[0].Page6[0].Refundable_Portion_sub[0].Amount_K[0]",
+   "field_type": "Text",
+   "tooltip": "Amount K. Subtotal. Amount F minus amount J.",
+   "page": 6,
+   "box": [
+    1512.5,
+    1418.5,
+    1831.5,
+    1469.0
+   ],
+   "match": "matched",
+   "record": "p6-17",
+   "iou": 0.804,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 253,
+   "field_name": "form1[0].Page6[0].Refundable_Portion_sub[0].Amount_L[0]",
+   "field_type": "Text",
+   "tooltip": "Amount L. Amount K multiplied by 30 and two-thirds %.",
+   "page": 6,
+   "box": [
+    2087.5,
+    1418.5,
+    2412.5,
+    1469.0
+   ],
+   "match": "matched",
+   "record": "p6-18",
+   "iou": 0.804,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 254,
+   "field_name": "form1[0].Page6[0].Refundable_Portion_sub[0].Amount_M[0]",
+   "field_type": "Text",
+   "tooltip": "Amount M. Part 1 tax payable minus investment tax credit refund. Line 700 minus line 780 from page 9.",
+   "page": 6,
+   "box": [
+    2087.5,
+    1531.0,
+    2412.5,
+    1581.5
+   ],
+   "match": "matched",
+   "record": "p6-20",
+   "iou": 0.789,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 255,
+   "field_name": "form1[0].Page6[0].Refundable_Portion_sub[0].Amount_450_N[0]",
+   "field_type": "Text",
+   "tooltip": "Line 450. Amount N. Refundable portion of Part 1 tax. Amount E, L, or M, whichever is the least.",
+   "page": 6,
+   "box": [
+    2087.5,
+    1631.0,
+    2412.5,
+    1681.5
+   ],
+   "match": "matched",
+   "record": "p6-21",
+   "iou": 0.789,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 256,
+   "field_name": "form1[0].#pageSet[0].Page1[6].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 7,
+   "box": [
+    2125.0,
+    12.5,
+    2462.5,
+    62.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 257,
+   "field_name": "form1[0].Page7[0].RefundableDividend[0].Amount_520[0]",
+   "field_type": "Text",
+   "tooltip": "Line 520. Amount A. Eligible refundable dividend tax on hand at the end of the previous tax year. Line 530 of the preceding tax year. ",
+   "page": 7,
+   "box": [
+    2079.2,
+    204.2,
+    2395.8,
+    245.8
+   ],
+   "match": "matched",
+   "record": "p7-1",
+   "iou": 0.672,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 258,
+   "field_name": "form1[0].Page7[0].RefundableDividend[0].Amount_535[0]",
+   "field_type": "Text",
+   "tooltip": "Line 535. Amount B. Non-eligible refundable dividend tax on hand at the end of the previous tax year. Line 545 of the preceding tax year. If negative, enter 0.",
+   "page": 7,
+   "box": [
+    2079.2,
+    316.7,
+    2395.8,
+    358.3
+   ],
+   "match": "matched",
+   "record": "p7-3",
+   "iou": 0.672,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 259,
+   "field_name": "form1[0].Page7[0].RefundableDividend[0].Amount_C[0]",
+   "field_type": "Text",
+   "tooltip": "Amount C. Part 4 tax payable on taxable dividends from connected corporations. Amount 2G from Schedule 3.",
+   "page": 7,
+   "box": [
+    1666.7,
+    404.2,
+    1983.3,
+    445.8
+   ],
+   "match": "matched",
+   "record": "p7-5",
+   "iou": 0.67,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 260,
+   "field_name": "form1[0].Page7[0].RefundableDividend[0].Amount_D[0]",
+   "field_type": "Text",
+   "tooltip": "Amount D. Part 4 tax payable on eligible dividends from non-connected corporations. Amount 2J from Schedule 3.",
+   "page": 7,
+   "box": [
+    1666.7,
+    466.7,
+    1983.3,
+    508.3
+   ],
+   "match": "matched",
+   "record": "p7-6",
+   "iou": 0.683,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 261,
+   "field_name": "form1[0].Page7[0].RefundableDividend[0].Amount_E1[0]",
+   "field_type": "Text",
+   "tooltip": "Amount E. Subtotal. Amount C plus amount D. Instance 1.",
+   "page": 7,
+   "box": [
+    1666.7,
+    516.7,
+    1983.3,
+    558.3
+   ],
+   "match": "matched",
+   "record": "p7-7",
+   "iou": 0.789,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 262,
+   "field_name": "form1[0].Page7[0].RefundableDividend[0].Amount_E2[0]",
+   "field_type": "Text",
+   "tooltip": "Amount E. Subtotal. Instance 2.",
+   "page": 7,
+   "box": [
+    2079.2,
+    516.7,
+    2395.8,
+    558.3
+   ],
+   "match": "matched",
+   "record": "p7-9",
+   "iou": 0.672,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 263,
+   "field_name": "form1[0].Page7[0].RefundableDividend[0].Amount_525[0]",
+   "field_type": "Text",
+   "tooltip": "Line 525. Amount F. Net eligible refundable dividend tax on hand transferred on an amalgamation or the wind-up of a subsidiary.",
+   "page": 7,
+   "box": [
+    2079.2,
+    591.7,
+    2395.8,
+    633.3
+   ],
+   "match": "matched",
+   "record": "p7-11",
+   "iou": 0.672,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 264,
+   "field_name": "form1[0].Page7[0].RefundableDividend[0].Amount_570[0]",
+   "field_type": "Text",
+   "tooltip": "Line 570. Amount G. Eligible refundable dividend tax on hand dividend refund for the previous tax year.",
+   "page": 7,
+   "box": [
+    2075.0,
+    656.0,
+    2400.0,
+    694.0
+   ],
+   "match": "matched",
+   "record": "p7-12",
+   "iou": 0.669,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 265,
+   "field_name": "form1[0].Page7[0].RefundableDividend[0].AmountH[0]",
+   "field_type": "Text",
+   "tooltip": "Amount H. Refundable portion of Part 1 tax from line 450 on page 6.",
+   "page": 7,
+   "box": [
+    2079.2,
+    716.7,
+    2395.8,
+    758.3
+   ],
+   "match": "matched",
+   "record": "p7-14",
+   "iou": 0.672,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 266,
+   "field_name": "form1[0].Page7[0].RefundableDividend[0].Amount_I[0]",
+   "field_type": "Text",
+   "tooltip": "Amount I. Part 4 tax before deductions. Amount 2A from Schedule 3.",
+   "page": 7,
+   "box": [
+    1666.7,
+    791.7,
+    1983.3,
+    833.3
+   ],
+   "match": "matched",
+   "record": "p7-13",
+   "iou": 0.67,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 267,
+   "field_name": "form1[0].Page7[0].RefundableDividend[0].Amount_J[0]",
+   "field_type": "Text",
+   "tooltip": "Amount J. Part 4 tax allocated to eligible refundable dividend tax on hand. Amount E.",
+   "page": 7,
+   "box": [
+    1666.7,
+    866.7,
+    1983.3,
+    908.3
+   ],
+   "match": "matched",
+   "record": "p7-15",
+   "iou": 0.655,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 268,
+   "field_name": "form1[0].Page7[0].RefundableDividend[0].Amount_K[0]",
+   "field_type": "Text",
+   "tooltip": "Amount K. Part 4 tax reduction due to Part 4.1 tax payable. Amount 4D of Schedule 43.",
+   "page": 7,
+   "box": [
+    1666.7,
+    929.2,
+    1983.3,
+    970.8
+   ],
+   "match": "matched",
+   "record": "p7-16",
+   "iou": 0.641,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 269,
+   "field_name": "form1[0].Page7[0].RefundableDividend[0].Amount_L1[0]",
+   "field_type": "Text",
+   "tooltip": "Amount L. Subtotal. Amount I minus total of amounts J and K. Instance 1.",
+   "page": 7,
+   "box": [
+    1666.7,
+    979.2,
+    1983.3,
+    1020.8
+   ],
+   "match": "unmatched",
+   "nearest_record": "p7-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 270,
+   "field_name": "form1[0].Page7[0].RefundableDividend[0].Amount_L2[0]",
+   "field_type": "Text",
+   "tooltip": "Amount L. Subtotal. Instance 2.",
+   "page": 7,
+   "box": [
+    2079.2,
+    979.2,
+    2395.8,
+    1020.8
+   ],
+   "match": "matched",
+   "record": "p7-17",
+   "iou": 0.672,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 271,
+   "field_name": "form1[0].Page7[0].RefundableDividend[0].Amount_540[0]",
+   "field_type": "Text",
+   "tooltip": "Line 540. Amount M. Net non-eligible refundable dividend tax on hand transferred on an amalgamation or the wind-up of a subsidiary.",
+   "page": 7,
+   "box": [
+    2079.2,
+    1054.2,
+    2395.8,
+    1095.8
+   ],
+   "match": "matched",
+   "record": "p7-18",
+   "iou": 0.672,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 272,
+   "field_name": "form1[0].Page7[0].RefundableDividend[0].Amount_575[0]",
+   "field_type": "Text",
+   "tooltip": "Line 575. Amount N. Non-eligible refundable dividend tax on hand dividend refund for the previous tax year.",
+   "page": 7,
+   "box": [
+    2079.2,
+    1116.7,
+    2395.8,
+    1158.3
+   ],
+   "match": "matched",
+   "record": "p7-19",
+   "iou": 0.698,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 273,
+   "field_name": "form1[0].Page7[0].RefundableDividend[0].Amount_O[0]",
+   "field_type": "Text",
+   "tooltip": "Amount O. 38 and one-third % of the total losses applied against Part 4 tax. Amount 2D from Schedule 3.",
+   "page": 7,
+   "box": [
+    2079.2,
+    1179.2,
+    2395.8,
+    1220.8
+   ],
+   "match": "matched",
+   "record": "p7-20",
+   "iou": 0.667,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 274,
+   "field_name": "form1[0].Page7[0].RefundableDividend[0].Amount_P[0]",
+   "field_type": "Text",
+   "tooltip": "Amount P. Part 4 tax payable allocated to non-eligible refundable dividend tax on hand, net of losses claimed. Amount L minus amount O. If negative enter 0.",
+   "page": 7,
+   "box": [
+    2079.2,
+    1241.7,
+    2395.8,
+    1283.3
+   ],
+   "match": "matched",
+   "record": "p7-21",
+   "iou": 0.653,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 275,
+   "field_name": "form1[0].Page7[0].RefundableDividend[0].Amount_545[0]",
+   "field_type": "Text",
+   "tooltip": "Line 545. Non-eligible refundable dividend tax on hand at the end of the tax year. Total of amounts B, H, M, and P minus amount N. If negative, enter 0.",
+   "page": 7,
+   "box": [
+    2079.2,
+    1291.7,
+    2395.8,
+    1333.3
+   ],
+   "match": "matched",
+   "record": "p7-22",
+   "iou": 0.776,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 276,
+   "field_name": "form1[0].Page7[0].RefundableDividend[0].Amount_Q[0]",
+   "field_type": "Text",
+   "tooltip": "Amount Q. Part 4 tax payable allocated to eligible refundable dividend tax on hand, net of losses claimed. Amount E minus the amount, if any, by which amount O exceeds amount L. If negative, enter 0.",
+   "page": 7,
+   "box": [
+    2079.2,
+    1379.2,
+    2395.8,
+    1420.8
+   ],
+   "match": "matched",
+   "record": "p7-24",
+   "iou": 0.666,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 277,
+   "field_name": "form1[0].Page7[0].RefundableDividend[0].Amount_530[0]",
+   "field_type": "Text",
+   "tooltip": "Line 530. Eligible refundable dividend tax on hand at the end of the tax year. Total of amounts A, F, and Q minus amount G. If negative, enter 0.",
+   "page": 7,
+   "box": [
+    2079.2,
+    1441.7,
+    2395.8,
+    1483.3
+   ],
+   "match": "matched",
+   "record": "p7-26",
+   "iou": 0.672,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 278,
+   "field_name": "form1[0].Page7[0].DividendRefund[0].Amount_AA[0]",
+   "field_type": "Text",
+   "tooltip": "Amount AA. 38 and one-third % of total eligible dividends paid in the tax year. Amount 3A from Schedule 3.",
+   "page": 7,
+   "box": [
+    2054.2,
+    1679.2,
+    2370.8,
+    1720.8
+   ],
+   "match": "matched",
+   "record": "p7-30",
+   "iou": 0.672,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 279,
+   "field_name": "form1[0].Page7[0].DividendRefund[0].Amount_BB[0]",
+   "field_type": "Text",
+   "tooltip": "Amount BB. Eligible refundable dividend tax on hand balance at the end of the tax year. Line 530.",
+   "page": 7,
+   "box": [
+    2054.2,
+    1741.7,
+    2370.8,
+    1783.3
+   ],
+   "match": "matched",
+   "record": "p7-31",
+   "iou": 0.684,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 280,
+   "field_name": "form1[0].Page7[0].DividendRefund[0].Amount_CC[0]",
+   "field_type": "Text",
+   "tooltip": "Amount CC. Eligible dividend refund. Amount AA or BB, whichever is less.",
+   "page": 7,
+   "box": [
+    2054.2,
+    1804.2,
+    2370.8,
+    1845.8
+   ],
+   "match": "matched",
+   "record": "p7-32",
+   "iou": 0.684,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 281,
+   "field_name": "form1[0].Page7[0].DividendRefund[0].Amount_DD[0]",
+   "field_type": "Text",
+   "tooltip": "Amount DD. 38 and one-third % of total non-eligible taxable dividends paid in the tax year. Amount 3B from Schedule 3.",
+   "page": 7,
+   "box": [
+    2054.2,
+    1879.2,
+    2370.8,
+    1920.8
+   ],
+   "match": "matched",
+   "record": "p7-34",
+   "iou": 0.672,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 282,
+   "field_name": "form1[0].Page7[0].DividendRefund[0].Amount_EE[0]",
+   "field_type": "Text",
+   "tooltip": "Amount EE. Non-eligible refundable dividend tax on hand balance at the end of the tax year. Line 545.",
+   "page": 7,
+   "box": [
+    2054.2,
+    1941.7,
+    2370.8,
+    1983.3
+   ],
+   "match": "matched",
+   "record": "p7-35",
+   "iou": 0.684,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 283,
+   "field_name": "form1[0].Page7[0].DividendRefund[0].Amount_FF[0]",
+   "field_type": "Text",
+   "tooltip": "Amount FF. Non-eligible dividend refund. Amount DD or EE, whichever is less.",
+   "page": 7,
+   "box": [
+    2054.2,
+    2004.2,
+    2370.8,
+    2045.8
+   ],
+   "match": "matched",
+   "record": "p7-36",
+   "iou": 0.684,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 284,
+   "field_name": "form1[0].Page7[0].DividendRefund[0].Amount_GG[0]",
+   "field_type": "Text",
+   "tooltip": "Amount GG. Amount DD minus amount EE. If negative enter 0.",
+   "page": 7,
+   "box": [
+    2054.2,
+    2079.2,
+    2370.8,
+    2120.8
+   ],
+   "match": "matched",
+   "record": "p7-38",
+   "iou": 0.667,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 285,
+   "field_name": "form1[0].Page7[0].DividendRefund[0].Amount_HH[0]",
+   "field_type": "Text",
+   "tooltip": "Amount HH. Amount BB minus amount CC. If negative enter 0.",
+   "page": 7,
+   "box": [
+    2054.2,
+    2141.7,
+    2370.8,
+    2183.3
+   ],
+   "match": "matched",
+   "record": "p7-39",
+   "iou": 0.637,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 286,
+   "field_name": "form1[0].Page7[0].DividendRefund[0].Amount_II[0]",
+   "field_type": "Text",
+   "tooltip": "Amount II. Additional non-eligible dividend refund. Amount GG or HH, whichever is less.",
+   "page": 7,
+   "box": [
+    2054.2,
+    2204.2,
+    2370.8,
+    2245.8
+   ],
+   "match": "matched",
+   "record": "p7-40",
+   "iou": 0.672,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 287,
+   "field_name": "form1[0].Page7[0].DividendRefund[0].Amount_JJ[0]",
+   "field_type": "Text",
+   "tooltip": "Amount JJ. Dividend refund. Amount CC plus amount FF plus amount II. Enter amount JJ on line 784 on page 9.",
+   "page": 7,
+   "box": [
+    2054.2,
+    2279.2,
+    2370.8,
+    2320.8
+   ],
+   "match": "matched",
+   "record": "p7-42",
+   "iou": 0.672,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 288,
+   "field_name": "form1[0].#pageSet[0].Page1[7].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 8,
+   "box": [
+    2125.0,
+    12.5,
+    2462.5,
+    62.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 289,
+   "field_name": "form1[0].Page8[0].Part1_tax_sub[0].Amount_550[0]",
+   "field_type": "Text",
+   "tooltip": "Line 550. Amount A. Base amount Part 1 tax. Taxable income from line 360 on page 3 multiplied by 38%.",
+   "page": 8,
+   "box": [
+    2091.7,
+    204.2,
+    2383.3,
+    245.8
+   ],
+   "match": "matched",
+   "record": "p8-1",
+   "iou": 0.668,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 290,
+   "field_name": "form1[0].Page8[0].Part1_tax_sub[0].Amount_555[0]",
+   "field_type": "Text",
+   "tooltip": "Line 555. Taxable income from a personal services business.",
+   "page": 8,
+   "box": [
+    1479.2,
+    354.2,
+    1770.8,
+    395.8
+   ],
+   "match": "matched",
+   "record": "p8-2",
+   "iou": 0.671,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 291,
+   "field_name": "form1[0].Page8[0].Part1_tax_sub[0].Amount_560_B[0]",
+   "field_type": "Text",
+   "tooltip": "Line 560. Amount B. Taxable income from a personal service business multiplied by 5%.",
+   "page": 8,
+   "box": [
+    2091.7,
+    354.2,
+    2383.3,
+    395.8
+   ],
+   "match": "matched",
+   "record": "p8-3",
+   "iou": 0.668,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 292,
+   "field_name": "form1[0].Page8[0].Part1_tax_sub[0].Amount_565[0]",
+   "field_type": "Text",
+   "tooltip": "Line 565. Amount C. Additional tax on banks and life insurers from Schedule 68.",
+   "page": 8,
+   "box": [
+    2091.7,
+    466.7,
+    2383.3,
+    508.3
+   ],
+   "match": "matched",
+   "record": "p8-6",
+   "iou": 0.668,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 293,
+   "field_name": "form1[0].Page8[0].Part1_tax_sub[0].Amount_580[0]",
+   "field_type": "Text",
+   "tooltip": "Line 580. Amount D. Total labour requirements addition to tax.",
+   "page": 8,
+   "box": [
+    2091.7,
+    529.2,
+    2383.3,
+    570.8
+   ],
+   "match": "matched",
+   "record": "p8-9",
+   "iou": 0.668,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 294,
+   "field_name": "form1[0].Page8[0].Part1_tax_sub[0].Amount_602[0]",
+   "field_type": "Text",
+   "tooltip": "Line 602. Amount E. Recapture of investment tax credit from Schedule 31.",
+   "page": 8,
+   "box": [
+    2091.7,
+    591.7,
+    2383.3,
+    633.3
+   ],
+   "match": "matched",
+   "record": "p8-12",
+   "iou": 0.668,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 295,
+   "field_name": "form1[0].Page8[0].Part1_tax_sub[0].Amount_F[0]",
+   "field_type": "Text",
+   "tooltip": "Amount F. Aggregate investment income from line 440 on page 6.",
+   "page": 8,
+   "box": [
+    1629.2,
+    791.7,
+    1920.8,
+    833.3
+   ],
+   "match": "matched",
+   "record": "p8-13",
+   "iou": 0.671,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 296,
+   "field_name": "form1[0].Page8[0].Part1_tax_sub[0].Amount_G[0]",
+   "field_type": "Text",
+   "tooltip": "Amount G. Taxable income from line 360 on page 3.",
+   "page": 8,
+   "box": [
+    1204.2,
+    879.2,
+    1495.8,
+    920.8
+   ],
+   "match": "matched",
+   "record": "p8-15",
+   "iou": 0.671,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 297,
+   "field_name": "form1[0].Page8[0].Part1_tax_sub[0].Footnote1[0]",
+   "field_type": "Button",
+   "tooltip": "Footnote1",
+   "page": 8,
+   "box": [
+    212.5,
+    1025.0,
+    362.5,
+    1075.0
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 298,
+   "field_name": "form1[0].Page8[0].Part1_tax_sub[0].Amount_H[0]",
+   "field_type": "Text",
+   "tooltip": "Amount H. Amount from line 400, 405, 410, or 428 on page 4, whichever is the least.",
+   "page": 8,
+   "box": [
+    1204.2,
+    1016.7,
+    1495.8,
+    1058.3
+   ],
+   "match": "matched",
+   "record": "p8-16",
+   "iou": 0.671,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 299,
+   "field_name": "form1[0].Page8[0].Part1_tax_sub[0].Amount_I[0]",
+   "field_type": "Text",
+   "tooltip": "Amount I. Net amount. Amount G minus amount H. Instance 1.",
+   "page": 8,
+   "box": [
+    1204.2,
+    1091.7,
+    1495.8,
+    1133.3
+   ],
+   "match": "matched",
+   "record": "p8-17",
+   "iou": 0.671,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 300,
+   "field_name": "form1[0].Page8[0].Part1_tax_sub[0].Amount_I2[0]",
+   "field_type": "Text",
+   "tooltip": "Amount I. Net amount. Instance 2.",
+   "page": 8,
+   "box": [
+    1629.2,
+    1091.7,
+    1920.8,
+    1133.3
+   ],
+   "match": "matched",
+   "record": "p8-19",
+   "iou": 0.671,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 301,
+   "field_name": "form1[0].Page8[0].Part1_tax_sub[0].Amount_604[0]",
+   "field_type": "Text",
+   "tooltip": "Line 604. Amount J. Refundable tax on Canadian-controlled private corporation's or substantive Canadian-controlled private corporation's investment income. 10 and two-thirds % of whichever is less: amount F or amount I. ",
+   "page": 8,
+   "box": [
+    2091.7,
+    1216.7,
+    2383.3,
+    1258.3
+   ],
+   "match": "matched",
+   "record": "p8-21",
+   "iou": 0.668,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 302,
+   "field_name": "form1[0].Page8[0].Part1_tax_sub[0].Amount_K[0]",
+   "field_type": "Text",
+   "tooltip": "Amount K. Subtotal. Add amounts A to E and J.",
+   "page": 8,
+   "box": [
+    2091.7,
+    1291.7,
+    2383.3,
+    1333.3
+   ],
+   "match": "matched",
+   "record": "p8-22",
+   "iou": 0.668,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 303,
+   "field_name": "form1[0].Page8[0].Part1_tax_sub[0].Amount_L[0]",
+   "field_type": "Text",
+   "tooltip": "Amount L. Small business deduction from line 430 on page 4.",
+   "page": 8,
+   "box": [
+    1629.2,
+    1391.7,
+    1920.8,
+    1433.3
+   ],
+   "match": "matched",
+   "record": "p8-23",
+   "iou": 0.671,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 304,
+   "field_name": "form1[0].Page8[0].Part1_tax_sub[0].Amount_608[0]",
+   "field_type": "Text",
+   "tooltip": "Line 608. Federal tax abatement.",
+   "page": 8,
+   "box": [
+    1629.2,
+    1441.7,
+    1920.8,
+    1483.3
+   ],
+   "match": "matched",
+   "record": "p8-24",
+   "iou": 0.856,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 305,
+   "field_name": "form1[0].Page8[0].Part1_tax_sub[0].Amount_616[0]",
+   "field_type": "Text",
+   "tooltip": "Line 616. Manufacturing and processing profits deduction and zero-emission technology manufacturing deduction from Schedule 27.",
+   "page": 8,
+   "box": [
+    1629.2,
+    1529.2,
+    1920.8,
+    1570.8
+   ],
+   "match": "matched",
+   "record": "p8-25",
+   "iou": 0.671,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 306,
+   "field_name": "form1[0].Page8[0].Part1_tax_sub[0].Amount_620[0]",
+   "field_type": "Text",
+   "tooltip": "Line 620. Investment corporation deduction.",
+   "page": 8,
+   "box": [
+    1629.2,
+    1579.2,
+    1920.8,
+    1620.8
+   ],
+   "match": "matched",
+   "record": "p8-34",
+   "iou": 0.838,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 307,
+   "field_name": "form1[0].Page8[0].Part1_tax_sub[0].Amount_624[0]",
+   "field_type": "Text",
+   "tooltip": "Line 624. Taxed capital gains.",
+   "page": 8,
+   "box": [
+    966.7,
+    1641.7,
+    1258.3,
+    1683.3
+   ],
+   "match": "matched",
+   "record": "p8-35",
+   "iou": 0.668,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 308,
+   "field_name": "form1[0].Page8[0].Part1_tax_sub[0].Amount_632[0]",
+   "field_type": "Text",
+   "tooltip": "Line 632. Federal foreign non-business income tax credit from Schedule 21.",
+   "page": 8,
+   "box": [
+    1629.2,
+    1704.2,
+    1920.8,
+    1745.8
+   ],
+   "match": "matched",
+   "record": "p8-26",
+   "iou": 0.671,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 309,
+   "field_name": "form1[0].Page8[0].Part1_tax_sub[0].Amount_636[0]",
+   "field_type": "Text",
+   "tooltip": "Line 636. Federal foreign business income tax credit from Schedule 21.",
+   "page": 8,
+   "box": [
+    1629.2,
+    1754.2,
+    1920.8,
+    1795.8
+   ],
+   "match": "matched",
+   "record": "p8-27",
+   "iou": 0.838,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 310,
+   "field_name": "form1[0].Page8[0].Part1_tax_sub[0].Amount_638[0]",
+   "field_type": "Text",
+   "tooltip": "Line 638. General tax reduction for Canadian-controlled private corporations from amount I on page 5.",
+   "page": 8,
+   "box": [
+    1629.2,
+    1804.2,
+    1920.8,
+    1845.8
+   ],
+   "match": "matched",
+   "record": "p8-28",
+   "iou": 0.838,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 311,
+   "field_name": "form1[0].Page8[0].Part1_tax_sub[0].Amount_639[0]",
+   "field_type": "Text",
+   "tooltip": "Line 639. General tax reduction from amount P on page 5.",
+   "page": 8,
+   "box": [
+    1629.2,
+    1854.2,
+    1920.8,
+    1895.8
+   ],
+   "match": "matched",
+   "record": "p8-29",
+   "iou": 0.838,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 312,
+   "field_name": "form1[0].Page8[0].Part1_tax_sub[0].Amount_640[0]",
+   "field_type": "Text",
+   "tooltip": "Line 640. Federal logging tax credit from Schedule 21.",
+   "page": 8,
+   "box": [
+    1629.2,
+    1904.2,
+    1920.8,
+    1945.8
+   ],
+   "match": "matched",
+   "record": "p8-30",
+   "iou": 0.838,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 313,
+   "field_name": "form1[0].Page8[0].Part1_tax_sub[0].Amount_641[0]",
+   "field_type": "Text",
+   "tooltip": "Line 641. Eligible Canadian bank deduction under section 125.21.",
+   "page": 8,
+   "box": [
+    1629.2,
+    1954.2,
+    1920.8,
+    1995.8
+   ],
+   "match": "matched",
+   "record": "p8-31",
+   "iou": 0.838,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 314,
+   "field_name": "form1[0].Page8[0].Part1_tax_sub[0].Amount_648[0]",
+   "field_type": "Text",
+   "tooltip": "Line 648. Federal qualifying environmental trust tax credit.",
+   "page": 8,
+   "box": [
+    1629.2,
+    2004.2,
+    1920.8,
+    2045.8
+   ],
+   "match": "matched",
+   "record": "p8-32",
+   "iou": 0.838,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 315,
+   "field_name": "form1[0].Page8[0].Part1_tax_sub[0].Amount_652[0]",
+   "field_type": "Text",
+   "tooltip": "Line 652. Investment tax credit from Schedule 31.",
+   "page": 8,
+   "box": [
+    1629.2,
+    2054.2,
+    1920.8,
+    2095.8
+   ],
+   "match": "matched",
+   "record": "p8-33",
+   "iou": 0.856,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 316,
+   "field_name": "form1[0].Page8[0].Part1_tax_sub[0].Amount_M1[0]",
+   "field_type": "Text",
+   "tooltip": "Amount M. Subtotal. Add amount L and lines 608, 616, 620, 632, 636, 638, 639, 640, 641, 648, 652. Instance 1.",
+   "page": 8,
+   "box": [
+    1629.2,
+    2104.2,
+    1920.8,
+    2145.8
+   ],
+   "match": "matched",
+   "record": "p8-36",
+   "iou": 0.856,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 317,
+   "field_name": "form1[0].Page8[0].Part1_tax_sub[0].Amount_M2[0]",
+   "field_type": "Text",
+   "tooltip": "Amount M. Subtotal. Instance 2.",
+   "page": 8,
+   "box": [
+    2104.2,
+    2104.2,
+    2395.8,
+    2145.8
+   ],
+   "match": "matched",
+   "record": "p8-38",
+   "iou": 0.671,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 318,
+   "field_name": "form1[0].Page8[0].Part1_tax_sub[0].Amount_N[0]",
+   "field_type": "Text",
+   "tooltip": "Amount N. Part 1 tax payable. Amount K minus amount M. Enter amount N on line 700 on page 9.",
+   "page": 8,
+   "box": [
+    2104.2,
+    2179.2,
+    2395.8,
+    2220.8
+   ],
+   "match": "matched",
+   "record": "p8-39",
+   "iou": 0.671,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 319,
+   "field_name": "form1[0].#pageSet[0].Page1[8].ClearData_EN[0]",
+   "field_type": "Button",
+   "tooltip": "Clear Data",
+   "page": 9,
+   "box": [
+    2125.0,
+    12.5,
+    2462.5,
+    62.5
+   ],
+   "match": "not_a_field",
+   "why": "a push button (print, clear, ...): nothing to fill in"
+  },
+  {
+   "control_index": 320,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].Amount_700[0]",
+   "field_type": "Text",
+   "tooltip": "Line 700. Part 1 tax payable from amount N on page 8.",
+   "page": 9,
+   "box": [
+    2091.7,
+    204.2,
+    2383.3,
+    245.8
+   ],
+   "match": "matched",
+   "record": "p9-0",
+   "iou": 0.668,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 321,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].Amount_705[0]",
+   "field_type": "Text",
+   "tooltip": "Line 705. Part 2.2 tax payable from schedule 56.",
+   "page": 9,
+   "box": [
+    2091.7,
+    254.2,
+    2383.3,
+    295.8
+   ],
+   "match": "matched",
+   "record": "p9-1",
+   "iou": 0.836,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 322,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].Amount_710[0]",
+   "field_type": "Text",
+   "tooltip": "Line 710. Part 3.1 tax payable from Schedule 55.",
+   "page": 9,
+   "box": [
+    2091.7,
+    304.2,
+    2383.3,
+    345.8
+   ],
+   "match": "matched",
+   "record": "p9-2",
+   "iou": 0.836,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 323,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].Amount_712[0]",
+   "field_type": "Text",
+   "tooltip": "Line 712. Part 4 tax payable from Schedule 3.",
+   "page": 9,
+   "box": [
+    2091.7,
+    354.2,
+    2383.3,
+    395.8
+   ],
+   "match": "matched",
+   "record": "p9-3",
+   "iou": 0.836,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 324,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].Amount_716[0]",
+   "field_type": "Text",
+   "tooltip": "Line 716. Part 4.1 tax payable from Schedule 43.",
+   "page": 9,
+   "box": [
+    2091.7,
+    404.2,
+    2383.3,
+    445.8
+   ],
+   "match": "matched",
+   "record": "p9-4",
+   "iou": 0.836,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 325,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].Amount_720[0]",
+   "field_type": "Text",
+   "tooltip": "Line 720. Part 6 tax payable from Schedule 38.",
+   "page": 9,
+   "box": [
+    2091.7,
+    454.2,
+    2383.3,
+    495.8
+   ],
+   "match": "matched",
+   "record": "p9-5",
+   "iou": 0.836,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 326,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].Amount_724[0]",
+   "field_type": "Text",
+   "tooltip": "Line 724. Part 6.1 tax payable from Schedule 43.",
+   "page": 9,
+   "box": [
+    2091.7,
+    504.2,
+    2383.3,
+    545.8
+   ],
+   "match": "matched",
+   "record": "p9-6",
+   "iou": 0.836,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 327,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].Amount_725[0]",
+   "field_type": "Text",
+   "tooltip": "Line 725. Part 6.2 tax payable from Schedule 67.",
+   "page": 9,
+   "box": [
+    2091.7,
+    554.2,
+    2383.3,
+    595.8
+   ],
+   "match": "matched",
+   "record": "p9-7",
+   "iou": 0.836,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 328,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].Amount_726[0]",
+   "field_type": "Text",
+   "tooltip": "Line 726. Part 12.7 tax payable from Schedule 78.",
+   "page": 9,
+   "box": [
+    2091.7,
+    604.2,
+    2383.3,
+    645.8
+   ],
+   "match": "matched",
+   "record": "p9-8",
+   "iou": 0.836,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 329,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].Amount_727[0]",
+   "field_type": "Text",
+   "tooltip": "Line 727. Part 13.1 tax payable from Schedule 92.",
+   "page": 9,
+   "box": [
+    2091.7,
+    654.2,
+    2383.3,
+    695.8
+   ],
+   "match": "matched",
+   "record": "p9-9",
+   "iou": 0.836,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 330,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].Amount_728[0]",
+   "field_type": "Text",
+   "tooltip": "Line 728. Part 14 tax payable from Schedule 20.",
+   "page": 9,
+   "box": [
+    2091.7,
+    704.2,
+    2383.3,
+    745.8
+   ],
+   "match": "matched",
+   "record": "p9-10",
+   "iou": 0.853,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 331,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].Amount_Fed_tax[0]",
+   "field_type": "Text",
+   "tooltip": "Total federal tax. Add lines 700, 705, 710, 712, 716, 720, 724, 725, 726, 727, 728.",
+   "page": 9,
+   "box": [
+    2091.7,
+    754.2,
+    2383.3,
+    795.8
+   ],
+   "match": "matched",
+   "record": "p9-11",
+   "iou": 0.853,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 332,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].Field_750[0]",
+   "field_type": "Text",
+   "tooltip": "Line 750. Provincial or territorial jurisdiction. If more than one jurisdiction, enter multiple and complete Schedule 5.",
+   "page": 9,
+   "box": [
+    1116.7,
+    816.7,
+    1745.8,
+    862.5
+   ],
+   "match": "matched",
+   "record": "p9-12",
+   "iou": 0.719,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 333,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].Amount_760[0]",
+   "field_type": "Text",
+   "tooltip": "Line 760. Net provincial or territorial tax payable. Except Quebec and Alberta. ",
+   "page": 9,
+   "box": [
+    2091.7,
+    891.7,
+    2383.3,
+    933.3
+   ],
+   "match": "matched",
+   "record": "p9-13",
+   "iou": 0.668,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 334,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].Amount_770[0]",
+   "field_type": "Text",
+   "tooltip": "Line 770. Amount A. Total tax payable. Total federal tax plus line 760.",
+   "page": 9,
+   "box": [
+    2091.7,
+    941.7,
+    2383.3,
+    983.3
+   ],
+   "match": "matched",
+   "record": "p9-14",
+   "iou": 0.872,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 335,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].Amount_780[0]",
+   "field_type": "Text",
+   "tooltip": "Line 780. Investment tax credit refund from Schedule 31.",
+   "page": 9,
+   "box": [
+    1591.7,
+    991.7,
+    1883.3,
+    1033.3
+   ],
+   "match": "matched",
+   "record": "p9-15",
+   "iou": 0.743,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 336,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].Amount_784[0]",
+   "field_type": "Text",
+   "tooltip": "Line 784. Dividend refund from amount JJ on page 7.",
+   "page": 9,
+   "box": [
+    1591.7,
+    1041.7,
+    1883.3,
+    1083.3
+   ],
+   "match": "matched",
+   "record": "p9-17",
+   "iou": 0.853,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 337,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].Amount_788[0]",
+   "field_type": "Text",
+   "tooltip": "Line 788. Federal capital gains refund from Schedule 18.",
+   "page": 9,
+   "box": [
+    1591.7,
+    1091.7,
+    1883.3,
+    1133.3
+   ],
+   "match": "matched",
+   "record": "p9-19",
+   "iou": 0.853,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 338,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].Amount_792[0]",
+   "field_type": "Text",
+   "tooltip": "Line 792. Federal qualifying environmental trust tax credit refund.",
+   "page": 9,
+   "box": [
+    1591.7,
+    1141.7,
+    1883.3,
+    1183.3
+   ],
+   "match": "matched",
+   "record": "p9-21",
+   "iou": 0.853,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 339,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].Amount_795[0]",
+   "field_type": "Text",
+   "tooltip": "Line 795. Return of fuel charge proceeds to farmers tax credit from Schedule 63.",
+   "page": 9,
+   "box": [
+    1591.7,
+    1191.7,
+    1883.3,
+    1233.3
+   ],
+   "match": "matched",
+   "record": "p9-23",
+   "iou": 0.853,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 340,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].Amount_796[0]",
+   "field_type": "Text",
+   "tooltip": "Line 796. Canadian film or video production tax credit. Form T1131.",
+   "page": 9,
+   "box": [
+    1591.7,
+    1241.7,
+    1883.3,
+    1283.3
+   ],
+   "match": "matched",
+   "record": "p9-25",
+   "iou": 0.853,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 341,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].Amount_797[0]",
+   "field_type": "Text",
+   "tooltip": "Line 797. Film or video production services tax credit. Form T1177.",
+   "page": 9,
+   "box": [
+    1591.7,
+    1291.7,
+    1883.3,
+    1333.3
+   ],
+   "match": "matched",
+   "record": "p9-27",
+   "iou": 0.853,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 342,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].Amount_798[0]",
+   "field_type": "Text",
+   "tooltip": "Line 798. Canadian journalism labour tax credit from Schedule 58.",
+   "page": 9,
+   "box": [
+    1591.7,
+    1341.7,
+    1883.3,
+    1383.3
+   ],
+   "match": "matched",
+   "record": "p9-29",
+   "iou": 0.853,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 343,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].Amount_800[0]",
+   "field_type": "Text",
+   "tooltip": "Line 800. Tax withheld at source.",
+   "page": 9,
+   "box": [
+    1591.7,
+    1391.7,
+    1883.3,
+    1433.3
+   ],
+   "match": "matched",
+   "record": "p9-31",
+   "iou": 0.853,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 344,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].Amount_801[0]",
+   "field_type": "Text",
+   "tooltip": "Line 801. Total payments on which tax has been withheld.",
+   "page": 9,
+   "box": [
+    1116.7,
+    1454.2,
+    1408.3,
+    1495.8
+   ],
+   "match": "matched",
+   "record": "p9-33",
+   "iou": 0.668,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 345,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].Amount_808[0]",
+   "field_type": "Text",
+   "tooltip": "Line 808. Provincial and territorial capital gains refund from Schedule 18.",
+   "page": 9,
+   "box": [
+    1591.7,
+    1504.2,
+    1883.3,
+    1545.8
+   ],
+   "match": "matched",
+   "record": "p9-35",
+   "iou": 0.668,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 346,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].Amount_812[0]",
+   "field_type": "Text",
+   "tooltip": "Line 812. Provincial and territorial refundable tax credits from Schedule 5.",
+   "page": 9,
+   "box": [
+    1591.7,
+    1554.2,
+    1883.3,
+    1595.8
+   ],
+   "match": "matched",
+   "record": "p9-37",
+   "iou": 0.836,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 347,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].Amount_840[0]",
+   "field_type": "Text",
+   "tooltip": "Line 840. Tax instalments paid.",
+   "page": 9,
+   "box": [
+    1591.7,
+    1604.2,
+    1883.3,
+    1645.8
+   ],
+   "match": "unmatched",
+   "nearest_record": "p9-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 348,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].Amount_890[0]",
+   "field_type": "Text",
+   "tooltip": "Line 890. Amount B. Total credits. Add lines 780, 784, 788, 792, 795, 796, 797, 798, 800, 808, 812, and 840. Instance 1.",
+   "page": 9,
+   "box": [
+    1591.7,
+    1654.2,
+    1883.3,
+    1695.8
+   ],
+   "match": "unmatched",
+   "nearest_record": "p9-0",
+   "iou": 0.0
+  },
+  {
+   "control_index": 349,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].Amount_B[0]",
+   "field_type": "Text",
+   "tooltip": "Line 890. Amount B. Total credits. Instance 2. ",
+   "page": 9,
+   "box": [
+    2091.7,
+    1654.2,
+    2383.3,
+    1695.8
+   ],
+   "match": "matched",
+   "record": "p9-39",
+   "iou": 0.668,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 350,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].Amount_Balance[0]",
+   "field_type": "Text",
+   "tooltip": "Balance. Amount A minus amount B. If the result is negative, you have a refund. Enter the refund code on line 894 and enter the amount in the field labelled refund. If the result is positive, you have a balance owing. Enter the amount in the field labelled balance owing. Generally, the CRA does not charge or refund a difference of $2 or less.",
+   "page": 9,
+   "box": [
+    2091.7,
+    1716.7,
+    2383.3,
+    1758.3
+   ],
+   "match": "matched",
+   "record": "p9-40",
+   "iou": 0.68,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 351,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].Amount_Refund[0]",
+   "field_type": "Text",
+   "tooltip": "Refund. Your result is negative, enter the refund amount. Generally, the CRA does not refund a difference of $2 or less.",
+   "page": 9,
+   "box": [
+    829.2,
+    1954.2,
+    1120.8,
+    1995.8
+   ],
+   "match": "matched",
+   "record": "p9-45",
+   "iou": 0.719,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 352,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].Field_894[0]",
+   "field_type": "Text",
+   "tooltip": "Line 894. Refund code. ",
+   "page": 9,
+   "box": [
+    441.7,
+    1954.2,
+    483.3,
+    1995.8
+   ],
+   "match": "matched",
+   "record": "p9-44",
+   "iou": 0.708,
+   "confidence": "sure",
+   "kind_agrees": false
+  },
+  {
+   "control_index": 353,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].Amount_BO[0]",
+   "field_type": "Text",
+   "tooltip": "Balance owing. Your result is positive, enter the balance owing. Generally, the CRA does not charge for a difference of $2 or less.",
+   "page": 9,
+   "box": [
+    2091.7,
+    1954.2,
+    2383.3,
+    1995.8
+   ],
+   "match": "matched",
+   "record": "p9-46",
+   "iou": 0.668,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 354,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].RadioButtonGroup_896[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_896",
+   "page": 9,
+   "box": [
+    2100.0,
+    2139.6,
+    2150.0,
+    2189.6
+   ],
+   "match": "matched",
+   "record": "p9-47",
+   "iou": 0.983,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 355,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].RadioButtonGroup_896[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_896",
+   "page": 9,
+   "box": [
+    2337.5,
+    2139.6,
+    2387.5,
+    2189.6
+   ],
+   "match": "matched",
+   "record": "p9-48",
+   "iou": 0.964,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 356,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].Field_920[0]",
+   "field_type": "Text",
+   "tooltip": "Line 920. If this return was prepared by a tax preparer for a fee, provide their EFILE number.",
+   "page": 9,
+   "box": [
+    2091.7,
+    2204.2,
+    2383.3,
+    2250.0
+   ],
+   "match": "matched",
+   "record": "p9-49",
+   "iou": 0.756,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 357,
+   "field_name": "form1[0].Page9[0].Summary_sub[0].Field_925[0]",
+   "field_type": "Text",
+   "tooltip": "Line 925. If this return was prepared by a tax preparer for a fee, provide their RepID.",
+   "page": 9,
+   "box": [
+    2091.7,
+    2254.2,
+    2383.3,
+    2300.0
+   ],
+   "match": "matched",
+   "record": "p9-51",
+   "iou": 0.911,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 358,
+   "field_name": "form1[0].Page9[0].Certification_sub[0].Field_950[0]",
+   "field_type": "Text",
+   "tooltip": "Line 950. Authorized signing officer. Last name.",
+   "page": 9,
+   "box": [
+    254.2,
+    2429.2,
+    858.3,
+    2475.0
+   ],
+   "match": "matched",
+   "record": "p9-56",
+   "iou": 0.733,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 359,
+   "field_name": "form1[0].Page9[0].Certification_sub[0].Field_951[0]",
+   "field_type": "Text",
+   "tooltip": "Line 951. Authorized signing officer. First name.",
+   "page": 9,
+   "box": [
+    1016.7,
+    2429.2,
+    1620.8,
+    2475.0
+   ],
+   "match": "matched",
+   "record": "p9-57",
+   "iou": 0.733,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 360,
+   "field_name": "form1[0].Page9[0].Certification_sub[0].Field_954[0]",
+   "field_type": "Text",
+   "tooltip": "Line 954. Authorized signing officer. Position, office, or rank.",
+   "page": 9,
+   "box": [
+    1779.2,
+    2429.2,
+    2383.3,
+    2475.0
+   ],
+   "match": "matched",
+   "record": "p9-58",
+   "iou": 0.733,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 361,
+   "field_name": "form1[0].Page9[0].Certification_sub[0].Field_955[0]",
+   "field_type": "Text",
+   "tooltip": "Line 955. Authorized signing officer signature date. Year 4 digits. Month 2 digits. Day 2 digits.",
+   "page": 9,
+   "box": [
+    254.2,
+    2662.5,
+    545.8,
+    2708.3
+   ],
+   "match": "matched",
+   "record": "p9-59",
+   "iou": 0.738,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 362,
+   "field_name": "form1[0].Page9[0].Certification_sub[0].Field_956[0]",
+   "field_type": "Text",
+   "tooltip": "Line 956. Authorized signing officer. Telephone number. 10 digits.",
+   "page": 9,
+   "box": [
+    1991.7,
+    2662.5,
+    2383.3,
+    2708.3
+   ],
+   "match": "matched",
+   "record": "p9-61",
+   "iou": 0.742,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 363,
+   "field_name": "form1[0].Page9[0].Certification_sub[0].RadioButtonGroup_957[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_957",
+   "page": 9,
+   "box": [
+    2100.0,
+    2777.1,
+    2150.0,
+    2827.1
+   ],
+   "match": "matched",
+   "record": "p9-62",
+   "iou": 0.997,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 364,
+   "field_name": "form1[0].Page9[0].Certification_sub[0].RadioButtonGroup_957[0]",
+   "field_type": "RadioButton",
+   "tooltip": "RadioButtonGroup_957",
+   "page": 9,
+   "box": [
+    2337.5,
+    2777.1,
+    2387.5,
+    2827.1
+   ],
+   "match": "matched",
+   "record": "p9-63",
+   "iou": 0.977,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 365,
+   "field_name": "form1[0].Page9[0].Certification_sub[0].Field_958[0]",
+   "field_type": "Text",
+   "tooltip": "Line 958. Name of other authorized person, if different from authorized signing officer.",
+   "page": 9,
+   "box": [
+    254.2,
+    2854.2,
+    1833.3,
+    2900.0
+   ],
+   "match": "matched",
+   "record": "p9-64",
+   "iou": 0.734,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 366,
+   "field_name": "form1[0].Page9[0].Certification_sub[0].Field_959[0]",
+   "field_type": "Text",
+   "tooltip": "Line 959. Telephone number of other authorized person. 10 digits.",
+   "page": 9,
+   "box": [
+    1991.7,
+    2850.0,
+    2383.3,
+    2895.8
+   ],
+   "match": "matched",
+   "record": "p9-65",
+   "iou": 0.742,
+   "confidence": "sure",
+   "kind_agrees": true
+  },
+  {
+   "control_index": 367,
+   "field_name": "form1[0].Page9[0].Language_sub[0].Field_990[0]",
+   "field_type": "Text",
+   "tooltip": "Line 990. Indicate your language of correspondence by entering 1 for English or 2 for French.",
+   "page": 9,
+   "box": [
+    1966.7,
+    3054.2,
+    2008.3,
+    3095.8
+   ],
+   "match": "matched",
+   "record": "p9-68",
+   "iou": 0.708,
+   "confidence": "sure",
+   "kind_agrees": false
+  }
+ ],
+ "records_with_no_control": [
+  {
+   "record": "p1-0",
+   "page": 1,
+   "box": [
+    1953,
+    155,
+    2019,
+    270
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-1",
+   "page": 1,
+   "box": [
+    2025,
+    270,
+    2464,
+    311
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-2",
+   "page": 1,
+   "box": [
+    1949,
+    526.0,
+    2464,
+    586
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-3",
+   "page": 1,
+   "box": [
+    85,
+    625.0,
+    152,
+    685
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-4",
+   "page": 1,
+   "box": [
+    460,
+    631,
+    2465,
+    685
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-23",
+   "page": 1,
+   "box": [
+    2161,
+    1564,
+    2214,
+    1601
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-26",
+   "page": 1,
+   "box": [
+    2386,
+    1564,
+    2439,
+    1601
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-63",
+   "page": 1,
+   "box": [
+    162,
+    3014.0,
+    875,
+    3074
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-64",
+   "page": 1,
+   "box": [
+    1712,
+    3014.0,
+    2464,
+    3074
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-65",
+   "page": 1,
+   "box": [
+    162,
+    3076,
+    875,
+    3124
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-66",
+   "page": 1,
+   "box": [
+    950,
+    3076,
+    1637,
+    3124
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-67",
+   "page": 1,
+   "box": [
+    1712,
+    3076,
+    2464,
+    3124
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p1-70",
+   "page": 1,
+   "box": [
+    2381.2,
+    1152.0,
+    2437.5,
+    1262.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p1-71",
+   "page": 1,
+   "box": [
+    2381.2,
+    1162.5,
+    2437.5,
+    1262.5
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-0",
+   "page": 2,
+   "box": [
+    85,
+    75.0,
+    152,
+    135
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-5",
+   "page": 2,
+   "box": [
+    2199,
+    539,
+    2251,
+    586
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-7",
+   "page": 2,
+   "box": [
+    2199,
+    639,
+    2251,
+    686
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-13",
+   "page": 2,
+   "box": [
+    2199,
+    939,
+    2251,
+    986
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-16",
+   "page": 2,
+   "box": [
+    2199,
+    1089,
+    2251,
+    1124
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-19",
+   "page": 2,
+   "box": [
+    2199,
+    1226,
+    2251,
+    1274
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-21",
+   "page": 2,
+   "box": [
+    2299,
+    1314,
+    2414,
+    1349
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-23",
+   "page": 2,
+   "box": [
+    2292,
+    1325,
+    2419,
+    1383
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p2-29",
+   "page": 2,
+   "box": [
+    2199,
+    1626,
+    2251,
+    1674
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-46",
+   "page": 2,
+   "box": [
+    2299,
+    2601,
+    2414,
+    2636
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p2-51",
+   "page": 2,
+   "box": [
+    2199,
+    2864,
+    2251,
+    2899
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p3-0",
+   "page": 3,
+   "box": [
+    85,
+    75.0,
+    152,
+    135
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p3-2",
+   "page": 3,
+   "box": [
+    2199,
+    201,
+    2251,
+    236
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p3-12",
+   "page": 3,
+   "box": [
+    2199,
+    726,
+    2251,
+    761
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p3-14",
+   "page": 3,
+   "box": [
+    2199,
+    814,
+    2251,
+    849
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p3-21",
+   "page": 3,
+   "box": [
+    85,
+    1214,
+    152,
+    1260
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p3-22",
+   "page": 3,
+   "box": [
+    648,
+    1214,
+    2465,
+    1260
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p3-43",
+   "page": 3,
+   "box": [
+    85,
+    1989,
+    152,
+    2023
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p3-59",
+   "page": 3,
+   "box": [
+    112,
+    2875.0,
+    1054,
+    2945
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p3-61",
+   "page": 3,
+   "box": [
+    1661,
+    2890,
+    1964,
+    2945
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p3-63",
+   "page": 3,
+   "box": [
+    112,
+    2940,
+    1054,
+    2999
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p3-67",
+   "page": 3,
+   "box": [
+    2086,
+    3052,
+    2389,
+    3107
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p4-0",
+   "page": 4,
+   "box": [
+    85,
+    88.0,
+    152,
+    148
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p4-17",
+   "page": 4,
+   "box": [
+    86,
+    2276.0,
+    2464,
+    2336
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p5-0",
+   "page": 5,
+   "box": [
+    85,
+    138.0,
+    152,
+    198
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p5-1",
+   "page": 5,
+   "box": [
+    948,
+    138.0,
+    2477,
+    198
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p5-15",
+   "page": 5,
+   "box": [
+    861,
+    835.0,
+    1164,
+    895
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p5-17",
+   "page": 5,
+   "box": [
+    1361,
+    835.0,
+    1664,
+    895
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p5-18",
+   "page": 5,
+   "box": [
+    85,
+    1501,
+    2465,
+    1548
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p5-23",
+   "page": 5,
+   "box": [
+    1914,
+    1789,
+    1933,
+    1836
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p5-27",
+   "page": 5,
+   "box": [
+    1586,
+    2010.0,
+    1889,
+    2070
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p5-30",
+   "page": 5,
+   "box": [
+    2099,
+    2085.0,
+    2401,
+    2145
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p5-32",
+   "page": 5,
+   "box": [
+    2099,
+    2160.0,
+    2401,
+    2220
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p5-33",
+   "page": 5,
+   "box": [
+    86,
+    2371,
+    2464,
+    2411
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p5-34",
+   "page": 5,
+   "box": [
+    85,
+    2414,
+    152,
+    2460
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p5-35",
+   "page": 5,
+   "box": [
+    635,
+    2414,
+    2465,
+    2460
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p5-44",
+   "page": 5,
+   "box": [
+    2099,
+    3022.0,
+    2401,
+    3082
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p6-0",
+   "page": 6,
+   "box": [
+    98,
+    75.0,
+    150,
+    135
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p6-19",
+   "page": 6,
+   "box": [
+    1999,
+    1520.0,
+    2063,
+    1583
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p6-22",
+   "page": 6,
+   "box": [
+    99,
+    1826.0,
+    2476,
+    1886
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p7-0",
+   "page": 7,
+   "box": [
+    85,
+    88.0,
+    150,
+    148
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p7-2",
+   "page": 7,
+   "box": [
+    2074,
+    197.0,
+    2401,
+    257
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p7-4",
+   "page": 7,
+   "box": [
+    2074,
+    310.0,
+    2401,
+    370
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p7-8",
+   "page": 7,
+   "box": [
+    1661,
+    510.0,
+    1989,
+    570
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p7-10",
+   "page": 7,
+   "box": [
+    2074,
+    510.0,
+    2401,
+    570
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p7-23",
+   "page": 7,
+   "box": [
+    2074,
+    1285.0,
+    2401,
+    1345
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p7-25",
+   "page": 7,
+   "box": [
+    86,
+    1514.0,
+    2476,
+    1574
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p7-27",
+   "page": 7,
+   "box": [
+    2074,
+    1435.0,
+    2401,
+    1495
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p7-28",
+   "page": 7,
+   "box": [
+    85,
+    1588.0,
+    150,
+    1648
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p7-29",
+   "page": 7,
+   "box": [
+    525,
+    1588.0,
+    2465,
+    1648
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p7-33",
+   "page": 7,
+   "box": [
+    2049,
+    1797.0,
+    2380,
+    1857
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p7-37",
+   "page": 7,
+   "box": [
+    2049,
+    1997.0,
+    2376,
+    2057
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p7-41",
+   "page": 7,
+   "box": [
+    2049,
+    2197.0,
+    2376,
+    2257
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p7-43",
+   "page": 7,
+   "box": [
+    2049,
+    2272.0,
+    2376,
+    2332
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p7-44",
+   "page": 7,
+   "box": [
+    86,
+    2377,
+    2464,
+    2436
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p8-0",
+   "page": 8,
+   "box": [
+    85,
+    100.0,
+    152,
+    160
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p8-4",
+   "page": 8,
+   "box": [
+    1378,
+    451.0,
+    1446,
+    511
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p8-5",
+   "page": 8,
+   "box": [
+    1474,
+    451.0,
+    1885,
+    511
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p8-7",
+   "page": 8,
+   "box": [
+    1378,
+    514.0,
+    1446,
+    574
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p8-8",
+   "page": 8,
+   "box": [
+    1474,
+    514.0,
+    1885,
+    574
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p8-10",
+   "page": 8,
+   "box": [
+    1378,
+    576.0,
+    1446,
+    645
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p8-11",
+   "page": 8,
+   "box": [
+    1474,
+    576.0,
+    1885,
+    645
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p8-14",
+   "page": 8,
+   "box": [
+    1624,
+    785.0,
+    1926,
+    845
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p8-18",
+   "page": 8,
+   "box": [
+    1199,
+    1085.0,
+    1501,
+    1145
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p8-20",
+   "page": 8,
+   "box": [
+    1624,
+    1085.0,
+    1926,
+    1145
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p8-37",
+   "page": 8,
+   "box": [
+    1624,
+    2102,
+    1926,
+    2157
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p8-40",
+   "page": 8,
+   "box": [
+    2099,
+    2172.0,
+    2401,
+    2232
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p8-41",
+   "page": 8,
+   "box": [
+    86,
+    2389.0,
+    2464,
+    2449
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p8-42",
+   "page": 8,
+   "box": [
+    85,
+    2475.0,
+    152,
+    2535
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p8-43",
+   "page": 8,
+   "box": [
+    485,
+    2475.0,
+    2465,
+    2535
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p8-44",
+   "page": 8,
+   "box": [
+    86,
+    2803,
+    2464,
+    2861
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p9-16",
+   "page": 9,
+   "box": [
+    2086,
+    982,
+    2422,
+    1039
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p9-18",
+   "page": 9,
+   "box": [
+    2086,
+    1039,
+    2422,
+    1094
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p9-20",
+   "page": 9,
+   "box": [
+    2086,
+    1089,
+    2422,
+    1146
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p9-22",
+   "page": 9,
+   "box": [
+    2086,
+    1139,
+    2422,
+    1196
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p9-24",
+   "page": 9,
+   "box": [
+    2086,
+    1189,
+    2422,
+    1244
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p9-26",
+   "page": 9,
+   "box": [
+    2086,
+    1239,
+    2422,
+    1295
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p9-28",
+   "page": 9,
+   "box": [
+    2086,
+    1289,
+    2422,
+    1345
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p9-30",
+   "page": 9,
+   "box": [
+    2086,
+    1339,
+    2422,
+    1393
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p9-32",
+   "page": 9,
+   "box": [
+    2086,
+    1389,
+    2422,
+    1439
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p9-34",
+   "page": 9,
+   "box": [
+    2086,
+    1439.0,
+    2422,
+    1507
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p9-36",
+   "page": 9,
+   "box": [
+    2086,
+    1489.0,
+    2420,
+    1558
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p9-38",
+   "page": 9,
+   "box": [
+    2086,
+    1551,
+    2420,
+    1601
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p9-41",
+   "page": 9,
+   "box": [
+    2086,
+    1710.0,
+    2389,
+    1770
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p9-42",
+   "page": 9,
+   "box": [
+    973,
+    1862,
+    2240,
+    1898
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p9-43",
+   "page": 9,
+   "box": [
+    1585,
+    1812,
+    1640,
+    1848
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p9-50",
+   "page": 9,
+   "box": [
+    115,
+    2251,
+    859,
+    2306
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p9-52",
+   "page": 9,
+   "box": [
+    85,
+    2339,
+    152,
+    2385
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p9-53",
+   "page": 9,
+   "box": [
+    448,
+    2339,
+    2465,
+    2385
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p9-54",
+   "page": 9,
+   "box": [
+    917,
+    2339,
+    1622,
+    2397
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p9-55",
+   "page": 9,
+   "box": [
+    1679,
+    2339,
+    2384,
+    2397
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p9-60",
+   "page": 9,
+   "box": [
+    599,
+    2651.0,
+    1839,
+    2711
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  },
+  {
+   "record": "p9-66",
+   "page": 9,
+   "box": [
+    85,
+    2951,
+    2465,
+    2998
+   ],
+   "kind": "text",
+   "confidence": "review"
+  },
+  {
+   "record": "p9-67",
+   "page": 9,
+   "box": [
+    1961,
+    3002,
+    2014,
+    3049
+   ],
+   "kind": "text",
+   "confidence": "sure"
+  }
+ ]
+}

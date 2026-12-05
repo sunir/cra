@@ -775,6 +775,20 @@ CREATE TABLE IF NOT EXISTS static_layout_candidates (
         REFERENCES static_layout_runs(source_sha256, extractor_version) ON DELETE CASCADE
 );
 
+-- Preserve bbox's complete per-page hierarchy and word geometry alongside the
+-- flattened, review-only field candidates derived from it.
+CREATE TABLE IF NOT EXISTS bbox_page_layouts (
+    source_sha256 TEXT NOT NULL,
+    extractor_version TEXT NOT NULL,
+    page_index INTEGER NOT NULL CHECK(page_index >= 0),
+    coordinate_space TEXT NOT NULL,
+    layout_json TEXT NOT NULL,
+    provenance_json TEXT NOT NULL,
+    PRIMARY KEY(source_sha256, extractor_version, page_index),
+    FOREIGN KEY(source_sha256, extractor_version)
+        REFERENCES static_layout_runs(source_sha256, extractor_version) ON DELETE CASCADE
+);
+
 CREATE TABLE IF NOT EXISTS static_layout_pair_suggestions (
     source_sha256 TEXT NOT NULL,
     extractor_version TEXT NOT NULL,

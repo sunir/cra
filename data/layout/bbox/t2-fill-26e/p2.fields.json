@@ -1,0 +1,1425 @@
+{
+ "page": 2,
+ "fields": [
+  {
+   "id": "p2-0",
+   "page": 2,
+   "box": [
+    85,
+    75.0,
+    152,
+    135
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p2-1",
+   "page": 2,
+   "box": [
+    2200,
+    338,
+    2250,
+    387
+   ],
+   "kind": "tick",
+   "label": "Is the corporation related to any other corporations? 150",
+   "line_number": "150",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 1,
+    "column": 2,
+    "row_label": "Is the corporation related to any other corporations?",
+    "column_header": null
+   },
+   "tick_label": "150"
+  },
+  {
+   "id": "p2-2",
+   "page": 2,
+   "box": [
+    2200,
+    388,
+    2250,
+    437
+   ],
+   "kind": "tick",
+   "label": "Is the corporation an associated CCPC? 160",
+   "line_number": "160",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 2,
+    "column": 2,
+    "row_label": "Is the corporation an associated CCPC?",
+    "column_header": null
+   },
+   "tick_label": "160"
+  },
+  {
+   "id": "p2-3",
+   "page": 2,
+   "box": [
+    2200,
+    438,
+    2250,
+    487
+   ],
+   "kind": "tick",
+   "label": "Is the corporation an associated CCPC that is claiming the expenditure limit? 161",
+   "line_number": "161",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 3,
+    "column": 2,
+    "row_label": "Is the corporation associated CCPC that is claiming the expenditure limit? an",
+    "column_header": null
+   },
+   "tick_label": "161"
+  },
+  {
+   "id": "p2-4",
+   "page": 2,
+   "box": [
+    2200,
+    488,
+    2250,
+    537
+   ],
+   "kind": "tick",
+   "label": "Does the corporation have any non-resident shareholders who own voting shares? 151",
+   "line_number": "151",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 4,
+    "column": 2,
+    "row_label": "Does the corporation have non-resident shareholders who voting shares? any own",
+    "column_header": null
+   },
+   "tick_label": "151"
+  },
+  {
+   "id": "p2-5",
+   "page": 2,
+   "box": [
+    2199,
+    539,
+    2251,
+    586
+   ],
+   "kind": "text",
+   "label": "Has the corporation had any transactions, including section 85 transfers, with its shareholders, officers, or employees,",
+   "line_number": "151",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 5,
+    "column": 2,
+    "row_label": "Has the corporation had transactions, including section 85 transfers, with its shareholders, officers, employees, any or other than transactions in the ordinary of business? Exclude non-arm's length transactions with non-residents course",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-6",
+   "page": 2,
+   "box": [
+    2200,
+    588,
+    2250,
+    637
+   ],
+   "kind": "tick",
+   "label": "other Has the than corporation transactions had in any the transactions, ordinary course including of business? section Exclude 85 transfers, non-arm's with its length shareholders, transactions officers, with non-residents or employees, 162",
+   "line_number": "162",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 5,
+    "column": 2,
+    "row_label": "Has the corporation had transactions, including section 85 transfers, with its shareholders, officers, employees, any or other than transactions in the ordinary of business? Exclude non-arm's length transactions with non-residents course",
+    "column_header": null
+   },
+   "tick_label": "162"
+  },
+  {
+   "id": "p2-7",
+   "page": 2,
+   "box": [
+    2199,
+    639,
+    2251,
+    686
+   ],
+   "kind": "text",
+   "label": "If you answered yes to the above question, and the transaction was between corporations not dealing at arm's length,",
+   "line_number": "162",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 6,
+    "column": 2,
+    "row_label": "If the above question, and the corporations dealing arm's length, you answered yes to transaction was between not at all substantially all of the of the transferor disposed of the transferee? were or assets to",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-8",
+   "page": 2,
+   "box": [
+    2200,
+    688,
+    2250,
+    737
+   ],
+   "kind": "tick",
+   "label": "were If you all answered or substantially yes to the all of above the assets question, of the and transferor the transaction disposed was of between to the transferee? corporations not dealing at arm's length, 163",
+   "line_number": "163",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 6,
+    "column": 2,
+    "row_label": "If the above question, and the corporations dealing arm's length, you answered yes to transaction was between not at all substantially all of the of the transferor disposed of the transferee? were or assets to",
+    "column_header": null
+   },
+   "tick_label": "163"
+  },
+  {
+   "id": "p2-9",
+   "page": 2,
+   "box": [
+    2200,
+    738,
+    2250,
+    787
+   ],
+   "kind": "tick",
+   "label": "Has the corporation paid any royalties, management fees, or other similar payments to residents of Canada? 164",
+   "line_number": "164",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 7,
+    "column": 2,
+    "row_label": "Canada? Has the corporation paid any royalties, management fees, or other similar payments to residents of",
+    "column_header": null
+   },
+   "tick_label": "164"
+  },
+  {
+   "id": "p2-10",
+   "page": 2,
+   "box": [
+    2200,
+    788,
+    2250,
+    837
+   ],
+   "kind": "tick",
+   "label": "Is the corporation claiming a deduction for payments to a type of employee benefit plan? - 165",
+   "line_number": "165",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 8,
+    "column": 2,
+    "row_label": "Is the corporation claiming a deduction for payments to a type of employee benefit plan? -",
+    "column_header": null
+   },
+   "tick_label": "165"
+  },
+  {
+   "id": "p2-11",
+   "page": 2,
+   "box": [
+    2200,
+    838,
+    2250,
+    887
+   ],
+   "kind": "tick",
+   "label": "Is the corporation claiming a loss or deduction from a tax shelter? - 166",
+   "line_number": "166",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 9,
+    "column": 2,
+    "row_label": "Is the corporation claiming loss deduction from tax shelter? a or a -",
+    "column_header": null
+   },
+   "tick_label": "166"
+  },
+  {
+   "id": "p2-12",
+   "page": 2,
+   "box": [
+    2200,
+    888,
+    2250,
+    937
+   ],
+   "kind": "tick",
+   "label": "Is the corporation a member of a partnership for which a partnership account number has been assigned? - 167",
+   "line_number": "167",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 10,
+    "column": 2,
+    "row_label": "Is the corporation member of partnership for which partnership account number has been assigned? a a a -",
+    "column_header": null
+   },
+   "tick_label": "167"
+  },
+  {
+   "id": "p2-13",
+   "page": 2,
+   "box": [
+    2199,
+    939,
+    2251,
+    986
+   ],
+   "kind": "text",
+   "label": "Did the corporation, a foreign affiliate controlled by the corporation, or any other corporation or trust that did not deal at arm's length",
+   "line_number": "167",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 11,
+    "column": 2,
+    "row_label": "Did the corporation, foreign affiliate controlled by the corporation, other corporation trust that did not deal at arm's length a or any or with the corporation have beneficial interest in non-resident discretionary trust (without reference to section 94)? a a",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-14",
+   "page": 2,
+   "box": [
+    2200,
+    988,
+    2250,
+    1037
+   ],
+   "kind": "tick",
+   "label": "with Did the the corporation, corporation a have foreign a beneficial affiliate controlled interest in by a non-resident the corporation, discretionary or any other trust corporation (without reference or trust that to section did not 94)? deal at arm's length 168",
+   "line_number": "168",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 11,
+    "column": 2,
+    "row_label": "Did the corporation, foreign affiliate controlled by the corporation, other corporation trust that did not deal at arm's length a or any or with the corporation have beneficial interest in non-resident discretionary trust (without reference to section 94)? a a",
+    "column_header": null
+   },
+   "tick_label": "168"
+  },
+  {
+   "id": "p2-15",
+   "page": 2,
+   "box": [
+    2200,
+    1038,
+    2250,
+    1087
+   ],
+   "kind": "tick",
+   "label": "Did the corporation own any shares in one or more foreign affiliates in the tax year? 169",
+   "line_number": "169",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 12,
+    "column": 2,
+    "row_label": "Did the corporation shares in foreign affiliates in the tax year? own any one or more",
+    "column_header": null
+   },
+   "tick_label": "169"
+  },
+  {
+   "id": "p2-16",
+   "page": 2,
+   "box": [
+    2199,
+    1089,
+    2251,
+    1124
+   ],
+   "kind": "text",
+   "label": "Has the corporation made any payments to non-residents of Canada under subsections 202(1) and/or 105(1) of",
+   "line_number": "169",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 13,
+    "column": 2,
+    "row_label": "Has the corporation made non-residents of Canada under subsections 202(1) and/or 105(1) of any payments to the Income Tax Regulations?",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-17",
+   "page": 2,
+   "box": [
+    2200,
+    1125,
+    2250,
+    1175
+   ],
+   "kind": "tick",
+   "label": "the Has Income the corporation Tax Regulations? made any payments to non-residents of Canada under subsections 202(1) and/or 105(1) of 170",
+   "line_number": "170",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 13,
+    "column": 2,
+    "row_label": "Has the corporation made non-residents of Canada under subsections 202(1) and/or 105(1) of any payments to the Income Tax Regulations?",
+    "column_header": null
+   },
+   "tick_label": "170"
+  },
+  {
+   "id": "p2-18",
+   "page": 2,
+   "box": [
+    2200,
+    1175,
+    2250,
+    1225
+   ],
+   "kind": "tick",
+   "label": "Did the corporation have a total amount over CAN$1 million of reportable transactions with non-arm's length non-residents? 171",
+   "line_number": "171",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 14,
+    "column": 2,
+    "row_label": "Did the corporation have total amount CAN$1 million of reportable transactions with non-arm's length non-residents? a over",
+    "column_header": null
+   },
+   "tick_label": "171"
+  },
+  {
+   "id": "p2-19",
+   "page": 2,
+   "box": [
+    2199,
+    1226,
+    2251,
+    1274
+   ],
+   "kind": "text",
+   "label": "For private corporations: Does the corporation have any shareholders who own 10% or more of the corporation's common",
+   "line_number": "171",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 15,
+    "column": 2,
+    "row_label": "For private corporations: Does the corporation have shareholders who 10% of the corporation's any own or more common and/or preferred shares?",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-20",
+   "page": 2,
+   "box": [
+    2200,
+    1275,
+    2250,
+    1325
+   ],
+   "kind": "tick",
+   "label": "and/or For private preferred corporations: shares? Does the corporation have any shareholders who own 10% or more of the corporation's common 173",
+   "line_number": "173",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 15,
+    "column": 2,
+    "row_label": "For private corporations: Does the corporation have shareholders who 10% of the corporation's any own or more common and/or preferred shares?",
+    "column_header": null
+   },
+   "tick_label": "173"
+  },
+  {
+   "id": "p2-21",
+   "page": 2,
+   "box": [
+    2299,
+    1314,
+    2414,
+    1349
+   ],
+   "kind": "text",
+   "label": "and/or preferred shares? 173",
+   "line_number": "173",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 15,
+    "column": 3,
+    "row_label": "For private corporations: Does the corporation have shareholders who 10% of the corporation's any own or more common and/or preferred shares?",
+    "column_header": "Schedule"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-22",
+   "page": 2,
+   "box": [
+    2200,
+    1325,
+    2250,
+    1375
+   ],
+   "kind": "tick",
+   "label": "Has the corporation made payments to, or received amounts from, a retirement compensation plan arrangement during the year? 172",
+   "line_number": "172",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 16,
+    "column": 2,
+    "row_label": "Has the corporation made payments to, received amounts from, retirement compensation plan arrangement during the year? or a",
+    "column_header": null
+   },
+   "tick_label": "172"
+  },
+  {
+   "id": "p2-23",
+   "page": 2,
+   "box": [
+    2292,
+    1325,
+    2419,
+    1383
+   ],
+   "kind": "text",
+   "label": "Has the corporation made payments to, or received amounts from, a retirement compensation plan arrangement during the year? 172",
+   "line_number": "172",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": null,
+   "table": {
+    "row": 16,
+    "column": 3,
+    "row_label": "Has the corporation made payments to, received amounts from, retirement compensation plan arrangement during the year? or a",
+    "column_header": "Schedule"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-24",
+   "page": 2,
+   "box": [
+    2200,
+    1375,
+    2250,
+    1425
+   ],
+   "kind": "tick",
+   "label": "Does the corporation earn income from one or more Internet web pages or websites? 180",
+   "line_number": "180",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 17,
+    "column": 2,
+    "row_label": "Does the corporation income from Internet web websites? earn one or more pages or",
+    "column_header": null
+   },
+   "tick_label": "180"
+  },
+  {
+   "id": "p2-25",
+   "page": 2,
+   "box": [
+    2200,
+    1425,
+    2250,
+    1475
+   ],
+   "kind": "tick",
+   "label": "Is the net income/loss shown on the financial statements different from the net income/loss for income tax purposes? 201",
+   "line_number": "201",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 18,
+    "column": 2,
+    "row_label": "Is the income/loss shown the financial different from the income/loss for income purposes? net on statements net tax",
+    "column_header": null
+   },
+   "tick_label": "201"
+  },
+  {
+   "id": "p2-26",
+   "page": 2,
+   "box": [
+    2200,
+    1475,
+    2250,
+    1525
+   ],
+   "kind": "tick",
+   "label": "Has the corporation made any charitable donations; gifts of cultural or ecological property; or gifts of medicine? 202",
+   "line_number": "202",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 19,
+    "column": 2,
+    "row_label": "Has the corporation made any charitable donations; gifts of cultural or ecological property; or gifts of medicine?",
+    "column_header": null
+   },
+   "tick_label": "202"
+  },
+  {
+   "id": "p2-27",
+   "page": 2,
+   "box": [
+    2200,
+    1525,
+    2250,
+    1575
+   ],
+   "kind": "tick",
+   "label": "Has the corporation received any dividends or paid any taxable dividends for purposes of the dividend refund? 203",
+   "line_number": "203",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 20,
+    "column": 2,
+    "row_label": "Has the corporation received dividends paid taxable dividends for of the dividend refund? any or any purposes Is the corporation claiming type of losses? any",
+    "column_header": null
+   },
+   "tick_label": "203"
+  },
+  {
+   "id": "p2-28",
+   "page": 2,
+   "box": [
+    2200,
+    1575,
+    2250,
+    1625
+   ],
+   "kind": "tick",
+   "label": "Has Is the the corporation corporation claiming received any any type dividends of losses? or paid any taxable dividends for purposes of the dividend refund? 204",
+   "line_number": "204",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 20,
+    "column": 2,
+    "row_label": "Has the corporation received dividends paid taxable dividends for of the dividend refund? any or any purposes Is the corporation claiming type of losses? any",
+    "column_header": null
+   },
+   "tick_label": "204"
+  },
+  {
+   "id": "p2-29",
+   "page": 2,
+   "box": [
+    2199,
+    1626,
+    2251,
+    1674
+   ],
+   "kind": "text",
+   "label": "Is the corporation claiming a provincial or territorial tax credit or does it have a",
+   "line_number": "204",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 21,
+    "column": 2,
+    "row_label": "Is the corporation claiming provincial territorial tax credit does it have a or or a permanent establishment in more than one jurisdiction?",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-30",
+   "page": 2,
+   "box": [
+    2200,
+    1675,
+    2250,
+    1725
+   ],
+   "kind": "tick",
+   "label": "permanent Is the corporation establishment claiming in a more provincial than or one territorial jurisdiction? tax credit or does it have a 205",
+   "line_number": "205",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 21,
+    "column": 2,
+    "row_label": "Is the corporation claiming provincial territorial tax credit does it have a or or a permanent establishment in more than one jurisdiction?",
+    "column_header": null
+   },
+   "tick_label": "205"
+  },
+  {
+   "id": "p2-31",
+   "page": 2,
+   "box": [
+    2200,
+    1725,
+    2250,
+    1775
+   ],
+   "kind": "tick",
+   "label": "Has the corporation realized any capital gains or incurred any capital losses during the tax year?. 206",
+   "line_number": "206",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 22,
+    "column": 2,
+    "row_label": "Has the corporation realized capital gains incurred capital losses during the tax year?. any or any i) Is the corporation CCPC and reporting a) income loss from property (other than dividends deductible line a or on",
+    "column_header": null
+   },
+   "tick_label": "206"
+  },
+  {
+   "id": "p2-32",
+   "page": 2,
+   "box": [
+    2200,
+    1963,
+    2250,
+    2012
+   ],
+   "kind": "tick",
+   "label": "subsection ii) Is the corporation 125(8)? a member of a partnership and assigning its specified partnership business limit to a designated member under 207",
+   "line_number": "207",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 23,
+    "column": 2,
+    "row_label": "ii) Is the corporation member of partnership and assigning its specified partnership business limit to designated member under a a a 125(8)? subsection",
+    "column_header": null
+   },
+   "tick_label": "207"
+  },
+  {
+   "id": "p2-33",
+   "page": 2,
+   "box": [
+    2200,
+    2013,
+    2250,
+    2062
+   ],
+   "kind": "tick",
+   "label": "Does the corporation have any property that is eligible for capital cost allowance? 208",
+   "line_number": "208",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 24,
+    "column": 2,
+    "row_label": "Does the corporation have property that is eligible for capital cost allowance? any",
+    "column_header": null
+   },
+   "tick_label": "208"
+  },
+  {
+   "id": "p2-34",
+   "page": 2,
+   "box": [
+    2200,
+    2063,
+    2250,
+    2112
+   ],
+   "kind": "tick",
+   "label": "Does the corporation have any resource-related deductions? 212",
+   "line_number": "212",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 25,
+    "column": 2,
+    "row_label": "Does the corporation have resource-related deductions? any",
+    "column_header": null
+   },
+   "tick_label": "212"
+  },
+  {
+   "id": "p2-35",
+   "page": 2,
+   "box": [
+    2200,
+    2113,
+    2250,
+    2162
+   ],
+   "kind": "tick",
+   "label": "Is the corporation claiming deductible reserves? 213",
+   "line_number": "213",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 26,
+    "column": 2,
+    "row_label": "Is the corporation claiming deductible reserves?",
+    "column_header": null
+   },
+   "tick_label": "213"
+  },
+  {
+   "id": "p2-36",
+   "page": 2,
+   "box": [
+    2200,
+    2163,
+    2250,
+    2212
+   ],
+   "kind": "tick",
+   "label": "Is the corporation claiming a patronage dividend deduction? 216",
+   "line_number": "216",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 27,
+    "column": 2,
+    "row_label": "Is the corporation claiming a patronage dividend deduction?",
+    "column_header": null
+   },
+   "tick_label": "216"
+  },
+  {
+   "id": "p2-37",
+   "page": 2,
+   "box": [
+    2200,
+    2213,
+    2250,
+    2262
+   ],
+   "kind": "tick",
+   "label": "Is the corporation a credit union claiming a deduction for allocations in proportion to borrowing or a provincial credit union tax reduction? 217",
+   "line_number": "217",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 28,
+    "column": 2,
+    "row_label": "Is the corporation a credit union claiming a deduction for allocations in proportion to borrowing or a provincial credit union tax reduction?",
+    "column_header": null
+   },
+   "tick_label": "217"
+  },
+  {
+   "id": "p2-38",
+   "page": 2,
+   "box": [
+    2200,
+    2263,
+    2250,
+    2312
+   ],
+   "kind": "tick",
+   "label": "Is the corporation an investment corporation or a mutual fund corporation? : 218",
+   "line_number": "218",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 29,
+    "column": 2,
+    "row_label": "Is the corporation investment corporation mutual fund corporation? an or a :",
+    "column_header": null
+   },
+   "tick_label": "218"
+  },
+  {
+   "id": "p2-39",
+   "page": 2,
+   "box": [
+    2200,
+    2313,
+    2250,
+    2362
+   ],
+   "kind": "tick",
+   "label": "Is the corporation carrying on business in Canada as a non-resident corporation? 220",
+   "line_number": "220",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 30,
+    "column": 2,
+    "row_label": "Is the corporation carrying business in Canada non-resident corporation? on as a",
+    "column_header": null
+   },
+   "tick_label": "220"
+  },
+  {
+   "id": "p2-40",
+   "page": 2,
+   "box": [
+    2200,
+    2363,
+    2250,
+    2412
+   ],
+   "kind": "tick",
+   "label": "Is the corporation claiming any federal, provincial, or territorial foreign tax credits, or any federal logging tax credits? 221",
+   "line_number": "221",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 31,
+    "column": 2,
+    "row_label": "Is the corporation claiming any federal, provincial, or territorial foreign tax credits, or any federal logging tax credits?",
+    "column_header": null
+   },
+   "tick_label": "221"
+  },
+  {
+   "id": "p2-41",
+   "page": 2,
+   "box": [
+    2200,
+    2413,
+    2250,
+    2462
+   ],
+   "kind": "tick",
+   "label": "Does the corporation have any Canadian manufacturing and processing profits or zero-emission technology manufacturing profits? 227",
+   "line_number": "227",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 32,
+    "column": 2,
+    "row_label": "Canadian Does the corporation have any manufacturing and processing profits or zero-emission technology manufacturing profits?",
+    "column_header": null
+   },
+   "tick_label": "227"
+  },
+  {
+   "id": "p2-42",
+   "page": 2,
+   "box": [
+    2200,
+    2463,
+    2250,
+    2512
+   ],
+   "kind": "tick",
+   "label": "Is the corporation claiming an investment tax credit? 231",
+   "line_number": "231",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 33,
+    "column": 2,
+    "row_label": "Is the corporation claiming investment tax credit? an",
+    "column_header": null
+   },
+   "tick_label": "231"
+  },
+  {
+   "id": "p2-43",
+   "page": 2,
+   "box": [
+    2200,
+    2513,
+    2250,
+    2562
+   ],
+   "kind": "tick",
+   "label": "Is the corporation claiming any scientific research and experimental development (SR&ED) expenditures? 232",
+   "line_number": "232",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 34,
+    "column": 2,
+    "row_label": "Is the corporation claiming scientific research and experimental development (SR&ED) expenditures? any",
+    "column_header": null
+   },
+   "tick_label": "232"
+  },
+  {
+   "id": "p2-44",
+   "page": 2,
+   "box": [
+    2200,
+    2563,
+    2250,
+    2612
+   ],
+   "kind": "tick",
+   "label": "Is the total taxable capital employed in Canada of the corporation and its related corporations over $10,000,000? 233",
+   "line_number": "233",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 35,
+    "column": 2,
+    "row_label": "Is the total taxable capital employed in Canada of the corporation and its related corporations over $10,000,000? Is the total taxable capital employed in Canada of the corporation and its associated corporations $10,000,000? over",
+    "column_header": null
+   },
+   "tick_label": "33/34/35"
+  },
+  {
+   "id": "p2-45",
+   "page": 2,
+   "box": [
+    2200,
+    2613,
+    2250,
+    2662
+   ],
+   "kind": "tick",
+   "label": "Is Is the the total total taxable taxable capital capital employed employed in Canada Canada of of the the corporation corporation and and its its associated related corporations corporations over over $10,000,000? $10,000,000? 234",
+   "line_number": "234",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 35,
+    "column": 2,
+    "row_label": "Is the total taxable capital employed in Canada of the corporation and its related corporations over $10,000,000? Is the total taxable capital employed in Canada of the corporation and its associated corporations $10,000,000? over",
+    "column_header": null
+   },
+   "tick_label": "234"
+  },
+  {
+   "id": "p2-46",
+   "page": 2,
+   "box": [
+    2299,
+    2601,
+    2414,
+    2636
+   ],
+   "kind": "text",
+   "label": "Is the total taxable capital employed in Canada of the corporation and its related corporations over $10,000,000? 234 233",
+   "line_number": "234",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 35,
+    "column": 3,
+    "row_label": "Is the total taxable capital employed in Canada of the corporation and its related corporations over $10,000,000? Is the total taxable capital employed in Canada of the corporation and its associated corporations $10,000,000? over",
+    "column_header": "Schedule"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-47",
+   "page": 2,
+   "box": [
+    2200,
+    2663,
+    2250,
+    2712
+   ],
+   "kind": "tick",
+   "label": "Is the corporation subject to gross Part VI tax on capital of financial institutions? - 238",
+   "line_number": "238",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 36,
+    "column": 2,
+    "row_label": "Is the corporation subject to Part VI tax capital of financial institutions? gross on -",
+    "column_header": null
+   },
+   "tick_label": "238"
+  },
+  {
+   "id": "p2-48",
+   "page": 2,
+   "box": [
+    2200,
+    2713,
+    2250,
+    2762
+   ],
+   "kind": "tick",
+   "label": "Is the corporation claiming a Part I tax credit? 242",
+   "line_number": "242",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 37,
+    "column": 2,
+    "row_label": "Is the corporation claiming Part credit? a tax I",
+    "column_header": null
+   },
+   "tick_label": "242"
+  },
+  {
+   "id": "p2-49",
+   "page": 2,
+   "box": [
+    2200,
+    2763,
+    2250,
+    2812
+   ],
+   "kind": "tick",
+   "label": "Is the corporation subject to Part IV.1 tax on dividends received on taxable preferred shares or Part VI.1 tax on dividends paid? 243",
+   "line_number": "243",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 38,
+    "column": 2,
+    "row_label": "Is the corporation subject to Part IV.1 tax on dividends received on taxable preferred shares or Part VI.1 tax on dividends paid?",
+    "column_header": null
+   },
+   "tick_label": "243"
+  },
+  {
+   "id": "p2-50",
+   "page": 2,
+   "box": [
+    2200,
+    2813,
+    2250,
+    2862
+   ],
+   "kind": "tick",
+   "label": "Is the corporation agreeing to a transfer of the liability for Part VI.1 tax? 244",
+   "line_number": "244",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 39,
+    "column": 2,
+    "row_label": "Is the corporation to transfer of the liability for Part VI.1 tax? agreeing a",
+    "column_header": null
+   },
+   "tick_label": "244"
+  },
+  {
+   "id": "p2-51",
+   "page": 2,
+   "box": [
+    2199,
+    2864,
+    2251,
+    2899
+   ],
+   "kind": "text",
+   "label": "For financial institutions: Is the corporation a member of a related group of financial institutions",
+   "line_number": "244",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 40,
+    "column": 2,
+    "row_label": "For financial institutions: Is the corporation member of related of financial institutions a a group with one or more members subject to gross Part VI tax?",
+    "column_header": null
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p2-52",
+   "page": 2,
+   "box": [
+    2200,
+    2900,
+    2250,
+    2950
+   ],
+   "kind": "tick",
+   "label": "with For financial one or more institutions: members Is the subject corporation to gross a Part member VI tax? of a related group of financial institutions 250",
+   "line_number": "250",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 40,
+    "column": 2,
+    "row_label": "For financial institutions: Is the corporation member of related of financial institutions a a group with one or more members subject to gross Part VI tax?",
+    "column_header": null
+   },
+   "tick_label": "250"
+  },
+  {
+   "id": "p2-53",
+   "page": 2,
+   "box": [
+    2200,
+    2950,
+    2250,
+    3000
+   ],
+   "kind": "tick",
+   "label": "Is the corporation claiming a Canadian film or video production tax credit? 253",
+   "line_number": "253",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 41,
+    "column": 2,
+    "row_label": "Is the corporation claiming Canadian film video production tax credit? a or",
+    "column_header": null
+   },
+   "tick_label": "253"
+  },
+  {
+   "id": "p2-54",
+   "page": 2,
+   "box": [
+    2200,
+    3000,
+    2250,
+    3050
+   ],
+   "kind": "tick",
+   "label": "Is the corporation claiming a film or video production services tax credit? 254",
+   "line_number": "254",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 42,
+    "column": 2,
+    "row_label": "Is the corporation claiming film video production services tax credit? a or",
+    "column_header": null
+   },
+   "tick_label": "254"
+  },
+  {
+   "id": "p2-55",
+   "page": 2,
+   "box": [
+    2200,
+    3050,
+    2250,
+    3100
+   ],
+   "kind": "tick",
+   "label": "Is the corporation claiming a Canadian journalism labour tax credit? 272",
+   "line_number": "272",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 43,
+    "column": 2,
+    "row_label": "Is the corporation claiming Canadian journalism labour credit? a tax",
+    "column_header": null
+   },
+   "tick_label": "272"
+  },
+  {
+   "id": "p2-56",
+   "page": 2,
+   "box": [
+    2200,
+    3100,
+    2250,
+    3150
+   ],
+   "kind": "tick",
+   "label": "Is the corporation subject to Part XIII.1 tax? (Show your calculations on a sheet that you identify as Schedule 92.) 255",
+   "line_number": "255",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": null,
+   "table": {
+    "row": 44,
+    "column": 2,
+    "row_label": "Is the corporation subject to Part XIII.1 tax? (Show calculations sheet that identify Schedule 92.) your on a you as",
+    "column_header": null
+   },
+   "tick_label": "255"
+  }
+ ]
+}

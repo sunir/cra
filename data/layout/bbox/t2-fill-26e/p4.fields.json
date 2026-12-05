@@ -1,0 +1,395 @@
+{
+ "page": 4,
+ "fields": [
+  {
+   "id": "p4-0",
+   "page": 4,
+   "box": [
+    85,
+    88.0,
+    152,
+    148
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": null,
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p4-1",
+   "page": 4,
+   "box": [
+    2086,
+    251.0,
+    2389,
+    311
+   ],
+   "kind": "text",
+   "label": "Income eligible for the small business deduction from Schedule 7 400",
+   "line_number": "400",
+   "line_number_from": "same line, left",
+   "letter": "A",
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Small business deduction",
+   "table": {
+    "row": 0,
+    "column": 2,
+    "row_label": "Income eligible for the small business deduction from Schedule 7",
+    "column_header": "A"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-2",
+   "page": 4,
+   "box": [
+    2086,
+    339.0,
+    2389,
+    399
+   ],
+   "kind": "text",
+   "label": "Taxable line 636** income on page from 8, line and 360 minus on page any amount 3, minus that, 100/28 because of the of amount federal law, on line is exempt 632* on from page Part 8, minus I tax - 4 times the amount on 405",
+   "line_number": "405",
+   "line_number_from": "same line, left",
+   "letter": "B",
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Small business deduction",
+   "table": {
+    "row": 1,
+    "column": 2,
+    "row_label": "Taxable income from line 360 3, minus 100/28 of the amount line 632* 8, minus 4 times the amount on page on on page on line 636** 8, and minus amount that, because of federal law, is exempt from Part I tax on page any - Business limit (see 1 and 2 below) notes",
+    "column_header": "A"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-3",
+   "page": 4,
+   "box": [
+    2086,
+    401,
+    2389,
+    449
+   ],
+   "kind": "text",
+   "label": "Business 636** limit page (see 8, notes 1 and 2 below) any that, law, exempt 410",
+   "line_number": "410",
+   "line_number_from": "same line, left",
+   "letter": "B",
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Small business deduction",
+   "table": {
+    "row": 1,
+    "column": 2,
+    "row_label": "Taxable income from line 360 3, minus 100/28 of the amount line 632* 8, minus 4 times the amount on page on on page on line 636** 8, and minus amount that, because of federal law, is exempt from Part I tax on page any - Business limit (see 1 and 2 below) notes",
+    "column_header": "A"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-4",
+   "page": 4,
+   "box": [
+    349,
+    851.0,
+    651,
+    911
+   ],
+   "kind": "text",
+   "label": "Amount C",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Small business deduction",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p4-5",
+   "page": 4,
+   "box": [
+    2086,
+    850.0,
+    2389,
+    910
+   ],
+   "kind": "text",
+   "label": "Amount C X 415 * ** * D",
+   "line_number": "415",
+   "line_number_from": "same line, left",
+   "letter": "E",
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Small business deduction",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p4-6",
+   "page": 4,
+   "box": [
+    1449,
+    1026.0,
+    1751,
+    1086
+   ],
+   "kind": "text",
+   "label": "Adjusted aggregate investment income from Schedule 7**** 417",
+   "line_number": "417",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Small business deduction",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p4-7",
+   "page": 4,
+   "box": [
+    2086,
+    1026.0,
+    2389,
+    1086
+   ],
+   "kind": "text",
+   "label": "Adjusted aggregate investment income from Schedule 7**** 417 \u2014 50,000 =",
+   "line_number": "417",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Small business deduction",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p4-8",
+   "page": 4,
+   "box": [
+    349,
+    1114.0,
+    651,
+    1174
+   ],
+   "kind": "text",
+   "label": "Amount C",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Small business deduction",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p4-9",
+   "page": 4,
+   "box": [
+    899,
+    1114.0,
+    1201,
+    1174
+   ],
+   "kind": "text",
+   "label": "X Amount F",
+   "line_number": "415",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Small business deduction",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p4-10",
+   "page": 4,
+   "box": [
+    2086,
+    1113.0,
+    2389,
+    1173
+   ],
+   "kind": "text",
+   "label": "Amount C X Amount F",
+   "line_number": "417",
+   "line_number_from": "list heading",
+   "letter": "G",
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Small business deduction",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p4-11",
+   "page": 4,
+   "box": [
+    2086,
+    1189.0,
+    2389,
+    1249
+   ],
+   "kind": "text",
+   "label": "100,000 The greater of amount E and amount G 422",
+   "line_number": "422",
+   "line_number_from": "same line, left",
+   "letter": "H",
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Small business deduction",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p4-12",
+   "page": 4,
+   "box": [
+    2086,
+    1314.0,
+    2389,
+    1374
+   ],
+   "kind": "text",
+   "label": "Reduced business limit (amount C minus amount H) (if negative, enter \"0\") 426",
+   "line_number": "426",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Small business deduction",
+   "table": {
+    "row": 0,
+    "column": 1,
+    "row_label": "Reduced business limit (amount C minus amount H) (if negative, enter \"0\")",
+    "column_header": "426"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-13",
+   "page": 4,
+   "box": [
+    2086,
+    1376,
+    2389,
+    1435
+   ],
+   "kind": "text",
+   "label": "Business limit the CCPC assigns under subsection 125(3.2) (from line 515 below) -",
+   "line_number": "515",
+   "line_number_from": "same line, left",
+   "letter": "U",
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Small business deduction",
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Business limit the CCPC assigns under subsection 125(3.2) (from line below) 515 - Reduced business limit after assignment (amount I minus J) amount I -",
+    "column_header": "426"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-14",
+   "page": 4,
+   "box": [
+    2086,
+    1440,
+    2389,
+    1499
+   ],
+   "kind": "text",
+   "label": "Reduced business limit assigns after assignment (amount 125(3.2) I I minus (from amount J) - below) 428",
+   "line_number": "428",
+   "line_number_from": "same line, left",
+   "letter": "K",
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Small business deduction",
+   "table": {
+    "row": 1,
+    "column": 1,
+    "row_label": "Business limit the CCPC assigns under subsection 125(3.2) (from line below) 515 - Reduced business limit after assignment (amount I minus J) amount I -",
+    "column_header": "426"
+   },
+   "tick_label": null
+  },
+  {
+   "id": "p4-15",
+   "page": 4,
+   "box": [
+    1424,
+    1501.0,
+    1726,
+    1561
+   ],
+   "kind": "text",
+   "label": "Small business deduction - Amount A, B, C, or K, whichever is the least -",
+   "line_number": "515",
+   "line_number_from": "list heading",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Small business deduction",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p4-16",
+   "page": 4,
+   "box": [
+    2086,
+    1514,
+    2389,
+    1561
+   ],
+   "kind": "text",
+   "label": "Small business deduction - Amount A, B, C, or K, whichever is the least - 19% - = 430",
+   "line_number": "430",
+   "line_number_from": "same line, left",
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "sure",
+   "section": "Small business deduction",
+   "table": null,
+   "tick_label": null
+  },
+  {
+   "id": "p4-17",
+   "page": 4,
+   "box": [
+    86,
+    2276.0,
+    2464,
+    2336
+   ],
+   "kind": "text",
+   "label": "",
+   "line_number": null,
+   "line_number_from": null,
+   "letter": null,
+   "decimal_divider": null,
+   "confidence": "review",
+   "section": "Small business deduction",
+   "table": null,
+   "tick_label": null
+  }
+ ]
+}

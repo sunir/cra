@@ -30,6 +30,8 @@ Each count is a unique CRA index form ID with evidence for that stage in the ind
 | PDF artifact fingerprint in generic intake | 1238 | 1241 | 1238 |
 | Raw PDF field candidates extracted | 1194 | 1195 | 1194 |
 | Raw field candidates with bbox | 1104 | 1106 | 1104 |
+| bbox field regions imported | 3 | 0 | 0 |
+| bbox page trees persisted | 1 | 0 | 0 |
 | Localized description candidates | 1194 | 1195 | 1194 |
 | Written-rule text candidates | 1206 | 1198 | 1182 |
 | Normalized semantic fields persisted | 182 | 182 | 182 |
@@ -44,8 +46,6 @@ Each count is a unique CRA index form ID with evidence for that stage in the ind
 | Localized GIFI descriptions present | 2 | 2 | 2 |
 | Executable tax logic present | 0 | 0 | 0 |
 | Localized written-only rules persisted | 158 | 156 | 155 |
-
-“Normalized fields with bbox” counts forms with at least one boxed field; it does not mean every field is boxed. Per-form CSV field counts show 13,731/14,015 English and 13,796/14,001 French normalized field instances with stored widget, exact-path rendered-XFA, or static-region geometry across catalogued forms. The counts are edition/scope instances and may repeat logical fields across editions.
 
 This snapshot has **89 form IDs** with verified read/fill scopes in both languages and **1 additional form ID** with partial static-PDF mappings in both languages. These are field-scope counts, not whole-form coverage; the T2203 static mapping is one of those partial scopes.
 

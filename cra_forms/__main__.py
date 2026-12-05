@@ -61,6 +61,8 @@ from .report import catalog_report
 from .runtime import fill_form, read_form
 from .schema_validation import validate_contract
 from .static_runtime import fill_static_form, read_static_form
+from .bbox_ingest import import_bbox_field_report, import_bbox_handoff
+from .bbox_ingest import import_bbox_field_report
 from .static_discovery import (
     EXTRACTOR_VERSION as STATIC_LAYOUT_EXTRACTOR_VERSION,
     apply_static_layout_mappings, discover_static_layout,
@@ -568,6 +570,16 @@ def main() -> None:
     discover_static.add_argument("--output", type=Path, help="also write the candidate report JSON here")
     discover_static.add_argument("--database", type=Path,
                                  help="persist raw review-required candidates in SQLite")
+    ingest_bbox = commands.add_parser(
+        "ingest-bbox-fields",
+        help="import bbox page-field records and layout trees as review-required candidates",
+    )
+    ingest_bbox.add_argument("--pdf", type=Path, required=True)
+    bbox_input = ingest_bbox.add_mutually_exclusive_group(required=True)
+    bbox_input.add_argument("--report", type=Path, help="one combined bbox fields JSON report")
+    bbox_input.add_argument("--handoff-dir", type=Path,
+                            help="bbox bundle with PROVENANCE.json, match.json and pN fields/trees")
+    ingest_bbox.add_argument("--database", type=Path, required=True)
     reclassify_static = commands.add_parser(
         "reclassify-static-layout-types",
         help="relabel pinned v12 static candidates under the v13 localized type cues",
@@ -1571,6 +1583,16 @@ def main() -> None:
             print(serialized)
         except Exception as exc:
             _emit_error(exc, "discover_static_layout")
+            raise SystemExit(2)
+    elif args.command == "ingest-bbox-fields":
+        try:
+            if args.handoff_dir:
+                result = import_bbox_handoff(args.database, args.pdf, args.handoff_dir)
+            else:
+                result = import_bbox_field_report(args.database, args.pdf, args.report)
+            print(json.dumps(result, ensure_ascii=False, sort_keys=True))
+        except Exception as exc:
+            _emit_error(exc, "ingest_bbox_fields")
             raise SystemExit(2)
     elif args.command == "reclassify-static-layout-types":
         try:

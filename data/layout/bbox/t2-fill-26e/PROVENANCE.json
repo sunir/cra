@@ -1,0 +1,18 @@
+{
+ "source_pdf": "t2-fill-26e.pdf",
+ "source_sha256": "0b242d7ea6f05b532dcb6718d8a7946981b212aa598b679064171a02ba94aaa1",
+ "split": "dev",
+ "split_meaning": "bbox used this form to tune; not a blind result",
+ "bbox_version": "7561055d33ef3f3e2f63d0d6a763e314c0b0aec4 2026-12-05 00:52:32 -0500",
+ "ocr_version": "db717e419f18356299b1a61cc7ac045efc381046 2026-12-04 14:45:34 -0500",
+ "coordinates": "page pixels at 300 dpi, top-left origin, crop-relative like your display_bbox; points = px * 72 / 300",
+ "invocation": [
+  "pdf FORM.pdf page N to png -o pN.png --dpi 300",
+  "ocr pN.png to bbox > pN.doc.json",
+  "bbox pN.doc.json render tree to json > pN.tree.json",
+  "bbox pN.doc.json render fields > pN.fields.json",
+  "tmp/cra/handoff.py (bbox repo) matches records to description.json controls, IoU >= 0.5 on the same page"
+ ],
+ "made": "2026-12-05T00:54:15-05:00",
+ "status_rule": "every record is a candidate (sure) or review_required (likely, review); none is an approved mapping"
+}
