@@ -12963,6 +12963,13 @@
         "source": "ocr.seams",
         "method": "comb_ticks",
         "params": {
+          "CLEAR": 10,
+          "LIGHT_H": 0.6,
+          "HANG_ON": 0.3,
+          "FLOAT_GAP": 3,
+          "NEIGHBOUR": 1.6,
+          "HEAVY": 0.75,
+          "TICK_BOX": 2.2,
           "MARK_MIN_H": 10,
           "MARK_MAX_W": 8,
           "MARK_CAP": 100,

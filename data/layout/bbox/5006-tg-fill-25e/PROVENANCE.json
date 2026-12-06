@@ -4,13 +4,13 @@
  "split": "dev",
  "split_meaning": "bbox used this form to tune; not a blind result",
  "bbox_version": "e6da6b7d04502dda640992b829820e44b0f4543f 2026-12-05 16:49:39 -0500",
- "ocr_version": "1.0.0+f73ebff",
+ "ocr_version": "1.0.0+fd111d4",
  "ocr_builds": [
-  "1.0.0+f73ebff"
+  "1.0.0+fd111d4"
  ],
  "ocr_build_by_page": {
-  "1": "1.0.0+f73ebff",
-  "2": "1.0.0+f73ebff"
+  "1": "1.0.0+fd111d4",
+  "2": "1.0.0+fd111d4"
  },
  "ocr_mixed": false,
  "coordinates": "page pixels at 300 dpi, top-left origin, crop-relative like your display_bbox; points = px * 72 / 300",
@@ -21,6 +21,6 @@
   "bbox pN.doc.json render fields > pN.fields.json",
   "tmp/cra/handoff.py (bbox repo) matches records to description.json controls, IoU >= 0.5 on the same page"
  ],
- "made": "2026-12-05T16:51:26-05:00",
+ "made": "2026-12-05T19:55:30-05:00",
  "status_rule": "every record is a candidate (sure) or review_required (likely, review); none is an approved mapping"
 }

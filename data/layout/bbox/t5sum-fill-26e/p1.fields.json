@@ -6,7 +6,7 @@
    "page": 1,
    "box": [
     1176,
-    402,
+    441,
     1416,
     491
    ],
@@ -1320,10 +1320,10 @@
    "id": "p1-56",
    "page": 1,
    "box": [
-    1902.0,
-    2280.5,
-    1964.0,
-    2372.0
+    1905,
+    2282,
+    2084,
+    2371
    ],
    "kind": "text",
    "label": "51",
@@ -1331,7 +1331,10 @@
    "line_number_from": null,
    "letter": null,
    "decimal_divider": null,
-   "comb": [],
+   "comb": [
+    1964.0,
+    2024.0
+   ],
    "confidence": "sure",
    "section": null,
    "table": {
@@ -1344,58 +1347,6 @@
   },
   {
    "id": "p1-57",
-   "page": 1,
-   "box": [
-    1964.0,
-    2280.5,
-    2024.0,
-    2372.0
-   ],
-   "kind": "text",
-   "label": "51",
-   "line_number": null,
-   "line_number_from": null,
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": null,
-   "table": {
-    "row": 0,
-    "column": 2,
-    "row_label": "51",
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-58",
-   "page": 1,
-   "box": [
-    2024.0,
-    2280.5,
-    2084.0,
-    2372.0
-   ],
-   "kind": "text",
-   "label": "51",
-   "line_number": null,
-   "line_number_from": null,
-   "letter": null,
-   "decimal_divider": null,
-   "comb": [],
-   "confidence": "sure",
-   "section": null,
-   "table": {
-    "row": 0,
-    "column": 3,
-    "row_label": "51",
-    "column_header": null
-   },
-   "tick_label": null
-  },
-  {
-   "id": "p1-59",
    "page": 1,
    "box": [
     1842.0,

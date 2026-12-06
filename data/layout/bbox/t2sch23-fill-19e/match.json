@@ -2,17 +2,17 @@
  "counts": {
   "controls": 37,
   "buttons": 2,
-  "matched": 34,
-  "unmatched": 1,
-  "matched_kind_agrees": 34,
+  "matched": 35,
+  "unmatched": 0,
+  "matched_kind_agrees": 35,
   "records": 39,
-  "records_with_no_control": 5,
+  "records_with_no_control": 4,
   "records_by_confidence": {
    "sure": 35,
    "likely": 0,
    "review": 4
   },
-  "sure_records_with_a_control": 34
+  "sure_records_with_a_control": 35
  },
  "controls": [
   {
@@ -60,9 +60,11 @@
     2195.8,
     1758.3
    ],
-   "match": "unmatched",
-   "nearest_record": "p1-4",
-   "iou": 0.453
+   "match": "matched",
+   "record": "p1-4",
+   "iou": 0.799,
+   "confidence": "sure",
+   "kind_agrees": true
   },
   {
    "control_index": 3,
@@ -710,18 +712,6 @@
    ],
    "kind": "text",
    "confidence": "review"
-  },
-  {
-   "record": "p1-4",
-   "page": 1,
-   "box": [
-    2000,
-    1664,
-    2200,
-    1761
-   ],
-   "kind": "text",
-   "confidence": "sure"
   },
   {
    "record": "p1-7",
