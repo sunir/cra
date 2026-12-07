@@ -17,7 +17,6 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 
 OCR_ENDPOINT = "https://api.huckai.com/v1/ocr"
-CLIENT_ID = "cra"
 KEY_FILE = Path("/home/claude/.config/cra/ocr-api.key")
 MAX_DOCUMENT_BYTES = 50_000_000
 MAX_RESPONSE_BYTES = 50_000_000
@@ -111,11 +110,7 @@ def _api_request(
     content_type: str | None = None,
     timeout: int,
 ) -> tuple[int, bytes]:
-    headers = {
-        "Authorization": "Bearer " + key.decode("ascii"),
-        "X-Client-Id": CLIENT_ID,
-        "Accept": "*/*",
-    }
+    headers = {"X-Api-Key": key.decode("ascii"), "Accept": "*/*"}
     if content_type:
         headers["Content-Type"] = content_type
     request = Request(url, data=body, headers=headers, method=method)

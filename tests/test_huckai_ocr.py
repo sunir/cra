@@ -42,6 +42,13 @@ def _fake_endpoint(*, finish_after=2, result_body=b'{"text":"sample OCR result"}
         def _record(self, body=b""):
             state["requests"].append((self.command, self.path, dict(self.headers), body))
 
+        def _public_auth_ok(self):
+            return (
+                self.headers.get("X-Api-Key") == "fake-test-credential"
+                and "Authorization" not in self.headers
+                and "X-Client-Id" not in self.headers
+            )
+
         def _json(self, status, payload):
             body = json.dumps(payload).encode()
             self.send_response(status)
@@ -53,6 +60,9 @@ def _fake_endpoint(*, finish_after=2, result_body=b'{"text":"sample OCR result"}
         def do_POST(self):  # noqa: N802
             body = self._body()
             self._record(body)
+            if not self._public_auth_ok():
+                self._json(401, {"error": {"code": "unauthorized", "message": "public key required"}})
+                return
             content_type = self.headers.get("Content-Type", "")
             fields = _fields(content_type, body)
             if not content_type.startswith("multipart/form-data;") or "file" not in fields:
@@ -62,6 +72,9 @@ def _fake_endpoint(*, finish_after=2, result_body=b'{"text":"sample OCR result"}
 
         def do_GET(self):  # noqa: N802
             self._record()
+            if not self._public_auth_ok():
+                self._json(401, {"error": {"code": "unauthorized", "message": "public key required"}})
+                return
             job = "/v1/jobs/0123456789abcdef0123456789abcdef"
             if self.path == job:
                 state["polls"] += 1
@@ -78,6 +91,9 @@ def _fake_endpoint(*, finish_after=2, result_body=b'{"text":"sample OCR result"}
 
         def do_DELETE(self):  # noqa: N802
             self._record()
+            if not self._public_auth_ok():
+                self._json(401, {"error": {"code": "unauthorized", "message": "public key required"}})
+                return
             self.send_response(204)
             self.send_header("Content-Length", "0")
             self.end_headers()
@@ -120,13 +136,15 @@ def test_ocr_pdf_uses_multipart_async_job_contract_and_deletes_job(tmp_path, cap
         ]
         method, _, headers, body = requests[0]
         assert method == "POST"
-        assert headers["Authorization"] == "Bearer fake-test-credential"
-        assert headers["X-Client-Id"] == "cra"
+        assert headers["X-Api-Key"] == "fake-test-credential"
+        assert "Authorization" not in headers
+        assert "X-Client-Id" not in headers
         assert headers["Content-Type"].startswith("multipart/form-data; boundary=")
         assert headers["Content-Type"] != "application/pdf"
         fields = _fields(headers["Content-Type"], body)
         assert fields == {"file": source_bytes, "format": b"text"}
-        assert all(item[2]["Authorization"] == "Bearer fake-test-credential" for item in requests)
+        assert all(item[2]["X-Api-Key"] == "fake-test-credential" for item in requests)
+        assert all("Authorization" not in item[2] and "X-Client-Id" not in item[2] for item in requests)
         assert "fake-test-credential" not in caplog.text
     finally:
         server.shutdown()
