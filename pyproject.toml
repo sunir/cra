@@ -24,6 +24,7 @@ test = ["pytest>=8"]
 
 [project.scripts]
 cra-forms = "cra_forms.__main__:main"
+cra-huckai-ocr = "cra_forms.huckai_ocr:main"
 
 [tool.setuptools]
 packages = ["cra_forms"]
