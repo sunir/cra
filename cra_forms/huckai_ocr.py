@@ -80,11 +80,17 @@ def _endpoint_is_allowed(endpoint: str) -> bool:
         return False
 
 
-def _multipart_body(document: bytes, fmt: str, keep_header_footer: bool) -> tuple[bytes, str]:
+def _multipart_body(
+    document: bytes,
+    fmt: str,
+    keep_header_footer: bool,
+    media_type: str,
+    filename: str,
+) -> tuple[bytes, str]:
     boundary = "cra-" + secrets.token_hex(16)
     chunks = [
-        f"--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"scan.pdf\"\r\n"
-        "Content-Type: application/pdf\r\n\r\n".encode("ascii"),
+        f"--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"{filename}\"\r\n"
+        f"Content-Type: {media_type}\r\n\r\n".encode("ascii"),
         document,
         b"\r\n",
     ]
@@ -166,8 +172,8 @@ def _api_error_details(body: bytes, key: bytes) -> tuple[str, str]:
     return code, message[:400] or "No structured API error message"
 
 
-def ocr_pdf(
-    pdf_path: str | Path,
+def ocr_file(
+    file_path: str | Path,
     *,
     key_file: str | Path = KEY_FILE,
     endpoint: str = OCR_ENDPOINT,
@@ -177,7 +183,7 @@ def ocr_pdf(
     poll_interval_seconds: float = POLL_INTERVAL_SECONDS,
     max_polls: int = MAX_POLLS,
 ) -> bytes:
-    """Submit a PDF and return its OCR result using the asynchronous API.
+    """Submit a PDF, PNG, or JPEG and return its OCR result asynchronously.
 
     Uploads use multipart fields ``file`` and ``format``. The client polls the
     job at a bounded interval, downloads the result, then deletes the job.
@@ -192,18 +198,24 @@ def ocr_pdf(
         raise OCRRequestError("keep_header_footer is supported only for html or markdown")
     if not 1 <= max_polls <= MAX_POLLS or poll_interval_seconds < 0 or timeout <= 0:
         raise OCRRequestError("OCR polling limits are invalid")
-    path = Path(pdf_path)
+    path = Path(file_path)
     try:
         document = path.read_bytes()
     except OSError as exc:
         raise OCRRequestError("PDF input could not be read") from exc
     if len(document) > MAX_DOCUMENT_BYTES:
         raise OCRRequestError("PDF input exceeds the 50 MB limit")
-    if not document.startswith(b"%PDF-"):
-        raise OCRRequestError("Input is not a PDF")
+    if document.startswith(b"%PDF-"):
+        media_type, filename = "application/pdf", "scan.pdf"
+    elif document.startswith(b"\x89PNG\r\n\x1a\n"):
+        media_type, filename = "image/png", "scan.png"
+    elif document.startswith(b"\xff\xd8\xff"):
+        media_type, filename = "image/jpeg", "scan.jpg"
+    else:
+        raise OCRRequestError("Input is not a PDF, PNG, or JPEG")
 
     key = _read_key(Path(key_file))
-    upload, multipart_type = _multipart_body(document, format, keep_header_footer)
+    upload, multipart_type = _multipart_body(document, format, keep_header_footer, media_type, filename)
     base_url = endpoint.removesuffix("/v1/ocr")
     job_id = None
     try:
@@ -265,15 +277,26 @@ def ocr_pdf(
         raise
 
 
+def ocr_pdf(pdf_path: str | Path, **kwargs) -> bytes:
+    """Backward-compatible PDF-only entry point."""
+    try:
+        header = Path(pdf_path).read_bytes()[:5]
+    except OSError as exc:
+        raise OCRRequestError("PDF input could not be read") from exc
+    if header != b"%PDF-":
+        raise OCRRequestError("Input is not a PDF")
+    return ocr_file(pdf_path, **kwargs)
+
+
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Send a local PDF to HuckAI OCR.")
-    parser.add_argument("pdf", type=Path, help="PDF to OCR")
+    parser = argparse.ArgumentParser(description="Send a local PDF, PNG, or JPEG to HuckAI OCR.")
+    parser.add_argument("file", type=Path, help="PDF, PNG, or JPEG to OCR")
     parser.add_argument("--output", type=Path, help="write response bytes to this file (default: stdout)")
     parser.add_argument("--format", choices=sorted(FORMATS), default="json")
     parser.add_argument("--keep-header-footer", action="store_true")
     args = parser.parse_args(argv)
     try:
-        result = ocr_pdf(args.pdf, format=args.format, keep_header_footer=args.keep_header_footer)
+        result = ocr_file(args.file, format=args.format, keep_header_footer=args.keep_header_footer)
         if args.output:
             args.output.write_bytes(result)
         else:

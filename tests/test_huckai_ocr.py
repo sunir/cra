@@ -7,7 +7,7 @@ from threading import Thread
 import pytest
 
 import cra_forms.huckai_ocr as huckai_ocr
-from cra_forms.huckai_ocr import OCRRequestError, ocr_pdf
+from cra_forms.huckai_ocr import OCRRequestError, ocr_file, ocr_pdf
 
 
 def _private_key_file(tmp_path, value="fake-test-credential"):
@@ -156,6 +156,37 @@ def test_ocr_pdf_uses_multipart_async_job_contract_and_deletes_job(tmp_path, cap
         thread.join(timeout=3)
 
 
+def test_ocr_image_uses_public_key_and_multipart_image_contract(tmp_path):
+    server, thread, state, endpoint = _fake_endpoint()
+    try:
+        image = tmp_path / "synthetic.png"
+        image_bytes = b"\x89PNG\r\n\x1a\nsynthetic-test-page"
+        image.write_bytes(image_bytes)
+
+        result = ocr_file(
+            image,
+            key_file=_private_key_file(tmp_path),
+            endpoint=endpoint,
+            poll_interval_seconds=0,
+            timeout=3,
+            format="json",
+        )
+
+        assert result == b'{"text":"sample OCR result"}'
+        method, path, headers, body = state["requests"][0]
+        assert method == "POST" and path == "/v1/ocr"
+        assert headers["X-Api-Key"] == "fake-test-credential"
+        assert "Authorization" not in headers
+        assert "X-Client-Id" not in headers
+        assert b"Content-Type: image/png" in body
+        assert image_bytes in body
+        assert state["requests"][-1][:2] == ("DELETE", "/v1/jobs/0123456789abcdef0123456789abcdef")
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=3)
+
+
 def test_ocr_pdf_stops_after_bounded_polling_and_deletes_job(tmp_path):
     server, thread, state, endpoint = _fake_endpoint(finish_after=999)
     try:
@@ -239,7 +270,7 @@ def test_cli_prints_sanitized_http_status_and_api_error_details(monkeypatch, cap
     def fail_request(*args, **kwargs):
         raise OCRRequestError("OCR service returned HTTP 401; unauthorized: client credential [redacted] rejected")
 
-    monkeypatch.setattr(huckai_ocr, "ocr_pdf", fail_request)
+    monkeypatch.setattr(huckai_ocr, "ocr_file", fail_request)
     assert huckai_ocr.main(["scan.pdf"]) == 2
     captured = capsys.readouterr()
     assert "HTTP 401" in captured.err

@@ -1,6 +1,6 @@
 # HuckAI OCR client
 
-`cra-huckai-ocr` sends a local PDF to `https://api.huckai.com/v1/ocr` as a
+`cra-huckai-ocr` sends a local PDF, PNG, or JPEG to `https://api.huckai.com/v1/ocr` as a
 `multipart/form-data` upload with fields `file` and `format`. The API returns a
 queued job ID; the client polls for completion, fetches the result, and deletes
 the job. It reads the API credential from
@@ -12,7 +12,7 @@ variable.
 Run it as the `claude` user after Sunir carries the key to the approved path:
 
 ```sh
-uv run cra-huckai-ocr scanned-page.pdf --output scanned-page.ocr.json
+uv run cra-huckai-ocr scanned-page.png --output scanned-page.ocr.json
 ```
 
 The public gateway receives only `X-Api-Key`; it maps that client credential to
