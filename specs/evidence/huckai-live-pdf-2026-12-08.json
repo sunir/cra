@@ -1,0 +1,41 @@
+{
+  "schema": "cra.huckai-live-smoke/1",
+  "date": "2026-12-08",
+  "host": "mill",
+  "endpoint": "https://api.huckai.com/v1/ocr",
+  "input_file": "build/cra-huckai-synthetic-invoice.pdf",
+  "input_sha256": "cfbfbc0413273ab49df7dfc4ffb173b9cfe231f6590d3414e30c16185cf2e987",
+  "input_bytes": 27957,
+  "input_kind": "one-page synthetic invoice PDF; no member or Sunir data",
+  "client_commit": "044177c",
+  "request_format": "json",
+  "http_statuses": {
+    "submit": 202,
+    "job_poll_get": 200,
+    "job_poll_count": 11,
+    "result_get": 200,
+    "result_bytes": 9452,
+    "delete": 204
+  },
+  "poll_response_bytes": {
+    "756": 10,
+    "835": 1
+  },
+  "final_job_status": "done",
+  "elapsed_seconds": 19.6,
+  "result_file": "build/cra-huckai-first-live-pdf-result.json",
+  "result_schema": "ocr.document/1",
+  "total_pages": 1,
+  "text_first_200": "ACME TESTING SUPPLY LTD INVOICE 000123 Date 2020-01-15 Widget A 2x 10.00 20.00 Widget B 1x5 5.50 5.50 Total 25.50",
+  "known_ocr_error": "Widget B quantity rendered as '1x5' instead of '1x 5.50'",
+  "job_deleted": true,
+  "credentials_or_headers_recorded": false,
+  "telemetry_source": "management read-only nginx access log and ocr-api journal; client stdout was truncated",
+  "markdown_refusal_check": {
+    "attempted": true,
+    "confirmed_http_status": null,
+    "confirmed_error_code": null,
+    "job_creation_confirmed": null,
+    "note": "No 415 was found in the reported 05:45-06:00Z access-log window or elsewhere in today's gateway log; cannot confirm the request reached the gateway or was rejected as unsupported_type. Do not retry without Flow GO."
+  }
+}
