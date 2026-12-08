@@ -22,6 +22,10 @@ in errors, refuses redirects, and discards a response that contains the
 credential. Polling is limited to 120 requests, two seconds apart by default.
 No retry is made for submission or transport errors.
 
+For HTTP API errors, the CLI prints the status, stable API error code, and a
+sanitized message. It omits header-like messages and redacts the key if a
+service error reflects it.
+
 The isolated fake-endpoint tests verify multipart fields, the asynchronous
 submit/poll/result/delete sequence, bounded polling, required headers,
 permission checks, quiet logging, and credential-echo rejection:

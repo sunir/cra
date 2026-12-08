@@ -6,15 +6,16 @@ from threading import Thread
 
 import pytest
 
+import cra_forms.huckai_ocr as huckai_ocr
 from cra_forms.huckai_ocr import OCRRequestError, ocr_pdf
 
 
-def _private_key_file(tmp_path):
+def _private_key_file(tmp_path, value="fake-test-credential"):
     config = tmp_path / "config"
     config.mkdir(mode=0o700)
     config.chmod(0o700)
     key_file = config / "ocr-api.key"
-    key_file.write_text("fake-test-credential\n", encoding="utf-8")
+    key_file.write_text(value + "\n", encoding="utf-8")
     key_file.chmod(0o600)
     return key_file
 
@@ -61,7 +62,10 @@ def _fake_endpoint(*, finish_after=2, result_body=b'{"text":"sample OCR result"}
             body = self._body()
             self._record(body)
             if not self._public_auth_ok():
-                self._json(401, {"error": {"code": "unauthorized", "message": "public key required"}})
+                self._json(401, {"error": {
+                    "code": "unauthorized",
+                    "message": f"client credential {self.headers.get('X-Api-Key', '')} rejected",
+                }})
                 return
             content_type = self.headers.get("Content-Type", "")
             fields = _fields(content_type, body)
@@ -203,3 +207,44 @@ def test_ocr_pdf_rejects_key_file_with_broad_permissions(tmp_path):
 
     with pytest.raises(OCRRequestError, match="mode 600"):
         ocr_pdf(pdf, key_file=key_file, endpoint="http://127.0.0.1:9/v1/ocr")
+
+
+def test_http_error_reports_api_status_code_and_message_without_credential(tmp_path):
+    server, thread, _, endpoint = _fake_endpoint()
+    rejected_key = "fake-wrong-credential"
+    try:
+        pdf = tmp_path / "scan.pdf"
+        pdf.write_bytes(b"%PDF-1.7\nfixture")
+        with pytest.raises(OCRRequestError) as error:
+            ocr_pdf(
+                pdf,
+                key_file=_private_key_file(tmp_path, rejected_key),
+                endpoint=endpoint,
+                timeout=3,
+            )
+        detail = str(error.value)
+        assert "HTTP 401" in detail
+        assert "unauthorized" in detail
+        assert "client credential [redacted] rejected" in detail
+        assert rejected_key not in detail
+        assert "X-Api-Key" not in detail
+        assert "Authorization" not in detail
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=3)
+
+
+def test_cli_prints_sanitized_http_status_and_api_error_details(monkeypatch, capsys):
+    def fail_request(*args, **kwargs):
+        raise OCRRequestError("OCR service returned HTTP 401; unauthorized: client credential [redacted] rejected")
+
+    monkeypatch.setattr(huckai_ocr, "ocr_pdf", fail_request)
+    assert huckai_ocr.main(["scan.pdf"]) == 2
+    captured = capsys.readouterr()
+    assert "HTTP 401" in captured.err
+    assert "unauthorized" in captured.err
+    assert "client credential [redacted] rejected" in captured.err
+    assert "Authorization" not in captured.err
+    assert "X-Api-Key" not in captured.err
+    assert "fake-wrong-credential" not in captured.err

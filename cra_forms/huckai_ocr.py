@@ -120,7 +120,14 @@ def _api_request(
             response_body = response.read(MAX_RESPONSE_BYTES + 1)
             status = response.status
     except HTTPError as exc:
-        raise OCRRequestError(f"OCR service returned HTTP {exc.code}") from None
+        try:
+            error_body = exc.read(MAX_RESPONSE_BYTES + 1)
+        except Exception:
+            error_body = b""
+        finally:
+            exc.close()
+        code, message = _api_error_details(error_body, key)
+        raise OCRRequestError(f"OCR service returned HTTP {exc.code}; {code}: {message}") from None
     except (URLError, TimeoutError, OSError):
         raise OCRRequestError("OCR request failed before a response was received") from None
     except Exception:
@@ -132,6 +139,31 @@ def _api_request(
     if key in response_body:
         raise OCRRequestError("OCR response contained the API credential; response discarded")
     return status, response_body
+
+
+def _api_error_details(body: bytes, key: bytes) -> tuple[str, str]:
+    """Extract safe error fields without reflecting credentials or headers."""
+    try:
+        payload = json.loads(body[:MAX_RESPONSE_BYTES])
+        error = payload.get("error", {}) if isinstance(payload, dict) else {}
+        if not isinstance(error, dict):
+            error = {}
+    except (json.JSONDecodeError, UnicodeDecodeError, TypeError):
+        error = {}
+
+    raw_code = error.get("code")
+    code = raw_code if isinstance(raw_code, str) and re.fullmatch(r"[a-z][a-z0-9_]{0,63}", raw_code) else "api_error"
+    raw_message = error.get("message")
+    if not isinstance(raw_message, str):
+        return code, "No structured API error message"
+
+    # Never repeat header names or bearer-shaped text supplied by a response.
+    if re.search(r"(?i)\b(?:x-api-key|authorization|x-client-id)\b", raw_message):
+        return code, "API message omitted because it contained header-like text"
+    message = raw_message.replace(key.decode("ascii"), "[redacted]")
+    message = re.sub(r"(?i)\bbearer\s+\S+", "[redacted credential]", message)
+    message = " ".join("".join(ch if ch.isprintable() else " " for ch in message).split())
+    return code, message[:400] or "No structured API error message"
 
 
 def ocr_pdf(
@@ -211,9 +243,8 @@ def ocr_pdf(
                     raise OCRRequestError(f"OCR result retrieval returned HTTP {result_status}")
                 break
             if state == "failed":
-                code = job.get("error", {}).get("code") if isinstance(job.get("error"), dict) else None
-                safe_code = code if isinstance(code, str) and re.fullmatch(r"[a-z_]{1,48}", code) else "unknown"
-                raise OCRRequestError(f"OCR job failed ({safe_code})")
+                safe_code, safe_message = _api_error_details(json.dumps({"error": job.get("error", {})}).encode(), key)
+                raise OCRRequestError(f"OCR job failed with HTTP {poll_status}; {safe_code}: {safe_message}")
             if state not in {"queued", "running"}:
                 raise OCRRequestError("OCR service returned an unknown job status")
         else:
