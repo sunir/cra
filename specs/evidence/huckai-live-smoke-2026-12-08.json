@@ -1,0 +1,27 @@
+{
+  "schema": "cra.huckai-live-smoke/1",
+  "date": "2026-12-08",
+  "host": "mill",
+  "endpoint": "https://api.huckai.com/v1/ocr",
+  "input_file": "../ocr/tests/fixtures/synthetic_invoice.png",
+  "input_sha256": "f2fc6c44671f7e7413c39b3146298a2af7dcbdd268b15b59040e54308a97e787",
+  "input_bytes": 24509,
+  "input_kind": "synthetic PNG page; no member or Sunir data",
+  "client_commit": "044177c",
+  "request_format": "json",
+  "http_statuses": {
+    "submit": 202,
+    "job_poll_get": 200,
+    "job_poll_count": 12,
+    "result_get": 200,
+    "delete": 204
+  },
+  "final_job_status": "done",
+  "elapsed_seconds": 22.9,
+  "result_file": "build/cra-huckai-first-live-image-result.json",
+  "result_schema": "ocr.page/1",
+  "word_boxes": 20,
+  "text_first_200": "ACME TESTING SUPPLY LTD INVOICE 000123 Date 2020-01-15 Widget A 2x 10.00 20.00 Widget B 1x 5.50 5.50 Total 25.50",
+  "job_deleted": true,
+  "credentials_or_headers_recorded": false
+}
