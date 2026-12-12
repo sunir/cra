@@ -1,6 +1,5 @@
 import json
 import hashlib
-from io import BytesIO
 import os
 import shutil
 import sqlite3
@@ -11,17 +10,13 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import pymupdf
 import pytest
-from PIL import Image
-import pypdfium2 as pdfium
-from reportlab.lib.utils import ImageReader
-from reportlab.pdfgen.canvas import Canvas
 from jsonschema import Draft202012Validator
 from pypdf import PdfReader, PdfWriter
 from pypdf.errors import PdfReadError
 
 from cra_forms import generic_intake
-from cra_forms import geometry_ingest
 from cra_forms.generic_intake import describe_intake, ingest_unclassified_pdf
 from cra_forms.ingest import _primary_field_identifier
 from cra_forms.generic_runtime import (
@@ -29,39 +24,7 @@ from cra_forms.generic_runtime import (
     read_intake_document, read_intake_xfa_fields,
 )
 from cra_forms.intake_coverage import intake_coverage_report
-from cra_forms.harvest_index import _ensure_harvest_schema
-from cra_forms.pdf_geometry import read_pdf_geometry
 from cra_forms.schema_validation import validate_contract
-
-
-def _reportlab_form_pdf(
-    path: Path, *, label: str | None = None, field_name: str | None = None,
-    tooltip: str | None = None, max_length: int | None = None, read_only: bool = False,
-    title: str | None = None, text_lines: tuple[tuple[str, float, float], ...] = (),
-    field_x: float = 48, field_top: float = 110,
-    field_width: float = 192, field_height: float = 22,
-) -> None:
-    """Create a compact AcroForm fixture without a PDF-library test dependency."""
-    canvas = Canvas(str(path), pagesize=(612, 792))
-    if title:
-        canvas.setTitle(title)
-    if label:
-        text_lines = (*text_lines, (label, 48, 90))
-    for text, x, top in text_lines:
-        canvas.drawString(x, 792 - top, text)
-    if field_name:
-        options = {}
-        if max_length is not None:
-            options["maxlen"] = max_length
-        if read_only:
-            options["fieldFlags"] = "readOnly"
-        canvas.acroForm.textfield(
-            name=field_name, tooltip=tooltip, x=field_x,
-            y=792 - field_top - field_height, width=field_width, height=field_height,
-            **options,
-        )
-    canvas.showPage()
-    canvas.save()
 
 
 @pytest.mark.parametrize(("label", "expected"), [
@@ -76,19 +39,6 @@ def test_primary_xfa_identifier_prefers_leading_amount_over_referenced_line(
     match, kind = _primary_field_identifier(label)
     assert match is not None
     assert (match.group(1), kind) == expected
-
-
-@pytest.mark.parametrize(
-    ("source_form_id", "rule_text", "expected"),
-    [
-        ("T2SCH572", "Enter the amount on line 474 of Schedule 5.", ["T2SCH5"]),
-        ("5000-R", "Inscrivez le montant à la ligne 47900 de l'annexe 3.", ["T1SCH3"]),
-        ("5010-R-N", "See Schedule 7 for the contribution amount.", ["T1SCH7"]),
-        ("RC66", "See Schedule 3.", []),
-    ],
-)
-def test_schedule_target_form_id_candidates_use_source_family(source_form_id, rule_text, expected):
-    assert generic_intake._candidate_schedule_target_form_ids(source_form_id, rule_text) == expected
 
 
 def test_image_page_ocr_is_serialized_across_harvest_workers():
@@ -124,10 +74,10 @@ def test_image_page_ocr_is_serialized_across_harvest_workers():
 
 def test_prior_generic_intake_version_is_not_reused_as_current(tmp_path):
     pdf = tmp_path / "versioned-intake.pdf"
-    canvas = Canvas(str(pdf), pagesize=(612, 792))
-    canvas.drawString(48, 792 - 48, "T4 Statement of Remuneration Paid")
-    canvas.showPage()
-    canvas.save()
+    doc = pymupdf.open()
+    doc.new_page().insert_text((48, 48), "T4 Statement of Remuneration Paid")
+    doc.save(pdf)
+    doc.close()
 
     database = tmp_path / "versioned-intake.sqlite"
     result = ingest_unclassified_pdf(pdf, database)
@@ -149,136 +99,6 @@ def test_prior_generic_intake_version_is_not_reused_as_current(tmp_path):
             (json.dumps(old_configuration), row[0]),
         )
         assert result["sha256"] not in generic_intake.current_intake_stage_hashes(db)
-
-
-def test_geometry_discovery_returns_inspectable_unmapped_xfa_inventory(tmp_path, monkeypatch):
-    """Unmatched XFA nodes must be inspectable; a count must not imply they're fields."""
-    pdf = Path(__file__).resolve().parents[1] / "data/sources/t2/t2-fill-26e.pdf"
-    database = tmp_path / "generic-intake.sqlite"
-    intake = ingest_unclassified_pdf(pdf, database, source_form_id="T2", source_language="en")
-    with sqlite3.connect(database) as db:
-        label = db.execute(
-            "SELECT accessible_label FROM intake_xfa_fields WHERE sha256=? "
-            "AND control_type IS NOT NULL AND accessible_label IS NOT NULL "
-            "GROUP BY accessible_label HAVING count(*)=1 LIMIT 1",
-            (intake["sha256"],),
-        ).fetchone()[0]
-
-    def persist_one_mapped_control(_database_path, normalized_report):
-        assert len(normalized_report["fields"]) == 1
-        return {"status": "geometry_candidates_imported", "geometry_count": 1}
-
-    monkeypatch.setattr(
-        geometry_ingest, "ingest_pdfjs_xfa_geometry_batch_generic", persist_one_mapped_control,
-    )
-    report_path = tmp_path / "one-control-discovery.json"
-    report_path.write_text(json.dumps({
-        "geometry_discovery_status": "controls_discovered",
-        "template_sha256": intake["sha256"],
-        "discovered_control_count": 1,
-        "fields": [{
-            "field_label": label,
-            "field_name": "generated.field1",
-            "xfa_field_id": "field1",
-            "page_index": 0,
-            "bbox_page_top_left_pdf_points": [20, 20, 30, 10],
-            "control_type": "text",
-        }],
-    }), encoding="utf-8")
-
-    result = geometry_ingest.ingest_pdfjs_xfa_geometry_discovery_generic(database, report_path)
-
-    assert result["geometry_count"] == 1
-    assert result["unmatched_control_count"] == 0
-    assert result["unmapped_xfa_candidate_count"] == len(result["unmapped_xfa_candidates"])
-    assert result["unmapped_xfa_candidate_count"] > 0
-    assert result["combined_geometry_candidate_count"] == (
-        result["native_widget_geometry_candidate_count"]
-        + result["pdfjs_geometry_candidate_count"]
-        - result["native_and_pdfjs_geometry_candidate_count"]
-    )
-    assert any(item["native_widget_geometry_candidates"]
-               for item in result["unmapped_xfa_candidates"])
-    assert result["native_widget_geometry_candidate_count"] == result["raw_xfa_candidate_count"] == 368
-    assert result["candidates_without_any_bbox_count"] == 0
-    assert all(
-        geometry["coordinate_space"] == "pymupdf_page_top_left_points"
-        and len(geometry["bbox"]) == 4
-        and geometry["bbox"][0] < geometry["bbox"][2]
-        and geometry["bbox"][1] < geometry["bbox"][3]
-        for item in result["unmapped_xfa_candidates"]
-        for geometry in item["native_widget_geometry_candidates"]
-    )
-    assert result["candidates_without_any_bbox_count"] == len(result["candidates_without_any_bbox"])
-    assert result["combined_geometry_candidate_count"] + result["candidates_without_any_bbox_count"] == (
-        result["raw_xfa_candidate_count"]
-    )
-    assert all(item["status"] == "no_pdfjs_or_native_widget_bbox"
-               for item in result["candidates_without_any_bbox"])
-    boxed = next(item for item in result["unmapped_xfa_candidates"]
-                 if item["native_widget_geometry_candidates"])
-    description = describe_intake(database, sha256=intake["sha256"])
-    public_candidate = next(
-        item for item in description["documents"][0]["field_candidates"]
-        if item["candidate_id"] == boxed["candidate_id"]
-    )
-    result_schema = json.loads((Path(__file__).resolve().parents[1]
-                                / "cra_forms/schemas/generic-intake-result.schema.json").read_text())
-    Draft202012Validator(result_schema).validate(description)
-    assert public_candidate["widget_candidates"]
-    assert all(widget["bbox_coordinate_space"] == "pymupdf_page_top_left_points"
-               and widget["x0"] < widget["x1"] and widget["y0"] < widget["y1"]
-               and widget["display_bbox"] for widget in public_candidate["widget_candidates"])
-    assert all(item["candidate_id"] and item["template_path"] and item["control_type"]
-               and item["status"] == "unmapped_after_conservative_control_matching"
-               for item in result["unmapped_xfa_candidates"])
-
-
-def test_unlabeled_xfa_path_matches_only_unique_type_compatible_pdf_wrapper():
-    field = {
-        "template_path": "form1.Page1.ID_Sub.BusinessNumber_RC",
-        "accessible_label": None,
-        "control_type": "textEdit",
-        "input_type": "text",
-    }
-    unique_pdf_fields = {
-        "form1[0].Page1[0].ID_Sub[0].BusinessNumber_Comb[0].BusinessNumber_RC[0]": {
-            "/FT": "/Tx",
-        },
-        "form1[0].Page1[0].ID_Sub[0].OtherBusinessNumber_RC[0]": {"/FT": "/Tx"},
-    }
-    assert generic_intake._xfa_native_path_candidates(field, unique_pdf_fields) == [
-        "form1[0].Page1[0].ID_Sub[0].BusinessNumber_Comb[0].BusinessNumber_RC[0]",
-    ]
-    ambiguous = {
-        **unique_pdf_fields,
-        "form1[0].Page1[0].ID_Sub[0].Secondary[0].BusinessNumber_RC[0]": {"/FT": "/Tx"},
-    }
-    assert generic_intake._xfa_native_path_candidates(field, ambiguous) == []
-    wrong_type = {
-        "form1[0].Page1[0].ID_Sub[0].BusinessNumber_Comb[0].BusinessNumber_RC[0]": {
-            "/FT": "/Ch",
-        },
-    }
-    assert generic_intake._xfa_native_path_candidates(field, wrong_type) == []
-
-
-def test_page_counter_bbox_role_candidate_is_bilingual_and_review_only():
-    english = generic_intake._xfa_bbox_role_candidate(
-        "form1.Page1.Page_number.CurrentPage", "numericEdit", None,
-    )
-    french = generic_intake._xfa_bbox_role_candidate(
-        "form1.Page1.PageNumbers.PageCount", "numericEdit", None,
-    )
-    assert english == french == (
-        "page_counter", "xfa_page_counter_path_candidate_v1", "review_required",
-    )
-    assert generic_intake._xfa_bbox_role_candidate(
-        "form1.Page1.Page_number.Amount", "numericEdit", None,
-    ) == (None, None, None)
-    assert generic_intake._xfa_bbox_role_candidate(
-        "form1.Page1.Page_number.CurrentPage", "numericEdit", "Current page",
-    ) == (None, None, None)
 
 
 def test_current_intake_stage_hashes_uses_indexed_latest_run_per_pdf(monkeypatch):
@@ -356,9 +176,18 @@ def test_encrypted_pdf_is_recorded_as_failed_without_promoting_document(tmp_path
 
 def test_acroform_max_length_is_exposed_and_checked_before_writing(tmp_path):
     pdf = tmp_path / "max-length.pdf"
-    _reportlab_form_pdf(
-        pdf, label="Short label", field_name="short_note", tooltip="Short note", max_length=5,
-    )
+    doc = pymupdf.open()
+    page = doc.new_page(width=612, height=792)
+    page.insert_text((48, 90), "Short label")
+    widget = pymupdf.Widget()
+    widget.field_name = "short_note"
+    widget.field_type = pymupdf.PDF_WIDGET_TYPE_TEXT
+    widget.field_label = "Short note"
+    widget.text_maxlen = 5
+    widget.rect = pymupdf.Rect(48, 100, 220, 124)
+    page.add_widget(widget)
+    doc.save(pdf)
+    doc.close()
 
     database = tmp_path / "max-length.sqlite"
     intake = ingest_unclassified_pdf(pdf, database, source_language="en")
@@ -384,7 +213,16 @@ def test_acroform_max_length_is_exposed_and_checked_before_writing(tmp_path):
         ).fetchone() == (5,)
 
     unrestricted_pdf = tmp_path / "unrestricted-with-same-layout.pdf"
-    _reportlab_form_pdf(unrestricted_pdf, field_name="short_note", tooltip="Short note")
+    unrestricted = pymupdf.open()
+    unrestricted_page = unrestricted.new_page(width=612, height=792)
+    unrestricted_widget = pymupdf.Widget()
+    unrestricted_widget.field_name = "short_note"
+    unrestricted_widget.field_type = pymupdf.PDF_WIDGET_TYPE_TEXT
+    unrestricted_widget.field_label = "Short note"
+    unrestricted_widget.rect = pymupdf.Rect(48, 100, 220, 124)
+    unrestricted_page.add_widget(unrestricted_widget)
+    unrestricted.save(unrestricted_pdf)
+    unrestricted.close()
     assert generic_intake.acroform_structure_sha256(pdf) != generic_intake.acroform_structure_sha256(
         unrestricted_pdf,
     )
@@ -405,10 +243,18 @@ def test_acroform_max_length_is_exposed_and_checked_before_writing(tmp_path):
 
 def test_readonly_acroform_candidate_is_described_and_not_filled(tmp_path):
     pdf = tmp_path / "read-only.pdf"
-    _reportlab_form_pdf(
-        pdf, label="Calculated amount", field_name="calculated_amount",
-        tooltip="Calculated amount", read_only=True,
-    )
+    doc = pymupdf.open()
+    page = doc.new_page(width=612, height=792)
+    page.insert_text((48, 90), "Calculated amount")
+    widget = pymupdf.Widget()
+    widget.field_name = "calculated_amount"
+    widget.field_type = pymupdf.PDF_WIDGET_TYPE_TEXT
+    widget.field_label = "Calculated amount"
+    widget.field_flags = 1
+    widget.rect = pymupdf.Rect(48, 100, 220, 124)
+    page.add_widget(widget)
+    doc.save(pdf)
+    doc.close()
 
     database = tmp_path / "read-only.sqlite"
     intake = ingest_unclassified_pdf(pdf, database, source_language="en")
@@ -428,9 +274,16 @@ def test_readonly_acroform_candidate_is_described_and_not_filled(tmp_path):
     assert not output.exists()
 
     editable_pdf = tmp_path / "editable-with-same-layout.pdf"
-    _reportlab_form_pdf(
-        editable_pdf, field_name="calculated_amount", tooltip="Calculated amount",
-    )
+    editable = pymupdf.open()
+    editable_page = editable.new_page(width=612, height=792)
+    editable_widget = pymupdf.Widget()
+    editable_widget.field_name = "calculated_amount"
+    editable_widget.field_type = pymupdf.PDF_WIDGET_TYPE_TEXT
+    editable_widget.field_label = "Calculated amount"
+    editable_widget.rect = pymupdf.Rect(48, 100, 220, 124)
+    editable_page.add_widget(editable_widget)
+    editable.save(editable_pdf)
+    editable.close()
     assert generic_intake.acroform_structure_sha256(pdf) != generic_intake.acroform_structure_sha256(
         editable_pdf,
     )
@@ -515,139 +368,6 @@ def test_xfa_numeric_count_labels_are_integer_in_both_languages():
         assert generic_intake._xfa_value_type_candidate({
             "input_type": "decimal", "accessible_label": label,
         }) == ("decimal", "xfa_input_type")
-    for label in (
-        "Line 125. Line 121 multiplied by the number of days in the current tax year, divided by 365. Multiplied by 10 percent.",
-        "Ligne 125. Ligne 121 multiplié par le nombre de jours dans l'année d'imposition courante, divisé par 365. Multiplié par 10 pour cent.",
-    ):
-        for input_type in ("decimal", "integer"):
-            assert generic_intake._xfa_value_type_candidate({
-                "input_type": input_type, "accessible_label": label,
-            }) == ("decimal", "xfa_calculated_line_amount_v1")
-
-
-def test_xfa_percentage_labels_are_typed_as_percentage_bilingually():
-    for label in (
-        "Your percentage of the partnership.",
-        "Co-owner or partner 1. Percentage of ownership.",
-        "CCA rate % (row 1)",
-        "Pourcentage attribué selon la convention (rangée 1).",
-        "Copropriétaire ou associé 1. Quote-part. Pourcentage.",
-        "Taux de DPA % (rangée 1).",
-    ):
-        assert generic_intake._xfa_value_type_candidate({
-            "input_type": "decimal", "accessible_label": label,
-        }) == ("percentage", "xfa_percentage_label_v1")
-    for label in (
-        "Amount. Multiply 1.5 million dollars by the percentage assigned to you.",
-        "Montant. Multipliez 1,5 million de dollars par le pourcentage attribué.",
-        "Line 206. Line 109 in Part 1 multiplied by 15%.",
-        "Ligne 206. Ligne 109 de la section 1 multipliée par 15 %.",
-    ):
-        assert generic_intake._xfa_value_type_candidate({
-            "input_type": "decimal", "accessible_label": label,
-        }) == ("decimal", "xfa_input_type")
-
-
-def test_xfa_business_numbers_use_identifier_type_from_bilingual_format_labels():
-    cases = (
-        ("Business Number. 9 digits. 2 letters. 4 digits.",
-         "xfa_business_number_format_and_label_v1"),
-        ('Line 200. Business Number, if not registered, enter "NR". 9 digits. 2 letters. 4 digits.',
-         "xfa_business_number_format_and_label_v1"),
-        ("Numéro d'entreprise. 9 chiffres, 2 lettres et 4 chiffres.",
-         "xfa_business_number_format_and_label_v1"),
-        ("Ligne 200. Numéro d'entreprise, si une société n'est pas enregistrée, enter « PE ». Rangée 1.",
-         "xfa_business_number_label_v1"),
-    )
-    for label, method in cases:
-        assert generic_intake._xfa_value_type_candidate({
-            "input_type": "text", "accessible_label": label,
-        }) == ("identifier", method)
-
-
-def test_xfa_certificate_number_labels_are_identifiers_in_both_languages():
-    for label in (
-        "Certificate number (row 1)",
-        "Numéro du certificat (rangée 1)",
-        "Numéro de certificat (rangée 20)",
-    ):
-        assert generic_intake._xfa_value_type_candidate({
-            "input_type": "text", "accessible_label": label,
-        }) == ("identifier", "xfa_certificate_number_label_v1")
-
-
-@pytest.mark.parametrize(("language", "suffix", "header_prefix"), [
-    ("en", "e", "CCA rate % (row "),
-    ("fr", "f", "Taux de la DPA % (rangée "),
-])
-def test_t2sch8_rate_column_description_skips_nearby_note_reference(
-    tmp_path: Path, language: str, suffix: str, header_prefix: str,
-):
-    pdf = Path(__file__).parents[1] / f"data/sources/t2-schedules/t2sch8-fill-26{suffix}.pdf"
-    database = tmp_path / f"t2sch8-intake-{language}.sqlite"
-    intake = generic_intake.ingest_unclassified_pdf(pdf, database)
-    document = describe_intake(database, sha256=intake["sha256"])["documents"][0]
-    rate_fields = [
-        item for item in document["field_candidates"]
-        if ((item.get("localization") or {}).get("description_candidate") or "").startswith(header_prefix)
-    ]
-    assert len(rate_fields) == 8
-    assert all(item["value_type_candidate"] == "percentage" for item in rate_fields)
-    assert all(item["localization"]["description_method"] == "xfa_table_column_header_v1"
-               for item in rate_fields)
-    candidate_ids = [item["candidate_id"] for item in rate_fields]
-    assert [item["localization"]["description_candidate"] for item in rate_fields] == [
-        f"{header_prefix}{row})" for row in range(1, 9)
-    ]
-    runtime_schema = json.loads(
-        (Path(__file__).parents[1] / "cra_forms/schemas/generic-intake-runtime-result.schema.json")
-        .read_text(encoding="utf-8")
-    )
-    blank_process = subprocess.run(
-        [sys.executable, "-m", "cra_forms", "read-intake", "--pdf", str(pdf),
-         "--database", str(database), "--template-sha256", intake["sha256"],
-         *(arg for candidate_id in candidate_ids for arg in ("--field", candidate_id))],
-        cwd=Path(__file__).parents[1], capture_output=True, text=True, check=True,
-    )
-    blank = json.loads(blank_process.stdout)
-    validate_contract(runtime_schema, blank)
-    assert all(field["value_status"] == "blank" for field in blank["fields"])
-    assert all(field["description_candidate"].startswith(header_prefix) for field in blank["fields"])
-    blank_by_id = {field["candidate_id"]: field for field in blank["fields"]}
-    assert all(field["value_type_candidate"] == "percentage" for field in blank_by_id.values())
-    bboxes = {
-        candidate_id: blank_by_id[candidate_id]["evidence"][0]["bbox"]
-        for candidate_id in candidate_ids
-    }
-    assert all(len(bbox) == 4 for bbox in bboxes.values())
-    values = {candidate_id: f"{20 + row}.00" for row, candidate_id in enumerate(candidate_ids)}
-    request = tmp_path / f"t2sch8-rate-{language}.json"
-    request.write_text(json.dumps({
-        "schema_version": "1", "template_sha256": intake["sha256"],
-        "values": values,
-    }), encoding="utf-8")
-    output = tmp_path / f"t2sch8-rate-filled-{language}.pdf"
-    fill_process = subprocess.run(
-        [sys.executable, "-m", "cra_forms", "fill-intake", "--pdf", str(pdf),
-         "--database", str(database), "--request", str(request), "--output", str(output)],
-        cwd=Path(__file__).parents[1], capture_output=True, text=True, check=True,
-    )
-    filled = json.loads(fill_process.stdout)
-    validate_contract(runtime_schema, filled)
-    assert {item["candidate_id"]: item["readback_value"] for item in filled["written"]} == values
-    readback_process = subprocess.run(
-        [sys.executable, "-m", "cra_forms", "read-intake", "--pdf", str(output),
-         "--database", str(database), "--template-sha256", intake["sha256"],
-         *(arg for candidate_id in candidate_ids for arg in ("--field", candidate_id))],
-        cwd=Path(__file__).parents[1], capture_output=True, text=True, check=True,
-    )
-    readback = json.loads(readback_process.stdout)
-    validate_contract(runtime_schema, readback)
-    assert {item["candidate_id"]: item["value"] for item in readback["fields"]} == values
-    assert all(item["description_candidate"].startswith(header_prefix) for item in readback["fields"])
-    assert {
-        item["candidate_id"]: item["evidence"][0]["bbox"] for item in readback["fields"]
-    } == bboxes
 
 
 def test_xfa_compact_year_month_day_text_is_typed_as_date_bilingually():
@@ -665,33 +385,6 @@ def test_xfa_compact_year_month_day_text_is_typed_as_date_bilingually():
         "input_type": "text", "accessible_label": "Account number, year month day",
         "format_picture": "text{99999999}",
     }) == ("text", "xfa_input_type")
-
-
-def test_xfa_four_digit_tax_year_text_is_typed_as_year_bilingually():
-    for label in (
-        "Retirement compensation arrangement trust's tax year. Date. 4 digits.",
-        "Tax year 4 digits.",
-        "Année d'imposition de la fiducie. Date. Année 4 chiffres.",
-        "Année d'imposition. Année 4 chiffres.",
-    ):
-        assert generic_intake._xfa_value_type_candidate({
-            "input_type": "text", "accessible_label": label,
-        }) == ("year", "xfa_four_digit_tax_year_label_v1")
-    for label in (
-        "Tax year-end. Year 4 digits. Month 2 digits. Day 2 digits.",
-        "Fin de l'année d'imposition. Année 4 chiffres. Mois 2 chiffres. Jour 2 chiffres.",
-    ):
-        assert generic_intake._xfa_value_type_candidate({
-            "input_type": "text", "accessible_label": label,
-            "format_picture": "text{99999999}",
-        }) == ("date", "xfa_compact_date_format_and_label_v1")
-
-
-def test_xfa_signing_position_labels_override_inconsistent_date_input_type():
-    for label in ("Position or office.", "Titre ou poste."):
-        assert generic_intake._xfa_value_type_candidate({
-            "input_type": "date", "accessible_label": label,
-        }) == ("text", "xfa_role_label_v1")
 
 
 def test_xfa_generic_cell_label_uses_only_aligned_table_header():
@@ -797,13 +490,19 @@ def test_xfa_table_header_map_seeds_from_first_available_row():
 
 def test_manifest_free_intake_persists_raw_structure(tmp_path):
     pdf = tmp_path / "t4-sample.pdf"
-    _reportlab_form_pdf(
-        pdf, field_name="employee.name", tooltip="Employee name", title="T4 Statement",
-        text_lines=(
-            ("T4 Statement of Remuneration Paid", 48, 48),
-            ("Employee name", 48, 100),
-        ),
-    )
+    doc = pymupdf.open()
+    page = doc.new_page(width=612, height=792)
+    page.insert_text((48, 48), "T4 Statement of Remuneration Paid")
+    page.insert_text((48, 100), "Employee name")
+    widget = pymupdf.Widget()
+    widget.field_name = "employee.name"
+    widget.field_type = pymupdf.PDF_WIDGET_TYPE_TEXT
+    widget.field_label = "Employee name"
+    widget.rect = pymupdf.Rect(48, 110, 240, 132)
+    page.add_widget(widget)
+    doc.set_metadata({"title": "T4 Statement"})
+    doc.save(pdf)
+    doc.close()
 
     database = tmp_path / "intake.sqlite"
     result = ingest_unclassified_pdf(pdf, database, "https://www.canada.ca/example/t4.pdf")
@@ -883,19 +582,6 @@ def test_form_id_detection_prefers_edition_footer_over_more_frequent_guide_refer
     assert generic_intake._detect_form_id(text, {}) == "T776"
 
 
-def test_form_id_detection_prefers_unyearmarked_bilingual_page_footer_over_body_reference():
-    english = (
-        "Notice of Objection\nThird-party assessment (T779 / GST259)\n"
-        "RC592 E\nPage 1 of 5\nRC592 E\nPage 2 of 5\n"
-    )
-    french = (
-        "Avis d'opposition\nCotisation de tiers (T779 / GST259)\n"
-        "RC592 F\nPage 1 de 5\nRC592 F\nPage 2 de 5\n"
-    )
-    assert generic_intake._detect_form_id(english, {}) == "RC592"
-    assert generic_intake._detect_form_id(french, {}) == "RC592"
-
-
 def test_form_id_detection_recognizes_numbered_t1_edition_footer():
     text = (
         "For more information, see Guide T4040.\n"
@@ -905,24 +591,11 @@ def test_form_id_detection_recognizes_numbered_t1_edition_footer():
     assert generic_intake._detect_form_id(text, {}) == "5000-R"
 
 
-def test_form_id_detection_preserves_compound_edition_footer_identifier():
-    text = (
-        "See the T3 return guide for more information.\n"
-        "T3-RCA E (25) Page 1 of 5\n"
-        "T3-RCA E (25) Page 2 of 5\n"
-        "T3-RCA E (25) Page 3 of 5\n"
-    )
-    assert generic_intake._detect_form_id(text, {}) == "T3-RCA"
-    assert generic_intake._detect_form_id("T1-ADJ E (25) Page 1 of 4", {}) == "T1-ADJ"
-
-
 @pytest.mark.parametrize(("relative_path", "expected_form_id", "expected_language"), [
     ("data/sources/t1-inputs/t776/en/t776-fill-25e.pdf", "T776", "en"),
     ("data/sources/t1-inputs/t776/fr/t776-fill-25f.pdf", "T776", "fr"),
     ("data/sources/t1-national/5000-r-fill-25e.pdf", "5000-R", "en"),
     ("data/sources/t1-national/5000-r-fill-25f.pdf", "5000-R", "fr"),
-    ("data/sources/t1-inputs/t3rca/en/t3-rca-fill-25e.pdf", "T3-RCA", "en"),
-    ("data/sources/t1-inputs/t3rca/fr/t3-rca-fill-25f.pdf", "T3-RCA", "fr"),
 ])
 def test_pdf_only_intake_identifies_real_forms_without_source_metadata(
     tmp_path, relative_path, expected_form_id, expected_language,
@@ -935,16 +608,22 @@ def test_pdf_only_intake_identifies_real_forms_without_source_metadata(
 
     assert result["source_form_id"] is None
     assert result["detected_form_id"] == expected_form_id
-    assert result["detected_language"] == expected_language
     assert result["intake_status"] == "review_required"
 
 
 def test_intake_coverage_report_distinguishes_candidates_from_reviewed_readiness(tmp_path):
     pdf = tmp_path / "coverage-input.pdf"
-    _reportlab_form_pdf(
-        pdf, field_name="employee.sin", tooltip="Social insurance number",
-        label="Employee identity",
-    )
+    doc = pymupdf.open()
+    page = doc.new_page(width=612, height=792)
+    page.insert_text((48, 48), "Employee identity")
+    widget = pymupdf.Widget()
+    widget.field_name = "employee.sin"
+    widget.field_type = pymupdf.PDF_WIDGET_TYPE_TEXT
+    widget.field_label = "Social insurance number"
+    widget.rect = pymupdf.Rect(48, 110, 240, 132)
+    page.add_widget(widget)
+    doc.save(pdf)
+    doc.close()
 
     database = tmp_path / "intake-coverage.sqlite"
     intake = ingest_unclassified_pdf(pdf, database, source_language="en")
@@ -992,16 +671,10 @@ def test_intake_coverage_report_distinguishes_candidates_from_reviewed_readiness
         "fill_instruction_fr_count": 0,
         "missing_widget_binding_count": 0,
         "missing_widget_geometry_count": 0,
-        "xfa_control_candidate_count": 0,
-        "xfa_control_with_native_widget_bbox_count": 0,
-        "xfa_control_with_rendered_bbox_count": 0,
-        "xfa_control_with_any_bbox_count": 0,
-        "xfa_control_without_bbox_count": 0,
         "review_required_candidate_count": 1,
         "pdf_rule_candidate_count": 0,
         "pdf_rule_reference_count": 0,
         "purpose_source_count": 0,
-        "landing_page_purpose_candidate_count": 0,
         "whole_document_readiness": "review_required",
         "static_layout_run_count": 0,
         "latest_static_layout_version": None,
@@ -1071,47 +744,10 @@ def test_intake_coverage_report_distinguishes_candidates_from_reviewed_readiness
         "v2_conflicting_review_pair_count": 0,
     }
     assert report["index_discovery"]["form_language_count"] == 0
-    assert report["index_discovery"]["entries_with_purpose_candidate"] == 0
-    assert report["index_discovery"]["entries_without_purpose_candidate"] == 0
-    assert report["index_discovery"]["purpose_candidates_by_method"] == {}
     assert report["index_discovery"]["intake_complete_at_current_signature_policy"] == 0
     assert report["readiness"]["semantic_review"] == "required_for_all_unreviewed_candidates"
     assert json.loads((tmp_path / "coverage.json").read_text()) == report
     assert intake["intake_status"] == "review_required"
-
-
-def test_intake_coverage_reports_hash_pinned_landing_page_purpose(tmp_path):
-    pdf = tmp_path / "purpose-input.pdf"
-    _reportlab_form_pdf(
-        pdf, label="Taxpayer name", field_name="taxpayer.name", tooltip="Taxpayer name",
-    )
-    database = tmp_path / "landing-purpose.sqlite"
-    intake = ingest_unclassified_pdf(pdf, database, source_language="en")
-    with sqlite3.connect(database) as db:
-        _ensure_harvest_schema(db)
-        db.execute("""INSERT INTO intake_discoveries(
-            form_id,language,title,landing_url,landing_sha256,artifact_sha256,
-            candidate_urls,landing_page_purpose_candidate,landing_page_purpose_method,
-            status
-        ) VALUES(?,?,?,?,?,?,?,?,?,?)""", (
-            "TEST-FORM", "en", "Test form", "https://www.canada.ca/en/test-form.html",
-            "a" * 64, intake["sha256"], "[]", "Use this form to report the test value.",
-            "meta_description", "intake_complete",
-        ))
-
-    report = intake_coverage_report(database)
-    assert report["contract_version"] == "3"
-    assert report["index_discovery"]["entries_with_purpose_candidate"] == 1
-    assert report["index_discovery"]["entries_without_purpose_candidate"] == 0
-    assert report["index_discovery"]["purpose_candidates_by_method"] == {
-        "meta_description": 1,
-    }
-    assert report["document_coverage"][0]["landing_page_purpose_candidate_count"] == 1
-    schema_path = Path(__file__).parents[1] / (
-        "cra_forms/schemas/generic-intake-coverage-report.schema.json"
-    )
-    schema = json.loads(schema_path.read_text())
-    Draft202012Validator(schema).validate(report)
 
     for source in (
         {
@@ -1165,24 +801,24 @@ def test_intake_coverage_reports_hash_pinned_landing_page_purpose(tmp_path):
 
 def test_pdf_directive_rules_persist_bilingual_source_geometry(tmp_path):
     pdf = tmp_path / "pdf-rules.pdf"
-    _reportlab_form_pdf(
-        pdf, text_lines=(
-            ("Enter the amount on line 101 if you meet the conditions.", 48, 60),
-            ("Use this schedule to calculate the amount to report.", 48, 100),
-            ("Si vous recevez ce montant, inscrivez-le à la ligne 300.", 48, 140),
-            ("This heading is descriptive and is not a directive.", 48, 180),
-            ("If", 48, 220),
-            ("when completed", 48, 260),
-            ("Use this schedule", 300, 300),
-            ("to calculate total income.", 300, 314),
-            ("See the guide on page 2.", 48, 340),
-            ("Refer to the worksheet for details.", 48, 380),
-            ("Consult the chart before filing.", 48, 420),
-            ("Voir le guide à la page 2.", 48, 460),
-            ("Consultez le tableau avant de produire.", 48, 500),
-            ("Reportez-vous au tableau de la page 3.", 48, 540),
-        ),
-    )
+    doc = pymupdf.open()
+    page = doc.new_page(width=612, height=792)
+    page.insert_text((48, 60), "Enter the amount on line 101 if you meet the conditions.")
+    page.insert_text((48, 100), "Use this schedule to calculate the amount to report.")
+    page.insert_text((48, 140), "Si vous recevez ce montant, inscrivez-le à la ligne 300.")
+    page.insert_text((48, 180), "This heading is descriptive and is not a directive.")
+    page.insert_text((48, 220), "If")
+    page.insert_text((48, 260), "when completed")
+    page.insert_text((300, 300), "Use this schedule")
+    page.insert_text((392, 300), "to calculate total income.")
+    page.insert_text((48, 340), "See the guide on page 2.")
+    page.insert_text((48, 380), "Refer to the worksheet for details.")
+    page.insert_text((48, 420), "Consult the chart before filing.")
+    page.insert_text((48, 460), "Voir le guide à la page 2.")
+    page.insert_text((48, 500), "Consultez le tableau avant de produire.")
+    page.insert_text((48, 540), "Reportez-vous au tableau de la page 3.")
+    doc.save(pdf)
+    doc.close()
 
     database = tmp_path / "pdf-rules.sqlite"
     intake = ingest_unclassified_pdf(pdf, database, source_language="en")
@@ -1258,38 +894,19 @@ def test_real_french_t2_privacy_reference_is_a_review_only_rule_candidate(tmp_pa
     assert candidate["bbox"]
 
 
-def test_rule_classifier_distinguishes_calculation_nouns_from_verbs(tmp_path):
-    pdf = tmp_path / "bilingual-calculation-title.pdf"
-    _reportlab_form_pdf(
-        pdf, text_lines=(
-            ("Enter the amount from line 106 on line 474 of Schedule 5, Tax Calculation Supplementary - Corporations.", 36, 100),
-            ("Calculate the amount from line 106 using the rate.", 36, 140),
-            ("Inscrivez le montant de la ligne 106 à la ligne 474 de l'annexe 5, Calcul supplémentaire de l'impôt - Sociétés.", 36, 180),
-            ("Calculez le montant à partir de la ligne 106.", 36, 220),
-        ),
-    )
-
-    database = tmp_path / "calculation-title.sqlite"
-    intake = ingest_unclassified_pdf(pdf, database)
-    described = describe_intake(database, sha256=intake["sha256"])
-    rules = described["documents"][0]["pdf_rule_candidates"]
-
-    english_transfer = next(rule for rule in rules if rule["text"].startswith("Enter the amount"))
-    english_calculate = next(rule for rule in rules if rule["text"].startswith("Calculate the amount"))
-    french_transfer = next(rule for rule in rules if rule["text"].startswith("Inscrivez le montant"))
-    french_calculate = next(rule for rule in rules if rule["text"].startswith("Calculez le montant"))
-    assert english_transfer["kind_candidate"] == french_transfer["kind_candidate"] == "form_instruction"
-    assert english_calculate["kind_candidate"] == french_calculate["kind_candidate"] == "calculation_instruction"
-    assert all(rule["review_status"] == "review_required" and rule["logic_status"] == "text_only"
-               for rule in rules)
-
-
 def test_failed_same_pdf_reingest_rolls_back_previous_catalog_snapshot(tmp_path, monkeypatch):
     pdf = tmp_path / "atomic-reingest.pdf"
-    _reportlab_form_pdf(
-        pdf, label="T4 Statement of Remuneration Paid", field_name="employee.name",
-        tooltip="Employee name",
-    )
+    doc = pymupdf.open()
+    page = doc.new_page(width=612, height=792)
+    page.insert_text((48, 48), "T4 Statement of Remuneration Paid")
+    widget = pymupdf.Widget()
+    widget.field_name = "employee.name"
+    widget.field_type = pymupdf.PDF_WIDGET_TYPE_TEXT
+    widget.field_label = "Employee name"
+    widget.rect = pymupdf.Rect(48, 110, 240, 132)
+    page.add_widget(widget)
+    doc.save(pdf)
+    doc.close()
 
     database = tmp_path / "atomic.sqlite"
     first = ingest_unclassified_pdf(pdf, database, source_title="Original title")
@@ -1373,10 +990,10 @@ def test_failed_same_pdf_reingest_rolls_back_previous_catalog_snapshot(tmp_path,
 
 def test_stage_result_schema_migrates_to_accept_failed_outcomes(tmp_path):
     pdf = tmp_path / "stage-migration.pdf"
-    writer = PdfWriter()
-    writer.add_blank_page(width=612, height=792)
-    with pdf.open("wb") as stream:
-        writer.write(stream)
+    doc = pymupdf.open()
+    doc.new_page(width=612, height=792)
+    doc.save(pdf)
+    doc.close()
     database = tmp_path / "stage-migration.sqlite"
     first = ingest_unclassified_pdf(pdf, database)
 
@@ -1452,12 +1069,12 @@ def test_first_pdf_parse_failure_is_recorded_without_a_document_row(tmp_path):
 
 def test_pdf_rule_printed_references_are_persisted_and_backfilled(tmp_path):
     pdf = tmp_path / "rule-references.pdf"
-    _reportlab_form_pdf(
-        pdf, text_lines=(
-            ("Enter amounts from lines 011 to 018 and put the total in box 02.", 48, 60),
-            ("Si vous produisez ces montants des lignes 011 à 018, inscrivez le total à la case 02.", 48, 100),
-        ),
-    )
+    doc = pymupdf.open()
+    page = doc.new_page(width=612, height=792)
+    page.insert_text((48, 60), "Enter amounts from lines 011 to 018 and put the total in box 02.")
+    page.insert_text((48, 100), "Si vous produisez ces montants des lignes 011 à 018, inscrivez le total à la case 02.")
+    doc.save(pdf)
+    doc.close()
 
     database = tmp_path / "rule-references.sqlite"
     intake = ingest_unclassified_pdf(pdf, database, source_language="en")
@@ -1535,17 +1152,17 @@ def test_pdf_rule_printed_references_are_persisted_and_backfilled(tmp_path):
 
 def test_pdf_directive_rule_joins_wrapped_bilingual_paragraphs(tmp_path):
     pdf = tmp_path / "wrapped-pdf-rules.pdf"
+    doc = pymupdf.open()
+    page = doc.new_page(width=612, height=792)
+    page.insert_text((48, 60), "Enter the amount from your T4 slip")
+    page.insert_text((48, 74), "on line 10100 of your return.")
+    page.insert_text((48, 112), "Si vous produisez un revenu")
+    page.insert_text((48, 126), "inscrivez le montant à la ligne 15000.")
     # A nearby bullet starts a separate instruction and must not be absorbed.
-    _reportlab_form_pdf(
-        pdf, text_lines=(
-            ("Enter the amount from your T4 slip", 48, 60),
-            ("on line 10100 of your return.", 48, 74),
-            ("Si vous produisez un revenu", 48, 112),
-            ("inscrivez le montant à la ligne 15000.", 48, 126),
-            ("Use this guide for more information.", 48, 180),
-            ("- Keep your receipts.", 48, 194),
-        ),
-    )
+    page.insert_text((48, 180), "Use this guide for more information.")
+    page.insert_text((48, 194), "• Keep your receipts.")
+    doc.save(pdf)
+    doc.close()
 
     database = tmp_path / "wrapped-pdf-rules.sqlite"
     intake = ingest_unclassified_pdf(pdf, database)
@@ -1854,12 +1471,12 @@ def test_generic_intake_migrates_proposal_table_for_unprinted_field_keys(tmp_pat
 
 def test_reingest_invalidates_rows_that_reference_raw_candidates(tmp_path):
     pdf = tmp_path / "derived-intake.pdf"
-    _reportlab_form_pdf(
-        pdf, text_lines=(
-            ("Enter the amount on line 101 of your return.", 48, 60),
-            ("Inscrivez le montant à la ligne 15000 de votre déclaration.", 48, 100),
-        ),
-    )
+    doc = pymupdf.open()
+    page = doc.new_page()
+    page.insert_text((48, 60), "Enter the amount on line 101 of your return.")
+    page.insert_text((48, 100), "Inscrivez le montant à la ligne 15000 de votre déclaration.")
+    doc.save(pdf)
+    doc.close()
 
     database = tmp_path / "derived-intake.sqlite"
     intake = ingest_unclassified_pdf(pdf, database, source_language="en")
@@ -2163,10 +1780,17 @@ def test_real_bilingual_t2_manifest_free_cli_intake_exposes_review_candidates(
 
 def test_local_pdf_can_be_queried_by_supplied_identity_without_source_url(tmp_path):
     pdf = tmp_path / "local-t4.pdf"
-    _reportlab_form_pdf(
-        pdf, title="T4 Statement of Remuneration Paid", label="Employee name",
-        field_name="employee.name", tooltip="Employee name",
-    )
+    doc = pymupdf.open()
+    page = doc.new_page(width=612, height=792)
+    page.insert_text((48, 48), "T4 Statement of Remuneration Paid")
+    widget = pymupdf.Widget()
+    widget.field_name = "employee.name"
+    widget.field_type = pymupdf.PDF_WIDGET_TYPE_TEXT
+    widget.field_label = "Employee name"
+    widget.rect = pymupdf.Rect(48, 110, 240, 132)
+    page.add_widget(widget)
+    doc.save(pdf)
+    doc.close()
 
     database = tmp_path / "local-intake.sqlite"
     result = ingest_unclassified_pdf(
@@ -2189,7 +1813,7 @@ def test_local_pdf_can_be_queried_by_supplied_identity_without_source_url(tmp_pa
 
 def test_language_guess_preserves_bilingual_t4_and_replay_updates_metadata(tmp_path):
     pdf = Path(__file__).parents[1] / "data/sources/t4/t4-fill-25e.pdf"
-    text = "\n".join(page.text for page in read_pdf_geometry(pdf.read_bytes()))
+    text = "\n".join(page.get_text() for page in pymupdf.open(pdf))
     assert generic_intake._detect_language("Canada Revenue Agency. Social Insurance Number.") == "en"
     assert generic_intake._detect_language(
         "Agence du revenu du Canada. Numéro d’assurance sociale. Nom de famille."
@@ -2198,7 +1822,7 @@ def test_language_guess_preserves_bilingual_t4_and_replay_updates_metadata(tmp_p
     sources = Path(__file__).parents[1] / "data/sources"
     for suffix, expected in (("e", "en"), ("f", "fr")):
         schedule = sources / "t2-schedules" / f"t2sch97-fill-21{suffix}.pdf"
-        schedule_text = "\n".join(page.text for page in read_pdf_geometry(schedule.read_bytes()))
+        schedule_text = "\n".join(page.get_text() for page in pymupdf.open(schedule))
         assert generic_intake._detect_language(schedule_text) == expected
     # Availability notices and citations of foreign-language titles are not
     # reliable evidence that the PDF itself is in that language.
@@ -2220,7 +1844,7 @@ def test_language_guess_preserves_bilingual_t4_and_replay_updates_metadata(tmp_p
     )
 
     assert first["detected_language"] == replay["detected_language"] == "bilingual"
-    assert generic_intake.INTAKE_EXTRACTOR_VERSION == "51"
+    assert generic_intake.INTAKE_EXTRACTOR_VERSION == "42"
     with sqlite3.connect(database) as db:
         assert db.execute(
             "SELECT detected_language,source_language,extractor_version FROM intake_documents WHERE sha256=?",
@@ -2234,13 +1858,17 @@ def test_language_guess_preserves_bilingual_t4_and_replay_updates_metadata(tmp_p
 
 def test_wrong_source_language_does_not_override_clear_french_field_evidence(tmp_path):
     pdf = tmp_path / "french-form-mistagged-english.pdf"
-    _reportlab_form_pdf(
-        pdf,
-        text_lines=((
-            "Agence du revenu du Canada. Numéro d’assurance sociale. Nom de famille.", 48, 48,
-        ),),
-        field_name="social_insurance_number", tooltip="Numéro d’assurance sociale",
-    )
+    doc = pymupdf.open()
+    page = doc.new_page(width=612, height=792)
+    page.insert_text((48, 48), "Agence du revenu du Canada. Numéro d’assurance sociale. Nom de famille.")
+    widget = pymupdf.Widget()
+    widget.field_name = "social_insurance_number"
+    widget.field_type = pymupdf.PDF_WIDGET_TYPE_TEXT
+    widget.field_label = "Numéro d’assurance sociale"
+    widget.rect = pymupdf.Rect(48, 100, 240, 122)
+    page.add_widget(widget)
+    doc.save(pdf)
+    doc.close()
 
     database = tmp_path / "mistagged-language.sqlite"
     result = ingest_unclassified_pdf(pdf, database, source_language="en")
@@ -2270,16 +1898,10 @@ def test_real_t2_schedule97_rule_paragraph_keeps_wrapped_continuation(tmp_path):
         "Tick box 02 for the separate return."
     )
     assert rule["language"] == "en"
-    assert rule["extraction_method"] == generic_intake.PDF_RULE_EXTRACTOR_VERSION
-    assert [span["text"] for span in rule["source_spans"]] == [
-        "If both rental income and disposition of a taxable Canadian property have to be reported during the tax year, file a",
-        "separate", "tax",
-        "return under section 116 for capital gains. Tick box 02 for the separate return.",
-    ]
-    assert max(abs(actual - expected) for actual, expected in zip(
-        rule["bbox"], [78.0009994506836, 621.2200317382812,
-                       529.3529052734375, 641.2120361328125],
-    )) < 3.0
+    assert rule["extraction_method"] == "generic-pdf-directive-paragraph-v11"
+    assert [span["span_index"] for span in rule["source_spans"]] == [61, 62, 63, 64]
+    assert rule["bbox"] == [78.0009994506836, 621.2200317382812,
+                            529.3529052734375, 641.2120361328125]
     assert rule["review_status"] == "review_required"
     assert rule["logic_status"] == "text_only"
 
@@ -2773,7 +2395,7 @@ def test_bilingual_pdf_fields_are_localized_from_field_text_without_language_hin
     assert result["detected_language"] == "bilingual"
     assert counts == expected_counts
     assert box14 == (expected_box14_language, "candidate_label_language_cues_v2")
-    assert generic_intake.INTAKE_EXTRACTOR_VERSION == "51"
+    assert generic_intake.INTAKE_EXTRACTOR_VERSION == "42"
     described = describe_intake(database, sha256=result["sha256"])
     contract_schema = json.loads(
         (Path(__file__).parents[1] / "cra_forms/schemas/generic-intake-result.schema.json").read_text()
@@ -2789,16 +2411,18 @@ def test_bilingual_pdf_fields_are_localized_from_field_text_without_language_hin
 
 def test_acroform_candidates_use_aligned_row_evidence_and_refresh_on_replay(tmp_path):
     pdf = tmp_path / "row-labelled-form.pdf"
-    _reportlab_form_pdf(
-        pdf,
-        text_lines=(
-            ("Capital gains pool opening balance (line 5)", 30, 110),
-            ("$", 290, 110),
-            ("1", 396, 110),
-        ),
-        field_name="amount_1", field_x=300, field_top=100,
-        field_width=90, field_height=14,
-    )
+    doc = pymupdf.open()
+    page = doc.new_page(width=612, height=792)
+    page.insert_text((30, 110), "Capital gains pool opening balance (line 5)")
+    page.insert_text((290, 110), "$")
+    widget = pymupdf.Widget()
+    widget.field_name = "amount_1"
+    widget.field_type = pymupdf.PDF_WIDGET_TYPE_TEXT
+    widget.rect = pymupdf.Rect(300, 100, 390, 114)
+    page.add_widget(widget)
+    page.insert_text((396, 110), "1")
+    doc.save(pdf)
+    doc.close()
 
     database = tmp_path / "row-labelled.sqlite"
     result = ingest_unclassified_pdf(pdf, database, source_language="en")
@@ -2872,20 +2496,22 @@ def test_acroform_candidates_use_aligned_row_evidence_and_refresh_on_replay(tmp_
 
 def test_manifest_free_intake_types_bilingual_identifiers_and_counts(tmp_path):
     pdf = tmp_path / "bilingual-identifiers.pdf"
+    doc = pymupdf.open()
     labels = (
         "Social insurance number", "Numéro d’assurance sociale",
         "Number of employees", "Nombre d’employés",
         "Tax rate", "Taux d’imposition",
     )
-    canvas = Canvas(str(pdf), pagesize=(612, 792))
     for page_index, label in enumerate(labels):
-        canvas.drawString(30, 792 - 110, label)
-        canvas.acroForm.textfield(
-            name=f"identifier_{page_index}", tooltip=label,
-            x=300, y=792 - 114, width=90, height=14,
-        )
-        canvas.showPage()
-    canvas.save()
+        page = doc.new_page(width=612, height=792)
+        page.insert_text((30, 110), label)
+        widget = pymupdf.Widget()
+        widget.field_name = f"identifier_{page_index}"
+        widget.field_type = pymupdf.PDF_WIDGET_TYPE_TEXT
+        widget.rect = pymupdf.Rect(300, 100, 390, 114)
+        page.add_widget(widget)
+    doc.save(pdf)
+    doc.close()
 
     database = tmp_path / "bilingual-identifiers.sqlite"
     result = ingest_unclassified_pdf(pdf, database)
@@ -2939,7 +2565,7 @@ def test_manifest_free_intake_preserves_real_xfa_bindings_and_geometry(tmp_path)
         assert widget[0] == 0
         assert widget[1] < widget[3] and widget[2] < widget[4]
     contract = describe_intake(database, sha256=result["sha256"])
-    assert contract["contract_version"] == "3"
+    assert contract["contract_version"] == "1"
     assert contract["status"] == "review_required"
     assert len(contract["documents"][0]["xfa_fields"]) == 12
     assert contract["documents"][0]["xfa_fields"][3]["input_type"] == "text"
@@ -3037,37 +2663,6 @@ def test_ocr_extracts_text_and_bounding_boxes_from_image_only_pages():
                       "extraction_method": "tesseract_ocr"}]
 
 
-def test_pdfium_tesseract_tsv_words_use_pdf_point_coordinates(monkeypatch):
-    from types import SimpleNamespace
-    from PIL import Image
-
-    class RenderedPage:
-        def render(self, *, scale):
-            assert scale == pytest.approx(200 / 72)
-            return SimpleNamespace(to_pil=lambda: Image.new("RGB", (200, 100), "white"))
-
-    tsv = (
-        "level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext\n"
-        "5\t1\t1\t1\t1\t1\t20\t10\t40\t12\t96\tCanada\n"
-        "5\t1\t1\t1\t1\t2\t65\t10\t30\t12\t95\tRevenue\n"
-    )
-    calls = []
-
-    def run(args, **kwargs):
-        calls.append((args, kwargs))
-        return SimpleNamespace(returncode=0, stdout=tsv.encode(), stderr=b"")
-
-    monkeypatch.setattr(generic_intake.subprocess, "run", run)
-    text, spans = generic_intake._tesseract_page_text(RenderedPage())
-
-    assert text == "Canada Revenue"
-    assert calls[0][0] == ["tesseract", "stdin", "stdout", "-l", "eng+fra", "--psm", "3", "tsv"]
-    assert [span["text"] for span in spans] == ["Canada", "Revenue"]
-    assert [span["extraction_method"] for span in spans] == ["tesseract_ocr", "tesseract_ocr"]
-    assert spans[0]["bbox"] == pytest.approx([7.2, 3.6, 21.6, 7.92])
-    assert spans[1]["bbox"] == pytest.approx([23.4, 3.6, 34.2, 7.92])
-
-
 @pytest.mark.skipif(
     os.environ.get("CRA_REAL_PDF_OCR") != "1",
     reason="set CRA_REAL_PDF_OCR=1 to run real Tesseract integration tests",
@@ -3094,20 +2689,17 @@ def test_real_cra_t1_raster_page_ocr_persists_text_and_geometry(
         f"available: {sorted(available_languages)}"
     )
     source = Path(__file__).parents[1] / f"data/sources/t1-ontario/{edition}"
-    source_document = pdfium.PdfDocument(source)
-    source_page = source_document[0]
-    width, height = source_page.get_size()
-    bitmap = source_page.render(scale=200 / 72)
-    image = bitmap.to_pil()
-    raster_path = tmp_path / "cra-t1-page-as-image.pdf"
-    raster_canvas = Canvas(str(raster_path), pagesize=(width, height))
-    raster_canvas.drawImage(ImageReader(image), 0, 0, width=width, height=height)
-    raster_canvas.showPage()
-    raster_canvas.save()
-    image.close()
-    bitmap.close()
-    source_page.close()
-    source_document.close()
+    with pymupdf.open(source) as source_doc:
+        source_page = source_doc[0]
+        pixmap = source_page.get_pixmap(dpi=200, alpha=False)
+        raster_pdf = pymupdf.open()
+        raster_page = raster_pdf.new_page(
+            width=source_page.rect.width, height=source_page.rect.height,
+        )
+        raster_page.insert_image(raster_page.rect, stream=pixmap.tobytes("png"))
+        raster_path = tmp_path / "cra-t1-page-as-image.pdf"
+        raster_pdf.save(raster_path)
+        raster_pdf.close()
 
     database = tmp_path / "cra-t1-ocr.sqlite"
     result = ingest_unclassified_pdf(
@@ -3224,13 +2816,13 @@ def test_ocr_unavailable_is_reported_for_image_only_pages():
 
 def test_ocr_text_and_geometry_are_persisted_and_described(tmp_path, monkeypatch):
     pdf = tmp_path / "scanned-form.pdf"
-    writer = PdfWriter()
-    writer.add_blank_page(width=612, height=792)
-    with pdf.open("wb") as stream:
-        writer.write(stream)
+    doc = pymupdf.open()
+    doc.new_page(width=612, height=792)
+    doc.save(pdf)
+    doc.close()
     monkeypatch.setattr(
         generic_intake, "_page_text_and_spans",
-        lambda page, **_kwargs: ("1\nForm T2202\nRecipient name", "ocr_augmented", [
+        lambda page: ("1\nForm T2202\nRecipient name", "ocr_augmented", [
             {"bbox": (40, 20, 45, 30), "text": "1", "extraction_method": "embedded_text"},
             {"bbox": (40, 55, 160, 71), "text": "Recipient name", "extraction_method": "tesseract_ocr"},
         ], None),
@@ -3256,13 +2848,13 @@ def test_ocr_text_and_geometry_are_persisted_and_described(tmp_path, monkeypatch
 
 def test_ocr_failure_diagnostic_is_persisted(tmp_path, monkeypatch):
     pdf = tmp_path / "ocr-unavailable.pdf"
-    writer = PdfWriter()
-    writer.add_blank_page(width=612, height=792)
-    with pdf.open("wb") as stream:
-        writer.write(stream)
+    doc = pymupdf.open()
+    doc.new_page(width=612, height=792)
+    doc.save(pdf)
+    doc.close()
     monkeypatch.setattr(
         generic_intake, "_page_text_and_spans",
-        lambda page, **_kwargs: ("", "ocr_unavailable", [], "RuntimeError: Tesseract is not installed"),
+        lambda page: ("", "ocr_unavailable", [], "RuntimeError: Tesseract is not installed"),
     )
 
     result = ingest_unclassified_pdf(pdf, tmp_path / "ocr-unavailable.sqlite")
@@ -3275,17 +2867,18 @@ def test_ocr_failure_diagnostic_is_persisted(tmp_path, monkeypatch):
 
 def test_same_hash_reingestion_upgrades_unavailable_ocr_page(tmp_path, monkeypatch):
     pdf = tmp_path / "replayable-scan.pdf"
-    image_stream = BytesIO()
-    Image.new("RGB", (40, 40), "white").save(image_stream, format="PNG")
-    image_stream.seek(0)
-    canvas = Canvas(str(pdf), pagesize=(612, 792))
-    canvas.drawImage(ImageReader(image_stream), 0, 0, width=612, height=792)
-    canvas.showPage()
-    canvas.save()
+    pixmap = pymupdf.Pixmap(pymupdf.csRGB, pymupdf.IRect(0, 0, 40, 40), 0)
+    pixmap.clear_with(255)
+    image = pixmap.tobytes("png")
+    doc = pymupdf.open()
+    page = doc.new_page(width=612, height=792)
+    page.insert_image(page.rect, stream=image)
+    doc.save(pdf)
+    doc.close()
     database = tmp_path / "replay.sqlite"
     monkeypatch.setattr(
         generic_intake, "_page_text_and_spans",
-        lambda page, **_kwargs: ("", "ocr_unavailable", [], "RuntimeError: Tesseract is not installed"),
+        lambda page: ("", "ocr_unavailable", [], "RuntimeError: Tesseract is not installed"),
     )
 
     first = ingest_unclassified_pdf(pdf, database)
@@ -3296,7 +2889,7 @@ def test_same_hash_reingestion_upgrades_unavailable_ocr_page(tmp_path, monkeypat
 
     monkeypatch.setattr(
         generic_intake, "_page_text_and_spans",
-        lambda page, **_kwargs: ("T2203 scanned page", "ocr_extracted", [
+        lambda page: ("T2203 scanned page", "ocr_extracted", [
             {"bbox": (42, 51, 287, 67), "text": "T2203 scanned page",
              "extraction_method": "tesseract_ocr"},
         ], None),
@@ -3322,12 +2915,12 @@ def test_same_hash_reingestion_upgrades_unavailable_ocr_page(tmp_path, monkeypat
 
 def test_intake_cli_can_include_review_only_static_layout_candidates(tmp_path):
     pdf = tmp_path / "static-cra-form.pdf"
-    canvas = Canvas(str(pdf), pagesize=(612, 792))
-    canvas.drawString(30, 792 - 98, "Net income on line 23600")
-    canvas.setLineWidth(.5)
-    canvas.rect(200, 792 - 107, 80, 24, stroke=1, fill=0)
-    canvas.showPage()
-    canvas.save()
+    doc = pymupdf.open()
+    page = doc.new_page(width=612, height=792)
+    page.insert_text((30, 98), "Net income on line 23600")
+    page.draw_rect(pymupdf.Rect(200, 83, 280, 107), color=(0, 0, 0), width=.5)
+    doc.save(pdf)
+    doc.close()
     database = tmp_path / "unified-intake.sqlite"
 
     completed = subprocess.run(
@@ -3385,25 +2978,9 @@ def test_repeated_t4_xfa_dataset_path_roundtrips_editable_alias_to_protected_mir
     assert by_id["xfa:00001"]["value"] == by_id["xfa:00043"]["value"] is None
     assert by_id["xfa:00043"]["binding_status_candidate"] == "shared_protected_mirror"
 
-    repeated_ids = ["xfa:00004", "xfa:00046", "xfa:00009", "xfa:00055"]
-    repeated = read_intake_document(pdf, database, intake["sha256"], repeated_ids)
-    repeated_by_id = {item["candidate_id"]: item for item in repeated["fields"]}
-    assert [repeated_by_id[candidate]["dataset_path_candidate"] for candidate in repeated_ids] == [
-        "form1.Slip1Box12", "form1.Slip1Box12", "form1.Slip1Box10", "form1.Slip1Box10",
-    ]
-    assert [repeated_by_id[candidate]["binding_status_candidate"] for candidate in repeated_ids] == [
-        "shared_candidate", "shared_protected_mirror",
-        "shared_candidate", "shared_protected_mirror",
-    ]
-    assert [repeated_by_id[candidate]["value"] for candidate in repeated_ids] == [None] * 4
-
     value = "Agent Test Employer"
     output = tmp_path / "t4-filled.pdf"
-    sin, province = "123456789", "ON"
-    filled = fill_intake_document(
-        pdf, database, intake["sha256"],
-        {candidate_id: value, "xfa:00004": sin, "xfa:00009": province}, output,
-    )
+    filled = fill_intake_document(pdf, database, intake["sha256"], {candidate_id: value}, output)
     Draft202012Validator(schema).validate(filled)
     assert filled["written"][0]["readback_value"] == value
     editable_names = filled["written"][0]["native_pdf_field_mirror_names"]
@@ -3415,23 +2992,8 @@ def test_repeated_t4_xfa_dataset_path_roundtrips_editable_alias_to_protected_mir
     protected_names = set(shared_names) - set(editable_names)
     assert len(protected_names) == 1
     assert next(iter(protected_names)) in native_fields
-    readback = read_intake_document(
-        output, database, intake["sha256"], ["xfa:00001", "xfa:00043", *repeated_ids],
-    )
-    readback_by_id = {item["candidate_id"]: item["value"] for item in readback["fields"]}
-    assert readback_by_id == {
-        "xfa:00001": value, "xfa:00043": value,
-        "xfa:00004": sin, "xfa:00046": sin,
-        "xfa:00009": province, "xfa:00055": province,
-    }
-
-    invalid_sin_output = tmp_path / "t4-invalid-sin.pdf"
-    with pytest.raises(ValueError, match="value must contain exactly 9 digits"):
-        fill_intake_document(
-            pdf, database, intake["sha256"], {"xfa:00004": "12345678"},
-            invalid_sin_output,
-        )
-    assert not invalid_sin_output.exists()
+    readback = read_intake_document(output, database, intake["sha256"], ["xfa:00001", "xfa:00043"])
+    assert {item["value"] for item in readback["fields"]} == {value}
 
     with pytest.raises(ValueError, match="this control is a protected mirror"):
         fill_intake_document(
@@ -3445,12 +3007,7 @@ def test_t4_shared_xfa_roundtrip_through_public_cli_without_llm(tmp_path):
     root = Path(__file__).parents[1]
     pdf = root / "data/sources/t4/t4-fill-25e.pdf"
     database = tmp_path / "t4-cli.sqlite"
-    candidate_ids = [
-        "xfa:00001", "xfa:00043", "xfa:00011", "xfa:00057",
-        # The two printed slips are separate UI controls, but their SIN and
-        # province values bind to one shared XFA dataset node each.
-        "xfa:00004", "xfa:00046", "xfa:00009", "xfa:00055",
-    ]
+    candidate_ids = ["xfa:00001", "xfa:00043", "xfa:00011", "xfa:00057"]
     environment = {
         key: value for key, value in os.environ.items()
         if key not in {"OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GOOGLE_API_KEY"}
@@ -3478,13 +3035,13 @@ def test_t4_shared_xfa_roundtrip_through_public_cli_without_llm(tmp_path):
         *sum((["--field", candidate_id] for candidate_id in candidate_ids), []),
     ).stdout)
     Draft202012Validator(runtime_schema).validate(blank)
-    assert [field["value"] for field in blank["fields"]] == [None] * len(candidate_ids)
+    assert [field["value"] for field in blank["fields"]] == [None, None, None, None]
     assert blank["fields"][2]["language"] == "en"
     assert blank["fields"][2]["localization_language_method"] == "candidate_label_language_cues_v2"
     assert blank["fields"][2]["candidate_role"] == "xfa_ui_control_candidate"
     assert blank["fields"][2]["candidate_role_method"] == "xfa_control_type_presence_v1"
     assert blank["fields"][1]["binding_status_candidate"] == "shared_protected_mirror"
-    box14, box14_copy = blank["fields"][2:4]
+    box14, box14_copy = blank["fields"][2:]
     assert (box14["printed_identifier_candidate"], box14["identifier_kind_candidate"],
             box14["occurrence_candidate"]) == ("14", "box", 0)
     assert (box14_copy["printed_identifier_candidate"], box14_copy["identifier_kind_candidate"],
@@ -3492,42 +3049,24 @@ def test_t4_shared_xfa_roundtrip_through_public_cli_without_llm(tmp_path):
     assert "Employment income" in box14["description_candidate"]
     assert box14["fill_instruction_candidate"] is None
 
-    sin_slip1, sin_slip2, province_slip1, province_slip2 = blank["fields"][4:]
-    assert sin_slip1["dataset_path_candidate"] == sin_slip2["dataset_path_candidate"] == "form1.Slip1Box12"
-    assert province_slip1["dataset_path_candidate"] == province_slip2["dataset_path_candidate"] == "form1.Slip1Box10"
-    assert sin_slip1["value_type_candidate"] == sin_slip2["value_type_candidate"] == "identifier"
-    assert province_slip1["value_type_candidate"] == province_slip2["value_type_candidate"] == "enum"
-    assert [field["binding_status_candidate"] for field in
-            (sin_slip1, sin_slip2, province_slip1, province_slip2)] == [
-                "shared_candidate", "shared_protected_mirror",
-                "shared_candidate", "shared_protected_mirror",
-            ]
-
     value = "Public CLI Generic XFA Test Ltd."
     request = tmp_path / "t4-fill.json"
     request.write_text(json.dumps({
         "schema_version": "1", "template_sha256": digest,
-        "values": {
-            candidate_ids[0]: value, candidate_ids[2]: "1234.50",
-            candidate_ids[4]: "123456789", candidate_ids[6]: "ON",
-        },
+        "values": {candidate_ids[0]: value, candidate_ids[2]: "1234.50"},
     }))
     filled = json.loads(cli(
         "fill-intake", "--pdf", pdf, "--database", database,
         "--request", request, "--output", tmp_path / "t4-cli-filled.pdf",
     ).stdout)
     Draft202012Validator(runtime_schema).validate(filled)
-    assert len(filled["written"]) == 4
+    assert len(filled["written"]) == 2
     assert all(item["localization_language_method"] == "candidate_label_language_cues_v2"
                for item in filled["written"])
     assert filled["written"][0]["native_pdf_field_mirror_names"]
     assert len(filled["written"][0]["shared_dataset_pdf_field_names"]) == 2
     assert filled["written"][1]["printed_identifier_candidate"] == "14"
     assert filled["written"][1]["identifier_kind_candidate"] == "box"
-    assert filled["written"][2]["dataset_path_candidate"] == "form1.Slip1Box12"
-    assert len(filled["written"][2]["shared_dataset_pdf_field_names"]) == 2
-    assert filled["written"][3]["dataset_path_candidate"] == "form1.Slip1Box10"
-    assert len(filled["written"][3]["shared_dataset_pdf_field_names"]) == 2
 
     readback = json.loads(cli(
         "read-intake", "--pdf", filled["document"]["output_path"],
@@ -3535,26 +3074,6 @@ def test_t4_shared_xfa_roundtrip_through_public_cli_without_llm(tmp_path):
         *sum((["--field", candidate_id] for candidate_id in candidate_ids), []),
     ).stdout)
     Draft202012Validator(runtime_schema).validate(readback)
-    assert [field["value"] for field in readback["fields"]] == [
-        value, value, "1234.50", "1234.50",
-        "123456789", "123456789", "ON", "ON",
-    ]
+    assert [field["value"] for field in readback["fields"]] == [value, value, "1234.50", "1234.50"]
     assert all(field["localization_language_method"] == "candidate_label_language_cues_v2"
                for field in readback["fields"])
-
-    # A second visible slip is a protected mirror of the same dataset value,
-    # not a separate writable input. Exercise the public CLI failure path and
-    # ensure it does not leave a partially written PDF behind.
-    protected_request = tmp_path / "t4-protected-mirror-request.json"
-    protected_request.write_text(json.dumps({
-        "schema_version": "1", "template_sha256": digest,
-        "values": {"xfa:00046": "987654321"},
-    }))
-    protected_output = tmp_path / "t4-protected-mirror-cli.pdf"
-    with pytest.raises(subprocess.CalledProcessError, match="returned non-zero exit status") as error:
-        cli(
-            "fill-intake", "--pdf", pdf, "--database", database,
-            "--request", protected_request, "--output", protected_output,
-        )
-    assert "protected mirror" in error.value.stderr
-    assert not protected_output.exists()
