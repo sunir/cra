@@ -5,10 +5,7 @@ import sqlite3
 import subprocess
 import sys
 
-from io import BytesIO
-
-from reportlab.lib.pagesizes import letter
-from reportlab.pdfgen import canvas
+import pymupdf
 import pytest
 
 from cra_forms.ingest import ingest_pdf
@@ -19,17 +16,15 @@ from cra_forms.static_crosswalk import (
 
 
 def _form_pdf(label: str, footer: str = "") -> bytes:
-    output = BytesIO()
-    document = canvas.Canvas(output, pagesize=letter)
-    page_height = float(letter[1])
-    document.setFont("Helvetica", 11)
-    document.drawString(30, page_height - 98, label)
-    document.setLineWidth(.5)
-    document.rect(200, page_height - 107, 80, 24, stroke=1, fill=0)
+    document = pymupdf.open()
+    page = document.new_page(width=612, height=792)
+    page.insert_text((30, 98), label)
+    page.draw_rect(pymupdf.Rect(200, 83, 280, 107), color=(0, 0, 0), width=.5)
     if footer:
-        document.drawString(30, page_height - 300, footer)
-    document.save()
-    return output.getvalue()
+        page.insert_text((30, 300), footer)
+    payload = document.tobytes()
+    document.close()
+    return payload
 
 
 def _manifest(language: str, edition: str, resource_kind: str) -> dict[str, str]:
@@ -193,15 +188,12 @@ def test_static_crosswalk_cli_matches_same_year_localized_semantics_for_review(
 
 def test_ingest_cli_discovers_and_loads_reviewed_static_mapping(tmp_path):
     pdf = tmp_path / "static-return.pdf"
-    output = BytesIO()
-    page_height = float(letter[1])
-    document = canvas.Canvas(output, pagesize=letter)
-    document.setFont("Helvetica", 11)
-    document.drawString(30, page_height - 98, "Line 23600 Net income")
-    document.setLineWidth(.5)
-    document.rect(175, page_height - 107, 80, 24, stroke=1, fill=0)
-    document.save()
-    pdf.write_bytes(output.getvalue())
+    document = pymupdf.open()
+    page = document.new_page(width=612, height=792)
+    page.insert_text((30, 98), "Line 23600 Net income")
+    page.draw_rect(pymupdf.Rect(175, 83, 255, 107), color=(0, 0, 0), width=.5)
+    document.save(pdf)
+    document.close()
     manifest = _manifest("en", "TEST-STATIC-2025-standard-print-en", "standard_print_pdf_candidate")
     manifest_path = tmp_path / "manifest.json"
     manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
