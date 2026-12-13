@@ -7,14 +7,12 @@ control is a taxpayer input or assign a tax meaning to printed text.
 from __future__ import annotations
 
 import hashlib
-from importlib.metadata import PackageNotFoundError, version as package_version
 import json
 import platform
 import re
 import shutil
 import sqlite3
 import subprocess
-import threading
 import unicodedata
 from collections import Counter
 from functools import lru_cache
@@ -22,6 +20,7 @@ from pathlib import Path
 from typing import Any, Mapping, Sequence
 from urllib.parse import urlparse
 
+import pymupdf
 import pypdf
 from pypdf import PdfReader
 
@@ -29,14 +28,11 @@ from .ingest import _apply_exact_pdf_tooltips, _canonical_xfa_path, _extract_xfa
 from .db_writes import OCR_LOCK, SQLITE_WRITE_LOCK
 from .geometry import pdf_rect_to_canonical_top_left
 from .pdf_safety import signature_status as _pdf_signature_status
-from .pdf_geometry import PageGeometry, read_pdf_geometry
-from .pdf_raster import render_pdf_raster
 
-INTAKE_EXTRACTOR_VERSION = "51"
-PDF_RULE_EXTRACTOR_VERSION = "generic-pdf-directive-paragraph-v13"
+INTAKE_EXTRACTOR_VERSION = "42"
+PDF_RULE_EXTRACTOR_VERSION = "generic-pdf-directive-paragraph-v11"
 OCR_POLICY = "native_text_plus_bilingual_sparse_page_ocr"
 SIGNATURE_POLICY_VERSION = "pdf-signature-state-v1"
-_PDFIUM_LOCK = threading.RLock()  # legacy page-object test seam only
 
 
 @lru_cache(maxsize=1)
@@ -59,17 +55,9 @@ def _intake_tool_versions() -> dict[str, str]:
     return {
         "python": platform.python_version(),
         "pypdf": pypdf.__version__,
-        "pdfplumber": _package_version("pdfplumber"),
-        "pypdfium2": _package_version("pypdfium2"),
+        "pymupdf": pymupdf.__version__,
         "tesseract": tesseract_version,
     }
-
-
-def _package_version(name: str) -> str:
-    try:
-        return package_version(name)
-    except PackageNotFoundError:
-        return "not_installed"
 
 
 def current_intake_stage_hashes(db: sqlite3.Connection) -> set[str]:
@@ -331,22 +319,6 @@ CREATE TABLE IF NOT EXISTS intake_pdf_rule_reference_source_destination_links (
   FOREIGN KEY(sha256,rule_candidate_id,destination_reference_index)
     REFERENCES intake_pdf_rule_references(sha256,candidate_id,reference_index)
 );
-CREATE TABLE IF NOT EXISTS intake_pdf_rule_cross_document_field_matches (
-  source_sha256 TEXT NOT NULL, rule_candidate_id TEXT NOT NULL, relation_index INTEGER NOT NULL,
-  target_form_id_candidate TEXT NOT NULL, target_sha256 TEXT NOT NULL,
-  target_field_candidate_id TEXT NOT NULL, printed_identifier TEXT NOT NULL,
-  match_method TEXT NOT NULL CHECK(match_method='explicit_schedule_and_exact_line_v1'),
-  review_status TEXT NOT NULL CHECK(review_status='review_required'),
-  target_status TEXT NOT NULL CHECK(target_status='unresolved'),
-  PRIMARY KEY(source_sha256,rule_candidate_id,relation_index,target_sha256,
-              target_field_candidate_id,printed_identifier),
-  FOREIGN KEY(source_sha256,rule_candidate_id)
-    REFERENCES intake_pdf_rule_candidates(sha256,candidate_id),
-  FOREIGN KEY(target_sha256,target_field_candidate_id)
-    REFERENCES intake_field_candidates(sha256,candidate_id)
-);
-CREATE INDEX IF NOT EXISTS intake_pdf_rule_cross_document_target_idx
-  ON intake_pdf_rule_cross_document_field_matches(target_form_id_candidate,target_sha256);
 CREATE TABLE IF NOT EXISTS intake_schema_migrations (
   migration_id TEXT PRIMARY KEY,
   applied_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
@@ -387,20 +359,6 @@ CREATE TABLE IF NOT EXISTS intake_field_widgets (
   PRIMARY KEY(sha256,candidate_id,control_index),
   FOREIGN KEY(sha256,candidate_id) REFERENCES intake_field_candidates(sha256,candidate_id),
   FOREIGN KEY(sha256,control_index) REFERENCES intake_controls(sha256,control_index)
-);
-CREATE TABLE IF NOT EXISTS intake_xfa_rendered_geometry (
-  sha256 TEXT NOT NULL, candidate_id TEXT NOT NULL, renderer TEXT NOT NULL,
-  renderer_version TEXT NOT NULL, page_index INTEGER NOT NULL CHECK(page_index>=0),
-  x0 REAL NOT NULL, y0 REAL NOT NULL, x1 REAL NOT NULL, y1 REAL NOT NULL,
-  page_width_points REAL NOT NULL CHECK(page_width_points>0),
-  page_height_points REAL NOT NULL CHECK(page_height_points>0),
-  coordinate_space TEXT NOT NULL CHECK(coordinate_space='xfa_page_top_left_pdf_points'),
-  css_pixels_per_pdf_point REAL NOT NULL CHECK(css_pixels_per_pdf_point>0),
-  pdfjs_field_id TEXT, source_label TEXT NOT NULL, input_pdf_sha256 TEXT NOT NULL,
-  extraction_method TEXT NOT NULL, review_status TEXT NOT NULL CHECK(review_status='review_required'),
-  evidence_json TEXT NOT NULL,
-  PRIMARY KEY(sha256,candidate_id,renderer,renderer_version),
-  FOREIGN KEY(sha256,candidate_id) REFERENCES intake_field_candidates(sha256,candidate_id)
 );
 CREATE TABLE IF NOT EXISTS intake_semantic_proposal_sets (
   proposal_set_id TEXT PRIMARY KEY, form_id TEXT NOT NULL, edition_id TEXT NOT NULL,
@@ -691,269 +649,19 @@ def _nullable_bbox(values: list[Any]) -> list[float] | None:
     return [float(value) for value in values] if all(value is not None for value in values) else None
 
 
-def _pdfplumber_text_spans(page: Any, method: str) -> list[dict[str, Any]]:
-    """Compatibility adapter for legacy tests that provide a PDFPlumber page."""
-    spans = []
-    for line in page.extract_text_lines(return_chars=True):
-        chars = sorted(line.get("chars", []), key=lambda char: float(char["x0"]))
-        groups: list[list[dict[str, Any]]] = []
-        for char in chars:
-            if not groups:
-                groups.append([char])
-                continue
-            previous = groups[-1][-1]
-            gap = float(char["x0"]) - float(previous["x1"])
-            same_style = (char.get("fontname"), round(float(char.get("size", 0)), 2)) == (
-                previous.get("fontname"), round(float(previous.get("size", 0)), 2),
-            )
-            if not same_style or gap > max(3.0, float(char.get("size", 0)) * 0.35):
-                groups.append([char])
-            else:
-                groups[-1].append(char)
-        for group in groups:
-            text_parts = []
-            for index, char in enumerate(group):
-                if index and float(char["x0"]) - float(group[index - 1]["x1"]) > 0.5:
-                    text_parts.append(" ")
-                text_parts.append(str(char.get("text", "")))
-            text = "".join(text_parts).rstrip()
-            if text.strip():
-                spans.append({
-                    "bbox": [min(float(char["x0"]) for char in group),
-                             min(float(char["top"]) for char in group),
-                             max(float(char["x1"]) for char in group),
-                             max(float(char["bottom"]) for char in group)],
-                    "text": text, "extraction_method": method,
-                })
-    return spans
-
-
-def _geometry_text_spans(page: PageGeometry, method: str) -> list[dict[str, Any]]:
-    """Build styled text spans from the backend-neutral positioned glyphs."""
-    spans = []
-    glyphs = [item for item in page.of_kind("glyph") if not (item.text or "").isspace()]
-    line_groups: dict[int, list[Any]] = {}
-    for glyph in glyphs:
-        line_index = glyph.values().get("line_index")
-        if isinstance(line_index, int):
-            line_groups.setdefault(line_index, []).append(glyph)
-    if line_groups:
-        # Preserve the source reader's visual line decisions as neutral model
-        # metadata. This avoids rebuilding lines from glyph y-coordinates,
-        # which splits T4 labels with mixed font sizes.
-        rows = [line_groups[index] for index in sorted(line_groups)]
-    else:
-        rows: list[list[Any]] = []
-        for glyph in sorted(glyphs, key=lambda item: (
-            item.bbox.top, item.bbox.left, item.source_order,
-        )):
-            center_y = (glyph.bbox.top + glyph.bbox.bottom) / 2
-            row = next((candidate for candidate in rows if abs(
-                center_y - sum((item.bbox.top + item.bbox.bottom) / 2 for item in candidate)
-                / len(candidate)
-            ) <= 2.0), None)
-            if row is None:
-                rows.append([glyph])
-            else:
-                row.append(glyph)
-    for line in rows:
-        chars = sorted(line, key=lambda item: (
-            item.bbox.left,
-            item.values().get("line_char_index", item.source_order),
-        ))
-        groups: list[list[dict[str, Any]]] = []
-        for glyph in chars:
-            values = glyph.values()
-            char = {
-                "x0": glyph.bbox.left, "top": glyph.bbox.top,
-                "x1": glyph.bbox.right, "bottom": glyph.bbox.bottom,
-                "text": glyph.text or "", "fontname": values.get("fontname"),
-                "size": values.get("size", 0),
-            }
-            if not groups:
-                groups.append([char])
-                continue
-            previous = groups[-1][-1]
-            gap = float(char["x0"]) - float(previous["x1"])
-            same_style = (char.get("fontname"), round(float(char.get("size", 0)), 2)) == (
-                previous.get("fontname"), round(float(previous.get("size", 0)), 2),
-            )
-            if not same_style or gap > max(3.0, float(char.get("size", 0)) * 0.35):
-                groups.append([char])
-            else:
-                groups[-1].append(char)
-        for group in groups:
-            text_parts: list[str] = []
-            for index, char in enumerate(group):
-                if index and float(char["x0"]) - float(group[index - 1]["x1"]) > 0.5:
-                    text_parts.append(" ")
-                text_parts.append(str(char.get("text", "")))
-            text = "".join(text_parts).rstrip()
-            if not text.strip():
-                continue
-            spans.append({
-                "bbox": [min(float(c["x0"]) for c in group), min(float(c["top"]) for c in group),
-                         max(float(c["x1"]) for c in group), max(float(c["bottom"]) for c in group)],
-                "text": text, "extraction_method": method,
-            })
-    return spans
-
-
-def _tesseract_page_text(
-    page: Any, *, dpi: int = 200, language: str = "eng+fra",
-) -> tuple[str, list[dict[str, Any]]]:
-    """Legacy page-object adapter for positioned Tesseract TSV output."""
-    from io import BytesIO
-
-    # PDFium is process-global and explicitly not thread-safe, including calls
-    # on distinct documents. Keep the native render and bitmap conversion in
-    # one critical section; OCR itself can proceed concurrently afterward.
-    with _PDFIUM_LOCK:
-        image = page.render(scale=dpi / 72).to_pil()
-    encoded = BytesIO()
-    image.save(encoded, format="PNG")
-    return _tesseract_png_text(encoded.getvalue(), image.width, image.height,
-                               width_points=image.width * 72 / dpi,
-                               height_points=image.height * 72 / dpi,
-                               language=language)
-
-
-def _tesseract_png_text(
-    png: bytes, pixel_width: int, pixel_height: int, *,
-    width_points: float, height_points: float, language: str,
-) -> tuple[str, list[dict[str, Any]]]:
-    import csv
-
-    result = subprocess.run(
-        ["tesseract", "stdin", "stdout", "-l", language, "--psm", "3", "tsv"],
-        input=png, capture_output=True, timeout=120, check=False,
-    )
-    if result.returncode:
-        raise RuntimeError(result.stderr.decode("utf-8", "replace").strip() or "Tesseract failed")
-    rows = csv.DictReader(result.stdout.decode("utf-8", "replace").splitlines(), delimiter="\t")
-    x_factor = width_points / pixel_width
-    y_factor = height_points / pixel_height
-    spans: list[dict[str, Any]] = []
-    words: list[str] = []
-    for row in rows:
-        text = (row.get("text") or "").strip()
-        if row.get("level") != "5" or not text:
-            continue
-        try:
-            left, top = float(row["left"]) * x_factor, float(row["top"]) * y_factor
-            right = left + float(row["width"]) * x_factor
-            bottom = top + float(row["height"]) * y_factor
-        except (KeyError, TypeError, ValueError):
-            continue
-        words.append(text)
-        spans.append({"bbox": [left, top, right, bottom], "text": text,
-                      "extraction_method": "tesseract_ocr"})
-    return " ".join(words), spans
-
-
-def _page_text_and_spans(
-    page: Any, *, pdf_bytes: bytes | None = None,
-) -> tuple[str, str, list[dict[str, Any]], str | None]:
-    """Extract text and OCR sparse image pages from the intrinsic page model."""
-    if isinstance(page, PageGeometry):
-        text = page.text or ""
-        embedded_spans = _geometry_text_spans(page, "embedded_text") if text.strip() else []
-        if not page.of_kind("image"):
-            return text, "extracted" if text.strip() else "no_embedded_text", embedded_spans, None
-        if text.strip() and sum(char.isalnum() for char in text) >= 30:
-            return text, "extracted", embedded_spans, None
-        if pdf_bytes is None:
-            return text, "ocr_augmentation_unavailable", embedded_spans, (
-                "PDF bytes are required to render an image page for OCR"
-            )
-        try:
-            with OCR_LOCK:
-                raster = render_pdf_raster(
-                    pdf_bytes, page.page_index, scale=200 / 72,
-                )
-                from PIL import Image
-                from io import BytesIO
-                image = Image.frombytes(
-                    "L", (raster.pixel_width, raster.pixel_height), raster.grayscale,
-                )
-                encoded = BytesIO()
-                image.save(encoded, format="PNG")
-                ocr_text, ocr_spans = _tesseract_png_text(
-                    encoded.getvalue(), raster.pixel_width, raster.pixel_height,
-                    width_points=raster.width_points, height_points=raster.height_points,
-                    language="eng+fra",
-                )
-        except Exception as exc:
-            if text.strip():
-                return text, "ocr_augmentation_unavailable", embedded_spans, f"{type(exc).__name__}: {exc}"
-            return "", "ocr_unavailable", [], f"{type(exc).__name__}: {exc}"
-        if not text.strip():
-            return ocr_text, "ocr_extracted" if ocr_text.strip() else "ocr_empty", ocr_spans, None
-        merged_spans = list(embedded_spans)
-        for candidate in ocr_spans:
-            x0, y0, x1, y1 = candidate["bbox"]
-            area = max(0.0, x1 - x0) * max(0.0, y1 - y0)
-            duplicate = False
-            if area:
-                for existing in embedded_spans:
-                    a0, b0, a1, b1 = existing["bbox"]
-                    overlap = max(0.0, min(x1, a1) - max(x0, a0)) * max(0.0, min(y1, b1) - max(y0, b0))
-                    if overlap / area >= 0.5:
-                        duplicate = True
-                        break
-            if not duplicate:
-                merged_spans.append(candidate)
-        combined_text = "\n".join(part for part in (text.strip(), ocr_text.strip()) if part)
-        return combined_text, "ocr_augmented", merged_spans, None
-
-    # Retain the small legacy-page seam for callers that provide a PyMuPDF-
-    # compatible page object; production intake uses PageGeometry/PdfRasterBackend.
-    if not hasattr(page, "extract_text"):
-        try:
-            text = page.get_text()
-            embedded_spans = _layout_text_spans(
-                page.get_text("dict") if text.strip() else {"blocks": []}, "embedded_text",
-            )
-        except Exception as exc:
-            text, embedded_spans = "", []
-            embedded_error = f"embedded_text_failed:{type(exc).__name__}"
-        else:
-            embedded_error = None
-        images = page.get_images(full=True)
-        if not images or (text.strip() and sum(c.isalnum() for c in text) >= 30):
-            return text, "extracted" if text.strip() else "no_embedded_text", embedded_spans, embedded_error
-        try:
-            with OCR_LOCK:
-                textpage = page.get_textpage_ocr(language="eng+fra", dpi=200, full=True)
-                ocr_text = page.get_text("text", textpage=textpage)
-                ocr_spans = _layout_text_spans(page.get_text("dict", textpage=textpage), "tesseract_ocr")
-        except Exception as exc:
-            if text.strip():
-                return text, "ocr_augmentation_unavailable", embedded_spans, f"{type(exc).__name__}: {exc}"
-            return "", "ocr_unavailable", [], f"{type(exc).__name__}: {exc}"
-        if not text.strip():
-            return ocr_text, "ocr_extracted" if ocr_text.strip() else "ocr_empty", ocr_spans, None
-        merged_spans = list(embedded_spans)
-        for candidate in ocr_spans:
-            x0, y0, x1, y1 = candidate["bbox"]
-            area = max(0.0, x1 - x0) * max(0.0, y1 - y0)
-            if not area or not any(
-                max(0.0, min(x1, b[2]) - max(x0, b[0]))
-                * max(0.0, min(y1, b[3]) - max(y0, b[1])) / area >= 0.5
-                for span in embedded_spans for b in [span["bbox"]]
-            ):
-                merged_spans.append(candidate)
-        return "\n".join(part for part in (text.strip(), ocr_text.strip()) if part), "ocr_augmented", merged_spans, None
+def _page_text_and_spans(page: Any) -> tuple[str, str, list[dict[str, Any]], str | None]:
+    """Extract embedded text and OCR image pages with no or very sparse text."""
     try:
-        text = page.extract_text() or ""
+        text = page.get_text()
     except Exception as exc:
         text = ""
         embedded_error = f"embedded_text_failed:{type(exc).__name__}"
     else:
         embedded_error = None
     embedded_text = text
-    embedded_spans = _pdfplumber_text_spans(page, "embedded_text") if text.strip() else []
-    images = page.images
+    embedded_layout = page.get_text("dict") if text.strip() else {"blocks": []}
+    embedded_spans = _layout_text_spans(embedded_layout, "embedded_text")
+    images = page.get_images(full=True)
     if not images:
         return text, "extracted" if text.strip() else "no_embedded_text", embedded_spans, embedded_error
     sparse_embedded_text = sum(char.isalnum() for char in text) < 30
@@ -961,10 +669,10 @@ def _page_text_and_spans(
         return text, "extracted", embedded_spans, None
     try:
         with OCR_LOCK:
-            render_page = getattr(page, "_cra_pdfium_page", None)
-            if render_page is None:
-                raise RuntimeError("PDFium page renderer is unavailable")
-            ocr_text, ocr_spans = _tesseract_page_text(render_page)
+            textpage = page.get_textpage_ocr(language="eng+fra", dpi=200, full=True)
+            ocr_text = page.get_text("text", textpage=textpage)
+            ocr_layout = page.get_text("dict", textpage=textpage)
+        ocr_spans = _layout_text_spans(ocr_layout, "tesseract_ocr")
     except Exception as exc:
         if embedded_text.strip():
             return embedded_text, "ocr_augmentation_unavailable", embedded_spans, f"{type(exc).__name__}: {exc}"
@@ -1202,10 +910,7 @@ def _pdf_rule_candidates(
         language = "en" if en_match and not fr_match else "fr" if fr_match and not en_match else "und"
         directive_text = normalized.casefold()
         conditional = bool(re.search(r"\b(if|when|only if|si|lorsque|seulement si)\b", directive_text))
-        # Match calculation verbs only. The noun "calcul" often appears in
-        # French schedule titles (for example, "Calcul supplémentaire") and
-        # should not turn an instruction to enter a value into a calculation.
-        calculation = bool(re.search(r"\b(?:calculate|calculates|calculer|calculez)\b", directive_text))
+        calculation = bool(re.search(r"\b(calculate|calculer|calculate|calculez|calcul)\b", directive_text))
         kind = "eligibility_condition" if conditional else (
             "calculation_instruction" if calculation else "form_instruction"
         )
@@ -1741,10 +1446,7 @@ def _localize_accessible_line_prefix(
 
 
 def _detect_form_id(text: str, metadata: dict[str, Any]) -> str | None:
-    # Keep compound identifiers such as T3-RCA and T1-ADJ intact. Put this
-    # alternative before the general T-number pattern, which would otherwise
-    # stop at the hyphen and report only the parent family (for example T3).
-    pattern = r"\b(T\d{1,4}-[A-Z]{1,5}|T\d{1,4}[A-Z]{0,4}|RC\d{1,4}|NR\d{1,4}|GST\d{4}|TP-\d{4}|\d{4}-[A-Z]\d{0,2})\b"
+    pattern = r"\b(T\d{1,4}[A-Z]{0,4}|RC\d{4}|NR\d{4}|GST\d{4}|TP-\d{4}|\d{4}-[A-Z]\d{0,2})\b"
     title_match = re.search(pattern, str(metadata.get("/Title", "")), re.I)
     if title_match:
         return title_match.group(0).upper()
@@ -1763,26 +1465,6 @@ def _detect_form_id(text: str, metadata: dict[str, Any]) -> str | None:
         }
         return next(form_id for form_id in footer_matches if form_id in footer_leaders)
 
-    # Some official forms omit the two-digit edition marker but still repeat
-    # their printed identifier directly above a localized page counter. Treat
-    # that structured footer as stronger evidence than incidental references
-    # in the body (for example RC592 mentions third-party form T779).
-    page_footer_pattern = (
-        rf"({pattern})\s+[EF](?:\s*\(\s*\d{{2}}\s*\))?\s*"
-        rf"(?:\r?\n\s*)?Page\s+\d+\s+(?:of|de)\s+\d+"
-    )
-    page_footer_matches = [
-        match.group(1).upper() for match in re.finditer(page_footer_pattern, text, re.I)
-    ]
-    if page_footer_matches:
-        footer_counts = Counter(page_footer_matches)
-        highest_footer_count = max(footer_counts.values())
-        footer_leaders = {
-            form_id for form_id, count in footer_counts.items()
-            if count == highest_footer_count
-        }
-        return next(form_id for form_id in page_footer_matches if form_id in footer_leaders)
-
     # A PDF can mention other CRA forms in its instructions before its own
     # printed identifier appears in the repeated page footer. Use the most
     # frequent document-wide candidate; preserve first occurrence on ties.
@@ -1796,41 +1478,19 @@ def _detect_form_id(text: str, metadata: dict[str, Any]) -> str | None:
 
 
 def _value_type_candidate(value: str | None) -> str:
-    return value if value in {
-        "text", "identifier", "decimal", "integer", "percentage", "date", "boolean", "enum", "year",
-    } else "unknown"
+    return value if value in {"text", "identifier", "decimal", "integer", "percentage", "date", "boolean", "enum"} else "unknown"
 
 
 def _xfa_value_type_candidate(field: Mapping[str, Any]) -> tuple[str, str]:
-    """Infer conservative candidate types from native XFA controls and labels."""
+    """Infer only strong identifier cases from paired XFA format and label evidence."""
     value_type = _value_type_candidate(field.get("input_type"))
     label = re.sub(r"\s+", " ", str(field.get("accessible_label") or "")).casefold()
-    position_label = re.search(
-        r"\b(?:position\s+or\s+office|job\s+title|titre\s+ou\s+poste|fonction)\b",
-        label,
-    )
-    if position_label:
-        return "text", "xfa_role_label_v1"
     count_label = re.search(
         r"\b(?:total\s+)?number\s+of\b|"
         r"\b(?:nombre\s+(?:total\s+)?de|nombre\s+d['’])\b", label,
     )
     amount_label = re.search(r"\b(?:amount|montant|amounts|montants)\b", label)
-    percentage_label = re.search(
-        r"\bpercent(?:age)?s?\b|\b(?:taux|pourcentages?|pour\s+cent)\b|%", label,
-    )
-    calculated_line_amount = re.search(
-        r"\b(?:line|ligne)\s+\d+\b.*\b(?:multipl(?:y|ied)|multipli[eé]e?s?)\b",
-        label,
-    )
-    calculated_amount_line = calculated_line_amount and count_label and percentage_label
-    if value_type in {"decimal", "integer"} and calculated_amount_line:
-        return "decimal", "xfa_calculated_line_amount_v1"
-    if (value_type in {"decimal", "integer"} and percentage_label and not amount_label
-            and not calculated_line_amount):
-        return "percentage", "xfa_percentage_label_v1"
-    if (value_type == "decimal" and count_label and not amount_label
-            and not calculated_line_amount):
+    if value_type == "decimal" and count_label and not amount_label:
         return "integer", "xfa_count_label_v1"
     code_column_label = re.search(
         r"\b(?:field\s+code|payment\s+code|code\s+(?:de\s+)?"
@@ -1846,8 +1506,7 @@ def _xfa_value_type_candidate(field: Mapping[str, Any]) -> tuple[str, str]:
     if value_type == "text" and receipt_number_label:
         return "identifier", "xfa_receipt_number_label_v1"
     certificate_number_label = re.search(
-        r"\b(?:cert(?:ificate|ficate)\s+number|"
-        r"num[eé]ro\s+(?:du|de)\s+certificat)\b", label,
+        r"\b(?:cert(?:ificate|ficate)\s+number|num[eé]ro\s+du\s+certificat)\b", label,
     )
     if value_type == "text" and certificate_number_label:
         return "identifier", "xfa_certificate_number_label_v1"
@@ -1875,33 +1534,15 @@ def _xfa_value_type_candidate(field: Mapping[str, Any]) -> tuple[str, str]:
         )
         if picture == "text{99999999}" and compact_date_labels:
             return "date", "xfa_compact_date_format_and_label_v1"
-        four_digit_year = re.search(
-            r"\b4\s+digits?\b|\b4\s+chiffres?\b", label,
-        )
-        tax_year_label = re.search(
-            r"\btax(?:ation)?\s+year\b|\bann[eé]e\s+d['’]imposition\b", label,
-        )
-        year_only = tax_year_label and four_digit_year and not re.search(
-            r"\b(?:month|day|mois|jour)\b", label,
-        )
-        if year_only:
-            return "year", "xfa_four_digit_tax_year_label_v1"
         business_number_label = re.search(
             r"\b(?:business\s+number|num[eé]ro\s+d'entreprise)\b", label,
-        )
-        business_number_label_pattern = re.search(
-            r"\b9\s+digits?\b.*\b2\s+letters?\b.*\b4\s+digits?\b|"
-            r"\b9\s+chiffres?\b.*\b2\s+lettres?\b.*\b4\s+chiffres?\b",
-            label,
         )
         business_number_picture = picture in {
             "text{999999999aa9999}",
             "text{999999999aa9999}|text{999999999aa9999}",
         }
-        if business_number_label and (business_number_picture or business_number_label_pattern):
+        if business_number_label and business_number_picture:
             return "identifier", "xfa_business_number_format_and_label_v1"
-        if business_number_label:
-            return "identifier", "xfa_business_number_label_v1"
     return value_type, "xfa_input_type"
 
 
@@ -1920,23 +1561,6 @@ def _candidate_role(source_kind: str, control_type: str | None) -> tuple[str, st
             return "xfa_no_recognized_ui_control", "xfa_control_type_presence_v1"
         return "xfa_ui_control_candidate", "xfa_control_type_presence_v1"
     return "acroform_widget_candidate", "acroform_widget_presence_v1"
-
-
-def _xfa_bbox_role_candidate(
-    source_ref: str | None, control_type: str | None, accessible_label: str | None,
-) -> tuple[str | None, str | None, str | None]:
-    """Suggest page-counter helpers that have no answer-area geometry."""
-    path = re.sub(r"\[\d+\]", "", str(source_ref or ""))
-    tokens = path.split(".")
-    if (
-        len(tokens) >= 3
-        and tokens[-2].casefold() in {"page_number", "pagenumbers"}
-        and tokens[-1].casefold() in {"currentpage", "pagecount"}
-        and control_type == "numericEdit"
-        and not str(accessible_label or "").strip()
-    ):
-        return "page_counter", "xfa_page_counter_path_candidate_v1", "review_required"
-    return None, None, None
 
 
 def _xfa_pdf_binding_status(native_paths: list[str], widgets: list[int]) -> str:
@@ -2018,15 +1642,11 @@ def _bind_xfa_radio_option_widgets(
 def _xfa_native_path_candidates(
     field: dict[str, Any], pdf_fields: Mapping[str, Any],
 ) -> list[str]:
-    """Match exact paths, unique label evidence, or a typed unique path subsequence.
+    """Match exact paths first, then a unique XFA leaf with an exact PDF tooltip.
 
     Some CRA templates omit layout subforms from XFA SOM paths while keeping
     those groups in AcroForm names. A leaf match alone is ambiguous; the
-    localized accessible label must also match the native field tooltip. If no
-    accessible label exists, a complete XFA path may match as a subsequence of
-    one native field path only when its PDF field type is compatible. This
-    recovers controls whose native name adds a layout wrapper without guessing
-    from a shared leaf name.
+    localized accessible label must also match the native field tooltip.
     """
     exact = sorted(
         str(path) for path in pdf_fields
@@ -2036,28 +1656,7 @@ def _xfa_native_path_candidates(
         return exact
     label = " ".join(str(field.get("accessible_label") or "").split())
     if not label:
-        xfa_path = _canonical_xfa_path(str(field.get("template_path") or ""))
-        xfa_tokens = xfa_path.split(".") if xfa_path else []
-        expected_pdf_type = {
-            "textEdit": "/Tx", "numericEdit": "/Tx",
-            "choiceList": "/Ch", "checkButton": "/Btn",
-        }.get(str(field.get("control_type") or ""))
-        if len(xfa_tokens) < 3 or expected_pdf_type is None:
-            return []
-
-        def is_path_subsequence(needle: list[str], haystack: list[str]) -> bool:
-            position = 0
-            for token in haystack:
-                if position < len(needle) and needle[position] == token:
-                    position += 1
-            return position == len(needle)
-
-        subsequence_matches = sorted(
-            str(path) for path, pdf_field in pdf_fields.items()
-            if str(pdf_field.get("/FT") or "") == expected_pdf_type
-            and is_path_subsequence(xfa_tokens, _canonical_xfa_path(str(path)).split("."))
-        )
-        return subsequence_matches if len(subsequence_matches) == 1 else []
+        return []
     leaf = str(field["template_path"]).rsplit(".", 1)[-1]
     matches = []
     for path, pdf_field in pdf_fields.items():
@@ -2259,9 +1858,7 @@ def _xfa_table_header_candidate(
             continue
         sx0, sy0, sx1, sy1 = span["bbox"]
         gap = y0 - sy1
-        # The bilingual editions can place the same table's header at a
-        # different vertical offset from its first writable row.
-        if not 1.0 <= gap <= 130.0:
+        if not 1.0 <= gap <= 110.0:
             continue
         span_center_x = (sx0 + sx1) / 2
         centered = abs(span_center_x - center_x) <= max(16.0, width * 0.4)
@@ -2284,7 +1881,7 @@ def _xfa_table_header_candidate(
         if clusters:
             previous = clusters[-1][-1]
             vertical_gap = span["bbox"][1] - previous["bbox"][3]
-            if vertical_gap <= 4.5:
+            if vertical_gap <= 2.5:
                 clusters[-1].append(span)
                 continue
         clusters.append([span])
@@ -2292,15 +1889,6 @@ def _xfa_table_header_candidate(
                 if any(any(ch.isalpha() for ch in str(span["text"])) for span in group)]
     if not clusters:
         return None
-    descriptive_clusters = [
-        group for group in clusters
-        if not re.fullmatch(
-            r"\s*(?:note|remarque)\s*\d+[a-z]?\s*[.:]?\s*",
-            " ".join(str(span["text"]) for span in group), re.IGNORECASE,
-        )
-    ]
-    if descriptive_clusters:
-        clusters = descriptive_clusters
     cluster = min(
         clusters,
         key=lambda group: min(y0 - span["bbox"][3] for span in group),
@@ -2347,10 +1935,7 @@ def _xfa_table_column_identity(field: dict[str, Any]) -> tuple[str, int, int] | 
     table_path = path[:match.start()]
     table_name = table_path.rsplit(".", 1)[-1]
     if not (
-        # Some CRA XFA templates contain a literal "tablN" subform typo
-        # (T776 French Area A table 2). Its row/cell structure still identifies
-        # the printed column, so accept that spelling in the narrow table form.
-        re.fullmatch(r".*tabl(?:e)?\d*", table_name, re.IGNORECASE)
+        re.fullmatch(r".*table\d*", table_name, re.IGNORECASE)
         or re.fullmatch(r"tbl[a-z_]*\d*", table_name, re.IGNORECASE)
     ):
         return None
@@ -2454,88 +2039,27 @@ def _acroform_structure_sha256(pages: Sequence[Mapping[str, Any]],
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
-def _inherited_widget_data(annotation: Any, raw_fields: Mapping[str, Any]) -> dict[str, Any]:
-    chain = []
-    current = annotation
-    while current is not None:
-        current = current.get_object() if hasattr(current, "get_object") else current
-        chain.append(current)
-        parent = current.get("/Parent")
-        current = parent if parent is not None else None
-    partial_names = [str(node.get("/T")) for node in reversed(chain) if node.get("/T")]
-    name = ".".join(partial_names)
-    field = raw_fields.get(name, {})
-    def inherited(key: str, default: Any = None) -> Any:
-        for node in chain:
-            if key in node:
-                return node.get(key)
-        return default
-    kind = str(inherited("/FT", ""))
-    flags = int(inherited("/Ff", 0) or 0)
-    field_type = {
-        "/Tx": "Text", "/Sig": "Signature",
-        "/Btn": "RadioButton" if flags & (1 << 15) else "CheckBox",
-        "/Ch": "ListBox" if flags & (1 << 17) else "ComboBox",
-    }.get(kind, "Unknown")
-    raw_value = inherited("/V", field.get("/V"))
-    if hasattr(raw_value, "get_object"):
-        raw_value = raw_value.get_object()
-    return {
-        "field_name": name,
-        "field_type": field_type,
-        "field_flags": flags,
-        "max_length": inherited("/MaxLen", None),
-        "value": str(raw_value) if raw_value is not None else None,
-        "tooltip": str(inherited("/TU", "") or "") or None,
-    }
-
-
-def _widget_rows(pdf_page: Any, page_index: int, raw_fields: Mapping[str, Any]) -> list[dict[str, Any]]:
-    crop = pdf_page.cropbox
-    crop_bbox = [float(crop.left), float(crop.bottom), float(crop.right), float(crop.top)]
-    rotation = int(pdf_page.get("/Rotate", 0) or 0) % 360
-    found = []
-    for reference in pdf_page.get("/Annots", []) or []:
-        annotation = reference.get_object()
-        if annotation.get("/Subtype") != "/Widget":
-            continue
-        widget = _inherited_widget_data(annotation, raw_fields)
-        rect = [float(value) for value in annotation.get("/Rect", [])]
-        if len(rect) != 4:
-            continue
-        # Some CRA widgets encode the two vertical corners in reverse order.
-        # MuPDF normalizes those rectangles; canonicalize them here before
-        # converting their PDF user-space geometry.
-        rect = [min(rect[0], rect[2]), min(rect[1], rect[3]),
-                max(rect[0], rect[2]), max(rect[1], rect[3])]
-        if rect[0] == rect[2] or rect[1] == rect[3]:
-            continue
-        display_bbox = pdf_rect_to_canonical_top_left(rect, crop_bbox, rotation)
-        found.append({
-            **widget,
-            "xref": int(getattr(reference, "idnum", 0) or 0),
-            "page_index": page_index,
-            "bbox": display_bbox,
-            "pdf_user_bbox": rect,
-            "display_bbox": display_bbox,
-        })
-    return found
-
-
 def acroform_structure_sha256(pdf_path: Path | str) -> str | None:
-    """Compute the value-independent widget fingerprint using pypdf only."""
+    """Compute the same value-independent widget fingerprint for an input PDF."""
     pages: list[dict[str, Any]] = []
     controls: list[dict[str, Any]] = []
-    reader = PdfReader(pdf_path, strict=True)
-    raw_fields = reader.get_fields() or {}
-    for page_index, page in enumerate(reader.pages):
-        crop = page.cropbox
-        rotation = int(page.get("/Rotate", 0) or 0) % 360
-        width, height = float(crop.width), float(crop.height)
-        if rotation in {90, 270}:
-            width, height = height, width
-        pages.append({"width": width, "height": height, "rotation": rotation})
-        controls.extend(_widget_rows(page, page_index, raw_fields))
+    with pymupdf.open(pdf_path) as document:
+        for page_index, page in enumerate(document):
+            pages.append({
+                "width": page.rect.width, "height": page.rect.height,
+                "rotation": page.rotation,
+            })
+            for widget in page.widgets() or ():
+                rect = widget.rect
+                controls.append({
+                    "field_name": widget.field_name,
+                    "field_type": str(widget.field_type_string),
+                    "xref": int(widget.xref),
+                    "field_flags": int(widget.field_flags),
+                    "max_length": int(widget.text_maxlen) if widget.text_maxlen else None,
+                    "page_index": page_index,
+                    "bbox": [rect.x0, rect.y0, rect.x1, rect.y1],
+                })
     return _acroform_structure_sha256(pages, controls)
 
 
@@ -2592,31 +2116,50 @@ def _ingest_unclassified_pdf(
     controls: list[dict[str, Any]] = []
     page_text: list[str] = []
     text_extraction_issues: list[dict[str, Any]] = []
-    geometry_pages = read_pdf_geometry(data)
-    for index, page in enumerate(geometry_pages):
-        text, status, extracted_spans, text_error = _page_text_and_spans(
-            page, pdf_bytes=data,
-        )
-        page_text.append(text)
-        pdf_page = pages[index]
-        media = pdf_page.mediabox
-        crop = pdf_page.cropbox
-        page_rows.append({"page_index": index, "width": float(page.width),
-                          "height": float(page.height),
-                          "rotation": int(page.rotation or 0),
-                          "media_box": [float(media.left), float(media.bottom),
-                                        float(media.right), float(media.top)],
-                          "crop_box": [float(crop.left), float(crop.bottom),
-                                       float(crop.right), float(crop.top)],
-                          "text_content": text, "text_status": status,
-                          "text_error": text_error})
-        if text_error:
-            text_extraction_issues.append({"page_index": index, "error": text_error})
-        for span_index, span in enumerate(extracted_spans):
-            span_rows.append({"page_index": index, "span_index": span_index,
-                              "bbox": span["bbox"], "text": span["text"],
-                              "extraction_method": span["extraction_method"]})
-        controls.extend(_widget_rows(pdf_page, index, raw_fields))
+    with pymupdf.open(stream=data, filetype="pdf") as doc:
+        for index, page in enumerate(doc):
+            text, status, extracted_spans, text_error = _page_text_and_spans(page)
+            page_text.append(text)
+            pdf_page = pages[index]
+            media = pdf_page.mediabox
+            crop = pdf_page.cropbox
+            page_rows.append({"page_index": index, "width": page.rect.width, "height": page.rect.height,
+                              "rotation": page.rotation,
+                              "media_box": [float(media.left), float(media.bottom),
+                                            float(media.right), float(media.top)],
+                              "crop_box": [float(crop.left), float(crop.bottom),
+                                           float(crop.right), float(crop.top)],
+                              "text_content": text, "text_status": status,
+                              "text_error": text_error})
+            if text_error:
+                text_extraction_issues.append({"page_index": index, "error": text_error})
+            for span_index, span in enumerate(extracted_spans):
+                span_rows.append({"page_index": index, "span_index": span_index,
+                                  "bbox": span["bbox"], "text": span["text"],
+                                  "extraction_method": span["extraction_method"]})
+            widget_iter = page.widgets()
+            if widget_iter:
+                for widget in widget_iter:
+                    rect = widget.rect
+                    pdf_rect = rect * ~page.transformation_matrix
+                    crop = pdf_page.cropbox
+                    pdf_bbox = [pdf_rect.x0 + float(crop.left),
+                                pdf_rect.y0 + float(crop.bottom),
+                                pdf_rect.x1 + float(crop.left),
+                                pdf_rect.y1 + float(crop.bottom)]
+                    crop_bbox = [float(crop.left), float(crop.bottom),
+                                 float(crop.right), float(crop.top)]
+                    display_bbox = pdf_rect_to_canonical_top_left(
+                        pdf_bbox, crop_bbox, int(pdf_page.get("/Rotate", 0)) % 360,
+                    )
+                    controls.append({"field_name": widget.field_name, "field_type": str(widget.field_type_string),
+                                     "xref": int(widget.xref),
+                                     "field_flags": int(widget.field_flags),
+                                     "max_length": int(widget.text_maxlen) if widget.text_maxlen else None,
+                                     "page_index": index, "bbox": [rect.x0, rect.y0, rect.x1, rect.y1],
+                                     "pdf_user_bbox": pdf_bbox, "display_bbox": display_bbox,
+                                     "value": str(widget.field_value) if widget.field_value is not None else None,
+                                     "tooltip": widget.field_label or None})
     acroform_structure_sha256 = _acroform_structure_sha256(page_rows, controls)
     for page_text_item in page_rows:
         page_index = page_text_item["page_index"]
@@ -2686,7 +2229,7 @@ def _ingest_unclassified_pdf(
                 header_typed_field = {**field, "accessible_label": table_header}
                 header_value_type, header_value_method = _xfa_value_type_candidate(header_typed_field)
                 if (value_type in {"decimal", "integer", "text"}
-                        and header_value_type in {"identifier", "percentage"}):
+                        and header_value_type == "identifier"):
                     value_type, value_type_method = header_value_type, header_value_method
             if (field.get("control_type") == "checkButton"
                     and value_type == "boolean"
@@ -2850,10 +2393,6 @@ def _ingest_unclassified_pdf(
             "DELETE FROM intake_bilingual_xfa_pair_runs "
             "WHERE english_sha256=? OR french_sha256=?", (digest, digest),
         )
-        db.execute(
-            "DELETE FROM intake_pdf_rule_cross_document_field_matches "
-            "WHERE source_sha256=? OR target_sha256=?", (digest, digest),
-        )
         # Raw extraction is regenerated as a complete hash-pinned snapshot. Clear
         # dependent rows first so a newer extractor cannot leave stale spans,
         # controls, or candidate-to-widget links behind.
@@ -2863,7 +2402,6 @@ def _ingest_unclassified_pdf(
             "intake_pdf_rule_field_phrase_matches", "intake_pdf_rule_field_phrases",
             "intake_pdf_rule_reference_matches", "intake_pdf_rule_references",
             "intake_pdf_rule_candidate_evidence", "intake_pdf_rule_candidates",
-            "intake_xfa_rendered_geometry",
             "intake_field_printed_references", "intake_field_widgets",
             "intake_field_localizations", "intake_field_candidates",
             "intake_xfa_fields", "intake_controls", "intake_text_spans", "intake_pages",
@@ -3100,112 +2638,6 @@ def ingest_unclassified_pdf(
         raise
 
 
-def _candidate_schedule_target_form_ids(source_form_id: str | None, rule_text: str) -> list[str]:
-    """Extract conservative T1/T2 schedule-form candidates from written text."""
-    source = (source_form_id or "").upper()
-    family = (
-        "T2" if source.startswith("T2")
-        else "T1" if source.startswith("T1") or re.match(r"^50\d{2}-R(?:-|$)", source)
-        else None
-    )
-    if family is None:
-        return []
-    numbers = re.findall(r"\b(?:schedules?|annexes?)\s+(\d{1,3})\b", rule_text, re.IGNORECASE)
-    return list(dict.fromkeys(f"{family}SCH{int(number)}" for number in numbers))
-
-
-def _cross_document_field_candidates(
-    db: sqlite3.Connection, *, source_sha256: str, source_form_id: str | None,
-    rule_text: str, language: str, destination_identifiers: list[str],
-) -> tuple[list[str], str, list[dict[str, Any]]]:
-    """Find same-identifier fields in explicitly mentioned schedule documents.
-
-    Results are candidate links only. They do not resolve the written rule,
-    assert semantic equivalence, or enable execution.
-    """
-    target_form_ids = _candidate_schedule_target_form_ids(source_form_id, rule_text)
-    candidates: list[dict[str, Any]] = []
-    target_document_count = 0
-    for target_form_id in target_form_ids:
-        target_documents = db.execute(
-            "SELECT DISTINCT d.sha256,coalesce(nullif(s.source_title,''),d.source_title) AS source_title,"
-            "coalesce(nullif(s.source_url,''),d.source_url) AS source_url "
-            "FROM intake_documents d LEFT JOIN intake_document_sources s ON s.sha256=d.sha256 "
-            "WHERE d.sha256<>? AND coalesce(nullif(s.source_form_id,''),d.source_form_id)=? "
-            "AND coalesce(nullif(s.language,''),d.source_language,d.detected_language)=? "
-            "ORDER BY d.sha256",
-            (source_sha256, target_form_id, language),
-        ).fetchall()
-        target_document_count += len(target_documents)
-        for target_document in target_documents:
-            digest = target_document["sha256"]
-            query_params = [digest, *destination_identifiers, digest,
-                            *destination_identifiers, language, digest]
-            rows = db.execute(
-                "WITH matches AS ("
-                " SELECT f.candidate_id,r.identifier AS matched_identifier "
-                " FROM intake_field_candidates f JOIN intake_field_printed_references r "
-                " USING(sha256,candidate_id) WHERE f.sha256=? AND r.reference_kind='line' "
-                " AND r.identifier IN (" + ",".join("?" for _ in destination_identifiers) + ")"
-                " UNION SELECT f.candidate_id,f.printed_identifier AS matched_identifier "
-                " FROM intake_field_candidates f WHERE f.sha256=? "
-                " AND f.identifier_kind='line' AND f.printed_identifier IN ("
-                + ",".join("?" for _ in destination_identifiers) + ")"
-                ") SELECT DISTINCT f.candidate_id,m.matched_identifier,f.source_ref,"
-                "f.value_type_candidate,f.review_status,l.description_candidate "
-                "FROM matches m JOIN intake_field_candidates f USING(candidate_id) "
-                "JOIN intake_field_localizations l ON l.sha256=f.sha256 "
-                "AND l.candidate_id=f.candidate_id AND l.language=? "
-                "WHERE f.sha256=? ORDER BY f.candidate_id,m.matched_identifier",
-                query_params,
-            ).fetchall() if destination_identifiers else []
-            for row in rows:
-                candidates.append({
-                    "target_form_id_candidate": target_form_id,
-                    "target_sha256": digest,
-                    "target_title_candidate": target_document["source_title"],
-                    "target_source_url": target_document["source_url"],
-                    "field_candidate_id": row["candidate_id"],
-                    "printed_identifier": row["matched_identifier"],
-                    "source_ref": row["source_ref"],
-                    "value_type_candidate": row["value_type_candidate"],
-                    "description_candidate": row["description_candidate"],
-                    "review_status": "review_required",
-                    "target_status": "unresolved",
-                })
-    if candidates:
-        status = "field_candidates_found"
-    elif target_document_count:
-        status = "target_ingested_without_matching_field"
-    elif target_form_ids:
-        status = "target_not_ingested"
-    else:
-        status = "target_form_not_detected"
-    return target_form_ids, status, candidates
-
-
-def _persist_cross_document_field_matches(
-    db: sqlite3.Connection, *, source_sha256: str, rule_candidate_id: str,
-    relation_index: int, candidates: list[dict[str, Any]],
-) -> None:
-    db.execute(
-        "DELETE FROM intake_pdf_rule_cross_document_field_matches "
-        "WHERE source_sha256=? AND rule_candidate_id=? AND relation_index=?",
-        (source_sha256, rule_candidate_id, relation_index),
-    )
-    db.executemany(
-        "INSERT OR REPLACE INTO intake_pdf_rule_cross_document_field_matches("
-        "source_sha256,rule_candidate_id,relation_index,target_form_id_candidate,"
-        "target_sha256,target_field_candidate_id,printed_identifier,match_method,"
-        "review_status,target_status) VALUES(?,?,?,?,?,?,?,?,?,?)",
-        [(source_sha256, rule_candidate_id, relation_index,
-          item["target_form_id_candidate"], item["target_sha256"],
-          item["field_candidate_id"], item["printed_identifier"],
-          "explicit_schedule_and_exact_line_v1", "review_required", "unresolved")
-         for item in candidates],
-    )
-
-
 def describe_intake(
     database_path: Path | str, *, sha256: str | None = None,
     form_id: str | None = None, language: str | None = None,
@@ -3215,7 +2647,7 @@ def describe_intake(
         raise ValueError("supply exactly one of sha256 or form_id")
     if language is not None and language not in {"en", "fr"}:
         raise ValueError("language must be en or fr")
-    db = sqlite3.connect(database_path, timeout=90)
+    db = sqlite3.connect(database_path)
     db.row_factory = sqlite3.Row
     try:
         _ensure_schema(db)
@@ -3251,9 +2683,6 @@ def describe_intake(
                 "FROM intake_document_sources WHERE sha256=? ORDER BY source_form_id,language,source_url",
                 (digest,),
             )]
-            document_source_form_id = document["source_form_id"] or next(
-                (source["source_form_id"] for source in sources if source["source_form_id"]), None,
-            )
             landing_evidence: list[dict[str, Any]] = []
             discovery_table = db.execute(
                 "SELECT 1 FROM sqlite_master WHERE type='table' AND name='intake_discoveries'"
@@ -3327,20 +2756,9 @@ def describe_intake(
                                 if (not form_id or source["source_form_id"] == form_id)
                                 and (not language or source["language"] == language)]
             purpose_evidence_candidates = [{
-                "source_role": (
-                    "form_pdf" if str(item.get("purpose_method") or "").startswith("pdf-")
-                    else "form_landing_page"
-                ),
+                "source_role": "form_landing_page",
                 "form_id": item["form_id"], "language": item["language"],
-                "source_url": (
-                    item["pdf_url"] if str(item.get("purpose_method") or "").startswith("pdf-")
-                    else item["landing_url"]
-                ),
-                "source_sha256": (
-                    item["artifact_sha256"]
-                    if str(item.get("purpose_method") or "").startswith("pdf-")
-                    else item["landing_sha256"]
-                ),
+                "source_url": item["landing_url"], "source_sha256": item["landing_sha256"],
                 "source_title": item["title_candidate"],
                 "purpose_candidate": item["purpose_candidate"],
                 "extraction_method": item["purpose_method"],
@@ -3502,20 +2920,6 @@ def describe_intake(
                                           relation["source_reference_index"])]
                 destination = phrase_by_id[(relation["rule_candidate_id"],
                                             relation["destination_phrase_index"])]
-                target_form_ids, target_status, cross_document_matches = _cross_document_field_candidates(
-                    db, source_sha256=digest, source_form_id=document_source_form_id,
-                    rule_text=rule_by_id[relation["rule_candidate_id"]]["text"],
-                    language=rule_by_id[relation["rule_candidate_id"]]["language"],
-                    destination_identifiers=[],
-                )
-                with SQLITE_WRITE_LOCK:
-                    _persist_cross_document_field_matches(
-                        db, source_sha256=digest,
-                        rule_candidate_id=relation["rule_candidate_id"],
-                        relation_index=relation["relation_index"],
-                        candidates=cross_document_matches,
-                    )
-                    db.commit()
                 rule_by_id[relation["rule_candidate_id"]]["field_relation_candidates"].append({
                     "relation_index": relation["relation_index"],
                     "source_reference_index": relation["source_reference_index"],
@@ -3535,9 +2939,6 @@ def describe_intake(
                         match["field_candidate_id"]
                         for match in destination["field_match_candidates"]
                     ],
-                    "destination_form_id_candidates": target_form_ids,
-                    "cross_document_target_status": target_status,
-                    "cross_document_field_match_candidates": cross_document_matches,
                     "relation_candidate": relation["relation_candidate"],
                     "relation_method": relation["relation_method"],
                     "review_status": relation["review_status"],
@@ -3559,20 +2960,6 @@ def describe_intake(
                                           relation["source_reference_index"])]
                 destination = reference_by_id[(relation["rule_candidate_id"],
                                                relation["destination_reference_index"])]
-                target_form_ids, target_status, cross_document_matches = _cross_document_field_candidates(
-                    db, source_sha256=digest, source_form_id=document_source_form_id,
-                    rule_text=rule_by_id[relation["rule_candidate_id"]]["text"],
-                    language=rule_by_id[relation["rule_candidate_id"]]["language"],
-                    destination_identifiers=destination["identifiers"],
-                )
-                with SQLITE_WRITE_LOCK:
-                    _persist_cross_document_field_matches(
-                        db, source_sha256=digest,
-                        rule_candidate_id=relation["rule_candidate_id"],
-                        relation_index=relation["relation_index"],
-                        candidates=cross_document_matches,
-                    )
-                    db.commit()
                 rule_by_id[relation["rule_candidate_id"]]["field_relation_candidates"].append({
                     "relation_index": relation["relation_index"],
                     "source_reference_index": relation["source_reference_index"],
@@ -3592,9 +2979,6 @@ def describe_intake(
                         match["field_candidate_id"]
                         for match in destination["same_document_field_match_candidates"]
                     ],
-                    "destination_form_id_candidates": target_form_ids,
-                    "cross_document_target_status": target_status,
-                    "cross_document_field_match_candidates": cross_document_matches,
                     "relation_candidate": relation["relation_candidate"],
                     "relation_method": relation["relation_method"],
                     "review_status": relation["review_status"],
@@ -3666,23 +3050,15 @@ def describe_intake(
                 "c.occurrence_candidate,c.value_type_candidate,c.value_type_method,c.access_candidate,c.printed_identifier,"
                 "c.printed_option_identifier,"
                 "c.identifier_kind,c.dataset_status,c.pdf_binding_status,c.review_status,"
-                "x.dataset_path_candidate,x.pdf_field_candidates_json,x.control_type,x.format_picture,"
-                "x.accessible_label "
+                "x.dataset_path_candidate,x.pdf_field_candidates_json,x.control_type,x.format_picture "
                 "FROM intake_field_candidates c LEFT JOIN intake_xfa_fields x "
                 "ON x.sha256=c.sha256 AND x.field_index=c.source_index AND c.source_kind='xfa' "
                 "WHERE c.sha256=? ORDER BY c.source_kind,c.source_index", (digest,),
             ):
                 item = dict(row)
                 item["printed_option_identifier_candidate"] = item.pop("printed_option_identifier")
-                control_type = item.pop("control_type", None)
-                accessible_label = item.pop("accessible_label", None)
                 item["candidate_role"], item["candidate_role_method"] = _candidate_role(
-                    item["source_kind"], control_type,
-                )
-                (item["bbox_role_candidate"], item["bbox_role_method"],
-                 item["bbox_role_review_status"]) = _xfa_bbox_role_candidate(
-                    item["source_ref"] if item["source_kind"] == "xfa" else None,
-                    control_type, accessible_label,
+                    item["source_kind"], item.pop("control_type", None),
                 )
                 item["native_pdf_field_candidates"] = json.loads(item.pop("pdf_field_candidates_json") or "[]")
                 item["printed_reference_candidates"] = printed_references_by_candidate.get(
@@ -3705,30 +3081,6 @@ def describe_intake(
                      "bbox_coordinate_space": "pymupdf_page_top_left_points",
                      "binding_status": widget["binding_status"]}
                     for widget in widget_rows if widget["control_index"] in controls_by_id
-                ]
-                item["rendered_geometry_candidates"] = [
-                    {
-                        "renderer": geometry["renderer"],
-                        "renderer_version": geometry["renderer_version"],
-                        "page_index": geometry["page_index"],
-                        "bbox": [geometry["x0"], geometry["y0"], geometry["x1"], geometry["y1"]],
-                        "page_size_points": [geometry["page_width_points"], geometry["page_height_points"]],
-                        "coordinate_space": geometry["coordinate_space"],
-                        "css_pixels_per_pdf_point": geometry["css_pixels_per_pdf_point"],
-                        "pdfjs_field_id": geometry["pdfjs_field_id"],
-                        "source_label": geometry["source_label"],
-                        "input_pdf_sha256": geometry["input_pdf_sha256"],
-                        "extraction_method": geometry["extraction_method"],
-                        "review_status": geometry["review_status"],
-                    }
-                    for geometry in db.execute(
-                        "SELECT renderer,renderer_version,page_index,x0,y0,x1,y1,page_width_points,"
-                        "page_height_points,coordinate_space,css_pixels_per_pdf_point,pdfjs_field_id,"
-                        "source_label,input_pdf_sha256,extraction_method,review_status "
-                        "FROM intake_xfa_rendered_geometry WHERE sha256=? AND candidate_id=? "
-                        "ORDER BY page_index,renderer,renderer_version",
-                        (digest, item["candidate_id"]),
-                    )
                 ]
                 field_candidates.append(item)
             result_documents.append({
@@ -3755,8 +3107,7 @@ def describe_intake(
                 "static_layout": static_layout, "landing_evidence": landing_evidence,
                 "purpose_evidence_candidates": purpose_evidence_candidates,
             })
-        db.commit()
-        return {"contract_version": "3", "operation": "describe-intake",
+        return {"contract_version": "1", "operation": "describe-intake",
                 "status": "review_required", "documents": result_documents}
     except sqlite3.OperationalError as exc:
         raise ValueError("database does not contain a generic intake catalog") from exc
