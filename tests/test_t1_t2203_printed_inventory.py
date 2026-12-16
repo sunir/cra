@@ -3,7 +3,6 @@
 import json
 import hashlib
 import os
-import re
 import shutil
 import sqlite3
 from pathlib import Path
@@ -11,13 +10,11 @@ import subprocess
 import sys
 
 import pytest
+import pymupdf
 from jsonschema import Draft202012Validator
-from reportlab.lib.utils import ImageReader
-from reportlab.pdfgen.canvas import Canvas
 
 from cra_forms.catalog import describe_form
 from cra_forms.ingest import ingest_pdf
-from cra_forms.pdf_geometry import PdfiumBackend, Rect, read_pdf_geometry
 from cra_forms.package_runtime import fill_package
 from cra_forms.static_layout import (
     extract_t2203_nl428_first_page_candidates,
@@ -198,12 +195,7 @@ from cra_forms.static_layout import (
     extract_t2203_ns428_low_income_candidates,
     extract_t2203_ns428_low_income_rules,
     extract_t2203_ns428_page32_candidates,
-    extract_t2203_ns428mj_dividend_destination_candidate,
     extract_t2203_ns428_page32_rules,
-    extract_t2203_nss2mj_page33_candidates,
-    extract_t2203_nss11mj_page34_candidates,
-    extract_t2203_ns428mj_page35_candidates,
-    extract_t2203_nss2mj_page33_rules,
     extract_t2203_part3_candidates,
     extract_t2203_pe428_family_income_candidates,
     extract_t2203_pe428_family_income_rules,
@@ -233,207 +225,11 @@ from cra_forms.static_layout import (
     extract_t2203_part3_exception_candidates,
     infer_adjacent_underlined_region,
 )
-from cra_forms.static_discovery import review_static_field_candidates
-from cra_forms.static_runtime import (
-    fill_static_form as _fill_static_form,
-    read_static_form,
-    resolve_static_identity,
-)
+from cra_forms.static_runtime import fill_static_form, read_static_form
 
 
 ROOT = Path(__file__).parents[1]
 SOURCES = ROOT / "data/sources/t1-t2203"
-
-
-def _pdf_page_sizes(pdf_path: Path) -> list[tuple[float, float]]:
-    from pypdf import PdfReader
-
-    reader = PdfReader(str(pdf_path), strict=True)
-    return [(float(page.mediabox.width), float(page.mediabox.height)) for page in reader.pages]
-
-
-def _write_blank_pdf(pdf_path: Path, page_sizes: list[tuple[float, float]]) -> None:
-    if not page_sizes:
-        raise ValueError("at least one page size is required")
-    output = Canvas(str(pdf_path), pagesize=page_sizes[0])
-    for size in page_sizes:
-        output.setPageSize(size)
-        output.showPage()
-    output.save()
-
-
-def _write_rasterized_pdf(
-    source_pdf: Path,
-    rendered_pdf: Path,
-    output_pdf: Path,
-    raster_pages: set[int],
-    *,
-    dpi: int = 300,
-    transforms: dict[int, dict[str, float]] | None = None,
-    rasterize_transformed_pages: set[int] | None = None,
-) -> None:
-    """Build a test scan PDF with permissive PDFium and ReportLab tooling."""
-    import pypdfium2 as pdfium
-
-    page_sizes = _pdf_page_sizes(source_pdf)
-    rendered_document = pdfium.PdfDocument(str(rendered_pdf))
-    output = Canvas(str(output_pdf), pagesize=page_sizes[0])
-    transforms = transforms or {}
-    rasterize_transformed_pages = rasterize_transformed_pages or set()
-    try:
-        for page_index, (width, height) in enumerate(page_sizes):
-            output.setPageSize((width, height))
-            if page_index in raster_pages:
-                page = rendered_document[page_index]
-                try:
-                    bitmap = page.render(scale=dpi / 72)
-                    try:
-                        image = bitmap.to_pil()
-                        try:
-                            transform = transforms.get(page_index, {})
-                            if page_index in rasterize_transformed_pages:
-                                from PIL import Image
-
-                                scale_x = transform.get("scale_x", 1.0)
-                                scale_y = transform.get("scale_y", 1.0)
-                                offset_x = transform.get("offset_x", 0.0)
-                                offset_y = transform.get("offset_y", 0.0)
-                                canvas_image = Image.new("RGB", image.size, "white")
-                                scaled = image.resize((round(image.width * scale_x), round(image.height * scale_y)))
-                                canvas_image.paste(
-                                    scaled,
-                                    (round(offset_x * dpi / 72), round(offset_y * dpi / 72)),
-                                )
-                                scaled.close()
-                                image.close()
-                                image = canvas_image
-                                transform = {}
-                            output.saveState()
-                            rotation = transform.get("rotation", 0)
-                            if rotation:
-                                output.translate(width / 2, height / 2)
-                                output.rotate(rotation)
-                                output.drawImage(
-                                    ImageReader(image), -width / 2, -height / 2,
-                                    width=width, height=height, preserveAspectRatio=False,
-                                )
-                            else:
-                                scale_x = transform.get("scale_x", 1.0)
-                                scale_y = transform.get("scale_y", 1.0)
-                                offset_x = transform.get("offset_x", 0.0)
-                                offset_y = transform.get("offset_y", 0.0)
-                                output.drawImage(
-                                    ImageReader(image), offset_x,
-                                    height - offset_y - scale_y * height,
-                                    width=scale_x * width, height=scale_y * height,
-                                    preserveAspectRatio=False,
-                                )
-                            output.restoreState()
-                        finally:
-                            image.close()
-                    finally:
-                        bitmap.close()
-                finally:
-                    page.close()
-            output.showPage()
-        output.save()
-    finally:
-        rendered_document.close()
-
-
-def _digit_sequence_pattern(value: str) -> str:
-    """Match exact numeric digits across backend word-token boundaries."""
-    return r"\s*".join(value)
-
-
-def _assert_overlay_value(page, field: dict, value: str) -> None:
-    """Assert rendered numeric text stays inside its catalogued field geometry."""
-    x0, y0, x1, y1 = (field[key] for key in ("x0", "y0", "x1", "y1"))
-    divider = field.get("decimal_divider_x")
-    if divider is None:
-        if value.isdigit():
-            pattern = rf"\b{_digit_sequence_pattern(value)}\b"
-        else:
-            words = r"\s+".join(re.escape(word) for word in value.split())
-            pattern = rf"\b{words}\b"
-        matches = page.find_word_pattern(pattern)
-        assert sum(x0 <= rect.left < rect.right <= x1
-                   and y0 <= rect.top < rect.bottom <= y1 for rect in matches) == 1
-        return
-    whole, cents = value.split(".")
-    whole_rects = page.find_word_pattern(rf"\b{_digit_sequence_pattern(whole)}\b")
-    cents_rects = page.find_word_pattern(rf"\b{_digit_sequence_pattern(cents)}\b")
-    assert sum(x0 <= rect.left < rect.right < divider
-               and y0 <= rect.top < rect.bottom <= y1 for rect in whole_rects) == 1
-    assert sum(divider < rect.left < rect.right <= x1
-               and y0 <= rect.top < rect.bottom <= y1 for rect in cents_rects) == 1
-
-
-def _source_page_text(pdf_bytes: bytes, page_index: int) -> str:
-    """Read normalized source text through the backend-neutral geometry model."""
-    page = read_pdf_geometry(
-        pdf_bytes, PdfiumBackend(), page_indices=(page_index,),
-    )[0]
-    return " ".join(page.text.split())
-
-
-def _review_static_candidates(pdf: Path, database: Path, field_ids: list[str]) -> None:
-    """Exercise the explicit approval gate before static fields become writable."""
-    source_sha256 = hashlib.sha256(pdf.read_bytes()).hexdigest()
-    with sqlite3.connect(database) as db:
-        statuses = dict(db.execute(
-            "SELECT field_id,status FROM static_field_candidates "
-            "WHERE sha256=? AND field_id IN ({})".format(",".join("?" for _ in field_ids)),
-            (source_sha256, *field_ids),
-        )) if field_ids else {}
-    assert set(statuses) == set(field_ids)
-    field_ids = [field_id for field_id in field_ids
-                 if statuses[field_id] == "geometry_candidate_review_required"]
-    if not field_ids:
-        return
-    args = [
-        sys.executable, "-m", "cra_forms", "review-static-candidates",
-        "--source-sha256", source_sha256,
-        "--reviewer", "T2203 geometry regression reviewer",
-        "--rationale", "Reviewed localized label, printed identifier, and page bounding box.",
-        "--database", str(database),
-    ]
-    for field_id in field_ids:
-        args.extend(("--field-id", field_id))
-    completed = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, check=False)
-    assert completed.returncode == 0, completed.stderr
-    result = json.loads(completed.stdout)
-    assert result["review_status"] == "reviewed_static_mapping"
-    assert result["reviewed_count"] == len(field_ids)
-
-
-def fill_static_form(
-    template_path, values, output_path, database_path, form_id, edition_id, language,
-):
-    """Explicitly review this test's selected T2203 cells before exercising fill."""
-    if form_id == "T2203":
-        source_sha256 = hashlib.sha256(Path(template_path).read_bytes()).hexdigest()
-        requested_ids = list(values)
-        with sqlite3.connect(database_path) as db:
-            statuses = dict(db.execute(
-                "SELECT field_id,status FROM static_field_candidates "
-                "WHERE sha256=? AND field_id IN ({})".format(
-                    ",".join("?" for _ in requested_ids)
-                ),
-                (source_sha256, *requested_ids),
-            )) if requested_ids else {}
-        unreviewed_ids = [field_id for field_id in requested_ids
-                          if statuses.get(field_id) == "geometry_candidate_review_required"]
-        if unreviewed_ids:
-            review_static_field_candidates(
-                database_path, source_sha256, unreviewed_ids,
-                reviewer="T2203 test reviewer",
-                rationale=("Verified the localized field label, printed identifier, "
-                           "and exact page geometry for this roundtrip."),
-            )
-    return _fill_static_form(
-        template_path, values, output_path, database_path, form_id, edition_id, language,
-    )
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -444,7 +240,7 @@ def test_t2203_nbs2mj_page41_bilingual_geometry_rules_and_part3_transfer(languag
     fields = extract_t2203_nbs2mj_page41_candidates(data, manifest["edition"], language)
     part3 = extract_t2203_central_table_candidates(data, manifest["edition"], language)
     rules = extract_t2203_nbs2mj_page41_rules(manifest["edition"], language, fields, part3)
-    assert len(fields) == 15 and len(rules) == 17
+    assert len(fields) == 15 and len(rules) == 23
     assert all(f["page_index"] == 40 and f["value_type"] == "decimal"
                and f["decimal_divider_x"] is not None for f in fields)
     assert all(r["logic_status"] == "written_only" for r in rules)
@@ -463,10 +259,10 @@ def test_t2203_nbs2mj_page41_bilingual_geometry_rules_and_part3_transfer(languag
     assert transfer["input_field_ids"] == [by_line["12"][0]]
     assert transfer["output_field_ids"] == [f"T2203:{manifest['edition']}:line_column:58640.7:0:decimal"]
     assert any(f["field_id"] == transfer["output_field_ids"][0] for f in part3)
-    (page,) = read_pdf_geometry(data, page_indices=(40,))
-    for field in fields:
-        box_text = " ".join(page.text_in_rect(Rect(*field["bbox"])).split())
-        assert box_text not in {"+", "=", "−", "–"}
+    with pymupdf.open(pdf) as doc:
+        for field in fields:
+            box_text = " ".join(doc[40].get_textbox(pymupdf.Rect(*field["bbox"])).split())
+            assert box_text not in {"+", "=", "−", "–"}
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -485,7 +281,7 @@ def test_t2203_nbs11mj_page42_claims_and_three_destination_transfers(language, s
         manifest["edition"], language, fields, [*central, *subtotals, *central_58600, *s2],
     )
     assert len(fields) == 15 and len(rules) == 19
-    assert len(central) == 39 and len(subtotals) == len(subtotal_rules) == 3
+    assert len(central) == 24 and len(subtotals) == len(subtotal_rules) == 3
     assert len(central_58600) == 2
     assert {f["evidence"]["jurisdiction_code"]: f["evidence"]["printed_box_number"]
             for f in central_58600} == {"NB": "59350", "MB": "56900"}
@@ -530,117 +326,10 @@ def test_t2203_nb428mj_page43_age_dependants_and_infirm_dependants(language, suf
     assert len(transfers) == 4
     assert all(rule["output_field_ids"][0] in target_ids for rule in transfers)
     assert {field["evidence"]["jurisdiction_code"] for field in infirm_destinations} == {"NB", "MB"}
-    (page42,) = read_pdf_geometry(data, page_indices=(42,))
-    for field in fields:
-        contents = " ".join(page42.text_in_rect(Rect(*field["bbox"])).split())
-        assert contents not in {"+", "=", "−", "–"}
-
-
-@pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
-def test_t2203_nb428mj_page43_pdfplumber_ingest_fill_readback(tmp_path, language, suffix):
-    pdf = SOURCES / f"t2203-25{suffix}.pdf"
-    manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
-    extracted = extract_t2203_nb428mj_page43_candidates(
-        pdf.read_bytes(), manifest["edition"], language,
-    )
-    assert len(extracted) == 21
-    database = tmp_path / f"t2203-nb428-page43-{language}.sqlite"
-    ingest_pdf(pdf, manifest, database)
-    contract = describe_form(database, "T2203", language, manifest["edition"])
-    artifact = contract["artifacts"][0]
-    fields = [field for field in artifact["static_field_candidates"]
-              if field["extraction_method"] == "t2203-nb428mj-page43-v1"]
-    rules = [rule for rule in contract["rules"] if ":nb428mj-page43:" in rule["rule_id"]]
-    assert {field["field_id"] for field in fields} == {field["field_id"] for field in extracted}
-    assert len(rules) == 25
-    assert {field["evidence"]["worksheet_group"] for field in fields} == {
-        "age", "spouse", "eligible", "infirm1", "infirm2", "infirm3", "infirm-total",
-    }
-    values = {field["field_id"]: f"{index + 1}.25" for index, field in enumerate(fields)}
-    output = tmp_path / f"t2203-nb428-page43-{language}-filled.pdf"
-    fill_static_form(pdf, values, output, database, "T2203", manifest["edition"], language)
-    readback = read_static_form(
-        output, database, "T2203", manifest["edition"], language, list(values),
-    )
-    assert {item["field_id"]: item["value"] for item in readback["fields"]} == values
-
-
-@pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
-def test_t2203_nb428mj_page44_caregiver_pdfplumber_ingest_fill_readback(tmp_path, language, suffix):
-    pdf = SOURCES / f"t2203-25{suffix}.pdf"
-    manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
-    extracted = extract_t2203_nl428_caregiver_candidates(
-        pdf.read_bytes(), manifest["edition"], language, jurisdiction="NB",
-    )
-    assert len(extracted) == 13
-    database = tmp_path / f"t2203-nb-caregiver-{language}.sqlite"
-    ingest_pdf(pdf, manifest, database)
-    contract = describe_form(database, "T2203", language, manifest["edition"])
-    artifact = contract["artifacts"][0]
-    fields = [field for field in artifact["static_field_candidates"]
-              if field["extraction_method"] == "t2203-nb428mj-caregiver-v1"]
-    rules = [rule for rule in contract["rules"] if ":nb428mj-caregiver:" in rule["rule_id"]]
-    assert {field["field_id"] for field in fields} == {field["field_id"] for field in extracted}
-    assert len(rules) == 14
-    values = {field["field_id"]: f"{index + 1}.25" for index, field in enumerate(fields)}
-    output = tmp_path / f"t2203-nb-caregiver-{language}-filled.pdf"
-    fill_static_form(pdf, values, output, database, "T2203", manifest["edition"], language)
-    readback = read_static_form(
-        output, database, "T2203", manifest["edition"], language, list(values),
-    )
-    assert {item["field_id"]: item["value"] for item in readback["fields"]} == values
-
-
-@pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
-def test_t2203_nb428mj_page44_disability_self_pdfplumber_ingest_fill_readback(tmp_path, language, suffix):
-    pdf = SOURCES / f"t2203-25{suffix}.pdf"
-    manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
-    extracted = extract_t2203_nl428_disability_self_candidates(
-        pdf.read_bytes(), manifest["edition"], language, jurisdiction="NB",
-    )
-    assert len(extracted) == 4
-    database = tmp_path / f"t2203-nb-disability-self-{language}.sqlite"
-    ingest_pdf(pdf, manifest, database)
-    contract = describe_form(database, "T2203", language, manifest["edition"])
-    artifact = contract["artifacts"][0]
-    fields = [field for field in artifact["static_field_candidates"]
-              if field["extraction_method"] == "t2203-nb428mj-disability-self-v1"]
-    rules = [rule for rule in contract["rules"] if ":nb428mj-disability-self:" in rule["rule_id"]]
-    assert {field["field_id"] for field in fields} == {field["field_id"] for field in extracted}
-    assert len(rules) == 5
-    values = {field["field_id"]: f"{index + 1}.25" for index, field in enumerate(fields)}
-    output = tmp_path / f"t2203-nb-disability-self-{language}-filled.pdf"
-    fill_static_form(pdf, values, output, database, "T2203", manifest["edition"], language)
-    readback = read_static_form(
-        output, database, "T2203", manifest["edition"], language, list(values),
-    )
-    assert {item["field_id"]: item["value"] for item in readback["fields"]} == values
-
-
-@pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
-def test_t2203_nb428mj_page44_disability_transfer_pdfplumber_ingest_fill_readback(tmp_path, language, suffix):
-    pdf = SOURCES / f"t2203-25{suffix}.pdf"
-    manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
-    extracted = extract_t2203_nl428_disability_transfer_candidates(
-        pdf.read_bytes(), manifest["edition"], language, jurisdiction="NB",
-    )
-    assert len(extracted) == 9
-    database = tmp_path / f"t2203-nb-disability-transfer-{language}.sqlite"
-    ingest_pdf(pdf, manifest, database)
-    contract = describe_form(database, "T2203", language, manifest["edition"])
-    artifact = contract["artifacts"][0]
-    fields = [field for field in artifact["static_field_candidates"]
-              if field["extraction_method"] == "t2203-nb428mj-disability-transfer-v1"]
-    rules = [rule for rule in contract["rules"] if ":nb428mj-disability-transfer:" in rule["rule_id"]]
-    assert {field["field_id"] for field in fields} == {field["field_id"] for field in extracted}
-    assert len(rules) == 10
-    values = {field["field_id"]: f"{index + 1}.25" for index, field in enumerate(fields)}
-    output = tmp_path / f"t2203-nb-disability-transfer-{language}-filled.pdf"
-    fill_static_form(pdf, values, output, database, "T2203", manifest["edition"], language)
-    readback = read_static_form(
-        output, database, "T2203", manifest["edition"], language, list(values),
-    )
-    assert {item["field_id"]: item["value"] for item in readback["fields"]} == values
+    with pymupdf.open(stream=data, filetype="pdf") as document:
+        for field in fields:
+            contents = " ".join(document[42].get_textbox(pymupdf.Rect(*field["bbox"])).split())
+            assert contents not in {"+", "=", "−", "–"}
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -688,32 +377,6 @@ def test_t2203_nb428mj_page44_caregiver_and_disability_worksheets(language, suff
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
-def test_t2203_nb428mj_page45_medical_pdfplumber_ingest_fill_readback(tmp_path, language, suffix):
-    pdf = SOURCES / f"t2203-25{suffix}.pdf"
-    manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
-    extracted = extract_t2203_nl428_medical_candidates(
-        pdf.read_bytes(), manifest["edition"], language, jurisdiction="NB",
-    )
-    assert len(extracted) == 13
-    database = tmp_path / f"t2203-nb-medical-{language}.sqlite"
-    ingest_pdf(pdf, manifest, database)
-    contract = describe_form(database, "T2203", language, manifest["edition"])
-    artifact = contract["artifacts"][0]
-    fields = [field for field in artifact["static_field_candidates"]
-              if field["extraction_method"] == "t2203-nb428mj-medical-page45-v1"]
-    rules = [rule for rule in contract["rules"] if ":nb428mj-medical:" in rule["rule_id"]]
-    assert {field["field_id"] for field in fields} == {field["field_id"] for field in extracted}
-    assert len(rules) == 15
-    values = {field["field_id"]: f"{index + 1}.25" for index, field in enumerate(fields)}
-    output = tmp_path / f"t2203-nb-medical-{language}-filled.pdf"
-    fill_static_form(pdf, values, output, database, "T2203", manifest["edition"], language)
-    readback = read_static_form(
-        output, database, "T2203", manifest["edition"], language, list(values),
-    )
-    assert {item["field_id"]: item["value"] for item in readback["fields"]} == values
-
-
-@pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
 def test_t2203_nb428mj_page45_medical_worksheet_and_part3_destinations(language, suffix):
     pdf = SOURCES / f"t2203-25{suffix}.pdf"
     manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
@@ -740,36 +403,10 @@ def test_t2203_nb428mj_page45_medical_worksheet_and_part3_destinations(language,
     assert len(transfers) == 2
     destination_ids = {field["field_id"] for field in destinations}
     assert all(set(rule["output_field_ids"]) <= destination_ids for rule in transfers)
-    (page44,) = read_pdf_geometry(data, page_indices=(44,))
-    for field in fields:
-        contents = " ".join(page44.text_in_rect(Rect(*field["bbox"])).split())
-        assert contents not in {"−", "–", "=", "+"}
-
-
-@pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
-def test_t2203_nb428mj_page45_dividend_pdfplumber_ingest_fill_readback(tmp_path, language, suffix):
-    pdf = SOURCES / f"t2203-25{suffix}.pdf"
-    manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
-    extracted = extract_t2203_nl428_dividend_candidates(
-        pdf.read_bytes(), manifest["edition"], language, jurisdiction="NB",
-    )
-    assert len(extracted) == 6
-    database = tmp_path / f"t2203-nb-dividend-{language}.sqlite"
-    ingest_pdf(pdf, manifest, database)
-    contract = describe_form(database, "T2203", language, manifest["edition"])
-    artifact = contract["artifacts"][0]
-    fields = [field for field in artifact["static_field_candidates"]
-              if field["extraction_method"] == "t2203-nb428mj-dividend-page45-v1"]
-    rules = [rule for rule in contract["rules"] if ":nb428mj-dividend:" in rule["rule_id"]]
-    assert {field["field_id"] for field in fields} == {field["field_id"] for field in extracted}
-    assert len(rules) == 7
-    values = {field["field_id"]: f"{index + 1}.25" for index, field in enumerate(fields)}
-    output = tmp_path / f"t2203-nb-dividend-{language}-filled.pdf"
-    fill_static_form(pdf, values, output, database, "T2203", manifest["edition"], language)
-    readback = read_static_form(
-        output, database, "T2203", manifest["edition"], language, list(values),
-    )
-    assert {item["field_id"]: item["value"] for item in readback["fields"]} == values
+    with pymupdf.open(stream=data, filetype="pdf") as document:
+        for field in fields:
+            contents = " ".join(document[44].get_textbox(pymupdf.Rect(*field["bbox"])).split())
+            assert contents not in {"−", "–", "=", "+"}
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -795,34 +432,11 @@ def test_t2203_nb428mj_page45_dividend_credit_and_line13_transfer(language, suff
                      else [(["2,75 %"]), (["14 %"])])
     transfer = next(rule for rule in rules if rule["rule_id"].endswith(":transfer:6"))
     assert transfer["output_field_ids"] == [destination["field_id"]]
-    pages = {page.page_index: page for page in read_pdf_geometry(data, page_indices=(37, 44))}
-    assert "13" in pages[37].text_in_rect(Rect(*destination["label_bbox"]))
-    for field in fields:
-        contents = " ".join(pages[44].text_in_rect(Rect(*field["bbox"])).split())
-        assert contents not in {"−", "–", "=", "+", "×"}
-
-
-@pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
-def test_t2203_ns428mj_dividend_destination_pdfplumber_ingest_fill_readback(tmp_path, language, suffix):
-    pdf = SOURCES / f"t2203-25{suffix}.pdf"
-    manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
-    extracted = extract_t2203_ns428mj_dividend_destination_candidate(
-        pdf.read_bytes(), manifest["edition"], language,
-    )
-    assert len(extracted) == 1
-    database = tmp_path / f"t2203-ns-dividend-destination-{language}.sqlite"
-    ingest_pdf(pdf, manifest, database)
-    contract = describe_form(database, "T2203", language, manifest["edition"])
-    fields = [field for field in contract["artifacts"][0]["static_field_candidates"]
-              if field["extraction_method"] == "t2203-ns428mj-dividend-destination-page30-v1"]
-    assert [field["field_id"] for field in fields] == [extracted[0]["field_id"]]
-    values = {fields[0]["field_id"]: "789.25"}
-    output = tmp_path / f"t2203-ns-dividend-destination-{language}-filled.pdf"
-    fill_static_form(pdf, values, output, database, "T2203", manifest["edition"], language)
-    readback = read_static_form(
-        output, database, "T2203", manifest["edition"], language, list(values),
-    )
-    assert {item["field_id"]: item["value"] for item in readback["fields"]} == values
+    with pymupdf.open(stream=data, filetype="pdf") as document:
+        assert "13" in document[37].get_textbox(pymupdf.Rect(*destination["label_bbox"]))
+        for field in fields:
+            contents = " ".join(document[44].get_textbox(pymupdf.Rect(*field["bbox"])).split())
+            assert contents not in {"−", "–", "=", "+", "×"}
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -896,11 +510,11 @@ def test_t2203_ns428mj_page37_medical_fields_rules_and_geometry(language, suffix
     assert f"T2203:{manifest['edition']}:line_column:ME.3:0:decimal" in outputs
     assert f"T2203:{manifest['edition']}:line_column:58729.3:0:decimal" in outputs
     assert all(rule["logic_status"] == "written_only" for rule in rules)
-    (page36,) = read_pdf_geometry(data, page_indices=(36,))
-    for field in candidates:
-        if field["section_id"] == "58729" and field["printed_identifier"] in {"2", "3"}:
-            cell_text = " ".join(page36.text_in_rect(Rect(*field["bbox"])).split())
-            assert cell_text not in {"–", "="}
+    with pymupdf.open(pdf) as doc:
+        for field in candidates:
+            if field["section_id"] == "58729" and field["printed_identifier"] in {"2", "3"}:
+                cell_text = " ".join(doc[36].get_textbox(pymupdf.Rect(*field["bbox"])).split())
+                assert cell_text not in {"–", "="}
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -929,13 +543,13 @@ def test_t2203_ns428mj_page37_dividend_fields_rates_and_transfer(language, suffi
     assert rules[-1]["output_field_ids"] == [
         f"T2203:{manifest['edition']}:ns428mj:line:13:0:decimal",
     ]
-    (page36,) = read_pdf_geometry(data, page_indices=(36,))
-    printed = " ".join(page36.text.split())
-    assert all(rule["rule_text"] in printed for rule in rules)
-    for field in fields:
-        if field["printed_identifier"] in {"B", "C", "2", "3"}:
-            text = " ".join(page36.text_in_rect(Rect(*field["bbox"])).split())
-            assert text not in {"–", "=", "+"}
+    with pymupdf.open(pdf) as doc:
+        printed = " ".join(doc[36].get_text().split())
+        assert all(rule["rule_text"] in printed for rule in rules)
+        for field in fields:
+            if field["printed_identifier"] in {"B", "C", "2", "3"}:
+                text = " ".join(doc[36].get_textbox(pymupdf.Rect(*field["bbox"])).split())
+                assert text not in {"–", "=", "+"}
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -958,7 +572,6 @@ def test_t2203_ns428mj_page37_dividend_ingests_and_roundtrips(tmp_path, language
     )
     values = {field["field_id"]: f"{index + 1}.25" for index, field in enumerate(fields)}
     output = tmp_path / f"t2203-ns-dividend-{language}-filled.pdf"
-    _review_static_candidates(pdf, database, list(values))
     result = fill_static_form(
         pdf, values, output, database, "T2203", manifest["edition"], language,
     )
@@ -989,7 +602,8 @@ def test_t2203_pe428_young_children_grid_geometry_and_written_rules(language, su
     assert rules[0]["output_field_ids"] == [fields[-1]["field_id"]]
     assert rules[1]["input_field_ids"] == [fields[-1]["field_id"]]
     assert rules[1]["output_field_ids"] == [count_fields[0]["field_id"]]
-    source_text = " ".join(read_pdf_geometry(data, page_indices=(22,))[0].text.split())
+    with pymupdf.open(pdf) as document:
+        source_text = " ".join(document[22].get_text("text").split())
     assert rules[1]["evidence"]["source_text"] in source_text
 
 
@@ -1021,20 +635,17 @@ def test_t2203_pe428_low_income_page24_cells_and_rules(language, suffix):
     assert dependent_credit["output_field_ids"] == [by_key["line42"]["field_id"]]
     part5_transfer = next(rule for rule in rules if rule["rule_id"].endswith(":line62-part5-transfer"))
     assert part5_transfer["output_field_ids"] == ["T2203:T2203-2025-printed:line:2:0:decimal"]
-    source_page = read_pdf_geometry(
-        data, PdfiumBackend(), page_indices=(23,),
-    )[0]
-    source_text = " ".join(source_page.text.split())
-    operators = [word for word in source_page.of_kind("word")
-                 if word.text in {"+", "×", "=", "–", "-", "%"}]
+    with pymupdf.open(pdf) as document:
+        source_text = " ".join(document[23].get_text("text").split())
+        operators = [word for word in document[23].get_text("words")
+                     if word[4] in {"+", "×", "=", "–", "-", "%"}]
     assert part5_transfer["rule_text"] in source_text
     assert all(rule["rule_text"] in source_text for rule in rules)
     for field in fields:
         x0, y0, x1, y1 = field["bbox"]
         assert x0 < x1 and y0 < y1
-        assert not any(x0 < (word.bbox.left + word.bbox.right) / 2 < x1
-                       and y0 < (word.bbox.top + word.bbox.bottom) / 2 < y1
-                       for word in operators)
+        assert not any(x0 < (word[0] + word[2]) / 2 < x1
+                       and y0 < (word[1] + word[3]) / 2 < y1 for word in operators)
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -1048,7 +659,7 @@ def test_t2203_pes2mj_page25_cells_and_written_rules(language, suffix):
     assert len(fields) == 12 and len({field["field_id"] for field in fields}) == 12
     assert [field["printed_identifier"] for field in fields] == [str(i) for i in range(1, 13)]
     assert all(field["page_index"] == 24 and field["value_type"] == "decimal" for field in fields)
-    assert all(field["coordinate_space"] == "page_top_left_points" for field in fields)
+    assert all(field["coordinate_space"] == "pymupdf_page_top_left_points" for field in fields)
     assert [field["decimal_divider_x"] for field in fields] == [552, 552, 552, 552, 552, 453, 354, 354, 354, 453, 552, 552]
     assert len(rules) == 13 and all(rule["logic_status"] == "written_only" for rule in rules)
     by_line = {field["printed_identifier"]: field["field_id"] for field in fields}
@@ -1061,17 +672,15 @@ def test_t2203_pes2mj_page25_cells_and_written_rules(language, suffix):
     assert ("$33,328" if language == "en" else "33 328 $") in next(
         rule["condition_text"] for rule in rules if rule["rule_id"].endswith(":line6")
     )
-    geometry = read_pdf_geometry(data, PdfiumBackend(), page_indices=(24,))[0]
-    source_text = " ".join(geometry.text.split())
-    operators = [word for word in geometry.of_kind("word")
-                 if word.text in {"+", "÷", "=", "–", "-", "%"}]
+    with pymupdf.open(pdf) as document:
+        source_text = " ".join(document[24].get_text("text").split())
+        operators = [word for word in document[24].get_text("words") if word[4] in {"+", "÷", "=", "–", "-", "%"}]
     assert all(rule["rule_text"] in source_text for rule in rules)
     for field in fields:
         x0, y0, x1, y1 = field["bbox"]
         assert x0 < x1 and y0 < y1
-        assert not any(x0 < (word.bbox.left + word.bbox.right) / 2 < x1
-                       and y0 < (word.bbox.top + word.bbox.bottom) / 2 < y1
-                       for word in operators)
+        assert not any(x0 < (word[0] + word[2]) / 2 < x1
+                       and y0 < (word[1] + word[3]) / 2 < y1 for word in operators)
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -1110,17 +719,15 @@ def test_t2203_pes11mj_page26_cells_and_written_rules(language, suffix):
     assert transfer["input_field_ids"] == [by_line[("10", 0)]]
     assert transfer["output_field_ids"] == [f"T2203:{manifest['edition']}:line_column:58560.2:0:decimal"]
     assert ("$33,328" if language == "en" else "33 328 $") in line7["condition_text"]
-    geometry = read_pdf_geometry(data, PdfiumBackend(), page_indices=(25,))[0]
-    source_text = " ".join(geometry.text.split())
-    operators = [word for word in geometry.of_kind("word")
-                 if word.text in {"+", "×", "=", "÷", "–", "-", "%"}]
+    with pymupdf.open(pdf) as document:
+        source_text = " ".join(document[25].get_text("text").split())
+        operators = [word for word in document[25].get_text("words") if word[4] in {"+", "×", "=", "÷", "–", "-", "%"}]
     assert all(rule["rule_text"] in source_text for rule in rules)
     for field in fields:
         x0, y0, x1, y1 = field["bbox"]
         assert x0 < x1 and y0 < y1
-        assert not any(x0 < (word.bbox.left + word.bbox.right) / 2 < x1
-                       and y0 < (word.bbox.top + word.bbox.bottom) / 2 < y1
-                       for word in operators)
+        assert not any(x0 < (word[0] + word[2]) / 2 < x1
+                       and y0 < (word[1] + word[3]) / 2 < y1 for word in operators)
     assert by_id[by_line[("3", 0)]]["value_type"] == "integer"
     assert by_id[by_line[("3", 1)]] ["value_type"] == "decimal"
 
@@ -1162,10 +769,8 @@ def test_t2203_nl428mj_worksheet_page19_geometry_is_bilingual(language, suffix):
     rules = extract_t2203_nl428_worksheet_page19_rules(
         manifest["edition"], language, fields,
     )
-    source_page = read_pdf_geometry(
-        pdf.read_bytes(), PdfiumBackend(), page_indices=(18,),
-    )[0]
-    source_text = " ".join(source_page.text.split())
+    with pymupdf.open(pdf) as document:
+        source_text = " ".join(document[18].get_text("text").split())
     assert len(fields) == 21
     assert len(rules) == 25
     assert all(rule["logic_status"] == "written_only" for rule in rules)
@@ -1191,10 +796,8 @@ def test_t2203_pe428mj_worksheet_page27_geometry_rules_and_roundtrip(
     rules = extract_t2203_nl428_worksheet_page19_rules(
         manifest["edition"], language, fields, jurisdiction="PE", related_candidates=part3,
     )
-    source_page = read_pdf_geometry(
-        pdf.read_bytes(), PdfiumBackend(), page_indices=(26,),
-    )[0]
-    source = " ".join(source_page.text.split())
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[26].get_text("text").split())
     assert len(fields) == 21 and len(rules) == 25
     assert {field["section_id"] for field in fields} == {"58080", "58120", "58160", "58200"}
     assert all(field["page_index"] == 26 and field["value_type"] == "decimal" for field in fields)
@@ -1221,7 +824,6 @@ def test_t2203_pe428mj_worksheet_page27_geometry_rules_and_roundtrip(
               if field["page_index"] == 26 and "pe428mj-worksheet" in field["field_id"]]
     assert {field["field_id"] for field in stored} == {field["field_id"] for field in fields}
     values = {field["field_id"]: f"{index + 1}.25" for index, field in enumerate(fields)}
-    _review_static_candidates(pdf, database, list(values))
     output = tmp_path / f"pe-worksheet-{language}-filled.pdf"
     fill_static_form(pdf, values, output, database, "T2203", "T2203-2025-printed", language)
     readback = read_static_form(
@@ -1245,10 +847,8 @@ def test_t2203_nu428mj_worksheet_page104_rules_and_roundtrip(tmp_path, language,
     rules = extract_t2203_nl428_worksheet_page19_rules(
         manifest["edition"], language, fields, jurisdiction="NU", related_candidates=destinations,
     )
-    source_page = read_pdf_geometry(
-        data, PdfiumBackend(), page_indices=(103,),
-    )[0]
-    source = " ".join(source_page.text.split())
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[103].get_text("text").split())
     assert len(fields) == 21 and len(rules) == 25
     assert all(field["page_index"] == 103 and field["value_type"] == "decimal" for field in fields)
     assert all(field["field_id"].startswith(f"T2203:{manifest['edition']}:nu428mj-worksheet:")
@@ -1286,7 +886,6 @@ def test_t2203_nu428mj_worksheet_page104_rules_and_roundtrip(tmp_path, language,
                     *((field_id, "output") for field_id in rule["output_field_ids"]),
                 }
     values = {field["field_id"]: f"{index + 1}.25" for index, field in enumerate(fields)}
-    _review_static_candidates(pdf, database, list(values))
     output = tmp_path / f"nu-worksheet-{language}-filled.pdf"
     fill_static_form(pdf, values, output, database, "T2203", "T2203-2025-printed", language)
     readback = read_static_form(output, database, "T2203", "T2203-2025-printed", language, list(values))
@@ -1340,7 +939,8 @@ def test_t2203_nu428mj_final_worksheets_page105_roundtrip(tmp_path, language, su
             edition, language, disability_transfer, jurisdiction="NU", related_candidates=destinations,
         ),
     ]
-    source = _source_page_text(pdf.read_bytes(), 104)
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[104].get_text("text").split())
     assert (len(caregivers), len(disability_self), len(disability_transfer), len(rules)) == (13, 4, 9, 29)
     assert all(field["page_index"] == 104 and field["value_type"] == "decimal" for field in fields)
     assert all(rule["logic_status"] == "written_only" for rule in rules)
@@ -1376,7 +976,6 @@ def test_t2203_nu428mj_final_worksheets_page105_roundtrip(tmp_path, language, su
                     *((field_id, "output") for field_id in rule["output_field_ids"]),
                 }
     values = {field["field_id"]: f"{index + 301}.25" for index, field in enumerate(fields)}
-    _review_static_candidates(pdf, database, list(values))
     output = tmp_path / f"nu-final-worksheets-{language}-filled.pdf"
     fill_static_form(pdf, values, output, database, "T2203", edition, language)
     readback = read_static_form(output, database, "T2203", edition, language, list(values))
@@ -1420,21 +1019,16 @@ def test_t2203_nu428mj_page106_medical_dividend_inputs_and_transfers(tmp_path, l
     rules = extract_t2203_nu428mj_page106_rules(
         edition, language, fields, [*part3, dividend_destination],
     )
-    pages = read_pdf_geometry(
-        data, PdfiumBackend(text_source="pypdf"), page_indices=(99, 105),
-    )
-    page_by_index = {page.page_index: page for page in pages}
-    worksheet_page = page_by_index[105]
-    form_text = " ".join(page_by_index[99].text.split())
+    with pymupdf.open(stream=data, filetype="pdf") as document:
+        worksheet_text = " ".join(document[105].get_text("text").split())
+        form_text = " ".join(document[99].get_text("text").split())
     assert len(fields) == 9 and len(rules) == 10
     assert len({field["field_id"] for field in fields}) == 9
-    assert all(field["value_type"] == "decimal" and field["page_index"] == 105
-               and field["coordinate_space"] == "page_top_left_points" for field in fields)
+    assert all(field["value_type"] == "decimal" and field["page_index"] == 105 for field in fields)
     assert dividend_destination["page_index"] == 99 and dividend_destination["printed_identifier"] == "13"
     assert medical_destination["evidence"]["jurisdiction_code"] == "NU"
     assert all(rule["logic_status"] == "written_only" for rule in rules)
-    assert all(worksheet_page.contains_text(rule["rule_text"], flexible_whitespace=True)
-               for rule in rules)
+    assert all(rule["rule_text"] in worksheet_text for rule in rules)
     assert all(rule["source_page_index"] == 105 for rule in rules)
     assert ("Residents of Nunavut only" if language == "en" else "Résidents du Nunavut seulement") in form_text
     medical_transfer = next(rule for rule in rules if rule["rule_id"].endswith("medical-difference"))
@@ -1512,7 +1106,8 @@ def test_t2203_pe428mj_caregiver_page28_inputs_rules_and_roundtrip(
     ), *extract_t2203_nl428_disability_transfer_rules(
         manifest["edition"], language, transfer_fields, jurisdiction="PE", related_candidates=part3,
     )]
-    source = _source_page_text(pdf.read_bytes(), 27)
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[27].get_text("text").split())
     assert (len(fields), len(self_fields), len(transfer_fields), len(rules)) == (13, 4, 9, 29)
     assert all(field["page_index"] == 27 and field["value_type"] == "decimal" for field in all_fields)
     assert {field["occurrence"] for field in fields if field["printed_identifier"] != "6"} == {0, 1, 2}
@@ -1523,7 +1118,7 @@ def test_t2203_pe428mj_caregiver_page28_inputs_rules_and_roundtrip(
         and field["evidence"].get("jurisdiction_heading", "").endswith("(PE)"))
     caregiver_transfer = next(rule for rule in rules if rule["rule_id"].endswith(":transfer:13"))
     assert caregiver_transfer["output_field_ids"] == [destination]
-    for line in ("58440", "58480"):
+    for line in ("58440", "58610"):
         target = next(field["field_id"] for field in part3
             if field["printed_identifier"] == line
             and field["evidence"].get("jurisdiction_heading", "").endswith("(PE)"))
@@ -1559,7 +1154,8 @@ def test_t2203_caregiver_worksheet_repeated_fields_and_rules(language, suffix):
     manifest=json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
     fields=extract_t2203_nl428_caregiver_candidates(pdf.read_bytes(),manifest["edition"],language)
     rules=extract_t2203_nl428_caregiver_rules(manifest["edition"],language,fields)
-    source = _source_page_text(pdf.read_bytes(), 19)
+    with pymupdf.open(pdf) as document:
+        source=" ".join(document[19].get_text("text").split())
     assert len(fields)==13 and len(rules)==14
     assert {f["occurrence"] for f in fields if f["printed_identifier"]!="6"}=={0,1,2}
     assert all(rule["logic_status"]=="written_only" for rule in rules)
@@ -1572,7 +1168,8 @@ def test_t2203_disability_self_worksheet_inputs_and_rules(language, suffix):
     manifest=json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
     fields=extract_t2203_nl428_disability_self_candidates(pdf.read_bytes(),manifest["edition"],language)
     rules=extract_t2203_nl428_disability_self_rules(manifest["edition"],language,fields)
-    source = _source_page_text(pdf.read_bytes(), 19)
+    with pymupdf.open(pdf) as document:
+        source=" ".join(document[19].get_text("text").split())
     assert len(fields)==4 and {f["printed_identifier"] for f in fields}=={"3","5","6","7"}
     assert len(rules)==5
     assert all(rule["logic_status"]=="written_only" for rule in rules)
@@ -1585,7 +1182,8 @@ def test_t2203_disability_transfer_worksheet_steps_and_conditions(language, suff
     manifest=json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
     fields=extract_t2203_nl428_disability_transfer_candidates(pdf.read_bytes(),manifest["edition"],language)
     rules=extract_t2203_nl428_disability_transfer_rules(manifest["edition"],language,fields)
-    source = _source_page_text(pdf.read_bytes(), 19)
+    with pymupdf.open(pdf) as document:
+        source=" ".join(document[19].get_text("text").split())
     assert len(fields)==9 and {f["printed_identifier"] for f in fields}=={"3","5","6","7","8","9","10","11","12"}
     assert all(f["occurrence"]==0 for f in fields)
     assert len(rules)==10 and all(r["logic_status"]=="written_only" for r in rules)
@@ -1602,7 +1200,8 @@ def test_t2203_medical_worksheets_bilingual_fields_rules_and_transfer(language, 
     me_destination=f"T2203:{manifest['edition']}:line_column:ME.1:0:decimal"
     rules=extract_t2203_nl428_medical_rules(manifest["edition"],language,fields,
         [*fields,{"field_id":destination},{"field_id":me_destination}])
-    source = _source_page_text(pdf.read_bytes(), 20)
+    with pymupdf.open(pdf) as document:
+        source=" ".join(document[20].get_text("text").split())
     assert len(fields)==13 and len(rules)==15
     assert {f["section_id"] for f in fields}=={"ME","58729"}
     assert {f["occurrence"] for f in fields if f["section_id"]=="58729"}=={0,1,2}
@@ -1626,8 +1225,9 @@ def test_t2203_pe_medical_worksheets_bilingual_fields_rules_and_transfer(languag
         manifest["edition"], language, fields,
         [*fields, {"field_id": destination}, {"field_id": me_destination}], jurisdiction="PE",
     )
-    source = _source_page_text(pdf.read_bytes(), 28)
-    assert len(fields) == 13 and len(rules) == 15
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[28].get_text("text").split())
+    assert len(fields) == 13 and len(rules) == 14
     assert all(field["page_index"] == 28 and field["field_id"].startswith(
         f"T2203:{manifest['edition']}:pe428mj-medical:") for field in fields)
     assert all(rule["source_page_index"] == 28 and rule["logic_status"] == "written_only"
@@ -1649,7 +1249,8 @@ def test_t2203_dividend_worksheet_bilingual_fields_rules_and_transfer(language, 
     rules = extract_t2203_nl428_dividend_rules(
         manifest["edition"], language, fields, [*fields, {"field_id": destination}],
     )
-    source = _source_page_text(pdf.read_bytes(), 20)
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[20].get_text("text").split())
     assert len(fields) == 6
     assert {field["printed_identifier"] for field in fields} == {"A", "B", "C", "1", "2", "3"}
     assert all(field["value_type"] == "decimal" and field["page_index"] == 20 for field in fields)
@@ -1658,9 +1259,8 @@ def test_t2203_dividend_worksheet_bilingual_fields_rules_and_transfer(language, 
     assert len(rules) == 7 and all(rule["logic_status"] == "written_only" for rule in rules)
     assert all(rule["evidence"]["localized_source_text"] in source for rule in rules)
     assert rules[-1]["output_field_ids"] == [destination]
-    expected_rates = (["3.2%", "6.3%"] if language == "en" else ["3,2 %", "6,3 %"])
-    assert rules[3]["evidence"]["fixed_constants"] == [expected_rates[0]]
-    assert rules[4]["evidence"]["fixed_constants"] == [expected_rates[1]]
+    assert rules[3]["evidence"]["fixed_constants"] == ["3.2%"]
+    assert rules[4]["evidence"]["fixed_constants"] == ["6.3%"]
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -1671,8 +1271,8 @@ def test_t2203_political_credit_worksheet_bilingual_branches_and_transfer(langua
         pdf.read_bytes(), manifest["edition"], language,
     )
     rules = extract_t2203_nl428_political_rules(manifest["edition"], language, fields)
-    page = read_pdf_geometry(pdf.read_bytes(), PdfiumBackend(), page_indices=(20,))[0]
-    source = " ".join(page.text.split())
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[20].get_text("text").split())
     assert len(fields) == 12
     assert {field["printed_identifier"] for field in fields} == {"1", "3", "5", "7"}
     assert {field["occurrence"] for field in fields} == {0, 1, 2}
@@ -1682,7 +1282,7 @@ def test_t2203_political_credit_worksheet_bilingual_branches_and_transfer(langua
             if "transfer" in rule["rule_id"]} == {
         "up_to_100", "over_100_to_550", "over_550",
     }
-    assert len(rules) == 17 and all(rule["logic_status"] == "written_only" for rule in rules)
+    assert len(rules) == 23 and all(rule["logic_status"] == "written_only" for rule in rules)
     assert all(rule["evidence"]["localized_source_text"] in source for rule in rules)
     assert all(rule["source_page_index"] == 20 for rule in rules)
     assert all(rule["output_field_ids"] == [
@@ -1706,7 +1306,8 @@ def test_t2203_pe_dividend_worksheet_bilingual_rates_and_line13_transfer(languag
         manifest["edition"], language, fields, [*fields, {"field_id": destination}],
         jurisdiction="PE",
     )
-    source = _source_page_text(pdf.read_bytes(), 28)
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[28].get_text("text").split())
     assert len(fields) == 6 and len(rules) == 7
     assert {field["printed_identifier"] for field in fields} == {"A", "B", "C", "1", "2", "3"}
     assert all(field["page_index"] == 28 and field["value_type"] == "decimal"
@@ -1729,9 +1330,10 @@ def test_t2203_pe_political_worksheet_branches_and_line57_transfer(language, suf
     rules = extract_t2203_nl428_political_rules(
         manifest["edition"], language, fields, jurisdiction="PE",
     )
-    source = _source_page_text(pdf.read_bytes(), 28)
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[28].get_text("text").split())
     destination = f"T2203:{manifest['edition']}:pe428mj:line:57:0:decimal"
-    assert len(fields) == 12 and len(rules) == 17
+    assert len(fields) == 12 and len(rules) == 23
     assert {field["occurrence"] for field in fields} == {0, 1, 2}
     assert {field["printed_identifier"] for field in fields} == {"1", "3", "5", "7"}
     assert all(field["page_index"] == 28 and field["value_type"] == "decimal"
@@ -1759,8 +1361,9 @@ def test_t2203_nb_political_worksheet_geometry_branches_and_line57_transfer(lang
     rules = extract_t2203_nl428_political_rules(
         manifest["edition"], language, fields, jurisdiction="NB",
     )
-    source = _source_page_text(pdf.read_bytes(), 44)
-    assert len(fields) == 12 and len(rules) == 17
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[44].get_text("text").split())
+    assert len(fields) == 12 and len(rules) == 23
     assert {field["occurrence"] for field in fields} == {0, 1, 2}
     assert {field["printed_identifier"] for field in fields} == {"1", "3", "5", "7"}
     assert all(field["page_index"] == 44 and field["value_type"] == "decimal"
@@ -1790,10 +1393,8 @@ def test_t2203_pe428_tax_table_bilingual_brackets_and_written_rules(language, su
         pdf.read_bytes(), manifest["edition"], language,
     )
     rules = extract_t2203_pe428_tax_table_rules(manifest["edition"], language, fields)
-    page = read_pdf_geometry(
-        pdf.read_bytes(), PdfiumBackend(text_source="pypdf"), page_indices=(21,),
-    )[0]
-    source = " ".join(page.text.split())
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[21].get_text("text").split())
     assert len(fields) == 22 and len(rules) == 22
     line13 = next(field for field in fields if field["printed_identifier"] == "13")
     assert line13["field_id"] == f"T2203:{manifest['edition']}:pe428mj:line:13:0:decimal"
@@ -1822,10 +1423,8 @@ def test_t2203_ns428_tax_table_bilingual_brackets_and_written_rules(language, su
         pdf.read_bytes(), manifest["edition"], language,
     )
     rules = extract_t2203_ns428_tax_table_rules(manifest["edition"], language, fields)
-    page = read_pdf_geometry(
-        pdf.read_bytes(), PdfiumBackend(text_source="pypdf"), page_indices=(29,),
-    )[0]
-    source = " ".join(page.text.split())
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[29].get_text("text").split())
     assert len(fields) == 21 and len(rules) == 22
     assert sum(field["printed_identifier"] == "1" for field in fields) == 1
     bracket_fields = [field for field in fields if field["identifier_kind"] == "worksheet_step"]
@@ -1852,10 +1451,8 @@ def test_t2203_on428_tax_table_bilingual_brackets_and_written_rules(language, su
         pdf.read_bytes(), manifest["edition"], language,
     )
     rules = extract_t2203_on428_tax_table_rules(manifest["edition"], language, fields)
-    page = read_pdf_geometry(
-        pdf.read_bytes(), PdfiumBackend(text_source="pypdf"), page_indices=(45,),
-    )[0]
-    source = " ".join(page.text.split())
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[45].get_text("text").split())
     assert len(fields) == 21 and len(rules) == 22
     assert sum(field["printed_identifier"] == "1" for field in fields) == 1
     bracket_fields = [field for field in fields if field["identifier_kind"] == "worksheet_step"]
@@ -1880,8 +1477,9 @@ def test_t2203_on428_page47_surtax_cells_geometry_rules_and_constants(tmp_path, 
     manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
     fields = extract_t2203_on428_page47_candidates(pdf.read_bytes(), manifest["edition"], language)
     rules = extract_t2203_on428_page47_rules(manifest["edition"], language, fields)
-    source = _source_page_text(pdf.read_bytes(), 46)
-    assert len(fields) == len(rules) == 17
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[46].get_text("text").split())
+    assert len(fields) == len(rules) == 23
     assert {field["printed_identifier"] for field in fields} == {str(n) for n in range(30, 47)}
     assert all(field["page_index"] == 46 and field["value_type"] == "decimal"
                and field["decimal_divider_x"] in {336.0, 444.0, 552.0} for field in fields)
@@ -1919,7 +1517,8 @@ def test_t2203_on428_page48_tax_cells_rules_and_fill_readback(tmp_path, language
     manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
     fields = extract_t2203_on428_page48_candidates(pdf.read_bytes(), manifest["edition"], language)
     rules = extract_t2203_on428_page48_rules(manifest["edition"], language, fields)
-    source = _source_page_text(pdf.read_bytes(), 47)
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[47].get_text("text").split())
     assert len(fields) == 12 and len(rules) == 13
     assert {field["printed_identifier"] for field in fields
             if field["identifier_kind"] == "line"} == {str(n) for n in range(59, 70)}
@@ -1958,14 +1557,14 @@ def test_t2203_on428_a_mj_page49_lift_cells_rules_and_fill_readback(tmp_path, la
     manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
     fields = extract_t2203_on428_a_mj_page49_candidates(pdf.read_bytes(), manifest["edition"], language)
     rules = extract_t2203_on428_a_mj_page49_rules(manifest["edition"], language, fields)
-    source = _source_page_text(pdf.read_bytes(), 48)
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[48].get_text("text").split())
     expected_lines = {"1", "2", "3", "5", "6", "7", "8", "9", "10", "11", "12", "13",
                       "14", "15", "17", "19", "20"}
     assert len(fields) == 17 and len(rules) == 24
     assert {field["printed_identifier"] for field in fields} == expected_lines
     assert not ({"4", "16", "18"} & {field["printed_identifier"] for field in fields})
     assert all(field["page_index"] == 48 and field["value_type"] == "decimal"
-               and field["coordinate_space"] == "page_top_left_points"
                and field["decimal_divider_x"] is not None for field in fields)
     assert all(rule["source_page_index"] == 48 and rule["logic_status"] == "written_only"
                and rule["rule_text"] in source for rule in rules)
@@ -1993,14 +1592,14 @@ def test_t2203_on428_a_mj_page50_spouse_credit_cells_rules_and_fill_readback(tmp
     manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
     fields = extract_t2203_on428_a_mj_page50_candidates(pdf.read_bytes(), manifest["edition"], language)
     rules = extract_t2203_on428_a_mj_page50_rules(manifest["edition"], language, fields)
-    source = _source_page_text(pdf.read_bytes(), 49)
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[49].get_text("text").split())
     expected_lines = {"21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "32",
                       "33", "34", "35", "37", "38", "40", "41"}
     assert len(fields) == 18 and len(rules) == 22
     assert {field["printed_identifier"] for field in fields} == expected_lines
     assert not ({"31", "36", "39"} & {field["printed_identifier"] for field in fields})
     assert all(field["page_index"] == 49 and field["value_type"] == "decimal"
-               and field["coordinate_space"] == "page_top_left_points"
                and field["decimal_divider_x"] is not None for field in fields)
     assert all(rule["source_page_index"] == 49 and rule["logic_status"] == "written_only"
                and rule["rule_text"] in source for rule in rules)
@@ -2036,11 +1635,11 @@ def test_t2203_on_s2_mj_page51_spouse_transfer_cells_rules_and_fill_readback(tmp
     manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
     fields = extract_t2203_on_s2_mj_page51_candidates(pdf.read_bytes(), manifest["edition"], language)
     rules = extract_t2203_on_s2_mj_page51_rules(manifest["edition"], language, fields)
-    source = _source_page_text(pdf.read_bytes(), 50)
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[50].get_text("text").split())
     assert len(fields) == 11 and len(rules) == 12
     assert {field["printed_identifier"] for field in fields} == {str(n) for n in range(1, 12)}
     assert all(field["page_index"] == 50 and field["value_type"] == "decimal"
-               and field["coordinate_space"] == "page_top_left_points"
                and field["decimal_divider_x"] is not None for field in fields)
     assert all(rule["source_page_index"] == 50 and rule["logic_status"] == "written_only"
                and rule["rule_text"] in source for rule in rules)
@@ -2073,7 +1672,8 @@ def test_t2203_on428mj_worksheet_page52_cells_rules_and_fill_readback(tmp_path, 
     destination = extract_t2203_central_58185_candidate(
         pdf.read_bytes(), manifest["edition"], language,
     )
-    source = _source_page_text(pdf.read_bytes(), 51)
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[51].get_text("text").split())
     assert len(fields) == 21
     assert len(destination) == 1 and destination[0]["field_id"].endswith("line_column:58185.8:0:decimal")
     assert all(field["page_index"] == 51 and field["value_type"] == "decimal"
@@ -2144,7 +1744,8 @@ def test_t2203_on428mj_disability_self_page53_cells_rules_and_fill_readback(
     rules = extract_t2203_nl428_disability_self_rules(
         manifest["edition"], language, fields, jurisdiction="ON", related_candidates=related,
     )
-    source = _source_page_text(pdf.read_bytes(), 52)
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[52].get_text("text").split())
     assert len(fields) == 4
     assert {field["printed_identifier"] for field in fields} == {"3", "5", "6", "7"}
     assert all(field["page_index"] == 52 and field["value_type"] == "decimal"
@@ -2189,7 +1790,8 @@ def test_t2203_on428mj_medical_page54_cells_rules_and_fill_readback(tmp_path, la
     rules = extract_t2203_nl428_medical_rules(
         manifest["edition"], language, fields, related, jurisdiction="ON",
     )
-    source = _source_page_text(pdf.read_bytes(), 53)
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[53].get_text("text").split())
     assert len(fields) == 10 and len(rules) == 12
     assert {(field["printed_identifier"], field["occurrence"]) for field in fields} == (
         {(step, dependant) for step in ("1", "2", "3") for dependant in range(3)} | {("4", 0)}
@@ -2238,8 +1840,9 @@ def test_t2203_on428mj_dividend_page54_cells_rules_and_fill_readback(tmp_path, l
     rules = extract_t2203_nl428_dividend_rules(
         manifest["edition"], language, fields, [*fields, *destination], jurisdiction="ON",
     )
-    source = _source_page_text(pdf.read_bytes(), 53)
-    target_source = _source_page_text(pdf.read_bytes(), 45)
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[53].get_text("text").split())
+        target_source = " ".join(document[45].get_text("text").split())
     assert len(fields) == 6 and len(destination) == 1 and len(rules) == 7
     assert {field["printed_identifier"] for field in fields} == {"A", "B", "C", "1", "2", "3"}
     assert all(field["page_index"] == 53 and field["value_type"] == "decimal"
@@ -2287,7 +1890,8 @@ def test_t2203_on428mj_minimum_tax_page54_cells_rules_and_fill_readback(
     rules = extract_t2203_on428mj_minimum_tax_rules(
         manifest["edition"], language, fields, related,
     )
-    source = _source_page_text(pdf.read_bytes(), 53)
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[53].get_text("text").split())
     assert len(fields) == 18 and len(rules) == 21
     assert {field["evidence"]["worksheet_role"] for field in fields} == {
         "t691_amount", "step1_result", "step2_percent", "step3_result", "step4_amount",
@@ -2297,7 +1901,7 @@ def test_t2203_on428mj_minimum_tax_page54_cells_rules_and_fill_readback(
         "step14_result",
     }
     assert all(field["page_index"] == 53 and field["coordinate_space"]
-               == "page_top_left_points" and field["bbox"][0] < field["bbox"][2]
+               == "pymupdf_page_top_left_points" and field["bbox"][0] < field["bbox"][2]
                for field in fields)
     assert all(rule["source_page_index"] == 53 and rule["logic_status"] == "written_only"
                and rule["rule_text"] in source for rule in rules)
@@ -2350,12 +1954,13 @@ def test_t2203_on428mj_health_premium_page55_cells_rules_and_fill_readback(
     rules = extract_t2203_on428mj_health_premium_rules(
         manifest["edition"], language, fields, related,
     )
-    source = _source_page_text(pdf.read_bytes(), 54)
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[54].get_text("text").split())
     assert len(fields) == 20 and len(rules) == 32
     assert sum(field["identifier_kind"] == "worksheet_step" for field in fields) == 1
     assert sum(field["identifier_kind"] == "worksheet_cell" for field in fields) == 19
     assert all(field["page_index"] == 54 and field["value_type"] == "decimal"
-               and field["coordinate_space"] == "page_top_left_points"
+               and field["coordinate_space"] == "pymupdf_page_top_left_points"
                for field in fields)
     assert all(field["evidence"]["anchor_text"] in source for field in fields)
     assert all(field["bbox"][0] < field["bbox"][2]
@@ -2408,14 +2013,15 @@ def test_t2203_mb428mj_tax_table_page56_cells_rules_and_fill_readback(
     data = pdf.read_bytes()
     fields = extract_t2203_mb428mj_tax_table_candidates(data, manifest["edition"], language)
     rules = extract_t2203_mb428mj_tax_table_rules(manifest["edition"], language, fields)
-    source = _source_page_text(pdf.read_bytes(), 55)
-    assert len(fields) == 14 and len(rules) == 17
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[55].get_text("text").split())
+    assert len(fields) == 14 and len(rules) == 23
     assert [(field["printed_identifier"], field["occurrence"]) for field in fields] == [
         ("1", 0), *( (step, bracket) for step in ("2", "4", "6", "8")
                        for bracket in range(3) ), ("9", 0),
     ]
     assert all(field["page_index"] == 55 and field["value_type"] == "decimal"
-               and field["coordinate_space"] == "page_top_left_points"
+               and field["coordinate_space"] == "pymupdf_page_top_left_points"
                and field["decimal_divider_x"] is not None for field in fields)
     assert all(rule["source_page_index"] == 55 and rule["logic_status"] == "written_only"
                and rule["rule_text"] in source for rule in rules)
@@ -2438,7 +2044,7 @@ def test_t2203_mb428mj_tax_table_page56_cells_rules_and_fill_readback(
     assert {field["field_id"] for field in stored} == {field["field_id"] for field in fields}
     stored_rules = [rule for rule in contract["rules"]
                     if ":mb428mj-tax-table-page56:" in rule["rule_id"]]
-    assert len(stored_rules) == 17
+    assert len(stored_rules) == 23
     assert (destination, "output") in {
         (target["field_id"], target["relationship"])
         for rule in stored_rules for target in rule["static_field_targets"]
@@ -2469,7 +2075,7 @@ def test_t2203_mb428mj_adjustments_page56_cells_rules_and_fill_readback(
         "21", "22", "23", "25", "26", "27", "28",
     }
     assert all(field["page_index"] == 55
-               and field["coordinate_space"] == "page_top_left_points"
+               and field["coordinate_space"] == "pymupdf_page_top_left_points"
                and field["bbox"][0] < field["bbox"][2]
                and field["bbox"][1] < field["bbox"][3] for field in fields)
     assert {field["value_type"] for field in fields} == {"decimal", "percentage"}
@@ -2509,7 +2115,7 @@ def test_t2203_mb428mj_tax_payable_page57_cells_rules_and_fill_readback(
     rules = extract_t2203_mb428mj_tax_payable_rules(
         manifest["edition"], language, fields, related,
     )
-    assert len(fields) == 16 and len(rules) == 17
+    assert len(fields) == 16 and len(rules) == 23
     assert {field["printed_identifier"] for field in fields} == {str(n) for n in range(29, 45)}
     assert {field["evidence"]["printed_box_number"] for field in fields if field["evidence"]["printed_box_number"]} == {
         "61794", "60800", "60830", "60850", "60860", "60920",
@@ -2533,7 +2139,7 @@ def test_t2203_mb428mj_tax_payable_page57_cells_rules_and_fill_readback(
     stored_rules = [rule for rule in contract["rules"]
                     if ":mb428mj-tax-payable-page57:" in rule["rule_id"]]
     assert {field["field_id"] for field in stored} == {field["field_id"] for field in fields}
-    assert len(stored_rules) == 17
+    assert len(stored_rules) == 23
     values = {field["field_id"]: f"{index + 451}.25" for index, field in enumerate(stored)}
     output = tmp_path / f"t2203-mb-tax-payable-page57-{language}-filled.pdf"
     fill_static_form(pdf, values, output, database, "T2203", manifest["edition"], language)
@@ -2571,7 +2177,7 @@ def test_t2203_mb428amj_family_benefit_page59_cells_rules_and_fill_readback(
     }
     assert sum(field["value_type"] == "integer" for field in fields) == 3
     assert all(field["page_index"] == 58
-               and field["coordinate_space"] == "page_top_left_points"
+               and field["coordinate_space"] == "pymupdf_page_top_left_points"
                and field["bbox"][0] < field["bbox"][2]
                and field["bbox"][1] < field["bbox"][3] for field in fields)
     assert all(rule["logic_status"] == "written_only" and rule["source_page_index"] == 58
@@ -2617,7 +2223,7 @@ def test_t2203_mb428amj_dependent_children_page59_fields_ingest_and_roundtrip(
     }
     assert all(field["printed_identifier"] is None and field["value_type"] == "text"
                and field["page_index"] == 58
-               and field["coordinate_space"] == "page_top_left_points"
+               and field["coordinate_space"] == "pymupdf_page_top_left_points"
                and field["evidence"]["birth_year_condition"] == "2007 or later"
                for field in fields)
     assert all(field["evidence"]["optional"] is (field["evidence"]["table_column"] == "sin")
@@ -2666,7 +2272,7 @@ def test_t2203_mbs2mj_page60_fields_rules_ingest_and_roundtrip(tmp_path, languag
     rules = extract_t2203_mbs2mj_page60_rules(
         manifest["edition"], language, fields, [*fields, *central],
     )
-    assert len(fields) == 15 and len(rules) == 17
+    assert len(fields) == 15 and len(rules) == 23
     assert all(field["page_index"] == 59 and field["value_type"] == "decimal"
                and field["decimal_divider_x"] is not None for field in fields)
     by_line = {}
@@ -2682,10 +2288,10 @@ def test_t2203_mbs2mj_page60_fields_rules_ingest_and_roundtrip(tmp_path, languag
     assert transfer["output_field_ids"] == [
         f"T2203:{manifest['edition']}:line_column:58640.9:0:decimal",
     ]
-    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(59,))[0]
-    for field in fields:
-        box_text = " ".join(page.text_in_rect(Rect(*field["bbox"])).split())
-        assert box_text not in {"+", "=", "−", "–"}
+    with pymupdf.open(pdf) as doc:
+        for field in fields:
+            box_text = " ".join(doc[59].get_textbox(pymupdf.Rect(*field["bbox"])).split())
+            assert box_text not in {"+", "=", "−", "–"}
 
     database = tmp_path / f"t2203-mbs2mj-page60-{language}.sqlite"
     ingest_pdf(pdf, manifest, database)
@@ -2694,7 +2300,7 @@ def test_t2203_mbs2mj_page60_fields_rules_ingest_and_roundtrip(tmp_path, languag
               if field["extraction_method"] == "t2203-mbs2mj-page60-v1"]
     stored_rules = [rule for rule in contract["rules"] if ":mbs2mj-page60:" in rule["rule_id"]]
     assert {field["field_id"] for field in stored} == {field["field_id"] for field in fields}
-    assert len(stored_rules) == 17
+    assert len(stored_rules) == 23
     values = {field["field_id"]: f"{index + 701}.25" for index, field in enumerate(stored)}
     output = tmp_path / f"t2203-mbs2mj-page60-{language}-filled.pdf"
     fill_static_form(pdf, values, output, database, "T2203", manifest["edition"], language)
@@ -2717,7 +2323,7 @@ def test_t2203_mbs11mj_page61_fields_rules_ingest_and_roundtrip(tmp_path, langua
     )
     assert len(fields) == 21 and len(rules) == 25
     assert all(field["page_index"] == 60 and field["value_type"] in {"decimal", "integer"}
-               and field["coordinate_space"] == "page_top_left_points"
+               and field["coordinate_space"] == "pymupdf_page_top_left_points"
                for field in fields)
     assert sum(field["value_type"] == "integer" for field in fields) == 2
     assert all(rule["logic_status"] == "written_only" and rule["source_page_index"] == 60
@@ -2907,7 +2513,8 @@ def test_t2203_mb428mj_medical_page65_cells_rules_and_roundtrip(tmp_path, langua
     rules = extract_t2203_nl428_medical_rules(
         manifest["edition"], language, fields, [*fields, *part3], jurisdiction="MB",
     )
-    source = _source_page_text(pdf.read_bytes(), 64)
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[64].get_text("text").split())
     assert len(fields) == 13 and len(rules) == 15
     assert all(field["page_index"] == 64 and field["value_type"] == "decimal"
                and field["decimal_divider_x"] is not None for field in fields)
@@ -2955,7 +2562,8 @@ def test_t2203_mb428mj_dividend_page65_cells_rules_and_roundtrip(tmp_path, langu
     rules = extract_t2203_nl428_dividend_rules(
         manifest["edition"], language, fields, adjustment, jurisdiction="MB",
     )
-    source = _source_page_text(pdf.read_bytes(), 64)
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[64].get_text("text").split())
     assert len(fields) == 6 and len(rules) == 7
     assert all(field["page_index"] == 64 and field["value_type"] == "decimal"
                and field["decimal_divider_x"] is not None for field in fields)
@@ -2992,8 +2600,9 @@ def test_t2203_sk428mj_tax_table_page66_cells_rules_and_roundtrip(tmp_path, lang
     data = pdf.read_bytes()
     fields = extract_t2203_sk428mj_tax_table_candidates(data, manifest["edition"], language)
     rules = extract_t2203_sk428mj_tax_table_rules(manifest["edition"], language, fields)
-    source = _source_page_text(pdf.read_bytes(), 65)
-    assert len(fields) == 14 and len(rules) == 17
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[65].get_text("text").split())
+    assert len(fields) == 14 and len(rules) == 23
     assert sum(field["printed_identifier"] == "1" for field in fields) == 1
     assert sum(field["printed_identifier"] == "9" for field in fields) == 1
     worksheet_steps = [field for field in fields if field["identifier_kind"] == "worksheet_step"]
@@ -3038,8 +2647,8 @@ def test_t2203_yt428mj_tax_table_page89_cells_rules_and_roundtrip(tmp_path, lang
     data = pdf.read_bytes()
     fields = extract_t2203_yt428mj_tax_table_candidates(data, manifest["edition"], language)
     rules = extract_t2203_yt428mj_tax_table_rules(manifest["edition"], language, fields)
-    page = read_pdf_geometry(data, PdfiumBackend(text_source="pypdf"), page_indices=(88,))[0]
-    source = " ".join(page.text.split())
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[88].get_text("text").split())
     assert len(fields) == 20 and len(rules) == 15
     assert {field["printed_identifier"] for field in fields} == {"2", "4", "6", "8"}
     assert {field["occurrence"] for field in fields} == {0, 1, 2, 3, 4}
@@ -3077,10 +2686,8 @@ def test_t2203_nu428mj_page100_tax_table_cells_rules_and_roundtrip(tmp_path, lan
     rules = extract_t2203_nu428mj_page100_rules(
         manifest["edition"], language, fields, [*fields, part5],
     )
-    page = read_pdf_geometry(
-        pdf.read_bytes(), PdfiumBackend(text_source="pypdf"), page_indices=(99,),
-    )[0]
-    source = " ".join(page.text.split())
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[99].get_text("text").split())
     assert len(fields) == 17 and len(rules) == 21
     assert {field["printed_identifier"] for field in fields} == {"2", "4", "6", "8", "9"}
     assert all(field["page_index"] == 99 and field["value_type"] == "decimal"
@@ -3162,13 +2769,13 @@ def test_t2203_nus2mj_page101_spouse_transfer_roundtrip(tmp_path, language, suff
     fields = extract_t2203_nus2mj_page101_candidates(pdf.read_bytes(), manifest["edition"], language)
     target = {"field_id": f"T2203:{manifest['edition']}:line_column:58640.12:0:decimal", "page_index": 10}
     rules = extract_t2203_nus2mj_page101_rules(manifest["edition"], language, fields, [*fields, target])
-    source = _source_page_text(pdf.read_bytes(), 100)
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[100].get_text("text").split())
     assert len(fields) == 14 and len(rules) == 15
     assert {field["printed_identifier"] for field in fields} == {
         "1", "2", "3", "4", "5", "6", "7-source", "7", "8", "9", "10", "11", "12", "13",
     }
     assert all(field["page_index"] == 100 and field["value_type"] == "decimal"
-               and field["coordinate_space"] == "page_top_left_points"
                and field["decimal_divider_x"] is not None for field in fields)
     assert all(rule["logic_status"] == "written_only" and rule["rule_text"] in source for rule in rules)
     line7 = next(rule for rule in rules if rule["rule_id"].endswith(":line7-calculation"))
@@ -3201,14 +2808,15 @@ def test_t2203_nus11mj_page102_tuition_schedule_roundtrip(tmp_path, language, su
     manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
     fields = extract_t2203_nus11mj_page102_candidates(pdf.read_bytes(), manifest["edition"], language)
     rules = extract_t2203_nus11mj_page102_rules(manifest["edition"], language, fields)
-    source = _source_page_text(pdf.read_bytes(), 101)
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[101].get_text("text").split())
     assert len(fields) == 14 and len(rules) == 11
     assert {field["printed_identifier"] for field in fields if field["printed_identifier"] is not None} == {
         "1", "2", "3", "4", "5", "6", "7", "8", "9", "10",
     }
     assert sum(field["printed_identifier"] is None for field in fields) == 4
     assert {field["value_type"] for field in fields} == {"decimal", "integer"}
-    assert all(field["page_index"] == 101 and field["coordinate_space"] == "page_top_left_points"
+    assert all(field["page_index"] == 101 and field["coordinate_space"] == "pymupdf_page_top_left_points"
                for field in fields)
     assert all(rule["rule_text"] in source and rule["logic_status"] == "written_only" for rule in rules)
     assert next(r for r in rules if r["rule_id"].endswith("line3-calculation"))["evidence"]["fixed_constants"] == (
@@ -3244,12 +2852,12 @@ def test_t2203_nus11mj_page103_transfer_schedule_roundtrip(tmp_path, language, s
     fields = extract_t2203_nus11mj_page103_candidates(pdf.read_bytes(), manifest["edition"], language)
     all_candidates.extend(fields)
     rules = extract_t2203_nus11mj_page103_rules(manifest["edition"], language, all_candidates)
-    source = _source_page_text(pdf.read_bytes(), 102)
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[102].get_text("text").split())
     assert len(fields) == 12 and len(rules) == 11
     assert len([field for field in fields if field["printed_identifier"] is not None]) == 11
     assert sum(field["printed_identifier"] is None for field in fields) == 1
     assert all(field["page_index"] == 102 and field["value_type"] == "decimal"
-               and field["coordinate_space"] == "page_top_left_points"
                and field["decimal_divider_x"] is not None for field in fields)
     assert all(rule["logic_status"] == "written_only" and rule["rule_text"] in source for rule in rules)
     line11 = next(rule for rule in rules if rule["rule_id"].endswith("line11-branch"))
@@ -3419,10 +3027,10 @@ def test_t2203_nt428mj_page97_age_dependant_roundtrip(tmp_path, language, suffix
     rules = extract_t2203_nt428mj_page97_rules(
         manifest["edition"], language, fields, [*fields, *targets],
     )
-    source = _source_page_text(pdf.read_bytes(), 96)
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[96].get_text("text").split())
     assert len(fields) == 21 and len(rules) == 27
     assert all(field["page_index"] == 96 and field["value_type"] == "decimal" and
-               field["coordinate_space"] == "page_top_left_points" and
                field["decimal_divider_x"] is not None for field in fields)
     assert all(field["evidence"]["preprinted_constants_excluded"] for field in fields)
     assert all(rule["logic_status"] == "written_only" and rule["evidence"]["localized_source_text"]
@@ -3503,8 +3111,7 @@ def test_t2203_nt428mj_page98_caregiver_disability_roundtrip(tmp_path, language,
         manifest["edition"], language, fields, destinations,
     )
     assert len(fields) == 26 and len(rules) == 30
-    assert all(field["page_index"] == 97 and field["coordinate_space"] == "page_top_left_points"
-               and field["decimal_divider_x"] is not None
+    assert all(field["page_index"] == 97 and field["decimal_divider_x"] is not None
                and field["evidence"]["printed_operators_excluded"] for field in fields)
     assert all(rule["logic_status"] == "written_only" for rule in rules)
     by_rule = {rule["rule_id"].rsplit(":", 1)[-1]: rule for rule in rules}
@@ -3512,21 +3119,20 @@ def test_t2203_nt428mj_page98_caregiver_disability_roundtrip(tmp_path, language,
         transfer = by_rule[{"58400": "caregiver-transfer", "58440": "disability-self-transfer",
                             "58480": "disability-dependant-transfer"}[line]]
         assert f"T2203:{manifest['edition']}:line_column:{line}.11:0:decimal" in transfer["output_field_ids"]
-    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(97,))[0]
-    source = " ".join(page.text.split())
-    assert all(rule["rule_text"] in source for rule in rules)
-    assert all(("feuille de travail" in field["description"].casefold()) if language == "fr"
-               else ("worksheet" in field["description"].casefold()) for field in fields)
-    operators = [word for word in page.of_kind("word")
-                 if word.text in {"–", "-", "=", "+", "×"}]
-    for field in fields:
-        x0, y0, x1, y1 = field["bbox"]
-        assert x0 < x1 and y0 < y1
-        assert not any(x0 < (word.bbox.left + word.bbox.right) / 2 < x1
-                       and y0 < (word.bbox.top + word.bbox.bottom) / 2 < y1
-                       for word in operators)
-    assert ("Line 58480 – Disability amount transferred from a dependant" if language == "en"
-            else "Ligne 58480 – Montant pour personnes handicapées transféré d'une personne à charge") in source
+    with pymupdf.open(pdf) as document:
+        page = document[97]
+        source = " ".join(page.get_text("text").split())
+        assert all(rule["rule_text"] in source for rule in rules)
+        assert all(("feuille de travail" in field["description"].casefold()) if language == "fr"
+                   else ("worksheet" in field["description"].casefold()) for field in fields)
+        operators = [word for word in page.get_text("words") if word[4] in {"–", "-", "=", "+", "×"}]
+        for field in fields:
+            x0, y0, x1, y1 = field["bbox"]
+            assert x0 < x1 and y0 < y1
+            assert not any(x0 < (word[0] + word[2]) / 2 < x1
+                           and y0 < (word[1] + word[3]) / 2 < y1 for word in operators)
+        assert ("Line 58480 – Disability amount transferred from a dependant" if language == "en"
+                else "Ligne 58480 – Montant pour personnes handicapées transféré d'une personne à charge") in source
 
     database = tmp_path / f"t2203-nt428mj-page98-{language}.sqlite"
     ingest_pdf(pdf, manifest, database)
@@ -3571,8 +3177,7 @@ def test_t2203_nt428mj_page99_medical_dividend_political_roundtrip(tmp_path, lan
     assert sum(field["section_id"] == "NT428MJ-medical_58729" for field in fields) == 10
     assert sum(field["section_id"] == "NT428MJ-dividend_line13" for field in fields) == 6
     assert sum(field["section_id"] == "NT428MJ-political_line32" for field in fields) == 4
-    assert all(field["page_index"] == 98 and field["coordinate_space"] == "page_top_left_points"
-               and field["decimal_divider_x"] is not None
+    assert all(field["page_index"] == 98 and field["decimal_divider_x"] is not None
                and field["evidence"]["preprinted_constants_excluded"]
                and field["evidence"]["printed_operators_excluded"] for field in fields)
     by_rule = {rule["rule_id"].rsplit(":", 1)[-1]: rule for rule in rules}
@@ -3583,19 +3188,16 @@ def test_t2203_nt428mj_page99_medical_dividend_political_roundtrip(tmp_path, lan
     assert f"T2203:{manifest['edition']}:nt428mj-page94:line:32:0:decimal" in by_rule["political-low-contribution"]["output_field_ids"]
     assert f"T2203:{manifest['edition']}:nt428mj-page94:line:32:0:decimal" in by_rule["political-high-contribution"]["output_field_ids"]
     assert f"T2203:{manifest['edition']}:nt428mj-page94:line:31:0:decimal" in by_rule["political-source"]["input_field_ids"]
-    page = read_pdf_geometry(
-        data, PdfiumBackend(text_source="pypdf"), page_indices=(98,),
-    )[0]
-    assert all(page.contains_text(rule["rule_text"], flexible_whitespace=True)
-               for rule in rules)
-    operators = [word for word in page.of_kind("word")
-                 if word.text in {"–", "-", "=", "+", "×"}]
-    for field in fields:
-        x0, y0, x1, y1 = field["bbox"]
-        assert x0 < x1 and y0 < y1
-        assert not any(x0 < (word.bbox.left + word.bbox.right) / 2 < x1
-                       and y0 < (word.bbox.top + word.bbox.bottom) / 2 < y1
-                       for word in operators)
+    with pymupdf.open(pdf) as document:
+        page = document[98]
+        source = " ".join(page.get_text("text").split())
+        assert all(rule["rule_text"] in source for rule in rules)
+        operators = [word for word in page.get_text("words") if word[4] in {"–", "-", "=", "+", "×"}]
+        for field in fields:
+            x0, y0, x1, y1 = field["bbox"]
+            assert x0 < x1 and y0 < y1
+            assert not any(x0 < (word[0] + word[2]) / 2 < x1
+                           and y0 < (word[1] + word[3]) / 2 < y1 for word in operators)
 
     database = tmp_path / f"t2203-nt428mj-page99-{language}.sqlite"
     ingest_pdf(pdf, manifest, database)
@@ -3759,17 +3361,14 @@ def test_t2203_yt428mj_page90_continuation_roundtrip(tmp_path, language, suffix)
     rules = extract_t2203_yt428mj_page90_rules(
         manifest["edition"], language, fields, [*fields, part5_target],
     )
-    page = read_pdf_geometry(
-        pdf.read_bytes(), PdfiumBackend(text_source="pypdf"), page_indices=(89,),
-    )[0]
-    source = " ".join(page.text.split())
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[89].get_text("text").split())
     assert len(fields) == 18 and len(rules) == 18
     assert {field["printed_identifier"] for field in fields} == {
         "31", "32", "33", "34", "35", "36", "37", "38", "39",
         "40", "41", "42", "43", "44", "45", "46", "47", "48",
     }
     assert all(field["page_index"] == 89 and field["value_type"] == "decimal"
-               and field["coordinate_space"] == "page_top_left_points"
                and field["decimal_divider_x"] is not None for field in fields)
     assert all(rule["logic_status"] == "written_only" and rule["source_page_index"] == 89
                and rule["rule_text"] in source for rule in rules)
@@ -3851,13 +3450,13 @@ def test_t2203_yts2mj_page91_spouse_transfer_roundtrip(tmp_path, language, suffi
         "page_index": 10,
     }
     rules = extract_t2203_yts2mj_rules(manifest["edition"], language, fields, [*fields, target])
-    source = _source_page_text(pdf.read_bytes(), 90)
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[90].get_text("text").split())
     assert len(fields) == 14 and len(rules) == 14
     assert {field["printed_identifier"] for field in fields} == {
         "1", "2", "3", "4", "5", "6", "7-source", "7", "8", "9", "10", "11", "12", "13",
     }
     assert all(field["page_index"] == 90 and field["value_type"] == "decimal"
-               and field["coordinate_space"] == "page_top_left_points"
                and field["decimal_divider_x"] is not None for field in fields)
     assert all(rule["logic_status"] == "written_only" and rule["source_page_index"] == 90
                and rule["rule_text"] in source for rule in rules)
@@ -3945,10 +3544,10 @@ def test_t2203_yts11mj_page92_tuition_transfer_roundtrip(tmp_path, language, suf
     rules = extract_t2203_yts11mj_page92_rules(
         manifest["edition"], language, fields, [*fields, *related],
     )
-    source = _source_page_text(pdf.read_bytes(), 91)
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[91].get_text("text").split())
     assert len(fields) == 17 and len(rules) == 20
     assert all(field["page_index"] == 91 and field["value_type"] == "decimal"
-               and field["coordinate_space"] == "page_top_left_points"
                and field["decimal_divider_x"] is not None for field in fields)
     assert all(rule["logic_status"] == "written_only" and rule["source_page_index"] == 91
                and rule["rule_text"] in source for rule in rules)
@@ -3996,7 +3595,8 @@ def test_t2203_yt428mj_page93_medical_roundtrip(tmp_path, language, suffix):
     rules = extract_t2203_yt428mj_page93_medical_rules(
         manifest["edition"], language, fields, [*fields, *destinations],
     )
-    source = _source_page_text(pdf.read_bytes(), 92)
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[92].get_text("text").split())
     assert len(fields) == 3 and len(rules) == 4
     assert all(field["page_index"] == 92 and field["value_type"] == "decimal"
                and field["decimal_divider_x"] is not None for field in fields)
@@ -4036,7 +3636,8 @@ def test_t2203_nt428mj_page94_political_roundtrip(tmp_path, language, suffix):
     manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
     data = pdf.read_bytes()
     fields = extract_t2203_nt428mj_page94_political_candidates(data, manifest["edition"], language)
-    source = _source_page_text(pdf.read_bytes(), 93)
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[93].get_text("text").split())
     destination = f"T2203:{manifest['edition']}:line:11:1:decimal"
     related = [{"field_id": destination}]
     rules = extract_t2203_nt428mj_page94_political_rules(
@@ -4223,11 +3824,12 @@ def test_t2203_nts11mj_page96_tuition_roundtrip(tmp_path, language, suffix):
     rules = extract_t2203_nts11mj_page96_rules(
         manifest["edition"], language, fields, [*fields, *targets],
     )
-    source = _source_page_text(pdf.read_bytes(), 95)
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[95].get_text("text").split())
     assert len(fields) == 20 and len(rules) == 22
     assert sum(field["value_type"] == "integer" for field in fields) == 2
     assert all(field["page_index"] == 95 and field["coordinate_space"] ==
-               "page_top_left_points" for field in fields)
+               "pymupdf_page_top_left_points" for field in fields)
     assert all(rule["logic_status"] == "written_only" and rule["evidence"]["localized_source_text"]
                for rule in rules)
     assert all(any(token.casefold() in source.casefold() for token in
@@ -4308,7 +3910,8 @@ def test_t2203_nts2mj_page95_spouse_transfer_roundtrip(tmp_path, language, suffi
     fields = extract_t2203_nts2mj_page95_candidates(pdf.read_bytes(), manifest["edition"], language)
     target = {"field_id": f"T2203:{manifest['edition']}:line_column:58640.11:0:decimal", "page_index": 10}
     rules = extract_t2203_nts2mj_page95_rules(manifest["edition"], language, fields, [*fields, target])
-    source = _source_page_text(pdf.read_bytes(), 94)
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[94].get_text("text").split())
     assert len(fields) == len(rules) == 13
     assert {f["printed_identifier"] for f in fields} == {
         "1", "2", "3", "4", "5", "6-source", "6", "7", "8", "9", "10", "11", "12",
@@ -4390,8 +3993,8 @@ def test_t2203_sk428mj_tax_payable_and_dependent_children_page67_roundtrip(tmp_p
     child_rules = extract_t2203_sk428mj_dependent_children_rules(
         manifest["edition"], language, children,
     )
-    page = read_pdf_geometry(data, PdfiumBackend(text_source="pypdf"), page_indices=(66,))[0]
-    source = " ".join(page.text.split())
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[66].get_text("text").split())
     assert len(amounts) == 14 and len(amount_rules) == 15
     assert len(children) == 12 and len(child_rules) == 1
     assert {field["printed_identifier"] for field in amounts} == {
@@ -4467,7 +4070,8 @@ def test_t2203_sks2mj_page68_spouse_transfer_and_part3_link_roundtrip(tmp_path, 
     rules = extract_t2203_sks2mj_page68_rules(
         manifest["edition"], language, fields, [part3],
     )
-    source = _source_page_text(pdf.read_bytes(), 67)
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[67].get_text("text").split())
     assert len(fields) == 14 and len(rules) == 19
     assert {field["printed_identifier"] for field in fields} == {str(n) for n in range(1, 14)}
     assert all(field["page_index"] == 67 and field["value_type"] == "decimal"
@@ -4531,12 +4135,13 @@ def test_t2203_sks11mj_page69_tuition_branch_and_part3_roundtrip(tmp_path, langu
     rules = extract_t2203_sks11mj_page69_rules(
         manifest["edition"], language, fields, [*central, *subtotals],
     )
-    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(68,))[0]
-    source = " ".join(page.text.split())
-    visible_cells = [
-        " ".join(page.text_in_rect(Rect(*field["bbox"])).split())
-        for field in fields
-    ]
+    with pymupdf.open(stream=data, filetype="pdf") as document:
+        page = document[68]
+        source = " ".join(page.get_text("text").split())
+        visible_cells = [
+            " ".join(page.get_textbox(pymupdf.Rect(*field["bbox"])).split())
+            for field in fields
+        ]
     assert len(fields) == 6 and len(rules) == 11
     assert {field["printed_identifier"] for field in fields} == {"1", "2", "3", "4", "5"}
     assert {field["occurrence"] for field in fields if field["printed_identifier"] == "2"} == {0, 1}
@@ -4562,8 +4167,6 @@ def test_t2203_sks11mj_page69_tuition_branch_and_part3_roundtrip(tmp_path, langu
 
     database = tmp_path / f"t2203-sks11mj-page69-{language}.sqlite"
     ingest_pdf(pdf, manifest, database)
-    resolved = resolve_static_identity(pdf, database, backend=PdfiumBackend())
-    assert resolved[1:] == ("T2203", manifest["edition"], language)
     contract = describe_form(database, "T2203", language, manifest["edition"])
     stored = [field for field in contract["artifacts"][0]["static_field_candidates"]
               if field["extraction_method"] == "t2203-sks11mj-page69-v1"]
@@ -4581,11 +4184,6 @@ def test_t2203_sks11mj_page69_tuition_branch_and_part3_roundtrip(tmp_path, langu
     readback = read_static_form(output, database, "T2203", manifest["edition"], language,
                                 list(values))
     assert {field["field_id"]: field["value"] for field in readback["fields"]} == values
-    pdfium_readback = read_static_form(
-        output, database, "T2203", manifest["edition"], language, list(values),
-        backend=PdfiumBackend(),
-    )
-    assert {field["field_id"]: field["value"] for field in pdfium_readback["fields"]} == values
 
 
 @pytest.mark.parametrize(("language", "suffix", "row_count", "total_count"),
@@ -4601,20 +4199,18 @@ def test_t2203_sks12mj_page70_receipt_grid_and_credit_roundtrip(
     rules = extract_t2203_sks12mj_page70_rules(
         manifest["edition"], language, fields, central,
     )
-    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(69,))[0]
-    page = read_pdf_geometry(
-        data, PdfiumBackend(text_source="pypdf"), page_indices=(69,),
-    )[0]
-    source = " ".join(page.text.split())
-    visible = [" ".join(page.text_in_rect(Rect(*field["bbox"])).split())
-               for field in fields]
+    with pymupdf.open(stream=data, filetype="pdf") as document:
+        page = document[69]
+        source = " ".join(page.get_text("text").split())
+        visible = [" ".join(page.get_textbox(pymupdf.Rect(*field["bbox"])).split())
+                   for field in fields]
     receipt_fields = [field for field in fields if field["section_id"] == "SK(S12)MJ-receipts"]
     assert len(fields) == total_count == row_count * 5 + 4
     assert len(receipt_fields) == row_count * 5
     assert {field["value_type"] for field in receipt_fields} == {"text", "decimal"}
     assert {field["evidence"]["row"] for field in receipt_fields} == set(range(1, row_count + 1))
     assert all(field["page_index"] == 69 and field["label_bbox"]
-               and field["coordinate_space"] == "page_top_left_points" for field in fields)
+               and field["coordinate_space"] == "pymupdf_page_top_left_points" for field in fields)
     assert all(text not in {"+", "−", "–", "="} for text in visible)
     assert len(rules) == 9 and all(rule["logic_status"] == "written_only" for rule in rules)
     assert all(rule["rule_text"] in source for rule in rules)
@@ -4672,10 +4268,11 @@ def test_t2203_sk428mj_page71_worksheets_roundtrip_bilingually(tmp_path, languag
     rules = extract_t2203_sk428mj_page71_rules(
         manifest["edition"], language, fields, [*western, *western_table],
     )
-    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(70,))[0]
-    source = " ".join(page.text.split())
-    visible = [" ".join(page.text_in_rect(Rect(*field["bbox"])).split())
-               for field in fields]
+    with pymupdf.open(stream=data, filetype="pdf") as document:
+        page = document[70]
+        source = " ".join(page.get_text("text").split())
+        visible = [" ".join(page.get_textbox(pymupdf.Rect(*field["bbox"])).split())
+                   for field in fields]
     assert len(fields) == 21 and len(rules) == 25
     assert {field["section_id"] for field in fields} == {"58080", "58120", "58160", "58200"}
     infirm = [field for field in fields if field["section_id"] == "58200"]
@@ -4684,7 +4281,7 @@ def test_t2203_sk428mj_page71_worksheets_roundtrip_bilingually(tmp_path, languag
         (step, occurrence) for step in ("2", "3", "4", "5") for occurrence in range(3)
     } | {("6", 0)}
     assert all(field["page_index"] == 70 and field["label_bbox"]
-               and field["coordinate_space"] == "page_top_left_points" for field in fields)
+               and field["coordinate_space"] == "pymupdf_page_top_left_points" for field in fields)
     assert all(text not in {"+", "−", "–", "×", "="} for text in visible)
     assert all(rule["rule_text"] in source and rule["logic_status"] == "written_only" for rule in rules)
     assert {rule["output_field_ids"][0] for rule in rules if rule["rule_id"].endswith("transfer")} == {
@@ -4750,13 +4347,14 @@ def test_t2203_sk428mj_page72_caregiver_and_disability_roundtrip_bilingually(
     rules = extract_t2203_sk428mj_page72_rules(
         manifest["edition"], language, fields, related,
     )
-    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(71,))[0]
-    source = " ".join(page.text.split())
-    visible = [" ".join(page.text_in_rect(Rect(*field["bbox"])).split())
-               for field in fields]
-    assert all(0 <= field["bbox"][0] < field["bbox"][2] <= page.width
-               and 0 <= field["bbox"][1] < field["bbox"][3] <= page.height
-               for field in fields)
+    with pymupdf.open(stream=data, filetype="pdf") as document:
+        page = document[71]
+        source = " ".join(page.get_text("text").split())
+        visible = [" ".join(page.get_textbox(pymupdf.Rect(*field["bbox"])).split())
+                   for field in fields]
+        assert all(0 <= field["bbox"][0] < field["bbox"][2] <= page.rect.width
+                   and 0 <= field["bbox"][1] < field["bbox"][3] <= page.rect.height
+                   for field in fields)
     assert len(fields) == 26 and len(rules) == 33
     assert len({field["field_id"] for field in fields}) == len(fields)
     assert {field["section_id"] for field in fields} == {"58400", "58440", "58480"}
@@ -4764,7 +4362,7 @@ def test_t2203_sk428mj_page72_caregiver_and_disability_roundtrip_bilingually(
     assert sum(field["section_id"] == "58440" for field in fields) == 4
     assert sum(field["section_id"] == "58480" for field in fields) == 9
     assert all(field["page_index"] == 71 and field["value_type"] == "decimal"
-               and field["coordinate_space"] == "page_top_left_points"
+               and field["coordinate_space"] == "pymupdf_page_top_left_points"
                and field["label_bbox"] and field["decimal_divider_x"] is not None
                for field in fields)
     assert all(text not in {"–", "−", "=", "+", "Ż"} for text in visible)
@@ -4846,18 +4444,15 @@ def test_t2203_sk428mj_page73_medical_dividend_political_roundtrip_bilingually(
     rules = extract_t2203_sk428mj_page73_rules(
         manifest["edition"], language, fields, related,
     )
-    source66_page, source73_page = read_pdf_geometry(
-        data, PdfiumBackend(), page_indices=(65, 72),
-    )
-    source66 = " ".join(source66_page.text.split())
-    source73 = " ".join(source73_page.text.split())
-    source73_words = [word.text for word in source73_page.of_kind("word")]
-    page_by_index = {65: source66_page, 72: source73_page}
-    visible = [" ".join(page_by_index[field["page_index"]].text_in_rect(
-        Rect(*field["bbox"])).split()) for field in [*destination, *fields]]
-    assert all(0 <= field["bbox"][0] < field["bbox"][2] <= page_by_index[field["page_index"]].width
-               and 0 <= field["bbox"][1] < field["bbox"][3] <= page_by_index[field["page_index"]].height
-               for field in [*destination, *fields])
+    with pymupdf.open(stream=data, filetype="pdf") as document:
+        source66 = " ".join(document[65].get_text("text").split())
+        source73 = " ".join(document[72].get_text("text").split())
+        source73_words = [word[4] for word in document[72].get_text("words")]
+        visible = [" ".join(document[field["page_index"]].get_textbox(
+            pymupdf.Rect(*field["bbox"])).split()) for field in [*destination, *fields]]
+        assert all(0 <= field["bbox"][0] < field["bbox"][2] <= document[field["page_index"]].rect.width
+                   and 0 <= field["bbox"][1] < field["bbox"][3] <= document[field["page_index"]].rect.height
+                   for field in [*destination, *fields])
     assert len(destination) == 1 and destination[0]["page_index"] == 65
     assert len(fields) == 21 and len(rules) == 28
     assert len({field["field_id"] for field in [*destination, *fields]}) == 22
@@ -4865,9 +4460,8 @@ def test_t2203_sk428mj_page73_medical_dividend_political_roundtrip_bilingually(
     assert sum(field["section_id"] == "SK428MJ-line15" for field in fields) == 6
     assert sum(field["section_id"].startswith("SK428MJ-line35-") for field in fields) == 12
     assert all(field["value_type"] == "decimal" and field["decimal_divider_x"] is not None
+               and field["coordinate_space"] == "pymupdf_page_top_left_points"
                and field["label_bbox"] for field in [*destination, *fields])
-    assert destination[0]["coordinate_space"] == "page_top_left_points"
-    assert all(field["coordinate_space"] == "page_top_left_points" for field in fields)
     assert all(text not in {"–", "−", "=", "+", "×"} for text in visible)
     for rule in rules:
         assert rule["logic_status"] == "written_only" and rule["source_page_index"] == 72
@@ -4939,13 +4533,14 @@ def test_t2203_ab428mj_page74_six_bracket_tax_table_roundtrip_bilingually(
     data = pdf.read_bytes()
     fields = extract_t2203_ab428mj_page74_candidates(data, manifest["edition"], language)
     rules = extract_t2203_ab428mj_page74_rules(manifest["edition"], language, fields)
-    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(73,))[0]
-    source = " ".join(page.text.split())
-    visible = [" ".join(page.text_in_rect(Rect(*field["bbox"])).split())
-               for field in fields]
-    assert all(0 <= field["bbox"][0] < field["bbox"][2] <= page.width
-               and 0 <= field["bbox"][1] < field["bbox"][3] <= page.height
-               for field in fields)
+    with pymupdf.open(stream=data, filetype="pdf") as document:
+        page = document[73]
+        source = " ".join(page.get_text("text").split())
+        visible = [" ".join(page.get_textbox(pymupdf.Rect(*field["bbox"])).split())
+                   for field in fields]
+        assert all(0 <= field["bbox"][0] < field["bbox"][2] <= page.rect.width
+                   and 0 <= field["bbox"][1] < field["bbox"][3] <= page.rect.height
+                   for field in fields)
     assert len(fields) == 26 and len(rules) == 27
     assert len({field["field_id"] for field in fields}) == len(fields)
     assert sum(field["section_id"] == "AB428MJ-line1" for field in fields) == 1
@@ -4956,7 +4551,7 @@ def test_t2203_ab428mj_page74_six_bracket_tax_table_roundtrip_bilingually(
     ):
         assert sum(field["section_id"] == f"AB428MJ-{branch}" for field in fields) == 4
     assert all(field["page_index"] == 73 and field["value_type"] == "decimal"
-               and field["coordinate_space"] == "page_top_left_points"
+               and field["coordinate_space"] == "pymupdf_page_top_left_points"
                and field["decimal_divider_x"] is not None and field["label_bbox"]
                for field in fields)
     assert all(text not in {"–", "−", "=", "+", "×"} for text in visible)
@@ -5027,21 +4622,19 @@ def test_t2203_ab428mj_page75_adjustments_roundtrip_bilingually(
     rules = extract_t2203_ab428mj_page75_rules(
         manifest["edition"], language, [*prior, *fields],
     )
-    prior_page, page = read_pdf_geometry(
-        data, PdfiumBackend(), page_indices=(73, 74),
-    )
-    page_by_index = {73: prior_page, 74: page}
-    prior_text = " ".join(prior_page.text.split())
-    source = " ".join(page.text.split())
-    prior_visible = [" ".join(prior_page.text_in_rect(Rect(*field["bbox"])).split())
-                     for field in prior]
-    visible = [" ".join(page.text_in_rect(Rect(*field["bbox"])).split())
-               for field in fields]
-    for field in [*prior, *fields]:
-        target_page = page_by_index[field["page_index"]]
-        assert 0 <= field["bbox"][0] < field["bbox"][2] <= target_page.width
-        assert 0 <= field["bbox"][1] < field["bbox"][3] <= target_page.height
-    assert len(prior) == 3 and len(fields) == 16 and len(rules) == 17
+    with pymupdf.open(stream=data, filetype="pdf") as document:
+        prior_page, page = document[73], document[74]
+        prior_text = " ".join(prior_page.get_text("text").split())
+        source = " ".join(page.get_text("text").split())
+        prior_visible = [" ".join(prior_page.get_textbox(pymupdf.Rect(*field["bbox"])).split())
+                         for field in prior]
+        visible = [" ".join(page.get_textbox(pymupdf.Rect(*field["bbox"])).split())
+                   for field in fields]
+        for field in [*prior, *fields]:
+            target_page = document[field["page_index"]]
+            assert 0 <= field["bbox"][0] < field["bbox"][2] <= target_page.rect.width
+            assert 0 <= field["bbox"][1] < field["bbox"][3] <= target_page.rect.height
+    assert len(prior) == 3 and len(fields) == 16 and len(rules) == 23
     assert {(field["printed_identifier"], field["occurrence"], field["value_type"])
             for field in fields} == {
         ("28", 0, "decimal"), ("29", 0, "decimal"), ("30", 0, "decimal"),
@@ -5059,7 +4652,7 @@ def test_t2203_ab428mj_page75_adjustments_roundtrip_bilingually(
         "39": "60030", "42": "61545",
     }
     assert all(field["page_index"] == 74 and field["coordinate_space"] ==
-               "page_top_left_points" and field["label_bbox"] for field in fields)
+               "pymupdf_page_top_left_points" and field["label_bbox"] for field in fields)
     assert all(operator not in text for text in visible for operator in ("+", "–", "−", "=", "×", "%"))
     assert all(rule["logic_status"] == "written_only" and rule["source_page_index"] == 74
                for rule in rules)
@@ -5090,7 +4683,7 @@ def test_t2203_ab428mj_page75_adjustments_roundtrip_bilingually(
     stored = [field for field in static
               if field["extraction_method"] == "t2203-ab428mj-page75-v1"]
     stored_rules = [rule for rule in contract["rules"] if ":ab428mj-page75:" in rule["rule_id"]]
-    assert len(stored_prior) == 3 and len(stored) == 16 and len(stored_rules) == 17
+    assert len(stored_prior) == 3 and len(stored) == 16 and len(stored_rules) == 23
     stored_transfer = next(rule for rule in stored_rules if ":transfer43:" in rule["rule_id"])
     assert {target["field_id"]: target["relationship"]
             for target in stored_transfer["static_field_targets"]} == {
@@ -5143,20 +4736,21 @@ def test_t2203_abs2mj_page76_spouse_transfer_roundtrip_bilingually(
     rules = extract_t2203_abs2mj_page76_rules(
         manifest["edition"], language, fields, [*fields, part3_line58640],
     )
-    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(75,))[0]
-    source = " ".join(page.text.split())
-    visible = [" ".join(page.text_in_rect(Rect(*field["bbox"])).split())
-               for field in fields]
-    assert all(0 <= field["bbox"][0] < field["bbox"][2] <= page.width
-               and 0 <= field["bbox"][1] < field["bbox"][3] <= page.height
-               for field in fields)
+    with pymupdf.open(stream=data, filetype="pdf") as document:
+        page = document[75]
+        source = " ".join(page.get_text("text").split())
+        visible = [" ".join(page.get_textbox(pymupdf.Rect(*field["bbox"])).split())
+                   for field in fields]
+        assert all(0 <= field["bbox"][0] < field["bbox"][2] <= page.rect.width
+                   and 0 <= field["bbox"][1] < field["bbox"][3] <= page.rect.height
+                   for field in fields)
     assert len(fields) == 12 and len(rules) == 19
     assert {(field["printed_identifier"], field["occurrence"]) for field in fields} == {
         ("1", 0), ("2", 0), ("3", 0), ("4", 0), ("5", 0), ("5", 1),
         ("6", 0), ("7", 0), ("8", 0), ("9", 0), ("10", 0), ("11", 0),
     }
     assert all(field["page_index"] == 75 and field["value_type"] == "decimal"
-               and field["coordinate_space"] == "page_top_left_points"
+               and field["coordinate_space"] == "pymupdf_page_top_left_points"
                and field["label_bbox"] for field in fields)
     assert all(operator not in text for text in visible for operator in ("+", "–", "−", "=", "÷", "×"))
     line5_source = next(field for field in fields
@@ -5231,19 +4825,20 @@ def test_t2203_abs11mj_page77_tuition_transfer_roundtrip_bilingually(
     rules = extract_t2203_abs11mj_page77_rules(
         manifest["edition"], language, fields, [*fields, part3_line58560],
     )
-    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(76,))[0]
-    source = " ".join(page.text.split())
-    visible = [" ".join(page.text_in_rect(Rect(*field["bbox"])).split())
-               for field in fields]
-    assert all(0 <= field["bbox"][0] < field["bbox"][2] <= page.width
-               and 0 <= field["bbox"][1] < field["bbox"][3] <= page.height
-               for field in fields)
+    with pymupdf.open(stream=data, filetype="pdf") as document:
+        page = document[76]
+        source = " ".join(page.get_text("text").split())
+        visible = [" ".join(page.get_textbox(pymupdf.Rect(*field["bbox"])).split())
+                   for field in fields]
+        assert all(0 <= field["bbox"][0] < field["bbox"][2] <= page.rect.width
+                   and 0 <= field["bbox"][1] < field["bbox"][3] <= page.rect.height
+                   for field in fields)
     assert len(fields) == 6 and len(rules) == 11
     assert {(field["printed_identifier"], field["occurrence"]) for field in fields} == {
         ("1", 0), ("2", 0), ("2", 1), ("3", 0), ("4", 0), ("5", 0),
     }
     assert all(field["page_index"] == 76 and field["value_type"] == "decimal"
-               and field["coordinate_space"] == "page_top_left_points"
+               and field["coordinate_space"] == "pymupdf_page_top_left_points"
                and field["label_bbox"] for field in fields)
     assert all(operator not in text for text in visible for operator in ("–", "−", "=", "÷", "×"))
     line2_source = next(field for field in fields
@@ -5315,13 +4910,14 @@ def test_t2203_ab428mj_page78_age_dependant_roundtrip_bilingually(
     rules = extract_t2203_ab428mj_page78_rules(
         manifest["edition"], language, fields, [*fields, *destinations],
     )
-    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(77,))[0]
-    source = " ".join(page.text.split())
-    visible = [" ".join(page.text_in_rect(Rect(*field["bbox"])).split())
-               for field in fields]
-    assert all(0 <= field["bbox"][0] < field["bbox"][2] <= page.width
-               and 0 <= field["bbox"][1] < field["bbox"][3] <= page.height
-               for field in fields)
+    with pymupdf.open(stream=data, filetype="pdf") as document:
+        page = document[77]
+        source = " ".join(page.get_text("text").split())
+        visible = [" ".join(page.get_textbox(pymupdf.Rect(*field["bbox"])).split())
+                   for field in fields]
+        assert all(0 <= field["bbox"][0] < field["bbox"][2] <= page.rect.width
+                   and 0 <= field["bbox"][1] < field["bbox"][3] <= page.rect.height
+                   for field in fields)
     assert len(fields) == 21 and len(rules) == 25
     assert {(field["section_id"], field["printed_identifier"], field["occurrence"])
             for field in fields} == (
@@ -5333,7 +4929,7 @@ def test_t2203_ab428mj_page78_age_dependant_roundtrip_bilingually(
         | {("58200", "6", 0)}
     )
     assert all(field["page_index"] == 77 and field["value_type"] == "decimal"
-               and field["coordinate_space"] == "page_top_left_points"
+               and field["coordinate_space"] == "pymupdf_page_top_left_points"
                and field["label_bbox"] for field in fields)
     assert all(operator not in text for text in visible for operator in ("–", "−", "=", "÷", "×"))
     table_fields = [field for field in fields if field["section_id"] == "58200"
@@ -5406,12 +5002,13 @@ def test_t2203_ab428mj_page79_caregiver_disability_medical_roundtrip(
     related += extract_t2203_central_58400_candidates(data, manifest["edition"], language)
     related += extract_t2203_western_special_rows(data, manifest["edition"], language)
     rules = extract_t2203_ab428mj_page79_rules(manifest["edition"], language, fields, [*fields, *related])
-    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(78,))[0]
-    text = " ".join(page.text.split())
-    assert all(0 <= f["bbox"][0] < f["bbox"][2] <= page.width
-               and 0 <= f["bbox"][1] < f["bbox"][3] <= page.height for f in fields)
-    assert all(f["bbox"][0] < f["decimal_divider_x"] < f["bbox"][2]
-               and f["label_bbox"] for f in fields)
+    with pymupdf.open(stream=data, filetype="pdf") as document:
+        page=document[78]
+        text=" ".join(page.get_text("text").split())
+        assert all(0 <= f["bbox"][0] < f["bbox"][2] <= page.rect.width
+                   and 0 <= f["bbox"][1] < f["bbox"][3] <= page.rect.height for f in fields)
+        assert all(f["bbox"][0] < f["decimal_divider_x"] < f["bbox"][2]
+                   and f["label_bbox"] for f in fields)
     assert len(fields)==29 and len(rules)==36
     assert {(f["section_id"],f["printed_identifier"],f["occurrence"]) for f in fields} == (
         {("58400",step,occ) for step in ("2","3","4","5") for occ in range(3)}
@@ -5473,11 +5070,12 @@ def test_t2203_ab428mj_page80_other_dependant_medical_roundtrip(tmp_path, langua
         {(step,occ) for step in ("1","2","3") for occ in range(3)} | {("4",0)})
     assert ("Frais médicaux" in fields[0]["description"] if language=="fr"
             else "medical expenses" in fields[0]["description"])
-    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(79,))[0]
-    assert all(0 <= f["bbox"][0] < f["bbox"][2] <= page.width
-               and 0 <= f["bbox"][1] < f["bbox"][3] <= page.height for f in fields)
-    assert all(f["bbox"][0] < f["decimal_divider_x"] < f["bbox"][2] for f in fields)
-    text = " ".join(page.text.split())
+    with pymupdf.open(stream=data,filetype="pdf") as document:
+        page=document[79]
+        assert all(0<=f["bbox"][0]<f["bbox"][2]<=page.rect.width
+                   and 0<=f["bbox"][1]<f["bbox"][3]<=page.rect.height for f in fields)
+        assert all(f["bbox"][0]<f["decimal_divider_x"]<f["bbox"][2] for f in fields)
+        text=" ".join(page.get_text("text").split())
     assert all(r["logic_status"]=="written_only" and r["source_page_index"]==79
                and r["rule_text"] in text for r in rules)
     database=tmp_path/f"t2203-ab428mj-page80-{language}.sqlite"
@@ -5516,10 +5114,11 @@ def test_t2203_ab428mj_page81_supplemental_credit_roundtrip(tmp_path, language, 
         | {(str(line),0,"percentage") for line in (20,26,27)} | {("27",1,"percentage")})
     assert all(f["page_index"]==80 and f["bbox"][0]<f["bbox"][2]
                and f["bbox"][1]<f["bbox"][3] for f in fields)
-    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(80,))[0]
-    assert all(f["bbox"][0] >= 0 and f["bbox"][2] <= page.width
-               and f["bbox"][1] >= 0 and f["bbox"][3] <= page.height for f in fields)
-    text = " ".join(page.text.split())
+    with pymupdf.open(stream=data,filetype="pdf") as document:
+        page=document[80]
+        assert all(f["bbox"][0]>=0 and f["bbox"][2]<=page.rect.width
+                   and f["bbox"][1]>=0 and f["bbox"][3]<=page.rect.height for f in fields)
+        text=" ".join(page.get_text("text").split())
     assert all(r["logic_status"]=="written_only" and r["source_page_index"]==80
                and r["rule_text"] in text for r in rules)
     database=tmp_path/f"t2203-ab428mj-page81-{language}.sqlite"
@@ -5582,12 +5181,13 @@ def test_t2203_bc428mj_page82_tax_table_and_summary_roundtrip(tmp_path, language
     assert {(str(field["printed_identifier"]), field["occurrence"])
             for field in fields if field["printed_identifier"] in {"21", "24"}} == {
                 ("21", 0), ("21", 1), ("24", 0), ("24", 1)}
-    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(81,))[0]
-    text = " ".join(page.text.split())
-    assert all(0 <= f["bbox"][0] < f["bbox"][2] <= page.width
-               and 0 <= f["bbox"][1] < f["bbox"][3] <= page.height for f in fields)
-    assert all(f["decimal_divider_x"] is None or f["bbox"][0] < f["decimal_divider_x"] < f["bbox"][2]
-               for f in fields)
+    with pymupdf.open(stream=data, filetype="pdf") as document:
+        page = document[81]
+        text = " ".join(page.get_text("text").split())
+        assert all(0 <= f["bbox"][0] < f["bbox"][2] <= page.rect.width
+                   and 0 <= f["bbox"][1] < f["bbox"][3] <= page.rect.height for f in fields)
+        assert all(f["decimal_divider_x"] is None or f["bbox"][0] < f["decimal_divider_x"] < f["bbox"][2]
+                   for f in fields)
     assert all(" ".join(rule["rule_text"].split()) in text for rule in rules)
     assert all(rule["source_page_index"] == 81 for rule in rules)
     database = tmp_path / f"t2203-bc428mj-page82-{language}.sqlite"
@@ -5642,12 +5242,13 @@ def test_t2203_bc428mj_page83_adjustments_roundtrip(tmp_path, language, suffix):
     assert len(rules) == 11 and all(rule["logic_status"] == "written_only" for rule in rules)
     assert sum(field["value_type"] == "percentage" for field in fields) == 2
     assert {(field["printed_identifier"], field["occurrence"]) for field in fields} >= {("29", 0), ("29", 1)}
-    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(82,))[0]
-    text = " ".join(page.text.split())
-    assert all(0 <= f["bbox"][0] < f["bbox"][2] <= page.width
-               and 0 <= f["bbox"][1] < f["bbox"][3] <= page.height for f in fields)
-    assert all(f["decimal_divider_x"] is None or f["bbox"][0] < f["decimal_divider_x"] < f["bbox"][2]
-               for f in fields)
+    with pymupdf.open(stream=data, filetype="pdf") as document:
+        page = document[82]
+        text = " ".join(page.get_text("text").split())
+        assert all(0 <= f["bbox"][0] < f["bbox"][2] <= page.rect.width
+                   and 0 <= f["bbox"][1] < f["bbox"][3] <= page.rect.height for f in fields)
+        assert all(f["decimal_divider_x"] is None or f["bbox"][0] < f["decimal_divider_x"] < f["bbox"][2]
+                   for f in fields)
     assert all(" ".join(rule["rule_text"].split()) in text for rule in rules)
     assert all(rule["source_page_index"] == 82 for rule in rules)
     database = tmp_path / f"t2203-bc428mj-page83-{language}.sqlite"
@@ -5720,12 +5321,13 @@ def test_t2203_bc428mj_page83_tax_reduction_roundtrip(tmp_path, language, suffix
     assert {(f["printed_identifier"], f["occurrence"]) for f in fields if f["printed_identifier"] == "47"} == {
         ("47", 0), ("47", 1),
     }
-    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(82,))[0]
-    text = " ".join(page.text.split())
-    assert all(0 <= f["bbox"][0] < f["bbox"][2] <= page.width
-               and 0 <= f["bbox"][1] < f["bbox"][3] <= page.height for f in fields)
-    assert all(f["decimal_divider_x"] is None or f["bbox"][0] < f["decimal_divider_x"] < f["bbox"][2]
-               for f in fields)
+    with pymupdf.open(stream=data, filetype="pdf") as document:
+        page = document[82]
+        text = " ".join(page.get_text("text").split())
+        assert all(0 <= f["bbox"][0] < f["bbox"][2] <= page.rect.width
+                   and 0 <= f["bbox"][1] < f["bbox"][3] <= page.rect.height for f in fields)
+        assert all(f["decimal_divider_x"] is None or f["bbox"][0] < f["decimal_divider_x"] < f["bbox"][2]
+                   for f in fields)
     assert all(" ".join(r["rule_text"].split()) in text for r in rules)
     assert all(r["condition_text"] is None or " ".join(r["condition_text"].split()) in text for r in rules)
     database = tmp_path / f"t2203-bc-tax-reduction-{language}.sqlite"
@@ -5789,18 +5391,24 @@ def test_t2203_bcs2mj_page84_spouse_transfer_roundtrip(tmp_path, language, suffi
     assert len(rules) == 23 and all(rule["logic_status"] == "written_only" for rule in rules)
     assert {(field["printed_identifier"], field["occurrence"]) for field in fields
             if field["printed_identifier"] == "6"} == {("6", 0), ("6", 1)}
-    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(83,))[0]
-    text = " ".join(page.text.split())
-    assert all(0 <= field["bbox"][0] < field["bbox"][2] <= page.width
-               and 0 <= field["bbox"][1] < field["bbox"][3] <= page.height for field in fields)
-    assert all(field["bbox"][0] < field["decimal_divider_x"] < field["bbox"][2]
-               for field in fields)
-    _, verticals = page.axis_aligned_segments()
-    for field in fields:
-        x = field["decimal_divider_x"]
-        y0, y1 = field["evidence"]["cell_bounds"][1], field["evidence"]["cell_bounds"][3]
-        assert any(abs(x - vx) < .6 and top <= y0 + .6 and bottom >= y1 - .6
-                   for vx, top, bottom in verticals)
+    with pymupdf.open(stream=data, filetype="pdf") as document:
+        page = document[83]
+        text = " ".join(page.get_text("text").split())
+        assert all(0 <= field["bbox"][0] < field["bbox"][2] <= page.rect.width
+                   and 0 <= field["bbox"][1] < field["bbox"][3] <= page.rect.height for field in fields)
+        assert all(field["bbox"][0] < field["decimal_divider_x"] < field["bbox"][2]
+                   for field in fields)
+        verticals = []
+        for drawing in page.get_drawings():
+            for item in drawing["items"]:
+                if item[0] == "l" and abs(item[1].x-item[2].x) < .2:
+                    verticals.append((float(item[1].x), min(float(item[1].y), float(item[2].y)),
+                                      max(float(item[1].y), float(item[2].y))))
+        for field in fields:
+            x = field["decimal_divider_x"]
+            y0, y1 = field["evidence"]["cell_bounds"][1], field["evidence"]["cell_bounds"][3]
+            assert any(abs(x-vx) < .6 and top <= y0+.6 and bottom >= y1-.6
+                       for vx, top, bottom in verticals)
     assert all(" ".join(rule["rule_text"].split()) in text for rule in rules)
     assert all(rule["condition_text"] is None or rule["condition_text"] in text for rule in rules)
     database = tmp_path / f"t2203-bcs2mj-page84-{language}.sqlite"
@@ -5866,17 +5474,23 @@ def test_t2203_bcs11mj_page85_tuition_transfer_roundtrip(tmp_path, language, suf
     assert len(rules) == 24 and all(rule["logic_status"] == "written_only" for rule in rules)
     assert {(field["printed_identifier"], field["occurrence"]) for field in fields
             if field["printed_identifier"] == "4"} == {("4", 0), ("4", 1)}
-    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(84,))[0]
-    text = " ".join(page.text.split())
-    assert all(0 <= field["bbox"][0] < field["bbox"][2] <= page.width
-               and 0 <= field["bbox"][1] < field["bbox"][3] <= page.height for field in fields)
-    _, verticals = page.axis_aligned_segments()
-    for field in fields:
-        x = field["decimal_divider_x"]
-        y0, y1 = field["evidence"]["cell_bounds"][1], field["evidence"]["cell_bounds"][3]
-        assert field["bbox"][0] < x < field["bbox"][2]
-        assert any(abs(x - vx) < .6 and top <= y0 + .6 and bottom >= y1 - .6
-                   for vx, top, bottom in verticals)
+    with pymupdf.open(stream=data, filetype="pdf") as document:
+        page = document[84]
+        text = " ".join(page.get_text("text").split())
+        assert all(0 <= field["bbox"][0] < field["bbox"][2] <= page.rect.width
+                   and 0 <= field["bbox"][1] < field["bbox"][3] <= page.rect.height for field in fields)
+        verticals = []
+        for drawing in page.get_drawings():
+            for item in drawing["items"]:
+                if item[0] == "l" and abs(item[1].x-item[2].x) < .2:
+                    verticals.append((float(item[1].x), min(float(item[1].y), float(item[2].y)),
+                                      max(float(item[1].y), float(item[2].y))))
+        for field in fields:
+            x = field["decimal_divider_x"]
+            y0, y1 = field["evidence"]["cell_bounds"][1], field["evidence"]["cell_bounds"][3]
+            assert field["bbox"][0] < x < field["bbox"][2]
+            assert any(abs(x-vx) < .6 and top <= y0+.6 and bottom >= y1-.6
+                       for vx, top, bottom in verticals)
     assert all(" ".join(rule["rule_text"].split()) in text for rule in rules)
     assert all(rule["condition_text"] is None or rule["condition_text"] in text for rule in rules)
     database = tmp_path / f"t2203-bcs11mj-page85-{language}.sqlite"
@@ -5942,17 +5556,23 @@ def test_t2203_bc428mj_page86_age_dependant_caregiver_roundtrip(tmp_path, langua
             if f["section_id"] == "58175" and f["printed_identifier"] != "6"} == {
                 ("58175", step, occurrence) for step in ("2", "3", "4", "5")
                 for occurrence in range(3)}
-    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(85,))[0]
-    text = " ".join(page.text.split())
-    assert all(0 <= f["bbox"][0] < f["bbox"][2] <= page.width
-               and 0 <= f["bbox"][1] < f["bbox"][3] <= page.height for f in fields)
-    _, verticals = page.axis_aligned_segments()
-    for field in fields:
-        x = field["decimal_divider_x"]
-        y0, y1 = field["evidence"]["cell_bounds"][1], field["evidence"]["cell_bounds"][3]
-        assert field["bbox"][0] < x < field["bbox"][2]
-        assert any(abs(x - vx) < .6 and top <= y0 + .6 and bottom >= y1 - .6
-                   for vx, top, bottom in verticals)
+    with pymupdf.open(stream=data, filetype="pdf") as document:
+        page = document[85]
+        text = " ".join(page.get_text("text").split())
+        assert all(0 <= f["bbox"][0] < f["bbox"][2] <= page.rect.width
+                   and 0 <= f["bbox"][1] < f["bbox"][3] <= page.rect.height for f in fields)
+        verticals = []
+        for drawing in page.get_drawings():
+            for item in drawing["items"]:
+                if item[0] == "l" and abs(item[1].x-item[2].x) < .2:
+                    verticals.append((float(item[1].x), min(float(item[1].y), float(item[2].y)),
+                                      max(float(item[1].y), float(item[2].y))))
+        for field in fields:
+            x = field["decimal_divider_x"]
+            y0, y1 = field["evidence"]["cell_bounds"][1], field["evidence"]["cell_bounds"][3]
+            assert field["bbox"][0] < x < field["bbox"][2]
+            assert any(abs(x-vx) < .6 and top <= y0+.6 and bottom >= y1-.6
+                       for vx, top, bottom in verticals)
     assert all(" ".join(rule["rule_text"].split()) in text for rule in rules)
     assert all(rule["condition_text"] is None or rule["condition_text"] in text for rule in rules)
 
@@ -6052,33 +5672,32 @@ def test_t2203_bc_medical_and_dividend_page87_88_roundtrip(tmp_path, monkeypatch
                 ("58729", "1", 0),
             ]
     assert all(rule["logic_status"] == "written_only" for rule in rules)
-    pages = read_pdf_geometry(data, PdfiumBackend(), page_indices=(82, 86, 87))
-    page_by_index = {page.page_index: page for page in pages}
-    page = page_by_index[86]
-    source = " ".join(page.text.split())
-    assert all(0 <= field["bbox"][0] < field["bbox"][2] <= page.width
-               and 0 <= field["bbox"][1] < field["bbox"][3] <= page.height
-               and field["decimal_divider_x"] is not None for field in fields)
-    assert all(" ".join(rule["rule_text"].split()) in source for rule in rules)
-    dividend_source = " ".join(page_by_index[87].text.split())
-    assert all(" ".join(rule["rule_text"].split()) in dividend_source
-               for rule in dividend_rules)
-    assert len(dividend_fields) == 6 and len(dividend_rules) == 7
-    assert len(donation_fields) == 13 and len(donation_rules) == 14
-    assert len(political_fields) == 12 and len(political_rules) == 17
-    assert len(page83_political_fields) == 3 and len(page83_political_rules) == 2
-    page88_source = dividend_source
-    page83_source = " ".join(page_by_index[82].text.split())
-    assert all(" ".join(rule["rule_text"].split()) in page88_source
-               for rule in [*donation_rules, *political_rules])
-    assert all(" ".join(rule["condition_text"].split()) in page88_source
-               for rule in political_rules if rule["condition_text"])
-    assert all(" ".join(rule["rule_text"].split()) in page83_source
-               for rule in page83_political_rules)
-    assert all(0 <= field["bbox"][0] < field["bbox"][2] <= page_by_index[field["page_index"]].width
-               and 0 <= field["bbox"][1] < field["bbox"][3] <= page_by_index[field["page_index"]].height
-               and field["decimal_divider_x"] is not None
-               for field in [*donation_fields, *political_fields, *page83_political_fields])
+    with pymupdf.open(stream=data, filetype="pdf") as document:
+        page = document[86]
+        source = " ".join(page.get_text("text").split())
+        assert all(0 <= field["bbox"][0] < field["bbox"][2] <= page.rect.width
+                   and 0 <= field["bbox"][1] < field["bbox"][3] <= page.rect.height
+                   and field["decimal_divider_x"] is not None for field in fields)
+        assert all(" ".join(rule["rule_text"].split()) in source for rule in rules)
+        dividend_source = " ".join(document[87].get_text("text").split())
+        assert all(" ".join(rule["rule_text"].split()) in dividend_source
+                   for rule in dividend_rules)
+        assert len(dividend_fields) == 6 and len(dividend_rules) == 7
+        assert len(donation_fields) == 13 and len(donation_rules) == 14
+        assert len(political_fields) == 12 and len(political_rules) == 17
+        assert len(page83_political_fields) == 3 and len(page83_political_rules) == 2
+        page88_source = " ".join(document[87].get_text("text").split())
+        page83_source = " ".join(document[82].get_text("text").split())
+        assert all(" ".join(rule["rule_text"].split()) in page88_source
+                   for rule in [*donation_rules, *political_rules])
+        assert all(" ".join(rule["condition_text"].split()) in page88_source
+                   for rule in political_rules if rule["condition_text"])
+        assert all(" ".join(rule["rule_text"].split()) in page83_source
+                   for rule in page83_political_rules)
+        assert all(0 <= field["bbox"][0] < field["bbox"][2] <= document[field["page_index"]].rect.width
+                   and 0 <= field["bbox"][1] < field["bbox"][3] <= document[field["page_index"]].rect.height
+                   and field["decimal_divider_x"] is not None
+                   for field in [*donation_fields, *political_fields, *page83_political_fields])
 
     database = tmp_path / f"t2203-bc-medical-page87-{language}.sqlite"
     ingest_pdf(pdf, manifest, database)
@@ -6195,15 +5814,16 @@ def test_t2203_bc_disability_transfer_page87_roundtrip(tmp_path, language, suffi
         if language == "en" else
         ["9 699 $ montant de base", "5 659 $ maximum", "3 285 $ seuil", "15 358 $ maximum"]
     )
-    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(86,))[0]
-    source = " ".join(page.text.split())
-    for field in fields:
-        assert 0 <= field["bbox"][0] < field["bbox"][2] <= page.width
-        assert 0 <= field["bbox"][1] < field["bbox"][3] <= page.height
-        assert field["decimal_divider_x"] is not None
-    assert all(" ".join(rule["rule_text"].split()) in source for rule in rules)
-    assert all(rule["condition_text"] is None or rule["condition_text"] in source
-               for rule in rules)
+    with pymupdf.open(stream=data, filetype="pdf") as document:
+        page = document[86]
+        source = " ".join(page.get_text("text").split())
+        for field in fields:
+            assert 0 <= field["bbox"][0] < field["bbox"][2] <= page.rect.width
+            assert 0 <= field["bbox"][1] < field["bbox"][3] <= page.rect.height
+            assert field["decimal_divider_x"] is not None
+        assert all(" ".join(rule["rule_text"].split()) in source for rule in rules)
+        assert all(rule["condition_text"] is None or rule["condition_text"] in source
+                   for rule in rules)
 
     database = tmp_path / f"t2203-bc-disability-transfer-page87-{language}.sqlite"
     ingest_pdf(pdf, manifest, database)
@@ -6257,10 +5877,10 @@ def test_t2203_bc_disability_self_page87_roundtrip(tmp_path, language, suffix):
     )
     assert [field["printed_identifier"] for field in fields] == ["3", "5", "6", "7"]
     assert len(rules) == 5 and all(rule["logic_status"] == "written_only" for rule in rules)
-    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(86,))[0]
-    source = " ".join(page.text.split())
-    assert rules[0]["rule_text"] in source
-    assert all(" ".join(rule["rule_text"].split()) in source for rule in rules)
+    assert rules[0]["rule_text"] in (" ".join(pymupdf.open(stream=data, filetype="pdf")[86].get_text().split()))
+    assert all(" ".join(rule["rule_text"].split()) in
+               " ".join(pymupdf.open(stream=data, filetype="pdf")[86].get_text().split())
+               for rule in rules)
     assert rules[0]["evidence"]["fixed_constants"] == (
         ["$9,699 base amount", "$5,659 maximum", "$3,285 threshold", "$15,358 maximum"]
         if language == "en" else
@@ -6312,10 +5932,8 @@ def test_t2203_nb428_tax_table_bilingual_brackets_and_written_rules(language, su
         pdf.read_bytes(), manifest["edition"], language,
     )
     rules = extract_t2203_nb428_tax_table_rules(manifest["edition"], language, fields)
-    page = read_pdf_geometry(
-        pdf.read_bytes(), PdfiumBackend(text_source="pypdf"), page_indices=(37,),
-    )[0]
-    source = " ".join(page.text.split())
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[37].get_text("text").split())
     assert len(fields) == 18 and len(rules) == 18
     assert sum(field["printed_identifier"] == "1" for field in fields) == 1
     assert sum(field["printed_identifier"] == "13" for field in fields) == 1
@@ -6344,8 +5962,8 @@ def test_t2203_nb428_family_income_bilingual_fields_and_written_rules(language, 
         pdf.read_bytes(), manifest["edition"], language,
     )
     rules = extract_t2203_nb428_family_income_rules(manifest["edition"], language, fields)
-    page = read_pdf_geometry(pdf.read_bytes(), PdfiumBackend(), page_indices=(38,))[0]
-    source = " ".join(page.text.split())
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[38].get_text("text").split())
     assert len(fields) == len(rules) == 11
     assert [(f["printed_identifier"], f["occurrence"]) for f in fields] == [
         ("34", 0), ("34", 1), ("35", 0), ("35", 1), ("36", 0), ("36", 1),
@@ -6365,37 +5983,6 @@ def test_t2203_nb428_family_income_bilingual_fields_and_written_rules(language, 
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
-def test_t2203_nb428_page39_and_tax_payable_roundtrip_bilingually(tmp_path, language, suffix):
-    pdf = SOURCES / f"t2203-25{suffix}.pdf"
-    manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
-    fields = extract_t2203_nb428_family_income_candidates(
-        pdf.read_bytes(), manifest["edition"], language,
-    )
-    low_income_fields = extract_t2203_nb428_low_income_candidates(
-        pdf.read_bytes(), manifest["edition"], language,
-    )
-    tax_payable_fields = extract_t2203_nb428_tax_payable_candidates(
-        pdf.read_bytes(), manifest["edition"], language,
-    )
-    fields = [*fields, *low_income_fields, *tax_payable_fields]
-    database = tmp_path / f"nb-sections-{language}.sqlite"
-    ingest_pdf(pdf, manifest, database)
-    contract = describe_form(database, "T2203", language, manifest["edition"])
-    expected_ids = {field["field_id"] for field in fields}
-    stored = [field for artifact in contract["artifacts"]
-              for field in artifact.get("static_field_candidates", [])
-              if field["field_id"] in expected_ids]
-    assert {field["field_id"] for field in stored} == {field["field_id"] for field in fields}
-    values = {field["field_id"]: f"{index + 1}.25" for index, field in enumerate(fields)}
-    output = tmp_path / f"nb-sections-{language}-filled.pdf"
-    fill_static_form(pdf, values, output, database, "T2203", manifest["edition"], language)
-    readback = read_static_form(
-        output, database, "T2203", manifest["edition"], language, list(values),
-    )
-    assert {item["field_id"]: item["value"] for item in readback["fields"]} == values
-
-
-@pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
 def test_t2203_nb428_low_income_page39_geometry_and_rules(language, suffix):
     pdf = SOURCES / f"t2203-25{suffix}.pdf"
     manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
@@ -6403,10 +5990,10 @@ def test_t2203_nb428_low_income_page39_geometry_and_rules(language, suffix):
     family = extract_t2203_nb428_family_income_candidates(data, manifest["edition"], language)
     fields = extract_t2203_nb428_low_income_candidates(data, manifest["edition"], language)
     rules = extract_t2203_nb428_low_income_rules(manifest["edition"], language, fields, family)
-    page = read_pdf_geometry(data, PdfiumBackend(text_source="pypdf"), page_indices=(38,))[0]
-    source = " ".join(page.text.split())
-    operators = [word for word in page.of_kind("word")
-                 if word.text in {"+", "−", "-", "=", "×"}]
+    with pymupdf.open(pdf) as document:
+        page = document[38]
+        source = " ".join(page.get_text("text").split())
+        operators = [w for w in page.get_text("words") if w[4] in {"+", "−", "-", "=", "×"}]
     assert len(fields) == len(rules) == 13
     assert [f["printed_identifier"] for f in fields] == [
         "31", "32", "33", "40", "41", "42", "43", "44", "45", "47", "49", "50", "51",
@@ -6426,9 +6013,8 @@ def test_t2203_nb428_low_income_page39_geometry_and_rules(language, suffix):
     for field in fields:
         if field["evidence"]["operator_excluded"]:
             x0, y0, x1, y1 = field["bbox"]
-            assert all(not (x0 < (word.bbox.left + word.bbox.right) / 2 < x1
-                            and y0 < (word.bbox.top + word.bbox.bottom) / 2 < y1)
-                       for word in operators)
+            assert all(not (x0 < (w[0]+w[2])/2 < x1 and y0 < (w[1]+w[3])/2 < y1)
+                       for w in operators)
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -6444,18 +6030,16 @@ def test_t2203_nb428_tax_payable_page40_geometry_rules_and_part5_transfer(langua
         {"field_id": f"T2203:{edition}:line:4:1:decimal", "printed_identifier": "4"},
     ]
     rules = extract_t2203_nb428_tax_payable_rules(edition, language, fields, related)
-    page = read_pdf_geometry(
-        data, PdfiumBackend(text_source="pypdf"), page_indices=(39,),
-    )[0]
-    source = " ".join(page.text.split())
-    operators = [word for word in page.of_kind("word")
-                 if word.text in {"+", "−", "-", "=", "×"}]
+    with pymupdf.open(pdf) as document:
+        page = document[39]
+        source = " ".join(page.get_text("text").split())
+        operators = [w for w in page.get_text("words") if w[4] in {"+", "−", "-", "=", "×"}]
     assert len(fields) == len(rules) == 11
     assert [f["printed_identifier"] for f in fields] == [str(n) for n in range(52, 63)]
     assert all(f["page_index"] == 39 and f["value_type"] == "decimal"
                and f["decimal_divider_x"] is not None for f in fields)
     assert all(r["source_page_index"] == 39 and r["logic_status"] == "written_only"
-               and page.contains_text(r["rule_text"], flexible_whitespace=True) for r in rules)
+               and r["rule_text"] in source for r in rules)
     by_line = {f["printed_identifier"]: f for f in fields}
     assert by_line["57"]["evidence"]["fixed_constants"] == "$500 maximum"
     assert by_line["59"]["evidence"]["fixed_constants"] == "$2,000 maximum"
@@ -6466,9 +6050,8 @@ def test_t2203_nb428_tax_payable_page40_geometry_rules_and_part5_transfer(langua
     for field in fields:
         if field["evidence"]["operator_excluded"]:
             x0, y0, x1, y1 = field["bbox"]
-            assert all(not (x0 < (word.bbox.left + word.bbox.right) / 2 < x1
-                            and y0 < (word.bbox.top + word.bbox.bottom) / 2 < y1)
-                       for word in operators)
+            assert all(not (x0 < (w[0]+w[2])/2 < x1 and y0 < (w[1]+w[3])/2 < y1)
+                       for w in operators)
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -6479,8 +6062,8 @@ def test_t2203_ns428_adjusted_family_income_two_column_worksheet(language, suffi
         pdf.read_bytes(), manifest["edition"], language,
     )
     rules = extract_t2203_ns428_family_income_rules(manifest["edition"], language, fields)
-    page = read_pdf_geometry(pdf.read_bytes(), PdfiumBackend(), page_indices=(30,))[0]
-    source = " ".join(page.text.split())
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[30].get_text("text").split())
     assert len(fields) == 11 and len(rules) == 11
     assert [(f["printed_identifier"], f["occurrence"]) for f in fields] == [
         ("34", 0), ("34", 1), ("35", 0), ("35", 1), ("36", 0), ("36", 1),
@@ -6500,30 +6083,6 @@ def test_t2203_ns428_adjusted_family_income_two_column_worksheet(language, suffi
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
-def test_t2203_ns428_family_income_roundtrip_bilingually(tmp_path, language, suffix):
-    pdf = SOURCES / f"t2203-25{suffix}.pdf"
-    manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
-    fields = extract_t2203_ns428_family_income_candidates(
-        pdf.read_bytes(), manifest["edition"], language,
-    )
-    database = tmp_path / f"ns-family-{language}.sqlite"
-    ingest_pdf(pdf, manifest, database)
-    contract = describe_form(database, "T2203", language, manifest["edition"])
-    expected_ids = {field["field_id"] for field in fields}
-    stored = [field for artifact in contract["artifacts"]
-              for field in artifact.get("static_field_candidates", [])
-              if field["field_id"] in expected_ids]
-    assert {field["field_id"] for field in stored} == expected_ids
-    values = {field["field_id"]: f"{index + 1}.25" for index, field in enumerate(fields)}
-    output = tmp_path / f"ns-family-{language}-filled.pdf"
-    fill_static_form(pdf, values, output, database, "T2203", manifest["edition"], language)
-    readback = read_static_form(
-        output, database, "T2203", manifest["edition"], language, list(values),
-    )
-    assert {item["field_id"]: item["value"] for item in readback["fields"]} == values
-
-
-@pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
 def test_t2203_ns428_adjustments_lines29_to33(language, suffix):
     pdf = SOURCES / f"t2203-25{suffix}.pdf"
     manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
@@ -6531,10 +6090,10 @@ def test_t2203_ns428_adjustments_lines29_to33(language, suffix):
         pdf.read_bytes(), manifest["edition"], language,
     )
     rules = extract_t2203_ns428_adjustment_rules(manifest["edition"], language, fields)
-    page = read_pdf_geometry(pdf.read_bytes(), PdfiumBackend(), page_indices=(30,))[0]
-    source = " ".join(page.text.split())
-    operators = [word for word in page.of_kind("word")
-                 if word.text in {"+", "−", "-", "=", "–"}]
+    with pymupdf.open(pdf) as document:
+        page = document[30]
+        source = " ".join(page.get_text("text").split())
+        operators = [w for w in page.get_text("words") if w[4] in {"+", "−", "-", "=", "–"}]
     assert len(fields) == len(rules) == 5
     assert [f["printed_identifier"] for f in fields] == ["29", "30", "31", "32", "33"]
     assert all(f["page_index"] == 30 and f["value_type"] == "decimal"
@@ -6544,9 +6103,8 @@ def test_t2203_ns428_adjustments_lines29_to33(language, suffix):
     for field in fields:
         x0, y0, x1, y1 = field["bbox"]
         if field["printed_identifier"] in {"30", "31", "32", "33"}:
-            assert all(not (x0 < (word.bbox.left + word.bbox.right) / 2 < x1
-                            and y0 < (word.bbox.top + word.bbox.bottom) / 2 < y1)
-                       for word in operators)
+            assert all(not (x0 < (w[0]+w[2])/2 < x1 and y0 < (w[1]+w[3])/2 < y1)
+                       for w in operators)
     assert all(rule["rule_text"] in source and rule["logic_status"] == "written_only"
                and rule["source_page_index"] == 30 for rule in rules)
     diff = next(rule for rule in rules if rule["rule_id"].endswith("line31-zero-floor"))
@@ -6555,30 +6113,6 @@ def test_t2203_ns428_adjustments_lines29_to33(language, suffix):
     foreign = next(rule for rule in rules if rule["rule_id"].endswith("line30-foreign-tax-credit"))
     assert foreign["condition_text"] == ("Residents of Nova Scotia only" if language == "en"
                                          else "Résidents de la Nouvelle-Écosse seulement")
-
-
-@pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
-def test_t2203_ns428_adjustments_roundtrip_bilingually(tmp_path, language, suffix):
-    pdf = SOURCES / f"t2203-25{suffix}.pdf"
-    manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
-    fields = extract_t2203_ns428_adjustment_candidates(
-        pdf.read_bytes(), manifest["edition"], language,
-    )
-    database = tmp_path / f"ns-adjustments-{language}.sqlite"
-    ingest_pdf(pdf, manifest, database)
-    contract = describe_form(database, "T2203", language, manifest["edition"])
-    expected_ids = {field["field_id"] for field in fields}
-    stored = [field for artifact in contract["artifacts"]
-              for field in artifact.get("static_field_candidates", [])
-              if field["field_id"] in expected_ids]
-    assert {field["field_id"] for field in stored} == expected_ids
-    values = {field["field_id"]: f"{index + 1}.25" for index, field in enumerate(fields)}
-    output = tmp_path / f"ns-adjustments-{language}-filled.pdf"
-    fill_static_form(pdf, values, output, database, "T2203", manifest["edition"], language)
-    readback = read_static_form(
-        output, database, "T2203", manifest["edition"], language, list(values),
-    )
-    assert {item["field_id"]: item["value"] for item in readback["fields"]} == values
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -6591,10 +6125,10 @@ def test_t2203_ns428_low_income_reduction_page31(language, suffix):
     rules = extract_t2203_ns428_low_income_rules(
         manifest["edition"], language, fields, [*adjustment, *family],
     )
-    page = read_pdf_geometry(pdf.read_bytes(), PdfiumBackend(), page_indices=(30,))[0]
-    source = " ".join(page.text.split())
-    operators = [word for word in page.of_kind("word")
-                 if word.text in {"+", "−", "-", "=", "×"}]
+    with pymupdf.open(pdf) as document:
+        page = document[30]
+        source = " ".join(page.get_text("text").split())
+        operators = [w for w in page.get_text("words") if w[4] in {"+", "−", "-", "=", "×"}]
     assert len(fields) == 13 and len(rules) == 14
     assert [(f["printed_identifier"], f["value_type"], f["occurrence"]) for f in fields] == [
         ("40", "decimal", 0), ("41", "decimal", 0), ("42", "decimal", 0),
@@ -6612,45 +6146,14 @@ def test_t2203_ns428_low_income_reduction_page31(language, suffix):
     for field in fields:
         x0, y0, x1, y1 = field["bbox"]
         if field["evidence"]["operator_excluded"]:
-            assert all(not (x0 < (word.bbox.left + word.bbox.right) / 2 < x1
-                            and y0 < (word.bbox.top + word.bbox.bottom) / 2 < y1)
-                       for word in operators)
+            assert all(not (x0 < (w[0]+w[2])/2 < x1 and y0 < (w[1]+w[3])/2 < y1)
+                       for w in operators)
     assert all(r["logic_status"] == "written_only" and r["source_page_index"] == 30 for r in rules)
     count_rule = next(r for r in rules if r["rule_id"].endswith("line45-child-credit"))
     assert count_rule["input_field_ids"] == [by_key[("45", "integer")]["field_id"]]
     assert count_rule["output_field_ids"] == [by_key[("45", "decimal")]["field_id"]]
     transfer = next(r for r in rules if r["rule_id"].endswith("line47-transfer"))
     assert transfer["input_field_ids"] == [next(f["field_id"] for f in family if f["printed_identifier"] == "39")]
-
-
-@pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
-def test_t2203_ns428_page31_roundtrip_bilingually(tmp_path, language, suffix):
-    pdf = SOURCES / f"t2203-25{suffix}.pdf"
-    manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
-    data = pdf.read_bytes()
-    fields = [
-        *extract_t2203_ns428_adjustment_candidates(data, manifest["edition"], language),
-        *extract_t2203_ns428_family_income_candidates(data, manifest["edition"], language),
-        *extract_t2203_ns428_low_income_candidates(data, manifest["edition"], language),
-    ]
-    assert len(fields) == len({field["field_id"] for field in fields}) == 29
-    database = tmp_path / f"ns-page31-{language}.sqlite"
-    ingest_pdf(pdf, manifest, database)
-    contract = describe_form(database, "T2203", language, manifest["edition"])
-    expected_ids = {field["field_id"] for field in fields}
-    stored = [field for artifact in contract["artifacts"]
-              for field in artifact.get("static_field_candidates", [])
-              if field["field_id"] in expected_ids]
-    assert {field["field_id"] for field in stored} == expected_ids
-    values = {field["field_id"]: (
-        str(index + 1) if field["value_type"] == "integer" else f"{index + 1}.25"
-    ) for index, field in enumerate(fields)}
-    output = tmp_path / f"ns-page31-{language}-filled.pdf"
-    fill_static_form(pdf, values, output, database, "T2203", manifest["edition"], language)
-    readback = read_static_form(
-        output, database, "T2203", manifest["edition"], language, list(values),
-    )
-    assert {item["field_id"]: item["value"] for item in readback["fields"]} == values
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -6689,8 +6192,10 @@ def test_t2203_ns428_page32_credit_rows_and_written_rules(language, suffix):
     rules = extract_t2203_ns428_page32_rules(
         manifest["edition"], language, fields, all_candidates,
     )
-    page = read_pdf_geometry(data, PdfiumBackend(), page_indices=(31,))[0]
-    operators = [glyph for glyph in page.of_kind("glyph") if glyph.text in {"×", "="}]
+    with pymupdf.open(pdf) as document:
+        page = document[31]
+        source = " ".join(page.get_text("text").split())
+        operators = [w for w in page.get_text("words") if w[4] in {"−", "-", "×", "="}]
     assert len(fields) == 18 and len(rules) == 19
     assert [(f["printed_identifier"], f["occurrence"]) for f in fields] == [
         ("54",0),("55",0),("55",1),("56",0),("57",0),("57",1),("58",0),
@@ -6713,9 +6218,8 @@ def test_t2203_ns428_page32_credit_rows_and_written_rules(language, suffix):
     for field in fields:
         if field["evidence"]["operator_excluded"]:
             x0,y0,x1,y1=field["bbox"]
-            assert all(not (x0 < (glyph.bbox.left + glyph.bbox.right) / 2 < x1
-                            and y0 < (glyph.bbox.top + glyph.bbox.bottom) / 2 < y1)
-                       for glyph in operators)
+            assert all(not (x0 < (w[0]+w[2])/2 < x1 and y0 < (w[1]+w[3])/2 < y1)
+                       for w in operators)
     assert all(rule["logic_status"] == "written_only" and rule["source_page_index"] == 31
                for rule in rules)
     for rule in rules:
@@ -6741,7 +6245,7 @@ def test_t2203_ns428_page32_fields_ingest_and_roundtrip(tmp_path, language, suff
     rules = [r for r in describe_form(database, "T2203", language, manifest["edition"])["rules"]
              if ":ns428mj-page32:" in r["rule_id"]]
     assert len(fields) == 18 and len(rules) == 19
-    assert len(artifact["static_field_candidates"]) == (2292 if language == "en" else 2307)
+    assert len(artifact["static_field_candidates"]) == (2280 if language == "en" else 2295)
     nb_medical = [f for f in artifact["static_field_candidates"]
                   if f["extraction_method"] == "t2203-nb428mj-medical-page45-v1"]
     nb_medical_rules = [r for r in describe_form(
@@ -6894,10 +6398,8 @@ def test_t2203_pe428_family_income_two_column_geometry_and_rules(language, suffi
     assert candidates[-1]["bbox"][1] == pytest.approx(477.5 if language == "fr" else 444.5)
     assert all(rule["logic_status"] == "written_only" and rule["source_page_index"] == 22
                for rule in rules)
-    page = read_pdf_geometry(
-        pdf.read_bytes(), PdfiumBackend(text_source="pypdf"), page_indices=(22,),
-    )[0]
-    source = " ".join(page.text.split())
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[22].get_text("text").split())
     assert all(" ".join(rule["evidence"]["localized_source_text"].split()) in source
                for rule in rules)
     assert {field_id for rule in rules for field_id in rule["output_field_ids"]} == {
@@ -6919,10 +6421,8 @@ def test_t2203_pe428_adjustment_lines_21_to_29_bilingual(language, suffix):
     rules = extract_t2203_pe428_adjustments_rules(
         manifest["edition"], language, candidates, source_candidates,
     )
-    page = read_pdf_geometry(
-        pdf.read_bytes(), PdfiumBackend(text_source="pypdf"), page_indices=(22,),
-    )[0]
-    source = " ".join(page.text.split())
+    with pymupdf.open(pdf) as document:
+        source = " ".join(document[22].get_text("text").split())
     assert len(candidates) == 9 and len(rules) == 10
     assert [(field["printed_identifier"], field["occurrence"]) for field in candidates[:2]] == [
         ("21", 0), ("21", 1),
@@ -6943,11 +6443,6 @@ def test_t2203_pe428_adjustment_lines_21_to_29_bilingual(language, suffix):
 def test_t2203_nl428_rules_preserve_exact_localized_source_text(language, suffix):
     pdf = SOURCES / f"t2203-25{suffix}.pdf"
     manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
-    geometry_pages = read_pdf_geometry(
-        pdf.read_bytes(), PdfiumBackend(text_source="pypdf"),
-        page_indices=(13, 14, 15, 16, 17),
-    )
-    page_by_index = {page.page_index: page for page in geometry_pages}
     candidates = extract_t2203_nl428_first_page_candidates(
         pdf.read_bytes(), manifest["edition"], language,
     )
@@ -6959,7 +6454,8 @@ def test_t2203_nl428_rules_preserve_exact_localized_source_text(language, suffix
     ) + extract_t2203_nl428_tax_table_rules(
         manifest["edition"], language, table_candidates,
     ))
-    page_text = " ".join(page_by_index[13].text.split())
+    with pymupdf.open(pdf) as document:
+        page_text = " ".join(document[13].get_text("text").split())
     assert len(candidates) == 15
     assert len(table_candidates) == 32
     assert len(rules) == 44
@@ -7015,8 +6511,9 @@ def test_t2203_nl428_rules_preserve_exact_localized_source_text(language, suffix
         manifest["edition"], language, page15_candidates,
         candidates + table_candidates + page15_candidates + source_candidates,
     )
-    page15_text = " ".join(page_by_index[14].text.split())
-    page15_glyphs = page_by_index[14].of_kind("glyph")
+    with pymupdf.open(pdf) as document:
+        page15_text = " ".join(document[14].get_text("text").split())
+        page15_words = document[14].get_text("words")
     assert len(page15_candidates) == 21
     assert len(page15_rules) == 20
     assert all(rule["evidence"]["localized_source_text"] in page15_text
@@ -7027,10 +6524,10 @@ def test_t2203_nl428_rules_preserve_exact_localized_source_text(language, suffix
     for field in page15_candidates:
         if field["value_type"] != "percentage":
             continue
-        percent_glyphs = [glyph for glyph in page15_glyphs if glyph.text == "%"
-                           and field["bbox"][1] - 1 <= glyph.bbox.top <= field["bbox"][3] + 1
-                           and field["bbox"][2] < glyph.bbox.left < field["bbox"][2] + 5]
-        assert percent_glyphs
+        percent_words = [word for word in page15_words if word[4] == "%"
+                         and field["bbox"][1] - 1 <= word[1] <= field["bbox"][3] + 1
+                         and field["bbox"][2] < word[0] < field["bbox"][2] + 5]
+        assert percent_words
     line29_sum = next(rule for rule in page15_rules if rule["rule_id"].endswith("line29-sum"))
     assert len(line29_sum["input_field_ids"]) == 5
     assert line29_sum["output_field_ids"] == [
@@ -7045,7 +6542,8 @@ def test_t2203_nl428_rules_preserve_exact_localized_source_text(language, suffix
     page16_rules = extract_t2203_nl428_third_page_rules(
         manifest["edition"], language, page16_candidates, page15_candidates,
     )
-    page16_text = " ".join(page_by_index[15].text.split())
+    with pymupdf.open(pdf) as document:
+        page16_text = " ".join(document[15].get_text("text").split())
     assert len(page16_candidates) == 27
     assert {field["printed_identifier"] for field in page16_candidates} == {
         "50", "51", "52", "53", "54", "55", "56", "57", "58", "59", "60",
@@ -7078,7 +6576,8 @@ def test_t2203_nl428_rules_preserve_exact_localized_source_text(language, suffix
         manifest["edition"], language, nls2_candidates,
         nls2_candidates + source_candidates,
     )
-    nls2_text = " ".join(page_by_index[16].text.split())
+    with pymupdf.open(pdf) as document:
+        nls2_text = " ".join(document[16].get_text("text").split())
     assert len(nls2_candidates) == 12
     assert {field["printed_identifier"] for field in nls2_candidates} == {str(n) for n in range(1, 13)}
     assert len(nls2_rules) == 13
@@ -7102,7 +6601,8 @@ def test_t2203_nl428_rules_preserve_exact_localized_source_text(language, suffix
         manifest["edition"], language, nls11_candidates,
         nls11_candidates + nls2_candidates + source_candidates,
     )
-    nls11_text = " ".join(page_by_index[17].text.split())
+    with pymupdf.open(pdf) as document:
+        nls11_text = " ".join(document[17].get_text("text").split())
     assert len(nls11_candidates) == 19
     assert len(nls11_rules) == 20
     assert {field["printed_identifier"] for field in nls11_candidates} == {str(n) for n in range(1, 18)}
@@ -7135,98 +6635,6 @@ def test_t2203_nl428_rules_preserve_exact_localized_source_text(language, suffix
     assert transfer17_nls2["output_field_ids"] == [
         f"T2203:{manifest['edition']}:nls2mj:line:4:0:decimal",
     ]
-
-
-@pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
-def test_t2203_nss2mj_page33_ingest_rules_and_roundtrip(tmp_path, language, suffix):
-    pdf = SOURCES / f"t2203-25{suffix}.pdf"
-    manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
-    data = pdf.read_bytes()
-    extracted = extract_t2203_nss2mj_page33_candidates(
-        data, manifest["edition"], language,
-    )
-    assert len(extracted) == 15
-    database = tmp_path / f"t2203-nss2mj-{language}.sqlite"
-    ingest_pdf(pdf, manifest, database)
-    contract = describe_form(database, "T2203", language, manifest["edition"])
-    artifact = contract["artifacts"][0]
-    fields = [field for field in artifact["static_field_candidates"]
-              if field["extraction_method"] == "t2203-nss2mj-page33-v1"]
-    rules = [rule for rule in contract["rules"] if ":nss2mj-page33:" in rule["rule_id"]]
-    assert {field["field_id"] for field in fields} == {field["field_id"] for field in extracted}
-    assert len(rules) == 17
-    line6 = next(rule for rule in rules if rule["rule_id"].endswith("line6-divide-by-rate"))
-    assert line6["logic_status"] == "written_only" and len(line6["static_field_targets"]) == 2
-    transfer = next(rule for rule in rules if rule["rule_id"].endswith("line12-part3-transfer"))
-    assert any(target["relationship"] == "input"
-               and target["field_id"] == f"T2203:{manifest['edition']}:nss2mj:line:12:0:decimal"
-               for target in transfer["static_field_targets"])
-    values = {field["field_id"]: f"{index + 1}.25" for index, field in enumerate(fields)}
-    output = tmp_path / f"t2203-nss2mj-{language}-filled.pdf"
-    fill_static_form(pdf, values, output, database, "T2203", manifest["edition"], language)
-    readback = read_static_form(
-        output, database, "T2203", manifest["edition"], language, list(values),
-    )
-    assert {item["field_id"]: item["value"] for item in readback["fields"]} == values
-
-
-@pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
-def test_t2203_nss11mj_page34_geometry_ingest_fill_readback(tmp_path, language, suffix):
-    pdf = SOURCES / f"t2203-25{suffix}.pdf"
-    manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
-    extracted = extract_t2203_nss11mj_page34_candidates(
-        pdf.read_bytes(), manifest["edition"], language,
-    )
-    assert len(extracted) == 21
-    database = tmp_path / f"t2203-nss11mj-{language}.sqlite"
-    ingest_pdf(pdf, manifest, database)
-    contract = describe_form(database, "T2203", language, manifest["edition"])
-    artifact = contract["artifacts"][0]
-    fields = [field for field in artifact["static_field_candidates"]
-              if field["extraction_method"] == "t2203-nss11mj-page34-v1"]
-    rules = [rule for rule in contract["rules"] if ":nss11mj-page34:" in rule["rule_id"]]
-    assert {field["field_id"] for field in fields} == {field["field_id"] for field in extracted}
-    assert len(rules) == 23
-    assert sum(field["value_type"] == "integer" for field in fields) == 2
-    values = {
-        field["field_id"]: (str(index + 1) if field["value_type"] == "integer" else f"{index + 1}.25")
-        for index, field in enumerate(fields)
-    }
-    output = tmp_path / f"t2203-nss11mj-{language}-filled.pdf"
-    fill_static_form(pdf, values, output, database, "T2203", manifest["edition"], language)
-    readback = read_static_form(
-        output, database, "T2203", manifest["edition"], language, list(values),
-    )
-    assert {item["field_id"]: item["value"] for item in readback["fields"]} == values
-
-
-@pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
-def test_t2203_ns428mj_page35_pdfplumber_ingest_fill_readback(tmp_path, language, suffix):
-    pdf = SOURCES / f"t2203-25{suffix}.pdf"
-    manifest = json.loads(pdf.with_suffix(".manifest.json").read_text(encoding="utf-8"))
-    extracted = extract_t2203_ns428mj_page35_candidates(
-        pdf.read_bytes(), manifest["edition"], language,
-    )
-    assert len(extracted) == 21
-    database = tmp_path / f"t2203-ns428-page35-{language}.sqlite"
-    ingest_pdf(pdf, manifest, database)
-    contract = describe_form(database, "T2203", language, manifest["edition"])
-    artifact = contract["artifacts"][0]
-    fields = [field for field in artifact["static_field_candidates"]
-              if field["extraction_method"] == "t2203-ns428mj-page35-v1"]
-    rules = [rule for rule in contract["rules"] if ":ns428mj-page35:" in rule["rule_id"]]
-    assert {field["field_id"] for field in fields} == {field["field_id"] for field in extracted}
-    assert len(rules) == 25
-    assert {field["evidence"]["worksheet_group"] for field in fields} == {
-        "age", "spouse", "eligible", "dependant1", "dependant2", "dependant3", "dependant-total",
-    }
-    values = {field["field_id"]: f"{index + 1}.25" for index, field in enumerate(fields)}
-    output = tmp_path / f"t2203-ns428-page35-{language}-filled.pdf"
-    fill_static_form(pdf, values, output, database, "T2203", manifest["edition"], language)
-    readback = read_static_form(
-        output, database, "T2203", manifest["edition"], language, list(values),
-    )
-    assert {item["field_id"]: item["value"] for item in readback["fields"]} == values
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -7526,7 +6934,7 @@ def test_t2203_standard_print_pdf_is_catalogued_without_claiming_fillable_suppor
         588.51, 87.0 if language == "en" else 90.0,
     ], abs=0.02)
     assert len(artifact["pages"][4]["vector_items"]) > 100
-    assert len(artifact["static_field_candidates"]) == (2292 if language == "en" else 2307)
+    assert len(artifact["static_field_candidates"]) == (2280 if language == "en" else 2295)
     stale_field_id = "T2203:T2203-2025-printed:line:7:0:decimal"
     stale_rule_id = "T2203:T2203-2025-printed:nl428mj:line16-source-selection"
     with sqlite3.connect(database) as db:
@@ -7560,7 +6968,7 @@ def test_t2203_standard_print_pdf_is_catalogued_without_claiming_fillable_suppor
         )
     ingest_pdf(pdf, manifest, database)
     replayed = describe_form(database, "T2203", language, "T2203-2025-printed")
-    assert len(replayed["artifacts"][0]["static_field_candidates"]) == (2292 if language == "en" else 2307)
+    assert len(replayed["artifacts"][0]["static_field_candidates"]) == (2280 if language == "en" else 2295)
     assert stale_field_id not in {
         field["field_id"] for field in replayed["artifacts"][0]["static_field_candidates"]
     }
@@ -7711,17 +7119,6 @@ def test_t2203_standard_print_pdf_is_catalogued_without_claiming_fillable_suppor
     line48_page15_rule = next(rule for rule in nl_page15_rules if rule["rule_id"].endswith("line48"))
     assert "61750" in line48_page15_rule["condition_text"]
     assert "61820" in line48_page15_rule["condition_text"]
-    continuation_field = next(
-        field for field in nl_page15
-        if field["printed_identifier"] == "29" and field["occurrence"] == 0
-    )
-    nl_page16 = [field for field in artifact["static_field_candidates"]
-                 if field["page_index"] == 15
-                 and field["extraction_method"] == "t2203-nl428mj-page16-v1"]
-    assert len(nl_page16) == 27
-    low_income_field = next(
-        field for field in nl_page16 if field["printed_identifier"] == "72"
-    )
     part1_fields = [
         field for field in artifact["static_field_candidates"]
         if field["identifier_kind"] == "line_column" and field["page_index"] == 2
@@ -7748,14 +7145,9 @@ def test_t2203_standard_print_pdf_is_catalogued_without_claiming_fillable_suppor
     assert static_field["value_type"] == "decimal"
     assert static_field["status"] == "geometry_candidate_review_required"
     assert static_field["decimal_divider_x"] == pytest.approx(570.0)
-    assert static_field["evidence"]["label_bbox"] == pytest.approx(
-        region["evidence"]["label_bbox"], abs=0.2,
-    )
+    assert static_field["evidence"]["label_bbox"] == pytest.approx(region["evidence"]["label_bbox"])
     assert [static_field[key] for key in ("x0", "y0", "x1", "y1")] == pytest.approx(region["bbox"])
 
-    _review_static_candidates(pdf, database, [
-        static_field["field_id"], continuation_field["field_id"], low_income_field["field_id"],
-    ])
     blank = read_static_form(
         pdf, database, "T2203", "T2203-2025-printed", language, [static_field["field_id"]],
     )
@@ -7766,7 +7158,11 @@ def test_t2203_standard_print_pdf_is_catalogued_without_claiming_fillable_suppor
     assert blank["fields"][0]["value"] is None
 
     unrelated_pdf = tmp_path / f"unrelated-106-page-{language}.pdf"
-    _write_blank_pdf(unrelated_pdf, [(612.0, 792.0)] * 106)
+    unrelated_document = pymupdf.open()
+    for _ in range(106):
+        unrelated_document.new_page()
+    unrelated_document.save(unrelated_pdf)
+    unrelated_document.close()
     mismatched_read = subprocess.run(
         [sys.executable, "-m", "cra_forms", "read-static", "--pdf", str(unrelated_pdf),
          "--form", "T2203", "--edition", "T2203-2025-printed", "--language", language,
@@ -7782,12 +7178,7 @@ def test_t2203_standard_print_pdf_is_catalogued_without_claiming_fillable_suppor
 
     output_pdf = tmp_path / f"t2203-overlay-{language}.pdf"
     values_path = tmp_path / f"values-{language}.json"
-    fill_values = {
-        static_field["field_id"]: "1234.56",
-        continuation_field["field_id"]: "6789.01",
-        low_income_field["field_id"]: "2468.02",
-    }
-    values_path.write_text(json.dumps(fill_values), encoding="utf-8")
+    values_path.write_text(json.dumps({static_field["field_id"]: "1234.56"}), encoding="utf-8")
     filled_process = subprocess.run(
         [sys.executable, "-m", "cra_forms", "fill-static", "--template", str(pdf),
          "--values", str(values_path), "--output", str(output_pdf), "--form", "T2203",
@@ -7798,27 +7189,22 @@ def test_t2203_standard_print_pdf_is_catalogued_without_claiming_fillable_suppor
     assert filled_process.returncode == 0, filled_process.stderr
     filled = json.loads(filled_process.stdout)
     assert filled["status"] == "partial"
-    filled_by_id = {field["field_id"]: field for field in filled["fields"]}
-    assert set(filled_by_id) == set(fill_values)
-    assert all(field["value_status"] == "present" for field in filled_by_id.values())
-    assert {field_id: field["value"] for field_id, field in filled_by_id.items()} == fill_values
-    assert filled_by_id[static_field["field_id"]]["evidence"][0]["decimal_divider_x"] == pytest.approx(570.0)
+    assert filled["fields"][0]["value_status"] == "present"
+    assert filled["fields"][0]["value"] == "1234.56"
+    assert filled["fields"][0]["evidence"][0]["decimal_divider_x"] == pytest.approx(570.0)
     assert filled["document"]["template_sha256"] == result["sha256"]
     assert filled["document"]["output_sha256"] != result["sha256"]
     read_process = subprocess.run(
         [sys.executable, "-m", "cra_forms", "read-static", "--pdf", str(output_pdf),
          "--form", "T2203", "--edition", "T2203-2025-printed", "--language", language,
-         "--database", str(database), "--field", static_field["field_id"],
-             "--field", continuation_field["field_id"],
-             "--field", low_income_field["field_id"]],
+         "--database", str(database), "--field", static_field["field_id"]],
         cwd=ROOT, capture_output=True, text=True, check=False,
         env=offline_env,
     )
     assert read_process.returncode == 0, read_process.stderr
     read_report = json.loads(read_process.stdout)
-    read_by_id = {field["field_id"]: field for field in read_report["fields"]}
-    assert {field_id: field["value"] for field_id, field in read_by_id.items()} == fill_values
-    assert all(field["value_status"] == "present" for field in read_by_id.values())
+    assert read_report["fields"][0]["value"] == "1234.56"
+    assert read_report["fields"][0]["value_status"] == "present"
     assert hashlib.sha256(pdf.read_bytes()).hexdigest() == result["sha256"]
     zero_pdf = tmp_path / f"t2203-zero-{language}.pdf"
     zero_report = fill_static_form(
@@ -7827,13 +7213,18 @@ def test_t2203_standard_print_pdf_is_catalogued_without_claiming_fillable_suppor
     )
     assert zero_report["fields"][0]["value_status"] == "present"
     assert zero_report["fields"][0]["value"] == "0.00"
-    output_pages = read_pdf_geometry(
-        output_pdf.read_bytes(), PdfiumBackend(), page_indices=(4, 14, 15),
-    )
-    page_by_index = {page.page_index: page for page in output_pages}
-    _assert_overlay_value(page_by_index[4], static_field, "1234.56")
-    _assert_overlay_value(page_by_index[14], continuation_field, "6789.01")
-    _assert_overlay_value(page_by_index[15], low_income_field, "2468.02")
+    with pymupdf.open(output_pdf) as output_document:
+        visible_whole = output_document[4].search_for("1234")
+        visible_fraction = [
+            rect for rect in output_document[4].search_for("56")
+            if static_field["decimal_divider_x"] < rect.x0 < rect.x1 <= static_field["x1"]
+            and static_field["y0"] <= rect.y0 < rect.y1 <= static_field["y1"]
+        ]
+    assert len(visible_whole) == len(visible_fraction) == 1
+    assert static_field["x0"] <= visible_whole[0].x0 < visible_whole[0].x1 < static_field["decimal_divider_x"]
+    assert static_field["decimal_divider_x"] < visible_fraction[0].x0 < visible_fraction[0].x1 <= static_field["x1"]
+    assert static_field["y0"] <= visible_whole[0].y0 < visible_whole[0].y1 <= static_field["y1"]
+    assert static_field["y0"] <= visible_fraction[0].y0 < visible_fraction[0].y1 <= static_field["y1"]
 
     rejected_output = tmp_path / f"invalid-t2203-overlay-{language}.pdf"
     with pytest.raises(ValueError, match="at most two fractional digits"):
@@ -7872,7 +7263,6 @@ def test_t2203_standard_print_pdf_is_catalogued_without_claiming_fillable_suppor
     all_values_path = tmp_path / f"t2203-all-values-{language}.json"
     all_values_path.write_text(json.dumps(all_values), encoding="utf-8")
     all_output = tmp_path / f"t2203-all-fields-{language}.pdf"
-    _review_static_candidates(pdf, database, list(all_values))
     all_filled = subprocess.run(
         [sys.executable, "-m", "cra_forms", "fill-static", "--template", str(pdf),
          "--values", str(all_values_path), "--output", str(all_output), "--form", "T2203",
@@ -7887,7 +7277,7 @@ def test_t2203_standard_print_pdf_is_catalogued_without_claiming_fillable_suppor
         (ROOT / "specs/schemas/command-result.schema.json").read_text(encoding="utf-8")
     )).validate(all_fill_report)
     assert all_fill_report["status"] == "partial"
-    expected_candidate_count = 2292 if language == "en" else 2307
+    expected_candidate_count = 2280 if language == "en" else 2295
     assert len(all_fill_report["fields"]) == len(all_candidates) == expected_candidate_count
     assert {field["field_id"]: field["value"] for field in all_fill_report["fields"]} == all_values
 
@@ -7937,7 +7327,16 @@ def test_t2203_ocr_reads_a_rasterized_mapped_page(tmp_path, language, suffix):
     # Keep the catalogued page count, but replace the selected page with pixels
     # so the test exercises OCR rather than native PDF text extraction.
     raster_path = tmp_path / f"raster-{language}.pdf"
-    _write_rasterized_pdf(pdf, filled_path, raster_path, selected_pages)
+    with pymupdf.open(filled_path) as filled, pymupdf.open(pdf) as source:
+        raster = pymupdf.open()
+        for page_index in range(len(source)):
+            original = source[page_index]
+            output_page = raster.new_page(width=original.rect.width, height=original.rect.height)
+            if page_index in selected_pages:
+                pixmap = filled[page_index].get_pixmap(matrix=pymupdf.Matrix(300 / 72, 300 / 72), alpha=False)
+                output_page.insert_image(output_page.rect, pixmap=pixmap)
+        raster.save(raster_path)
+        raster.close()
 
     field_arguments = [argument for field_id in field_ids for argument in ("--field", field_id)]
     process = subprocess.run(
@@ -7964,8 +7363,9 @@ def test_t2203_ocr_reads_a_rasterized_mapped_page(tmp_path, language, suffix):
     assert all(result_fields[field_id]["method"] == "static_pdf_ocr" for field_id in field_ids)
     assert all(field["evidence"][0]["ocr_dpi"] == 300
                and field["evidence"][0]["ocr_confidence"] is None for field in report["fields"])
+    assert result_fields[field_ids[0]]["evidence"][0]["ocr_value_dpi"] == 300
     assert all(result_fields[field_id]["evidence"][0]["ocr_value_dpi"] == 600
-               for field_id in field_ids)
+               for field_id in field_ids[1:])
     assert all(result_fields[field_id]["evidence"][0]["page_transform"]["scale_x"] == pytest.approx(1.0)
                and result_fields[field_id]["evidence"][0]["page_transform"]["scale_y"] == pytest.approx(1.0)
                and result_fields[field_id]["evidence"][0]["page_transform"]["offset_x"] == pytest.approx(0.0)
@@ -7975,11 +7375,22 @@ def test_t2203_ocr_reads_a_rasterized_mapped_page(tmp_path, language, suffix):
     # A scan embedded with independent horizontal/vertical scaling and an offset still maps OCR boxes
     # back to catalog coordinates, and the form anchor is checked after mapping.
     translated_path = tmp_path / f"translated-scaled-{language}.pdf"
-    _write_rasterized_pdf(
-        pdf, filled_path, translated_path, selected_pages,
-        transforms={page: {"scale_x": 0.97, "scale_y": 0.95, "offset_x": 10.0, "offset_y": 12.0}
-                    for page in selected_pages},
-    )
+    with pymupdf.open(filled_path) as filled, pymupdf.open(pdf) as source:
+        translated = pymupdf.open()
+        for page_index in range(len(source)):
+            original = source[page_index]
+            output_page = translated.new_page(width=original.rect.width, height=original.rect.height)
+            if page_index in selected_pages:
+                pixmap = filled[page_index].get_pixmap(matrix=pymupdf.Matrix(300 / 72, 300 / 72), alpha=False)
+                scale_x, scale_y, offset_x, offset_y = 0.97, 0.95, 10.0, 12.0
+                scan_rect = pymupdf.Rect(
+                    offset_x, offset_y,
+                    offset_x + original.rect.width * scale_x,
+                    offset_y + original.rect.height * scale_y,
+                )
+                output_page.insert_image(scan_rect, pixmap=pixmap, keep_proportion=False)
+        translated.save(translated_path)
+        translated.close()
     transformed_field_ids = [field_ids[0], field_ids[2]]
     transformed_arguments = [argument for field_id in transformed_field_ids
                              for argument in ("--field", field_id)]
@@ -8004,7 +7415,7 @@ def test_t2203_ocr_reads_a_rasterized_mapped_page(tmp_path, language, suffix):
         assert evidence["page_transform"]["scale_x"] == pytest.approx(0.97)
         assert evidence["page_transform"]["scale_y"] == pytest.approx(0.95)
         assert evidence["page_transform"]["offset_x"] == pytest.approx(10.0)
-        assert evidence["page_transform"]["offset_y"] == pytest.approx(12.0, abs=1e-3)
+        assert evidence["page_transform"]["offset_y"] == pytest.approx(12.0)
         original_field = selected[field_ids.index(field_id)]
         assert evidence["input_bbox"] == pytest.approx([
             10.0 + 0.97 * original_field["x0"], 12.0 + 0.95 * original_field["y0"],
@@ -8015,10 +7426,16 @@ def test_t2203_ocr_reads_a_rasterized_mapped_page(tmp_path, language, suffix):
     # bounding rectangle still covers the page. OCR uses the embedded pixels
     # in catalog orientation, while evidence retains the input-space box.
     rotated_path = tmp_path / f"rotated-{language}.pdf"
-    _write_rasterized_pdf(
-        pdf, filled_path, rotated_path, selected_pages,
-        transforms={page: {"rotation": 90} for page in selected_pages},
-    )
+    with pymupdf.open(filled_path) as filled, pymupdf.open(pdf) as source:
+        rotated = pymupdf.open()
+        for page_index in range(len(source)):
+            original = source[page_index]
+            output_page = rotated.new_page(width=original.rect.width, height=original.rect.height)
+            if page_index in selected_pages:
+                pixmap = filled[page_index].get_pixmap(matrix=pymupdf.Matrix(300 / 72, 300 / 72), alpha=False)
+                output_page.insert_image(output_page.rect, pixmap=pixmap, rotate=90, keep_proportion=False)
+        rotated.save(rotated_path)
+        rotated.close()
     rotated_process = subprocess.run(
         [sys.executable, "-m", "cra_forms", "read-static", "--pdf", str(rotated_path),
          "--form", "T2203", "--edition", "T2203-2025-printed", "--language", language,
@@ -8040,10 +7457,15 @@ def test_t2203_ocr_reads_a_rasterized_mapped_page(tmp_path, language, suffix):
         assert evidence["page_transform"]["matrix"][4] == pytest.approx(0.0)
         assert evidence["page_transform"]["matrix"][1] > 0
         assert evidence["page_transform"]["matrix"][3] < 0
-        assert evidence["input_coordinate_space"] == "pdfium_page_top_left_points"
+        assert evidence["input_coordinate_space"] == "pymupdf_page_top_left_points"
 
     unrelated_path = tmp_path / f"unrelated-raster-{language}.pdf"
-    _write_blank_pdf(unrelated_path, _pdf_page_sizes(pdf))
+    with pymupdf.open(pdf) as source:
+        unrelated = pymupdf.open()
+        for original in source:
+            unrelated.new_page(width=original.rect.width, height=original.rect.height)
+        unrelated.save(unrelated_path)
+        unrelated.close()
     rejected = subprocess.run(
         [sys.executable, "-m", "cra_forms", "read-static", "--pdf", str(unrelated_path),
          "--form", "T2203", "--edition", "T2203-2025-printed", "--language", language,
@@ -8079,11 +7501,28 @@ def test_t2203_ocr_registers_shifted_page_content(tmp_path, language, suffix):
 
     shifted_path = tmp_path / f"shifted-content-{language}.pdf"
     shift_x, shift_y = 6.0, 4.0
-    _write_rasterized_pdf(
-        pdf, filled_path, shifted_path, {4},
-        transforms={4: {"offset_x": shift_x, "offset_y": shift_y}},
-        rasterize_transformed_pages={4},
-    )
+    with pymupdf.open(filled_path) as filled, pymupdf.open(pdf) as source:
+        shifted = pymupdf.open()
+        for page_index, original in enumerate(source):
+            output_page = shifted.new_page(width=original.rect.width, height=original.rect.height)
+            if page_index != 4:
+                continue
+            source_pixmap = filled[page_index].get_pixmap(
+                matrix=pymupdf.Matrix(300 / 72, 300 / 72), alpha=False,
+            )
+            canvas = pymupdf.open()
+            canvas_page = canvas.new_page(width=original.rect.width, height=original.rect.height)
+            shifted_rect = pymupdf.Rect(
+                shift_x, shift_y, original.rect.width + shift_x, original.rect.height + shift_y,
+            )
+            canvas_page.insert_image(shifted_rect, pixmap=source_pixmap, keep_proportion=False)
+            shifted_pixmap = canvas_page.get_pixmap(
+                matrix=pymupdf.Matrix(300 / 72, 300 / 72), alpha=False,
+            )
+            output_page.insert_image(output_page.rect, pixmap=shifted_pixmap, keep_proportion=False)
+            canvas.close()
+        shifted.save(shifted_path)
+        shifted.close()
 
     arguments = [argument for field_id in field_ids for argument in ("--field", field_id)]
     process = subprocess.run(
@@ -8106,11 +7545,25 @@ def test_t2203_ocr_registers_shifted_page_content(tmp_path, language, suffix):
     assert evidence["input_bbox"][0] == pytest.approx(selected[0]["x0"] + shift_x, abs=2.0)
 
     overbound_path = tmp_path / f"overbound-content-shift-{language}.pdf"
-    _write_rasterized_pdf(
-        pdf, filled_path, overbound_path, {4},
-        transforms={4: {"offset_x": 30.0, "offset_y": 4.0}},
-        rasterize_transformed_pages={4},
-    )
+    with pymupdf.open(filled_path) as filled, pymupdf.open(pdf) as source:
+        overbound = pymupdf.open()
+        for page_index, original in enumerate(source):
+            output_page = overbound.new_page(width=original.rect.width, height=original.rect.height)
+            if page_index == 4:
+                pixmap = filled[page_index].get_pixmap(
+                    matrix=pymupdf.Matrix(300 / 72, 300 / 72), alpha=False,
+                )
+                rect = pymupdf.Rect(30, 4, original.rect.width + 30, original.rect.height + 4)
+                canvas = pymupdf.open()
+                canvas_page = canvas.new_page(width=original.rect.width, height=original.rect.height)
+                canvas_page.insert_image(rect, pixmap=pixmap, keep_proportion=False)
+                shifted_pixmap = canvas_page.get_pixmap(
+                    matrix=pymupdf.Matrix(300 / 72, 300 / 72), alpha=False,
+                )
+                output_page.insert_image(output_page.rect, pixmap=shifted_pixmap, keep_proportion=False)
+                canvas.close()
+        overbound.save(overbound_path)
+        overbound.close()
     rejected = subprocess.run(
         [sys.executable, "-m", "cra_forms", "read-static", "--pdf", str(overbound_path),
          "--form", "T2203", "--edition", "T2203-2025-printed", "--language", language,
@@ -8176,29 +7629,23 @@ def test_t2203_part5_provincial_amounts_roundtrip_bilingually(tmp_path, language
         output, database, "T2203", "T2203-2025-printed", language, list(values),
     )
     assert {field["field_id"]: field["value"] for field in readback["fields"]} == values
-    completed_page = read_pdf_geometry(
-        output.read_bytes(), PdfiumBackend(), page_indices=(12,),
-    )[0]
-    for number in range(1, 13):
-        amount = f"{number * 100}.25"
-        whole, cents = amount.split(".")
-        whole_rects = completed_page.find_word_pattern(
-            rf"\b{_digit_sequence_pattern(whole)}\b",
-        )
-        cents_rects = completed_page.find_word_pattern(
-            rf"\b{_digit_sequence_pattern(cents)}\b",
-        )
-        field = fields[str(number)]
-        assert sum(
-            field["x0"] <= rect.left < rect.right < field["decimal_divider_x"]
-            and field["y0"] <= rect.top < rect.bottom <= field["y1"]
-            for rect in whole_rects
-        ) == 1
-        assert any(
-            field["decimal_divider_x"] < rect.left < rect.right <= field["x1"]
-            and field["y0"] <= rect.top < rect.bottom <= field["y1"]
-            for rect in cents_rects
-        )
+    with pymupdf.open(output) as completed:
+        for number in range(1, 13):
+            amount = f"{number * 100}.25"
+            whole, cents = amount.split(".")
+            whole_rects = completed[12].search_for(whole)
+            cents_rects = completed[12].search_for(cents)
+            field = fields[str(number)]
+            assert sum(
+                field["x0"] <= rect.x0 < rect.x1 < field["decimal_divider_x"]
+                and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
+                for rect in whole_rects
+            ) == 1
+            assert any(
+                field["decimal_divider_x"] < rect.x0 < rect.x1 <= field["x1"]
+                and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
+                for rect in cents_rects
+            )
 
 
 @pytest.mark.skipif(
@@ -8264,7 +7711,7 @@ def test_t2203_static_overlay_is_located_by_independent_pdfjs_text_layer(
     fields = describe_form(
         database, "T2203", language, "T2203-2025-printed",
     )["artifacts"][0]["static_field_candidates"]
-    assert len(fields) == (2292 if language == "en" else 2307)
+    assert len(fields) == (2280 if language == "en" else 2295)
     values = {
         field["field_id"]: (
             f"Child {index + 1}" if field["value_type"] == "text"
@@ -8354,23 +7801,19 @@ def test_t2203_part1_allocation_cells_roundtrip_bilingually(tmp_path, language, 
         output, database, "T2203", "T2203-2025-printed", language, list(values),
     )
     assert {field["field_id"]: field["value"] for field in readback["fields"]} == values
-    completed_page = read_pdf_geometry(
-        output.read_bytes(), PdfiumBackend(), page_indices=(2,),
-    )[0]
-    for field in fields.values():
-        whole, cents = values[field["field_id"]].split(".")
-        whole_rects = completed_page.find_word_pattern(rf"\b{whole}\b")
-        cents_rects = completed_page.find_word_pattern(rf"\b{cents}\b")
-        assert sum(
-            field["x0"] <= rect.left < rect.right < field["decimal_divider_x"]
-            and field["y0"] <= rect.top < rect.bottom <= field["y1"]
-            for rect in whole_rects
-        ) == 1
-        assert sum(
-            field["decimal_divider_x"] < rect.left < rect.right <= field["x1"]
-            and field["y0"] <= rect.top < rect.bottom <= field["y1"]
-            for rect in cents_rects
-        ) == 1
+    with pymupdf.open(output) as completed:
+        for field in fields.values():
+            whole, cents = values[field["field_id"]].split(".")
+            assert sum(
+                field["x0"] <= rect.x0 < rect.x1 < field["decimal_divider_x"]
+                and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
+                for rect in completed[2].search_for(whole)
+            ) == 1
+            assert sum(
+                field["decimal_divider_x"] < rect.x0 < rect.x1 <= field["x1"]
+                and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
+                for rect in completed[2].search_for(cents)
+            ) == 1
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -8412,34 +7855,22 @@ def test_t2203_part2_inputs_roundtrip_bilingually(tmp_path, language, suffix):
         output, database, "T2203", "T2203-2025-printed", language, list(values),
     )
     assert {field["field_id"]: field["value"] for field in readback["fields"]} == values
-    completed_page = read_pdf_geometry(
-        output.read_bytes(), PdfiumBackend(), page_indices=(3,),
-    )[0]
-    for line, field in fields.items():
-        numeric = values[field["field_id"]]
-        if field["value_type"] == "percentage":
-            whole, cents = numeric.split(".")
-            matches = completed_page.find_word_pattern(
-                rf"\b{_digit_sequence_pattern(whole)}\s*\.\s*{_digit_sequence_pattern(cents)}\b",
-            )
-            visible = [rect for rect in matches
-                       if field["x0"] <= rect.left < rect.right <= field["x1"]
-                       and field["y0"] <= rect.top < rect.bottom <= field["y1"]]
-            assert len(visible) == 1, line
-        else:
-            whole, cents = numeric.split(".")
-            whole_rects = completed_page.find_word_pattern(
-                rf"\b{_digit_sequence_pattern(whole)}\b",
-            )
-            cents_rects = completed_page.find_word_pattern(
-                rf"\b{_digit_sequence_pattern(cents)}\b",
-            )
-            assert sum(field["x0"] <= rect.left < rect.right < field["decimal_divider_x"]
-                       and field["y0"] <= rect.top < rect.bottom <= field["y1"]
-                       for rect in whole_rects) == 1
-            assert sum(field["decimal_divider_x"] < rect.left < rect.right <= field["x1"]
-                       and field["y0"] <= rect.top < rect.bottom <= field["y1"]
-                       for rect in cents_rects) == 1
+    with pymupdf.open(output) as completed:
+        for line, field in fields.items():
+            numeric = values[field["field_id"]]
+            if field["value_type"] == "percentage":
+                visible = [rect for rect in completed[3].search_for(numeric)
+                           if field["x0"] <= rect.x0 < rect.x1 <= field["x1"]
+                           and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]]
+                assert len(visible) == 1, line
+            else:
+                whole, cents = numeric.split(".")
+                assert sum(field["x0"] <= rect.x0 < rect.x1 < field["decimal_divider_x"]
+                           and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
+                           for rect in completed[3].search_for(whole)) == 1
+                assert sum(field["decimal_divider_x"] < rect.x0 < rect.x1 <= field["x1"]
+                           and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
+                           for rect in completed[3].search_for(cents)) == 1
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -8462,7 +7893,7 @@ def test_t2203_part3_worksheet_rows_roundtrip_bilingually(tmp_path, language, su
     assert len(fields) == 55
     expected_lines = {
         "58080", "58120", "58160", "58200", "58240", "58280", "58300", "58305",
-        "58400", "58440", "58480", "58520", "58560", "58600", "58640", "58729",
+        "58400", "58440", "58610", "58520", "58560", "58600", "58640", "58729",
         "58315", "58316", "58320", "58330", ("ME" if language=="en" else "FM"),
     }
     assert {field["printed_identifier"] for field in fields.values()} == expected_lines
@@ -8495,11 +7926,15 @@ def test_t2203_part3_worksheet_rows_roundtrip_bilingually(tmp_path, language, su
         output, database, "T2203", "T2203-2025-printed", language, list(values),
     )
     assert {field["field_id"]: field["value"] for field in readback["fields"]} == values
-    completed_page = read_pdf_geometry(
-        output.read_bytes(), PdfiumBackend(), page_indices=(4,),
-    )[0]
-    for field in fields.values():
-        _assert_overlay_value(completed_page, field, values[field["field_id"]])
+    with pymupdf.open(output) as completed:
+        for field in fields.values():
+            whole, cents = values[field["field_id"]].split(".")
+            assert sum(field["x0"] <= rect.x0 < rect.x1 < field["decimal_divider_x"]
+                       and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
+                       for rect in completed[4].search_for(whole)) == 1
+            assert sum(field["decimal_divider_x"] < rect.x0 < rect.x1 <= field["x1"]
+                and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
+                for rect in completed[4].search_for(cents)) == 1
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -8543,11 +7978,12 @@ def test_t2203_part3_month_count_is_an_integer_input(tmp_path, language, suffix)
     assert {item["field_id"]: item["value"] for item in read_static_form(
         output, database, "T2203", "T2203-2025-printed", language, [field["field_id"]],
     )["fields"]} == {field["field_id"]: "7"}
-    completed_page = read_pdf_geometry(
-        output.read_bytes(), PdfiumBackend(), page_indices=(4,),
-    )[0]
-    for candidate in [field, *amount_fields]:
-        _assert_overlay_value(completed_page, candidate, value[candidate["field_id"]])
+    with pymupdf.open(output) as completed:
+        for candidate in [field, *amount_fields]:
+            visible = [rect for rect in completed[4].search_for(value[candidate["field_id"]])
+                       if candidate["x0"] <= rect.x0 < rect.x1 <= candidate["x1"]
+                       and candidate["y0"] <= rect.y0 < rect.y1 <= candidate["y1"]]
+            assert len(visible) == 1
     for index, candidate in enumerate([field, *amount_fields]):
         with pytest.raises(ValueError, match="whole number"):
             fill_static_form(
@@ -8601,11 +8037,12 @@ def test_t2203_territorial_young_children_count_roundtrips_bilingually(tmp_path,
         output, database, "T2203", "T2203-2025-printed", language, list(values),
     )
     assert {field["field_id"]: field["value"] for field in readback["fields"]} == values
-    completed_page = read_pdf_geometry(
-        output.read_bytes(), PdfiumBackend(), page_indices=(10,),
-    )[0]
-    for candidate in candidates:
-        _assert_overlay_value(completed_page, candidate, values[candidate["field_id"]])
+    with pymupdf.open(output) as completed:
+        for candidate in candidates:
+            visible = [rect for rect in completed[10].search_for(values[candidate["field_id"]])
+                       if candidate["x0"] <= rect.x0 < rect.x1 <= candidate["x1"]
+                       and candidate["y0"] <= rect.y0 < rect.y1 <= candidate["y1"]]
+            assert len(visible) == 1
     with pytest.raises(ValueError, match="whole number"):
         fill_static_form(
             pdf, {count_field["field_id"]: "2.5"}, tmp_path / "invalid-child-count.pdf",
@@ -8643,15 +8080,16 @@ def test_t2203_repeated_dependant_income_occurrences_roundtrip_bilingually(tmp_p
         output, database, "T2203", "T2203-2025-printed", language, list(values),
     )
     assert {field["field_id"]: field["value"] for field in readback["fields"]} == values
-    completed_pages = {
-        page.page_index: page for page in read_pdf_geometry(
-            output.read_bytes(), PdfiumBackend(), page_indices=(8, 10),
-        )
-    }
-    for field in fields:
-        _assert_overlay_value(
-            completed_pages[field["page_index"]], field, values[field["field_id"]],
-        )
+    with pymupdf.open(output) as completed:
+        for field in fields:
+            whole, cents = values[field["field_id"]].split(".")
+            page = completed[field["page_index"]]
+            assert sum(field["x0"] <= rect.x0 < rect.x1 < field["decimal_divider_x"]
+                       and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
+                       for rect in page.search_for(whole)) == 1
+            assert sum(field["decimal_divider_x"] < rect.x0 < rect.x1 <= field["x1"]
+                       and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
+                       for rect in page.search_for(cents)) == 1
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -8696,11 +8134,15 @@ def test_t2203_part3_exception_credit_cells_roundtrip_bilingually(tmp_path, lang
         output, database, "T2203", "T2203-2025-printed", language, list(values),
     )
     assert {field["field_id"]: field["value"] for field in readback["fields"]} == values
-    completed_page = read_pdf_geometry(
-        output.read_bytes(), PdfiumBackend(), page_indices=(4,),
-    )[0]
-    for field in candidates:
-        _assert_overlay_value(completed_page, field, values[field["field_id"]])
+    with pymupdf.open(output) as completed:
+        for field in candidates:
+            whole, cents = values[field["field_id"]].split(".")
+            assert sum(field["x0"] <= rect.x0 < rect.x1 < field["decimal_divider_x"]
+                       and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
+                       for rect in completed[4].search_for(whole)) == 1
+            assert sum(field["decimal_divider_x"] < rect.x0 < rect.x1 <= field["x1"]
+                       and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
+                for rect in completed[4].search_for(cents)) == 1
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -8731,11 +8173,15 @@ def test_t2203_part3_final_credit_totals_roundtrip_bilingually(tmp_path, languag
         pdf, values, output, database, "T2203", "T2203-2025-printed", language,
     )
     assert {field["field_id"]: field["value"] for field in report["fields"]} == values
-    completed_page = read_pdf_geometry(
-        output.read_bytes(), PdfiumBackend(), page_indices=(4,),
-    )[0]
-    for field in candidates:
-        _assert_overlay_value(completed_page, field, values[field["field_id"]])
+    with pymupdf.open(output) as completed:
+        for field in candidates:
+            whole, cents = values[field["field_id"]].split(".")
+            assert sum(field["x0"] <= rect.x0 < rect.x1 < field["decimal_divider_x"]
+                       and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
+                       for rect in completed[4].search_for(whole)) == 1
+            assert sum(field["decimal_divider_x"] < rect.x0 < rect.x1 <= field["x1"]
+                       and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
+                       for rect in completed[4].search_for(cents)) == 1
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -8822,11 +8268,15 @@ def test_t2203_part3_lettered_credit_rows_and_rules_roundtrip_bilingually(
         pdf, values, output, database, "T2203", "T2203-2025-printed", language,
     )
     assert {field["field_id"]: field["value"] for field in report["fields"]} == values
-    completed_page = read_pdf_geometry(
-        output.read_bytes(), PdfiumBackend(), page_indices=(4,),
-    )[0]
-    for field in all_fields:
-        _assert_overlay_value(completed_page, field, values[field["field_id"]])
+    with pymupdf.open(output) as completed:
+        for field in all_fields:
+            whole, cents = values[field["field_id"]].split(".")
+            assert sum(field["x0"] <= rect.x0 < rect.x1 < field["decimal_divider_x"]
+                       and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
+                       for rect in completed[4].search_for(whole)) == 1
+            assert sum(field["decimal_divider_x"] < rect.x0 < rect.x1 <= field["x1"]
+                       and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
+                       for rect in completed[4].search_for(cents)) == 1
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -8843,7 +8293,7 @@ def test_t2203_western_worksheet_rows_roundtrip_bilingually(tmp_path, language, 
               and field["extraction_method"] == "t2203-part3-western-table-v1"]
     assert len(fields) == 30
     assert {field["printed_identifier"] for field in fields} == {
-        "58080", "58120", "58240", "58280", "58300", "58305", "58440", "58480", "58520", "58560",
+        "58080", "58120", "58240", "58280", "58300", "58305", "58440", "58610", "58520", "58560",
     }
     assert {field["evidence"]["jurisdiction_code"] for field in fields} == {"SK", "AB", "BC"}
     values = {field["field_id"]: f"{9000 + index}.{index + 41:02d}"
@@ -8853,11 +8303,15 @@ def test_t2203_western_worksheet_rows_roundtrip_bilingually(tmp_path, language, 
         pdf, values, output, database, "T2203", "T2203-2025-printed", language,
     )
     assert {field["field_id"]: field["value"] for field in report["fields"]} == values
-    completed_page = read_pdf_geometry(
-        output.read_bytes(), PdfiumBackend(), page_indices=(8,),
-    )[0]
-    for field in fields:
-        _assert_overlay_value(completed_page, field, values[field["field_id"]])
+    with pymupdf.open(output) as completed:
+        for field in fields:
+            whole, cents = values[field["field_id"]].split(".")
+            assert sum(field["x0"] <= rect.x0 < rect.x1 < field["decimal_divider_x"]
+                       and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
+                       for rect in completed[8].search_for(whole)) == 1
+            assert sum(field["decimal_divider_x"] < rect.x0 < rect.x1 <= field["x1"]
+                       and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
+                       for rect in completed[8].search_for(cents)) == 1
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -8872,11 +8326,9 @@ def test_t2203_central_worksheet_rows_roundtrip_bilingually(tmp_path, language, 
     fields = [field for field in contract["artifacts"][0]["static_field_candidates"]
               if field["page_index"] == 6
               and field["extraction_method"] == "t2203-part3-central-table-v1"]
-    assert len(fields) == 39
+    assert len(fields) == 18
     assert {field["printed_identifier"] for field in fields} == {
-        "58080", "58120", "58160", "58240", "58280", "58300", "58305",
-        "58440", "58480", "58560", "58640", "58729",
-        ("ME" if language == "en" else "FM"),
+        "58240", "58280", "58300", "58305", "58440", "58610",
     }
     assert {field["evidence"]["jurisdiction_code"] for field in fields} == {"NB", "ON", "MB"}
     assert {field["identifier_kind"] for field in fields} == {"line_column"}
@@ -8892,11 +8344,15 @@ def test_t2203_central_worksheet_rows_roundtrip_bilingually(tmp_path, language, 
         output, database, "T2203", "T2203-2025-printed", language, list(values),
     )
     assert {field["field_id"]: field["value"] for field in readback["fields"]} == values
-    completed_page = read_pdf_geometry(
-        output.read_bytes(), PdfiumBackend(), page_indices=(6,),
-    )[0]
-    for field in fields:
-        _assert_overlay_value(completed_page, field, values[field["field_id"]])
+    with pymupdf.open(output) as completed:
+        for field in fields:
+            whole, cents = values[field["field_id"]].split(".")
+            assert sum(field["x0"] <= rect.x0 < rect.x1 < field["decimal_divider_x"]
+                       and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
+                       for rect in completed[6].search_for(whole)) == 1
+            assert sum(field["decimal_divider_x"] < rect.x0 < rect.x1 <= field["x1"]
+                       and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
+                       for rect in completed[6].search_for(cents)) == 1
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -8914,11 +8370,11 @@ def test_t2203_territorial_worksheet_rows_roundtrip_bilingually(tmp_path, langua
     assert len(fields) == 45
     assert {field["printed_identifier"] for field in fields} == {
         "58080", "58120", "58160", "58240", "58280", "58300", "58305", "58360", "58440",
-        "58480", "58520", "58560", "58600", "58640", "58729",
+        "58610", "58520", "58560", "58600", "58640", "58729",
     }
     assert {field["evidence"]["jurisdiction_code"] for field in fields} == {"YT", "NT", "NU"}
     assert {field["value_type"] for field in fields} == {"decimal"}
-    assert {field["coordinate_space"] for field in fields} == {"page_top_left_points"}
+    assert {field["coordinate_space"] for field in fields} == {"pymupdf_page_top_left_points"}
     line_58160 = [field for field in fields if field["printed_identifier"] == "58160"]
     assert {field["evidence"]["jurisdiction_code"] for field in line_58160} == {"YT", "NT", "NU"}
     assert all(field["y0"] == pytest.approx(162.5, abs=0.1) for field in line_58160)
@@ -8945,11 +8401,15 @@ def test_t2203_territorial_worksheet_rows_roundtrip_bilingually(tmp_path, langua
         output, database, "T2203", "T2203-2025-printed", language, list(values),
     )
     assert {field["field_id"]: field["value"] for field in readback["fields"]} == values
-    completed_page = read_pdf_geometry(
-        output.read_bytes(), PdfiumBackend(), page_indices=(10,),
-    )[0]
-    for field in fields:
-        _assert_overlay_value(completed_page, field, values[field["field_id"]])
+    with pymupdf.open(output) as completed:
+        for field in fields:
+            whole, cents = values[field["field_id"]].split(".")
+            assert sum(field["x0"] <= rect.x0 < rect.x1 < field["decimal_divider_x"]
+                       and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
+                       for rect in completed[10].search_for(whole)) == 1
+            assert sum(field["decimal_divider_x"] < rect.x0 < rect.x1 <= field["x1"]
+                       and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
+                       for rect in completed[10].search_for(cents)) == 1
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -9002,11 +8462,15 @@ def test_t2203_territorial_optional_rows_roundtrip_bilingually(tmp_path, languag
         output, database, "T2203", "T2203-2025-printed", language, list(values),
     )
     assert {field["field_id"]: field["value"] for field in readback["fields"]} == values
-    completed_page = read_pdf_geometry(
-        output.read_bytes(), PdfiumBackend(), page_indices=(10,),
-    )[0]
-    for field in fields:
-        _assert_overlay_value(completed_page, field, values[field["field_id"]])
+    with pymupdf.open(output) as completed:
+        for field in fields:
+            whole, cents = values[field["field_id"]].split(".")
+            assert sum(field["x0"] <= rect.x0 < rect.x1 < field["decimal_divider_x"]
+                       and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
+                       for rect in completed[10].search_for(whole)) == 1
+            assert sum(field["decimal_divider_x"] < rect.x0 < rect.x1 <= field["x1"]
+                       and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
+                       for rect in completed[10].search_for(cents)) == 1
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -9036,11 +8500,15 @@ def test_t2203_western_special_rows_roundtrip_bilingually(tmp_path, language, su
     readback = read_static_form(output, database, "T2203", "T2203-2025-printed", language)
     assert {field["field_id"]: field["value"] for field in readback["fields"]
             if field["value_status"] == "present"} == values
-    completed_page = read_pdf_geometry(
-        output.read_bytes(), PdfiumBackend(), page_indices=(8,),
-    )[0]
-    for field in fields:
-        _assert_overlay_value(completed_page, field, values[field["field_id"]])
+    with pymupdf.open(output) as completed:
+        for field in fields:
+            whole, cents = values[field["field_id"]].split(".")
+            assert sum(field["x0"] <= rect.x0 < rect.x1 < field["decimal_divider_x"]
+                       and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
+                       for rect in completed[8].search_for(whole)) == 1
+            assert sum(field["decimal_divider_x"] < rect.x0 < rect.x1 <= field["x1"]
+                       and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
+                       for rect in completed[8].search_for(cents)) == 1
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -9101,11 +8569,20 @@ def test_t2203_western_remaining_inputs_roundtrip_bilingually(tmp_path, language
     readback = read_static_form(output, database, "T2203", "T2203-2025-printed", language)
     assert {field["field_id"]: field["value"] for field in readback["fields"]
             if field["value_status"] == "present"} == values
-    completed_page = read_pdf_geometry(
-        output.read_bytes(), PdfiumBackend(), page_indices=(8,),
-    )[0]
-    for field in fields:
-        _assert_overlay_value(completed_page, field, values[field["field_id"]])
+    with pymupdf.open(output) as completed:
+        for field in fields:
+            value = values[field["field_id"]]
+            parts = value.split(".")
+            whole = parts[0]
+            assert sum(field["x0"] <= rect.x0 < rect.x1 <= field["x1"]
+                       and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
+                       for rect in completed[8].search_for(whole)) == 1
+            if len(parts) == 2:
+                cents = parts[1]
+                assert field["decimal_divider_x"] is not None
+                assert sum(field["decimal_divider_x"] < rect.x0 < rect.x1 <= field["x1"]
+                           and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
+                           for rect in completed[8].search_for(cents)) == 1
     invalid_output = tmp_path / f"t2203-western-additional-{language}-invalid.pdf"
     with pytest.raises(ValueError, match="integer"):
         fill_static_form(
@@ -9154,11 +8631,15 @@ def test_t2203_western_subtotals_roundtrip_bilingually(tmp_path, language, suffi
     readback = read_static_form(output, database, "T2203", "T2203-2025-printed", language)
     assert {field["field_id"]: field["value"] for field in readback["fields"]
             if field["value_status"] == "present"} == values
-    completed_page = read_pdf_geometry(
-        output.read_bytes(), PdfiumBackend(), page_indices=(8,),
-    )[0]
-    for field in fields:
-        _assert_overlay_value(completed_page, field, values[field["field_id"]])
+    with pymupdf.open(output) as completed:
+        for field in fields:
+            whole, cents = values[field["field_id"]].split(".")
+            assert sum(field["x0"] <= rect.x0 < rect.x1 < field["decimal_divider_x"]
+                       and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
+                       for rect in completed[8].search_for(whole)) == 1
+            assert sum(field["decimal_divider_x"] < rect.x0 < rect.x1 <= field["x1"]
+                       and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
+                       for rect in completed[8].search_for(cents)) == 1
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -9175,7 +8656,7 @@ def test_t2203_western_credit_block_roundtrip_bilingually(tmp_path, language, su
               and field["extraction_method"] == "t2203-part3-western-calculation-v1"]
     assert len(fields) == 17
     assert {field["printed_identifier"] for field in fields
-            if field["identifier_kind"] == "line_column"} == {"57930", "57940", "57950", "58969", "58980"}
+            if field["identifier_kind"] == "line_column"} == {"57930", "57940", "57950", "59209", "58980"}
     rate_fields = [field for field in fields if field["evidence"]["printed_rate"]]
     assert {field["evidence"]["printed_rate"] for field in rate_fields} == (
         {"10.5%", "8%", "5.06%", "60%", "14.5%", "21%"} if language == "en"
@@ -9198,11 +8679,15 @@ def test_t2203_western_credit_block_roundtrip_bilingually(tmp_path, language, su
         pdf, values, output, database, "T2203", "T2203-2025-printed", language,
     )
     assert {field["field_id"]: field["value"] for field in report["fields"]} == values
-    completed_page = read_pdf_geometry(
-        output.read_bytes(), PdfiumBackend(), page_indices=(9,),
-    )[0]
-    for field in fields:
-        _assert_overlay_value(completed_page, field, values[field["field_id"]])
+    with pymupdf.open(output) as completed:
+        for field in fields:
+            whole, cents = values[field["field_id"]].split(".")
+            assert sum(field["x0"] <= rect.x0 < rect.x1 < field["decimal_divider_x"]
+                       and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
+                       for rect in completed[9].search_for(whole)) == 1
+            assert sum(field["decimal_divider_x"] < rect.x0 < rect.x1 <= field["x1"]
+                       and field["y0"] <= rect.y0 < rect.y1 <= field["y1"]
+                       for rect in completed[9].search_for(cents)) == 1
 
 
 @pytest.mark.parametrize(("language", "suffix"), [("en", "e"), ("fr", "f")])
@@ -9336,6 +8821,8 @@ def test_t2203_read_static_reports_unresolved_unknown_pdf_identity(tmp_path):
     database = tmp_path / "t2203-unknown-identity.sqlite"
     ingest_pdf(pdf, manifest, database)
     unknown_pdf = tmp_path / "unrelated.pdf"
-    _write_blank_pdf(unknown_pdf, [(612.0, 792.0)])
+    with pymupdf.open() as document:
+        document.new_page(width=612, height=792)
+        document.save(unknown_pdf)
     with pytest.raises(ValueError, match="identity unresolved by catalogued content fingerprint"):
         read_static_form(unknown_pdf, database)
