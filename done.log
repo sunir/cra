@@ -94,3 +94,7 @@
   # 2026-12-17: current tree is PyMuPDF-free. uv tree --locked resolves 28 packages; test extra only pytest; locked sync removed stale PyMuPDF 1.28.2 and metadata scan then found 0 installs. No source/test imports or pymupdf.open calls. Dedicated bilingual backend facade passed 67/67; focused geometry/bbox/widget/static-fill group passed 28/28. Updated audit docs and corrected stale bbox test to use valid unpinned PDF geometry intake. Full repository suite remains unverified (initial run hit that stale test; later broad run interrupted after 144 passes at 45%). Evidence specs/evidence/pdf-backend-license-revalidation-2026-12-17.json.
   # PyMuPDF removed from locked app/test deps and code; backend parity 67/67 plus focused intake/fill/geometry 28/28 passed; evidence recorded in specs/evidence/pdf-backend-license-revalidation-2026-12-17.json. Full repo suite still unverified.
 
+# 2026-12-17T21:41:59.751512+00:00 | branch:main | commit:478ba57 | id:6
+[todo ] Review deferred/blocked item %5: verify ITS OWN stated trigger condition yourself before touching it. Only run `todo %5 avail` if you've confirmed that trigger occurred. If it's gated on a human decision (e.g. Sunir) or an external event, leave it as-is.
+  # Verified %5's deferred trigger: no longer full-suite run or CI result is available; only the prior 49/2316 pass partial run exists. Left %5 deferred.
+
