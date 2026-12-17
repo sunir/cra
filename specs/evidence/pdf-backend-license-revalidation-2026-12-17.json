@@ -1,0 +1,34 @@
+{
+  "schema": "cra.pdf-backend-license-revalidation/1",
+  "date": "2026-12-17",
+  "hypothesis": "CRA PDF ingestion, layout, fill, and readback work with the permissively licensed locked backend stack without PyMuPDF.",
+  "dependency_verification": {
+    "command": "uv tree --locked",
+    "locked_package_count": 28,
+    "pymupdf_in_lock_or_tree": false,
+    "test_extra": ["pytest"],
+    "stale_environment_package_removed": "PyMuPDF 1.28.2",
+    "installed_pymupdf_distributions_after_sync": 0,
+    "production_or_test_imports_or_open_calls": 0
+  },
+  "focused_verification": [
+    {
+      "command": "uv run --locked pytest -q tests/test_pdf_geometry.py tests/test_bbox_ingest.py tests/test_pdf_backend_facade.py::test_pypdf_and_pdfplumber_replace_pymupdf_widget_label_inspection tests/test_generic_runtime.py::test_generic_static_cell_cli_fill_readback_without_semantic_mapping tests/test_generic_runtime.py::test_real_t1_standard_print_static_candidate_cli_roundtrip",
+      "result": "passed",
+      "passed": 28,
+      "elapsed_seconds": 107.11
+    },
+    {
+      "command": "uv run --locked pytest -q tests/test_pdf_backend_facade.py",
+      "result": "passed",
+      "passed": 67,
+      "elapsed_seconds": 86.02
+    }
+  ],
+  "test_correction": "Updated test_bbox_import_rejects_unpinned_source to test supported geometry intake from a valid uncatalogued synthetic PDF; native widget matches remain unverified without catalog data.",
+  "full_repository_suite": {
+    "result": "not completed",
+    "detail": "The initial broad run found the stale invalid-PDF bbox test described above. A later broad focused run was interrupted at 45% after 144 passing cases; it did not finish the repository suite."
+  },
+  "known_distribution_follow_up": "Preserve the selected pypdfium2 wheel's PDFium and third-party BUILD_LICENSES in any binary bundle; operating-system OCR and browser contents are outside this Python lock audit."
+}

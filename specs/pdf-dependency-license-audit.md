@@ -2,6 +2,8 @@
 
 Snapshot: dependencies resolved in `uv.lock` on 2026-12-01. This is a repository engineering audit, not legal advice or a final distribution sign-off.
 
+**Current status:** This 2026-12-01 snapshot is historical. The 2026-12-17 audit in [dependency-license-audit.md](dependency-license-audit.md) confirms PyMuPDF is absent from the locked runtime and test dependency set and records the latest focused verification.
+
 ## Runtime dependencies
 
 | Package | Locked version | License | Distribution notes |

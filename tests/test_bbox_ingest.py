@@ -4,6 +4,7 @@ import sqlite3
 from pathlib import Path
 
 import pytest
+from reportlab.pdfgen import canvas
 
 from cra_forms.bbox_ingest import _normalize_report, import_bbox_field_report, import_bbox_handoff
 
@@ -26,6 +27,13 @@ def _report():
             "letter": None, "decimal_divider": None,
         }]}],
     }
+
+
+def _write_pdf(path):
+    pdf = canvas.Canvas(str(path), pagesize=(612, 792))
+    pdf.drawString(72, 720, "Synthetic CRA layout")
+    pdf.showPage()
+    pdf.save()
 
 
 def test_bbox_records_convert_pixels_to_pdf_points_and_preserve_provenance():
@@ -111,16 +119,18 @@ def test_bbox_import_persists_candidates_as_non_writable(tmp_path):
     assert text_candidate["native_controls"][0]["field_name"] == "line001"
 
 
-def test_bbox_import_rejects_unpinned_source(tmp_path):
+def test_bbox_import_reads_geometry_for_unpinned_source(tmp_path):
     pdf = tmp_path / "sample.pdf"
-    pdf.write_bytes(b"%PDF-1.7\nfixture")
+    _write_pdf(pdf)
     report = tmp_path / "fields.json"
     report.write_text(json.dumps(_report()), encoding="utf-8")
     database = tmp_path / "catalog.sqlite"
     with sqlite3.connect(database) as con:
         con.executescript((Path(__file__).parents[1] / "cra_forms" / "schema.sql").read_text())
-    with pytest.raises(ValueError, match="not present in the CRA catalog"):
-        import_bbox_field_report(database, pdf, report)
+    result = import_bbox_field_report(database, pdf, report)
+    assert result["candidate_count"] == 2
+    assert result["native_match_counts"] is None
+    assert result["bbox_reported_native_match_counts_unverified"] is None
 
 
 def test_bbox_handoff_persists_page_tree_and_exact_native_widget_link(tmp_path):

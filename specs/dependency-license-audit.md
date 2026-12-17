@@ -1,75 +1,32 @@
 # Dependency license audit
 
-**Audited:** 2026-12-02
+**Audited:** 2026-12-17
 **Policy requested:** Apache-2.0-compatible or permissive licenses such as MIT.
-**Result:** **FAIL** for the complete development/test dependency set. The
-application dependency list is currently permissive, but PyMuPDF remains in
-the optional test extra under AGPL-3.0 or a commercial license. It must be
-removed there before the full package environment can pass this policy.
+**Result:** **PASS for the locked Python runtime and test dependency set.**
+PyMuPDF is absent from `uv.lock`; `uv tree --locked` resolves 28 packages
+without it; and the `test` extra contains only pytest. A locked test-environment
+sync removed the stale PyMuPDF 1.28.2 installation from `.venv`. Source scans
+found no `pymupdf`/`fitz` imports or `pymupdf.open` calls in production or test
+modules. Remaining mentions are historical evidence, provenance labels, and
+test names.
 
 This is a package-lock audit, not legal advice or a complete audit of every
-operating-system library on every deployment target. Python versions come from
-`uv.lock`; JavaScript versions come from
-`tools/pdfjs-xfa-renderer/package-lock.json`. License metadata was checked
-against the version-specific PyPI JSON and npm registry package records on the
-audit date. Browser downloads and system-installed OCR tools are listed
-separately because neither is pinned in those lockfiles.
+operating-system library on every deployment target. The full repository test
+suite was started but not completed. It exposed one stale bbox test that used an
+invalid PDF fixture while asserting the old rejection behavior. The bbox
+importer now supports geometry intake from valid uncatalogued PDFs, with native
+widget matching unverified; the test fixture and assertions were corrected.
+Focused backend verification then passed 28 tests, including geometry parity,
+bbox intake, widget inspection, and static fill/readback. The full suite has
+not been rerun. See [the 2026-12-17 revalidation evidence](evidence/pdf-backend-license-revalidation-2026-12-17.json).
 
-## Current finding
-
-`pyproject.toml` lists PyMuPDF only in the optional `test` extra. A source scan
-of `cra_forms/` finds no PyMuPDF imports or `pymupdf.open` calls. PDF access is
-behind `PageGeometry`, with pypdf, PDFium, PDFPlumber, and ReportLab providing
-the operations they support. PDFPlumber remains the selected backend for
-high-fidelity text/vector ingestion: on the eight-page 2025 federal T1,
-PDFium exposed no line-indexed glyphs or classified line/rectangle vectors.
-See [the ingest backend comparison](evidence/ingest-backend-comparison.json).
-
-PyMuPDF remains an AGPL-3.0-or-commercial test dependency. The current test
-tree currently has 181 PyMuPDF/fitz references across source, tests, and lock
-files. Six test modules contain 153 references (including legacy coordinate
-space labels); only `test_t1_t2203_printed_inventory.py` imports PyMuPDF. The
-full development/test environment is therefore not yet clear. The complete
-generic-intake test module now passes without importing PyMuPDF (89 passed,
-2 opt-in OCR skips), and its bilingual real-OCR checks passed separately. The
-harvest module reported 68 passed and one unrelated
-inventory-count failure; static discovery reported 38 passed and two known
-T1CSB candidate-count mismatches. The remaining tests need equivalent coverage
-before removing the extra. The bilingual 5010-C end-to-end test now uses pypdf
-appearance-stream inspection plus PDFium raster comparison and passes for both
-languages. Exact readback remains checked through the CRA runtime; raster
-comparison covers XFA widgets whose filled text is painted from XFA data
-without an AcroForm appearance stream. This does not prove exact visible text
-for those XFA widgets: Tesseract recognized only 136 of 220 numeric widget
-values exactly (61.8%) at the tested settings. That quality gap remains open.
-See [the 5010-C test migration evidence](evidence/test-5010-c-pypdf-pdfium-replacement.json),
-[the XFA widget geometry comparison](evidence/xfa-widget-pagegeometry-test.json),
-[the harvest fixture migration](evidence/harvest-reportlab-fixture-migration.json),
-and [the static-discovery fixture migration](evidence/static-discovery-reportlab-pdfium-fixtures.json).
-Five T2203 worksheet assertions now use the intrinsic `PageGeometry`
-text-in-rectangle API. Ten English/French cases passed across 92 field boxes
-and the printed line 13 label; PyMuPDF remains imported elsewhere in that test
-module. A further PE low-income rule-text assertion did not migrate: pdfplumber
-places widget values and overlapping labels in visual reading order, breaking
-contiguous source-phrase checks in both languages, so that assertion retains
-PyMuPDF until an equivalent ordered-text check is available. See [the T2203
-geometry test migration](evidence/test-t2203-pagegeometry-migration.json) and
-[the NS worksheet follow-up](evidence/test-t2203-ns-pagegeometry-migration.json).
-Five generic-intake tests now create their text-only and AcroForm fixtures
-with ReportLab rather than PyMuPDF; all five focused cases pass, including
-maximum-length enforcement, read-only handling, editable-layout fingerprint
-comparison, and preservation of the manifest-free widget bbox and label. This
-removes fixture dependence only; the module still has other PyMuPDF-backed
-tests. See [the generic-intake fixture migration](evidence/test-generic-intake-reportlab-fixtures.json)
-and [the ReportLab metadata follow-up](evidence/test-generic-intake-reportlab-metadata.json).
-Four additional generic-intake cases now use ReportLab or pypdf fixtures for
-rollback, stage-schema, reingest, and bilingual wrapped-rule coverage; all four
-focused cases pass. The wrapped-rule fixture uses the supported ASCII hyphen
-marker because ReportLab's built-in Helvetica encoded the bullet as an
-unrecognized glyph. See [the intake regression fixture follow-up](evidence/test-generic-intake-regression-fixtures.json).
-PyMuPDF's licensing terms are described in its
-[licensing statement](https://pymupdf.io/licensing) and
-[PyPI release metadata](https://pypi.org/project/PyMuPDF/1.28.2/).
+PDF operations use the backend-neutral `PageGeometry` contract. Production
+modules use pypdf for PDF structure and fields, PDFium for rendering and OCR
+support, PDFPlumber/pdfminer for positioned text and vector layout, and
+ReportLab with pypdf for static overlays. Keep the form-specific OCR and XFA
+visualization quality limits separate from dependency licensing. Earlier
+migration notes below are retained as historical evidence; their old PyMuPDF
+dependency/test status is superseded by this audit.
 
 ## Locked Python dependency inventory
 
@@ -93,7 +50,6 @@ PyMuPDF's licensing terms are described in its
 | pycparser | 3.0 | BSD-3-Clause | Acceptable |
 | Pillow | 13.0.0 | MIT-CMU | Acceptable; image support |
 | Pygments | 2.21.0 | BSD-2-Clause | Acceptable (test dependency) |
-| PyMuPDF | 1.28.2 | AGPL-3.0 OR Artifex Commercial | **Test-extra blocker; not imported by application code** |
 | pypdf | 6.19.0 | BSD-3-Clause | Acceptable |
 | pypdfium2 | 5.15.2 | Apache-2.0 OR BSD-3-Clause | Acceptable; include PDFium and third-party notices |
 | pytest | 9.1.1 | MIT | Acceptable (test dependency) |
