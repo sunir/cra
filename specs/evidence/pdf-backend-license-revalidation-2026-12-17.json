@@ -6,7 +6,9 @@
     "command": "uv tree --locked",
     "locked_package_count": 28,
     "pymupdf_in_lock_or_tree": false,
-    "test_extra": ["pytest"],
+    "test_extra": [
+      "pytest"
+    ],
     "stale_environment_package_removed": "PyMuPDF 1.28.2",
     "installed_pymupdf_distributions_after_sync": 0,
     "production_or_test_imports_or_open_calls": 0
@@ -27,8 +29,12 @@
   ],
   "test_correction": "Updated test_bbox_import_rejects_unpinned_source to test supported geometry intake from a valid uncatalogued synthetic PDF; native widget matches remain unverified without catalog data.",
   "full_repository_suite": {
-    "result": "not completed",
-    "detail": "The initial broad run found the stale invalid-PDF bbox test described above. A later broad focused run was interrupted at 45% after 144 passing cases; it did not finish the repository suite."
+    "collected": 2316,
+    "fail_fast_result": "interrupted",
+    "passed_before_interrupt": 49,
+    "elapsed_seconds": 702.55,
+    "failures_before_interrupt": 0,
+    "detail": "The initial run exposed the stale invalid-PDF bbox test, which was corrected. The subsequent fail-fast run passed 49 tests with no failures, then was stopped due to runtime. Full repository completion remains unverified."
   },
   "known_distribution_follow_up": "Preserve the selected pypdfium2 wheel's PDFium and third-party BUILD_LICENSES in any binary bundle; operating-system OCR and browser contents are outside this Python lock audit."
 }

@@ -16,9 +16,12 @@ suite was started but not completed. It exposed one stale bbox test that used an
 invalid PDF fixture while asserting the old rejection behavior. The bbox
 importer now supports geometry intake from valid uncatalogued PDFs, with native
 widget matching unverified; the test fixture and assertions were corrected.
-Focused backend verification then passed 28 tests, including geometry parity,
-bbox intake, widget inspection, and static fill/readback. The full suite has
-not been rerun. See [the 2026-12-17 revalidation evidence](evidence/pdf-backend-license-revalidation-2026-12-17.json).
+Focused backend verification passed 28 tests, including geometry parity,
+bbox intake, widget inspection, and static fill/readback. The dedicated
+bilingual backend facade passed 67 tests. A fail-fast run of the 2,316-test
+repository suite then passed 49 tests in 702.55 seconds without another
+failure before being stopped for runtime; the full suite remains unverified.
+See [the 2026-12-17 revalidation evidence](evidence/pdf-backend-license-revalidation-2026-12-17.json).
 
 PDF operations use the backend-neutral `PageGeometry` contract. Production
 modules use pypdf for PDF structure and fields, PDFium for rendering and OCR
